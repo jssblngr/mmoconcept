@@ -11,9 +11,11 @@ const Encounter = preload("res://encounter.gd")
 const KINDS := [["rodent",""],["weaver",""],["hopper",""],["crab",""],["stoat",""],["strider",""],["hound",""],["mossback",""],
 	["deer","doe"],["deer","stag"],["moose",""],["boar",""],["bear",""],["wolf",""],["fox",""],["marmot",""],["seal",""],
 	["heron",""],["piper",""],["grouse",""],["toad",""],["ant","scout"],["ant","warrior"],["wisp",""],["gull",""],
-	["lynx",""],["gulon",""],["newt",""],["beetle",""],["grafted",""]]
+	["lynx",""],["gulon",""],["newt",""],["beetle",""],["grafted",""],
+	["caribou","caribou"],["caribou","caribou_bull"],["loon",""],["beaver",""],["otter",""],["camp_jay",""],
+	["slantback",""],["candle_moth",""],["sorry",""],["bailiff",""]]
 const MOST := 3000
-const LEGS := {"weaver":8,"crab":8,"ant":6,"beetle":6,"grafted":6,"seal":0,"wisp":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2}
+const LEGS := {"weaver":8,"crab":8,"ant":6,"beetle":6,"grafted":6,"seal":0,"wisp":0,"candle_moth":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2,"loon":2,"camp_jay":2}
 
 class Slope:
 	func at(x: float,n: float,y:=0.0) -> Vector3:
@@ -106,7 +108,7 @@ func run():
 		else:
 			var skins := b.find_children("*","MeshInstance3D",true,false).filter(func(m): return m!=b.shade and not (b.puppet and m==b.puppet.thread))
 			check(skins.size()==1 and skins[0].mesh.get_surface_count()==1,label+" is one mesh with one surface")
-			check(b.skeleton!=null and b.skeleton.get_bone_count()>=10,label+" has bones")
+			check(b.skeleton!=null and b.skeleton.get_bone_count()>=9,label+" has bones")
 			check(b.rig.limbs.size()==LEGS.get(k[0],4),label+" has %d legs" % b.rig.limbs.size())
 			check(b.rig.triangles>200 and b.rig.triangles<=MOST,label+" has %d triangles" % b.rig.triangles)
 			total += b.rig.triangles

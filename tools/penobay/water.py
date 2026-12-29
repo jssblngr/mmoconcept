@@ -64,6 +64,8 @@ def kinds():
         if not at:
             continue
         gx,gy = int(at[1]),int(at[2])
+        if gx>=GRID_W:          # under the ground
+            continue
         a = np.asarray(Image.open(path).convert("RGB")).astype(float)
         tile = np.argmin(((a[:,:,None]-PALETTE)**2).sum(-1),-1)==WATER
         wet[gy*TILE:(gy+1)*TILE,gx*TILE:(gx+1)*TILE] = tile[::-1]

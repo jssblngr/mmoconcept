@@ -16,13 +16,15 @@ const GOALS := {
 	"moonpool":Vector2(1412,5844),"lighthouse":Vector2(1076,4272),
 	# Past the old roadblocks (0.56).
 	"heron_steps":Vector2(3090,5176),"cedarhearth":Vector2(3860,6700),
-	"tollboard":Vector2(4636,3850),"fort_rostock":Vector2(5476,4180),"tamarak":Vector2(4400,1764)}
+	"tollboard":Vector2(4636,3850),"fort_rostock":Vector2(5476,4180),"tamarak":Vector2(4400,1764),
+	# Up the lakes (0.100).
+	"sinners_refuge":Vector2(6090,9632),"longreach":Vector2(6250,9985)}
 # Found, never signed.
 const SECRET := ["smugglers","ebbrock","hive","wend","shingle_ford","gloamholt","highsward","reedsward","moonpool_isle"]
 const CELL := 6.0
 const LOW := Vector2(540,1600)
-const ACROSS := 860
-const UP := 890
+const ACROSS := 1000   # to 6540 east and 10060 north, past the last sign of all
+const UP := 1410
 var failures := 0
 var motion
 var open := PackedByteArray()

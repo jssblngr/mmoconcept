@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-29",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:3",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  }
+ ],
+ "prompt": "Paint a new scene in the same painterly, realistic fantasy style, light and level of finish as the reference painting. Do not copy its people or its place.\n\nThe scene: Sinners Refuge, a small, warm log settlement in far northern lake country, where a narrow channel joins two big lakes. Seen from high up at an angle, as from a hill to the south-east looking down at about 34 degrees, so that the whole place can be read like a stage. Late autumn dusk, first snow on the hills and the spruces, but none on the ground of the settlement: the earth there is warm and steams a little. \n\nIn the middle a village green with a rough old stone statue of a big seated figure with open hands, wearing a knitted shawl. Beside it a long, low, broad log house with a turf roof, many small lit windows, a wide open front with a great hearth and one very long table inside. On its roof sits a man with a ladder. Around it seven small log cabins, no two alike, smoke from every chimney, lines of washing and patchwork blankets strung between them. A tall wall of dark slate with many chalk marks on it. A canoe shed with birch-bark canoes on racks and one half built. On the left, among dark hemlocks behind the houses, five round steaming pools with a few people sitting up to their necks. On the right a log bridge over the channel, and beyond it, along the edge of a black spruce forest, a long rail fence hung with coloured blankets on its far side. Two wide, quiet lakes beyond, low wooded hills, and one pale star.\n\nMood: kind, a little ridiculous, the warmest place for a hundred miles. Lived in, mended, nothing grand. No writing, no lettering, no signature.",
+ "sha256": "fa22ab8db9139255634e340c1dcaf50e144bec2a2d365e0aea11071b0107b002",
+ "tokens": {
+  "input": 1497,
+  "output": 1680,
+  "thought": 2542
+ }
+}

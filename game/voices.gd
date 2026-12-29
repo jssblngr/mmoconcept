@@ -92,13 +92,14 @@ static func fits(when: Dictionary,now: Dictionary) -> bool:
 			"up": ok = now.has("moon") and now.has("hour") and Clock.moon_up(now.hour,now.moon)==wanted
 			"season": ok = now.has("day") and Clock.season(now.day) in wanted
 			"month": ok = now.has("day") and Clock.month_of(now.day) in wanted
+			"bailiff": ok = now.has("day") and preload("res://refuge.gd").been(now.day)==wanted
 			"clear": ok = now.has("clear") and now.clear==wanted
 		if not ok:
 			return false
 	return true
 
 # What a line is about: the first of these its "when" names. "" fits any time.
-const ABOUT := {"month":"month","season":"season","moon":"moon","up":"moon","hours":"hour","time":"hour","clear":"hour"}
+const ABOUT := {"month":"month","season":"season","moon":"moon","up":"moon","hours":"hour","time":"hour","clear":"hour","bailiff":"bailiff"}
 static func about(aside) -> String:
 	for key in ABOUT:
 		if aside is Dictionary and aside.when.has(key):

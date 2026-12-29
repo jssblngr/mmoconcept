@@ -1,0 +1,12 @@
+{
+	"about": "Where the great herds go (game/lake_life.gd). Points are [east, north] in metres. round: the way they graze about the hills, once round in a day and back to its first point, resting at night. way: from the first point of round down to the water; its last point stands at the water's edge, on dry land. leaves: the hour they set out (0 to 24). stays: how many hours they drink. pace: metres a second on the way. Every den of a trekking creature belongs to the herd that comes nearest to its marker, if that is within 900 m. A herd may be several dens, for a den holds twelve at most.",
+	"herds": {
+		"downs": {
+			"round": [[4010,8490],[3990,8760],[3800,8800],[3700,8640],[3780,8470],[3950,8440]],
+			"way": [[4010,8490],[4220,8500],[4400,8490],[4560,8470],[4680,8455]],
+			"leaves": 15.0,
+			"stays": 1.2,
+			"pace": 1.5
+		}
+	}
+}

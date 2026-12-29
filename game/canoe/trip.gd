@@ -22,7 +22,9 @@ const LIES := Vector2(5662.8,5937.0)
 const POINTS := 2.59         # radians, as Glide.heading
 const BESIDE := Vector2(5665.2,5937.4)
 # What F9's list may ask for (coast.gd go_see): where it lies, points, and one stands.
-const PLACES := {"canoe":[LIES,POINTS,BESIDE],"river":[Vector2(5007.8,5463.2),.2,Vector2(5005.7,5464.8)],"narrows":[Vector2(5668.0,6524.6),-1.9,Vector2(5671.0,6526.4)]}
+const PLACES := {"canoe":[LIES,POINTS,BESIDE],"river":[Vector2(5007.8,5463.2),.2,Vector2(5005.7,5464.8)],"narrows":[Vector2(5668.0,6524.6),-1.9,Vector2(5671.0,6526.4)],
+	# Up the lakes (0.100).
+	"crosswind":[Vector2(4744.1,8314.9),.39,Vector2(4742.2,8312.4)],"refuge":[Vector2(6040.0,9488.0),-1.57,Vector2(6038.4,9490.4)]}
 const BEAM := .74
 const DEEP := .075           # metres of it under the water
 const FLOOR := .035          # from the keel to what they sit on
@@ -35,6 +37,7 @@ const TORCH := Vector3(0,.34,-1.80)
 const TAKEN := "The river takes the canoe."
 const MIST := "The mist closes in ahead. You bring the canoe round."
 const LET := "White water ahead. You hold the canoe back."
+const JAMMED := "Logs, bank to bank. The canoe would have to go over on somebody’s back."
 const HIGH := "Too high here."
 const WOOD := "You'd never get it through those trees."
 const FAR := "Too far from the shore to step out."
@@ -65,7 +68,7 @@ var _wet := 0.0              # seconds the blade drips on
 var _runs := 0.0
 var _dipped := false         # whether the blade is in the water
 var _trail := 0
-var mist: Node3D             # over Keg Lake (mist.gd)
+var mist: Node3D             # over Longreach (mist.gd)
 var drips: CPUParticles3D
 var voices := {}
 var lap: AudioStreamPlayer3D
@@ -470,7 +473,7 @@ func step(heading: Vector2,active: bool,dt: float):
 	_told -= dt
 	if glide.turned_back>.35 and _told<=0:
 		_told = 40.0
-		coast.fight.log_event(MIST if Glide.to_the_mist(glide.at)<200.0 else LET)
+		coast.fight.log_event(MIST if Glide.to_the_mist(glide.at)<200.0 else JAMMED if Glide.JAM.grow(100.0).has_point(glide.at) else LET)
 	elif glide.carried.length()>1.5 and not _taken:
 		_taken = true
 		coast.fight.log_event(TAKEN)
@@ -495,7 +498,7 @@ func advance(dt: float):
 	if dt>0:
 		stir(dt)
 
-# Mist where Keg Lake goes on and the land doesn't.
+# Mist where Longreach goes on and the land doesn't.
 func veil():
 	var wanted: bool = Mist.wanted(glide.at)
 	if wanted and not mist:

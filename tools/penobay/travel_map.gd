@@ -10,7 +10,7 @@ const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Motion = preload("res://motion.gd")
 const SPAN := 2             # tiles along each side of a picture
-const FRAME := Rect2(160,760,6400,7120)
+const FRAME := Rect2(160,760,7360,9992)
 var dir := ""
 
 func _initialize():

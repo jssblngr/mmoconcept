@@ -60,6 +60,9 @@ func along(motion,trip,written: Dictionary):
 			while Glide.bears(motion,p):
 				p += out*.25
 				motion.ensure_at(p)
+			# The trunks across a tile's edge count as well. In play that land is always there.
+			for c in 4:
+				motion.ensure_at(p+Vector2.from_angle(c*TAU/4)*10.0)
 			trip.glide.at = p-out*1.15
 			trip.glide.heading = way.angle()
 			var open: bool = trip.look_for_a_landing().is_finite()
@@ -75,6 +78,8 @@ func along(motion,trip,written: Dictionary):
 						wooded += 1
 					if open and part[2]!="gravel":
 						said["let in at "+part[2]] = said.get("let in at "+part[2],0)+1
+						if points.size()<100:
+							print("  let in at %s on the %s bank, %d m, by %s" % [part[2],["right","left"][side],s,p.snappedf(1)])
 		count += 1
 		kilometre.append(closed)
 		if kilometre.size()>long:

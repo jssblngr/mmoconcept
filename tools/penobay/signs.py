@@ -50,6 +50,8 @@ PLACES = {
     "fort_rostock": ((5462, 4180), False),
     "tamarak": ((4400, 1764), False),
     "lighthouse": ((1066, 4275), False),
+    "sinners_refuge": ((6090, 9632), False),
+    "longreach": ((6250, 9985), False),
 }
 # name, where, scale, arms, note. Where is the spot itself for the village
 # signs; the others find the clear verge nearest a point on the road.
@@ -93,6 +95,11 @@ SIGNS = [
     ("SouthwoodSign", (2760, 2380), 1.1, "tamarak pebblewick", ""),
     ("ShallowsSign", (4010, 1790), 1.1, "tamarak pebblewick", ""),
     ("TamarakSign", (4098, 1769), 1.1, "sorrelmead pebblewick", ""),
+    # The Long Carry (0.100). Nobody has put a sign on the Dark Shore.
+    ("CarrySign", (4240, 7185), 1.1, "cedarhearth sinners_refuge", ""),
+    ("CarryHalfwaySign", (4470, 8470), 1.1, "sinners_refuge cedarhearth", ""),
+    ("CarryEndSign", (5800, 9640), 1.1, "sinners_refuge cedarhearth", ""),
+    ("LakeSign", (6160, 9720), 1.1, "sinners_refuge longreach", ""),
 ]
 
 
@@ -104,7 +111,9 @@ class Roads:
         ring = [(1440 + 20 * math.sin(a * math.tau / 24), 3936 + 20 * math.cos(a * math.tau / 24)) for a in range(25)]
         # So does a line across Cedarhearth, to where the timber road sets out.
         across = [frontier.NORTH[-1], frontier.TIMBER[0]]
-        self.lines = [(ring, 1.0), (across, 1.0), *world.ALL_ROADS]
+        # And one up to where the path through the Northwood does.
+        north = [frontier.NORTH[-1], frontier.NORTHWOOD[0]]
+        self.lines = [(ring, 1.0), (across, 1.0), (north, 1.0), *world.ALL_ROADS]
         self.at, self.links, owner = [], [], []
         for k, (line, _) in enumerate(self.lines):
             last = None
@@ -256,11 +265,13 @@ def plan():
     return out
 
 
-def write(signs):
-    """Swap the sign nodes in the tile scenes and leave the rest alone."""
+def write(signs, only=None):
+    """Swap the sign nodes in the tile scenes, or in those tiles only, and leave the rest alone."""
     changed = 0
     for path in sorted(world.TILES.glob("*_*.tscn")):
         gx, gy = map(int, path.stem.split("_"))
+        if only is not None and (gx, gy) not in only:
+            continue
         mine = [s for s in signs if (int(s["at"][0] // 192), int(s["at"][1] // 192)) == (gx, gy)]
         old = text = path.read_text()
         refs = {rp: rid for rp, rid in re.findall(r'path="([^"]+)" id="([^"]+)"', text)}

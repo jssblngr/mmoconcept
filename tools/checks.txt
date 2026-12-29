@@ -37,6 +37,7 @@ run teachers 145
 run tibb 60
 run workshop 100
 run worn 60
+run tall_tales 60
 run torches 30
 
 together born 58
@@ -58,12 +59,14 @@ together shun 78
 together snow 33
 together strays 35
 together sunfire 45
+together upper 40
 together tibb 24
 together torches 30
 together wisp 29
 
 meant walls 1 is given a broken script, to see that it is noticed
 
+leave pockets only for tools/penobay/upper_wild.py, before a build
 leave *_views pictures to look at, and they need a screen
 leave *_peers the two players of tools/*.sh
 leave angle_study pictures to look at

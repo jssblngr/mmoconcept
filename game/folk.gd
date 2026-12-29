@@ -282,9 +282,11 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 			if life.seated<=0:
 				person["seated"] = false
 		var due := entry(life,hour)
+		if person.naps:
+			person["seated"] = asleep(person,hour) and not person.walking and life.path.is_empty() and life.spot in life.hours[due].spots
 		if held.has(life.id):
 			person.walking = false
-			if not person.sits:
+			if not person.sits and not person.seated:
 				person.heading = person.place.direction_to(held[life.id])
 			life.pause = 1.5
 			life.quiet = maxf(life.quiet,20.0)
@@ -316,6 +318,11 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 	if greeting>0:
 		greet(dt,people,held)
 	converse(dt,hour,people,held)
+
+# naps (residents.json): from one hour to another, over midnight as well.
+static func asleep(person: Dictionary,hour: float) -> bool:
+	var n: Array = person.naps
+	return n.size()==2 and (n[1]-n[0]>=24 or fposmod(hour-n[0],24.0)<fposmod(n[1]-n[0],24.0))
 
 # Those whom nobody sees begin the next part of their day.
 func turn_pages(hour: float,people: Array) -> bool:

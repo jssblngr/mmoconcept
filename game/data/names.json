@@ -33,7 +33,18 @@
 		"longreach": "Longreach",
 		"talon": "Talon Bend",
 		"keg": "Keg Lake",
-		"lighthouse": "the Lighthouse"
+		"lighthouse": "the Lighthouse",
+		"crosswind": "Crosswind",
+		"mudpool": "Mudpool",
+		"sinners_refuge": "Sinners Refuge",
+		"long_carry": "the Long Carry",
+		"notch": "the Notch",
+		"bald_downs": "the Bald Downs",
+		"lodge_flats": "Lodge Flats",
+		"jam": "the Jam",
+		"kettles": "the Kettles",
+		"dark_shore": "the Dark Shore",
+		"pardon": "Pardon"
 	},
 	"regions": {
 		"square": "on {brassring}, by {font} of {pebblewick}",
@@ -83,7 +94,21 @@
 		"north_wood": "in the Northern Forest",
 		"talon_bend": "by {talon}",
 		"keg_lake": "by {keg}",
-		"blackspruce": "deep in the Blackspruce"
+		"blackspruce": "deep in the Blackspruce",
+		"notch": "at {notch}, where {long_carry} begins",
+		"long_carry": "on {long_carry}",
+		"crosswind": "by {crosswind}",
+		"bald_downs": "on {bald_downs}",
+		"lodge_flats": "on {lodge_flats}",
+		"jam": "on {jam}",
+		"mudpool": "by {mudpool}",
+		"sinners_refuge": "in {sinners_refuge}",
+		"kettles": "at {kettles}, behind {sinners_refuge}",
+		"hemlocks": "among the hemlocks",
+		"longreach": "by {longreach}",
+		"pardon_shore": "on the far side of {longreach}",
+		"dark_shore": "on {dark_shore}",
+		"keg_far_shore": "on {dark_shore}, across {keg}"
 	},
 	"peoples": {
 		"human_m": "human man",
@@ -171,6 +196,11 @@
 		"white_hare": "white hare", "blue_crab": "blue crab", "white_stoat": "white stoat", "moss_bristleback": "moss bristleback", "rust_bristleback": "rust bristleback",
 		"white_strider": "white strider", "ash_hound": "ash hound", "black_fox": "black fox", "red_boar": "red boar", "white_wolf": "white wolf",
 		"red_toad": "red toad", "wood_lynx": "wood lynx", "shade_lynx": "shade lynx", "gulon": "gulon", "hoary_gulon": "hoary gulon",
-		"dor_beetle": "dor beetle", "horned_beetle": "horned beetle", "rust_beetle": "rust beetle", "midnight_beetle": "midnight beetle", "pond_newt": "pond newt", "spotted_newt": "spotted newt", "red_newt": "red newt"
+		"dor_beetle": "dor beetle", "horned_beetle": "horned beetle", "rust_beetle": "rust beetle", "midnight_beetle": "midnight beetle", "pond_newt": "pond newt", "spotted_newt": "spotted newt", "red_newt": "red newt",
+		"caribou": "caribou", "caribou_bull": "caribou bull", "loon": "loon", "beaver": "beaver", "otter": "otter", "camp_jay": "camp jay",
+		"slantback": "slantback", "old_slantback": "old slantback",
+		"candle_moth": "candle moth",
+		"sorry": "sorry",
+		"bailiff": "Bailiff"
 	}
 }

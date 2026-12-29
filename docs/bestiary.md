@@ -367,6 +367,39 @@ Old Marrow is one bear with one den. It appears only there.
 
 Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py), and for the 1,908 dens of 0.77 in [prowl.py](../tools/penobay/prowl.py).
 
+## The Upper Lakes
+
+The real animals of the [Upper Lakes](upper-lakes.md#what-lives-up-here). Models by [lakes.py](../tools/fauna/lakes.py), habits in [lake_life.gd](../game/lake_life.gd). Nothing bought or downloaded.
+
+![The herd going by, and drinking; otters, a loon, a beaver at dusk, and a camp jay](art/upper/lake-animals.jpg)
+
+*By Talon Bend, where they were tried out. [lake_views.gd](../game/tests/lake_views.gd) takes more.*
+
+**What players are meant to work out.**
+
+- *trek* (caribou): the whole herd has a place to be at every hour, whether or not anybody is there. It grazes round the hills, sets out in the afternoon, walks down to the lake in a long file, drinks, and walks back. At night it lies down. Stand still by the way and they part round you, close enough to touch. Run at them and those nearest start aside. Strike one and they all run. A cow never hurts anybody. A bull does when he has been struck, or when somebody keeps walking after him, right at his side, for two and a half seconds. Then he charges once, and leaves. Bulls are larger and darker, and let people come nearer.
+- *diver* (loon): sits out on the water where nobody walks. It goes under at 17 m from a runner and at 8 from somebody who stands still, and comes up five to twenty metres further on. Now and then it goes under for a fish. **At night it calls, and another answers** from the next water, five to ten seconds later. Three or four times in ten the first has something to add. It comes to one exchange in two minutes or so, from dark to dawn. It carries 900 m. A frozen lake has no loons: they are at sea.
+- *builder* (beaver): asleep in its lodge from seven to eighteen o'clock. From dusk to dawn it swims, comes ashore to gnaw for ten seconds or so, and swims again. At 11 m from a runner, or 5 from somebody quiet, it lifts its tail, slaps the water once and is gone for twenty seconds. If it is ashore it runs for the water first. Within 60 m everything that was at its ease looks round, deer, birds, moose and all.
+- *romp* (otters): in the water, out of it, over each other. Stand still within 24 m for three seconds or a little more and they come, sit up in a half ring two or three metres off, and look. A quarter of a minute later they have seen enough, and want nothing to do with you for half a minute. Run at them and they are under.
+- *guest* (camp jay): keeps to the trees, about 20 m from its fire. Rest for four seconds within 9 m of the fire and it flies down, hops nearer, and stays while you do. It flits off a little way when somebody runs past. **What you do to one, happens to you.** Its three hits are your whole Health: one hit takes a third of it, and whoever kills one goes down with it. It can't happen by accident. Walking into one does nothing until one has pressed after it for seven tenths of a second. An arrow is always meant.
+
+| Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **caribou** | trek | 5 | 0 | 20 | 2 | venison 45% |
+| caribou bull | trek | 10 | 15 | 62 | 7.5 | venison 50%, antler 35% |
+| **loon** | diver | 2 | 0 | 8 | 0.5 | feather 30% |
+| **beaver** | builder | 4 | 0 | 14 | 1.5 | none |
+| **otter** | romp | 4 | 0 | 14 | 1.5 | none |
+| **camp jay** | guest | 3 | its own | 1 | 0 | none |
+
+**Where the herd goes** stands in [herds.json](../game/data/herds.json), in metres and hours. A den holds twelve at most, so a herd of 45 is four dens, all with their markers near the way. They find their herd by themselves.
+
+**The markers of loons, beavers and otters stand on dry land at the shore.** They find the water by themselves, up to 60 m off. A jay's marker stands by the fire.
+
+**Their voices** are made by [lake_sounds.py](../tools/lake_sounds.py), with no recording behind them. Who calls and when follows from the hour alone, so the server says nothing about it and everybody hears the same. From more than 170 m off one hears more of the lake than of the bird.
+
+**Not made:** the jay takes no food out of a pack. That would touch what is saved, and a fair way to get it back.
+
 ## Where they lived in 0.39
 
 *The rest of this section describes the map before the Penobay Reach. It is kept for the numbers.*
@@ -389,3 +422,86 @@ Which kinds share a country, and how they thicken with the walk from the nearest
 **Too dangerous alone.** Since 0.48 danger rises more steeply with distance. A new traveller who walks into the Holt hounds falls within seconds. What a party needs for each den is in [economy](economy.md#country-opens-slowly). An evenly trained Fighter of 1,000 ranks never beat the elder mossback alone in the tests; two Fighters and a Healer of 700 each did every time.
 
 The lagoon (tile 2_15) is empty, kept for the first shared encounter.
+
+## From the loggers' tales
+
+**Spoilers.** What they tell in Cedarhearth about the [upper lakes](upper-lakes.md), and it's all true. Built in [tall_tales.gd](../game/tall_tales.gd), modelled by [tales.py](../tools/fauna/tales.py). The idea comes from the lumberjacks' own tales. The animals, names and rules are ours.
+
+![The slantback on its back, the Bailiff on his road, candle moths at a torch, and a sorry sitting behind somebody](art/upper/tall-tales.jpg)
+
+*At play zoom and nearer, on land that was there already.*
+
+| Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **slantback** | hillwalker | 30 | 44 | 190 | 15 | venison 50% |
+| old slantback | hillwalker | 42 | 50 | 260 | 22 | venison 50% |
+| **candle moth** | torchmoth | 1 | 0 | 0 | 0 | none |
+| **sorry** | ashamed | – | 0 | 0 | 0 | none |
+| **the Bailiff** | bailiff | 130 | 58 | 430 | 25 | venison and a shed antler, always. Now and then a red undersuit |
+
+### The slantback
+
+- **What one sees.** A shaggy goat as heavy as a bear, going round its hill, always with the hill on its left. The legs on that side are short. On its own slope it stands upright. On flatter ground it leans.
+- **In front of it, or above it,** it lowers its horns, and then it charges as a brown bear does. It never bluffs.
+- **It minds nobody behind it or below.** It can turn some 45° downhill and no more.
+- **Struck from there, it tries all the same,** if somebody stands within 4 metres. It leans over for a second and a half. Whoever steps back in that time spoils it. Whoever stays sees it go over.
+- **It lies there for five and a half seconds.** Nothing glances off, and each blow does 1.4 times as much.
+- **Then it's wiser for ten seconds.** It runs all the way round the hill to have you in front of it again.
+
+*Measured with bots on a round hill, eight fights each. "Nerve" steps out of the charge on the downhill side a third of a second after it begins, and runs in. "Two" has one in front and one below.*
+
+| Ranks | How | Won | Seconds | Times over | Health lost, each |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 300 | walks at it and hits | 0 of 8 | 14 | 0 | all |
+| 300 | alone, with nerve | 8 of 8 | 39 | 3 | 26 |
+| 300 | two | 8 of 8 | 24 | 2 | 0 |
+| 700 | walks at it and hits | 7 of 8 | 17 | 0 | 235 |
+| 300 | *the old one,* alone, with nerve | 8 of 8 | 67 | 4 | 30 |
+
+A bot never loses its head. A person will take more.
+
+### The candle moth
+
+- **By day** it sleeps flat on a trunk, a little above a head, and looks like what grows there.
+- **By night** it flutters about that trunk until it sees a torch: from 26 metres when the torch is fresh, and less as it burns down.
+- **It settles about whoever holds it,** mostly at their back, out of the way of a sword, and drinks. The torch burns down by three quarters as fast again for each one there, up to four. So with four or more it goes four times as fast, and a night's torch is gone in nine minutes. *Measured on the server: 153 seconds of torch in 40 seconds, with six there.*
+- **What's left of a torch is one number, on the server.** How far it shines, how far the things in the Blackspruce keep off and how soon it gutters all follow from it.
+- **Its wings shine** with what it has drunk. That's the only thing that shows. The log says once that something pale has settled there.
+- **To be rid of them,** put the torch out, or walk on. They fly at 2.7 metres a second and go no further than 48 metres from their trunk. Embers, the Moon's light and lamps are nothing to them.
+- **They hurt nobody,** and one blow of anybody's is enough. There is another after 40 seconds. It teaches nothing and leaves nothing.
+
+### The sorry
+
+One says "a sorry", and "two sorries". **No line in the game explains it, and nobody is ever funny about it.** Please keep it so.
+
+- **What one hears.** By night, among hemlocks and spruces, somebody weeping who would rather not be heard: four small breaths, each fainter, then a sniff, then a while of nothing. Every one has a voice of its own. Its shoulders go up and down in time with it. [weeping_sounds.py](../tools/weeping_sounds.py) makes it.
+- **What one finds.** Something knee-high in a skin two sizes too large, with warts, sitting with its face in its paws. Its eyes are good.
+- **Come at it and it goes to pieces.** It can bear to be listened to from a little way off. Looked at from within 6.5 metres it bears two and a half seconds, and within 3.4 metres half a second. Then there's a puddle, and silence, and it isn't back until another night. The puddle dries.
+- **Turn your back, stand still and leave it be.** Everybody within 14 metres has to. After eight seconds it gets up and comes, a few steps at a time, stopping to see whether it's still all right. It sits down behind whoever is nearest, looks where they look, and stops weeping.
+- **Whoever peeks as it comes** makes it stand where it is. Near enough, that's the end of it.
+- **When it has sat there for 25 seconds** it can bear a glance: three seconds, before it's too much. It hides its face.
+- **Walk off, and that's all right.** It sits a while longer, goes home, and doesn't weep again that night.
+- **It can't be struck,** by blade or arrow. It teaches nothing and leaves nothing. What there is to have is that it stops.
+- **By day** there's nothing there.
+
+### The Bailiff
+
+- **What one sees.** The front of a bear, the back of a moose, and moose antlers hung with other people's washing. There is one.
+- **He walks one road, up and back, all day,** at 1.7 metres a second, and stands 45 seconds at each end. He does it whether anybody is there or not. By night he stays at the end he has come to. The road is a list of points in [named.json](../game/data/named.json).
+- **He leaves alone whoever stands aside.** Whoever is less than 9 metres ahead and 2.6 to the side is in his way. He stops and lowers his head. After three and a half seconds he comes through.
+- **Struck, he fights as Old Marrow does.** He charges in a straight line, and is dazed when he misses.
+- **When he loses 7 hits within 6 seconds, the undersuit falls off,** and he stops to pick it up. That takes 4 seconds. He bites nobody, nothing glances off him, and each blow does 1.25 times as much. It can't happen again for 14 seconds after that. So it pays to strike together.
+- **The red undersuit** comes as Old Marrow's claw does: one time in twenty at first, and likelier each time he leaves nothing. It's a shirt to be seen in and does nothing else. He is back after 40 minutes.
+- **No tracks yet.** The game has nothing that leaves prints on bare ground.
+
+*Measured on the server with the [balance suite](../game/tests/balance.gd)'s bots, six fights each.*
+
+| Company | Won | Seconds | Falls |
+| --- | ---: | ---: | ---: |
+| two Fighters and a Healer, 500 ranks | 0 of 6 | 51 | 3.7 |
+| three and one, 500 | 5 of 6 | 98 | 1.8 |
+| three and two, 500 | 6 of 6 | 45 | 1.0 |
+| two and one, 900 | 6 of 6 | 53 | 0.5 |
+| *Old Marrow,* three and one, 500 | 0 of 6 | 66 | 4.0 |
+
+Without the washing, three and one of 500 lost all eight fights. So he is easier than Old Marrow for those who strike together, and about as hard for those who don't.

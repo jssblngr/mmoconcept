@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/refuge.gd" id="1_refuge"]
+
+[node name="RefugeGate" type="Node3D"]
+script = ExtResource("1_refuge")
+kind = "gate_of"
+
+[node name="Timber" type="MeshInstance3D" parent="."]
+
+[node name="_Words" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.805, 0.08)
+pixel_size = 0.0078
+shaded = true
+alpha_cut = 1
+modulate = Color(0.17, 0.1, 0.055, 1)
+text = "SINNERS REFUGE"
+font_size = 48
+outline_size = 0

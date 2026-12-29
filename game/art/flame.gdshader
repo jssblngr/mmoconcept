@@ -111,6 +111,8 @@ void fragment() {
 		// Lit from below while it is near the flames.
 		vec3 grey = mix(vec3(.30, .29, .28), vec3(.055, .06, .08), dark);
 		if (kind > 3.) grey = mix(vec3(.52, .52, .52), vec3(.085, .10, .16), dark);
+		// Steam, off hot water (world/pieces/refuge.gd): white, and grey at night.
+		if (kind > 3.) grey = mix(grey, mix(vec3(.80, .83, .84), vec3(.23, .26, .33), dark), gold);
 		// A torch going out has nobody else to show its smoke.
 		grey = mix(grey, vec3(.30, .29, .29), low * .8);
 		vec3 lit = kind > 3. ? grey : grey + ink(vec3(.75, .36, .14)) * dark * .6;

@@ -39,7 +39,7 @@ static func listed() -> Array:
 		for id in k.works:
 			var place: Dictionary = k.works[id]
 			out.append({"id":id,"kind":kind,"at":place.at,"stand":place.stand,"reach":k.reach,"leash":k.leash,"sight":k.sight,
-				"tuning":k.tuning.merged(place.tuning,true),"script":k.get("script","res://making/"+kind)})
+				"tuning":Content.tuned(k,place),"script":k.get("script","res://making/"+kind)})
 	out.sort_custom(func(a,b): return a.id<b.id)
 	return out
 

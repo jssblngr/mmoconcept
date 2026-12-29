@@ -208,6 +208,30 @@
 							{"kind": "eel", "n": 2, "hours": [[20, 5]], "roam": 1.2, "homes": [[2020, 3759], [2021.5, 3773]]}
 						]
 					}
+				},
+				"longreach": {
+					"about": "SPOILERS. The beach at the Last Bench (docs/upper-lakes.md). The fish of the lakes go by the names the game already has for how a fish behaves, so that nothing about them has to be sent: a salmon is a trout here, a cusk an eel, a togue a pollock and Old Interest is Old Arrears. Old Interest takes small fish off the line as the other does. A line of the best sort in the best hands there are can hold him, just.",
+					"at": [5570, 10357],
+					"stand": [5570, 10348.5],
+					"tuning": {
+						"open": [0, 1],
+						"banks": [[[5538, 10353.5], [5548, 10350], [5570, 10349], [5582, 10349.5], [5592, 10351], [5602, 10353]]],
+						"decks": [],
+						"snags": [],
+						"lair": 11,
+						"stock": [
+							{"kind": "trout", "n": 4, "always": 2, "hours": [[4.5, 9.5], [17, 22]], "roam": 2.0, "pace": 0.6, "path": [[5550, 10357.5], [5560, 10356], [5572, 10355.5], [5584, 10356], [5592, 10358]]},
+							{"kind": "eel", "n": 3, "hours": [[20, 6]], "roam": 1.4, "homes": [[5557, 10355.5], [5575, 10354.5], [5587, 10356]]},
+							{"kind": "pollock", "n": 2, "always": 1, "hours": [[3, 10]], "roam": 2.2, "homes": [[5566, 10361], [5580, 10361.5]]},
+							{"kind": "old", "n": 1, "hours": [[16.5, 9]], "roam": 2.5, "homes": [[5571, 10362]]}
+						],
+						"kinds": {
+							"trout": {"title": "landlocked salmon", "item": "landlocked_salmon", "pounds": [1.4, 5.5], "next": "There’s salmon in the lakes, they say. Silver, and in a temper.", "ready": "You feel ready for a landlocked salmon.", "level": 36, "pulls": 6, "window": 1.25, "misses": 3, "senses": 5.0, "comes": 2.2, "idles": 0.5, "shows": [4, 8], "hides": [2, 4], "rises": true},
+							"eel": {"title": "cusk", "item": "cusk", "pounds": [1.5, 6.0], "next": "There’s a thing called a cusk in the lakes. Nobody’s ever pleased to see one.", "ready": "You feel ready for a cusk.", "level": 28, "pulls": 5, "window": 1.8, "misses": 3, "senses": 6.0, "comes": 1.1, "idles": 0.2, "shows": [2, 4], "hides": [4, 8], "rises": false},
+							"pollock": {"title": "togue", "item": "togue", "pounds": [5.0, 19.0], "next": "Togue lie deep up there. They’re older than the boats.", "ready": "You feel ready for a togue.", "level": 58, "pulls": 9, "window": 1.4, "misses": 3, "senses": 6.0, "comes": 1.6, "idles": 0.25, "shows": [2, 4], "hides": [5, 10], "rises": false},
+							"old": {"title": "Old Interest", "item": "", "pounds": [61, 88], "next": "Everybody’s had Old Interest on the line. Ask them how big. It was less, last year.", "ready": "You feel ready for Old Interest. So does everybody, once.", "level": 100, "pulls": 15, "window": 0.95, "misses": 1, "senses": 0, "comes": 1.5, "idles": 0.3, "shows": [5, 9], "hides": [9, 18], "rises": true, "quiet": true, "goes": "You let go. It was never the sort of thing one keeps.", "lands": "It has other people’s hooks all down one side, like medals. It has got bigger while you were looking."}
+						}
+					}
 				}
 			}
 		},

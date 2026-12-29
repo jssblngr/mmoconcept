@@ -2,7 +2,7 @@
 	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number. kill_lines: what the log says when a creature falls: defeat while it still teaches, little when it barely does, slaughter when it teaches nothing; {name} is its name.",
 	"settings": {
 		"habit": "How it behaves: one of the habits below. A new habit needs a programmer.",
-		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant or wisp. A new shape needs a programmer.",
+		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp, slantback, candle_moth, sorry or bailiff. A new shape needs a programmer.",
 		"health": "How many hits it takes (a whole number).",
 		"radius": "Its body, for spacing from other creatures.",
 		"hold_off": "How close a traveller can come to its centre. Swings reach a little beyond this, and so do its bites.",
@@ -302,6 +302,131 @@
 				"elusive": "The best chance anybody has of hitting it with a swing or an arrow, from 0 to 1. Most have far less: it grows with a traveller's hand (teachers.json, landing).",
 				"hums": "Which part of them hum, low, for whoever is near, from 0 to 1.",
 				"drifts": "While nobody follows it, it goes slowly along for so many metres, goes out, and begins again. 0: it keeps to its place."
+			}
+		},
+		"trek": {
+			"about": "A great herd that is always going somewhere, by a way written down in herds.json: round the hills, down to the water once a day and back again. Several dens may be one herd. They part round somebody who stands still, start aside from a runner, and all run when one is struck. One that can hurt you turns when it can't get away.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before they start aside.",
+				"flee_speed": "How fast they run.",
+				"flee_distance": "How far they run when one of them is struck.",
+				"patrol_speed": "How fast they walk while they graze. On the way they keep the herd's own pace.",
+				"damage": "Health one blow takes from a traveller who is not guarding (0: it never hurts anybody).",
+				"guard_reduction": "How much a traveller's full Balance takes off each blow.",
+				"bite_interval": "Seconds between blows.",
+				"wake_delay": "Seconds between lowering its head and coming."
+			}
+		},
+		"diver": {
+			"about": "Sits on open water where nobody walks. Goes under when somebody comes near, and comes up somewhere else. Calls at night, and another answers. Its marker stands on the shore: it finds the water by itself.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before it dives.",
+				"hide_for": "About how many seconds it stays under.",
+				"patrol_speed": "How fast it swims about.",
+				"patrol_reach": "How far from its own water it goes."
+			}
+		},
+		"builder": {
+			"about": "Busy by the water from dusk to dawn, ashore and afloat, and asleep in its lodge by day. When somebody comes near it slaps the water with its tail and is gone, and every animal along that shore looks up.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before it slaps and is gone.",
+				"flee_speed": "How fast it makes for the water.",
+				"hide_for": "About how many seconds it stays under.",
+				"patrol_speed": "How fast it goes about its work.",
+				"patrol_reach": "How far along the shore it works."
+			}
+		},
+		"romp": {
+			"about": "A few together, never still, in the water and out of it. They come and look at somebody who stands still for a while, and are off again. Run at them and they are gone under.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before they make for the water.",
+				"flee_speed": "How fast they run and swim when they mean it.",
+				"hide_for": "About how many seconds they stay under.",
+				"patrol_speed": "How fast they play.",
+				"patrol_reach": "How far from their den they go."
+			}
+		},
+		"guest": {
+			"about": "Keeps to the trees about its marker, which stands by a fire. When somebody rests there it flies down and keeps them company, very near. What anybody does to it happens to them as well.",
+			"settings": {
+				"watch_radius": "How near somebody has to be for it to take any notice. It comes when they rest within 9 m of its marker.",
+				"flee_radius": "How close a running traveller comes before it is off.",
+				"flee_speed": "How fast it flies.",
+				"patrol_speed": "How fast it hops.",
+				"patrol_reach": "How far off the trees are that it comes from."
+			}
+		},
+		"hillwalker": {
+			"about": "Goes round and round its hill, always the same way, with the hill on its left. Whoever is ahead of it or above it is warned and then charged. It cannot turn to anybody behind it or below: it goes all the way round the hill instead. But when they stand right there it tries, totters and falls over, and lies open for a while. Once up again it is wiser for a few moments.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"warn_radius": "How close before it lowers its horns.",
+				"aggro_radius": "How close before it attacks without another word.",
+				"warn_for": "How long it warns before it means it.",
+				"charge_speed": "How fast it charges, in a straight line.",
+				"charge_reach": "How far a charge carries it.",
+				"daze": "How long it stands blowing after a charge.",
+				"tempts": "How close somebody behind it or below has to be for it to try and turn.",
+				"totters": "How long it leans before it falls. Whoever goes away in that time spoils it.",
+				"lies_for": "How long it lies there.",
+				"opens": "How much more a blow does while it lies there, 1 being the usual.",
+				"wise_for": "How long it knows better once it is up again.",
+				"round": "How far from the top of its hill it walks. The den marker is the top.",
+				"give_up_distance": "It gives up once its quarry is this far away.",
+				"leash": "It gives up once its quarry is this far from its home.",
+				"patrol_speed": "How fast it goes round.",
+				"damage": "Health one blow of its horns takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each blow.",
+				"bite_interval": "Seconds between blows.",
+				"wake_delay": "Seconds between turning on a traveller and the charge."
+			}
+		},
+		"torchmoth": {
+			"about": "Asleep by day, flat on the nearest trunk. By night it flutters about until somebody lights a torch near enough, and then it comes, settles about them and drinks the light: the torch burns down faster for each one there, up to four. It hurts nobody. It gives up when the torch is out, or further off than it can see, or too far from its trunk.",
+			"settings": {
+				"watch_radius": "How far off it sees a fresh torch. Less as it burns down (torch.gd).",
+				"settles": "How far from whoever holds the torch it settles.",
+				"drinks": "How much faster a torch burns down for each one that drinks from it: 0.75 is three quarters of the usual again.",
+				"leash": "It goes no further than this from its trunk.",
+				"patrol_speed": "How fast it flies. A traveller runs at 6.5."
+			}
+		},
+		"ashamed": {
+			"about": "Weeps by night where it lives, and is nowhere by day. Whoever comes at it and looks makes it go to pieces, and it is not back until another night. When everybody near has turned their back and stands still for a while, it comes and sits down behind one of them, and doesn't weep again that night. Nothing can strike it, and it teaches and leaves nothing.",
+			"settings": {
+				"watch_radius": "How close a traveller comes before it takes any notice.",
+				"minds": "Everybody this near has to look away and stand still.",
+				"bears": "Within this distance it can't bear to be looked at.",
+				"waits": "How long they have to stand like that before it comes.",
+				"settles": "How far behind somebody it sits down.",
+				"patrol_speed": "How fast it comes."
+			}
+		},
+		"bailiff": {
+			"about": "Walks one long road, up and back, all day, and stands a while at each end (named.json, road). By night it stays at the end it comes to. It minds nobody who stands aside. Whoever stands in its way is warned, and then charged. Struck, it fights as a bear does. When enough blows land in a short time some of its washing comes off, and it stops to pick it up, and nothing glances off it then.",
+			"settings": {
+				"warn_radius": "How far ahead it minds somebody in its way.",
+				"aside": "How far to the side of its way is out of it.",
+				"warn_for": "How long it warns before it means it.",
+				"charge_speed": "How fast it charges, in a straight line.",
+				"charge_reach": "How far a charge carries it.",
+				"daze": "How long it stands dazed after a charge that hit nothing.",
+				"sheds": "How many hits have to land for something to come off.",
+				"within": "In how many seconds they have to.",
+				"picks_for": "How long it takes to pick it up.",
+				"opens": "How much more a blow does in that time, 1 being the usual.",
+				"again": "How many seconds until something can come off again.",
+				"give_up_distance": "It gives up once its quarry is this far away.",
+				"leash": "It gives up once its quarry is this far from where it left its road.",
+				"patrol_speed": "How fast it walks.",
+				"damage": "Health one bite takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between turning on a traveller and the first bite."
 			}
 		}
 	},
@@ -1693,6 +1818,247 @@
 			"wake_delay": 0.4,
 			"variants": {
 				"grafted": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"caribou": {
+			"habit": "trek",
+			"shape": "caribou",
+			"health": 5,
+			"radius": 0.5,
+			"hold_off": 1.2,
+			"respawn": 600.0,
+			"spread": 6.0,
+			"range": 0,
+			"xp": 20,
+			"lesson": 2.0,
+			"drops": {"venison": 0.45},
+			"return_speed": 1.6,
+			"watch_radius": 16.0,
+			"flee_radius": 5.5,
+			"flee_speed": 8.4,
+			"flee_distance": 46.0,
+			"patrol_speed": 0.9,
+			"damage": 0.0,
+			"guard_reduction": 0.0,
+			"bite_interval": 1.5,
+			"wake_delay": 0.6,
+			"variants": {
+				"caribou": {"weight": 5.0, "tint": "ffffff", "scale": 1.0},
+				"caribou_bull": {"weight": 1.0, "tint": "ffffff", "scale": 1.17, "flee_radius": 3.6, "health": 10, "xp": 62, "lesson": 7.5, "damage": 15.0, "guard_reduction": 6.0, "drops": {"venison": 0.5, "antler": 0.35}}
+			}
+		},
+		"loon": {
+			"habit": "diver",
+			"shape": "loon",
+			"health": 2,
+			"radius": 0.3,
+			"hold_off": 0.7,
+			"respawn": 600.0,
+			"spread": 3.0,
+			"range": 0,
+			"xp": 8,
+			"lesson": 0.5,
+			"drops": {"feather": 0.3},
+			"return_speed": 0.8,
+			"watch_radius": 30.0,
+			"flee_radius": 17.0,
+			"hide_for": 11.0,
+			"patrol_speed": 0.45,
+			"patrol_reach": 26.0,
+			"variants": {
+				"loon": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"beaver": {
+			"habit": "builder",
+			"shape": "beaver",
+			"underfoot": true,
+			"nocturnal": true,
+			"health": 4,
+			"radius": 0.35,
+			"hold_off": 0.8,
+			"respawn": 420.0,
+			"spread": 3.0,
+			"range": 0,
+			"xp": 14,
+			"lesson": 1.5,
+			"drops": {},
+			"return_speed": 1.2,
+			"watch_radius": 20.0,
+			"flee_radius": 11.0,
+			"flee_speed": 3.6,
+			"hide_for": 22.0,
+			"patrol_speed": 0.8,
+			"patrol_reach": 16.0,
+			"variants": {
+				"beaver": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"otter": {
+			"habit": "romp",
+			"shape": "otter",
+			"underfoot": true,
+			"health": 4,
+			"radius": 0.28,
+			"hold_off": 0.7,
+			"respawn": 420.0,
+			"spread": 3.0,
+			"range": 0,
+			"xp": 14,
+			"lesson": 1.5,
+			"drops": {},
+			"return_speed": 2.4,
+			"watch_radius": 24.0,
+			"flee_radius": 6.5,
+			"flee_speed": 6.8,
+			"hide_for": 6.0,
+			"patrol_speed": 2.7,
+			"patrol_reach": 18.0,
+			"variants": {
+				"otter": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"camp_jay": {
+			"habit": "guest",
+			"shape": "camp_jay",
+			"underfoot": true,
+			"health": 3,
+			"radius": 0.12,
+			"hold_off": 0.4,
+			"respawn": 600.0,
+			"spread": 4.0,
+			"range": 0,
+			"xp": 1,
+			"lesson": 0.0,
+			"drops": {},
+			"return_speed": 1.0,
+			"watch_radius": 32.0,
+			"flee_radius": 3.2,
+			"flee_speed": 7.0,
+			"patrol_speed": 1.1,
+			"patrol_reach": 20.0,
+			"variants": {
+				"camp_jay": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"slantback": {
+			"habit": "hillwalker",
+			"shape": "slantback",
+			"health": 30,
+			"radius": 0.8,
+			"hold_off": 1.6,
+			"respawn": 420.0,
+			"spread": 0.0,
+			"range": 0,
+			"xp": 190,
+			"lesson": 15.0,
+			"drops": {"venison": 0.5},
+			"return_speed": 1.4,
+			"watch_radius": 24.0,
+			"warn_radius": 12.0,
+			"aggro_radius": 7.0,
+			"warn_for": 2.4,
+			"charge_speed": 8.4,
+			"charge_reach": 15.0,
+			"daze": 1.2,
+			"tempts": 4.2,
+			"totters": 1.5,
+			"lies_for": 5.5,
+			"opens": 1.4,
+			"wise_for": 10.0,
+			"round": 16.0,
+			"give_up_distance": 38.0,
+			"leash": 60.0,
+			"patrol_speed": 1.3,
+			"damage": 44.0,
+			"guard_reduction": 13.0,
+			"bite_interval": 1.8,
+			"wake_delay": 0.7,
+			"variants": {
+				"slantback": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"old_slantback": {"weight": 1.0, "tint": "b9b2a4", "scale": 1.16, "health": 42, "xp": 260, "lesson": 22.0, "damage": 50.0, "guard_reduction": 14.0, "totters": 2.1, "lies_for": 5.0, "wise_for": 12.0}
+			}
+		},
+		"candle_moth": {
+			"habit": "torchmoth",
+			"shape": "candle_moth",
+			"underfoot": true,
+			"health": 1,
+			"radius": 0.12,
+			"hold_off": 0.3,
+			"respawn": 40.0,
+			"spread": 6.0,
+			"range": 0,
+			"xp": 0,
+			"lesson": 0.0,
+			"drops": {},
+			"return_speed": 2.4,
+			"watch_radius": 26.0,
+			"settles": 0.85,
+			"drinks": 0.75,
+			"leash": 48.0,
+			"patrol_speed": 2.7,
+			"variants": {
+				"candle_moth": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"sorry": {
+			"habit": "ashamed",
+			"shape": "sorry",
+			"underfoot": true,
+			"health": 1,
+			"radius": 0.2,
+			"hold_off": 0.3,
+			"respawn": 600.0,
+			"spread": 2.0,
+			"range": 0,
+			"xp": 0,
+			"lesson": 0.0,
+			"drops": {},
+			"return_speed": 0.9,
+			"watch_radius": 28.0,
+			"minds": 14.0,
+			"bears": 6.5,
+			"waits": 8.0,
+			"settles": 1.35,
+			"patrol_speed": 0.8,
+			"variants": {
+				"sorry": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"bailiff": {
+			"habit": "bailiff",
+			"shape": "bailiff",
+			"health": 130,
+			"radius": 1.05,
+			"hold_off": 2.1,
+			"respawn": 2400.0,
+			"spread": 0.0,
+			"range": 0,
+			"xp": 430,
+			"lesson": 25.0,
+			"drops": {"venison": 1.0, "antler": 1.0},
+			"return_speed": 3.0,
+			"warn_radius": 9.0,
+			"aside": 2.6,
+			"warn_for": 3.5,
+			"charge_speed": 8.6,
+			"charge_reach": 16.0,
+			"daze": 1.5,
+			"sheds": 7.0,
+			"within": 6.0,
+			"picks_for": 4.0,
+			"opens": 1.25,
+			"again": 14.0,
+			"give_up_distance": 40.0,
+			"leash": 70.0,
+			"patrol_speed": 1.7,
+			"damage": 58.0,
+			"guard_reduction": 15.0,
+			"bite_interval": 1.8,
+			"wake_delay": 0.7,
+			"variants": {
+				"bailiff": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
 			}
 		}
 	}

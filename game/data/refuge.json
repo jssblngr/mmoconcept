@@ -1,0 +1,56 @@
+{
+	"about": "Sinners Refuge (docs/upper-lakes.md), refuge.gd. keeper has the Slate. ask and change are how a traveller brings it up, asks is what she says then, and deeds what one may have done: did is what the traveller says, says her answer, called what people there call them afterwards. Saves remember a deed by its id, so never rename one. hails: how each of them greets whoever is on the Slate, now and then ({called}); share is how often, 0 to 1. buyer pays what Nib pays, and says these. errand: two people who don't speak, and what a traveller carries between them: say is what the traveller says, to whom, and answer what comes back. begin is what the first of them wants. bailiff: he has been on one day in so many, and then there is nothing on the lines.",
+	"keeper": "una",
+	"ask": "I did something.",
+	"change": "It wasn’t that. It was something else.",
+	"asks": "What did you do? Take your time. It’s only chalk.",
+	"asks_again": "It often is. What did you do?",
+	"deeds": {
+		"goose": {"did": "I let the goose out.", "says": "On purpose? No, don’t say. “Goose. Out.” There. Did it look happy, at least?", "called": "the one with the goose"},
+		"read": {"did": "I said I’d read it.", "says": "And they asked you which bit you liked. Oh, love. “Said they’d read it.” There’s four of you on that side.", "called": "the one who said they’d read it"},
+		"jar": {"did": "I put the jar back empty.", "says": "With the lid on? That’s the bit that gets people. “Jar. Lid.” You’ll feel better in a minute.", "called": "the one with the jar"},
+		"name": {"did": "It’s too late to ask their name now.", "says": "How long have you known them? No, that’s too long. “Name.” I’ll leave a gap, in case.", "called": "the one who can’t ask the name"},
+		"waved": {"did": "They weren’t waving at me. I waved back.", "says": "And then you scratched your head with it, as if that was the plan. “Waved.” We all saw, and we’ve all done it.", "called": "the one who waved"},
+		"pie": {"did": "I said I’d made it myself.", "says": "Was it good? Then somebody ought to know who did make it. “Pie. Somebody else’s.” There.", "called": "the one with the pie"},
+		"spoon": {"did": "I’ve still got their spoon.", "says": "Is it a nice one? It’s always a nice one. “Spoon.” Don’t send it back now. They’d only wonder.", "called": "the one with the spoon"},
+		"quiet": {"did": "I’d rather not say.", "says": "That’s a good one. That’s most of the left-hand side. I’ll put a line, and you’ll know which is yours.", "called": "the one who’d rather not say"}
+	},
+	"share": 0.34,
+	"hails": {
+		"nance": ["Oh, you’re {called}. Sit down. It’s getting cold.", "Here’s {called}. Budge up, everybody."],
+		"anders": ["You’re {called}. That’s not so bad.", "There’s a place by me. For {called}, or anybody."],
+		"bartle": ["Is that {called}? I can only see the top of you.", "Up here! No, up. Hello, it’s {called}."],
+		"una": ["There’s {called}. It’s still up there. It hasn’t rained much.", "I was just looking at yours. {called}. Nice clear hand, I’ve got."],
+		"fenn": ["Ah. You’re {called}. I’d have sold you a boat."],
+		"teague": ["You’re {called}, aren’t you? She’ll have told you that. She talks to everybody."],
+		"marl": ["Oh, you’re {called}. No, no. Come in. Buy something."],
+		"pell": ["Shh. It’s {called}.", "Are you {called}? We dreamed about that. It went differently."],
+		"osk": ["Morning. Is it? You’re {called}. Good."],
+		"lull": ["Mm. Pass… {called}. All’s well."],
+		"josune": ["I know you. You’re {called}. I only forget my own."]
+	},
+	"buyer": "marl",
+	"buys": {
+		"one": "I’ll take it. That’s {glints}, and I won’t ask.",
+		"some": "I’ll take those {count}. That’s {glints}. Half’s his, so don’t tell him.",
+		"all": "All {count}? You’ve been busy. {glints}, there.",
+		"lot": "I can only shift them {lot} at a time. Come back with a few more.",
+		"none": "You’ve sold me those. I remember, I was there."
+	},
+	"sold": "There. It was somebody’s. It’s yours now, and that’s all I know about it.",
+	"errand": {
+		"from": "teague",
+		"to": "marl",
+		"ask": "Anything you’d like passed on?",
+		"begin": "Since you’re going that way. Tell her she’s left the paddle out again. In the wet. That’s all. She’ll know which paddle.",
+		"steps": [
+			{"to": "marl", "say": "You’ve left the paddle out again.", "answer": "Tell him it was him. … No. It was me. Tell him it was him, though."},
+			{"to": "teague", "say": "She says it was you.", "answer": "It was her. I put it in the dry. I’ve been putting it in the dry for six years. You needn’t say that. Well. You could."},
+			{"to": "marl", "say": "He puts it in the dry. He always has.", "answer": "… I thought that was Fenn. Tell him there’s fish on the far side. I’m not saying I’d go. I’m saying there’s fish."},
+			{"to": "teague", "say": "There’s fish on the far side.", "answer": "Did she say it like that? Tell her I sit at the back. She’ll say I can’t steer."},
+			{"to": "marl", "say": "He sits at the back.", "answer": "He can’t steer. … Tell him all right."},
+			{"to": "teague", "say": "She says all right.", "answer": "Well. Good. It’s a bit windy, just now. I’ll wait till she’s stopped looking this way. Thank you. Don’t tell her I said that."}
+		]
+	},
+	"bailiff": 5
+}

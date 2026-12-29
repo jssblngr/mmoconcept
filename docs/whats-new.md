@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.100 · Further north · 29 December 2026
+
+![Loons, a beaver, otters, caribou and a small grey bird](art/upper/lake-animals.jpg)
+
+- **The road goes on past Cedarhearth.** It leaves the north wood by a gap in the ridge, and there is a great deal behind it: three more lakes, open hills, and people.
+- **New animals up there,** gentle and otherwise. Go and see.
+- **The loggers in Cedarhearth tell tall tales.** You may want to listen again before you set out.
+- **Bring torches,** and company if you mean to stray from the road.
+- **The canoe goes on too,** from Keg Lake as far as the lakes do. It is still for solo play, under F9.
+- **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open a traveler who carries something from up there.
+
 ## 0.99 · The way to Keg Lake · 29 December 2026
 
 ![Both banks of the way to Keg Lake, and mist on the lake by day and by night](art/canoe/keg.jpg)

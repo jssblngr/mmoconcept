@@ -692,7 +692,7 @@
 				"You’ve got moor on your boots. That’s two days’ sweeping, that is.",
 				"Hob says he’ll fix that stool. Hob has said it since the river froze.",
 				"Sit where you like. That one bites a bit.",
-				"My mother swears by Saint Tibb. I said he’s nine, Mother. She said that proves it."
+				"My mother swears by Saint Tibb. I said he’s nine, Mother. She said that proves it.", "There’s a house up on Mudpool, the Overdue, with one table for everybody. Whatever they’ve done. I’d never get them to leave."
 			],
 			"dawn": [
 				"Porridge, or yesterday’s porridge. Yesterday’s is firmer."
@@ -736,7 +736,7 @@
 			"any": [
 				"That stump there was my chair for a year. Best meetings I ever held.",
 				"Never turn your back on a log that’s thinking about it.",
-				"We lost one chain, eleven hats and nobody. I’m proudest of the nobody."
+				"We lost one chain, eleven hats and nobody. I’m proudest of the nobody.", "I’ve sent a few up to {sinners_refuge}. The ones who couldn’t look at me. They never came back, and they all wrote."
 			],
 			"dawn": [
 				"Hear the lake creak? That’s it remembering ice."
@@ -1118,7 +1118,25 @@
 			"hurt": [
 				"Off the square, please. You’ll put the others off."
 			]
-		}
+		},
+		"drury": {
+			"any": ["Not that one either.", "You’re standing on a maybe. Don’t mind it.", "I had a good feeling about one yesterday. I’ve marked it. I shan’t touch it.", "If it goes, run for whichever side you’ve got your dinner on."],
+			"dawn": ["Up early. So are they. A log doesn’t sleep. It only lies there."],
+			"dusk": ["That’s me done. It’ll still be stuck in the morning. I’ve every confidence."],
+			"night": ["Listen. They creak at night, all along. It’s the one that doesn’t that you want."],
+			"hurt": ["Sit on that one. That one’s been tested."]
+		},
+		"nance": {"any": ["Budge up, everybody. There’s always room. We only have the one table, so there has to be.", "You again! Good. That’s how it works.", "Somebody’s washed up. Nobody will say who. We’re all very worried.", "Hob, down in {cedarhearth}? Never met him. I put a bowl out for him, though, with Bartle’s."], "dawn": ["Mind the floor, it’s wet. No, that’s just Anders. He opens the door to look at it."], "day": ["It’s barley. It’s mostly barley. There was a carrot, and we took turns."], "dusk": ["Sit, sit. Everybody’s in but the fence."], "night": ["Can’t sleep? No. It’s either here or the Kettles, for that."], "hurt": ["Oh, what have you done? No, not the Slate kind. Sit. Hold this. It’s soup, you can’t hold it wrong."]},
+		"anders": {"any": ["There’s a place here.", "I’ve laid for you. I think it was for you.", "Somebody brought me a coat again. It had a fur collar. It looked well on the fence."], "dawn": ["You’re up early. It isn’t always a good idea."], "night": ["Don’t go out just to see what it is. It’ll be there in the morning. Or it won’t."], "hurt": ["Sit down with us. Stay sat."]},
+		"bartle": {"any": ["Still here! Still bringing it back.", "I can see your whole hat. Very nice. From here you’re mostly hat.", "If you’re ever down that way, tell him it’s in good condition. I’ve looked after it. I’ve hardly been off it."], "dawn": ["You should see it from up here. I’d ask you up, but there’s only the one ladder."], "day": ["Una’s chalked somebody up. I can’t read it from here. I’ve tried so hard."], "dusk": ["Supper comes up in a bucket. It’s the best thing about the place."], "night": ["All the lights are in. I count them. It’s better than sheep, they stay put."], "hurt": ["You want to lie down. I’d come and help. I’d have to use the ladder."]},
+		"una": {"any": ["Nothing to add? No. Well, it’s early.", "Somebody rubbed theirs out last night and wrote the same thing again, neater.", "You’d be surprised how many it is. Geese."], "dusk": ["I can’t see to write, so it doesn’t count till morning. Go on, quick."], "night": ["Some of them come out at night and just stand and read. It helps to know you’re in company."], "hurt": ["You’ve done something. I can see that from here. Go in to Nance."]},
+		"fenn": {"any": ["That rib’s wrong. Don’t tell me which. I know which.", "People say, make another, and there’d be one each. As if I hadn’t thought of it. They both said no.", "Birch bark remembers which way up it grew. I don’t know what it’s waiting for."], "day": ["Good drying wind. If it had anything on it. The wind, I mean."], "dusk": ["I’ll do the middle tomorrow."], "night": ["You ought to be in. So ought I, but then I’d have to sit between them."], "hurt": ["Lie in that. It’s a boat, but it’s the only end that’s soft."]},
+		"teague": {"any": ["Did she say anything? No. No, I only wondered.", "It’s her day for the canoe. She’s not using it. She never does when the wind’s from there. I’d noticed, that’s all.", "It isn’t awkward. You just learn where to look."], "dusk": ["At supper I sit there and she sits there. You can see the whole table, that way."], "night": ["I heard somebody singing on the water. It was me. I’d thought it was windier."], "hurt": ["Here, lean on this. It’s half a paddle. She has the other half. Well, no, she’s got a whole one. It’s a manner of speaking."]},
+		"marl": {"any": ["Boots, a kettle, most of a harp. Have a look.", "Somebody sold me a clock and came back the next day to hear it. I don’t charge for that.", "I’m not looking at him. I’m looking at the weather. It’s behind him."], "day": ["If it’s fur, on the left. If it’s fish, further left."], "dusk": ["I’m shutting. I’m not, really. There isn’t a shutter."], "night": ["Is he still out? I’ve not been watching. It’s only that the canoe’s gone."], "hurt": ["You’ll want a bandage. I’ve got one that’s hardly been anybody’s."]},
+		"pell": {"any": ["We did get up. We’ve witnesses.", "I’d offer you a chair, but it’s holding the pan up.", "Somebody on the road asked if I was saved. I said, for later."], "dawn": ["No. No, thank you. We’ve seen one."], "dusk": ["Now that’s a proper time for it to be. Look at that. It’s going away, and nobody has to do anything."], "night": ["Nearly bedtime. It’s always nearly bedtime. I still can’t get over it."], "hurt": ["Lift that corner and get in. There’s room if you don’t mind the door."]},
+		"osk": {"any": ["What did I miss? Good.", "I had a dream I was awake. Dreadful.", "They’ve soup in there that’s older than I am. We get on."], "dawn": ["Mmf. Is it on fire? Then no."], "dusk": ["This is about when I start to feel I could have done something with the day."], "night": ["Shh. Listen. Nobody’s getting up."], "hurt": ["You look how I feel. I feel lovely, mind. Sit down."]},
+		"lull": {"any": ["Mm. Pass, friend.", "… no, Captain. Resting my eyes, Captain.", "All’s well. All’s … mm."], "night": ["Quiet night. … Very quiet. … Mm."], "hurt": ["Mm. Man down. … Nance. Man down."]},
+		"josune": {"any": ["Was it a button? No. I’d have remembered a button.", "I had it a moment ago. Then you came, and I was pleased to see you, and it went.", "They’re good children. They tell me what they did, so that I shan’t feel I’m the only one."], "dawn": ["The ground’s warmest now. Take your boots off. Go on, nobody’s up."], "dusk": ["Somebody’s seen to the fence. That’s good. That’s all right, then."], "night": ["Hear it creak? Good. They’ve come."], "hurt": ["Lie on the ground a minute. Here, where it’s warm. She won’t mind, she’s used to people."]}
 	},
 	"topics": {
 		"chum": {
@@ -1390,7 +1408,23 @@
 			"What comes at the walls?": [
 				"Same lot. Last night it leaned twice."
 			]
-		}
+		},
+		"drury": {
+			"What are you looking for?": ["Same as yesterday. It’d be a poor sort of key log that came when you called."],
+			"What if you find it?": ["I’d put it back. Don’t tell the crew.", "I did find one, once. I was up all night. It was only a log."],
+			"Where’s the rest of the crew?": ["Home. I expect they’ve kept me some supper."]
+		},
+		"nance": {"Is there soup?": ["There is. It’s the same one. It’s been through a lot.", "You’ve had two bowls. Have you had three?"], "What did you do?": ["Same as I told you. A thumb’s width. It’s a big thumb, mind.", "It gets smaller every time I tell it. I don’t think it did, though."]},
+		"anders": {"What did you do?": ["I got up. That’s all it was."], "What about the horse?": ["I’ve thought about it. I heard it, you see. And we hadn’t."], "Aren’t you cold?": ["It was a good coat. It’s on its hook."]},
+		"bartle": {"Whose ladder is it?": ["Still his. I’ve put a new rung in it, so there’s that. That’s one I’ll be needing back."], "Why don’t you take it back?": ["Tomorrow, if it’s dry. You don’t want to carry a ladder in the wet."]},
+		"una": {"What did you do?": ["Two goes, really. The first time it floated, and the second time a man brought it back."], "What about when it rains?": ["It’s all still there, a bit, when it dries. You have to know where to look. I don’t look."]},
+		"fenn": {"Did they find out?": ["I gave them both their money back. They both gave it back to me. It’s in that tin. Nobody will touch the tin."]},
+		"teague": {"Who’s she?": ["I couldn’t describe her. Green. A way of folding things. I couldn’t describe her."]},
+		"marl": {"Who’s that with the canoe?": ["He’s mended that handle. You’ll have noticed. I’ve not."]},
+		"pell": {"By accident?": ["It was the first thing I ever did on purpose. I recommend it."]},
+		"osk": {"What do you do all day?": ["Yesterday we had a sit-down. Today we thought we’d build on that."]},
+		"lull": {"What are you guarding?": ["Mm. Everybody."], "Are you awake?": ["Not yet.", "No, Captain."]},
+		"josune": {"What did you do?": ["It began with a B. Or somebody in it did."], "What are the blankets for?": ["Well. You’d want one."]}
 	},
 	"asides": {
 		"chum": [
@@ -1443,7 +1477,7 @@
 		"unweaver": ["Spoon. Bigger spoon.", "Whose thought was this?"],
 		"sawyer": ["Knot. Knot. Oh, you’re a knot.", "That one next. No. That one."],
 		"alewife": ["Whose boots are these?", "Three cups. I put out four."],
-		"watchman": ["That’s a rock. That’s a rock. That’s not a rock.", "Morning, Longreach.",
+		"watchman": ["That’s a rock. That’s a rock. That’s not a rock.", "Morning, Longreach.", "Smoke over Mudpool. That’s only supper.",
 			{"say": "That’s a rock. That’s a rock. That’s cheese.", "when": {"moon": ["full moon"], "up": true, "hours": [19.5, 5]}}],
 		"logboss": ["Steady. Steady. There she goes.", "Eleven hats."],
 		"sergeant": ["One, two, three, four. Good.", "Who’s on the north step?"],
@@ -1609,7 +1643,19 @@
 		"tollshield": ["Left foot’s gone to sleep.", "Hup."],
 		"tollbow": ["Otter.", "Two carts. One’s ours."],
 		"fortshield": ["Go on, then. Lean.", "Hup. Hup. Good."],
-		"fortbow": ["Feet.", "Better. Awful, but better."]
+		"fortbow": ["Feet.", "Better. Awful, but better."],
+		"drury": ["No.", "Could be. … No.", "You’d like me to think so, wouldn’t you?", "Nearly had me there."],
+		"nance": ["That’s three. That’s … that’s everybody. Who’s that?", "There’s more. There’s always more.", {"say": "The Bailiff’s been. I had that shirt drying.", "when": {"bailiff": true}}],
+		"anders": ["One over.", "That’s everybody, then. … That’s everybody.", {"say": "No. Nobody’s out there. Sit down.", "when": {"time": ["night"]}}],
+		"bartle": ["First thing tomorrow.", "I’m only using it to get down.", {"say": "It’s moved again. A bit. No. … A bit.", "when": {"time": ["day", "dawn"]}}, {"say": "He’s got your trousers, Teague! He’s wearing them on the left!", "when": {"bailiff": true}}],
+		"una": ["Goose. Goose. Ladder. Goose.", "I won’t add it up. I won’t. … It’s a lot."],
+		"fenn": ["One each. It’s not hard. One each.", "That end’s lovely."],
+		"teague": ["She’s moved the paddle.", "I wasn’t looking.", {"say": "Those were my good trousers.", "when": {"bailiff": true}}],
+		"marl": ["He’ll catch cold.", "I’m looking at the weather."],
+		"pell": ["Five more minutes. … Five more.", {"say": "What’s everybody shouting about? Is it light? Oh, no.", "when": {"time": ["dawn"]}}],
+		"osk": ["Mmf.", "Is it still today?"],
+		"lull": ["Zz. … Halt. … Zz.", "Nothing to report. … Nothing to report.", "Mm. Horse. … No. No horse."],
+		"josune": ["Was it a spoon?", "Thank you. … No, not you, dear.", {"say": "There. Folded, every one. They needn’t.", "when": {"time": ["dawn"]}}]
 	},
 	"exchanges": [
 		{"lines": [["quay", "Caught anything?"], ["chum", "I’ve delegated it."]]},
@@ -1836,7 +1882,16 @@
 			["tollspear", "I spy something beginning with R."],
 			["tollshield", "River."],
 			["tollspear", "How do you always know?"]
-		]}
+		]},
+		{"lines": [["nance", "Who’s had the big spoon?"], ["una", "I’ll put it on the wall."], ["nance", "I only want the spoon, Una."]]},
+		{"lines": [["fenn", "Pass the salt, would you?"], ["teague", "Would somebody tell her it’s by her elbow?"], ["marl", "Would somebody tell him I know?"]]},
+		{"lines": [["teague", "Is it going to rain?"], ["fenn", "Are you asking me?"], ["teague", "I’m asking generally."], ["marl", "Tell him no."]]},
+		{"lines": [["pell", "Did you shut the door?"], ["osk", "It’s on the bed."], ["pell", "But did you shut it?"]]},
+		{"when": ["dusk", "night"], "lines": [["pell", "That was a day."], ["osk", "Was it? Already?"]]},
+		{"when": ["dusk", "night"], "lines": [["nance", "How many are we?"], ["anders", "One less than that."], ["nance", "Then we’re all here, love."]]},
+		{"lines": [["josune", "What was it that I did?"], ["una", "You never said, Josune."], ["josune", "Oh, good. Then it can’t have been in front of people."]]},
+		{"lines": [["una", "That’s new. Who did that one?"], ["josune", "It’s a hen."], ["una", "It’s signed, Josune."]]},
+		{"when": ["dusk", "night"], "lines": [["nance", "Somebody seen to the fence?"], ["josune", "It’s done."], ["nance", "Did they want anything?"], ["josune", "I didn’t like to ask."]]}
 	],
 	"news": {
 		"joined": [

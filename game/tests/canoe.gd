@@ -47,6 +47,7 @@ func run():
 	edges(motion)
 	down_the_river(motion)
 	unbuilt(motion)
+	up_the_chain(motion)
 	await outing()
 	print("Canoe: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -507,7 +508,7 @@ func down_there():
 	scene.arrive(Vector2(5236,5722))
 	await steps(.3)
 
-# The third line: by the way to Keg Lake, and the mist where the land isn't built.
+# The third line: by the way to Keg Lake. And the mist on Longreach, where the land isn't built.
 func to_the_mist():
 	var motion = scene.motion
 	scene.go_see("A canoe by the way to Keg Lake",Vector2(5671,6526.4),"narrows")
@@ -519,7 +520,7 @@ func to_the_mist():
 	check(scene.canoe.mist==null,"no mist on Talon Bend")
 	# Over it, right to where it closes in, and with all they have straight on.
 	var g = scene.canoe.glide
-	g.at = Vector2(5610,6800)
+	g.at = Vector2(5900,10470)
 	g.heading = PI*.5
 	g.velocity = Vector2(0,3)
 	motion.point = g.at
@@ -540,20 +541,59 @@ func to_the_mist():
 	g.at = Vector2(5600,6560)
 	scene.canoe.advance(1/60.0)
 	check(scene.canoe.mist==null,"gone again behind them")
+	g.at = Vector2(5610,6900)
+	scene.canoe.advance(1/60.0)
+	check(scene.canoe.mist==null and Glide.bears(motion,Vector2(5610,7000)),"and none on Keg Lake any more, which goes on")
 	scene.arrive(Vector2(5236,5722))
 	await steps(.3)
+	# The two up the lakes (0.100).
+	for group in scene.landmarks.groups:
+		for stop in group.stops:
+			if stop[2] in ["crosswind","refuge"]:
+				scene.go_see(stop[0],stop[1],stop[2])
+				await steps(.3)
+				check(motion.point.distance_to(stop[1])<1.0 and "canoe" in scene.action.text,"%s lies there (%s, %s)" % [stop[0],motion.point,scene.action.text])
+				key(KEY_E)
+				await steps(2.5)
+				check(scene.aboard() and Glide.fits(motion,motion.point,scene.canoe.glide.heading),"and goes off the bank (%s)" % motion.point)
+	scene.arrive(Vector2(5236,5722))
+	await steps(.3)
+
+# Upstream from lake to lake, by the middles banks.py wrote down, and as far as the Jam.
+func up_the_chain(motion):
+	for written: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://tests/banks.json")):
+		if written.name in ["foot of Crosswind","way to Longreach","way to Mudpool"]:
+			var rows: Array = written.points
+			var g := Glide.new()
+			g.at = Vector2(rows[0][1],rows[0][2])
+			g.heading = Vector2(rows[0][3],rows[0][4]).angle()
+			var lost := 0
+			var got := 0
+			for i in 60*200:
+				while got<rows.size()-1 and g.at.distance_to(Vector2(rows[got][1],rows[got][2]))<16.0:
+					got += 1
+				if got==rows.size()-1:
+					break
+				motion.ensure_at(g.at)
+				g.step(motion,(Vector2(rows[got][1],rows[got][2])-g.at).normalized(),true,1/60.0)
+				lost += int(not Glide.fits(motion,g.at,g.heading))
+			if written.name=="way to Mudpool":
+				check(got<rows.size()-1 and not Glide.JAM.has_point(g.at),"nothing goes under the Jam (%s)" % g.at)
+			else:
+				check(got==rows.size()-1,"up the %s (%d of %d, %s)" % [written.name,got,rows.size(),g.at])
+			check(lost==0,"and never through a bank there (%d)" % lost)
 
 # Glide.UNBUILT is written by hand. It has to be where the map has nothing.
 func unbuilt(motion):
 	var wrong := 0
-	for x in range(5200,6560,16):
-		for y in range(6784,7480,16):
+	for x in range(4700,7680,16):
+		for y in range(9920,10752,16):
 			var p := Vector2(x+3,y+3)
 			if Ground.from_shore(p.x,p.y)>0 and motion.map.covers(p)==(Glide.to_the_mist(p)==0.0):
 				wrong += 1
-	check(wrong==0,"mist lies over all of Keg Lake that isn't built, and over nothing else (%d)" % wrong)
+	check(wrong==0,"mist lies over all of Longreach that isn't built, and over nothing else (%d)" % wrong)
 	# From everywhere that one can be, straight for the nearest edge.
-	for from: Vector2 in [Vector2(5610,6800),Vector2(5900,6800),Vector2(6200,6840),Vector2(5300,7050),Vector2(5330,7200),Vector2(5330,7380),Vector2(5500,7380)]:
+	for from: Vector2 in [Vector2(5900,10470),Vector2(5500,10480),Vector2(5290,10490),Vector2(6180,10350),Vector2(6300,10420),Vector2(6780,10200),Vector2(7050,10280)]:
 		motion.ensure_at(from)
 		if not Glide.bears(motion,from):
 			continue

@@ -18,7 +18,7 @@ cd "$here/../../game"
 python3 "$here/travel_map.py" routes "$work"
 "$godot" --headless -s "$here/travel_map.gd" -- walk "$work"
 shoot() {
-    xvfb-run -a -s "-screen 0 1800x1900x24" "$godot" --audio-driver Dummy --rendering-driver opengl3 -s "$here/travel_map.gd" -- "$@" > "$work/$1$3.log" 2>&1
+    xvfb-run -a -s "-screen 0 1900x2600x24" "$godot" --audio-driver Dummy --rendering-driver opengl3 -s "$here/travel_map.gd" -- "$@" > "$work/$1$3.log" 2>&1
 }
 export LP_NUM_THREADS=1
 shoot far "$work" ""

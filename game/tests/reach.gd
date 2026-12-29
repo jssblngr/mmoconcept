@@ -444,9 +444,10 @@ func lost(e) -> Array:
 		for d in list:
 			if not near(d.at,1.0):
 				out.append([d.name,d.at])
-	# Birds stand and seals lie in the shallows, where only the eye follows.
+	# Birds stand and seals lie in the shallows, where only the eye follows. So do the animals
+	# of the lakes (0.100), and a candle moth sleeps on a trunk. Their dens are looked at above.
 	for s in e.actors:
-		if s.definition.habit not in ["flock","wary"] and not near(s.point,3.0):
+		if s.definition.habit not in ["flock","wary","diver","builder","romp","torchmoth"] and not near(s.point,3.0):
 			out.append([s.definition.id+" of "+str(s.den),s.point])
 	return out
 

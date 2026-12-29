@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","upper","refuge"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -99,10 +99,23 @@ static var HABITS := {
 	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
 	"shunner":["watch_radius","torch_radius","ember_radius","chase_speed","flee_speed","give_up_distance","leash"]+BITES,
 	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums","drifts"],
+	# Of the Upper Lakes (lake_life.gd)
+	"trek":["watch_radius","flee_radius","flee_speed","flee_distance","patrol_speed"]+BITES,
+	"diver":["watch_radius","flee_radius","hide_for","patrol_speed","patrol_reach"],
+	"builder":["watch_radius","flee_radius","flee_speed","hide_for","patrol_speed","patrol_reach"],
+	"romp":["watch_radius","flee_radius","flee_speed","hide_for","patrol_speed","patrol_reach"],
+	"guest":["watch_radius","flee_radius","flee_speed","patrol_speed","patrol_reach"],
+	# From the loggers' tales (tall_tales.gd)
+	"hillwalker":["watch_radius","warn_radius","aggro_radius","warn_for","charge_speed","charge_reach","daze","tempts","totters","lies_for","opens","wise_for","round","give_up_distance","leash","patrol_speed"]+BITES,
+	"torchmoth":["watch_radius","settles","drinks","leash","patrol_speed"],
+	"bailiff":["warn_radius","aside","warn_for","charge_speed","charge_reach","daze","sheds","within","picks_for","opens","again","give_up_distance","leash","patrol_speed"]+BITES,
+	"ashamed":["watch_radius","minds","bears","waits","settles","patrol_speed"],
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
-	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted"]
+	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted",
+	"caribou","loon","beaver","otter","camp_jay",
+	"slantback","candle_moth","sorry","bailiff"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
@@ -135,6 +148,7 @@ static func check() -> Array[String]:
 	for file in FILES:
 		build(file,{},problems)
 	problems.append_array(load("res://world/map.gd").shared().check())
+	problems.append_array(load("res://lake_life.gd").check())
 	return problems
 
 static func placed_on_tile(id: String) -> bool:
@@ -205,6 +219,8 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"loans": return build_loans(c,source,raw("residents",sources))
 		"strays": return build_strays(c,source,raw("residents",sources))
 		"sunfire": return build_sunfire(c,source)
+		"upper": return build_upper(c,source)
+		"refuge": return build_refuge(c,source,raw("residents",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -556,7 +572,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers","drives"],where)
+		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers","drives","perch","naps"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
@@ -578,6 +594,10 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			if not person[key] is bool:
 				c.wrong(where,key,"true or false",person[key])
 				person[key] = false
+		# perch: metres above the ground under them, for somebody on a bench or a roof.
+		# naps: from this hour to that one they sit asleep where they are (0 to 24: always).
+		person["perch"] = c.number(d,"perch",where,0,12) if d.has("perch") else 0.0
+		person["naps"] = c.numbers(d,"naps",2,where) if d.has("naps") else []
 		# Someone apart is never spoken to, so there is nothing to answer.
 		person["apart"] = d.get("apart",false)
 		if not person.apart is bool:
@@ -654,7 +674,7 @@ static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictio
 	return out
 
 # 0.48: the places F9 lists in solo play (landmarks.gd).
-const WAITING := ["canoe","river","narrows"]   # what a stop may have waiting there (coast.gd go_see)
+const WAITING := ["canoe","river","narrows","crosswind","refuge"]   # what a stop may have waiting there (coast.gd go_see)
 static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","groups"],"the file")
 	var places := section(names,"places")
@@ -667,7 +687,7 @@ static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 		var stops := []
 		for stop in d.stops:
 			if not (stop is Array and stop.size() in [3,4] and (stop.size()==3 or stop[3] in WAITING) and stop[0] is String and stop[1] is float and stop[2] is float):
-				c.say('group "%s": each stop is ["what the list says", metres east, metres north], and perhaps "canoe", "river" or "narrows".' % d.title)
+				c.say('group "%s": each stop is ["what the list says", metres east, metres north], and perhaps "canoe", "river", "narrows", "crosswind" or "refuge".' % d.title)
 				continue
 			var label: String = c.fill(stop[0],places,'landmark "%s"' % stop[0])
 			stops.append([label.left(1).to_upper()+label.substr(1),Vector2(stop[1],stop[2]),stop[3] if stop.size()==4 else ""])
@@ -819,7 +839,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 
 # A line to nobody is text, or {"say": ..., "when": ...} for one that is only true
 # at certain moments (voices.gd fits). Months go by the figures of zodiac.json.
-const WHEN := ["time","hours","moon","up","season","month","clear"]
+const WHEN := ["time","hours","moon","up","season","month","clear","bailiff"]
 static func build_asides(c: Checker,asides: Dictionary,id: String,places: Dictionary) -> Array:
 	var where := 'asides "%s"' % id
 	if not asides[id] is Array or not asides[id].any(func(one): return one is Dictionary):
@@ -1060,6 +1080,49 @@ static func build_strays(c: Checker,source: Dictionary,residents) -> Dictionary:
 		out.lights.append(made)
 	return out
 
+# Sinners Refuge (refuge.gd). Every line there is one somebody says.
+static func build_refuge(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","keeper","ask","change","asks","asks_again","deeds","share","hails","buyer","buys","sold","errand","bailiff"],"the file")
+	var known := section(residents,"residents")
+	var someone := func(id):
+		if residents is Dictionary and not known.has(id):
+			c.say('there is no resident "%s" in residents.json.%s' % [id,c.guess(str(id),known.keys())])
+	var out := {"share":c.number(source,"share","the file",0,1),"bailiff":maxi(2,c.whole(source,"bailiff","the file")),"deeds":{},"hails":{},"buys":{},"errand":{"steps":[]}}
+	for key in ["keeper","ask","change","asks","asks_again","buyer","sold"]:
+		out[key] = c.text(source,key,"the file")
+	for id in [out.keeper,out.buyer]:
+		someone.call(id)
+	var deeds: Dictionary = c.group(source,"deeds","the file")
+	for id in deeds:
+		var where := 'deed "%s"' % id
+		var d: Dictionary = c.group(deeds,id,where)
+		c.only(d,["did","says","called"],where)
+		out.deeds[id] = {"did":c.text(d,"did",where),"says":c.text(d,"says",where),"called":c.text(d,"called",where)}
+	if out.deeds.size()<2 or out.deeds.size()>8:
+		c.say("deeds: from two to eight. More would not fit under what she says.")
+	var hails: Dictionary = c.group(source,"hails","the file")
+	for id in hails:
+		someone.call(id)
+		out.hails[id] = c.lines(hails,id,"hails",LINE,{"called":"<called>"}).map(func(line): return line.replace("<called>","{called}"))
+	var buys: Dictionary = c.group(source,"buys","the file")
+	c.only(buys,["one","some","all","lot","none"],"buys")
+	for key in ["one","some","all","lot","none"]:
+		out.buys[key] = c.text(buys,key,"buys")
+	var errand: Dictionary = c.group(source,"errand","the file")
+	c.only(errand,["from","to","ask","begin","steps"],"errand")
+	for key in ["from","to","ask","begin"]:
+		out.errand[key] = c.text(errand,key,"errand")
+	for step in errand.get("steps") if errand.get("steps") is Array else []:
+		if not step is Dictionary:
+			c.say("errand: every step should be a group in { }.")
+			continue
+		c.only(step,["to","say","answer"],"errand step")
+		someone.call(step.get("to"))
+		out.errand.steps.append({"to":c.text(step,"to","errand step"),"say":c.text(step,"say","errand step"),"answer":c.text(step,"answer","errand step")})
+	if out.errand.steps.is_empty():
+		c.say("errand: there should be at least one step.")
+	return out
+
 # The Sun's fire that a Fighter takes to the kneeling company (sunfire.gd). Spoilers.
 const SUNFIRE := ["tells","again","ask","where","lit","takes","gives","rain","out","next","taking","caught","cold","smoke","flame"]
 static func build_sunfire(c: Checker,source: Dictionary) -> Dictionary:
@@ -1080,6 +1143,38 @@ static func build_sunfire(c: Checker,source: Dictionary) -> Dictionary:
 	for key in SUNFIRE:
 		out.words[key] = c.text(words,key,"words")
 	return out
+
+# What answers somebody round the Upper Lakes (upper.gd). Spoilers.
+static func build_upper(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","camp","stones","island"],"the file")
+	var camp: Dictionary = c.group(source,"camp","the file")
+	var stones: Dictionary = c.group(source,"stones","the file")
+	var island: Dictionary = c.group(source,"island","the file")
+	c.only(camp,["at","burns","light","lay","lit","laid"],"camp")
+	c.only(stones,["at","stands","hears","said"],"stones")
+	c.only(island,["at","west","near","waits","looks"],"island")
+	var at := func(value,where: String) -> Vector2:
+		if value is Array and value.size()==2 and value.all(func(v): return v is float or v is int):
+			return Vector2(value[0],value[1])
+		c.say('%s should be a place, [east, north].' % where)
+		return Vector2.ZERO
+	var pair := func(value,where: String) -> Array:
+		if value is Array and value.size()==2:
+			return value.map(func(v): return at.call(v,where))
+		c.say("%s should be two places." % where)
+		return [Vector2.ZERO,Vector2.ZERO]
+	var said := func(d: Dictionary,key: String,where: String) -> Array:
+		var list = d.get(key)
+		if list is Array and not list.is_empty() and list.all(func(l): return l is String and l and l.length()<=SPOKEN):
+			return list
+		c.say('%s "%s" should be a list of lines under %d letters.' % [where,key,SPOKEN])
+		return [""]
+	return {
+		"camp":{"at":at.call(camp.get("at"),"camp at"),"burns":c.number(camp,"burns","camp",10,3600),"light":c.text(camp,"light","camp"),"lay":c.text(camp,"lay","camp"),
+			"lit":said.call(camp,"lit","camp"),"laid":said.call(camp,"laid","camp")},
+		"stones":{"at":pair.call(stones.get("at"),"stones at"),"stands":c.number(stones,"stands","stones",1,12),"hears":c.number(stones,"hears","stones",1,16),"said":said.call(stones,"said","stones")},
+		"island":{"at":at.call(island.get("at"),"island at"),"west":pair.call(island.get("west"),"island west"),"near":c.number(island,"near","island",5,80),
+			"waits":c.number(island,"waits","island",0,600),"looks":c.number(island,"looks","island",1,600)}}
 
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.
 const THREE := ["earth","sun","moon"]
@@ -1157,6 +1252,14 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 # Where things are made, and each activity's numbers (making/hands.gd). An
 # activity checks its own tuning: static func problems(tuning) -> Array of
 # lines, in its script.
+# The kind's tuning with the place's own over it. What a place says of single fish, or
+# whatever else is under "kinds", goes over those alone (0.100, the lakes).
+static func tuned(kind: Dictionary,place: Dictionary) -> Dictionary:
+	var out: Dictionary = kind.tuning.merged(place.tuning,true)
+	if place.tuning.get("kinds") is Dictionary:
+		out.kinds = kind.tuning.kinds.merged(place.tuning.kinds,true)
+	return out
+
 static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	c.only(source,["about","kinds"],"the file")
 	var kinds: Dictionary = c.group(source,"kinds","the file")
@@ -1192,7 +1295,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 			if ResourceLoader.exists(script+".gd"):
 				var rules = load(script+".gd")
 				if rules.has_method("problems"):
-					for line in rules.problems(made.tuning.merged(place.tuning,true)):
+					for line in rules.problems(tuned(made,place)):
 						c.say('%s: %s' % [spot,line])
 		out.kinds[kind] = made
 	return out
@@ -1796,10 +1899,20 @@ static func build_named(c: Checker,source: Dictionary,residents,items,creatures)
 			continue
 		if creatures is Dictionary and id not in forms:
 			c.say('%s: there is no creature or variant with that id in creatures.json.%s' % [where,c.guess(id,forms)])
-		c.only(named[id],["leaves","found"],where)
+		c.only(named[id],["leaves","found","road","waits"],where)
 		var one := {"leaves":c.text(named[id],"leaves",where),"found":c.text(named[id],"found",where)}
+		# The way it walks, for one that has a way of its own (tall_tales.gd).
+		if named[id].has("road"):
+			one["road"] = PackedVector2Array()
+			one["waits"] = c.number(named[id],"waits",where,0.0)
+			var points = named[id].road
+			if points is Array and points.size()>=2 and points.all(func(p): return p is Array and p.size()==2 and p.all(func(q): return q is float or q is int)):
+				for p in points:
+					one.road.append(Vector2(p[0],p[1]))
+			else:
+				c.say('%s: road should be two or more points, each as [east, north].' % where)
 		parts.append(one.leaves)
-		if items is Dictionary and (not catalogue.has(one.leaves) or catalogue[one.leaves].get("slot")!="" or not catalogue[one.leaves].get("rare",false)):
+		if items is Dictionary and (not catalogue.has(one.leaves) or catalogue[one.leaves].get("slot")!="" and not catalogue[one.leaves].has("cut") or not catalogue[one.leaves].get("rare",false)):
 			c.say('%s: "%s" should be a rare item in items.json that isn’t worn.%s' % [where,one.leaves,c.guess(one.leaves,catalogue.keys())])
 		out.creatures[id] = one
 	var pieces: Dictionary = c.group(source,"pieces","the file")

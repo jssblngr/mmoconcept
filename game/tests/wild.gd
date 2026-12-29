@@ -5,6 +5,7 @@ extends SceneTree
 const Encounter = preload("res://encounter.gd")
 const Motion = preload("res://motion.gd")
 const Wild = preload("res://wild.gd")
+const LakeLife = preload("res://lake_life.gd")
 const Pose = preload("res://pose.gd")
 const Ground = preload("res://world/ground.gd")
 const DT := 1.0/60
@@ -351,12 +352,20 @@ func soak():
 				if i%20==0:
 					for j in e.actors[dens[marker]].mates:
 						var s = e.actors[j]
+						# The great herd walks all day, and is only counted along while nobody is near. It is put
+						# on its feet, and on firm ground, when it wakes (lake_life.gd; tests/lake_animals.gd).
+						if s.definition.habit=="trek" and s.post==Vector2.INF:
+							continue
 						if not s.point.is_finite() or not s.facing.is_finite():
 							bad += 1
 						elif s.health>0:
-							worst = maxf(worst,s.point.distance_to(s.marker))
+							if s.definition.habit!="trek":
+								worst = maxf(worst,s.point.distance_to(s.marker))
 							# A light drifts over water and bog alike.
-							if not Wild.out_of_reach(s) and s.definition.get("shore",0.0)==0 and s.definition.habit!="lure" and not motion.clear_spot(s.point,0):
+							# So does a moth, and whoever is at home in the water may be in it, or on its brink.
+							if s.definition.habit in ["diver","builder","romp"] and LakeLife.fits(e,s.point):
+								continue
+							if not Wild.out_of_reach(s) and s.definition.get("shore",0.0)==0 and s.definition.habit not in ["lure","torchmoth"] and not motion.clear_spot(s.point,0):
 								bad += 1
 			var k: Dictionary = Encounter.KINDS[kind].forms[0]
 			var bound: float = maxf(maxf(k.get("flee_leash",0.0),k.get("leash",0.0)),k.get("patrol_reach",0.0)*1.6)+k.get("charge_reach",0.0)+22
