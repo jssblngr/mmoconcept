@@ -15,48 +15,48 @@ script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1453336065]
 
-[node name="UpperShaleFlat328" type="Node3D" parent="Props" unique_id=982567358 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat110" type="Node3D" parent="Props" unique_id=1074507181 instance=ExtResource("2_r2")]
 transform = Transform3D(0.70000, 0, 0.00000, 0, 0.70000, 0, -0.00000, 0, 0.70000, 184.40, 3.87, -111.00)
 walk_through = true
 
-[node name="UpperShaleFlat329" type="Node3D" parent="Props" unique_id=939873274 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat111" type="Node3D" parent="Props" unique_id=881061619 instance=ExtResource("2_r2")]
 transform = Transform3D(0.42127, 0, 0.55904, 0, 0.70000, 0, -0.55904, 0, 0.42127, 184.83, 3.29, -117.30)
 walk_through = true
 
-[node name="UpperShaleFlat330" type="Node3D" parent="Props" unique_id=613340233 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat112" type="Node3D" parent="Props" unique_id=1706961370 instance=ExtResource("2_r2")]
 transform = Transform3D(-0.19295, 0, 0.67288, 0, 0.70000, 0, -0.67288, 0, -0.19295, 183.96, 2.86, -123.60)
 walk_through = true
 
-[node name="UpperShaleFlat331" type="Node3D" parent="Props" unique_id=292069420 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat113" type="Node3D" parent="Props" unique_id=1097565423 instance=ExtResource("2_r2")]
 transform = Transform3D(-0.65351, 0, 0.25086, 0, 0.70000, 0, -0.25086, 0, -0.65351, 184.41, 2.59, -129.90)
 walk_through = true
 
-[node name="UpperShaleFlat332" type="Node3D" parent="Props" unique_id=1374622056 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat114" type="Node3D" parent="Props" unique_id=375631332 instance=ExtResource("2_r2")]
 transform = Transform3D(-0.59363, 0, -0.37094, 0, 0.70000, 0, 0.37094, 0, -0.59363, 184.83, 2.38, -136.20)
 walk_through = true
 
-[node name="UpperShaleFlat333" type="Node3D" parent="Props" unique_id=1667699332 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat115" type="Node3D" parent="Props" unique_id=321530388 instance=ExtResource("2_r2")]
 transform = Transform3D(-0.06101, 0, -0.69734, 0, 0.70000, 0, 0.69734, 0, -0.06101, 183.96, 2.06, -142.50)
 walk_through = true
 
-[node name="UpperShaleFlat334" type="Node3D" parent="Props" unique_id=44882908 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat116" type="Node3D" parent="Props" unique_id=1427360723 instance=ExtResource("2_r2")]
 transform = Transform3D(0.52020, 0, -0.46839, 0, 0.70000, 0, 0.46839, 0, 0.52020, 184.42, 1.53, -148.80)
 walk_through = true
 
-[node name="UpperShaleFlat335" type="Node3D" parent="Props" unique_id=724280847 instance=ExtResource("2_r2")]
+[node name="UpperShaleFlat117" type="Node3D" parent="Props" unique_id=125849367 instance=ExtResource("2_r2")]
 transform = Transform3D(0.68714, 0, 0.13357, 0, 0.70000, 0, -0.13357, 0, 0.68714, 184.82, 0.89, -155.10)
 walk_through = true
 
-[node name="UpperBench336" type="Node3D" parent="Props" unique_id=1879538983 instance=ExtResource("3_r3")]
+[node name="UpperBench118" type="Node3D" parent="Props" unique_id=691619487 instance=ExtResource("3_r3")]
 transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, 184.40, 0.40, -160.60)
 
-[node name="UpperBlank337" type="Node3D" parent="Props" unique_id=879693831 instance=ExtResource("4_r4")]
+[node name="UpperBlank119" type="Node3D" parent="Props" unique_id=1561267559 instance=ExtResource("4_r4")]
 transform = Transform3D(0.58291, 0, 0.93285, 0, 1.10000, 0, -0.93285, 0, 0.58291, 188.40, 0.31, -161.80)
 
-[node name="UpperStumpB338" type="Node3D" parent="Props" unique_id=101915153 instance=ExtResource("5_r5")]
+[node name="UpperStumpB120" type="Node3D" parent="Props" unique_id=1566273795 instance=ExtResource("5_r5")]
 transform = Transform3D(0.69282, 0, 0.40000, 0, 0.80000, 0, -0.40000, 0, 0.69282, 181.60, 0.48, -159.60)
 
-[node name="UpperBucketA339" type="Node3D" parent="Props" unique_id=232179839 instance=ExtResource("6_r6")]
+[node name="UpperBucketA121" type="Node3D" parent="Props" unique_id=1695224717 instance=ExtResource("6_r6")]
 transform = Transform3D(0.95263, 0, 0.55000, 0, 1.10000, 0, -0.55000, 0, 0.95263, 182.50, 0.34, -161.40)
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=1342305626 instance=ExtResource("7_r7")]
@@ -84,12 +84,12 @@ count = 2
 
 [node name="Upper28_53c" type="Node3D" parent="Markers" unique_id=1917237733 instance=ExtResource("9_r9")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 62.50, 17.30, -113.50)
-creature = "stoat"
-variant = "white_stoat"
-count = 4
+creature = "wolf"
+variant = "grey_wolf: 2, white_wolf: 2"
+count = 3
 
 [node name="Upper28_53d" type="Node3D" parent="Markers" unique_id=348159348 instance=ExtResource("9_r9")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 17.50, -13.50)
-creature = "hare"
-variant = "white_hare"
+creature = "deer"
+variant = "stag: 2, doe: 3"
 count = 3

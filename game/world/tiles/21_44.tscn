@@ -13,17 +13,17 @@ script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1190372419]
 
-[node name="UpperPile365" type="Node3D" parent="Props" unique_id=631833595 instance=ExtResource("2_r2")]
+[node name="UpperPile147" type="Node3D" parent="Props" unique_id=92936240 instance=ExtResource("2_r2")]
 transform = Transform3D(-0.17538, 0, 0.99466, 0, 1.01000, 0, -0.99466, 0, -0.17538, 43.00, 31.81, -112.00)
 number = 2
 
-[node name="UpperRails366" type="Node3D" parent="Props" unique_id=55085174 instance=ExtResource("3_r3")]
+[node name="UpperRails148" type="Node3D" parent="Props" unique_id=579058798 instance=ExtResource("3_r3")]
 transform = Transform3D(-0.37622, 0, -1.03366, 0, 1.10000, 0, 1.03366, 0, -0.37622, 29.00, 25.74, -73.55)
 number = 2
 pose = "flat"
 walk_through = true
 
-[node name="UpperRubbed367" type="Node3D" parent="Props" unique_id=1432179393 instance=ExtResource("4_r4")]
+[node name="UpperRubbed149" type="Node3D" parent="Props" unique_id=275444799 instance=ExtResource("4_r4")]
 transform = Transform3D(-0.30320, 0, -1.05739, 0, 1.10000, 0, 1.05739, 0, -0.30320, 63.57, 26.28, -79.08)
 number = 2
 
@@ -39,19 +39,19 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 118.
 region = "bald_downs"
 
 [node name="SlantbackRound3" type="Node3D" parent="Markers" unique_id=1378950047 instance=ExtResource("7_r7")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 43.50, 31.81, -112.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 43.50, 31.80, -110.50)
 creature = "slantback"
 variant = "slantback"
 count = 1
 
 [node name="Upper21_44a" type="Node3D" parent="Markers" unique_id=419974676 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 183.50, 15.13, -45.50)
-creature = "fox"
-variant = "moor_fox"
+creature = "gulon"
+variant = "gulon: 1, hoary_gulon: 2"
 count = 1
 
 [node name="Upper21_44b" type="Node3D" parent="Markers" unique_id=963998757 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 191.50, 16.54, -147.50)
-creature = "mossback"
-variant = "lichen_mossback"
+creature = "gulon"
+variant = "gulon: 1, hoary_gulon: 2"
 count = 1

@@ -18,24 +18,24 @@ things = PackedFloat32Array(12, 61.4, 19.46, 92.3, 84, 1.19, 12, 67.1, 19.31, 92
 
 [node name="Upper22_48a" type="Node3D" parent="Markers" unique_id=55905935 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 22.50, 21.50, -67.50)
-creature = "wolf"
-variant = "white_wolf"
-count = 3
+creature = "strider"
+variant = "white_strider: 3, grey_strider: 1"
+count = 2
 
 [node name="Upper22_48b" type="Node3D" parent="Markers" unique_id=1066432043 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 137.50, 18.41, -43.50)
-creature = "fox"
-variant = "moor_fox"
+creature = "gulon"
+variant = "gulon: 1, hoary_gulon: 2"
 count = 1
 
 [node name="Upper22_48c" type="Node3D" parent="Markers" unique_id=1448086243 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 134.50, 15.53, -179.50)
-creature = "moose"
-variant = "cow_moose: 2, bull_moose: 1"
-count = 2
+creature = "deer"
+variant = "stag: 2, doe: 3"
+count = 3
 
 [node name="Upper22_48d" type="Node3D" parent="Markers" unique_id=793912320 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.50, 18.96, -150.50)
-creature = "gulon"
-variant = "gulon: 1, hoary_gulon: 2"
-count = 1
+creature = "wolf"
+variant = "white_wolf"
+count = 4

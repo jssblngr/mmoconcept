@@ -46427,13 +46427,13 @@
 				6483.5
 			],
 			"count": 3.0,
-			"creature": "wolf",
+			"creature": "bristleback",
 			"name": "Upper32_33a",
 			"tile": [
 				32,
 				33
 			],
-			"variant": "black_wolf"
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
@@ -46441,27 +46441,27 @@
 				6401.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "bear",
 			"name": "Upper32_33b",
 			"tile": [
 				32,
 				33
 			],
-			"variant": "shade_lynx"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
 				6242.5,
 				6386.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 2.0,
+			"creature": "hound",
 			"name": "Upper32_33c",
 			"tile": [
 				32,
 				33
 			],
-			"variant": "hoary_gulon"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
@@ -46469,13 +46469,13 @@
 				6485.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "mossback",
 			"name": "Upper32_33d",
 			"tile": [
 				32,
 				33
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
@@ -47949,17 +47949,17 @@
 		},
 		{
 			"at": [
-				6209.5,
-				6679.5
+				6300.5,
+				6671.5
 			],
 			"count": 2.0,
-			"creature": "grouse",
+			"creature": "bristleback",
 			"name": "Upper32_34a",
 			"tile": [
 				32,
 				34
 			],
-			"variant": "wood_grouse"
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
@@ -47967,13 +47967,13 @@
 				6665.5
 			],
 			"count": 1.0,
-			"creature": "beetle",
+			"creature": "gulon",
 			"name": "Upper33_34a",
 			"tile": [
 				33,
 				34
 			],
-			"variant": "midnight_beetle"
+			"variant": "hoary_gulon"
 		},
 		{
 			"at": [
@@ -49157,13 +49157,13 @@
 				6829.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "bear",
 			"name": "Upper33_35b",
 			"tile": [
 				33,
 				35
 			],
-			"variant": "hoary_gulon"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
@@ -49171,27 +49171,27 @@
 				6763.5
 			],
 			"count": 1.0,
-			"creature": "fox",
+			"creature": "lynx",
 			"name": "Upper34_35a",
 			"tile": [
 				34,
 				35
 			],
-			"variant": "black_fox"
+			"variant": "shade_lynx"
 		},
 		{
 			"at": [
 				6637.5,
 				6836.5
 			],
-			"count": 1.0,
-			"creature": "beetle",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper34_35b",
 			"tile": [
 				34,
 				35
 			],
-			"variant": "midnight_beetle"
+			"variant": "black_wolf"
 		},
 		{
 			"at": [
@@ -50374,14 +50374,14 @@
 				6549.5,
 				7019.5
 			],
-			"count": 2.0,
-			"creature": "beetle",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper34_36a",
 			"tile": [
 				34,
 				36
 			],
-			"variant": "midnight_beetle"
+			"variant": "black_fox"
 		},
 		{
 			"at": [
@@ -51565,41 +51565,41 @@
 				7257.5
 			],
 			"count": 1.0,
-			"creature": "fox",
+			"creature": "lynx",
 			"name": "Upper33_37a",
 			"tile": [
 				33,
 				37
 			],
-			"variant": "black_fox"
+			"variant": "shade_lynx"
 		},
 		{
 			"at": [
 				6388.5,
 				7172.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 3.0,
+			"creature": "bristleback",
 			"name": "Upper33_37b",
 			"tile": [
 				33,
 				37
 			],
-			"variant": "black_fox"
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
-				6537.5,
-				7138.5
+				6530.5,
+				7145.5
 			],
 			"count": 2.0,
-			"creature": "bristleback",
+			"creature": "grouse",
 			"name": "Upper34_37a",
 			"tile": [
 				34,
 				37
 			],
-			"variant": "black_bristleback"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -52779,8 +52779,8 @@
 		},
 		{
 			"at": [
-				6485.5,
-				7368.5
+				6490.5,
+				7360.5
 			],
 			"count": 1.0,
 			"creature": "sorry",
@@ -52810,14 +52810,14 @@
 				6695.5,
 				7404.5
 			],
-			"count": 2.0,
-			"creature": "hound",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper34_38a",
 			"tile": [
 				34,
 				38
 			],
-			"variant": "gloam_hound"
+			"variant": "hoary_gulon"
 		},
 		{
 			"at": [
@@ -52877,17 +52877,17 @@
 		},
 		{
 			"at": [
-				4601.5,
-				7664.5
+				4603.5,
+				7675.5
 			],
-			"count": 5.0,
-			"creature": "grouse",
+			"count": 6.0,
+			"creature": "deer",
 			"name": "Upper23_39a",
 			"tile": [
 				23,
 				39
 			],
-			"variant": "wood_grouse"
+			"variant": "doe: 5, stag: 1"
 		},
 		{
 			"at": [
@@ -52989,17 +52989,17 @@
 		},
 		{
 			"at": [
-				5490.5,
-				7529.5
+				5524.5,
+				7532.5
 			],
-			"count": 3.0,
-			"creature": "bristleback",
+			"count": 2.0,
+			"creature": "deer",
 			"name": "Upper28_39a",
 			"tile": [
 				28,
 				39
 			],
-			"variant": "black_bristleback"
+			"variant": "stag"
 		},
 		{
 			"at": [
@@ -53045,178 +53045,192 @@
 		},
 		{
 			"at": [
-				5817.5,
-				7654.5
+				5918.5,
+				7643.5
 			],
-			"count": 3.0,
-			"creature": "bristleback",
+			"count": 1.0,
+			"creature": "beetle",
 			"name": "Upper30_39b",
 			"tile": [
 				30,
 				39
 			],
-			"variant": "black_bristleback"
+			"variant": "midnight_beetle"
 		},
 		{
 			"at": [
-				5925.5,
-				7649.5
-			],
-			"count": 2.0,
-			"creature": "hound",
-			"name": "Upper30_39c",
-			"tile": [
-				30,
-				39
-			],
-			"variant": "gloam_hound"
-		},
-		{
-			"at": [
-				6244.5,
-				7658.5
-			],
-			"count": 1.0,
-			"creature": "gulon",
-			"name": "Upper32_39a",
-			"tile": [
-				32,
-				39
-			],
-			"variant": "hoary_gulon"
-		},
-		{
-			"at": [
-				6321.5,
-				7546.5
-			],
-			"count": 1.0,
-			"creature": "gulon",
-			"name": "Upper32_39b",
-			"tile": [
-				32,
-				39
-			],
-			"variant": "hoary_gulon"
-		},
-		{
-			"at": [
-				6616.5,
-				7489.5
+				5817.5,
+				7654.5
 			],
 			"count": 1.0,
 			"creature": "fox",
-			"name": "Upper34_39a",
+			"name": "Upper30_39c",
 			"tile": [
-				34,
+				30,
 				39
 			],
 			"variant": "black_fox"
 		},
 		{
 			"at": [
+				6244.5,
+				7658.5
+			],
+			"count": 3.0,
+			"creature": "grouse",
+			"name": "Upper32_39a",
+			"tile": [
+				32,
+				39
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				6321.5,
+				7546.5
+			],
+			"count": 3.0,
+			"creature": "wolf",
+			"name": "Upper32_39b",
+			"tile": [
+				32,
+				39
+			],
+			"variant": "black_wolf"
+		},
+		{
+			"at": [
+				6616.5,
+				7489.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Upper34_39a",
+			"tile": [
+				34,
+				39
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
 				6563.5,
 				7579.5
 			],
-			"count": 2.0,
-			"creature": "hound",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper34_39b",
 			"tile": [
 				34,
 				39
 			],
-			"variant": "gloam_hound"
+			"variant": "shade_lynx"
 		},
 		{
 			"at": [
 				4067.5,
 				7845.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 2.0,
+			"creature": "bristleback",
 			"name": "Upper21_40a",
 			"tile": [
 				21,
 				40
 			],
-			"variant": "grey_wolf"
+			"variant": "pale_bristleback: 3, moss_bristleback: 1"
+		},
+		{
+			"at": [
+				4127.5,
+				7778.5
+			],
+			"count": 2.0,
+			"creature": "moose",
+			"name": "Upper21_40b",
+			"tile": [
+				21,
+				40
+			],
+			"variant": "cow_moose: 2, bull_moose: 1"
 		},
 		{
 			"at": [
 				4352.5,
 				7862.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
+			"count": 2.0,
+			"creature": "beetle",
 			"name": "Upper22_40a",
 			"tile": [
 				22,
 				40
 			],
-			"variant": "wood_lynx"
+			"variant": "horned_beetle"
 		},
 		{
 			"at": [
 				4252.5,
 				7766.5
 			],
-			"count": 3.0,
-			"creature": "hare",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper22_40b",
 			"tile": [
 				22,
-				40
-			],
-			"variant": "field_hare: 2, white_hare: 2"
-		},
-		{
-			"at": [
-				4539.5,
-				7782.5
-			],
-			"count": 3.0,
-			"creature": "hare",
-			"name": "Upper23_40a",
-			"tile": [
-				23,
-				40
-			],
-			"variant": "field_hare: 2, white_hare: 2"
-		},
-		{
-			"at": [
-				4767.5,
-				7752.5
-			],
-			"count": 2.0,
-			"creature": "hare",
-			"name": "Upper24_40a",
-			"tile": [
-				24,
-				40
-			],
-			"variant": "field_hare: 2, white_hare: 2"
-		},
-		{
-			"at": [
-				4648.5,
-				7825.5
-			],
-			"count": 1.0,
-			"creature": "bear",
-			"name": "Upper24_40b",
-			"tile": [
-				24,
 				40
 			],
 			"variant": "brown_bear"
 		},
 		{
 			"at": [
+				4539.5,
+				7782.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "Upper23_40a",
+			"tile": [
+				23,
+				40
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				4767.5,
+				7752.5
+			],
+			"count": 6.0,
+			"creature": "deer",
+			"name": "Upper24_40a",
+			"tile": [
+				24,
+				40
+			],
+			"variant": "doe: 5, stag: 1"
+		},
+		{
+			"at": [
+				4648.5,
+				7825.5
+			],
+			"count": 3.0,
+			"creature": "boar",
+			"name": "Upper24_40b",
+			"tile": [
+				24,
+				40
+			],
+			"variant": "sow: 2, tusker: 1"
+		},
+		{
+			"at": [
 				4867.5,
 				7771.5
 			],
-			"count": 3.0,
+			"count": 2.0,
 			"creature": "boar",
 			"name": "Upper25_40a",
 			"tile": [
@@ -53231,13 +53245,13 @@
 				7861.5
 			],
 			"count": 1.0,
-			"creature": "fox",
+			"creature": "bear",
 			"name": "Upper25_40b",
 			"tile": [
 				25,
 				40
 			],
-			"variant": "red_fox"
+			"variant": "brown_bear"
 		},
 		{
 			"at": [
@@ -53245,13 +53259,13 @@
 				7795.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "fox",
 			"name": "Upper25_40c",
 			"tile": [
 				25,
 				40
 			],
-			"variant": "brown_bear"
+			"variant": "red_fox"
 		},
 		{
 			"at": [
@@ -53286,14 +53300,28 @@
 				5684.5,
 				7825.5
 			],
-			"count": 2.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "moose",
 			"name": "Upper29_40b",
 			"tile": [
 				29,
 				40
 			],
-			"variant": "black_wolf"
+			"variant": "bull_moose"
+		},
+		{
+			"at": [
+				5692.5,
+				7731.5
+			],
+			"count": 1.0,
+			"creature": "moose",
+			"name": "Upper29_40c",
+			"tile": [
+				29,
+				40
+			],
+			"variant": "bull_moose"
 		},
 		{
 			"at": [
@@ -53301,32 +53329,32 @@
 				7837.5
 			],
 			"count": 2.0,
-			"creature": "wolf",
+			"creature": "hound",
 			"name": "Upper30_40a",
 			"tile": [
 				30,
 				40
 			],
-			"variant": "black_wolf"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
 				5771.5,
 				7801.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 2.0,
+			"creature": "bristleback",
 			"name": "Upper30_40b",
 			"tile": [
 				30,
 				40
 			],
-			"variant": "hoary_gulon"
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
-				6063.5,
-				7695.5
+				6059.5,
+				7690.5
 			],
 			"count": 6.0,
 			"creature": "candle_moth",
@@ -53342,14 +53370,14 @@
 				5974.5,
 				7722.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper31_40a",
 			"tile": [
 				31,
 				40
 			],
-			"variant": "black_wolf"
+			"variant": "shade_lynx"
 		},
 		{
 			"at": [
@@ -53370,23 +53398,9 @@
 				6184.5,
 				7799.5
 			],
-			"count": 3.0,
-			"creature": "hound",
-			"name": "Upper32_40a",
-			"tile": [
-				32,
-				40
-			],
-			"variant": "gloam_hound"
-		},
-		{
-			"at": [
-				6270.5,
-				7767.5
-			],
 			"count": 1.0,
 			"creature": "moose",
-			"name": "Upper32_40b",
+			"name": "Upper32_40a",
 			"tile": [
 				32,
 				40
@@ -53395,59 +53409,73 @@
 		},
 		{
 			"at": [
+				6270.5,
+				7767.5
+			],
+			"count": 1.0,
+			"creature": "gulon",
+			"name": "Upper32_40b",
+			"tile": [
+				32,
+				40
+			],
+			"variant": "hoary_gulon"
+		},
+		{
+			"at": [
 				6182.5,
 				7712.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper32_40c",
 			"tile": [
 				32,
 				40
 			],
-			"variant": "black_wolf"
+			"variant": "black_fox"
 		},
 		{
 			"at": [
 				3812.5,
 				7937.5
 			],
-			"count": 1.0,
-			"creature": "moose",
+			"count": 2.0,
+			"creature": "beetle",
 			"name": "Upper19_41a",
 			"tile": [
 				19,
 				41
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "horned_beetle"
 		},
 		{
 			"at": [
 				3901.5,
 				7968.5
 			],
-			"count": 1.0,
-			"creature": "bristleback",
+			"count": 2.0,
+			"creature": "hare",
 			"name": "Upper20_41a",
 			"tile": [
 				20,
 				41
 			],
-			"variant": "pale_bristleback: 3, moss_bristleback: 1"
+			"variant": "field_hare: 2, white_hare: 2"
 		},
 		{
 			"at": [
 				4141.5,
 				7998.5
 			],
-			"count": 6.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "beetle",
 			"name": "Upper21_41a",
 			"tile": [
 				21,
 				41
 			],
-			"variant": "doe: 5, stag: 1"
+			"variant": "horned_beetle"
 		},
 		{
 			"at": [
@@ -53468,33 +53496,61 @@
 				4269.5,
 				8052.5
 			],
-			"count": 6.0,
-			"creature": "grouse",
+			"count": 4.0,
+			"creature": "marmot",
 			"name": "Upper22_41a",
 			"tile": [
 				22,
 				41
 			],
-			"variant": "moor_grouse"
+			"variant": "moor_marmot: 3, hoary_marmot: 1"
 		},
 		{
 			"at": [
 				4245.5,
 				7927.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
+			"count": 2.0,
+			"creature": "boar",
 			"name": "Upper22_41b",
 			"tile": [
 				22,
 				41
 			],
-			"variant": "wood_lynx"
+			"variant": "sow: 2, tusker: 1"
 		},
 		{
 			"at": [
-				4532.5,
-				7903.5
+				4324.5,
+				7967.5
+			],
+			"count": 2.0,
+			"creature": "moose",
+			"name": "Upper22_41c",
+			"tile": [
+				22,
+				41
+			],
+			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				4483.5,
+				7893.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "CarryTusks",
+			"tile": [
+				23,
+				41
+			],
+			"variant": "pale_bristleback: 3, moss_bristleback: 1"
+		},
+		{
+			"at": [
+				4600.5,
+				7968.5
 			],
 			"count": 3.0,
 			"creature": "deer",
@@ -53507,31 +53563,17 @@
 		},
 		{
 			"at": [
-				4590.5,
-				7973.5
+				4456.5,
+				7977.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 2.0,
+			"creature": "wolf",
 			"name": "Upper23_41b",
 			"tile": [
 				23,
 				41
 			],
-			"variant": "red_fox"
-		},
-		{
-			"at": [
-				4456.5,
-				7977.5
-			],
-			"count": 2.0,
-			"creature": "beetle",
-			"name": "Upper23_41c",
-			"tile": [
-				23,
-				41
-			],
-			"variant": "horned_beetle"
+			"variant": "grey_wolf"
 		},
 		{
 			"at": [
@@ -53539,13 +53581,13 @@
 				8061.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "bristleback",
 			"name": "Upper24_41a",
 			"tile": [
 				24,
 				41
 			],
-			"variant": "brown_bear"
+			"variant": "pale_bristleback: 3, moss_bristleback: 1"
 		},
 		{
 			"at": [
@@ -53553,13 +53595,13 @@
 				7992.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "bear",
 			"name": "Upper24_41b",
 			"tile": [
 				24,
 				41
 			],
-			"variant": "wood_lynx"
+			"variant": "brown_bear"
 		},
 		{
 			"at": [
@@ -53594,14 +53636,14 @@
 				5718.5,
 				7928.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 3.0,
+			"creature": "hound",
 			"name": "Upper29_41a",
 			"tile": [
 				29,
 				41
 			],
-			"variant": "hoary_gulon"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
@@ -53609,8 +53651,36 @@
 				7916.5
 			],
 			"count": 2.0,
-			"creature": "wolf",
+			"creature": "beetle",
 			"name": "Upper30_41a",
+			"tile": [
+				30,
+				41
+			],
+			"variant": "midnight_beetle"
+		},
+		{
+			"at": [
+				5791.5,
+				8060.5
+			],
+			"count": 1.0,
+			"creature": "lynx",
+			"name": "Upper30_41b",
+			"tile": [
+				30,
+				41
+			],
+			"variant": "shade_lynx"
+		},
+		{
+			"at": [
+				5944.5,
+				7991.5
+			],
+			"count": 4.0,
+			"creature": "wolf",
+			"name": "Upper30_41c",
 			"tile": [
 				30,
 				41
@@ -53619,45 +53689,17 @@
 		},
 		{
 			"at": [
-				5791.5,
-				8060.5
-			],
-			"count": 3.0,
-			"creature": "hound",
-			"name": "Upper30_41b",
-			"tile": [
-				30,
-				41
-			],
-			"variant": "gloam_hound"
-		},
-		{
-			"at": [
-				5944.5,
-				7991.5
-			],
-			"count": 2.0,
-			"creature": "hound",
-			"name": "Upper30_41c",
-			"tile": [
-				30,
-				41
-			],
-			"variant": "gloam_hound"
-		},
-		{
-			"at": [
 				5992.5,
 				7921.5
 			],
 			"count": 1.0,
-			"creature": "deer",
+			"creature": "bear",
 			"name": "Upper31_41a",
 			"tile": [
 				31,
 				41
 			],
-			"variant": "stag"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
@@ -53665,8 +53707,22 @@
 				8177.5
 			],
 			"count": 1.0,
-			"creature": "strider",
+			"creature": "gulon",
 			"name": "Upper19_42a",
+			"tile": [
+				19,
+				42
+			],
+			"variant": "gulon: 1, hoary_gulon: 2"
+		},
+		{
+			"at": [
+				3815.5,
+				8206.5
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Upper19_42b",
 			"tile": [
 				19,
 				42
@@ -53675,12 +53731,12 @@
 		},
 		{
 			"at": [
-				3815.5,
-				8206.5
+				3834.5,
+				8106.5
 			],
 			"count": 4.0,
 			"creature": "wolf",
-			"name": "Upper19_42b",
+			"name": "Upper19_42c",
 			"tile": [
 				19,
 				42
@@ -53689,54 +53745,54 @@
 		},
 		{
 			"at": [
-				3834.5,
-				8106.5
-			],
-			"count": 4.0,
-			"creature": "marmot",
-			"name": "Upper19_42c",
-			"tile": [
-				19,
-				42
-			],
-			"variant": "moor_marmot: 3, hoary_marmot: 1"
-		},
-		{
-			"at": [
 				4021.5,
 				8154.5
 			],
-			"count": 3.0,
-			"creature": "beetle",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper20_42a",
 			"tile": [
 				20,
 				42
 			],
-			"variant": "rust_beetle"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
-				3929.5,
-				8106.5
+				3912.5,
+				8169.5
 			],
-			"count": 1.0,
-			"creature": "strider",
+			"count": 4.0,
+			"creature": "grouse",
 			"name": "Upper20_42b",
 			"tile": [
 				20,
 				42
 			],
-			"variant": "white_strider: 3, grey_strider: 1"
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
-				3948.5,
-				8195.5
+				3935.5,
+				8253.5
+			],
+			"count": 4.0,
+			"creature": "wolf",
+			"name": "Upper20_42c",
+			"tile": [
+				20,
+				42
+			],
+			"variant": "white_wolf"
+		},
+		{
+			"at": [
+				3941.5,
+				8074.5
 			],
 			"count": 1.0,
 			"creature": "mossback",
-			"name": "Upper20_42c",
+			"name": "Upper20_42d",
 			"tile": [
 				20,
 				42
@@ -53748,37 +53804,23 @@
 				4205.5,
 				8152.5
 			],
-			"count": 6.0,
-			"creature": "grouse",
+			"count": 2.0,
+			"creature": "strider",
 			"name": "Upper21_42a",
 			"tile": [
 				21,
 				42
 			],
-			"variant": "moor_grouse"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				4042.5,
 				8067.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
-			"name": "Upper21_42b",
-			"tile": [
-				21,
-				42
-			],
-			"variant": "gulon: 1, hoary_gulon: 2"
-		},
-		{
-			"at": [
-				4104.5,
-				8144.5
-			],
 			"count": 3.0,
 			"creature": "beetle",
-			"name": "Upper21_42c",
+			"name": "Upper21_42b",
 			"tile": [
 				21,
 				42
@@ -53787,36 +53829,50 @@
 		},
 		{
 			"at": [
+				4104.5,
+				8144.5
+			],
+			"count": 3.0,
+			"creature": "wolf",
+			"name": "Upper21_42c",
+			"tile": [
+				21,
+				42
+			],
+			"variant": "white_wolf"
+		},
+		{
+			"at": [
 				4120.5,
 				8251.5
 			],
-			"count": 4.0,
-			"creature": "stoat",
+			"count": 2.0,
+			"creature": "beetle",
 			"name": "Upper21_42d",
 			"tile": [
 				21,
 				42
 			],
-			"variant": "white_stoat"
+			"variant": "rust_beetle"
 		},
 		{
 			"at": [
 				4189.5,
 				8071.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "mossback",
 			"name": "Upper21_42e",
 			"tile": [
 				21,
 				42
 			],
-			"variant": "moor_grouse"
+			"variant": "lichen_mossback"
 		},
 		{
 			"at": [
-				4397.5,
-				8247.5
+				4282.5,
+				8190.5
 			],
 			"count": 1.0,
 			"creature": "gulon",
@@ -53829,52 +53885,52 @@
 		},
 		{
 			"at": [
-				4282.5,
-				8190.5
+				4352.5,
+				8115.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 3.0,
+			"creature": "stoat",
 			"name": "Upper22_42b",
 			"tile": [
 				22,
 				42
 			],
-			"variant": "gulon: 1, hoary_gulon: 2"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
-				4352.5,
-				8115.5
+				4431.5,
+				8193.5
 			],
 			"count": 2.0,
-			"creature": "strider",
-			"name": "Upper22_42c",
+			"creature": "wolf",
+			"name": "CarryWolves",
 			"tile": [
-				22,
+				23,
 				42
 			],
-			"variant": "white_strider: 3, grey_strider: 1"
+			"variant": "grey_wolf"
 		},
 		{
 			"at": [
-				4531.5,
-				8200.5
+				4570.5,
+				8190.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 4.0,
+			"creature": "hare",
 			"name": "Upper23_42a",
 			"tile": [
 				23,
 				42
 			],
-			"variant": "red_fox"
+			"variant": "field_hare: 2, white_hare: 2"
 		},
 		{
 			"at": [
-				4603.5,
-				8126.5
+				4588.5,
+				8110.5
 			],
-			"count": 5.0,
+			"count": 4.0,
 			"creature": "grouse",
 			"name": "Upper23_42b",
 			"tile": [
@@ -53902,14 +53958,14 @@
 				4671.5,
 				8224.5
 			],
-			"count": 3.0,
-			"creature": "boar",
+			"count": 2.0,
+			"creature": "stoat",
 			"name": "Upper24_42b",
 			"tile": [
 				24,
 				42
 			],
-			"variant": "sow: 2, tusker: 1"
+			"variant": "dusk_stoat: 3, white_stoat: 1"
 		},
 		{
 			"at": [
@@ -53931,27 +53987,27 @@
 				8193.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "gulon",
 			"name": "Upper28_42a",
 			"tile": [
 				28,
 				42
 			],
-			"variant": "elder_mossback: 1, lichen_mossback: 2"
+			"variant": "hoary_gulon"
 		},
 		{
 			"at": [
 				5476.5,
 				8156.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 2.0,
+			"creature": "hound",
 			"name": "Upper28_42b",
 			"tile": [
 				28,
 				42
 			],
-			"variant": "black_wolf"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
@@ -53959,13 +54015,13 @@
 				8078.5
 			],
 			"count": 2.0,
-			"creature": "bristleback",
+			"creature": "hound",
 			"name": "Upper28_42c",
 			"tile": [
 				28,
 				42
 			],
-			"variant": "black_bristleback"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
@@ -53987,111 +54043,111 @@
 				8108.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "moose",
 			"name": "Upper30_42a",
 			"tile": [
 				30,
 				42
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "bull_moose"
 		},
 		{
 			"at": [
 				3634.5,
 				8382.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper18_43a",
 			"tile": [
 				18,
 				43
 			],
-			"variant": "white_wolf"
+			"variant": "moor_fox"
 		},
 		{
 			"at": [
 				3823.5,
 				8315.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 6.0,
+			"creature": "marmot",
 			"name": "Upper19_43a",
 			"tile": [
 				19,
 				43
 			],
-			"variant": "gulon: 1, hoary_gulon: 2"
+			"variant": "moor_marmot: 3, hoary_marmot: 1"
 		},
 		{
 			"at": [
 				3734.5,
 				8338.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 3.0,
+			"creature": "stoat",
 			"name": "Upper19_43b",
 			"tile": [
 				19,
 				43
 			],
-			"variant": "gulon: 1, hoary_gulon: 2"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
 				3661.5,
 				8284.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper19_43c",
 			"tile": [
 				19,
 				43
 			],
-			"variant": "white_wolf"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
 				4029.5,
 				8302.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper20_43a",
 			"tile": [
 				20,
 				43
 			],
-			"variant": "white_wolf"
+			"variant": "moor_fox"
 		},
 		{
 			"at": [
 				3931.5,
 				8337.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper20_43b",
 			"tile": [
 				20,
 				43
 			],
-			"variant": "white_wolf"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
 				4004.5,
 				8402.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 4.0,
+			"creature": "marmot",
 			"name": "Upper20_43c",
 			"tile": [
 				20,
 				43
 			],
-			"variant": "gulon: 1, hoary_gulon: 2"
+			"variant": "moor_marmot: 3, hoary_marmot: 1"
 		},
 		{
 			"at": [
@@ -54099,8 +54155,36 @@
 				8299.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "mossback",
 			"name": "Upper21_43a",
+			"tile": [
+				21,
+				43
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				4120.5,
+				8437.5
+			],
+			"count": 1.0,
+			"creature": "moose",
+			"name": "Upper21_43b",
+			"tile": [
+				21,
+				43
+			],
+			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				4102.5,
+				8354.5
+			],
+			"count": 1.0,
+			"creature": "gulon",
+			"name": "Upper21_43c",
 			"tile": [
 				21,
 				43
@@ -54109,45 +54193,17 @@
 		},
 		{
 			"at": [
-				4120.5,
-				8437.5
-			],
-			"count": 4.0,
-			"creature": "hare",
-			"name": "Upper21_43b",
-			"tile": [
-				21,
-				43
-			],
-			"variant": "field_hare: 2, white_hare: 2"
-		},
-		{
-			"at": [
-				4102.5,
-				8354.5
-			],
-			"count": 1.0,
-			"creature": "strider",
-			"name": "Upper21_43c",
-			"tile": [
-				21,
-				43
-			],
-			"variant": "white_strider: 3, grey_strider: 1"
-		},
-		{
-			"at": [
 				4344.5,
 				8318.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper22_43a",
 			"tile": [
 				22,
 				43
 			],
-			"variant": "white_wolf"
+			"variant": "moor_fox"
 		},
 		{
 			"at": [
@@ -54155,55 +54211,55 @@
 				8419.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "strider",
 			"name": "Upper22_43b",
 			"tile": [
 				22,
 				43
 			],
-			"variant": "lichen_mossback"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				4562.5,
 				8330.5
 			],
-			"count": 3.0,
-			"creature": "stoat",
+			"count": 2.0,
+			"creature": "bristleback",
 			"name": "Upper23_43a",
 			"tile": [
 				23,
 				43
 			],
-			"variant": "dusk_stoat: 3, white_stoat: 1"
-		},
-		{
-			"at": [
-				4500.5,
-				8399.5
-			],
-			"count": 4.0,
-			"creature": "grouse",
-			"name": "Upper23_43b",
-			"tile": [
-				23,
-				43
-			],
-			"variant": "wood_grouse"
+			"variant": "pale_bristleback: 3, moss_bristleback: 1"
 		},
 		{
 			"at": [
 				4447.5,
 				8317.5
 			],
-			"count": 4.0,
-			"creature": "hare",
+			"count": 7.0,
+			"creature": "grouse",
+			"name": "Upper23_43b",
+			"tile": [
+				23,
+				43
+			],
+			"variant": "moor_grouse"
+		},
+		{
+			"at": [
+				4489.5,
+				8428.5
+			],
+			"count": 6.0,
+			"creature": "deer",
 			"name": "Upper23_43c",
 			"tile": [
 				23,
 				43
 			],
-			"variant": "white_hare: 2, dune_hare: 1"
+			"variant": "doe: 5, stag: 1"
 		},
 		{
 			"at": [
@@ -54225,13 +54281,13 @@
 				8414.5
 			],
 			"count": 3.0,
-			"creature": "deer",
+			"creature": "grouse",
 			"name": "Upper24_43a",
 			"tile": [
 				24,
 				43
 			],
-			"variant": "doe: 5, stag: 1"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -54249,21 +54305,7 @@
 		},
 		{
 			"at": [
-				5300.5,
-				8261.5
-			],
-			"count": 2.0,
-			"creature": "deer",
-			"name": "Upper27_43a",
-			"tile": [
-				27,
-				43
-			],
-			"variant": "stag"
-		},
-		{
-			"at": [
-				5401.5,
+				5400.5,
 				8330.5
 			],
 			"count": 6.0,
@@ -54281,41 +54323,41 @@
 				8414.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "mossback",
 			"name": "Upper28_43a",
 			"tile": [
 				28,
 				43
 			],
-			"variant": "hoary_gulon"
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
 				5688.5,
 				8313.5
 			],
-			"count": 2.0,
-			"creature": "hound",
+			"count": 4.0,
+			"creature": "wolf",
 			"name": "Upper29_43a",
 			"tile": [
 				29,
 				43
 			],
-			"variant": "gloam_hound"
+			"variant": "black_wolf"
 		},
 		{
 			"at": [
 				5914.5,
 				8281.5
 			],
-			"count": 2.0,
-			"creature": "hound",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper30_43a",
 			"tile": [
 				30,
 				43
 			],
-			"variant": "gloam_hound"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
@@ -54336,7 +54378,7 @@
 				6350.5,
 				8422.5
 			],
-			"count": 1.0,
+			"count": 2.0,
 			"creature": "deer",
 			"name": "Upper33_43a",
 			"tile": [
@@ -54350,14 +54392,14 @@
 				3611.5,
 				8621.5
 			],
-			"count": 5.0,
-			"creature": "marmot",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper18_44a",
 			"tile": [
 				18,
 				44
 			],
-			"variant": "moor_marmot: 3, hoary_marmot: 1"
+			"variant": "white_wolf"
 		},
 		{
 			"at": [
@@ -54378,37 +54420,9 @@
 				3659.5,
 				8484.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
-			"name": "Upper19_44a",
-			"tile": [
-				19,
-				44
-			],
-			"variant": "gulon: 1, hoary_gulon: 2"
-		},
-		{
-			"at": [
-				3749.5,
-				8630.5
-			],
-			"count": 4.0,
-			"creature": "wolf",
-			"name": "Upper19_44b",
-			"tile": [
-				19,
-				44
-			],
-			"variant": "white_wolf"
-		},
-		{
-			"at": [
-				3823.5,
-				8535.5
-			],
 			"count": 2.0,
 			"creature": "beetle",
-			"name": "Upper19_44c",
+			"name": "Upper19_44a",
 			"tile": [
 				19,
 				44
@@ -54417,31 +54431,59 @@
 		},
 		{
 			"at": [
+				3749.5,
+				8630.5
+			],
+			"count": 4.0,
+			"creature": "marmot",
+			"name": "Upper19_44b",
+			"tile": [
+				19,
+				44
+			],
+			"variant": "moor_marmot: 3, hoary_marmot: 1"
+		},
+		{
+			"at": [
+				3823.5,
+				8535.5
+			],
+			"count": 1.0,
+			"creature": "fox",
+			"name": "Upper19_44c",
+			"tile": [
+				19,
+				44
+			],
+			"variant": "moor_fox"
+		},
+		{
+			"at": [
 				3770.5,
 				8472.5
 			],
-			"count": 3.0,
-			"creature": "stoat",
+			"count": 7.0,
+			"creature": "grouse",
 			"name": "Upper19_44d",
 			"tile": [
 				19,
 				44
 			],
-			"variant": "white_stoat"
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
 				3698.5,
 				8563.5
 			],
-			"count": 1.0,
-			"creature": "strider",
+			"count": 5.0,
+			"creature": "marmot",
 			"name": "Upper19_44e",
 			"tile": [
 				19,
 				44
 			],
-			"variant": "white_strider: 3, grey_strider: 1"
+			"variant": "moor_marmot: 3, hoary_marmot: 1"
 		},
 		{
 			"at": [
@@ -54474,7 +54516,7 @@
 		{
 			"at": [
 				3970.5,
-				8526.5
+				8530.5
 			],
 			"count": 12.0,
 			"creature": "caribou",
@@ -54504,19 +54546,19 @@
 				3880.5,
 				8455.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 4.0,
+			"creature": "grouse",
 			"name": "Upper20_44a",
 			"tile": [
 				20,
 				44
 			],
-			"variant": "moor_fox"
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
 				4075.5,
-				8560.5
+				8558.5
 			],
 			"count": 1.0,
 			"creature": "slantback",
@@ -54533,13 +54575,13 @@
 				8493.5
 			],
 			"count": 1.0,
-			"creature": "fox",
+			"creature": "gulon",
 			"name": "Upper21_44a",
 			"tile": [
 				21,
 				44
 			],
-			"variant": "moor_fox"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
@@ -54547,13 +54589,13 @@
 				8595.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "gulon",
 			"name": "Upper21_44b",
 			"tile": [
 				21,
 				44
 			],
-			"variant": "lichen_mossback"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
@@ -54571,31 +54613,31 @@
 		},
 		{
 			"at": [
-				4414.5,
-				8477.5
+				4415.5,
+				8610.5
 			],
-			"count": 4.0,
-			"creature": "hare",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper22_44b",
 			"tile": [
 				22,
 				44
 			],
-			"variant": "white_hare: 2, dune_hare: 1"
+			"variant": "grey_wolf"
 		},
 		{
 			"at": [
 				4331.5,
 				8499.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 6.0,
+			"creature": "grouse",
 			"name": "Upper22_44c",
 			"tile": [
 				22,
 				44
 			],
-			"variant": "moor_fox"
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
@@ -54613,10 +54655,10 @@
 		},
 		{
 			"at": [
-				4434.5,
-				8561.5
+				4462.5,
+				8509.5
 			],
-			"count": 2.0,
+			"count": 4.0,
 			"creature": "hare",
 			"name": "Upper23_44b",
 			"tile": [
@@ -54630,42 +54672,42 @@
 				4659.5,
 				8577.5
 			],
-			"count": 2.0,
-			"creature": "boar",
+			"count": 4.0,
+			"creature": "hare",
 			"name": "Upper24_44a",
 			"tile": [
 				24,
 				44
 			],
-			"variant": "sow: 2, tusker: 1"
+			"variant": "field_hare: 2, white_hare: 2"
 		},
 		{
 			"at": [
 				4728.5,
 				8633.5
 			],
-			"count": 2.0,
-			"creature": "boar",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper24_44b",
 			"tile": [
 				24,
 				44
 			],
-			"variant": "sow: 2, tusker: 1"
+			"variant": "brown_bear"
 		},
 		{
 			"at": [
 				4724.5,
 				8507.5
 			],
-			"count": 2.0,
-			"creature": "beetle",
+			"count": 3.0,
+			"creature": "grouse",
 			"name": "Upper24_44c",
 			"tile": [
 				24,
 				44
 			],
-			"variant": "horned_beetle"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -54714,51 +54756,23 @@
 				5473.5,
 				8520.5
 			],
-			"count": 1.0,
-			"creature": "moose",
+			"count": 3.0,
+			"creature": "hound",
 			"name": "Upper28_44a",
 			"tile": [
 				28,
 				44
 			],
-			"variant": "bull_moose"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
 				5713.5,
 				8512.5
 			],
-			"count": 3.0,
-			"creature": "bristleback",
-			"name": "Upper29_44a",
-			"tile": [
-				29,
-				44
-			],
-			"variant": "black_bristleback"
-		},
-		{
-			"at": [
-				5614.5,
-				8600.5
-			],
-			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper29_44b",
-			"tile": [
-				29,
-				44
-			],
-			"variant": "black_fox"
-		},
-		{
-			"at": [
-				5646.5,
-				8458.5
-			],
 			"count": 1.0,
 			"creature": "deer",
-			"name": "Upper29_44c",
+			"name": "Upper29_44a",
 			"tile": [
 				29,
 				44
@@ -54767,17 +54781,45 @@
 		},
 		{
 			"at": [
+				5614.5,
+				8600.5
+			],
+			"count": 2.0,
+			"creature": "grouse",
+			"name": "Upper29_44b",
+			"tile": [
+				29,
+				44
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5646.5,
+				8458.5
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Upper29_44c",
+			"tile": [
+				29,
+				44
+			],
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
+		},
+		{
+			"at": [
 				5887.5,
 				8623.5
 			],
 			"count": 2.0,
-			"creature": "hound",
+			"creature": "grouse",
 			"name": "Upper30_44a",
 			"tile": [
 				30,
 				44
 			],
-			"variant": "gloam_hound"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -54785,27 +54827,27 @@
 				8501.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "beetle",
 			"name": "Upper30_44b",
 			"tile": [
 				30,
 				44
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "midnight_beetle"
 		},
 		{
 			"at": [
 				6061.5,
 				8525.5
 			],
-			"count": 1.0,
-			"creature": "beetle",
+			"count": 2.0,
+			"creature": "grouse",
 			"name": "Upper31_44a",
 			"tile": [
 				31,
 				44
 			],
-			"variant": "midnight_beetle"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -54813,97 +54855,97 @@
 				8496.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "mossback",
 			"name": "Upper31_44b",
 			"tile": [
 				31,
 				44
 			],
-			"variant": "shade_lynx"
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
 				5971.5,
 				8600.5
 			],
-			"count": 2.0,
-			"creature": "bristleback",
+			"count": 3.0,
+			"creature": "grouse",
 			"name": "Upper31_44c",
 			"tile": [
 				31,
 				44
 			],
-			"variant": "black_bristleback"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				6222.5,
 				8608.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
+			"count": 2.0,
+			"creature": "hound",
 			"name": "Upper32_44a",
 			"tile": [
 				32,
 				44
 			],
-			"variant": "shade_lynx"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
 				6512.5,
 				8605.5
 			],
-			"count": 2.0,
-			"creature": "hound",
+			"count": 1.0,
+			"creature": "mossback",
 			"name": "Upper33_44a",
 			"tile": [
 				33,
 				44
 			],
-			"variant": "gloam_hound"
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
 				6386.5,
 				8522.5
 			],
-			"count": 3.0,
-			"creature": "hound",
+			"count": 1.0,
+			"creature": "beetle",
 			"name": "Upper33_44b",
 			"tile": [
 				33,
 				44
 			],
-			"variant": "gloam_hound"
+			"variant": "midnight_beetle"
 		},
 		{
 			"at": [
 				6489.5,
 				8497.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 3.0,
+			"creature": "bristleback",
 			"name": "Upper33_44c",
 			"tile": [
 				33,
 				44
 			],
-			"variant": "black_wolf"
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
 				6589.5,
 				8573.5
 			],
-			"count": 2.0,
-			"creature": "bristleback",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper34_44a",
 			"tile": [
 				34,
 				44
 			],
-			"variant": "black_bristleback"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
@@ -54924,23 +54966,9 @@
 				3521.5,
 				8666.5
 			],
-			"count": 4.0,
-			"creature": "stoat",
-			"name": "Upper18_45b",
-			"tile": [
-				18,
-				45
-			],
-			"variant": "white_stoat"
-		},
-		{
-			"at": [
-				3623.5,
-				8703.5
-			],
 			"count": 1.0,
 			"creature": "gulon",
-			"name": "Upper18_45c",
+			"name": "Upper18_45b",
 			"tile": [
 				18,
 				45
@@ -54949,22 +54977,50 @@
 		},
 		{
 			"at": [
+				3623.5,
+				8703.5
+			],
+			"count": 3.0,
+			"creature": "wolf",
+			"name": "Upper18_45c",
+			"tile": [
+				18,
+				45
+			],
+			"variant": "white_wolf"
+		},
+		{
+			"at": [
 				3729.5,
 				8764.5
 			],
-			"count": 5.0,
-			"creature": "marmot",
+			"count": 6.0,
+			"creature": "grouse",
 			"name": "Upper19_45a",
 			"tile": [
 				19,
 				45
 			],
-			"variant": "moor_marmot: 3, hoary_marmot: 1"
+			"variant": "moor_grouse"
+		},
+		{
+			"at": [
+				3829.5,
+				8711.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "Upper19_45b",
+			"tile": [
+				19,
+				45
+			],
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
 				3905.5,
-				8655.5
+				8653.5
 			],
 			"count": 1.0,
 			"creature": "slantback",
@@ -54994,9 +55050,37 @@
 				4007.5,
 				8815.5
 			],
-			"count": 7.0,
-			"creature": "grouse",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper20_45b",
+			"tile": [
+				20,
+				45
+			],
+			"variant": "white_hare: 2, dune_hare: 1"
+		},
+		{
+			"at": [
+				3992.5,
+				8647.5
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Upper20_45c",
+			"tile": [
+				20,
+				45
+			],
+			"variant": "white_strider: 3, grey_strider: 1"
+		},
+		{
+			"at": [
+				3858.5,
+				8803.5
+			],
+			"count": 6.0,
+			"creature": "grouse",
+			"name": "Upper20_45d",
 			"tile": [
 				20,
 				45
@@ -55005,52 +55089,10 @@
 		},
 		{
 			"at": [
-				3992.5,
-				8647.5
-			],
-			"count": 1.0,
-			"creature": "mossback",
-			"name": "Upper20_45c",
-			"tile": [
-				20,
-				45
-			],
-			"variant": "lichen_mossback"
-		},
-		{
-			"at": [
-				3858.5,
-				8803.5
-			],
-			"count": 2.0,
-			"creature": "strider",
-			"name": "Upper20_45d",
-			"tile": [
-				20,
-				45
-			],
-			"variant": "white_strider: 3, grey_strider: 1"
-		},
-		{
-			"at": [
-				3844.5,
-				8721.5
-			],
-			"count": 2.0,
-			"creature": "strider",
-			"name": "Upper20_45e",
-			"tile": [
-				20,
-				45
-			],
-			"variant": "white_strider: 3, grey_strider: 1"
-		},
-		{
-			"at": [
 				4170.5,
 				8673.5
 			],
-			"count": 3.0,
+			"count": 4.0,
 			"creature": "hare",
 			"name": "Upper21_45a",
 			"tile": [
@@ -55064,88 +55106,74 @@
 				4139.5,
 				8801.5
 			],
-			"count": 2.0,
-			"creature": "stoat",
+			"count": 5.0,
+			"creature": "grouse",
 			"name": "Upper21_45b",
 			"tile": [
 				21,
-				45
-			],
-			"variant": "white_stoat"
-		},
-		{
-			"at": [
-				4073.5,
-				8670.5
-			],
-			"count": 1.0,
-			"creature": "mossback",
-			"name": "Upper21_45c",
-			"tile": [
-				21,
-				45
-			],
-			"variant": "lichen_mossback"
-		},
-		{
-			"at": [
-				4321.5,
-				8815.5
-			],
-			"count": 6.0,
-			"creature": "grouse",
-			"name": "Upper22_45a",
-			"tile": [
-				22,
 				45
 			],
 			"variant": "moor_grouse"
 		},
 		{
 			"at": [
-				4279.5,
-				8677.5
+				4073.5,
+				8670.5
 			],
 			"count": 2.0,
-			"creature": "strider",
-			"name": "Upper22_45b",
-			"tile": [
-				22,
-				45
-			],
-			"variant": "white_strider: 3, grey_strider: 1"
-		},
-		{
-			"at": [
-				4381.5,
-				8658.5
-			],
-			"count": 4.0,
 			"creature": "stoat",
-			"name": "Upper22_45c",
+			"name": "Upper21_45c",
 			"tile": [
-				22,
+				21,
 				45
 			],
 			"variant": "white_stoat"
 		},
 		{
 			"at": [
-				4236.5,
-				8767.5
+				4321.5,
+				8815.5
 			],
-			"count": 2.0,
-			"creature": "strider",
-			"name": "Upper22_45d",
+			"count": 1.0,
+			"creature": "gulon",
+			"name": "Upper22_45a",
 			"tile": [
 				22,
 				45
 			],
-			"variant": "white_strider: 3, grey_strider: 1"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
-				4556.5,
+				4279.5,
+				8677.5
+			],
+			"count": 1.0,
+			"creature": "fox",
+			"name": "Upper22_45b",
+			"tile": [
+				22,
+				45
+			],
+			"variant": "moor_fox"
+		},
+		{
+			"at": [
+				4236.5,
+				8767.5
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Upper22_45c",
+			"tile": [
+				22,
+				45
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				4552.5,
 				8640.5
 			],
 			"count": 2.0,
@@ -55162,33 +55190,33 @@
 				4496.5,
 				8787.5
 			],
-			"count": 3.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper23_45a",
 			"tile": [
 				23,
 				45
 			],
-			"variant": "doe: 5, stag: 1"
+			"variant": "red_fox"
 		},
 		{
 			"at": [
-				4476.5,
-				8677.5
+				4423.5,
+				8723.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper23_45b",
 			"tile": [
 				23,
 				45
 			],
-			"variant": "wood_grouse"
+			"variant": "brown_bear"
 		},
 		{
 			"at": [
-				4786.5,
-				8721.5
+				4790.5,
+				8720.5
 			],
 			"count": 1.0,
 			"creature": "sorry",
@@ -55201,45 +55229,73 @@
 		},
 		{
 			"at": [
-				4615.5,
-				8727.5
+				4656.5,
+				8738.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 6.0,
+			"creature": "deer",
 			"name": "Upper24_45a",
 			"tile": [
 				24,
 				45
 			],
-			"variant": "wood_grouse"
+			"variant": "doe: 5, stag: 1"
+		},
+		{
+			"at": [
+				4710.5,
+				8823.5
+			],
+			"count": 1.0,
+			"creature": "fox",
+			"name": "Upper24_45b",
+			"tile": [
+				24,
+				45
+			],
+			"variant": "red_fox"
 		},
 		{
 			"at": [
 				4955.5,
 				8815.5
 			],
-			"count": 4.0,
-			"creature": "hare",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper25_45a",
 			"tile": [
 				25,
 				45
 			],
-			"variant": "field_hare: 2, white_hare: 2"
+			"variant": "red_fox"
 		},
 		{
 			"at": [
 				4935.5,
 				8712.5
 			],
-			"count": 1.0,
-			"creature": "moose",
+			"count": 2.0,
+			"creature": "boar",
 			"name": "Upper25_45b",
 			"tile": [
 				25,
 				45
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "sow: 2, tusker: 1"
+		},
+		{
+			"at": [
+				4838.5,
+				8794.5
+			],
+			"count": 6.0,
+			"creature": "deer",
+			"name": "Upper25_45c",
+			"tile": [
+				25,
+				45
+			],
+			"variant": "doe: 5, stag: 1"
 		},
 		{
 			"at": [
@@ -55285,22 +55341,22 @@
 		},
 		{
 			"at": [
-				5459.5,
-				8746.5
+				5454.5,
+				8751.5
 			],
 			"count": 2.0,
-			"creature": "bristleback",
+			"creature": "hound",
 			"name": "Upper28_45a",
 			"tile": [
 				28,
 				45
 			],
-			"variant": "black_bristleback"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
 				5580.5,
-				8732.5
+				8730.5
 			],
 			"count": 5.0,
 			"creature": "candle_moth",
@@ -55313,17 +55369,31 @@
 		},
 		{
 			"at": [
-				5656.5,
-				8699.5
+				5664.5,
+				8700.5
 			],
-			"count": 2.0,
-			"creature": "bristleback",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper29_45a",
 			"tile": [
 				29,
 				45
 			],
-			"variant": "black_bristleback"
+			"variant": "hoary_gulon"
+		},
+		{
+			"at": [
+				5746.5,
+				8751.5
+			],
+			"count": 1.0,
+			"creature": "fox",
+			"name": "Upper29_45b",
+			"tile": [
+				29,
+				45
+			],
+			"variant": "black_fox"
 		},
 		{
 			"at": [
@@ -55331,27 +55401,27 @@
 				8820.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "fox",
 			"name": "Upper30_45a",
 			"tile": [
 				30,
 				45
 			],
-			"variant": "hoary_gulon"
+			"variant": "black_fox"
 		},
 		{
 			"at": [
-				5818.5,
-				8718.5
+				5785.5,
+				8643.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 3.0,
+			"creature": "bristleback",
 			"name": "Upper30_45b",
 			"tile": [
 				30,
 				45
 			],
-			"variant": "black_fox"
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
@@ -55383,22 +55453,22 @@
 		},
 		{
 			"at": [
-				6070.5,
-				8788.5
+				6075.5,
+				8804.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "gulon",
 			"name": "Upper31_45a",
 			"tile": [
 				31,
 				45
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "hoary_gulon"
 		},
 		{
 			"at": [
-				6250.5,
-				8709.5
+				6238.5,
+				8700.5
 			],
 			"count": 5.0,
 			"creature": "candle_moth",
@@ -55414,49 +55484,49 @@
 				6178.5,
 				8765.5
 			],
-			"count": 2.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper32_45a",
 			"tile": [
 				32,
 				45
 			],
-			"variant": "black_wolf"
+			"variant": "black_fox"
 		},
 		{
 			"at": [
 				6424.5,
 				8655.5
 			],
-			"count": 2.0,
-			"creature": "bristleback",
+			"count": 1.0,
+			"creature": "deer",
 			"name": "Upper33_45a",
 			"tile": [
 				33,
 				45
 			],
-			"variant": "black_bristleback"
+			"variant": "stag"
 		},
 		{
 			"at": [
-				6403.5,
-				8825.5
+				6450.5,
+				8800.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
-			"name": "Upper33_45b",
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "UpperLights2",
 			"tile": [
 				33,
 				45
 			],
-			"variant": "shade_lynx"
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
 				6572.5,
 				8675.5
 			],
-			"count": 3.0,
+			"count": 2.0,
 			"creature": "bristleback",
 			"name": "Upper34_45a",
 			"tile": [
@@ -55470,14 +55540,14 @@
 				6743.5,
 				8799.5
 			],
-			"count": 2.0,
-			"creature": "beetle",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper35_45a",
 			"tile": [
 				35,
 				45
 			],
-			"variant": "midnight_beetle"
+			"variant": "shade_lynx"
 		},
 		{
 			"at": [
@@ -55485,41 +55555,41 @@
 				8687.5
 			],
 			"count": 1.0,
-			"creature": "moose",
+			"creature": "mossback",
 			"name": "Upper35_45b",
 			"tile": [
 				35,
 				45
 			],
-			"variant": "bull_moose"
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
 				6834.5,
 				8809.5
 			],
-			"count": 2.0,
-			"creature": "hound",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper35_45c",
 			"tile": [
 				35,
 				45
 			],
-			"variant": "gloam_hound"
+			"variant": "black_wolf"
 		},
 		{
 			"at": [
 				3589.5,
 				8915.5
 			],
-			"count": 6.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "strider",
 			"name": "Upper18_46a",
 			"tile": [
 				18,
 				46
 			],
-			"variant": "moor_grouse"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
@@ -55540,23 +55610,9 @@
 				3794.5,
 				8858.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
-			"name": "Upper19_46b",
-			"tile": [
-				19,
-				46
-			],
-			"variant": "gulon: 1, hoary_gulon: 2"
-		},
-		{
-			"at": [
-				3699.5,
-				8990.5
-			],
-			"count": 4.0,
+			"count": 5.0,
 			"creature": "marmot",
-			"name": "Upper19_46c",
+			"name": "Upper19_46b",
 			"tile": [
 				19,
 				46
@@ -55565,24 +55621,38 @@
 		},
 		{
 			"at": [
-				3864.5,
-				8953.5
+				3699.5,
+				8990.5
 			],
-			"count": 4.0,
+			"count": 2.0,
 			"creature": "stoat",
-			"name": "Upper20_46a",
+			"name": "Upper19_46c",
 			"tile": [
-				20,
+				19,
 				46
 			],
 			"variant": "white_stoat"
 		},
 		{
 			"at": [
+				3864.5,
+				8953.5
+			],
+			"count": 1.0,
+			"creature": "fox",
+			"name": "Upper20_46a",
+			"tile": [
+				20,
+				46
+			],
+			"variant": "moor_fox"
+		},
+		{
+			"at": [
 				3945.5,
 				8988.5
 			],
-			"count": 1.0,
+			"count": 2.0,
 			"creature": "strider",
 			"name": "Upper20_46b",
 			"tile": [
@@ -55596,19 +55666,19 @@
 				3938.5,
 				8906.5
 			],
-			"count": 6.0,
-			"creature": "marmot",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper20_46c",
 			"tile": [
 				20,
 				46
 			],
-			"variant": "moor_marmot: 3, hoary_marmot: 1"
+			"variant": "white_hare: 2, dune_hare: 1"
 		},
 		{
 			"at": [
 				4120.5,
-				8890.5
+				8888.5
 			],
 			"count": 1.0,
 			"creature": "slantback",
@@ -55638,14 +55708,14 @@
 				4205.5,
 				8960.5
 			],
-			"count": 2.0,
-			"creature": "stoat",
+			"count": 1.0,
+			"creature": "beetle",
 			"name": "Upper21_46b",
 			"tile": [
 				21,
 				46
 			],
-			"variant": "white_stoat"
+			"variant": "rust_beetle"
 		},
 		{
 			"at": [
@@ -55666,51 +55736,37 @@
 				4330.5,
 				8926.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper22_46b",
 			"tile": [
 				22,
 				46
 			],
-			"variant": "moor_fox"
+			"variant": "white_hare: 2, dune_hare: 1"
 		},
 		{
 			"at": [
 				4391.5,
 				9018.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 2.0,
+			"creature": "strider",
 			"name": "Upper22_46c",
 			"tile": [
 				22,
 				46
 			],
-			"variant": "white_wolf"
-		},
-		{
-			"at": [
-				4604.5,
-				8840.5
-			],
-			"count": 3.0,
-			"creature": "deer",
-			"name": "Upper23_46a",
-			"tile": [
-				23,
-				46
-			],
-			"variant": "doe: 5, stag: 1"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				4436.5,
 				8914.5
 			],
-			"count": 3.0,
+			"count": 2.0,
 			"creature": "wolf",
-			"name": "Upper23_46b",
+			"name": "Upper23_46a",
 			"tile": [
 				23,
 				46
@@ -55719,17 +55775,31 @@
 		},
 		{
 			"at": [
-				4526.5,
-				8941.5
+				4537.5,
+				8876.5
 			],
 			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper23_46c",
+			"creature": "lynx",
+			"name": "Upper23_46b",
 			"tile": [
 				23,
 				46
 			],
-			"variant": "red_fox"
+			"variant": "wood_lynx"
+		},
+		{
+			"at": [
+				4634.5,
+				8872.5
+			],
+			"count": 2.0,
+			"creature": "boar",
+			"name": "CarryBoar",
+			"tile": [
+				24,
+				46
+			],
+			"variant": "sow: 2, tusker: 1"
 		},
 		{
 			"at": [
@@ -55750,98 +55820,84 @@
 				4615.5,
 				8983.5
 			],
-			"count": 4.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper24_46b",
 			"tile": [
 				24,
 				46
 			],
-			"variant": "doe: 5, stag: 1"
-		},
-		{
-			"at": [
-				4776.5,
-				8853.5
-			],
-			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper24_46c",
-			"tile": [
-				24,
-				46
-			],
-			"variant": "red_fox"
+			"variant": "wood_lynx"
 		},
 		{
 			"at": [
 				4978.5,
 				8901.5
 			],
-			"count": 2.0,
-			"creature": "bristleback",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper25_46a",
 			"tile": [
 				25,
 				46
 			],
-			"variant": "pale_bristleback: 3, moss_bristleback: 1"
+			"variant": "wood_lynx"
 		},
 		{
 			"at": [
 				4817.5,
 				8986.5
 			],
-			"count": 4.0,
-			"creature": "deer",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper25_46b",
 			"tile": [
 				25,
-				46
-			],
-			"variant": "doe: 5, stag: 1"
-		},
-		{
-			"at": [
-				4938.5,
-				8988.5
-			],
-			"count": 4.0,
-			"creature": "grouse",
-			"name": "Upper25_46c",
-			"tile": [
-				25,
-				46
-			],
-			"variant": "wood_grouse"
-		},
-		{
-			"at": [
-				5075.5,
-				8947.5
-			],
-			"count": 3.0,
-			"creature": "hare",
-			"name": "Upper26_46a",
-			"tile": [
-				26,
 				46
 			],
 			"variant": "field_hare: 2, white_hare: 2"
 		},
 		{
 			"at": [
+				5049.5,
+				8983.5
+			],
+			"count": 6.0,
+			"creature": "deer",
+			"name": "Upper26_46a",
+			"tile": [
+				26,
+				46
+			],
+			"variant": "doe: 5, stag: 1"
+		},
+		{
+			"at": [
 				5099.5,
 				8867.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 2.0,
+			"creature": "bristleback",
 			"name": "Upper26_46b",
 			"tile": [
 				26,
 				46
 			],
-			"variant": "grey_wolf"
+			"variant": "pale_bristleback: 3, moss_bristleback: 1"
+		},
+		{
+			"at": [
+				5165.5,
+				8917.5
+			],
+			"count": 5.0,
+			"creature": "deer",
+			"name": "Upper26_46c",
+			"tile": [
+				26,
+				46
+			],
+			"variant": "doe: 5, stag: 1"
 		},
 		{
 			"at": [
@@ -55862,42 +55918,42 @@
 				5252.5,
 				8897.5
 			],
-			"count": 1.0,
-			"creature": "bear",
+			"count": 5.0,
+			"creature": "grouse",
 			"name": "Upper27_46b",
 			"tile": [
 				27,
 				46
 			],
-			"variant": "brown_bear"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				5330.5,
 				8938.5
 			],
-			"count": 4.0,
-			"creature": "hare",
+			"count": 3.0,
+			"creature": "deer",
 			"name": "Upper27_46c",
 			"tile": [
 				27,
 				46
 			],
-			"variant": "field_hare: 2, white_hare: 2"
+			"variant": "doe: 5, stag: 1"
 		},
 		{
 			"at": [
 				5469.5,
 				8977.5
 			],
-			"count": 1.0,
-			"creature": "moose",
+			"count": 4.0,
+			"creature": "hare",
 			"name": "Upper28_46a",
 			"tile": [
 				28,
 				46
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "field_hare: 2, white_hare: 2"
 		},
 		{
 			"at": [
@@ -55957,45 +56013,45 @@
 		},
 		{
 			"at": [
-				6325.5,
-				9009.5
+				6297.5,
+				8931.5
 			],
 			"count": 2.0,
-			"creature": "grouse",
+			"creature": "hound",
 			"name": "Upper32_46b",
 			"tile": [
 				32,
 				46
 			],
-			"variant": "wood_grouse"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
-				6318.5,
-				8867.5
+				6325.5,
+				9009.5
 			],
-			"count": 2.0,
-			"creature": "wolf",
+			"count": 3.0,
+			"creature": "hound",
 			"name": "Upper32_46c",
 			"tile": [
 				32,
 				46
 			],
-			"variant": "black_wolf"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
-				6561.5,
-				8838.5
+				6569.5,
+				8864.5
 			],
 			"count": 3.0,
-			"creature": "wisp",
-			"name": "UpperLights2",
+			"creature": "grouse",
+			"name": "Upper34_46a",
 			"tile": [
 				34,
 				46
 			],
-			"variant": "far_wisp"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -56003,13 +56059,13 @@
 				8983.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "moose",
 			"name": "Upper35_46a",
 			"tile": [
 				35,
 				46
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "bull_moose"
 		},
 		{
 			"at": [
@@ -56030,168 +56086,168 @@
 				3644.5,
 				9138.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 2.0,
+			"creature": "strider",
 			"name": "Upper18_47a",
 			"tile": [
 				18,
 				47
 			],
-			"variant": "white_wolf"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				3602.5,
 				9027.5
 			],
-			"count": 6.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "strider",
 			"name": "Upper18_47b",
 			"tile": [
 				18,
 				47
 			],
-			"variant": "moor_grouse"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				3774.5,
 				9214.5
 			],
-			"count": 6.0,
-			"creature": "grouse",
+			"count": 3.0,
+			"creature": "stoat",
 			"name": "Upper19_47a",
 			"tile": [
 				19,
 				47
 			],
-			"variant": "moor_grouse"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
 				3775.5,
 				9029.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 4.0,
+			"creature": "hare",
 			"name": "Upper19_47b",
 			"tile": [
 				19,
 				47
 			],
-			"variant": "white_wolf"
+			"variant": "white_hare: 2, dune_hare: 1"
 		},
 		{
 			"at": [
 				3787.5,
 				9133.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "strider",
 			"name": "Upper19_47c",
 			"tile": [
 				19,
 				47
 			],
-			"variant": "white_wolf"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				3894.5,
 				9060.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 3.0,
+			"creature": "stoat",
 			"name": "Upper20_47a",
 			"tile": [
 				20,
 				47
 			],
-			"variant": "moor_fox"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
 				3952.5,
 				9147.5
 			],
-			"count": 7.0,
-			"creature": "grouse",
+			"count": 4.0,
+			"creature": "stoat",
 			"name": "Upper20_47b",
 			"tile": [
 				20,
 				47
 			],
-			"variant": "moor_grouse"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
 				4139.5,
 				9063.5
 			],
-			"count": 2.0,
-			"creature": "beetle",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper21_47a",
 			"tile": [
 				21,
 				47
 			],
-			"variant": "rust_beetle"
+			"variant": "white_wolf"
 		},
 		{
 			"at": [
 				4153.5,
 				9146.5
 			],
-			"count": 3.0,
-			"creature": "stoat",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper21_47b",
 			"tile": [
 				21,
 				47
 			],
-			"variant": "white_stoat"
+			"variant": "gulon: 1, hoary_gulon: 2"
 		},
 		{
 			"at": [
 				4036.5,
 				9210.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 5.0,
+			"creature": "marmot",
 			"name": "Upper21_47c",
 			"tile": [
 				21,
 				47
 			],
-			"variant": "gulon: 1, hoary_gulon: 2"
+			"variant": "moor_marmot: 3, hoary_marmot: 1"
 		},
 		{
 			"at": [
 				4054.5,
 				9032.5
 			],
-			"count": 4.0,
-			"creature": "stoat",
+			"count": 2.0,
+			"creature": "strider",
 			"name": "Upper21_47d",
 			"tile": [
 				21,
 				47
 			],
-			"variant": "white_stoat"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
 				4271.5,
 				9190.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 5.0,
+			"creature": "grouse",
 			"name": "Upper22_47a",
 			"tile": [
 				22,
 				47
 			],
-			"variant": "gulon: 1, hoary_gulon: 2"
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
@@ -56199,41 +56255,41 @@
 				9115.5
 			],
 			"count": 4.0,
-			"creature": "wolf",
+			"creature": "hare",
 			"name": "Upper22_47b",
 			"tile": [
 				22,
 				47
 			],
-			"variant": "white_wolf"
+			"variant": "white_hare: 2, dune_hare: 1"
 		},
 		{
 			"at": [
 				4246.5,
 				9048.5
 			],
-			"count": 2.0,
-			"creature": "strider",
+			"count": 5.0,
+			"creature": "grouse",
 			"name": "Upper22_47c",
 			"tile": [
 				22,
 				47
 			],
-			"variant": "white_strider: 3, grey_strider: 1"
+			"variant": "moor_grouse"
 		},
 		{
 			"at": [
 				4540.5,
 				9026.5
 			],
-			"count": 2.0,
-			"creature": "moose",
+			"count": 3.0,
+			"creature": "grouse",
 			"name": "Upper23_47a",
 			"tile": [
 				23,
 				47
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -56241,13 +56297,13 @@
 				9134.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "mossback",
 			"name": "Upper23_47b",
 			"tile": [
 				23,
 				47
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
@@ -56255,13 +56311,13 @@
 				9205.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "moose",
 			"name": "Upper23_47c",
 			"tile": [
 				23,
 				47
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "cow_moose: 2, bull_moose: 1"
 		},
 		{
 			"at": [
@@ -56282,49 +56338,63 @@
 				4710.5,
 				9215.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper24_47b",
 			"tile": [
 				24,
 				47
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "white_hare"
 		},
 		{
 			"at": [
 				4614.5,
 				9130.5
 			],
-			"count": 3.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper24_47c",
 			"tile": [
 				24,
 				47
 			],
-			"variant": "wood_grouse"
+			"variant": "gulon"
+		},
+		{
+			"at": [
+				4968.5,
+				9024.5
+			],
+			"count": 1.0,
+			"creature": "lynx",
+			"name": "CarryLynx",
+			"tile": [
+				25,
+				47
+			],
+			"variant": "wood_lynx"
 		},
 		{
 			"at": [
 				4969.5,
 				9156.5
 			],
-			"count": 1.0,
-			"creature": "heron",
+			"count": 2.0,
+			"creature": "strider",
 			"name": "Upper25_47a",
 			"tile": [
 				25,
 				47
 			],
-			"variant": "grey_heron: 2, night_heron: 1"
+			"variant": "grey_strider: 1, crested_strider: 1"
 		},
 		{
 			"at": [
 				4859.5,
 				9170.5
 			],
-			"count": 3.0,
+			"count": 4.0,
 			"creature": "wolf",
 			"name": "Upper25_47b",
 			"tile": [
@@ -56339,13 +56409,13 @@
 				9089.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "beetle",
 			"name": "Upper25_47c",
 			"tile": [
 				25,
 				47
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "midnight_beetle: 1, horned_beetle: 2"
 		},
 		{
 			"at": [
@@ -56391,31 +56461,17 @@
 		},
 		{
 			"at": [
-				5007.5,
-				9083.5
+				5042.5,
+				9073.5
 			],
-			"count": 3.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "mossback",
 			"name": "Upper26_47b",
 			"tile": [
 				26,
 				47
 			],
-			"variant": "stag: 2, doe: 3"
-		},
-		{
-			"at": [
-				5094.5,
-				9036.5
-			],
-			"count": 2.0,
-			"creature": "hare",
-			"name": "Upper26_47c",
-			"tile": [
-				26,
-				47
-			],
-			"variant": "white_hare"
+			"variant": "mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
@@ -56436,14 +56492,14 @@
 				5311.5,
 				9037.5
 			],
-			"count": 2.0,
-			"creature": "wolf",
+			"count": 4.0,
+			"creature": "deer",
 			"name": "Upper27_47b",
 			"tile": [
 				27,
 				47
 			],
-			"variant": "grey_wolf: 2, white_wolf: 2"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
@@ -56458,6 +56514,20 @@
 				47
 			],
 			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				5484.5,
+				9084.5
+			],
+			"count": 1.0,
+			"creature": "bear",
+			"name": "CarryBear",
+			"tile": [
+				28,
+				47
+			],
+			"variant": "brown_bear"
 		},
 		{
 			"at": [
@@ -56489,8 +56559,8 @@
 		},
 		{
 			"at": [
-				6441.5,
-				9125.5
+				6440.5,
+				9130.5
 			],
 			"count": 6.0,
 			"creature": "candle_moth",
@@ -56507,27 +56577,27 @@
 				9186.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "bear",
 			"name": "Upper33_47a",
 			"tile": [
 				33,
 				47
 			],
-			"variant": "hoary_gulon"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
-				6375.5,
-				9179.5
+				6360.5,
+				9214.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 2.0,
+			"creature": "hound",
 			"name": "Upper33_47b",
 			"tile": [
 				33,
 				47
 			],
-			"variant": "hoary_gulon"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
@@ -56548,51 +56618,65 @@
 				6655.5,
 				9208.5
 			],
-			"count": 1.0,
-			"creature": "moose",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper34_47a",
 			"tile": [
 				34,
-				47
-			],
-			"variant": "bull_moose"
-		},
-		{
-			"at": [
-				6746.5,
-				9149.5
-			],
-			"count": 1.0,
-			"creature": "bear",
-			"name": "Upper35_47a",
-			"tile": [
-				35,
-				47
-			],
-			"variant": "old_bear: 2, brown_bear: 1"
-		},
-		{
-			"at": [
-				6877.5,
-				9122.5
-			],
-			"count": 4.0,
-			"creature": "wolf",
-			"name": "Upper35_47b",
-			"tile": [
-				35,
 				47
 			],
 			"variant": "black_wolf"
 		},
 		{
 			"at": [
+				6746.5,
+				9135.5
+			],
+			"count": 1.0,
+			"creature": "fox",
+			"name": "Upper35_47a",
+			"tile": [
+				35,
+				47
+			],
+			"variant": "black_fox"
+		},
+		{
+			"at": [
+				6877.5,
+				9122.5
+			],
+			"count": 3.0,
+			"creature": "bristleback",
+			"name": "Upper35_47b",
+			"tile": [
+				35,
+				47
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
 				3709.5,
 				9329.5
 			],
-			"count": 5.0,
-			"creature": "marmot",
+			"count": 2.0,
+			"creature": "stoat",
 			"name": "Upper19_48a",
+			"tile": [
+				19,
+				48
+			],
+			"variant": "white_stoat"
+		},
+		{
+			"at": [
+				3809.5,
+				9313.5
+			],
+			"count": 6.0,
+			"creature": "marmot",
+			"name": "Upper19_48b",
 			"tile": [
 				19,
 				48
@@ -56601,45 +56685,31 @@
 		},
 		{
 			"at": [
-				3809.5,
-				9313.5
-			],
-			"count": 2.0,
-			"creature": "beetle",
-			"name": "Upper19_48b",
-			"tile": [
-				19,
-				48
-			],
-			"variant": "rust_beetle"
-		},
-		{
-			"at": [
 				3871.5,
 				9393.5
 			],
-			"count": 1.0,
-			"creature": "mossback",
+			"count": 3.0,
+			"creature": "deer",
 			"name": "Upper20_48a",
 			"tile": [
 				20,
 				48
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
 				3982.5,
 				9324.5
 			],
-			"count": 5.0,
-			"creature": "grouse",
+			"count": 4.0,
+			"creature": "stoat",
 			"name": "Upper20_48b",
 			"tile": [
 				20,
 				48
 			],
-			"variant": "moor_grouse"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
@@ -56674,28 +56744,28 @@
 				4075.5,
 				9368.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 4.0,
+			"creature": "grouse",
 			"name": "Upper21_48b",
 			"tile": [
 				21,
 				48
 			],
-			"variant": "black_fox: 2, red_fox: 1"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				4246.5,
 				9283.5
 			],
-			"count": 3.0,
-			"creature": "wolf",
+			"count": 2.0,
+			"creature": "strider",
 			"name": "Upper22_48a",
 			"tile": [
 				22,
 				48
 			],
-			"variant": "white_wolf"
+			"variant": "white_strider: 3, grey_strider: 1"
 		},
 		{
 			"at": [
@@ -56703,36 +56773,8 @@
 				9259.5
 			],
 			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper22_48b",
-			"tile": [
-				22,
-				48
-			],
-			"variant": "moor_fox"
-		},
-		{
-			"at": [
-				4358.5,
-				9395.5
-			],
-			"count": 2.0,
-			"creature": "moose",
-			"name": "Upper22_48c",
-			"tile": [
-				22,
-				48
-			],
-			"variant": "cow_moose: 2, bull_moose: 1"
-		},
-		{
-			"at": [
-				4224.5,
-				9366.5
-			],
-			"count": 1.0,
 			"creature": "gulon",
-			"name": "Upper22_48d",
+			"name": "Upper22_48b",
 			"tile": [
 				22,
 				48
@@ -56741,66 +56783,94 @@
 		},
 		{
 			"at": [
+				4358.5,
+				9395.5
+			],
+			"count": 3.0,
+			"creature": "deer",
+			"name": "Upper22_48c",
+			"tile": [
+				22,
+				48
+			],
+			"variant": "stag: 2, doe: 3"
+		},
+		{
+			"at": [
+				4224.5,
+				9366.5
+			],
+			"count": 4.0,
+			"creature": "wolf",
+			"name": "Upper22_48d",
+			"tile": [
+				22,
+				48
+			],
+			"variant": "white_wolf"
+		},
+		{
+			"at": [
 				4446.5,
 				9375.5
 			],
-			"count": 2.0,
-			"creature": "beetle",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper23_48a",
 			"tile": [
 				23,
 				48
 			],
-			"variant": "midnight_beetle: 1, horned_beetle: 2"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
 				4561.5,
 				9332.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
+			"count": 2.0,
+			"creature": "moose",
 			"name": "Upper23_48b",
 			"tile": [
 				23,
-				48
-			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
-		},
-		{
-			"at": [
-				4623.5,
-				9253.5
-			],
-			"count": 2.0,
-			"creature": "beetle",
-			"name": "Upper24_48a",
-			"tile": [
-				24,
-				48
-			],
-			"variant": "midnight_beetle: 1, horned_beetle: 2"
-		},
-		{
-			"at": [
-				4721.5,
-				9378.5
-			],
-			"count": 2.0,
-			"creature": "moose",
-			"name": "Upper24_48b",
-			"tile": [
-				24,
 				48
 			],
 			"variant": "cow_moose: 2, bull_moose: 1"
 		},
 		{
 			"at": [
+				4623.5,
+				9253.5
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Upper24_48a",
+			"tile": [
+				24,
+				48
+			],
+			"variant": "mossback: 1, lichen_mossback: 2"
+		},
+		{
+			"at": [
+				4721.5,
+				9378.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "Upper24_48b",
+			"tile": [
+				24,
+				48
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
 				4968.5,
 				9270.5
 			],
-			"count": 2.0,
+			"count": 1.0,
 			"creature": "moose",
 			"name": "Upper25_48a",
 			"tile": [
@@ -56815,13 +56885,13 @@
 				9343.5
 			],
 			"count": 1.0,
-			"creature": "moose",
+			"creature": "lynx",
 			"name": "Upper25_48b",
 			"tile": [
 				25,
 				48
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "wood_lynx: 2, shade_lynx: 1"
 		},
 		{
 			"at": [
@@ -56856,14 +56926,14 @@
 				5093.5,
 				9399.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper26_48b",
 			"tile": [
 				26,
 				48
 			],
-			"variant": "wood_grouse"
+			"variant": "brown_bear: 3, old_bear: 1"
 		},
 		{
 			"at": [
@@ -56884,14 +56954,14 @@
 				5374.5,
 				9312.5
 			],
-			"count": 4.0,
-			"creature": "deer",
+			"count": 3.0,
+			"creature": "grouse",
 			"name": "Upper27_48a",
 			"tile": [
 				27,
 				48
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -56899,18 +56969,18 @@
 				9407.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "gulon",
 			"name": "Upper27_48b",
 			"tile": [
 				27,
 				48
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "gulon"
 		},
 		{
 			"at": [
-				5513.5,
-				9282.5
+				5514.5,
+				9283.5
 			],
 			"count": 1.0,
 			"creature": "sorry",
@@ -56923,17 +56993,17 @@
 		},
 		{
 			"at": [
-				5424.5,
-				9243.5
+				5421.5,
+				9240.5
 			],
-			"count": 4.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper28_48a",
 			"tile": [
 				28,
 				48
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "black_fox: 2, red_fox: 1"
 		},
 		{
 			"at": [
@@ -56968,14 +57038,14 @@
 				6318.5,
 				9352.5
 			],
-			"count": 1.0,
-			"creature": "bear",
+			"count": 2.0,
+			"creature": "beetle",
 			"name": "Upper32_48c",
 			"tile": [
 				32,
 				48
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "midnight_beetle"
 		},
 		{
 			"at": [
@@ -57024,14 +57094,14 @@
 				6737.5,
 				9257.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 2.0,
+			"creature": "deer",
 			"name": "Upper35_48b",
 			"tile": [
 				35,
 				48
 			],
-			"variant": "hoary_gulon"
+			"variant": "stag"
 		},
 		{
 			"at": [
@@ -57039,13 +57109,13 @@
 				9425.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "bear",
 			"name": "Upper20_49a",
 			"tile": [
 				20,
 				49
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "brown_bear: 3, old_bear: 1"
 		},
 		{
 			"at": [
@@ -57067,13 +57137,13 @@
 				9440.5
 			],
 			"count": 1.0,
-			"creature": "fox",
+			"creature": "bear",
 			"name": "Upper21_49b",
 			"tile": [
 				21,
 				49
 			],
-			"variant": "black_fox: 2, red_fox: 1"
+			"variant": "brown_bear: 3, old_bear: 1"
 		},
 		{
 			"at": [
@@ -57081,41 +57151,41 @@
 				9480.5
 			],
 			"count": 3.0,
-			"creature": "wolf",
+			"creature": "grouse",
 			"name": "Upper21_49c",
 			"tile": [
 				21,
 				49
 			],
-			"variant": "grey_wolf: 2, white_wolf: 2"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				4040.5,
 				9587.5
 			],
-			"count": 1.0,
-			"creature": "lynx",
+			"count": 3.0,
+			"creature": "stoat",
 			"name": "Upper21_49d",
 			"tile": [
 				21,
 				49
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
 				4337.5,
 				9541.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 2.0,
+			"creature": "hare",
 			"name": "Upper22_49a",
 			"tile": [
 				22,
 				49
 			],
-			"variant": "wood_grouse"
+			"variant": "white_hare"
 		},
 		{
 			"at": [
@@ -57123,13 +57193,13 @@
 				9460.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "lynx",
 			"name": "Upper23_49a",
 			"tile": [
 				23,
 				49
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "wood_lynx: 2, shade_lynx: 1"
 		},
 		{
 			"at": [
@@ -57137,36 +57207,22 @@
 				9536.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "bear",
 			"name": "Upper23_49b",
 			"tile": [
 				23,
 				49
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "brown_bear: 3, old_bear: 1"
 		},
 		{
 			"at": [
 				4659.5,
 				9587.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
-			"name": "Upper24_49a",
-			"tile": [
-				24,
-				49
-			],
-			"variant": "grey_wolf: 2, white_wolf: 2"
-		},
-		{
-			"at": [
-				4776.5,
-				9554.5
-			],
 			"count": 1.0,
 			"creature": "lynx",
-			"name": "Upper24_49b",
+			"name": "Upper24_49a",
 			"tile": [
 				24,
 				49
@@ -57175,12 +57231,12 @@
 		},
 		{
 			"at": [
-				4726.5,
-				9485.5
+				4708.5,
+				9480.5
 			],
 			"count": 2.0,
 			"creature": "hare",
-			"name": "Upper24_49c",
+			"name": "Upper24_49b",
 			"tile": [
 				24,
 				49
@@ -57189,24 +57245,38 @@
 		},
 		{
 			"at": [
+				4776.5,
+				9554.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "Upper24_49c",
+			"tile": [
+				24,
+				49
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
 				4808.5,
 				9452.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "lynx",
 			"name": "Upper25_49a",
 			"tile": [
 				25,
 				49
 			],
-			"variant": "gulon"
+			"variant": "wood_lynx: 2, shade_lynx: 1"
 		},
 		{
 			"at": [
 				4880.5,
 				9523.5
 			],
-			"count": 2.0,
+			"count": 3.0,
 			"creature": "stoat",
 			"name": "Upper25_49b",
 			"tile": [
@@ -57220,21 +57290,21 @@
 				4979.5,
 				9570.5
 			],
-			"count": 3.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper25_49c",
 			"tile": [
 				25,
 				49
 			],
-			"variant": "wood_grouse"
+			"variant": "gulon"
 		},
 		{
 			"at": [
 				4932.5,
 				9443.5
 			],
-			"count": 4.0,
+			"count": 2.0,
 			"creature": "stoat",
 			"name": "Upper25_49d",
 			"tile": [
@@ -57248,28 +57318,28 @@
 				5129.5,
 				9565.5
 			],
-			"count": 3.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "beetle",
 			"name": "Upper26_49a",
 			"tile": [
 				26,
 				49
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "midnight_beetle: 1, horned_beetle: 2"
 		},
 		{
 			"at": [
 				5030.5,
 				9461.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper26_49b",
 			"tile": [
 				26,
 				49
 			],
-			"variant": "wood_grouse"
+			"variant": "black_fox: 2, red_fox: 1"
 		},
 		{
 			"at": [
@@ -57277,41 +57347,55 @@
 				9566.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "fox",
 			"name": "Upper27_49a",
 			"tile": [
 				27,
 				49
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "black_fox: 2, red_fox: 1"
 		},
 		{
 			"at": [
 				5230.5,
 				9498.5
 			],
-			"count": 4.0,
-			"creature": "stoat",
+			"count": 2.0,
+			"creature": "moose",
 			"name": "Upper27_49b",
 			"tile": [
 				27,
 				49
 			],
-			"variant": "white_stoat"
+			"variant": "cow_moose: 2, bull_moose: 1"
 		},
 		{
 			"at": [
 				5330.5,
 				9457.5
 			],
-			"count": 4.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper27_49c",
 			"tile": [
 				27,
 				49
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "brown_bear: 3, old_bear: 1"
+		},
+		{
+			"at": [
+				5525.5,
+				9548.5
+			],
+			"count": 2.0,
+			"creature": "wolf",
+			"name": "CarryWinter",
+			"tile": [
+				28,
+				49
+			],
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
@@ -57319,27 +57403,27 @@
 				9530.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "lynx",
 			"name": "Upper28_49a",
 			"tile": [
 				28,
 				49
 			],
-			"variant": "gulon"
+			"variant": "wood_lynx: 2, shade_lynx: 1"
 		},
 		{
 			"at": [
-				5427.5,
-				9422.5
+				5491.5,
+				9434.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 2.0,
+			"creature": "deer",
 			"name": "Upper28_49b",
 			"tile": [
 				28,
 				49
 			],
-			"variant": "wood_grouse"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
@@ -57357,22 +57441,22 @@
 		},
 		{
 			"at": [
-				5595.5,
-				9528.5
+				5573.5,
+				9473.5
 			],
-			"count": 3.0,
-			"creature": "hare",
+			"count": 4.0,
+			"creature": "grouse",
 			"name": "Upper29_49b",
 			"tile": [
 				29,
 				49
 			],
-			"variant": "white_hare"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
-				5730.5,
-				9583.5
+				5704.5,
+				9593.5
 			],
 			"count": 1.0,
 			"creature": "fox",
@@ -57427,24 +57511,38 @@
 		},
 		{
 			"at": [
-				6009.5,
-				9561.5
+				5964.5,
+				9592.5
 			],
-			"count": 1.0,
-			"creature": "fox",
+			"count": 3.0,
+			"creature": "grouse",
 			"name": "Upper31_49b",
 			"tile": [
 				31,
 				49
 			],
-			"variant": "black_fox: 2, red_fox: 1"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
-				6161.5,
-				9550.5
+				6041.5,
+				9551.5
 			],
 			"count": 2.0,
+			"creature": "deer",
+			"name": "Upper31_49c",
+			"tile": [
+				31,
+				49
+			],
+			"variant": "stag: 2, doe: 3"
+		},
+		{
+			"at": [
+				6210.5,
+				9566.5
+			],
+			"count": 3.0,
 			"creature": "hare",
 			"name": "Upper32_49a",
 			"tile": [
@@ -57486,23 +57584,51 @@
 				6390.5,
 				9447.5
 			],
-			"count": 1.0,
-			"creature": "beetle",
+			"count": 2.0,
+			"creature": "deer",
 			"name": "Upper33_49c",
 			"tile": [
 				33,
 				49
 			],
-			"variant": "midnight_beetle: 1, horned_beetle: 2"
+			"variant": "stag: 2, doe: 3"
+		},
+		{
+			"at": [
+				6516.5,
+				9486.5
+			],
+			"count": 1.0,
+			"creature": "deer",
+			"name": "Upper33_49d",
+			"tile": [
+				33,
+				49
+			],
+			"variant": "stag"
 		},
 		{
 			"at": [
 				6686.5,
 				9444.5
 			],
+			"count": 4.0,
+			"creature": "wolf",
+			"name": "Upper34_49a",
+			"tile": [
+				34,
+				49
+			],
+			"variant": "black_wolf"
+		},
+		{
+			"at": [
+				6596.5,
+				9444.5
+			],
 			"count": 3.0,
 			"creature": "hound",
-			"name": "Upper34_49a",
+			"name": "Upper34_49b",
 			"tile": [
 				34,
 				49
@@ -57511,26 +57637,54 @@
 		},
 		{
 			"at": [
-				6596.5,
-				9444.5
+				6700.5,
+				9575.5
 			],
-			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper34_49b",
+			"count": 2.0,
+			"creature": "deer",
+			"name": "Upper34_49c",
 			"tile": [
 				34,
 				49
 			],
-			"variant": "black_fox"
+			"variant": "stag"
 		},
 		{
 			"at": [
 				4416.5,
 				9611.5
 			],
+			"count": 2.0,
+			"creature": "moose",
+			"name": "Upper23_50a",
+			"tile": [
+				23,
+				50
+			],
+			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				4561.5,
+				9623.5
+			],
+			"count": 4.0,
+			"creature": "deer",
+			"name": "Upper23_50b",
+			"tile": [
+				23,
+				50
+			],
+			"variant": "stag: 2, doe: 3"
+		},
+		{
+			"at": [
+				4461.5,
+				9705.5
+			],
 			"count": 1.0,
 			"creature": "bear",
-			"name": "Upper23_50a",
+			"name": "Upper23_50c",
 			"tile": [
 				23,
 				50
@@ -57539,38 +57693,10 @@
 		},
 		{
 			"at": [
-				4561.5,
-				9623.5
-			],
-			"count": 2.0,
-			"creature": "beetle",
-			"name": "Upper23_50b",
-			"tile": [
-				23,
-				50
-			],
-			"variant": "midnight_beetle: 1, horned_beetle: 2"
-		},
-		{
-			"at": [
-				4461.5,
-				9705.5
-			],
-			"count": 1.0,
-			"creature": "mossback",
-			"name": "Upper23_50c",
-			"tile": [
-				23,
-				50
-			],
-			"variant": "mossback: 1, lichen_mossback: 2"
-		},
-		{
-			"at": [
 				4559.5,
 				9717.5
 			],
-			"count": 4.0,
+			"count": 3.0,
 			"creature": "wolf",
 			"name": "Upper23_50d",
 			"tile": [
@@ -57584,14 +57710,14 @@
 				4640.5,
 				9696.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper24_50a",
 			"tile": [
 				24,
 				50
 			],
-			"variant": "wood_grouse"
+			"variant": "white_hare"
 		},
 		{
 			"at": [
@@ -57613,36 +57739,8 @@
 				9790.5
 			],
 			"count": 1.0,
-			"creature": "beetle",
-			"name": "Upper25_50a",
-			"tile": [
-				25,
-				50
-			],
-			"variant": "midnight_beetle: 1, horned_beetle: 2"
-		},
-		{
-			"at": [
-				4892.5,
-				9715.5
-			],
-			"count": 4.0,
-			"creature": "grouse",
-			"name": "Upper25_50b",
-			"tile": [
-				25,
-				50
-			],
-			"variant": "wood_grouse"
-		},
-		{
-			"at": [
-				4975.5,
-				9728.5
-			],
-			"count": 1.0,
 			"creature": "moose",
-			"name": "Upper25_50c",
+			"name": "Upper25_50a",
 			"tile": [
 				25,
 				50
@@ -57651,73 +57749,87 @@
 		},
 		{
 			"at": [
+				4892.5,
+				9715.5
+			],
+			"count": 2.0,
+			"creature": "wolf",
+			"name": "Upper25_50b",
+			"tile": [
+				25,
+				50
+			],
+			"variant": "grey_wolf: 2, white_wolf: 2"
+		},
+		{
+			"at": [
+				4975.5,
+				9728.5
+			],
+			"count": 1.0,
+			"creature": "gulon",
+			"name": "Upper25_50c",
+			"tile": [
+				25,
+				50
+			],
+			"variant": "gulon"
+		},
+		{
+			"at": [
 				5134.5,
 				9774.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "mossback",
 			"name": "Upper26_50a",
 			"tile": [
 				26,
 				50
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
 				5339.5,
 				9785.5
 			],
-			"count": 4.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper27_50a",
 			"tile": [
 				27,
 				50
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "wood_lynx: 2, shade_lynx: 1"
 		},
 		{
 			"at": [
-				5360.5,
-				9657.5
+				5364.5,
+				9654.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 2.0,
+			"creature": "beetle",
 			"name": "Upper27_50b",
 			"tile": [
 				27,
 				50
 			],
-			"variant": "wood_grouse"
+			"variant": "midnight_beetle: 1, horned_beetle: 2"
 		},
 		{
 			"at": [
 				5472.5,
 				9662.5
 			],
-			"count": 4.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "bear",
 			"name": "Upper28_50a",
 			"tile": [
 				28,
 				50
 			],
-			"variant": "wood_grouse"
-		},
-		{
-			"at": [
-				5567.5,
-				9617.5
-			],
-			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper28_50b",
-			"tile": [
-				28,
-				50
-			],
-			"variant": "black_fox: 2, red_fox: 1"
+			"variant": "brown_bear: 3, old_bear: 1"
 		},
 		{
 			"at": [
@@ -57725,22 +57837,36 @@
 				9768.5
 			],
 			"count": 2.0,
-			"creature": "hare",
-			"name": "Upper28_50c",
+			"creature": "deer",
+			"name": "Upper28_50b",
 			"tile": [
 				28,
 				50
 			],
-			"variant": "white_hare"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
 				5710.5,
 				9716.5
 			],
-			"count": 3.0,
-			"creature": "hare",
+			"count": 4.0,
+			"creature": "deer",
 			"name": "Upper29_50a",
+			"tile": [
+				29,
+				50
+			],
+			"variant": "stag: 2, doe: 3"
+		},
+		{
+			"at": [
+				5578.5,
+				9614.5
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Upper29_50b",
 			"tile": [
 				29,
 				50
@@ -57752,42 +57878,28 @@
 				5587.5,
 				9766.5
 			],
-			"count": 1.0,
-			"creature": "moose",
-			"name": "Upper29_50b",
+			"count": 3.0,
+			"creature": "grouse",
+			"name": "Upper29_50c",
 			"tile": [
 				29,
 				50
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
-		},
-		{
-			"at": [
-				5870.5,
-				9790.5
-			],
-			"count": 1.0,
-			"creature": "camp_jay",
-			"name": "JaysKettles",
-			"tile": [
-				30,
-				50
-			],
-			"variant": "camp_jay"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				5865.5,
 				9700.5
 			],
-			"count": 2.0,
-			"creature": "wolf",
+			"count": 4.0,
+			"creature": "stoat",
 			"name": "Upper30_50a",
 			"tile": [
 				30,
 				50
 			],
-			"variant": "grey_wolf: 2, white_wolf: 2"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
@@ -57795,27 +57907,27 @@
 				9617.5
 			],
 			"count": 3.0,
-			"creature": "deer",
+			"creature": "grouse",
 			"name": "Upper30_50b",
 			"tile": [
 				30,
 				50
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				5769.5,
 				9785.5
 			],
-			"count": 2.0,
-			"creature": "deer",
+			"count": 1.0,
+			"creature": "fox",
 			"name": "Upper30_50c",
 			"tile": [
 				30,
 				50
 			],
-			"variant": "stag: 2, doe: 3"
+			"variant": "black_fox: 2, red_fox: 1"
 		},
 		{
 			"at": [
@@ -57851,41 +57963,27 @@
 				9763.5
 			],
 			"count": 4.0,
-			"creature": "deer",
+			"creature": "grouse",
 			"name": "Upper32_50b",
 			"tile": [
 				32,
 				50
 			],
-			"variant": "stag: 2, doe: 3"
-		},
-		{
-			"at": [
-				6230.5,
-				9648.5
-			],
-			"count": 2.0,
-			"creature": "hare",
-			"name": "Upper32_50c",
-			"tile": [
-				32,
-				50
-			],
-			"variant": "white_hare"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
 				6243.5,
 				9748.5
 			],
-			"count": 1.0,
-			"creature": "fox",
-			"name": "Upper32_50d",
+			"count": 3.0,
+			"creature": "grouse",
+			"name": "Upper32_50c",
 			"tile": [
 				32,
 				50
 			],
-			"variant": "black_fox: 2, red_fox: 1"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -57917,24 +58015,24 @@
 		},
 		{
 			"at": [
-				6786.5,
-				9645.5
+				6789.5,
+				9635.5
 			],
-			"count": 3.0,
-			"creature": "grouse",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper35_50a",
 			"tile": [
 				35,
 				50
 			],
-			"variant": "wood_grouse"
+			"variant": "hoary_gulon"
 		},
 		{
 			"at": [
 				6991.5,
 				9738.5
 			],
-			"count": 2.0,
+			"count": 3.0,
 			"creature": "hound",
 			"name": "Upper36_50a",
 			"tile": [
@@ -57949,27 +58047,27 @@
 				9678.5
 			],
 			"count": 1.0,
-			"creature": "deer",
+			"creature": "mossback",
 			"name": "Upper36_50b",
 			"tile": [
 				36,
 				50
 			],
-			"variant": "stag"
+			"variant": "elder_mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
 				4688.5,
 				9793.5
 			],
-			"count": 1.0,
-			"creature": "beetle",
+			"count": 4.0,
+			"creature": "grouse",
 			"name": "Upper24_51a",
 			"tile": [
 				24,
 				51
 			],
-			"variant": "midnight_beetle: 1, horned_beetle: 2"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -57977,13 +58075,13 @@
 				9901.5
 			],
 			"count": 3.0,
-			"creature": "hare",
+			"creature": "wolf",
 			"name": "Upper27_51a",
 			"tile": [
 				27,
 				51
 			],
-			"variant": "white_hare"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
@@ -58004,14 +58102,14 @@
 				5559.5,
 				9876.5
 			],
-			"count": 3.0,
-			"creature": "stoat",
+			"count": 4.0,
+			"creature": "wolf",
 			"name": "Upper28_51a",
 			"tile": [
 				28,
 				51
 			],
-			"variant": "white_stoat"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
@@ -58019,18 +58117,32 @@
 				9892.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "mossback",
 			"name": "Upper28_51b",
 			"tile": [
 				28,
 				51
 			],
-			"variant": "gulon"
+			"variant": "mossback: 1, lichen_mossback: 2"
+		},
+		{
+			"at": [
+				5865.5,
+				9798.5
+			],
+			"count": 1.0,
+			"creature": "camp_jay",
+			"name": "JaysKettles",
+			"tile": [
+				30,
+				51
+			],
+			"variant": "camp_jay"
 		},
 		{
 			"at": [
 				5804.5,
-				9943.5
+				9940.5
 			],
 			"count": 1.0,
 			"creature": "sorry",
@@ -58047,41 +58159,41 @@
 				9890.5
 			],
 			"count": 1.0,
-			"creature": "moose",
+			"creature": "bear",
 			"name": "Upper30_51a",
 			"tile": [
 				30,
-				51
-			],
-			"variant": "cow_moose: 2, bull_moose: 1"
-		},
-		{
-			"at": [
-				6076.5,
-				9939.5
-			],
-			"count": 1.0,
-			"creature": "bear",
-			"name": "Upper31_51a",
-			"tile": [
-				31,
 				51
 			],
 			"variant": "brown_bear: 3, old_bear: 1"
 		},
 		{
 			"at": [
+				6076.5,
+				9939.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "Upper31_51a",
+			"tile": [
+				31,
+				51
+			],
+			"variant": "white_stoat"
+		},
+		{
+			"at": [
 				6042.5,
 				9813.5
 			],
-			"count": 3.0,
-			"creature": "hare",
+			"count": 4.0,
+			"creature": "grouse",
 			"name": "Upper31_51b",
 			"tile": [
 				31,
 				51
 			],
-			"variant": "white_hare"
+			"variant": "wood_grouse"
 		},
 		{
 			"at": [
@@ -58117,13 +58229,13 @@
 				9889.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "mossback",
 			"name": "Upper32_51c",
 			"tile": [
 				32,
 				51
 			],
-			"variant": "wood_lynx: 2, shade_lynx: 1"
+			"variant": "mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
@@ -58144,14 +58256,14 @@
 				6891.5,
 				9829.5
 			],
-			"count": 4.0,
-			"creature": "wolf",
+			"count": 1.0,
+			"creature": "lynx",
 			"name": "Upper35_51b",
 			"tile": [
 				35,
 				51
 			],
-			"variant": "black_wolf"
+			"variant": "shade_lynx"
 		},
 		{
 			"at": [
@@ -58159,13 +58271,13 @@
 				9981.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "moose",
 			"name": "Upper36_51a",
 			"tile": [
 				36,
 				51
 			],
-			"variant": "old_bear: 2, brown_bear: 1"
+			"variant": "bull_moose"
 		},
 		{
 			"at": [
@@ -58200,14 +58312,14 @@
 				5510.5,
 				10168.5
 			],
-			"count": 2.0,
-			"creature": "hare",
+			"count": 1.0,
+			"creature": "mossback",
 			"name": "Upper28_52b",
 			"tile": [
 				28,
 				52
 			],
-			"variant": "white_hare"
+			"variant": "mossback: 1, lichen_mossback: 2"
 		},
 		{
 			"at": [
@@ -58215,55 +58327,55 @@
 				10092.5
 			],
 			"count": 2.0,
-			"creature": "hare",
+			"creature": "wolf",
 			"name": "Upper29_52a",
 			"tile": [
 				29,
 				52
 			],
-			"variant": "white_hare"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
 				5944.5,
 				10035.5
 			],
-			"count": 2.0,
-			"creature": "stoat",
+			"count": 4.0,
+			"creature": "wolf",
 			"name": "Upper30_52a",
 			"tile": [
 				30,
 				52
 			],
-			"variant": "white_stoat"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
 				5855.5,
 				10013.5
 			],
-			"count": 1.0,
-			"creature": "moose",
+			"count": 3.0,
+			"creature": "hare",
 			"name": "Upper30_52b",
 			"tile": [
 				30,
 				52
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "white_hare"
 		},
 		{
 			"at": [
 				5953.5,
 				10156.5
 			],
-			"count": 2.0,
-			"creature": "hare",
+			"count": 4.0,
+			"creature": "stoat",
 			"name": "Upper31_52a",
 			"tile": [
 				31,
 				52
 			],
-			"variant": "white_hare"
+			"variant": "white_stoat"
 		},
 		{
 			"at": [
@@ -58271,13 +58383,13 @@
 				10011.5
 			],
 			"count": 1.0,
-			"creature": "bear",
+			"creature": "fox",
 			"name": "Upper31_52b",
 			"tile": [
 				31,
 				52
 			],
-			"variant": "brown_bear: 3, old_bear: 1"
+			"variant": "black_fox: 2, red_fox: 1"
 		},
 		{
 			"at": [
@@ -58295,17 +58407,17 @@
 		},
 		{
 			"at": [
-				6211.5,
-				10032.5
+				6217.5,
+				10019.5
 			],
-			"count": 1.0,
-			"creature": "bear",
+			"count": 2.0,
+			"creature": "hare",
 			"name": "Upper32_52a",
 			"tile": [
 				32,
 				52
 			],
-			"variant": "brown_bear: 3, old_bear: 1"
+			"variant": "white_hare"
 		},
 		{
 			"at": [
@@ -58354,14 +58466,14 @@
 				7048.5,
 				10047.5
 			],
-			"count": 2.0,
-			"creature": "wolf",
+			"count": 3.0,
+			"creature": "hound",
 			"name": "Upper36_52c",
 			"tile": [
 				36,
 				52
 			],
-			"variant": "black_wolf"
+			"variant": "gloam_hound"
 		},
 		{
 			"at": [
@@ -58383,13 +58495,13 @@
 				10010.5
 			],
 			"count": 1.0,
-			"creature": "lynx",
+			"creature": "bear",
 			"name": "Upper37_52b",
 			"tile": [
 				37,
 				52
 			],
-			"variant": "shade_lynx"
+			"variant": "old_bear: 2, brown_bear: 1"
 		},
 		{
 			"at": [
@@ -58397,13 +58509,13 @@
 				10299.5
 			],
 			"count": 1.0,
-			"creature": "mossback",
+			"creature": "beetle",
 			"name": "Upper26_53a",
 			"tile": [
 				26,
 				53
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "midnight_beetle: 1, horned_beetle: 2"
 		},
 		{
 			"at": [
@@ -58411,13 +58523,13 @@
 				10200.5
 			],
 			"count": 2.0,
-			"creature": "moose",
+			"creature": "wolf",
 			"name": "Upper27_53a",
 			"tile": [
 				27,
 				53
 			],
-			"variant": "cow_moose: 2, bull_moose: 1"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
@@ -58425,27 +58537,27 @@
 				10333.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
+			"creature": "fox",
 			"name": "Upper27_53b",
 			"tile": [
 				27,
 				53
 			],
-			"variant": "gulon"
+			"variant": "black_fox: 2, red_fox: 1"
 		},
 		{
 			"at": [
 				5307.5,
 				10236.5
 			],
-			"count": 4.0,
-			"creature": "stoat",
+			"count": 1.0,
+			"creature": "gulon",
 			"name": "Upper27_53c",
 			"tile": [
 				27,
 				53
 			],
-			"variant": "white_stoat"
+			"variant": "gulon"
 		},
 		{
 			"at": [
@@ -58480,14 +58592,14 @@
 				5438.5,
 				10289.5
 			],
-			"count": 4.0,
-			"creature": "stoat",
+			"count": 3.0,
+			"creature": "wolf",
 			"name": "Upper28_53c",
 			"tile": [
 				28,
 				53
 			],
-			"variant": "white_stoat"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
@@ -58495,13 +58607,13 @@
 				10189.5
 			],
 			"count": 3.0,
-			"creature": "hare",
+			"creature": "deer",
 			"name": "Upper28_53d",
 			"tile": [
 				28,
 				53
 			],
-			"variant": "white_hare"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
@@ -58536,23 +58648,37 @@
 				5758.5,
 				10186.5
 			],
-			"count": 1.0,
-			"creature": "mossback",
+			"count": 2.0,
+			"creature": "moose",
 			"name": "Upper29_53a",
 			"tile": [
 				29,
 				53
 			],
-			"variant": "mossback: 1, lichen_mossback: 2"
+			"variant": "cow_moose: 2, bull_moose: 1"
 		},
 		{
 			"at": [
-				5742.5,
-				10284.5
+				5674.5,
+				10243.5
+			],
+			"count": 2.0,
+			"creature": "moose",
+			"name": "Upper29_53b",
+			"tile": [
+				29,
+				53
+			],
+			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				5719.5,
+				10355.5
 			],
 			"count": 3.0,
 			"creature": "grouse",
-			"name": "Upper29_53b",
+			"name": "Upper29_53c",
 			"tile": [
 				29,
 				53
@@ -58561,59 +58687,45 @@
 		},
 		{
 			"at": [
-				5663.5,
-				10245.5
-			],
-			"count": 1.0,
-			"creature": "gulon",
-			"name": "Upper29_53c",
-			"tile": [
-				29,
-				53
-			],
-			"variant": "gulon"
-		},
-		{
-			"at": [
 				5860.5,
 				10359.5
 			],
-			"count": 1.0,
-			"creature": "gulon",
+			"count": 3.0,
+			"creature": "deer",
 			"name": "Upper30_53a",
 			"tile": [
 				30,
 				53
 			],
-			"variant": "gulon"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
 				5896.5,
 				10219.5
 			],
-			"count": 1.0,
-			"creature": "bear",
+			"count": 2.0,
+			"creature": "wolf",
 			"name": "Upper30_53b",
 			"tile": [
 				30,
 				53
 			],
-			"variant": "brown_bear: 3, old_bear: 1"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
 				6046.5,
 				10286.5
 			],
-			"count": 2.0,
-			"creature": "strider",
+			"count": 6.0,
+			"creature": "piper",
 			"name": "Upper31_53a",
 			"tile": [
 				31,
 				53
 			],
-			"variant": "crested_strider: 1, grey_strider: 2"
+			"variant": "shore_piper: 1, grey_piper: 1"
 		},
 		{
 			"at": [
@@ -58663,13 +58775,13 @@
 				10381.5
 			],
 			"count": 3.0,
-			"creature": "hare",
+			"creature": "deer",
 			"name": "Upper27_54c",
 			"tile": [
 				27,
 				54
 			],
-			"variant": "white_hare"
+			"variant": "stag: 2, doe: 3"
 		},
 		{
 			"at": [
@@ -58677,13 +58789,13 @@
 				10461.5
 			],
 			"count": 3.0,
-			"creature": "grouse",
+			"creature": "wolf",
 			"name": "Upper27_54d",
 			"tile": [
 				27,
 				54
 			],
-			"variant": "wood_grouse"
+			"variant": "grey_wolf: 2, white_wolf: 2"
 		},
 		{
 			"at": [
@@ -58714,7 +58826,7 @@
 			"variant": "spotted_newt: 4, red_newt: 1"
 		}
 	],
-	"digest": "3bf46b2220603ae840b59c9571a2ba8d14e95733843e7b23ae7d9d277392d386",
+	"digest": "06da8f6dff4edbbadd04b34090f2d190e836a17b6d5fd0683e7d7f0198f17d8e",
 	"extent": [
 		384.0,
 		960.0,
@@ -58768,8 +58880,8 @@
 		},
 		{
 			"at": [
-				6110.0,
-				9652.0
+				6122.0,
+				9640.5
 			],
 			"name": "SinnersRefugeFont",
 			"tile": [
@@ -61743,14 +61855,146 @@
 		},
 		{
 			"at": [
-				5365.0,
+				5381.0,
 				8801.0
 			],
 			"name": "Drury",
 			"resident": "drury",
 			"tile": [
-				27,
+				28,
 				45
+			]
+		},
+		{
+			"at": [
+				6140.23,
+				9657.98
+			],
+			"name": "Nance",
+			"resident": "nance",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6104.2,
+				9622.6
+			],
+			"name": "Una",
+			"resident": "una",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6143.2,
+				9617.4
+			],
+			"name": "Fenn",
+			"resident": "fenn",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6099.0,
+				9605.4
+			],
+			"name": "Pell",
+			"resident": "pell",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6101.3,
+				9605.0
+			],
+			"name": "Osk",
+			"resident": "osk",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6053.6,
+				9632.2
+			],
+			"name": "Lull",
+			"resident": "lull",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6109.6,
+				9655.4
+			],
+			"name": "Josune",
+			"resident": "josune",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6150.21,
+				9655.52
+			],
+			"name": "Anders",
+			"resident": "anders",
+			"tile": [
+				32,
+				50
+			]
+		},
+		{
+			"at": [
+				6154.17,
+				9651.25
+			],
+			"name": "Bartle",
+			"resident": "bartle",
+			"tile": [
+				32,
+				50
+			]
+		},
+		{
+			"at": [
+				6162.6,
+				9614.6
+			],
+			"name": "Teague",
+			"resident": "teague",
+			"tile": [
+				32,
+				50
+			]
+		},
+		{
+			"at": [
+				6167.2,
+				9640.0
+			],
+			"name": "Marl",
+			"resident": "marl",
+			"tile": [
+				32,
+				50
 			]
 		}
 	],

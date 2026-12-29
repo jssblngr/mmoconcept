@@ -564,9 +564,7 @@
 	"dens": [
 		{"name":"OttersJam","creature":"otter","count":3,"at":[5304.5,8776.5],"variant":"otter"}
 	],
-	"residents": [
-		{"name":"Drury","resident":"drury","at":[5365.0,8801.0]}
-	],
+	"residents": [],
 	"regions": [],
 	"arrivals": [],
 	"fonts": [],

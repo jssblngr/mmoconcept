@@ -326,7 +326,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper24_51a","creature":"beetle","count":1,"at":[4688.5,9793.5],"variant":"midnight_beetle: 1, horned_beetle: 2"}
+		{"name":"Upper24_51a","creature":"grouse","count":4,"at":[4688.5,9793.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

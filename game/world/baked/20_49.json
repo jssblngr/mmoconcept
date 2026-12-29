@@ -320,7 +320,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper20_49a","creature":"mossback","count":1,"at":[4010.5,9425.5],"variant":"mossback: 1, lichen_mossback: 2"}
+		{"name":"Upper20_49a","creature":"bear","count":1,"at":[4010.5,9425.5],"variant":"brown_bear: 3, old_bear: 1"}
 	],
 	"residents": [],
 	"regions": [],

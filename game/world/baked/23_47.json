@@ -529,9 +529,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper23_47a","creature":"moose","count":2,"at":[4540.5,9026.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Upper23_47b","creature":"lynx","count":1,"at":[4469.5,9134.5],"variant":"wood_lynx: 2, shade_lynx: 1"},
-		{"name":"Upper23_47c","creature":"mossback","count":1,"at":[4530.5,9205.5],"variant":"mossback: 1, lichen_mossback: 2"}
+		{"name":"Upper23_47a","creature":"grouse","count":3,"at":[4540.5,9026.5],"variant":"wood_grouse"},
+		{"name":"Upper23_47b","creature":"mossback","count":1,"at":[4469.5,9134.5],"variant":"mossback: 1, lichen_mossback: 2"},
+		{"name":"Upper23_47c","creature":"moose","count":1,"at":[4530.5,9205.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [],
 	"regions": [],

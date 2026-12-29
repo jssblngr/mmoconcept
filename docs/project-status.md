@@ -1,6 +1,24 @@
-# Thrice Owed · POC 0.99.0
+# Thrice Owed · POC 0.100.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.100 · Further north · 29 December
+
+**Spoilers.** What players are told is in [What's new](whats-new.md).
+
+**Creator direction.** "Lets expand our playable area all the way up to Longreach and Sinners Refuge. [...] This area should include new fauna and challenges, and interesting landmarks, etc. Build a world that you would want to live in and explore." With "some creative freedom". **Everything but the lakes and the name is a proposal,** built so that it can be walked through and changed: [the design, with spoilers](upper-lakes.md).
+
+**On the branch `claude/elegant-lovelace-83ddn9`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.100.0`, protocol 91, archive 34, and 276 new tiles: tile check `@@TILES@@`.
+
+- **The land** round Crosswind, Mudpool and the south of Longreach. One road in, the Long Carry, and one dark way back under the Blackspruce, so that it makes a round. @@AREA@@
+- **Sinners Refuge:** a long house where everybody eats, seven cabins, eleven people, a wall where one chalks up what one did, warm pools to sit in, and the Earth's statue in a shawl. It stands where Longreach runs into Mudpool, which is a guess.
+- **Thirteen places** along the ways, one every minute and a half or so. Two of them need two people, or somebody who stops and looks.
+- **Nine new creatures:** caribou in one great herd, loons that answer each other from lake to lake, beavers, otters and camp jays, and four out of the loggers' tales, one of them with a name.
+- **The canoe goes on** from Keg Lake as far as Longreach, through three more channels with banks and landings. The mist lies on Longreach now. Still for solo play.
+- **The lakes that freeze by themselves** can be walked on at last, in the coldest weeks.
+- [Choices](decisions.md#29-december--further-north) · [How it works](technical-architecture.md#0100--the-upper-lakes) · [Tests](playtesting.md#0100--further-north) · [Creatures](bestiary.md)
+
+**Mac route, ten minutes, solo.** In [playtesting](playtesting.md#0100--further-north).
 
 ## 0.99 · The way to Keg Lake · 29 December
 
@@ -1167,7 +1185,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **The sky has figures again, and they are ours.** The first twelve were Clan Lord's and were [taken out later on 24 December](decisions.md#24-december--clan-lords-own-work-taken-out). The creator has chosen [twelve of our own](decisions.md#24-december--earth-sun-and-moon), three to a season, in [zodiac.json](../game/data/zodiac.json). No player is told. **Every other star now stays put:** the same on every computer, never coming or going, only dimmed by dusk, haze and moonlight. The year, the moon, the seasons and the weather are as they were. The version is `0.60.1` and the protocol 55, so host and players update together. On `main` since 24 December, at the creator's word. Built and tested on Linux, not yet seen on a Mac.
 
-**The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
+**The lakes that freeze by themselves** begin at Crosswind. Since 0.100 one can walk there, and out on the ice in the coldest weeks.
 
 **When a lake thaws,** whoever is out on it is brought to the nearest mainland, never an islet, however wide the lake. Whoever walked to an island over the ice is brought off it too. Both work awake, or at the next login, with a line that doesn't say who did it.
 
@@ -1588,7 +1606,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **Something on the way.** Three main roads, a rim road, a timber road and eleven side trails, with camps, ruins, cairns, mileposts and people along them.
 - **Settlements.** [Cedarhearth](art/frontier/cedarhearth.jpg) on its cleared hill, the logging camp on Talon Bend, [Tamarak](art/frontier/tamarak.jpg) on stilts, [Fort Rostock](art/frontier/fort.jpg) behind its timber walls, and the [mill](art/frontier/mill.jpg) that sawed its logs. Each of the first, third and fourth has a spring where the fallen of that country wake.
 - **Chum's Toll is guarded.** [Captain Edda and three soldiers](art/frontier/toll-night.jpg) hold a bar across the bridge. Travellers with 500 ranks or more, over every skill together, walk through. Anyone else is turned back or pays 12 glints for one crossing. Coming back is free. The server decides. Both numbers are in [gates.json](data-files.md#guarded-gates).
-- **Lakes.** Talon Bend and Keg Lake are about a kilometre across and can be walked to. Crosswind, Mudpool and Longreach are drawn at full size on the distant map, but the land around them isn't open yet.
+- **Lakes.** Talon Bend and Keg Lake are about a kilometre across and can be walked to. Crosswind, Mudpool and Longreach are drawn at full size on the distant map. The land around them opened in 0.100.
 - **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,860 creatures in 1,597 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-048) (spoilers).
 - **The look.** New painted ground for each region, undergrowth, eight new kinds of tree, and butterflies, drifting leaves and fireflies. Log cabins, stilt huts, tents, watchtowers and signposts are now original models in the game's own style.
 - **F9 lists landmarks** in solo play: [30 places](art/frontier/landmarks.jpg), new ones first. Click one to go there. **Shift+F9** still steps through every region.

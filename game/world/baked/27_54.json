@@ -643,8 +643,8 @@
 	"dens": [
 		{"name":"Upper27_54a","creature":"toad","count":3,"at":[5283.5,10502.5],"variant":"bog_toad: 2, red_toad: 1"},
 		{"name":"Upper27_54b","creature":"newt","count":4,"at":[5346.5,10417.5],"variant":"spotted_newt: 4, red_newt: 1"},
-		{"name":"Upper27_54c","creature":"hare","count":3,"at":[5228.5,10381.5],"variant":"white_hare"},
-		{"name":"Upper27_54d","creature":"grouse","count":3,"at":[5196.5,10461.5],"variant":"wood_grouse"}
+		{"name":"Upper27_54c","creature":"deer","count":3,"at":[5228.5,10381.5],"variant":"stag: 2, doe: 3"},
+		{"name":"Upper27_54d","creature":"wolf","count":3,"at":[5196.5,10461.5],"variant":"grey_wolf: 2, white_wolf: 2"}
 	],
 	"residents": [],
 	"regions": [

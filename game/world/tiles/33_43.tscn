@@ -20,4 +20,4 @@ things = PackedFloat32Array(7, -73.6, 25.28, -18.5, 336, 1.21, 14, -65.4, 24.77,
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 14.50, 24.62, -166.50)
 creature = "deer"
 variant = "stag"
-count = 1
+count = 2

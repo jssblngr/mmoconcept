@@ -436,9 +436,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper22_42a","creature":"gulon","count":1,"at":[4397.5,8247.5],"variant":"gulon: 1, hoary_gulon: 2"},
-		{"name":"Upper22_42b","creature":"gulon","count":1,"at":[4282.5,8190.5],"variant":"gulon: 1, hoary_gulon: 2"},
-		{"name":"Upper22_42c","creature":"strider","count":2,"at":[4352.5,8115.5],"variant":"white_strider: 3, grey_strider: 1"}
+		{"name":"Upper22_42a","creature":"gulon","count":1,"at":[4282.5,8190.5],"variant":"gulon: 1, hoary_gulon: 2"},
+		{"name":"Upper22_42b","creature":"stoat","count":3,"at":[4352.5,8115.5],"variant":"white_stoat"}
 	],
 	"residents": [],
 	"regions": [],

@@ -442,9 +442,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"SlantbackRound3","creature":"slantback","count":1,"at":[4075.5,8560.5],"variant":"slantback"},
-		{"name":"Upper21_44a","creature":"fox","count":1,"at":[4215.5,8493.5],"variant":"moor_fox"},
-		{"name":"Upper21_44b","creature":"mossback","count":1,"at":[4223.5,8595.5],"variant":"lichen_mossback"}
+		{"name":"SlantbackRound3","creature":"slantback","count":1,"at":[4075.5,8558.5],"variant":"slantback"},
+		{"name":"Upper21_44a","creature":"gulon","count":1,"at":[4215.5,8493.5],"variant":"gulon: 1, hoary_gulon: 2"},
+		{"name":"Upper21_44b","creature":"gulon","count":1,"at":[4223.5,8595.5],"variant":"gulon: 1, hoary_gulon: 2"}
 	],
 	"residents": [],
 	"regions": [

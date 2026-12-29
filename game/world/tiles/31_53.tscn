@@ -23,9 +23,9 @@ region = "longreach"
 
 [node name="Upper31_53a" type="Node3D" parent="Markers" unique_id=1162334354 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 94.50, 0.04, -110.50)
-creature = "strider"
-variant = "crested_strider: 1, grey_strider: 2"
-count = 2
+creature = "piper"
+variant = "shore_piper: 1, grey_piper: 1"
+count = 6
 
 [node name="Upper31_53b" type="Node3D" parent="Markers" unique_id=192387166 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 3.50, 9.67, -145.50)

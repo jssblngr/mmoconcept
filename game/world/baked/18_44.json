@@ -356,7 +356,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper18_44a","creature":"marmot","count":5,"at":[3611.5,8621.5],"variant":"moor_marmot: 3, hoary_marmot: 1"},
+		{"name":"Upper18_44a","creature":"wolf","count":3,"at":[3611.5,8621.5],"variant":"white_wolf"},
 		{"name":"Upper18_44b","creature":"stoat","count":3,"at":[3573.5,8514.5],"variant":"white_stoat"}
 	],
 	"residents": [],

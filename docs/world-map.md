@@ -15,7 +15,7 @@ The whole region, painted over the game's own chart. Every shore, river, lake, r
 The whole region to scale, for judging sizes and distances. It shows the shape of the land, rivers, roads and forest, and how large each lake is.
 
 - **The faint grid** marks what is built. Each square is a tile 192 m across.
-- **Outside the grid** is drawn at its true size but can't be reached yet: Crosswind, Mudpool and Longreach, the rock in the east, and the far south.
+- **Outside the grid** is drawn at its true size but can't be reached yet: the north half of Longreach and what lies past it, the rock in the east, and the far south.
 - **It keeps itself up to date.** Every full build of the world (`tools/penobay/build_world.py`) draws it again.
 
 ## How far you can go today
@@ -36,7 +36,7 @@ The world as built in 0.98. Everything inside the gold line can be walked on the
 The game's own movement code ran each of these, slopes included, with no creatures in the way. By road it is a little longer.
 
 - **The edge is always cliff or water.** Nobody meets an invisible wall.
-- **Not built yet:** Crosswind, Mudpool and Longreach, the land past the eastern cliffs, and the forest beyond the southern edge.
+- **Not built yet:** what lies past Longreach, the land past the eastern cliffs, and the forest beyond the southern edge.
 
 **The woods beyond Fort Rostock are left in the fog on purpose.** The map leaves them out by itself, by the outline they are built from.
 

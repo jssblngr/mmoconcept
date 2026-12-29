@@ -319,8 +319,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper18_47a","creature":"wolf","count":3,"at":[3644.5,9138.5],"variant":"white_wolf"},
-		{"name":"Upper18_47b","creature":"grouse","count":6,"at":[3602.5,9027.5],"variant":"moor_grouse"}
+		{"name":"Upper18_47a","creature":"strider","count":2,"at":[3644.5,9138.5],"variant":"white_strider: 3, grey_strider: 1"},
+		{"name":"Upper18_47b","creature":"strider","count":1,"at":[3602.5,9027.5],"variant":"white_strider: 3, grey_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

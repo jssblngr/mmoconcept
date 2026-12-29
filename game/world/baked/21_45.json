@@ -414,9 +414,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper21_45a","creature":"hare","count":3,"at":[4170.5,8673.5],"variant":"white_hare: 2, dune_hare: 1"},
-		{"name":"Upper21_45b","creature":"stoat","count":2,"at":[4139.5,8801.5],"variant":"white_stoat"},
-		{"name":"Upper21_45c","creature":"mossback","count":1,"at":[4073.5,8670.5],"variant":"lichen_mossback"}
+		{"name":"Upper21_45a","creature":"hare","count":4,"at":[4170.5,8673.5],"variant":"white_hare: 2, dune_hare: 1"},
+		{"name":"Upper21_45b","creature":"grouse","count":5,"at":[4139.5,8801.5],"variant":"moor_grouse"},
+		{"name":"Upper21_45c","creature":"stoat","count":2,"at":[4073.5,8670.5],"variant":"white_stoat"}
 	],
 	"residents": [],
 	"regions": [],

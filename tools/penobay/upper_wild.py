@@ -49,9 +49,16 @@ QUIET = {
     "dark":[("deer","stag",1,2,1),("grouse","wood_grouse",2,3,1),("fox","black_fox",1,1,1)],
     "shore":[("heron","grey_heron: 3, night_heron: 1",1,2,4),("piper","shore_piper: 1, grey_piper: 1",4,6,2.5),("gull","herring_gull",3,4,2)],
 }
+# Spots by which there is a pocket behind rocks and roots that nobody can walk to, and one of a
+# den could turn up in it. The game says so (tests/reach.gd): the metres here are too coarse.
+POCKETS = set()
 # Where each has a reason to be: name, x, n, creature, variants, how many, and what sort of
 # place it wants, or none: "brink" is dry ground at the water, "top" is the very spot.
 CHOSEN = [
+    # So that the Long Carry is quiet and not empty: somebody by the way every minute and a half or so.
+    ("CarryTusks",4474.5,7905.5,"bristleback","pale_bristleback: 3, moss_bristleback: 1",2),("CarryWolves",4436.5,8190.5,"wolf","grey_wolf",2),
+    ("CarryBoar",4638.5,8872.5,"boar","sow: 2, tusker: 1",2),("CarryLynx",4965.5,9022.5,"lynx","wood_lynx",1),
+    ("CarryBear",5478.5,9085.5,"bear","brown_bear",1),("CarryWinter",5520.5,9548.5,"wolf","grey_wolf: 2, white_wolf: 2",2),
     # Lights among the trees across the water, after dark, for whoever looks over from the Refuge.
     ("UpperLights1",6640.5,9330.5,"wisp","far_wisp",3),("UpperLights2",6450.5,8800.5,"wisp","far_wisp",3),
     ("UpperLights3",5760.5,8380.5,"wisp","far_wisp",2),("UpperLights4",6560.5,7230.5,"wisp","far_wisp",3),
@@ -191,8 +198,11 @@ def main():
         tile = int(x//192),int(n//192)
         name = f"Upper{tile[0]}_{tile[1]}{chr(97+letters[tile])}"
         letters[tile] += 1
-        rows.append([name,x,n,kind,variant,dice.randint(low,high)])
-        taken.append((x,n)); kinds[(which,kind)] += rows[-1][5]
+        many = dice.randint(low,high); taken.append((x,n))
+        if (x,n) in POCKETS:
+            continue
+        rows.append([name,x,n,kind,variant,many])
+        kinds[(which,kind)] += rows[-1][5]
     rows.sort(key=lambda r:(int(r[1]//192),int(r[2]//192),r[0]))
     OUT.write_text("[\n"+",\n".join(json.dumps(r) for r in rows)+"\n]\n")
     print("dens",len(rows),"creatures",sum(r[5] for r in rows))

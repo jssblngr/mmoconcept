@@ -408,8 +408,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Upper22_46a","creature":"mossback","count":1,"at":[4241.5,8864.5],"variant":"lichen_mossback"},
-		{"name":"Upper22_46b","creature":"fox","count":1,"at":[4330.5,8926.5],"variant":"moor_fox"},
-		{"name":"Upper22_46c","creature":"wolf","count":3,"at":[4391.5,9018.5],"variant":"white_wolf"}
+		{"name":"Upper22_46b","creature":"hare","count":3,"at":[4330.5,8926.5],"variant":"white_hare: 2, dune_hare: 1"},
+		{"name":"Upper22_46c","creature":"strider","count":2,"at":[4391.5,9018.5],"variant":"white_strider: 3, grey_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

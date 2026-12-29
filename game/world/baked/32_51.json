@@ -1073,7 +1073,7 @@
 	"dens": [
 		{"name":"Upper32_51a","creature":"gull","count":4,"at":[6313.5,9794.5],"variant":"herring_gull"},
 		{"name":"Upper32_51b","creature":"newt","count":2,"at":[6323.5,9898.5],"variant":"spotted_newt: 4, red_newt: 1"},
-		{"name":"Upper32_51c","creature":"lynx","count":1,"at":[6193.5,9889.5],"variant":"wood_lynx: 2, shade_lynx: 1"}
+		{"name":"Upper32_51c","creature":"mossback","count":1,"at":[6193.5,9889.5],"variant":"mossback: 1, lichen_mossback: 2"}
 	],
 	"residents": [],
 	"regions": [],
