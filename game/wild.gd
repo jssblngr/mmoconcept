@@ -45,6 +45,8 @@ static func heeds(s,p: Vector2,pace: float) -> bool:
 	var k: Dictionary = s.definition
 	if k.habit==Shun.HABIT:
 		return Shun.heeds(s,p,s.sight)
+	if LakeLife.handles(k.habit):
+		return LakeLife.heeds(s,p,pace)
 	var d: float = p.distance_to(s.point)
 	# Once it has noticed you, going quiet does not make it forget.
 	var ear: float = loud(pace) if s.mood==CALM else 1.0

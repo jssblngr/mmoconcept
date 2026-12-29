@@ -31,7 +31,7 @@ func run():
 	var wanted := ""
 	for arg in OS.get_cmdline_user_args():
 		wanted = arg.trim_prefix("only=")
-	for part in [data,caribou,bull,cost]:
+	for part in [data,caribou,bull,loon,night_calls,beaver,otter,camp_jay,cost]:
 		if wanted and part.get_method()!=wanted:
 			continue
 		var began := Time.get_ticks_msec()
@@ -183,6 +183,169 @@ func bull():
 		tick(cow[0],cow[1][0].point+Vector2(1.6,0),Vector2(1,0))
 		turned = turned or cow[1][0].alert
 	check(not turned,"a cow never")
+
+func loon():
+	var got := scene("loon",[[SHORE,2]])
+	var e: Encounter = got[0]
+	var one = got[1][0]
+	e.roster.hour = 11.0
+	var off := SHORE+Vector2(-22,18)
+	var out := 0
+	var under := 0
+	for i in 60*90:
+		tick(e,off)
+		out += int(not Life.wet(e,one.point))
+		under += int(one.pose==Pose.HIDE)
+	check(out==0,"a loon keeps to the water")
+	check(under>60 and under<60*50,"and fishes (%d s of 90 under)" % (under/60))
+	check(not motion.clear_spot(one.point,0),"where nobody walks")
+	for i in 60*30:
+		if one.mood!=Wild.HIDDEN: break
+		tick(e,off)
+	for i in 60*3: tick(e,off)
+	var before: Vector2 = one.point
+	var from: Vector2 = SHORE
+	for i in 60*40:
+		tick(e,one.point+(from-one.point).limit_length(15),Vector2(6,0))
+		if one.mood==Wild.HIDDEN: break
+	check(one.mood==Wild.HIDDEN and Wild.out_of_reach(one),"it goes under when somebody comes running")
+	before = one.point
+	for i in 60*18:
+		tick(e,from)
+		if one.mood!=Wild.HIDDEN: break
+	check(one.mood!=Wild.HIDDEN and one.point.distance_to(before)>5,"and comes up somewhere else (%.0f m)" % one.point.distance_to(before))
+
+func night_calls():
+	var places := [[11,Vector2(0,0),0],[22,Vector2(300,0),1],[33,Vector2(520,200),2],[44,Vector2(5000,0),3]]
+	var heard := 0
+	var last := -99.0
+	var least := 999.0
+	var apart := true
+	for n in range(0,1500/60*4):
+		for c in Life.calls(places,n):
+			if c[0]==3: continue
+			heard += 1
+			check(Wild.by_night(c[1]/Life.HOUR),"only at night") if not Wild.by_night(c[1]/Life.HOUR) else null
+			apart = apart and c[1]>last
+			if c[1]>last: least = minf(least,c[1]-last)
+			last = c[1]
+	check(heard>14 and heard<70,"they call through the night, and not without end (%d)" % heard)
+	check(apart and least>5.0,"one, and then another (%.1f s)" % least)
+	check(str(Life.calls(places,90))==str(Life.calls(places,90)),"and everybody hears the same")
+	# The bird that calls holds up its head for it.
+	var got := scene("loon",[[SHORE,1],[SHORE+Vector2(-130,120),1]])
+	var e: Encounter = got[0]
+	var sang := 0
+	for n in range(84,96):
+		for c in Life.calls(Life.lakes(e.actors),n):
+			var s = got[1][c[0]]
+			e.roster.hour = c[1]/Life.HOUR
+			s.mood = Wild.CALM
+			sang += int(Life.calling(e,s))
+	check(sang>2,"whoever calls is seen to")
+
+func beaver():
+	var got := scene("beaver",[[SHORE+Vector2(-3,3),2]])
+	var e: Encounter = got[0]
+	var b = got[1][0]
+	var deer = settle(e,"deer",[[SHORE+Vector2(-14,22),2]])[0]
+	e.roster.hour = 12.0
+	var off := SHORE+Vector2(-34,-20)
+	for i in 60*30: tick(e,off)
+	check(b.pose==Pose.HIDE and Wild.out_of_reach(b),"by day it is in its lodge")
+	e.roster.hour = 19.0
+	var ashore := 0
+	var swam := 0
+	var wrong := 0
+	for i in 60*150:
+		tick(e,off)
+		if b.pose==Pose.HIDE: continue
+		if Life.wet(e,b.point): swam += 1
+		elif Life.fits(e,b.point): ashore += 1
+		else: wrong += 1
+	check(swam>300 and ashore>300,"at dusk it is busy in the water and out of it (%d, %d s)" % [swam/60,ashore/60])
+	check(wrong==0,"and nowhere else (%d)" % wrong)
+	deer.mood = Wild.CALM
+	var slapped := false
+	for i in 60*8:
+		tick(e,b.point+(SHORE+Vector2(-9,8)-b.point).limit_length(8),Vector2(6,0))
+		if b.pose==Pose.CALL and not slapped:
+			slapped = true
+			check(Life.wet(e,b.point),"it slaps the water, not the ground")
+			check(deer.mood in [Wild.LOOK,Wild.BOLT],"and a deer along the shore looks up")
+	check(slapped,"it slaps its tail when somebody comes running")
+	check(b.pose==Pose.HIDE,"and is gone")
+
+func otter():
+	var got := scene("otter",[[SHORE+Vector2(-3,3),4]])
+	var e: Encounter = got[0]
+	var pack: Array = got[1]
+	e.roster.hour = 10.0
+	var off := SHORE+Vector2(-30,26)
+	var swam := 0
+	var ran := 0
+	var wrong := 0
+	var still := 0
+	var last := {}
+	for i in 60*60:
+		tick(e,off,Vector2(1.2,0))
+		for s in pack:
+			if Life.wet(e,s.point): swam += 1
+			elif Life.fits(e,s.point): ran += 1
+			else: wrong += 1
+			if last.get(s.id,Vector2.INF).distance_to(s.point)<.001: still += 1
+			last[s.id] = s.point
+	check(swam>1500 and ran>1500 and wrong==0,"otters are in the water and out of it (%d, %d, %d)" % [swam/60,ran/60,wrong/60])
+	check(still<60*60*4*.6,"and seldom still (%d s of 240)" % (still/60))
+	check(middle(pack).distance_to(pack[0].point)<12,"and together")
+	var stand := SHORE+Vector2(-10,8)
+	var came := {}
+	var upright := {}
+	for i in 60*30:
+		tick(e,stand)
+		for s in pack:
+			if s.point.distance_to(stand)<4: came[s.id] = true
+			if s.mood==Wild.CREEP and s.pose==Pose.WATCH: upright[s.id] = true
+	check(came.size()>=3 and upright.size()>=3,"they come to look at somebody who stands still (%d, %d)" % [came.size(),upright.size()])
+	for i in 60*5: tick(e,stand,Vector2(6,0))
+	check(pack.all(func(s): return s.pose==Pose.HIDE),"and run at them and they are gone")
+
+func camp_jay():
+	var fire := Vector2(4700,5985)
+	var got := scene("camp_jay",[[fire,1]])
+	var e: Encounter = got[0]
+	var j = got[1][0]
+	for i in 60*12: tick(e,fire+Vector2(20,-20),Vector2(1,0))
+	check(j.point.distance_to(fire)>12,"it keeps to the trees while nobody rests")
+	var seat := fire+Vector2(2,0)
+	var flew := false
+	for i in 60*22:
+		tick(e,seat)
+		flew = flew or j.pose==Pose.FLY
+	check(flew and j.point.distance_to(seat)<4.5,"it comes to whoever sits by the fire (%.1f m)" % j.point.distance_to(seat))
+	# Walking by one is no blow.
+	j.mood = Wild.CALM
+	j.point = seat+Vector2(1.0,0)
+	e.player.facing = Vector2.RIGHT
+	motion.point = seat
+	e.roster.clock = 100.0
+	e.contact(Vector2.RIGHT,DT,false)
+	check(e.engaged==null,"nobody strikes it by walking into it")
+	for i in 60:
+		e.roster.clock += DT
+		motion.point = seat
+		e.contact(Vector2.RIGHT,DT,false)
+	check(e.engaged==j,"but by going for it they do")
+	var p = e.player
+	p.health = p.vitality
+	j.health = 3
+	e.blow(j,false,"",0)
+	while j.health==3: e.blow(j,false,"",0)
+	check(is_equal_approx(p.health,p.vitality*(j.health/3.0)),"what they do to it happens to them (%d of 3, %.0f)" % [j.health,p.health])
+	p.health = p.vitality
+	j.health = 1
+	while j.health==1: e.pierce(j,1.0)
+	check(p.health<p.vitality*.7+1,"with an arrow as well")
 
 # What a step of the world costs with the whole herd up, beside the same with nobody.
 func cost():

@@ -353,7 +353,7 @@
 		"guest": {
 			"about": "Keeps to the trees about its marker, which stands by a fire. When somebody rests there it flies down and keeps them company, very near. What anybody does to it happens to them as well.",
 			"settings": {
-				"watch_radius": "How near its marker somebody has to rest for it to come.",
+				"watch_radius": "How near somebody has to be for it to take any notice. It comes when they rest within 9 m of its marker.",
 				"flee_radius": "How close a running traveller comes before it is off.",
 				"flee_speed": "How fast it flies.",
 				"patrol_speed": "How fast it hops.",
@@ -1863,7 +1863,7 @@
 			"lesson": 0.0,
 			"drops": {},
 			"return_speed": 1.0,
-			"watch_radius": 9.0,
+			"watch_radius": 32.0,
 			"flee_radius": 3.2,
 			"flee_speed": 7.0,
 			"patrol_speed": 1.1,

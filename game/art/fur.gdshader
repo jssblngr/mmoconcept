@@ -14,6 +14,8 @@ uniform vec4 dye = vec4(1.0, 1.0, 1.0, 0.0);
 uniform vec3 mood = vec3(0.0);
 // The ground it hides in.
 uniform vec3 mire = vec3(0.55, 0.50, 0.40);
+// How high the water stands that it swims in. Far below everything: it is on land.
+uniform float waterline = -1000.0;
 
 const float LEG = 1.0;
 const float FEATHER = 2.0;
@@ -100,6 +102,10 @@ void fragment() {
 	if (k != EYE) {
 		color = mix(color, dye.rgb * (0.40 + 1.05 * light), dye.a);
 		color = mix(color, mire * (0.7 + 0.5 * grain), mood.y);
+	}
+	if (waterline > -999.0) {
+		float under = waterline - (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y;
+		color = mix(color, vec3(0.018, 0.150, 0.125), 0.88 * smoothstep(-0.03, 0.05, under));
 	}
 	color = mix(color, vec3(1.0, 0.75, 0.51), mood.x);
 	vec3 n = normalize(NORMAL);

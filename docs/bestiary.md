@@ -374,13 +374,27 @@ The real animals of the [Upper Lakes](upper-lakes.md#what-lives-up-here). Models
 **What players are meant to work out.**
 
 - *trek* (caribou): the whole herd has a place to be at every hour, whether or not anybody is there. It grazes round the hills, sets out in the afternoon, walks down to the lake in a long file, drinks, and walks back. At night it lies down. Stand still by the way and they part round you, close enough to touch. Run at them and those nearest start aside. Strike one and they all run. A cow never hurts anybody. A bull does when he has been struck, or when somebody keeps right beside him for two and a half seconds and won't let him go. Then he charges once, and leaves. Bulls are larger and darker, and let people come nearer.
+- *diver* (loon): sits out on the water where nobody walks. It goes under at 17 m from a runner and at 8 from somebody who stands still, and comes up five to twenty metres further on. Now and then it goes under for a fish. **At night it calls, and another answers** from the next water, five to ten seconds later. Three or four times in ten the first has something to add. It comes to one exchange in two minutes or so, from dark to dawn. It carries 900 m. A frozen lake has no loons: they are at sea.
+- *builder* (beaver): asleep in its lodge from seven to eighteen o'clock. From dusk to dawn it swims, comes ashore to gnaw for ten seconds or so, and swims again. At 11 m from a runner, or 5 from somebody quiet, it lifts its tail, slaps the water once and is gone for twenty seconds. If it is ashore it runs for the water first. Within 60 m everything that was at its ease looks round, deer, birds, moose and all.
+- *romp* (otters): in the water, out of it, over each other. Stand still within 24 m for three seconds or a little more and they come, sit up in a half ring two or three metres off, and look. A quarter of a minute later they have seen enough, and want nothing to do with you for half a minute. Run at them and they are under.
+- *guest* (camp jay): keeps to the trees, about 20 m from its fire. Rest for four seconds within 9 m of the fire and it flies down, hops nearer, and stays while you do. It flits off a little way when somebody runs past. **What you do to one, happens to you.** Its three hits are your whole Health: one hit takes a third of it, and whoever kills one goes down with it. It can't happen by accident. Walking into one does nothing until one has pressed after it for seven tenths of a second. An arrow is always meant.
 
 | Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | **caribou** | trek | 5 | 0 | 20 | 2 | venison 45% |
 | caribou bull | trek | 10 | 15 | 62 | 7.5 | venison 50%, antler 35% |
+| **loon** | diver | 2 | 0 | 8 | 0.5 | feather 30% |
+| **beaver** | builder | 4 | 0 | 14 | 1.5 | none |
+| **otter** | romp | 4 | 0 | 14 | 1.5 | none |
+| **camp jay** | guest | 3 | its own | 1 | 0 | none |
 
 **Where the herd goes** stands in [herds.json](../game/data/herds.json), in metres and hours. A den holds twelve at most, so a herd of 45 is four dens, all with their markers near the way. They find their herd by themselves.
+
+**The markers of loons, beavers and otters stand on dry land at the shore.** They find the water by themselves, up to 60 m off. A jay's marker stands by the fire.
+
+**Their voices** are made by [lake_sounds.py](../tools/lake_sounds.py), with no recording behind them. Who calls and when follows from the hour alone, so the server says nothing about it and everybody hears the same. From more than 170 m off one hears more of the lake than of the bird.
+
+**Not made:** the jay takes no food out of a pack. That would touch what is saved, and a fair way to get it back.
 
 ## Where they lived in 0.39
 

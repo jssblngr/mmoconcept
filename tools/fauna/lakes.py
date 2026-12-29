@@ -174,7 +174,7 @@ def camp_jay():
     """A grey bird as round as a mitten, white in the face, with a dark cap
     pushed back and a long tail."""
     c = Clay("camp_jay",vox=.0062,tris=560,soft=.028,skin=.016,detail=3.6)
-    G,W,D,P = "7b8086","f0ede5","3a3f45","c3beb4"
+    G,W,D,P = "555b63","dcd8ce","24282d","98938a"
     c.bone("root",(0,.150,.015)); c.bone("neck",(0,.195,-.055),"root"); c.bone("head",(0,.240,-.080),"neck"); c.bone("jaw",(0,.234,-.108),"head")
     c.ball((0,.155,.0),(.066,.070,.098),"root",P,FEATHER,pitch=22); c.ball((0,.155,-.035),(.060,.062,.062),"root",P,FEATHER); c.cone((0,.185,-.05),(0,.235,-.078),.052,.044,("root","neck"),P,FEATHER); c.ball((0,.248,-.085),(.043,.040,.046),"head",W,FEATHER,k=.015)
     def paint(p,n,k,t):
