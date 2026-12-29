@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/refuge.gd" id="1_refuge"]
+
+[node name="RefugeRails" type="Node3D"]
+script = ExtResource("1_refuge")
+kind = "rails"
+length = 9.0
+bare = true
+
+[node name="Timber" type="MeshInstance3D" parent="."]
+
+[node name="_Cloth" type="MeshInstance3D" parent="."]

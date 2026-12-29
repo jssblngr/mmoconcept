@@ -52596,7 +52596,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "92a2057ece0f60b1fda01d5637627f475fa324df3a9cf457944878673e3a7e4b",
+	"digest": "2a2bc147bf55b2d3710dde729cf1662a4012e360529acb719ad459df176a6142",
 	"extent": [
 		384.0,
 		960.0,
@@ -52650,8 +52650,8 @@
 		},
 		{
 			"at": [
-				6110.0,
-				9652.0
+				6122.0,
+				9640.5
 			],
 			"name": "SinnersRefugeFont",
 			"tile": [
@@ -55621,6 +55621,138 @@
 			"tile": [
 				20,
 				35
+			]
+		},
+		{
+			"at": [
+				6140.23,
+				9657.98
+			],
+			"name": "Nance",
+			"resident": "nance",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6104.2,
+				9622.6
+			],
+			"name": "Una",
+			"resident": "una",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6143.2,
+				9617.4
+			],
+			"name": "Fenn",
+			"resident": "fenn",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6099.0,
+				9605.4
+			],
+			"name": "Pell",
+			"resident": "pell",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6101.3,
+				9605.0
+			],
+			"name": "Osk",
+			"resident": "osk",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6053.6,
+				9632.2
+			],
+			"name": "Lull",
+			"resident": "lull",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6109.6,
+				9655.4
+			],
+			"name": "Josune",
+			"resident": "josune",
+			"tile": [
+				31,
+				50
+			]
+		},
+		{
+			"at": [
+				6150.21,
+				9655.52
+			],
+			"name": "Anders",
+			"resident": "anders",
+			"tile": [
+				32,
+				50
+			]
+		},
+		{
+			"at": [
+				6154.17,
+				9651.25
+			],
+			"name": "Bartle",
+			"resident": "bartle",
+			"tile": [
+				32,
+				50
+			]
+		},
+		{
+			"at": [
+				6162.6,
+				9614.6
+			],
+			"name": "Teague",
+			"resident": "teague",
+			"tile": [
+				32,
+				50
+			]
+		},
+		{
+			"at": [
+				6167.2,
+				9640.0
+			],
+			"name": "Marl",
+			"resident": "marl",
+			"tile": [
+				32,
+				50
 			]
 		}
 	],

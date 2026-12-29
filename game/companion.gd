@@ -2,6 +2,7 @@ extends "res://traveler.gd"
 
 var state = preload("res://player.gd").new()
 var point: Vector2
+const Soak = preload("res://soak.gd")
 const Mud = preload("res://mud.gd")
 var mud := 0.0
 var samples := []
@@ -110,6 +111,7 @@ func move(coast,dt):
 			follow_shot(coast,row[32],storey)
 	walked += point-before
 	owed += dt
+	Soak.into(self,point,point!=before,dt)
 	turn += 1
 	newest = row
 	late = elapsed

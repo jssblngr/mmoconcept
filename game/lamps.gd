@@ -66,6 +66,25 @@ const KINDS := {
 		"panes":[["+z",-2.75,1.52,3.03,"wide"],["+z",1.15,1.52,3.03,"wide"],["+z",2.95,1.52,3.03,"wide"],
 			["-z",-1.7,1.52,3.03,"wide"],["-z",1.9,1.52,3.03,"wide"],["+x",0.0,3.8,4.33,"small"],["-x",1.75,1.5,4.33,"wide"],
 			["+z",1.55,4.41,2.385,"small"]]},
+	# Sinners Refuge (world/pieces/refuge.gd PANES, overdue_shell.gd).
+	"res://props/refuge/cabin_1.tscn":{"lights":[[Vector3(0, 1.5, 2.4),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+z",-1.35,1.0,1.835,"small"],["+z",1.35,1.0,1.835,"small"],["-x",0.0,1.0,2.135,"small"]]},
+	"res://props/refuge/cabin_2.tscn":{"lights":[[Vector3(0, 1.3, 2.5),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+z",-1.7,.95,1.585,"small"],["+z",1.35,1.02,1.585,"small"],["+x",0.0,1.0,2.835,"small"],["-x",0.0,1.0,2.835,"small"]]},
+	"res://props/refuge/cabin_3.tscn":{"lights":[[Vector3(0, 1.5, 2.2),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+z",.0,2.75,1.535,"small"],["+x",.0,1.1,1.535,"small"],["+x",.2,3.0,1.535,"small"],["-x",.0,3.0,1.535,"small"]]},
+	"res://props/refuge/cabin_4.tscn":{"lights":[[Vector3(0, 1.4, 2.3),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+z",-1.3,.95,1.635,"small"],["+z",1.3,1.05,1.635,"small"],["+x",.0,1.0,2.035,"small"]]},
+	"res://props/refuge/cabin_5.tscn":{"lights":[[Vector3(2.4, 1.4, 0),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+x",.0,1.95,1.80,"small"],["-x",.0,1.0,1.835,"small"]]},
+	"res://props/refuge/cabin_6.tscn":{"lights":[[Vector3(0, 1.5, 2.4),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+x",0.0,1.0,2.335,"small"],["-x",.0,1.0,2.335,"small"]]},
+	"res://props/refuge/cabin_7.tscn":{"lights":[[Vector3(0, 1.5, 2.6),LAMP,2.8,9.0,.03,0.0]],
+		"panes":[["+z",-1.12,.95,2.035,"small"],["+x",-.8,1.0,1.735,"small"],["+x",.8,1.0,1.735,"small"],["-x",.0,1.0,1.735,"small"]]},
+	"res://props/refuge/overdue.tscn":{
+		"lights":[[Vector3(-4.6,1.0,-.35),EMBER,4.4,12.0,.12,.55],[Vector3(-.8,1.15,1.2),LAMP,4.6,12.0,.03,.12]],
+		"within":[[Vector3(2.6,1.5,-.4),LAMP,2.6,9.0,.03,.25]],
+		"panes":[["+z",-4.85,.98,2.638,"small"],["+z",2.75,.98,2.638,"small"],["+z",5.35,.98,2.638,"small"],["+x",0.0,1.02,6.338,"small"],["-x",0.0,1.02,6.338,"small"]]},
 	# Never lit, and smoke from its pipe round noon only.
 	"res://props/buildings/turf_house.tscn":{"noon":true},
 	"res://props/buildings/mayors_house.tscn":{

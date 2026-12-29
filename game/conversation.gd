@@ -204,6 +204,9 @@ func groups() -> Array:
 		if review!="trial":
 			out.append(["This cannot be undone",[row("vow","pledge "+review,"Become a "+review,review,"Permanent")]])
 		return out
+	# On the Slate goes one of these, and nothing else is talked about meanwhile (refuge.gd).
+	if offers and offers.all(func(o): return o[0].begins_with(Wardrobe.Refuge.KEY)):
+		return [["What did you do?",offers.map(func(o): return row("plain",o[0],o[1],"note"))]]
 	var lessons := []
 	var asks := []
 	var acts := []
@@ -220,7 +223,7 @@ func groups() -> Array:
 		if offer[0].begins_with(Wardrobe.Loan.MARK):
 			(acts if offer[0].ends_with(" yes") else asks).append(row("plain",offer[0],offer[1]))
 			continue
-		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY:
+		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]):
 			asks.append(row("plain",offer[0],offer[1]))
 			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")
@@ -283,7 +286,8 @@ func groups() -> Array:
 	wares.append_array(theirs)
 	if wares:
 		out.append(["For sale",wares])
-	if speaker=="factor":
+	if speaker in ["factor",Wardrobe.Refuge.DATA.buyer]:
+		var buyer: String = person.title.get_slice(" ",0)+" buys"
 		for id in Wardrobe.PRICES:
 			if book.bag.get(id,0)>0 and id not in stall:
 				stall.append(id)
@@ -291,9 +295,9 @@ func groups() -> Array:
 		sale_page %= pages
 		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
 		if goods:
-			out.append(["Nib buys"+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
+			out.append([buyer+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
 		else:
-			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
+			out.append([buyer+" trade goods. You have none to sell yet.",[]])
 	for topic in person.topics:
 		asks.append(row("plain",topic,topic))
 	if curious:

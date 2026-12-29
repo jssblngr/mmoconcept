@@ -30,13 +30,17 @@ const BOXES := {
 	"buildings/blockhouse":[[0,0,4.0,4.0,2.7]],
 	"buildings/thatched_cottage":[[5.4,-.2,1.3,2.1,1.7]],
 	"buildings/watchtower":[[0,0,1.4,1.4,3.6]],
+	"refuge/overdue":[[0,0,6.25,2.55,1.95]],
+	"refuge/boat_shed":[[0,0,3.1,2.1,2.0]],
+	"refuge/heap":[[0,-.4,1.9,1.05,1.7]],
+	"refuge/cabin_2":[[0,2.3,2.7,.75,1.2]],
 	# Round, so three boxes across each other, up to the boards of the gallery.
 	"buildings/lighthouse":[[0,0,5.5,2.3,22.6],[0,0,4.2,4.2,22.6],[0,0,2.3,5.5,22.6]],
 }
 # Room overhead, but only a strip along the eaves, a beam, a gateway, or leaves,
 # which let the rain through like those of any tree.
 const OPEN := ["buildings/cottage_a","buildings/cottage_b","buildings/stilt_hut","buildings/stockade_gate","buildings/turf_house",
-	"coastal/log_landing","coastal/pier_section","ruins/arch","shrine/whole","walls/stockade"]
+	"coastal/log_landing","coastal/pier_section","refuge/cabin_1","refuge/cabin_3","refuge/cabin_4","refuge/cabin_5","refuge/cabin_6","refuge/cabin_7","refuge/gate","refuge/pool","refuge/shawl","ruins/arch","shrine/whole","walls/stockade"]
 const MOST := 24             # to a tile, and round a traveller (art/roofed.gdshaderinc)
 
 static func id(path: String) -> String:

@@ -73,7 +73,39 @@
 		"far south sand": [1325.5, 3886],
 		"stars by the house": [1421.4, 3970.4, 1411.4, 3987.7, "up"],
 		"stars by the birch": [1434.6, 3975.4, 1424.6, 3992.7, "up"],
-		"stars on the path": [1429.6, 3963.6, 1419.6, 3980.9, "up"]
+		"stars on the path": [1429.6, 3963.6, 1419.6, 3980.9, "up"],
+		"overdue hearth": [6138.82, 9656.58, 6136.6, 9656.58],
+		"overdue pot": [6138.41, 9654.76, 6136.6, 9656.17],
+		"overdue dresser": [6141.55, 9658.67, 6141.55, 9659.63],
+		"overdue table west": [6142.53, 9654.35, 6142.53, 9656.74],
+		"overdue table": [6145.18, 9654.35, 6145.18, 9656.74],
+		"overdue table east": [6147.81, 9654.35, 6147.81, 9656.74],
+		"overdue table end": [6140.31, 9654.35, 6142.04, 9656.74],
+		"overdue table back": [6144.35, 9658.89, 6144.35, 9656.74],
+		"overdue table corner": [6147.65, 9658.89, 6147.65, 9656.74],
+		"overdue step": [6144.68, 9650.56, 6144.68, 9641.15],
+		"anders’ place": [6150.21, 9655.52, 6149.14, 9646.1],
+		"bartle’s corner": [6154.17, 9651.25, 6154.17, 9642.8],
+		"slate chalk": [6101.4, 9622.9, 6100.2, 9626],
+		"slate goose": [6096.6, 9622.6, 6096.2, 9626],
+		"half canoe": [6141.6, 9617.0, 6143.6, 9620.2],
+		"half canoe bark": [6146.4, 9617.6, 6145.4, 9620.6],
+		"shed racks": [6153.4, 9620.2, 6153, 9624],
+		"their canoe": [6162.6, 9614.6, 6160.6, 9617.6],
+		"their canoe end": [6158.2, 9614.4, 6160.0, 9616.8],
+		"stall side": [6167.2, 9640.0, 6158, 9618],
+		"stall front": [6165.6, 9646.4, 6168, 9643],
+		"shawl": [6109.6, 9655.4, 6106, 9659],
+		"green stone": [6101.6, 9654.8, 6106, 9659],
+		"warm ground": [6096.5, 9660.5, 6093.5, 9664],
+		"late bed left": [6099.05, 9605.35, 6100.6, 9597],
+		"late bed right": [6101.45, 9605.75, 6103, 9598],
+		"by the chopping block": [6092.4, 9613.4, 6086, 9616],
+		"sunny side": [6108.6, 9611.8, 6112, 9606],
+		"late bed foot": [6101.2, 9602.6, 6098, 9596],
+		"gate post": [6053.6, 9632.2, 6058, 9624],
+		"by the fire": [6133.8, 9646.2, 6131.5, 9644],
+		"by the fire south": [6131.6, 9640.8, 6131.5, 9644]
 	},
 	"residents": {
 		"quay": [
@@ -191,6 +223,60 @@
 		],
 		"unweaver": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2}
+		],
+		"nance": [
+			{"from": 5.5, "at": ["overdue hearth", "overdue dresser", "overdue table west", "overdue step"], "linger": [35, 85]},
+			{"from": 22, "at": ["overdue pot", "overdue dresser"], "linger": [90, 170]}
+		],
+		"anders": [
+			{"from": 0, "at": ["anders’ place"], "linger": [120, 300]}
+		],
+		"bartle": [
+			{"from": 0, "at": ["bartle’s corner"], "linger": [120, 300]}
+		],
+		"una": [
+			{"from": 0, "at": ["overdue table back"], "linger": [120, 180]},
+			{"from": 6.5, "at": ["home", "slate chalk", "slate goose"], "linger": [40, 95]},
+			{"from": 18.2, "at": ["overdue table back"], "linger": [120, 180]},
+			{"from": 20.8, "at": ["home", "slate chalk"], "linger": [80, 150]}
+		],
+		"fenn": [
+			{"from": 0, "at": ["overdue table end"], "linger": [120, 180]},
+			{"from": 6, "at": ["home", "half canoe", "half canoe bark", "shed racks"], "linger": [35, 85]},
+			{"from": 18, "at": ["overdue table"], "linger": [120, 180]},
+			{"from": 21, "at": ["by the fire", "overdue table end"], "linger": [90, 170]}
+		],
+		"teague": [
+			{"from": 0, "at": ["by the fire south"], "linger": [120, 180]},
+			{"from": 6.8, "at": ["their canoe", "their canoe end", "shed racks"], "linger": [45, 100]},
+			{"from": 18.4, "at": ["overdue table west"], "linger": [120, 180]},
+			{"from": 21, "at": ["by the fire south", "their canoe"], "linger": [90, 170]}
+		],
+		"marl": [
+			{"from": 0, "at": ["stall side"], "linger": [120, 180]},
+			{"from": 7, "at": ["stall side", "stall front"], "linger": [50, 110]},
+			{"from": 18.3, "at": ["overdue table east"], "linger": [120, 180]},
+			{"from": 21, "at": ["stall side"], "linger": [90, 180]}
+		],
+		"pell": [
+			{"from": 0, "at": ["late bed left"], "linger": [120, 300]},
+			{"from": 12, "at": ["late bed foot", "sunny side", "slate goose"], "linger": [60, 140]},
+			{"from": 18.8, "at": ["overdue table corner"], "linger": [120, 180]},
+			{"from": 22, "at": ["late bed left"], "linger": [120, 300]}
+		],
+		"osk": [
+			{"from": 0, "at": ["late bed right"], "linger": [120, 300]},
+			{"from": 12.2, "at": ["late bed right", "by the chopping block"], "linger": [60, 140]},
+			{"from": 18.9, "at": ["overdue pot"], "linger": [120, 180]},
+			{"from": 22.2, "at": ["late bed right"], "linger": [120, 300]}
+		],
+		"lull": [
+			{"from": 0, "at": ["gate post"], "linger": [120, 300]}
+		],
+		"josune": [
+			{"from": 5, "at": ["shawl", "green stone", "warm ground"], "linger": [60, 140]},
+			{"from": 18, "at": ["overdue hearth"], "linger": [120, 180]},
+			{"from": 21.5, "at": ["shawl", "warm ground"], "linger": [90, 180]}
 		]
 	}
 }

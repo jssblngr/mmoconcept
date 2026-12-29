@@ -1,5 +1,6 @@
 extends Node3D
 
+const Soak = preload("res://soak.gd")
 const Reading = preload("res://reading.gd")
 const Tone = preload("res://tone.gd")
 const Character = preload("res://character.gd")
@@ -2060,6 +2061,7 @@ func present(travel: Vector2, dt: float):
 		canoe.advance(dt)
 	if not net:
 		hero.borrow(Loan.shown(book))
+	Soak.into(hero,motion.point,travel!=Vector2.ZERO,dt,fight.player.health>0 and not aboard())
 	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:

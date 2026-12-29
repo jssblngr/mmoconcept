@@ -239,7 +239,8 @@
 			"hello": "Mind the ruts. Every tree that stood on this hill went down it, one at a time, and I know where most of them ended up.",
 			"topics": {
 				"Where did the trees go?": "Down the slope to Brannoch’s camp, into Saint Jonn’s River, then Aroo’s, and out again at {tollboard}. They were {fort_rostock} by the end of the summer.",
-				"What do you cut now?": "Less. Hob’s rule: leave every tenth tree, and leave the ones the woodpeckers argue over."
+				"What do you cut now?": "Less. Hob’s rule: leave every tenth tree, and leave the ones the woodpeckers argue over.",
+				"Have you lost something?": "Only a ladder. I lent it out. He said I’d have it back by supper, so I’ve kept him some."
 			}
 		},
 		"alewife": {
@@ -497,6 +498,137 @@
 				"Isn’t that rope?": "That is a family of rope. They are travelling together.",
 				"Does anybody come back?": "One did. He lay down the whole way. He was very tired. The others must be happy there. I would like one of them to say so.",
 				"Where’s your horse?": "I had one. It kept looking at them. They did not like it."
+			}
+		},
+		"nance": {
+			"title": "Nance  ·  Keeps the Overdue",
+			"size": [1.1, 1, 1.1],
+			"look": {"body": "human_f", "face": 5, "cloth": {"outer": "8a4b3a", "under": "b09a72", "third": "4a3a30", "apron": "cdbf9f"}},
+			"hello": "What did you do? No, eat first. Sit anywhere that’s got a bowl. They’ve all got a bowl.",
+			"topics": {
+				"What is this place?": "The Overdue. It’s where everybody eats. Further south they say the name of the village with their hats off. We thought it was funny, so we put it on a sign.",
+				"What did you do?": "I gave short measure. Once. I’ve been giving long measure ever since, and I still can’t get it to come out.",
+				"Is there soup?": "There was soup before there was me. I only add to it. Take the big spoon. No, love, the big one.",
+				"Can I stay?": "There’s two beds at the far end. Nobody here has ever asked anybody how long.",
+				"Who is the Bailiff?": "Ask the clothes line. When it’s bare, we say he’s been. He’s got two good shirts of mine and he doesn’t suit either."
+			}
+		},
+		"anders": {
+			"title": "Anders  ·  Logger",
+			"sits": true,
+			"perch": 0.45,
+			"look": {"body": "thoom_m", "face": 5, "cloth": {"outer": "8c8370", "third": "4a4337"}},
+			"hello": "You can sit there. That one’s free. It’s always free.",
+			"topics": {
+				"Aren’t you cold?": "I’m all right. People keep bringing me coats. It’s kind of them. I hang them on the fence.",
+				"What did you do?": "I got up to see to the horse.",
+				"What about the horse?": "… We hadn’t got a horse.",
+				"Whose bowl is that?": "I always lay one too many. I count, and it’s right, and then I sit down and there’s one over. Leave it, would you? In case.",
+				"Where did you work?": "Under the Blackspruce, a long way in. It was a good crew. We always sat down together."
+			}
+		},
+		"bartle": {
+			"title": "Bartle  ·  On the roof",
+			"sits": true,
+			"perch": 3.84,
+			"look": {"body": "halfling_m", "face": 1, "cloth": {"outer": "5b6b3e", "under": "a88a58", "third": "4b3f30"}},
+			"hello": "Hello, down there! Mind the ladder. It’s not mine. I’m bringing it back.",
+			"topics": {
+				"Why are you on the roof?": "It’s where the ladder goes. If I came down I’d only be a man with somebody else’s ladder.",
+				"Whose ladder is it?": "A sawyer’s, in {cedarhearth}. I said he’d have it by supper. That’s nineteen winters. You don’t happen to know if he’s eaten?",
+				"Why don’t you take it back?": "I am taking it back. I’m only using it to get down.",
+				"What can you see up there?": "Who’s going thin on top. The lake. The island, which was further left when I came. I thought it was me."
+			}
+		},
+		"una": {
+			"title": "Una  ·  Keeps the Slate",
+			"look": {"body": "elf_f", "face": 4, "cloth": {"outer": "56606e", "under": "8f8a7c", "third": "3c3b40", "hands": "d8d6cc"}},
+			"hello": "There’s the wall, and here’s the chalk. You needn’t. People do, though, and then they come in and eat something.",
+			"topics": {
+				"What’s on the wall?": "What people did. That’s a goose. That’s a ladder. The long one is four different people, and none of them knows about the others.",
+				"What did you do?": "I kept the tax book for a town on the mainland, and I lost it. In a lake. It took three goes.",
+				"Do you add it up?": "I used to be very quick at that. You get to the bottom, and it’s a number, and somebody’s crying. No. I just write it down.",
+				"What about when it rains?": "That’s the best part. I bring a chair out."
+			}
+		},
+		"fenn": {
+			"title": "Fenn  ·  Builds canoes",
+			"look": {"body": "dwarf_f", "face": 2, "cloth": {"outer": "4e5b52", "under": "a07c50", "third": "43372b", "apron": "7a5f42"}},
+			"hello": "Mind the shavings. That’s a canoe, or that end is. No, it’s not for sale. I’ve stopped selling them.",
+			"topics": {
+				"Why won’t you sell one?": "I sold one once. The best I ever made. I was so pleased with it that I sold it twice.",
+				"Did they find out?": "The same morning. They both came down to the water with a paddle. I stood there. I had both their money in the same hand.",
+				"When will it be finished?": "I’ve finished that end three times. Then I get to the middle and start wondering who’d want it.",
+				"Do they forgive you?": "They forgave me before breakfast. It’s each other they can’t look at. They’re both so sorry about it."
+			}
+		},
+		"teague": {
+			"title": "Teague  ·  Has a canoe",
+			"look": {"body": "elf_m", "face": 3, "cloth": {"outer": "3d5a63", "under": "8c8d78", "third": "3a3a38"}},
+			"hello": "If it’s about the canoe, it’s half mine. The back half. She’ll tell you that’s hers.",
+			"topics": {
+				"Who’s she?": "Marl, at the stall. We don’t speak. We’ve not fallen out. We’ve just never started.",
+				"How do you share a canoe?": "I have it when she hasn’t. We’ve never once wanted it on the same day. You’d think somebody was being careful.",
+				"What did you do?": "I bought something in good faith. I’ve been trying to live it down.",
+				"Where do you go in it?": "Out on {longreach}. It gets so quiet that you can hear what you ought to have said."
+			}
+		},
+		"marl": {
+			"title": "Marl  ·  Buys and sells",
+			"look": {"body": "thoom_f", "face": 1, "cloth": {"outer": "8a6a34", "under": "6d5a78", "third": "40352c"}},
+			"hello": "It was all somebody’s, and now it’s for sale. I buy as well, and I don’t ask. Everybody’s got something they’d like off their hands.",
+			"topics": {
+				"Where does it come from?": "People get as far as here and find they can put things down. Same as at {notch}, only here there’s a price on it.",
+				"Who’s that with the canoe?": "Which? Him? I couldn’t say. He’s frightened of herons and he sings when he thinks it’s windy. I couldn’t say.",
+				"What did you do?": "I paid for a canoe. So did he. I got there first, by about a minute, and I’ve never told him. You won’t, will you?"
+			}
+		},
+		"pell": {
+			"title": "Pell  ·  Late riser",
+			"naps": [22.5, 12],
+			"look": {"body": "halfling_f", "face": 5, "cloth": {"outer": "a08a5c", "under": "6f7f8c", "third": "54483a"}},
+			"hello": "Is it noon? … Then you’re early, or it’s tomorrow. Either way, come back when it’s lighter on that side.",
+			"topics": {
+				"What did you do?": "We missed the dawn.",
+				"By accident?": "On purpose. Twice, today.",
+				"What’s all that on the bed?": "Everything we’ve got. We’d given it all away, you see, before. Now we like to be able to feel it.",
+				"Do you miss them?": "They were kind. They were kind all the time. You’d wake up and somebody would be being kind at you."
+			}
+		},
+		"osk": {
+			"title": "Osk  ·  Late riser",
+			"naps": [22.8, 12.2],
+			"look": {"body": "fen_m", "face": 4, "cloth": {"outer": "7a5f6e", "under": "9a8c70", "third": "8d5a3c"}},
+			"hello": "Shh. She’s only just gone off. … Or I have.",
+			"topics": {
+				"Did you leave together?": "It was dark, and ever so cold, and somebody said it was nearly time. And she said, out loud, “I’m going back to bed.” I’d never heard anything so beautiful.",
+				"What do you do all day?": "There’s not much of it left by the time we get there. It’s a lovely size.",
+				"Is the door yours?": "It was open when we left. We thought, well, somebody ought to shut it."
+			}
+		},
+		"lull": {
+			"title": "Sergeant Lull  ·  Keeps the gate",
+			"naps": [0, 24],
+			"look": {"body": "zo_m", "face": 5, "cloth": {"outer": "7a2f2a", "under": "6c6a5c", "third": "3b352e"}},
+			"hello": "Halt. Who … mm. Oh, it’s you. All’s well.",
+			"topics": {
+				"Are you awake?": "No.",
+				"What are you guarding?": "Mm. That. With the posts.",
+				"What did you do?": "Slept. On the wall, at {fort_rostock}. The whole watch. Nothing happened. … Nothing happened.",
+				"Should I wake you?": "Nobody ever does. … It’s ever so nice of them."
+			}
+		},
+		"josune": {
+			"title": "Old Josune  ·  Was here first",
+			"size": [0.94, 0.95, 0.94],
+			"look": {"body": "fen_f", "face": 3, "cloth": {"outer": "6d5a6e", "under": "a39a86", "third": "54504a"}},
+			"hello": "I was here before the houses. I came about something. It was ever so small. You haven’t found anything small?",
+			"topics": {
+				"What did you do?": "I’ve forgotten. It’s been on the tip of my tongue for sixty years. I do hope it wasn’t important.",
+				"Why doesn’t the snow lie here?": "It’s warm underneath. It was warm when there was only me. I used to say thank you, out loud, and then people came and I felt silly.",
+				"What are the blankets for?": "On the fence, over the bridge? Well. It’s cold out there.",
+				"What’s that island?": "In {mudpool}? It used to be further left. I don’t go on about it. Nobody likes to be told where they used to be.",
+				"Who made his shawl?": "Whoever’s turn it was. He’d never ask. You can tell, though, can’t you? He’s been sitting in that draught since before there was a door."
 			}
 		}
 	}

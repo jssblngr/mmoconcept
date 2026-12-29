@@ -97,7 +97,8 @@
 		"loom": {"fern": 3, "tide": 6},
 		"reed": {"dusk": 9},
 		"factor": {"crown": 5, "torch": 1},
-		"quartermaster": {"bandage": 3}
+		"quartermaster": {"bandage": 3},
+		"marl": {"torch": 1, "bandage": 3, "bait": 1}
 	},
 	"torches": {
 		"host": "Take one. Everybody forgets. There’s a bucket of them by the door, and nobody’s ever asked why.",

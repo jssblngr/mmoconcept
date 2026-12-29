@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","refuge"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -205,6 +205,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"loans": return build_loans(c,source,raw("residents",sources))
 		"strays": return build_strays(c,source,raw("residents",sources))
 		"sunfire": return build_sunfire(c,source)
+		"refuge": return build_refuge(c,source,raw("residents",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -556,7 +557,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers","drives"],where)
+		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers","drives","perch","naps"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
@@ -578,6 +579,10 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			if not person[key] is bool:
 				c.wrong(where,key,"true or false",person[key])
 				person[key] = false
+		# perch: metres above the ground under them, for somebody on a bench or a roof.
+		# naps: from this hour to that one they sit asleep where they are (0 to 24: always).
+		person["perch"] = c.number(d,"perch",where,0,12) if d.has("perch") else 0.0
+		person["naps"] = c.numbers(d,"naps",2,where) if d.has("naps") else []
 		# Someone apart is never spoken to, so there is nothing to answer.
 		person["apart"] = d.get("apart",false)
 		if not person.apart is bool:
@@ -819,7 +824,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 
 # A line to nobody is text, or {"say": ..., "when": ...} for one that is only true
 # at certain moments (voices.gd fits). Months go by the figures of zodiac.json.
-const WHEN := ["time","hours","moon","up","season","month","clear"]
+const WHEN := ["time","hours","moon","up","season","month","clear","bailiff"]
 static func build_asides(c: Checker,asides: Dictionary,id: String,places: Dictionary) -> Array:
 	var where := 'asides "%s"' % id
 	if not asides[id] is Array or not asides[id].any(func(one): return one is Dictionary):
@@ -1058,6 +1063,49 @@ static func build_strays(c: Checker,source: Dictionary,residents) -> Dictionary:
 				c.say("%s: what somebody says aloud should be under %d letters." % [where,SPOKEN])
 			made.notices.append(n)
 		out.lights.append(made)
+	return out
+
+# Sinners Refuge (refuge.gd). Every line there is one somebody says.
+static func build_refuge(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","keeper","ask","change","asks","asks_again","deeds","share","hails","buyer","buys","sold","errand","bailiff"],"the file")
+	var known := section(residents,"residents")
+	var someone := func(id):
+		if residents is Dictionary and not known.has(id):
+			c.say('there is no resident "%s" in residents.json.%s' % [id,c.guess(str(id),known.keys())])
+	var out := {"share":c.number(source,"share","the file",0,1),"bailiff":maxi(2,c.whole(source,"bailiff","the file")),"deeds":{},"hails":{},"buys":{},"errand":{"steps":[]}}
+	for key in ["keeper","ask","change","asks","asks_again","buyer","sold"]:
+		out[key] = c.text(source,key,"the file")
+	for id in [out.keeper,out.buyer]:
+		someone.call(id)
+	var deeds: Dictionary = c.group(source,"deeds","the file")
+	for id in deeds:
+		var where := 'deed "%s"' % id
+		var d: Dictionary = c.group(deeds,id,where)
+		c.only(d,["did","says","called"],where)
+		out.deeds[id] = {"did":c.text(d,"did",where),"says":c.text(d,"says",where),"called":c.text(d,"called",where)}
+	if out.deeds.size()<2 or out.deeds.size()>8:
+		c.say("deeds: from two to eight. More would not fit under what she says.")
+	var hails: Dictionary = c.group(source,"hails","the file")
+	for id in hails:
+		someone.call(id)
+		out.hails[id] = c.lines(hails,id,"hails",LINE,{"called":"<called>"}).map(func(line): return line.replace("<called>","{called}"))
+	var buys: Dictionary = c.group(source,"buys","the file")
+	c.only(buys,["one","some","all","lot","none"],"buys")
+	for key in ["one","some","all","lot","none"]:
+		out.buys[key] = c.text(buys,key,"buys")
+	var errand: Dictionary = c.group(source,"errand","the file")
+	c.only(errand,["from","to","ask","begin","steps"],"errand")
+	for key in ["from","to","ask","begin"]:
+		out.errand[key] = c.text(errand,key,"errand")
+	for step in errand.get("steps") if errand.get("steps") is Array else []:
+		if not step is Dictionary:
+			c.say("errand: every step should be a group in { }.")
+			continue
+		c.only(step,["to","say","answer"],"errand step")
+		someone.call(step.get("to"))
+		out.errand.steps.append({"to":c.text(step,"to","errand step"),"say":c.text(step,"say","errand step"),"answer":c.text(step,"answer","errand step")})
+	if out.errand.steps.is_empty():
+		c.say("errand: there should be at least one step.")
 	return out
 
 # The Sun's fire that a Fighter takes to the kneeling company (sunfire.gd). Spoilers.

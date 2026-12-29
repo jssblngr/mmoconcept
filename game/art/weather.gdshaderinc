@@ -29,10 +29,16 @@ float by_cold(vec4 low_, vec4 high_, float c) {
 		+ dot(high_ - vec4(low_.w, high_.xyz), clamp(x - vec4(4., 5., 6., 7.), 0., 1.));
 }
 
+// Where the ground is warm no snow lies: round the houses of Sinners Refuge and at the
+// Kettles, east and south (weather.gd WARM is the same). 0 there, 1 everywhere else.
+float bare_ground(vec2 xz) {
+	return smoothstep(58., 92., length((xz - vec2(6110., -9640.)) * vec2(1., 1.1))) * smoothstep(17., 34., length(xz - vec2(5870., -9783.)));
+}
+
 // Centimetres of snow lying at a place.
 float snow_lying(vec3 at) {
 	if (snow_high.w <= 0. || -at.z <= COLDER_N[0]) return 0.;
-	return by_cold(snow_low, snow_high, coldness(at.z, at.y));
+	return by_cold(snow_low, snow_high, coldness(at.z, at.y)) * bare_ground(at.xz);
 }
 
 // ------------------------------------------------------------ clouds

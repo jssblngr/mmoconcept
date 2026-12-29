@@ -28,6 +28,7 @@ The world as built in 0.98. Everything inside the gold line can be walked on the
 | --- | --- |
 | Tamarak | 9.9 minutes |
 | Cedarhearth | 10.4 minutes |
+| Sinners Refuge | about 12 minutes on from Cedarhearth, by the Long Carry |
 | Fort Rostock, by Chum's Toll | 10.8 minutes |
 | Fort Rostock, without paying | 14.3 minutes |
 | The farthest spot, in the southeast | 22.0 minutes, or 16.1 by the toll |

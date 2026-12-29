@@ -397,7 +397,7 @@ func snowed(p: Vector2,level:=0) -> Vector2:
 	if kind==Ground.WATER:
 		var on := Weather.look(weather.drifts,c)
 		return Vector2(on,lerpf(GLASS,ICED,smoothstep(0.0,COVERS,on)))
-	var deep := Weather.look(weather.snow,c)
+	var deep := Weather.look(weather.snow,c)*Weather.bare_ground(p)
 	if kind==Ground.EARTH or kind==Ground.COBBLES:
 		deep = minf(deep*TRODDEN,TRACK)
 	return Vector2(deep,SLICK*smoothstep(0.0,COVERS,deep))
