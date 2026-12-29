@@ -8,6 +8,10 @@
 
 **Where the name was taken to belong.** The five lakes follow the Fish River chain. There, a village called Sinclair stands where Long Lake runs into Mud Lake. So Sinners Refuge stands where Longreach runs into Mudpool. *A guess. It is one pair of numbers, if it should be somewhere else.*
 
+![Sinners Refuge, as painted](art/upper/refuge-concept.jpg)
+
+*Painted 29 December 2026 with Nano Banana from the words on this page, for mood and layout. Not a map: where it disagrees with this page, the page holds. Sheets for the sculptors: [the animals of the lakes](art/upper/lake-animals-concept.jpg) and [the creatures from the tall tales](art/upper/tall-tales-concept.jpg).*
+
 ## The idea
 
 Everyone is born owing. The Requited want to pay it all back at once, and smile, and lie down in the snow. **Sinners Refuge is everybody else.** It is where you go when you owe something you can't pay, or won't, or have left it too long to bring up. A ladder. An apology. A watch you slept through. The Requited gave the place its name, out of pity. The people who live there thought it was funny and put it on a sign.

@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-29",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:3",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  }
+ ],
+ "prompt": "A model sheet of animals for a painterly fantasy game, on a plain warm grey background, evenly lit from the upper left, in the painted style of the reference. Five animals, each shown twice: from the side facing left, and small, from above and in front at about 34 degrees. Separate and complete, none overlapping. No writing, no lettering, no numbers.\n\n1. Woodland caribou, a big bull: shaggy cream neck and mane, dark brown body, broad pale hooves, tall sweeping antlers with one palm over the brow. Beside it a smaller cow with small antlers.\n2. Beaver: round, heavy, rich brown, orange front teeth, wide flat scaled tail, small hands holding a peeled stick.\n3. Common loon in summer dress, sitting low on the water: black head, red eye, dagger bill, white checkerboard on a black back, banded neck.\n4. River otter: long, sleek, thick tapering tail, whiskers, curious, half standing.\n5. A small grey jay of the north woods: fluffy, pale grey, dark cap at the back of the head, bold black eye, a crust of bread in its bill.",
+ "sha256": "d84c8fe683feab93a17e5d171278ff49387a518c62c742831993fd210844a4b8",
+ "tokens": {
+  "input": 1368,
+  "output": 1680,
+  "thought": 1891
+ }
+}
