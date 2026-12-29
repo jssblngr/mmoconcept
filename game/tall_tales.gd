@@ -10,9 +10,10 @@ extends RefCounted
 
 const Pose = preload("res://pose.gd")
 const Wild = preload("res://wild.gd")
-const HABITS := ["hillwalker","torchmoth"]
+const HABITS := ["hillwalker","torchmoth","ashamed"]
 # Creature.mood. ROUND is what lie_down leaves everybody in.
-enum {ROUND,LOOK=80,WARN,WIND,CHARGE,STAND,HURRY,TOTTER,DOWN}
+enum {ROUND,LOOK=80,WARN,WIND,CHARGE,STAND,HURRY,TOTTER,DOWN,
+	COMES,SITS,LEAVES}
 
 static func is_one(s) -> bool:
 	return s.definition.habit in HABITS
@@ -33,10 +34,12 @@ static func keeps(s,p: Vector2) -> bool:
 	var k: Dictionary = s.definition
 	if k.habit=="torchmoth":
 		return heeds(s,p,0.0)
+	if k.habit=="ashamed":
+		return p.distance_to(s.point)<=k.watch_radius
 	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
 
-static func out_of_reach(_s) -> bool:
-	return false
+static func out_of_reach(s) -> bool:
+	return s.definition.habit=="ashamed"
 
 # How much more a blow or an arrow does to it just now than to anything else, 1 being the
 # usual. Whatever lies open is hit by any hand (encounter.gd miss_chance).
@@ -55,6 +58,7 @@ static func advance(e,s,dt: float):
 	match s.definition.habit:
 		"hillwalker": hillwalker(e,s,dt)
 		"torchmoth": torchmoth(e,s,dt)
+		"ashamed": ashamed(e,s,dt)
 
 static func distance(e,s) -> float:
 	return s.point.distance_to(e.motion.point) if e.motion.storey==0 and e.player.health>0 else INF
@@ -326,3 +330,122 @@ static func torchmoth(e,s,dt: float):
 		s.pose = Pose.EASY
 		if far>.05:
 			s.facing = s.point.direction_to(goal)
+
+# ------------------------------------------------------------ the sorry
+
+# It is ashamed of how it looks. Nothing in the game says what to do about it, and nobody
+# is ever funny about it. It can't be struck, it teaches nothing and it leaves nothing.
+# What there is to have is that it stops.
+#
+# s.tale: night, which one it is for it. gone, that it has gone to pieces, and quiet, that
+# it has sat by somebody, both until another. shame, from 0 to 1. trust, for how long
+# everybody has looked away. stood, where people stood a moment ago.
+const LOOKING := .15         # how squarely somebody faces it, from which that is a look
+const STILL := .12           # metres in a STEP that still count as standing
+const STEP := .5
+const CLOSE := 3.4           # a look from so near is nearly the end of it
+const USED_TO := 25.0        # seconds by somebody until it can bear one, for a little
+const FAR_ENOUGH := 3.2      # they have moved on so far that it gets up again
+
+static func ashamed(e,s,dt: float):
+	var k: Dictionary = s.definition
+	var t: Dictionary = s.tale
+	var sight = e.roster.sight
+	s.alert = false
+	if not t.has("night") or t.night!=sight.mornings:
+		t.clear()
+		t.merge({"night":sight.mornings,"gone":false,"quiet":false,"shame":0.0,"trust":0.0,"stood":[],"last":-1.0})
+	if not Wild.by_night(e.roster.hour):
+		# With the light it goes. If it is out with somebody it gets home first.
+		if s.pose in [Pose.REST,Pose.HIDE,Pose.EASY] or s.point.distance_to(s.den)<.4:
+			s.point = s.den
+			s.pose = Pose.REST
+			Wild.turn_to(s,ROUND)
+			return
+		s.pose = Pose.STALK
+		Wild.go(e,s,s.den,k.return_speed,dt)
+		return
+	if t.gone:
+		s.pose = Pose.HIDE
+		return
+	# Who is near, whether they look, and whether they stand still.
+	var near := []
+	var looked := 0.0
+	var averted := true
+	for p in sight.people:
+		var d: float = p[0].distance_to(s.point)
+		if d>k.minds:
+			continue
+		near.append(p)
+		var looks: bool = p[1].dot(p[0].direction_to(s.point))>LOOKING
+		if looks or not t.stood.any(func(q): return q.distance_to(p[0])<STILL):
+			averted = false
+		if looks and d<k.bears:
+			looked = maxf(looked,2.2 if d<CLOSE else .38)
+	if e.roster.clock-t.last>=STEP or e.roster.clock<t.last:
+		t.last = e.roster.clock
+		t.stood = sight.people.filter(func(p): return p[0].distance_to(s.point)<k.minds+4).map(func(p): return p[0])
+	if looked>0:
+		var used: bool = s.mood==SITS and s.since>USED_TO
+		t.shame += looked*(.14 if used else 1.0)*dt
+		if t.shame>=1:
+			t.gone = true
+			s.pose = Pose.HIDE
+			Wild.turn_to(s,ROUND)
+			return
+	else:
+		t.shame = maxf(0,t.shame-.12*dt)
+	t.trust = t.trust+dt if averted and near else maxf(0,t.trust-4*dt)
+	var by = null
+	for p in near:
+		if by==null or p[0].distance_to(s.point)<by[0].distance_to(s.point):
+			by = p
+	match s.mood:
+		COMES:
+			if by==null:
+				Wild.turn_to(s,LEAVES)
+				return
+			if not averted:
+				# It stands where it is, and hopes.
+				s.pose = Pose.WATCH
+				if t.trust<=0:
+					Wild.turn_to(s,LEAVES)
+				return
+			var seat: Vector2 = by[0]-by[1]*k.settles
+			var far: float = s.point.distance_to(seat)
+			# A few steps, and a stop to see whether it's still all right.
+			if fposmod(s.since,3.4)>2.5 and far>1.0:
+				s.pose = Pose.WATCH
+				return
+			s.pose = Pose.STALK
+			if Wild.go(e,s,seat,k.patrol_speed*(.6 if far<2 else 1.0),dt) or far<.35:
+				if s.point.distance_to(by[0])<k.settles+1.2:
+					t.quiet = true
+					Wild.turn_to(s,SITS)
+				elif s.since>40:
+					Wild.turn_to(s,LEAVES)
+		SITS:
+			# Beside somebody, facing the way they face. If they look, it hides its face.
+			s.pose = Pose.WATCH if looked>0 else Pose.FEED
+			if by!=null and s.point.distance_to(by[0])<FAR_ENOUGH:
+				t.alone = 0.0
+				if looked<=0:
+					s.facing = s.facing.slerp(by[1],minf(1,dt*1.5)) if s.facing.dot(by[1])>-.95 else by[1]
+			elif by!=null and t.trust>3.0:
+				Wild.turn_to(s,COMES)
+			else:
+				t.alone = t.get("alone",0.0)+dt
+				if t.alone>30:
+					Wild.turn_to(s,LEAVES)
+		LEAVES:
+			s.pose = Pose.STALK
+			if Wild.go(e,s,s.den,k.return_speed,dt):
+				Wild.turn_to(s,ROUND)
+		_:
+			if s.point.distance_to(s.den)>1.5 and not t.quiet:
+				Wild.turn_to(s,LEAVES)
+				return
+			# Once somebody has sat with it, it doesn't weep again that night.
+			s.pose = Pose.WATCH if looked>0 else Pose.FEED if t.quiet else Pose.CALL
+			if t.trust>k.waits:
+				Wild.turn_to(s,COMES)

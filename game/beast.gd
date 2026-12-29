@@ -201,6 +201,14 @@ const FORMS := {
 		Pose.REST:{TUMBLE:1,JAW:.8,EAR:.8,NECK:12},
 		Pose.CALL:{NECK:26,HEAD:26,JAW:.9,EAR:.6,STIFF:1}}},
 	"candle_moth":{"kin":"moth","model":"candle_moth","shadow":[.34,.25],"poses":{}},
+	# CALL is weeping, STALK coming nearer, WATCH not daring to, FEED sitting by somebody.
+	# HIDE is what is left when it has gone to pieces, REST that it isn't there.
+	"sorry":{"kin":"quad","model":"sorry","shadow":[.72,.5],"belly":.62,"flex":0.0,"leap":0.0,"sorry":true,"poses":{
+		Pose.CALL:{PITCH:40,REAR:.8,SINK:.35,NECK:-66,HEAD:-34,EAR:.6},
+		Pose.WATCH:{PITCH:20,REAR:.35,SINK:.45,NECK:-26,HEAD:-16,EAR:1,STIFF:1},
+		Pose.STALK:{SINK:.12,NECK:-34,HEAD:-8,EAR:.5},
+		Pose.FEED:{PITCH:46,REAR:.45,SINK:.5,NECK:-20,HEAD:-20,EAR:0},
+		Pose.HIDE:{SINK:1,NECK:-40,EAR:1},Pose.REST:{SINK:1,NECK:-40,EAR:1}}},
 }
 const FALLBACK := "weaver"
 const JOLT := .24        # seconds a creature takes to get over a blade
@@ -425,6 +433,10 @@ func build(definition: Dictionary):
 		puppet = preload("res://grafted.gd").new(self)
 	shade.visible = true
 	shade.scale = Vector3.ONE
+	seen_ = false
+	wet = 0.0
+	if puddle:
+		puddle.visible = false
 	worn = Vector3(-1,-1,-1)
 	dyed = Color(0,0,0,-1)
 	toward = Vector3.ZERO
@@ -447,6 +459,8 @@ func reset_stride():
 	moved = false
 	raised = Vector3.ZERO
 	float_ = 0
+	seen_ = false
+	wet = 0
 	now.fill(0)
 	rotation = Vector3.ZERO
 	if puppet:
@@ -567,6 +581,8 @@ func take_shape(land,view:=[]):
 		"grafted": puppet.move(s,land,dt,travel)
 		"wisp": wisp(s,dt)
 		"moth": moth(s,dt)
+	if look.has("sorry"):
+		go_to_pieces(s,dt)
 	if water>0 or float_>0:
 		# Feet reach the bottom until it is over their hips; then they swim.
 		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
@@ -750,6 +766,9 @@ func footfall(at: float,high: float) -> Vector3:
 	var e := w*w*(3-2*w)
 	return Vector3(-half+e*2*half,high*sin(PI*w),sin(PI*minf(1,w*1.15)))
 
+func s_id():
+	return actor.get("id") if actor and actor.get("id") else 0
+
 func wave(rate: float,late:=0.0) -> float:
 	return sin(clock*rate+seed_+late)
 
@@ -799,6 +818,10 @@ func quad():
 		# Downhill, which is to its right, and it rocks there.
 		away = away.lerp(Vector3(.25,-leg+look.lies,0),over)
 		roll = lerpf(roll,-168+9*sin(clock*5.1),over)
+	if look.has("sorry") and pose_==Pose.CALL:
+		var one := sob(clock,int(s_id()))
+		pitch += 5*one
+		away.y += leg*.05*one
 	# Rearing turns on the hips; a nod of the body is shared along the back.
 	var hips := lerpf(.35,1.0,rear) if not rigid else 1.0
 	seat(away,tilt(pitch*hips-flex,0,roll))
@@ -1074,6 +1097,61 @@ func seal():
 		var tag := "_L" if k==0 else "_R"
 		hold("flip"+tag,tilt(0,side*(30*heave*sin(beat+.6)+20*swim),side*(6*wave(2.1,k)*idle+16*heave*hump-20*swim*sin(clock*2+k))))
 		hold("hind"+tag,tilt(-10*heave*hump,side*(8*wave(1.3,k)*idle+10*sin(beat-2.2)*go),0))
+
+# ------------------------------------------------------------------ sorry
+
+# How hard it weeps just now, 0 to 1: a few small breaths, one after another, and then a
+# while of nothing (soundscape.gd keeps time by the same). Its own for each of them.
+const WEEPS := 5.2           # seconds from one to the next
+static func sob(clock_: float,id: int) -> float:
+	var p := fposmod(clock_+id*1.37,WEEPS)
+	return pow(maxf(0,sin(p*TAU/.62)),2)*(1-p/2.5) if p<2.48 else 0.0
+
+# A puddle where it was, which dries. Whoever comes by later finds nothing at all.
+var puddle: MeshInstance3D
+var wet := 0.0
+var fallen := 0.0            # how far it has gone to pieces
+var seen_ := false
+func go_to_pieces(s,dt: float):
+	var pose := int(s.get("pose")) if s.get("pose")!=null else Pose.EASY
+	var gone := pose in [Pose.HIDE,Pose.REST]
+	if not seen_ or dt<=0:
+		fallen = 1.0 if gone else 0.0
+	seen_ = true
+	var before := fallen
+	fallen = move_toward(fallen,1.0 if gone else 0.0,dt*(1.5 if pose==Pose.HIDE else .7))
+	if pose==Pose.HIDE and before<1 and fallen>before:
+		wet = 1.0
+	wet = maxf(0,wet-dt/150.0) if gone else maxf(0,wet-dt)
+	body.visible = fallen<.98
+	var down := smoothstep(0,1,fallen)
+	body.scale = Vector3(1+.55*down,1-.96*down,1+.55*down) if wet>0 else Vector3.ONE*maxf(.01,1-down)
+	shade.scale = Vector3.ONE*maxf(.01,1-down)
+	if wet>0 and not puddle:
+		puddle = MeshInstance3D.new()
+		var pool := ImmediateMesh.new()
+		var stuff := StandardMaterial3D.new()
+		stuff.albedo_color = Color(.10,.12,.12,.78)
+		stuff.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		stuff.roughness = .04
+		stuff.metallic_specular = .9
+		stuff.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pool.surface_begin(Mesh.PRIMITIVE_TRIANGLES,stuff)
+		pool.surface_set_normal(Vector3.UP)
+		for i in 28:
+			for k in [-1,i,i+1]:
+				var a: float = k*TAU/28
+				var r: float = .40+.07*sin(a*3+1)+.05*sin(a*5+.4)
+				pool.surface_set_normal(Vector3(cos(a)*.12,1,sin(a)*.12).normalized() if k>=0 else Vector3.UP)
+				pool.surface_add_vertex(Vector3.ZERO if k<0 else Vector3(cos(a)*r,0,sin(a)*r*.86))
+		pool.surface_end()
+		puddle.mesh = pool
+		puddle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(puddle)
+	if puddle:
+		puddle.visible = wet>0
+		puddle.position.y = .025
+		puddle.scale = Vector3.ONE*maxf(.01,minf(down,smoothstep(0,.5,wet)))
 
 # ------------------------------------------------------------------ moth
 

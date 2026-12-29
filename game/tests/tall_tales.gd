@@ -29,7 +29,7 @@ func _initialize():
 
 func run():
 	var only := OS.get_cmdline_user_args()
-	for part in [slantback,trick,moth,torch]:
+	for part in [slantback,trick,moth,torch,sorry]:
 		if only and part.get_method() not in only:
 			continue
 		var began := Time.get_ticks_msec()
@@ -352,3 +352,80 @@ func torch():
 			check(w.habitat.roster.sight.fires.any(func(f): return is_equal_approx(f[3],Torch.gives(g.book.burned))),"and the wood is told the same")
 	print("  forty seconds of a torch: %.0f s burned alone, %.0f s with six moths" % burned)
 	check(absf(burned[0]-40)<2 and burned[1]>90,"the server burns it down faster")
+
+# ------------------------------------------------------------ the sorry
+
+# people: [where, facing], each a Callable of the time or a plain pair.
+func evening(e: Encounter,seconds: float,people: Callable):
+	for i in roundi(seconds/DT):
+		e.roster.clock += DT
+		var rows := []
+		for p in people.call(i*DT):
+			rows.append([p[0],p[1],0.0,false,0.0,0.0])
+		e.roster.sight.look(e.roster.hour,0.0,e.roster.clock,rows)
+		e.motion.point = rows[0][0] if rows else Vector2(300,0)
+		for s in e.actors:
+			e.advance_creature(s,DT)
+			s.set_meta("seen",s.get_meta("seen",[])+([s.pose] if s.pose not in s.get_meta("seen",[]) else []))
+
+func one_night() -> Array:
+	var got := alone("sorry",hill(Vector2(300,0)),Vector2.ZERO)
+	got[0].roster.hour = 23.0
+	evening(got[0],1,func(_t): return [])
+	return got
+
+func sorry():
+	var got := one_night()
+	var e: Encounter = got[0]
+	var s = got[1]
+	check(s.pose==Pose.CALL,"by night it weeps")
+	# Come at it.
+	evening(e,4,func(t): return [[Vector2(12-3.5*t,0),Vector2.LEFT]])
+	check(s.pose==Pose.HIDE and s.tale.gone,"come at it and it goes to pieces")
+	evening(e,120,func(_t): return [])
+	check(s.pose==Pose.HIDE,"and that was that for tonight")
+	e.roster.hour = 12.0
+	evening(e,1,func(_t): return [])
+	check(s.pose==Pose.REST,"by day there is nothing there")
+	e.roster.hour = 23.0
+	evening(e,1,func(_t): return [])
+	check(s.pose==Pose.CALL,"it is back another night")
+	check(Wild.out_of_reach(s) and s.definition.xp==0 and s.definition.drops.is_empty(),"nothing can strike it, and there's nothing in it for anybody")
+	# To listen from a little way off does it no harm, but it doesn't come either.
+	got = one_night()
+	evening(got[0],60,func(_t): return [[Vector2(10,0),Vector2.LEFT]])
+	check(got[1].pose==Pose.CALL and got[1].point.length()<1,"it can be listened to from a little way off")
+	# Turn your back and stand still.
+	got = one_night()
+	e = got[0]
+	s = got[1]
+	var away := func(_t): return [[Vector2(7,0),Vector2.RIGHT]]
+	evening(e,6,away)
+	check(s.mood==Tales.ROUND and s.pose==Pose.CALL,"not at once")
+	evening(e,24,away)
+	check(s.mood==Tales.SITS and s.pose==Pose.FEED and s.point.distance_to(Vector2(7,0))<2.0 and s.point.x<7,"it comes, and sits down behind them, and stops (%s, mood %d)" % [s.point,s.mood])
+	evening(e,60,away)
+	check(s.mood==Tales.SITS and s.facing.dot(Vector2.RIGHT)>.9,"and stays, looking where they look")
+	# After that long it can bear a look, for a moment.
+	evening(e,1.5,func(_t): return [[Vector2(7,0),Vector2.LEFT]])
+	check(not s.tale.gone and s.pose==Pose.WATCH,"by then it can bear to be glanced at")
+	evening(e,8,func(t): return [[Vector2(7+4*t,0),Vector2.RIGHT]])
+	check(not s.tale.gone,"whoever walks off does it no harm")
+	evening(e,70,func(_t): return [])
+	check(s.point.distance_to(s.den)<1 and s.pose==Pose.FEED,"it goes home, and doesn't weep again that night (%s %d)" % [s.point,s.pose])
+	# Everybody has to.
+	got = one_night()
+	evening(got[0],40,func(_t): return [[Vector2(7,0),Vector2.RIGHT],[Vector2(9,3),Vector2.LEFT]])
+	check(got[1].mood==Tales.ROUND and got[1].pose==Pose.CALL,"with one of two looking it stays where it is")
+	got = one_night()
+	evening(got[0],30,func(_t): return [[Vector2(7,0),Vector2.RIGHT],[Vector2(8,3),Vector2.DOWN]])
+	check(got[1].mood==Tales.SITS,"with both looking away it comes")
+	# Whoever peeks when it is nearly there.
+	got = one_night()
+	e = got[0]
+	s = got[1]
+	for i in 60*40:
+		evening(e,DT,away)
+		if s.point.distance_to(Vector2(7,0))<3: break
+	evening(e,1.0,func(_t): return [[Vector2(7,0),Vector2.LEFT]])
+	check(s.tale.gone,"whoever peeks spoils it")

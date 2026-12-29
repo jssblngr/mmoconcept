@@ -60,8 +60,8 @@ Each kind (`"rat"`, `"hound"`, …) has:
 
 | Field | Meaning |
 | --- | --- |
-| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`, and since 0.48 `herd`, `flock`, `wary`, `prowler`, `guardian`, `stalker`, `lunger` or `lure`, and since 0.49 `swarm` (the redjaws). `hillwalker` and `torchmoth` belong to the loggers' tales ([tall_tales.gd](../game/tall_tales.gd)). The file's `habits` section explains each one and lists its settings in plain words. |
-| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`, the wild animals of 0.48, and since 0.77 `lynx`, `gulon`, `newt` or `beetle`, `slantback` and `candle_moth`. |
+| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`, and since 0.48 `herd`, `flock`, `wary`, `prowler`, `guardian`, `stalker`, `lunger` or `lure`, and since 0.49 `swarm` (the redjaws). `hillwalker`, `torchmoth` and `ashamed` belong to the loggers' tales ([tall_tales.gd](../game/tall_tales.gd)). The file's `habits` section explains each one and lists its settings in plain words. |
+| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`, the wild animals of 0.48, and since 0.77 `lynx`, `gulon`, `newt` or `beetle`, `slantback`, `candle_moth` and `sorry`. |
 | `health` | Hits it takes. |
 | `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
 | `respawn`, `spread` | Seconds before it comes back after falling, and how far from its den. |

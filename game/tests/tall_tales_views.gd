@@ -79,7 +79,9 @@ func live(seconds: float,heading:=Callable()):
 		var way: Vector2 = heading.call() if heading.is_valid() else Vector2.ZERO
 		scene.fight.roster.sight.look(scene.clock.hour,0.0,scene.fight.roster.clock,[[scene.motion.point,scene.fight.player.facing,scene.book.torch_gives(),false,0.0,0.0]])
 		scene.fight.step(way,way!=Vector2.ZERO,DT)
-		scene.present(scene.motion.point-before,DT)
+		# Only the end of it is acted out for the picture.
+		if i>=roundi(seconds/DT)-150:
+			scene.present(scene.motion.point-before,DT)
 		if i%20==0:
 			await process_frame
 
@@ -118,3 +120,21 @@ func moth():
 	scene.zoom = 18.0
 	await live(.3)
 	await shoot("moth-torch-18")
+
+func sorry():
+	var at := Vector2(5720,3908)
+	stage(at,23.5,true,9.0)
+	var s = put("sorry",at+Vector2(-1,3.4),at+Vector2(-1,3.4))
+	scene.fight.player.facing = Vector2(.8,-.6)
+	s.facing = Vector2(.5,-.8)
+	await live(4.3)
+	await shoot("sorry-weeps")
+	await live(24.0)
+	await shoot("sorry-sits")
+	scene.zoom = 18.0
+	await live(.3)
+	await shoot("sorry-sits-18")
+	scene.zoom = 9.0
+	s.tale.gone = true
+	await live(4.0)
+	await shoot("sorry-gone")

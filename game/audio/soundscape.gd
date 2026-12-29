@@ -77,7 +77,7 @@ const VOICES := {
 	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
 	# From the loggers' tales (tall_tales.gd)
 	"slantback":{"stir":"bear_growl","bite":"bristle_bite","die":"bear_die"},
-	"candle_moth":{},
+	"candle_moth":{},"sorry":{},
 }
 # Log lines (fight.log_event, solo and from the server) that carry a cue.
 const LESSON_LINE := " lesson completed."
@@ -100,6 +100,8 @@ const WEATHER := {
 	# Something on bark, above (tools/bark_sounds.py).
 	"patter":[["patter_1","patter_2","patter_3"],-11.0,1.2,"place"],
 	"scrape":[["scrape_1","scrape_2","scrape_3"],-17.0,1.0,"place"],
+	# Somebody who would rather not be heard (tools/weeping_sounds.py).
+	"weep":[["weep_1","weep_2","weep_3","weep_4"],-19.0,.3,"place"],
 }
 # A Healer giving their own Health (0.68, care.gd): a heartbeat for every so much
 # of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
@@ -531,6 +533,7 @@ func observe(dt: float):
 	cracking(point,dt)
 	creatures(f)
 	drag_cues(dt)
+	weeping()
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
 	arrows(f)
@@ -754,6 +757,21 @@ func drag_cues(dt: float):
 	for place in pulls.keys():
 		if not coast.creatures.has(place) or coast.fight.actors[place].pose!=Pose.HAUL:
 			pulls.erase(place)
+
+# Those that weep by night (tall_tales.gd), in time with their shoulders. Each has a voice
+# of its own. It is only just heard from where they mind who is about, and never above that.
+const Beast = preload("res://beast.gd")
+var sobs := {}               # place -> how far on it was
+func weeping():
+	for place in coast.creatures:
+		var s = coast.fight.actors[place]
+		if s.pose!=Pose.CALL or s.hidden or s.definition.get("kind","")!="sorry":
+			sobs.erase(place)
+			continue
+		var now := fposmod(s.clock+s.id*1.37,Beast.WEEPS)
+		if sobs.has(place) and now<sobs[place]:
+			play("weep",at(s.point,.3),0.0,lerpf(.90,1.12,fposmod(s.id*.6180339,1.0)))
+		sobs[place] = now
 
 func ice_cues(lines: Array):
 	for line in lines:

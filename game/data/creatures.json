@@ -2,7 +2,7 @@
 	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number. kill_lines: what the log says when a creature falls: defeat while it still teaches, little when it barely does, slaughter when it teaches nothing; {name} is its name.",
 	"settings": {
 		"habit": "How it behaves: one of the habits below. A new habit needs a programmer.",
-		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp, slantback or candle_moth. A new shape needs a programmer.",
+		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp, slantback, candle_moth or sorry. A new shape needs a programmer.",
 		"health": "How many hits it takes (a whole number).",
 		"radius": "Its body, for spacing from other creatures.",
 		"hold_off": "How close a traveller can come to its centre. Swings reach a little beyond this, and so do its bites.",
@@ -337,6 +337,17 @@
 				"drinks": "How much faster a torch burns down for each one that drinks from it: 0.75 is three quarters of the usual again.",
 				"leash": "It goes no further than this from its trunk.",
 				"patrol_speed": "How fast it flies. A traveller runs at 6.5."
+			}
+		},
+		"ashamed": {
+			"about": "Weeps by night where it lives, and is nowhere by day. Whoever comes at it and looks makes it go to pieces, and it is not back until another night. When everybody near has turned their back and stands still for a while, it comes and sits down behind one of them, and doesn't weep again that night. Nothing can strike it, and it teaches and leaves nothing.",
+			"settings": {
+				"watch_radius": "How close a traveller comes before it takes any notice.",
+				"minds": "Everybody this near has to look away and stand still.",
+				"bears": "Within this distance it can't bear to be looked at.",
+				"waits": "How long they have to stand like that before it comes.",
+				"settles": "How far behind somebody it sits down.",
+				"patrol_speed": "How fast it comes."
 			}
 		}
 	},
@@ -1789,6 +1800,30 @@
 			"patrol_speed": 2.7,
 			"variants": {
 				"candle_moth": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"sorry": {
+			"habit": "ashamed",
+			"shape": "sorry",
+			"underfoot": true,
+			"health": 1,
+			"radius": 0.2,
+			"hold_off": 0.3,
+			"respawn": 600.0,
+			"spread": 2.0,
+			"range": 0,
+			"xp": 0,
+			"lesson": 0.0,
+			"drops": {},
+			"return_speed": 0.9,
+			"watch_radius": 28.0,
+			"minds": 14.0,
+			"bears": 6.5,
+			"waits": 8.0,
+			"settles": 1.35,
+			"patrol_speed": 0.8,
+			"variants": {
+				"sorry": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
 			}
 		}
 	}

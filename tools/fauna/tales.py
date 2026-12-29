@@ -98,4 +98,70 @@ def candle_moth():
     return c
 
 
-ALL = {"slantback":slantback,"candle_moth":candle_moth}
+def sorry():
+    """A small thing in a skin two sizes too large for it, with warts and hardly any hair.
+    Its eyes are good. Somebody should tell it."""
+    c = Clay("sorry",vox=.0070,tris=1800,soft=.040,skin=.024,detail=2.2)
+    B,D,P = "8c7763","5a4a3e","b59f86"
+    c.bone("root",(0,.215,.13)); c.bone("spine",(0,.235,.02),"root"); c.bone("chest",(0,.240,-.09),"spine")
+    c.bone("neck",(0,.255,-.15),"chest"); c.bone("head",(0,.315,-.225),"neck"); c.bone("jaw",(0,.285,-.255),"head"); c.bone("tail1",(0,.22,.27),"root")
+    def flesh(a,b,ra,rb,bone,col=B,**k):
+        c.cone(a,b,ra,rb,bone,col,SKIN,.55,**k)
+    c.ball((0,.205,.12),(.135,.135,.145),"root",B,SKIN,.55); flesh((0,.215,.09),(0,.225,-.09),.130,.112,("root","chest"))
+    # The slack of it: a belly that nearly touches, rolls at the rump, bags at the neck.
+    c.ball((0,.118,.03),(.122,.076,.158),"spine",P,SKIN,.5,k=.03)
+    for z,y,r in ((.245,.190,.118),(.195,.205,.142),(.140,.215,.156)):
+        c.ball((0,y,z),(r,r*.98,.030),"root",B,SKIN,.6,k=.007,pitch=-22)
+    for z,y,r,o in ((.075,.215,.152,"root"),(.012,.212,.147,"spine"),(-.050,.215,.139,"spine")):
+        c.ball((0,y,z),(r,r*.96,.030),o,B,SKIN,.6,k=.007,pitch=12)
+    for z,y,r,o in ((-.112,.226,.133,"chest"),(-.152,.236,.128,"neck"),(-.190,.250,.114,"neck")):
+        c.ball((0,y,z),(r,r*1.02,.026),o,B,SKIN,.6,k=.006,pitch=30)
+    flesh((0,.265,-.14),(0,.305,-.22),.085,.078,("chest","neck"))
+    c.ball((0,.330,-.245),(.083,.074,.080),"head",B,SKIN,.5,k=.03); flesh((0,.306,-.285),(0,.283,-.345),.052,.043,"head",P,k=.022,sx=1.12)
+    flesh((0,.272,-.262),(0,.256,-.325),.043,.030,"jaw",P,k=.012); c.ball((0,.300,-.386),(.030,.022,.016),"head","4a3436",SKIN,.1,k=.008,tag="nose")
+    for s in (-1,1):
+        c.ball((s*.055,.262,-.285),(.026,.044,.036),"head",P,SKIN,.55,k=.010,roll=s*8)     # jowls
+        c.ball((s*.045,.362,-.292),(.030,.012,.022),"head",B,SKIN,.5,k=.008,roll=s*20,pitch=-12)   # a worried brow
+    for pair,parent,pts,radii in ((0,"chest",[(.080,.190,-.10),(.098,.115,-.075),(.094,.040,-.10),(.094,0,-.112)],(.060,.044,.034,.036)),
+            (1,"root",[(.085,.190,.14),(.112,.120,.095),(.100,.045,.165),(.100,0,.150)],(.078,.054,.036,.038))):
+        c.limb(pair,pts,parent)
+        for s,tag in SIDES:
+            q = [np.array([p[0]*s,p[1],p[2]]) for p in pts]; names = [f"leg{pair}{seg}{tag}" for seg in "abc"]
+            for i in range(3):
+                end = q[i+1] if i<2 else q[3]+[0,.026,0]
+                c.cone(q[i],end,radii[i],radii[i+1],names[i],(B,B,D)[i],SKIN,.55,k=.022,tag="leg")
+            c.ball(q[2]+[0,.018,.004],(.041,.014,.040),names[1],B,SKIN,.6,k=.007)              # a stocking come down
+            c.ball(q[3]+[0,.021,-.018],(.040,.022,.050),names[2],D,SKIN,.4,k=.012)
+            for t in (-1,0,1):
+                c.ball(q[3]+[t*.024,.015,-.062+.008*abs(t)],(.013,.013,.017),names[2],D,SKIN,.3,k=.005)
+    rng = np.random.default_rng(12)
+    spots = []
+    def paint(p,n,k,t):
+        k = mix(k,hexed(D),ease(.45,.72,noise(p,.060,6))*.50)
+        k = mix(k,hexed(P),ease(-.1,-.8,up(n))*.45)
+        k = mix(k,hexed("96706a"),ease(.35,.20,p[:,1])*ease(-.24,-.34,p[:,2])*.35)
+        return k*(.80+.36*noise(p,.022,3))[:,None]
+    c.paint = paint; c.model()
+    b = c.body
+    # Warts, each on the skin where it grows, and some with a hair.
+    ok = np.where((up(b["n"])>-.15)&(b["v"][:,1]>.13)&(b["v"][:,2]>-.335))[0]
+    for i in rng.permutation(ok):
+        if len(spots)>=30: break
+        v = b["v"][i]
+        if all(np.linalg.norm(v-q)>.036 for q in spots) and (abs(v[0])>.02 or v[2]>-.2):
+            spots.append(v); r = rng.uniform(.0065,.0135); n = b["n"][i]
+            bone = c.bones[int(np.argmax(b["w"][i]))]
+            c.tube([v-n*r*.5,v+n*r*.30,v+n*r*.62],[r*1.2,r*1.0,r*.55],bone,"857560",SKIN,.5,sides=6,steps=2,tip="a89078"); c.pieces[-1]["w"][:] = b["w"][i]
+            if rng.random()<.22:
+                d = unit(n+rng.normal(0,.3,3))
+                c.tube([v+n*r*.4,v+d*.026+[0,-.006,0]],[.0013,.0003],bone,"3a322a",FUR,.3,sides=3,steps=1); c.pieces[-1]["w"][:] = b["w"][i]
+    for s,tag in SIDES:
+        c.bone("ear"+tag,(s*.066,.362,-.215),"head")
+        c.ear((s*.062,.362,-.215),(s*.140,.275,-.205),.040,"ear"+tag,B,"a07f78",(s*.4,-.2,-1),kind=SKIN,round_=True,cup=.2)
+        c.eye((s*.043,.338,-.303),.0225,"head","1a120e","6b4a2c",(s*.45,.25,-.85))
+    c.tube([(0,.225,.262),(0,.215,.300),(.012,.180,.318)],[.018,.012,.003],"tail1",B,SKIN,.5,sides=5,steps=3)
+    c.tufts(lambda p,n: ease(.03,0,np.abs(p[:,0]))*ease(.5,.9,up(n))*(p[:,2]<-.18)*(p[:,1]>.37),(0,.3,.6),.050,.004,9,color="3a322a",tip="5c5146",lift=.7,seed=3,jitter=.4)
+    return c
+
+
+ALL = {"slantback":slantback,"candle_moth":candle_moth,"sorry":sorry}

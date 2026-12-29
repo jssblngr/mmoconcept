@@ -399,6 +399,7 @@ The lagoon (tile 2_15) is empty, kept for the first shared encounter.
 | **slantback** | hillwalker | 30 | 44 | 190 | 15 | venison 50% |
 | old slantback | hillwalker | 42 | 50 | 260 | 22 | venison 50% |
 | **candle moth** | torchmoth | 1 | 0 | 0 | 0 | none |
+| **sorry** | ashamed | – | 0 | 0 | 0 | none |
 
 ### The slantback
 
@@ -430,3 +431,17 @@ A bot never loses its head. A person will take more.
 - **Its wings shine** with what it has drunk. That's the only thing that shows. The log says once that something pale has settled there.
 - **To be rid of them,** put the torch out, or walk on. They fly at 2.7 metres a second and go no further than 48 metres from their trunk. Embers, the Moon's light and lamps are nothing to them.
 - **They hurt nobody,** and one blow of anybody's is enough. There is another after 40 seconds. It teaches nothing and leaves nothing.
+
+### The sorry
+
+One says "a sorry", and "two sorries". **No line in the game explains it, and nobody is ever funny about it.** Please keep it so.
+
+- **What one hears.** By night, among hemlocks and spruces, somebody weeping who would rather not be heard: four small breaths, each fainter, then a sniff, then a while of nothing. Every one has a voice of its own. Its shoulders go up and down in time with it. [weeping_sounds.py](../tools/weeping_sounds.py) makes it.
+- **What one finds.** Something knee-high in a skin two sizes too large, with warts, sitting with its face in its paws. Its eyes are good.
+- **Come at it and it goes to pieces.** It can bear to be listened to from a little way off. Looked at from within 6.5 metres it bears two and a half seconds, and within 3.4 metres half a second. Then there's a puddle, and silence, and it isn't back until another night. The puddle dries.
+- **Turn your back, stand still and leave it be.** Everybody within 14 metres has to. After eight seconds it gets up and comes, a few steps at a time, stopping to see whether it's still all right. It sits down behind whoever is nearest, looks where they look, and stops weeping.
+- **Whoever peeks as it comes** makes it stand where it is. Near enough, that's the end of it.
+- **When it has sat there for 25 seconds** it can bear a glance: three seconds, before it's too much. It hides its face.
+- **Walk off, and that's all right.** It sits a while longer, goes home, and doesn't weep again that night.
+- **It can't be struck,** by blade or arrow. It teaches nothing and leaves nothing. What there is to have is that it stops.
+- **By day** there's nothing there.
