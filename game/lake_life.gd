@@ -293,6 +293,12 @@ static func trek(e,s,dt: float):
 		var mine := herd_with(e,s)
 		var to: Array = station(herds()[mine],s,e.roster.hour) if mine>=0 else [s.den,s.facing,GRAZE]
 		s.post = footing(e,to[0],to[1])
+		if to[2]==DRINK and part(s,0.0)<.65:
+			# Down to the edge itself, however the shore runs.
+			for i in 12:
+				if not e.motion.clear_spot(s.post+to[1]*1.1,0):
+					break
+				s.post += to[1]*1.1
 		s.shore = to[1]
 		s.quarry_place = -1
 		s.stop = to[2]
@@ -322,11 +328,12 @@ static func trek(e,s,dt: float):
 				Wild.turn_to(s,Wild.LOOK)
 				s.aim = s.fled
 			return
-	# Harmless, all of them, until a bull can't get away from somebody.
+	# Harmless, all of them, until a bull can't get away from somebody who keeps after him.
+	# Whoever only stands there while he goes by has nothing to fear.
 	var struck: bool = s.health<s.felt
 	s.felt = s.health
 	if k.bites and s.nerve==0:
-		s.bold = s.bold+dt if d<2.6 else maxf(0,s.bold-dt*.5)
+		s.bold = s.bold+dt if d<2.6 and e.motion.velocity.length()>.4 else maxf(0,s.bold-dt*.5)
 		if s.bold>2.4 or s.hurt() and d<3.6:
 			s.nerve = 1
 			Wild.turn_to(s,Wild.WIND)

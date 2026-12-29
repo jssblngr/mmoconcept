@@ -11,7 +11,7 @@ const Pose = preload("res://pose.gd")
 const Ground = preload("res://world/ground.gd")
 const DT := 1.0/60
 # From open ground down to the west shore of Talon Bend, and grazing above it.
-const WAY := [[4700.0,5985.0],[4830.0,5877.0],[4990.0,5741.0]]
+const WAY := [[4700.0,5985.0],[4830.0,5877.0],[4999.0,5734.0]]
 const ROUND := [[4700.0,5985.0],[4640.0,6034.0],[4600.0,6060.0],[4640.0,6000.0]]
 const SHORE := Vector2(4996,5737)
 var motion: Motion
@@ -172,6 +172,8 @@ func bull():
 	e.roster.hour = 12.0
 	for i in 60*20: tick(e,b.point+Vector2(8,0))
 	check(b.mood==Wild.CALM or b.mood==Wild.LOOK,"a bull leaves alone whoever leaves him alone")
+	for i in 60*8: tick(e,b.point+Vector2(1.6,0))
+	check(b.mood not in [Wild.WIND,Wild.CHARGE,Wild.DAZED],"and whoever only stands there")
 	var turned := false
 	for i in 60*12:
 		tick(e,b.point+Vector2(1.6,0),Vector2(1,0))

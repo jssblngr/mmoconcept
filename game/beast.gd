@@ -206,7 +206,7 @@ const FORMS := {
 		Pose.WARN:{NECK:-10,PITCH:-10,STIFF:1},
 		Pose.REST:{NECK:-34,HEAD:8,STIFF:1},
 		Pose.HIDE:{PITCH:-34,NECK:-24,LIFT:-1.5,STIFF:1}}},
-	"beaver":{"kin":"quad","model":"beaver","shadow":[1.1,.5],"belly":.78,"flex":5.0,"leap":.10,"span":1.3,"draught":.32,"dives":true,"poses":{
+	"beaver":{"kin":"quad","model":"beaver","shadow":[1.1,.5],"belly":.78,"flex":5.0,"leap":.10,"span":1.3,"draught":.27,"dives":true,"poses":{
 		Pose.FEED:{PITCH:26,NECK:-22,HEAD:-10,NIBBLE:1,REAR:.55},
 		Pose.WATCH:{PITCH:10,NECK:12,HEAD:-6,EAR:-1,STIFF:1},
 		Pose.CALL:{PITCH:-12,TAIL:88,NECK:-6,STIFF:1},
