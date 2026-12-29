@@ -37,6 +37,7 @@ run teachers 145
 run tibb 60
 run workshop 100
 run worn 60
+run tall_tales 60
 run torches 30
 
 together born 58

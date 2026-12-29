@@ -197,6 +197,10 @@
 		"white_strider": "white strider", "ash_hound": "ash hound", "black_fox": "black fox", "red_boar": "red boar", "white_wolf": "white wolf",
 		"red_toad": "red toad", "wood_lynx": "wood lynx", "shade_lynx": "shade lynx", "gulon": "gulon", "hoary_gulon": "hoary gulon",
 		"dor_beetle": "dor beetle", "horned_beetle": "horned beetle", "rust_beetle": "rust beetle", "midnight_beetle": "midnight beetle", "pond_newt": "pond newt", "spotted_newt": "spotted newt", "red_newt": "red newt",
-		"caribou": "caribou", "caribou_bull": "caribou bull", "loon": "loon", "beaver": "beaver", "otter": "otter", "camp_jay": "camp jay"
+		"caribou": "caribou", "caribou_bull": "caribou bull", "loon": "loon", "beaver": "beaver", "otter": "otter", "camp_jay": "camp jay",
+		"slantback": "slantback", "old_slantback": "old slantback",
+		"candle_moth": "candle moth",
+		"sorry": "sorry",
+		"bailiff": "Bailiff"
 	}
 }

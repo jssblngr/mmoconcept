@@ -888,7 +888,7 @@ func burned_down(g: Guest):
 	if not g.peer or g.book.holding(Wardrobe.TORCH)=="":
 		return
 	var was: int = g.book.torch_stage()
-	var line := Torch.burn(g.book,WEATHER_TICKS*DT)
+	var line := Torch.burn(g.book,WEATHER_TICKS*DT*Encounter.Tales.thirst(habitat.roster,g.at))
 	if line:
 		g.fight.log_event(line)
 	if line or g.book.torch_stage()!=was:

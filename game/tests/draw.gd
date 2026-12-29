@@ -112,7 +112,7 @@ func heard(n: int,part: String) -> bool:
 # ---------------------------------------------------------------- the tests
 
 func marked():
-	check(Wardrobe.ITEMS.keys().filter(Draw.rare)==[AMBER,"old_claw"],"only the amber and a claw are drawn for so far")
+	check(Wardrobe.ITEMS.keys().filter(Draw.rare)==[AMBER,"old_claw","bailiffs_reds"],"only the amber, a claw and a red undersuit are drawn for so far")
 	stage(1)
 	check(w.draw.keepers.size()==2 and her in w.draw.keepers and w.draw.keepers.any(func(s): return s.definition.id=="old_marrow"),"and only the Queen and Old Marrow can leave them")
 	var items: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/items.json"))

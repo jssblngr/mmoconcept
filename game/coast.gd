@@ -1475,7 +1475,7 @@ func weathered():
 	if book.holding(book.TORCH):
 		# Their torch burns down (torch.gd; world.gd burned_down on the server).
 		var was: int = book.torch_stage()
-		var word := Torch.burn(book,World.WEATHER_TICKS*World.DT*Torch.haste(book))
+		var word := Torch.burn(book,World.WEATHER_TICKS*World.DT*Torch.haste(book)*fight.Tales.thirst(fight.roster,motion.point))
 		if word:
 			fight.log_event(word)
 		if word or book.torch_stage()!=was:

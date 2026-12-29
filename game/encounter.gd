@@ -16,6 +16,7 @@ const Pose = preload("res://pose.gd")
 const Temper = preload("res://temper.gd")
 const Country = preload("res://country.gd")
 const Shun = preload("res://shun.gd")
+const Tales = preload("res://tall_tales.gd")
 const Loan = preload("res://loan.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
@@ -107,6 +108,8 @@ class Roster:
 	# On a server that has it, the native part (server/melee.gd). It knows where every
 	# creature is because each of them says so, whoever moves it.
 	var melee: RefCounted
+	# Those that go on with their day where nobody is (tall_tales.gd), by place.
+	var walkers := PackedInt32Array()
 
 class Creature:
 	var home: Vector2
@@ -277,6 +280,7 @@ class Creature:
 	var roused := -100.0      # until when the cold of a blue light hides nobody from it
 	var hauled := -100.0      # when it last had somebody in tow (dragged.gd), and when
 	var moved_at := -100.0    # it was last moved with nobody on their feet to mind
+	var tale := {}            # what only tall_tales.gd has to remember
 	var cast := -1
 	var wary_at := Vector2.INF
 	var wary_until := 0.0
@@ -480,6 +484,8 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			if kind.habit=="skittish":
 				creature.clock = den.at.x*2.7+i
 			roster.places[creature.id] = creature.place
+			if kind.habit=="bailiff":
+				roster.walkers.append(creature.place)
 			pack.append(actors.size())
 			actors.append(creature)
 			creature.shared_mind = actors[pack[0]].id
@@ -690,6 +696,8 @@ func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
 	roster.eyes = points
 	Wild.LakeLife.tend(self)
+	if roster.walkers:
+		Tales.abroad(self)
 	for i in roster.stirred:
 		if actors[i].bedded:
 			get_up(actors[i])
@@ -949,6 +957,7 @@ func place_creature(s: Creature):
 	s.since = 0
 	s.nerve = 0
 	s.felt = s.health
+	s.tale = {}
 	s.chaser = -1
 	s.quarry_place = -1
 	s.winded = 0
@@ -1715,7 +1724,7 @@ func miss_chance(target: Creature,glances:=true,tick:=0) -> float:
 		miss = 1-(1-miss)*(1-player.awry)
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
-	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances else 0.0
+	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances and Tales.open(target)<=1 else 0.0
 	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
@@ -1772,7 +1781,7 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 		# A weapon may do part of a blow, or more than one. What is left over
 		# stays in the wound, as with an arrow.
 		var soft := Shun.softened(self,target)
-		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)*soft*Loan.force(player,soft>=Shun.SOFT[1])
+		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)*soft*Loan.force(player,soft>=Shun.SOFT[1])*Tales.open(target)
 		var damage := floori(target.pierced+1e-6)
 		target.pierced = maxf(0,target.pierced-damage)
 		target.health = maxi(0,target.health-damage)
@@ -1815,9 +1824,10 @@ func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
 	if Shun.folded(target):
 		log_event("Your arrow skips off a stone.")
 		return 0
-	var wide := Training.wide(player.hand,target.definition.lesson,tick-target.held<=BUSY)
+	var wide := Training.wide(player.hand,target.definition.lesson,tick-target.held<=BUSY) if Tales.open(target)<=1 else 0.0
 	if Training.able(player.hand):
 		target.held = tick
+	force *= Tales.open(target)
 	var dealt := 0
 	if wide>0 and target.definition.get("elusive",0.0)<=0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)
