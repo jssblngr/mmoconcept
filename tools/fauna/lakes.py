@@ -145,7 +145,7 @@ def beaver():
 def otter():
     """Long, sleek and dark, a broad flat head, a pale throat and a rudder."""
     c = Clay("otter",vox=.0115,tris=1150,soft=.055,skin=.04,detail=1.4)
-    B,D,P = "5a3d29","33221a","cbb391"
+    B,D,P = "4c3b30","2c221c","cdbda3"
     c.bone("root",(0,.235,.34)); c.bone("spine",(0,.255,.08),"root"); c.bone("chest",(0,.235,-.18),"spine")
     c.bone("neck",(0,.25,-.29),"chest"); c.bone("head",(0,.315,-.445),"neck"); c.bone("jaw",(0,.283,-.485),"head")
     c.bone("tail1",(0,.225,.46),"root"); c.bone("tail2",(0,.195,.64),"tail1"); c.bone("tail3",(0,.175,.82),"tail2")
@@ -156,8 +156,8 @@ def otter():
     limbs(c,0,[(.064,.19,-.19),(.084,.115,-.145),(.076,.036,-.195),(.076,0,-.205)],[.052,.033,.022,.025],[B,D,D],"chest",paw=D)
     limbs(c,1,[(.068,.20,.32),(.096,.12,.24),(.086,.042,.345),(.086,0,.31)],[.074,.043,.023,.027],[B,D,D],"root",paw=D)
     def paint(p,n,k,t):
-        k = mix(k,hexed(P),ease(-.20,-.34,p[:,2])*ease(.25,-.35,up(n))*ease(.13,.17,p[:,1])*.95)
-        k = mix(k,hexed("7d6048"),ease(-.1,-.8,up(n))*ease(-.2,.0,p[:,2])*.5)
+        k = mix(k,hexed(P),ease(-.17,-.30,p[:,2])*ease(.45,-.15,up(n))*ease(.13,.17,p[:,1])*.95)
+        k = mix(k,hexed("75624f"),ease(-.1,-.8,up(n))*ease(-.2,.0,p[:,2])*.5)
         return k*(.86+.24*noise(p*[1,1,.4],.035,5))[:,None]
     c.paint = paint; c.model()
     c.twin(lambda s,tag,m: (c.bone("ear"+tag,m((.066,.358,-.425)),"head"),c.ear(m((.064,.352,-.425)),m((.088,.380,-.418)),.019,"ear"+tag,B,"a98c70",m((.3,0,-1)),round_=True)))
