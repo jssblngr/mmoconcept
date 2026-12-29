@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from clay import Clay, FUR, LEG, SKIN, HORN, SIDES, ease, hexed, mix, noise, unit
+from clay import Clay, FUR, LEG, FEATHER, SKIN, HORN, SIDES, ease, hexed, mix, noise, unit
 from species import limbs, up
 
 # How much higher its left feet stand than its right, half each way. beast.gd "slant" is
@@ -66,4 +66,36 @@ def slantback():
     return c
 
 
-ALL = {"slantback":slantback}
+def candle_moth():
+    """A moth as big as two hands, the grey-green and white of what grows on bark. Bones
+    wing<1 fore, 2 hind>_L/R turn at the shoulder; there are no legs to speak of."""
+    c = Clay("candle_moth",vox=.0045,tris=420,soft=.018,skin=.012,detail=3.)
+    W,G,D = "c4c3ae","8f9a80","55584a"
+    c.bone("root",(0,0,0)); c.bone("head",(0,.004,-.045),"root"); c.bone("tail1",(0,0,.03),"root")
+    c.ball((0,.004,-.018),(.026,.024,.034),"root",W,FUR,.9); c.ball((0,.004,-.058),(.017,.016,.016),"head",W,FUR,.7)
+    c.cone((0,0,.012),(0,-.004,.098),.022,.009,("root","tail1"),W,fur=.8)
+    c.paint = lambda p,n,k,t: mix(k,hexed(D),.55*ease(.35,.8,np.sin(p[:,2]*190)*.5+.5)*ease(.01,.03,p[:,2]))
+    c.model()
+    def lichen(q,s,seed,edge):
+        """Blots with a dark rim, as on the bark it sleeps on, and one pale eye to a wing."""
+        v = q["v"]; n = noise(v*[1,0,1],.036,seed); m = noise(v*[1,0,1],.014,seed+3)
+        k = mix(np.tile(hexed(W),(len(v),1)),hexed(G),ease(.42,.62,n)*.85)
+        k = mix(k,hexed(D),ease(.10,.02,np.abs(n-.44))*.75)
+        k = mix(k,hexed(D),ease(.62,.8,m)*.35)
+        d = np.linalg.norm((v-np.array(edge)*[s,1,1])[:,[0,2]],axis=1)
+        k = mix(k,hexed(D),ease(.030,.022,d)*ease(.010,.015,d)); k = mix(k,hexed("fffaf0"),ease(.013,.008,d))
+        q["c"] = k
+    for s,tag in SIDES:
+        c.bone("wing1"+tag,(s*.016,.012,-.026),"root"); c.bone("wing2"+tag,(s*.016,.008,.002),"root")
+        c.tube([(s*.014,.012,-.024),(s*.085,.014,-.044),(s*.160,.015,-.062),(s*.232,.013,-.052)],[.020,.056,.080,.074,.030],"wing1"+tag,W,FEATHER,.35,sides=8,steps=10,flat=.045,face=(0,1,0))
+        lichen(c.pieces[-1],s,4,(.150,0,-.058))
+        c.tube([(s*.012,.007,.006),(s*.070,.007,.036),(s*.128,.006,.070),(s*.160,.004,.096)],[.024,.056,.066,.050,.018],"wing2"+tag,W,FEATHER,.35,sides=8,steps=8,flat=.045,face=(0,1,0))
+        lichen(c.pieces[-1],s,9,(.105,0,.058))
+        c.bone("ant"+tag,(s*.008,.012,-.068),"head")
+        c.tube([(s*.008,.012,-.068),(s*.030,.018,-.104),(s*.062,.020,-.122)],[.003,.013,.002],"ant"+tag,D,FEATHER,.6,sides=4,steps=4,flat=.2,face=(0,1,0))
+        c.eye((s*.014,.007,-.066),.0055,"head","120d0a")
+    c.tufts(lambda p,n: (p[:,2]<.004)*(p[:,2]>-.05)*ease(-.3,.3,n[:,1]),(0,.2,1),.026,.006,46,tip="fffdf4",lift=.5,seed=2)
+    return c
+
+
+ALL = {"slantback":slantback,"candle_moth":candle_moth}

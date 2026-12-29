@@ -398,6 +398,7 @@ The lagoon (tile 2_15) is empty, kept for the first shared encounter.
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | **slantback** | hillwalker | 30 | 44 | 190 | 15 | venison 50% |
 | old slantback | hillwalker | 42 | 50 | 260 | 22 | venison 50% |
+| **candle moth** | torchmoth | 1 | 0 | 0 | 0 | none |
 
 ### The slantback
 
@@ -419,3 +420,13 @@ The lagoon (tile 2_15) is empty, kept for the first shared encounter.
 | 300 | *the old one,* alone, with nerve | 8 of 8 | 67 | 4 | 30 |
 
 A bot never loses its head. A person will take more.
+
+### The candle moth
+
+- **By day** it sleeps flat on a trunk, a little above a head, and looks like what grows there.
+- **By night** it flutters about that trunk until it sees a torch: from 26 metres when the torch is fresh, and less as it burns down.
+- **It settles about whoever holds it,** mostly at their back, out of the way of a sword, and drinks. The torch burns down by three quarters as fast again for each one there, up to four. So with four or more it goes four times as fast, and a night's torch is gone in nine minutes. *Measured on the server: 153 seconds of torch in 40 seconds, with six there.*
+- **What's left of a torch is one number, on the server.** How far it shines, how far the things in the Blackspruce keep off and how soon it gutters all follow from it.
+- **Its wings shine** with what it has drunk. That's the only thing that shows. The log says once that something pale has settled there.
+- **To be rid of them,** put the torch out, or walk on. They fly at 2.7 metres a second and go no further than 48 metres from their trunk. Embers, the Moon's light and lamps are nothing to them.
+- **They hurt nobody,** and one blow of anybody's is enough. There is another after 40 seconds. It teaches nothing and leaves nothing.

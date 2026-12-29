@@ -200,6 +200,7 @@ const FORMS := {
 		Pose.DAZED:{SWAY:1.5,NECK:6,HEAD:4,EAR:.8,JAW:.5},
 		Pose.REST:{TUMBLE:1,JAW:.8,EAR:.8,NECK:12},
 		Pose.CALL:{NECK:26,HEAD:26,JAW:.9,EAR:.6,STIFF:1}}},
+	"candle_moth":{"kin":"moth","model":"candle_moth","shadow":[.34,.25],"poses":{}},
 }
 const FALLBACK := "weaver"
 const JOLT := .24        # seconds a creature takes to get over a blade
@@ -565,6 +566,7 @@ func take_shape(land,view:=[]):
 		"seal": seal()
 		"grafted": puppet.move(s,land,dt,travel)
 		"wisp": wisp(s,dt)
+		"moth": moth(s,dt)
 	if water>0 or float_>0:
 		# Feet reach the bottom until it is over their hips; then they swim.
 		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
@@ -660,6 +662,8 @@ func colour(s):
 		fur.set_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
 	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
 	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
+	if look.kin=="moth":
+		mood.z = snappedf(fed*(.62+.12*wave(5.0)),.05)
 	if puppet:
 		# Below nothing: it is blue light that it catches.
 		mood.z = snappedf(puppet.caught if puppet.caught>=puppet.blue else -puppet.blue,.01)
@@ -1070,6 +1074,46 @@ func seal():
 		var tag := "_L" if k==0 else "_R"
 		hold("flip"+tag,tilt(0,side*(30*heave*sin(beat+.6)+20*swim),side*(6*wave(2.1,k)*idle+16*heave*hump-20*swim*sin(clock*2+k))))
 		hold("hind"+tag,tilt(-10*heave*hump,side*(8*wave(1.3,k)*idle+10*sin(beat-2.2)*go),0))
+
+# ------------------------------------------------------------------ moth
+
+# Flat on a trunk by day, its head up. By night it flutters, and about a flame it hangs
+# with its wings going slowly. LIFT is how far off the ground, turned how awake it is.
+const PERCH := 1.45          # metres up a trunk, and up to PERCHES more
+const PERCHES := .5
+const FLIES := 1.35          # and by night, but as high as a torch is held when they are at one
+const FLAME := 1.95
+var aloft := FLIES
+var fed := 0.0
+func moth(s,dt: float):
+	var pose := int(s.get("pose")) if s.get("pose")!=null else Pose.EASY
+	var own := fposmod(float(s.get("id") if s.get("id") else 3)*.6180339,1.0)
+	turned = move_toward(turned,0.0 if pose==Pose.REST else 1.0,dt*1.4)
+	var up := smoothstep(0,1,turned)
+	var alive := 1-collapse
+	var drinks := pose==Pose.FEED
+	quick = lerpf(quick,3.2 if drinks else 9.5,share(5,dt))
+	stride = fposmod(stride+quick*dt,64.0)
+	var beat := sin(stride*TAU)
+	var perch := (PERCH+PERCHES*own)/size
+	aloft = lerpf(aloft,FLAME if drinks else FLIES,share(2,dt))
+	var high := (aloft+.22*own+.07*wave(1.7)+.05*wave(4.3,own*6))/size
+	var at := Vector3(.10*wave(2.3)*up,lerpf(perch,high,up)-.012*beat*up,.06*wave(1.9,1.0)*up)
+	at = at.lerp(Vector3(at.x,.03,at.z),collapse)
+	seat(at,tilt(lerpf(90.0,24.0 if drinks else 8.0,up)*alive,12*wave(1.1)*up,8*wave(1.6)*up+160*collapse))
+	# What it drinks shines through it.
+	fed = move_toward(fed,1.0 if drinks else 0.0,dt*.5)
+	hold("head",tilt(4*wave(1.3)*up))
+	hold("tail1",tilt(-10*up+4*beat*up))
+	for k in 2:
+		var side := -1.0 if k==0 else 1.0
+		var tag := "_L" if k==0 else "_R"
+		# Asleep the fore wings are drawn back over the hind ones.
+		var rise := (30+42*beat)*up*alive+(1.5+1.5*wave(.6))*(1-up)
+		hold("wing1"+tag,tilt(0,side*lerpf(26.0,0.0,up),side*rise))
+		hold("wing2"+tag,tilt(0,side*lerpf(10.0,0.0,up),side*(rise*.82-6*up)))
+		hold("ant"+tag,tilt(6*wave(2.1,k*2.0)*up))
+	shade.scale = Vector3.ONE*maxf(.01,up*alive*.8)
 
 # ------------------------------------------------------------------ wisp
 

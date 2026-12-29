@@ -10,7 +10,7 @@ extends RefCounted
 
 const Pose = preload("res://pose.gd")
 const Wild = preload("res://wild.gd")
-const HABITS := ["hillwalker"]
+const HABITS := ["hillwalker","torchmoth"]
 # Creature.mood. ROUND is what lie_down leaves everybody in.
 enum {ROUND,LOOK=80,WARN,WIND,CHARGE,STAND,HURRY,TOTTER,DOWN}
 
@@ -20,6 +20,8 @@ static func is_one(s) -> bool:
 static func heeds(s,p: Vector2,pace: float) -> bool:
 	var k: Dictionary = s.definition
 	var d: float = p.distance_to(s.point)
+	if k.habit=="torchmoth":
+		return s.sight!=null and flame(s,s.sight)!=Vector2.INF and flame(s,s.sight).distance_to(p)<.1
 	if k.habit=="hillwalker" and s.mood==ROUND and s.health>=s.felt:
 		# Whoever is in front of it before whoever is nearer behind.
 		var a: float = s.facing.angle_to(s.point.direction_to(p))
@@ -29,6 +31,8 @@ static func heeds(s,p: Vector2,pace: float) -> bool:
 
 static func keeps(s,p: Vector2) -> bool:
 	var k: Dictionary = s.definition
+	if k.habit=="torchmoth":
+		return heeds(s,p,0.0)
 	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
 
 static func out_of_reach(_s) -> bool:
@@ -50,6 +54,7 @@ static func advance(e,s,dt: float):
 	s.since += dt
 	match s.definition.habit:
 		"hillwalker": hillwalker(e,s,dt)
+		"torchmoth": torchmoth(e,s,dt)
 
 static func distance(e,s) -> float:
 	return s.point.distance_to(e.motion.point) if e.motion.storey==0 and e.player.health>0 else INF
@@ -234,3 +239,90 @@ static func hillwalker(e,s,dt: float):
 static func calm_down(s):
 	s.alert = false
 	Wild.turn_to(s,ROUND)
+
+# ------------------------------------------------------------ the candle moth
+
+# How much a torch has left is kept where its owner's record is (torch.gd), and whoever
+# keeps it asks here how fast it goes. So its light sinks, and everything that minds the
+# light minds it less, by the one number.
+const THIRST := 4            # more than so many at one torch make it no worse
+const AT_THE_FLAME := 1.9    # how near they are to it when they drink
+
+# The nearest torch it can see, or INF.
+static func flame(s,sight) -> Vector2:
+	var k: Dictionary = s.definition
+	var near := INF
+	var found := Vector2.INF
+	for f in sight.fires:
+		if f[2]:
+			continue             # an ember is no use to them
+		var d: float = f[0].distance_to(s.point)
+		if d<near and d<k.watch_radius*f[3] and f[0].distance_to(s.den)<k.leash:
+			near = d
+			found = f[0]
+	return found
+
+# How fast a torch held here burns down, 1 being the usual.
+static func thirst(roster,p: Vector2) -> float:
+	var many := 0
+	var each := 0.0
+	for s in roster.list:
+		if s.health>0 and s.definition.habit=="torchmoth" and s.pose==Pose.FEED and s.point.distance_to(p)<AT_THE_FLAME:
+			many += 1
+			each = s.definition.drinks
+			if many>=THIRST:
+				break
+	return 1.0+many*each
+
+# The bark it sleeps on: the nearest trunk to where it lives, on a side of its own.
+static func bark(e,s) -> Array:
+	if not s.tale.has("bark"):
+		var trunk := Vector3(s.den.x,s.den.y,0)
+		var near := INF
+		for t: Vector3 in e.Shun.pines(s.den,14.0)+Array(e.motion.near(s.den)):
+			var d := Vector2(t.x,t.y).distance_to(s.den)
+			if t.z>.1 and t.z<.8 and d<near:
+				near = d
+				trunk = t
+		var side := Vector2.from_angle(TAU*fposmod(s.id*.6180339,1.0))
+		s.tale.bark = [Vector2(trunk.x,trunk.y)+side*trunk.z*.55,-side]
+	return s.tale.bark
+
+static func torchmoth(e,s,dt: float):
+	var k: Dictionary = s.definition
+	s.alert = false
+	var home: Array = bark(e,s)
+	if not Wild.by_night(e.roster.hour):
+		var there: bool = s.point.distance_to(home[0])<.05
+		s.pose = Pose.REST if there else Pose.EASY
+		s.facing = home[1] if there else s.point.direction_to(home[0])
+		s.point = s.point.move_toward(home[0],k.return_speed*dt)
+		return
+	var lit: Vector2 = flame(s,e.roster.sight)
+	var goal: Vector2
+	if lit==Vector2.INF:
+		goal = home[0]+Vector2(sin(s.clock*.43+s.id%9),cos(s.clock*.31+s.id%5))*3.2-home[1]
+	else:
+		# About whoever holds it, mostly at their back and shoulders, each at its own place.
+		var back := 0.0
+		for p in e.roster.sight.people:
+			if p[0].distance_to(lit)<.1:
+				back = (-p[1]).angle()
+		var own: float = fposmod(s.id*.6180339,1.0)-.5
+		goal = lit+Vector2.from_angle(back+own*3.6+.35*sin(s.clock*.5+s.id%7))*(k.settles+.12*sin(s.clock*.9+s.id%5))
+	var far: float = s.point.distance_to(goal)
+	if far>.05:
+		# Never quite straight.
+		var weave: Vector2 = Vector2.ZERO if far<1.0 else s.point.direction_to(goal).orthogonal()*sin(s.clock*3.7+s.id%6)*.9
+		s.point = s.point.move_toward(goal+weave,minf(k.patrol_speed,far*3)*dt)
+	if lit!=Vector2.INF and s.point.distance_to(lit)<k.settles+.6:
+		if s.pose!=Pose.FEED and e.motion.point.distance_to(lit)<.1 and s.clock-s.tale.get("told",-100.0)>90:
+			s.tale.told = s.clock
+			if thirst(e.roster,lit)==1.0:
+				e.log_event("Something pale settles by your torch.")
+		s.pose = Pose.FEED
+		s.facing = s.point.direction_to(lit)
+	else:
+		s.pose = Pose.EASY
+		if far>.05:
+			s.facing = s.point.direction_to(goal)

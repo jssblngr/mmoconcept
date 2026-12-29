@@ -29,7 +29,7 @@ func _initialize():
 
 func run():
 	var only := OS.get_cmdline_user_args()
-	for part in [slantback,trick]:
+	for part in [slantback,trick,moth,torch]:
 		if only and part.get_method() not in only:
 			continue
 		var began := Time.get_ticks_msec()
@@ -245,3 +245,110 @@ func trick():
 	check(got["slantback 300 plain"].won<=1,"plain hitting is a bad idea at 300 ranks")
 	check(got["slantback 300 nerve"].won>=6,"one with nerve does it")
 	check(got["slantback 300 two"].won>=7 and got["slantback 300 two"].seconds<got["slantback 300 nerve"].seconds,"and two do it easily")
+
+# ------------------------------------------------------------ the candle moth
+
+const Torch = preload("res://torch.gd")
+const World = preload("res://world.gd")
+
+# One light and whoever holds it, as world.gd look_about tells it.
+func light(e: Encounter,p: Vector2,gives: float,facing:=Vector2.UP):
+	e.roster.sight.look(e.roster.hour,0.0,e.roster.clock,[[p,facing,gives,false,0.0,0.0]])
+
+func moths(m: Motion,many: int) -> Encounter:
+	var e := Encounter.new(m,false)
+	for i in many:
+		var s := Encounter.Creature.new(Encounter.FORMS.candle_moth,Vector2.from_angle(i*2.4)*(6.0+i))
+		s.id = 300+i*41
+		s.sight = e.roster.sight
+		e.add(s)
+	return e
+
+func pass_time(e: Encounter,seconds: float,p: Vector2,gives: float):
+	e.motion.point = p
+	for i in roundi(seconds/DT):
+		e.roster.clock += DT
+		light(e,p,gives)
+		for s in e.actors:
+			if s.health>0:
+				e.advance_creature(s,DT)
+
+func moth():
+	var m := hill(Vector2(200,0))
+	var e := moths(m,7)
+	e.roster.hour = 12.0
+	pass_time(e,4,Vector2(3,0),1.0)
+	check(e.actors.all(func(s): return s.pose==Pose.REST) and Tales.thirst(e.roster,Vector2(3,0))==1.0,"by day they sleep, torch or no torch")
+	e.roster.hour = 23.0
+	pass_time(e,6,Vector2(200,0),0.0)
+	check(e.actors.all(func(s): return s.pose==Pose.EASY and s.point.distance_to(s.den)<8),"by night they are up, about their own trunks")
+	var at := Vector2(12,4)
+	pass_time(e,14,at,1.0)
+	var here := e.actors.filter(func(s): return s.pose==Pose.FEED)
+	check(here.size()==7 and here.all(func(s): return s.point.distance_to(at)<1.7 and not s.alert),"they come to a torch and settle (%d)" % here.size())
+	check(is_equal_approx(Tales.thirst(e.roster,at),1+4*.75),"four drink as much as seven: %.2f" % Tales.thirst(e.roster,at))
+	check(Tales.thirst(e.roster,at+Vector2(6,0))==1.0,"and only from the one they are at")
+	check(said(e,"settles by your torch"),"it is said once")
+	# A low torch is seen from less far.
+	check(Tales.heeds(e.actors[0],at,0) and Tales.flame(e.actors[0],e.roster.sight)==at,"it minds whoever holds it")
+	light(e,e.actors[0].point+Vector2(12,0),.4)
+	check(Tales.flame(e.actors[0],e.roster.sight)==Vector2.INF,"a low torch calls from less far")
+	# Most of them out of the way of a sword held forward.
+	pass_time(e,3,at,1.0)
+	var before := e.actors.filter(func(s): return Vector2.UP.dot(at.direction_to(s.point))>.55).size()
+	check(before==0,"they keep to the back of whoever holds it (%d in front)" % before)
+	pass_time(e,12,at,0.0)
+	check(e.actors.all(func(s): return s.pose==Pose.EASY and s.point.distance_to(at)>1.9),"put it out and they go")
+	# Somebody who walks on.
+	pass_time(e,12,at,1.0)
+	var p := at
+	for i in 60*6:
+		p += Vector2(4.5,0)*DT
+		pass_time(e,DT,p,1.0)
+	check(Tales.thirst(e.roster,p)==1.0,"whoever walks on is rid of them")
+	# They die at a touch, of anybody's.
+	e = moths(m,1)
+	e.roster.hour = 23.0
+	grown(e,0,3)
+	pass_time(e,9,Vector2(8,0),1.0)
+	var s = e.actors[0]
+	m.point = Vector2(8,0)
+	for i in 60*8:
+		if s.health<=0: break
+		var intent := e.prepare(m.point.direction_to(s.point),true,DT)
+		e.contact(intent,DT,false,[s])
+		e.strike()
+	check(s.health==0,"a newcomer's first or second blow is enough")
+	for i in 60*41:
+		if s.health<=0: e.advance_respawn(s,DT)
+	check(s.health==1,"and soon there is another")
+
+# In a world, where the torch is.
+func torch():
+	var motion := Motion.new()
+	motion.index_map()
+	var at := Vector2.ZERO
+	for d in motion.map.dens:
+		if d.name=="HoltEast":
+			at = d.at
+	var burned := []
+	for many in [0,6]:
+		motion.map.dens = [{"tile":motion.map.key_at(at),"name":"Trial","creature":"candle_moth","count":many,"variant":"candle_moth","at":at}] if many else []
+		var w := World.new(motion,"user://moths")
+		w.habitat.populate()
+		w.clock.hour = 23.5
+		w.join("Wren",2)
+		var g = w.people["Wren"]
+		g.book.file = ""
+		g.book.worn.Left = "torch"
+		g.book.burned = 60.0
+		g.fight.motion.point = motion.resume(at+Vector2(3,3))
+		for i in 60*40:
+			g.fight.player.health = g.fight.player.vitality
+			w.step()
+		burned.append(g.book.burned-60.0)
+		if many:
+			check(is_equal_approx(g.book.torch_gives(),Torch.gives(g.book.burned)),"what it gives is what is left of it, for everything that asks")
+			check(w.habitat.roster.sight.fires.any(func(f): return is_equal_approx(f[3],Torch.gives(g.book.burned))),"and the wood is told the same")
+	print("  forty seconds of a torch: %.0f s burned alone, %.0f s with six moths" % burned)
+	check(absf(burned[0]-40)<2 and burned[1]>90,"the server burns it down faster")

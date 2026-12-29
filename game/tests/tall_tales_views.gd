@@ -48,6 +48,15 @@ func stage(at: Vector2,hour: float,torch: bool,zoom:=18.0):
 		s.health = 0
 		s.dead_time = -1e9
 
+# The same place with whoever is there, at another hour.
+func stage_only(at: Vector2,hour: float,torch: bool,zoom: float):
+	scene.motion.point = at
+	scene.clock.hour = hour
+	scene.fight.roster.hour = hour
+	scene.zoom = zoom
+	scene.book.worn.Left = "torch" if torch else ""
+	scene.refresh()
+
 func put(id: String,den: Vector2,at: Vector2):
 	var form: Dictionary = Encounter.FORMS[id]
 	var s := Encounter.Creature.new(form,den)
@@ -95,3 +104,17 @@ func slantback():
 	await shoot("slantback-totters")
 	await live(2.0)
 	await shoot("slantback-down")
+
+func moth():
+	var at := Vector2(5720,3908)
+	stage(Vector2(5715.4,3905.2),12.0,false,9.0)
+	for i in 6:
+		put("candle_moth",Vector2(5714.6,3907.3)+Vector2.from_angle(i*1.3)*.6,at+Vector2.from_angle(i*1.1)*6)
+	await live(9.0)
+	await shoot("moth-asleep")
+	stage_only(at,23.5,true,11.0)
+	await live(9.0)
+	await shoot("moth-torch")
+	scene.zoom = 18.0
+	await live(.3)
+	await shoot("moth-torch-18")

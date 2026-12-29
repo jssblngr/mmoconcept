@@ -2,7 +2,7 @@
 	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number. kill_lines: what the log says when a creature falls: defeat while it still teaches, little when it barely does, slaughter when it teaches nothing; {name} is its name.",
 	"settings": {
 		"habit": "How it behaves: one of the habits below. A new habit needs a programmer.",
-		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp or slantback. A new shape needs a programmer.",
+		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp, slantback or candle_moth. A new shape needs a programmer.",
 		"health": "How many hits it takes (a whole number).",
 		"radius": "Its body, for spacing from other creatures.",
 		"hold_off": "How close a traveller can come to its centre. Swings reach a little beyond this, and so do its bites.",
@@ -327,6 +327,16 @@
 				"guard_reduction": "How much a traveller's full Balance takes off each blow.",
 				"bite_interval": "Seconds between blows.",
 				"wake_delay": "Seconds between turning on a traveller and the charge."
+			}
+		},
+		"torchmoth": {
+			"about": "Asleep by day, flat on the nearest trunk. By night it flutters about until somebody lights a torch near enough, and then it comes, settles about them and drinks the light: the torch burns down faster for each one there, up to four. It hurts nobody. It gives up when the torch is out, or further off than it can see, or too far from its trunk.",
+			"settings": {
+				"watch_radius": "How far off it sees a fresh torch. Less as it burns down (torch.gd).",
+				"settles": "How far from whoever holds the torch it settles.",
+				"drinks": "How much faster a torch burns down for each one that drinks from it: 0.75 is three quarters of the usual again.",
+				"leash": "It goes no further than this from its trunk.",
+				"patrol_speed": "How fast it flies. A traveller runs at 6.5."
 			}
 		}
 	},
@@ -1756,6 +1766,29 @@
 			"variants": {
 				"slantback": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
 				"old_slantback": {"weight": 1.0, "tint": "5d5348", "scale": 1.16, "health": 42, "xp": 260, "lesson": 22.0, "damage": 50.0, "guard_reduction": 14.0, "totters": 2.1, "lies_for": 5.0, "wise_for": 12.0}
+			}
+		},
+		"candle_moth": {
+			"habit": "torchmoth",
+			"shape": "candle_moth",
+			"underfoot": true,
+			"health": 1,
+			"radius": 0.12,
+			"hold_off": 0.3,
+			"respawn": 40.0,
+			"spread": 6.0,
+			"range": 0,
+			"xp": 0,
+			"lesson": 0.0,
+			"drops": {},
+			"return_speed": 2.4,
+			"watch_radius": 26.0,
+			"settles": 0.85,
+			"drinks": 0.75,
+			"leash": 48.0,
+			"patrol_speed": 2.7,
+			"variants": {
+				"candle_moth": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
 			}
 		}
 	}
