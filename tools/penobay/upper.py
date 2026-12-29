@@ -51,7 +51,7 @@ ROADS = {"LongCarry":(CARRY,3.2)}
 TRAILS = {"DarkShore":(DARK_SHORE,2.0),"JamWay":(JAM_WAY,2.0),"SayWay":(SAY_WAY,1.9),"BenchWay":(BENCH_WAY,1.8),
           "PardonWay":(PARDON_WAY,1.8),"KettlesWay":(KETTLES_WAY,1.9),"DownsWay":(DOWNS_WAY,1.9)}
 # north, from, to, width, style (frontier.py CROSSINGS)
-CROSSINGS = {"RefugeBridge":(9535,6262,6350,4.4,"bridge"),"TheJam":(8800,5330,5426,7.0,"pier")}
+CROSSINGS = {"RefugeBridge":(9535,6262,6350,4.4,"bridge"),"TheJam":(8800,5330,5426,7.0,"jam")}
 
 REFUGE = (6110,9640)
 # Three round hills: x, n, how far up, how wide.
@@ -67,7 +67,7 @@ CLEARINGS = [(4690,7545,52),(4640,8330,60),(4560,8650,40),(6110,9640,130),(5870,
              (5560,10288,40),(6050,8690,46),(6400,9500,48),(5300,8930,40),(5455,8790,34)]
 # No tree at all: x, n, half width, half depth, how many of these reach towards the camera.
 OPEN = [(4690,7548,17,13),(4640,8330,20,15),(4560,8640,13,11),(6110,9640,66,56),(6040,9600,30,24),(6180,9605,30,22),
-        (5870,9780,24,20),(6262,9992,12,11),(6862,9888,12,11),(5560,10290,12,11),(6050,8690,23,18),(6405,9500,17,34),
+        (5870,9780,24,20),(6262,9987,17,17),(6862,9883,17,17),(5560,10290,12,11),(6050,8690,23,18),(6405,9500,17,34),
         (5310,8820,16,30),(5440,8800,16,22),(5085,9180,90,20)]
 
 

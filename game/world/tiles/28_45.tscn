@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://ia1u1ximujzd1"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
-[ext_resource type="PackedScene" uid="uid://bqe17xgsf8i6" path="res://props/grey/pier.tscn" id="2_r2"]
-[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_r4"]
+[ext_resource type="PackedScene" path="res://props/upper/jam.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://ck7aq1h8unoih" path="res://props/plants/dandelions.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://cn8r1p5dypo0j" path="res://props/plants/fern_a.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://h0ksyryef84g" path="res://props/plants/seed_spikes.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://cpg4uojs6bubg" path="res://props/plants/grass_clump_a.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://7pafx8nd8erj" path="res://props/plants/sedge_a.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://cjxf1fdodrdew" path="res://props/trees/sapling_a.tscn" id="8_r8"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="10_r10"]
 
 [node name="Tile" type="Node3D" unique_id=466240775]
 script = ExtResource("1_r1")
@@ -14,29 +20,469 @@ script = ExtResource("1_r1")
 transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 12.50, 0.35, -160.00)
 length = 24.97
 width = 7.0
-above = 0.55
-posts = 2
-ropes = 0
 
 [node name="TheJam3" type="Node3D" parent="Props" unique_id=1810006090 instance=ExtResource("2_r2")]
 transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 37.50, 0.35, -160.00)
 length = 24.97
 width = 7.0
-above = 0.55
-posts = 2
-ropes = 0
 
-[node name="Wild" type="Node3D" parent="Props" unique_id=768514048 instance=ExtResource("3_r3")]
+[node name="UpperDandelions88" type="Node3D" parent="Props" unique_id=137263321 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.51828, 0, -0.93500, 0, 1.06903, 0, 0.93500, 0, -0.51828, 1.78, 0.60, -156.48)
+walk_through = true
+
+[node name="UpperFernA89" type="Node3D" parent="Props" unique_id=225326971 instance=ExtResource("4_r4")]
+transform = Transform3D(1.20922, 0, -0.12709, 0, 1.21588, 0, 0.12709, 0, 1.20922, 34.47, 0.60, -156.61)
+walk_through = true
+
+[node name="UpperSeedSpikes93" type="Node3D" parent="Props" unique_id=1474713369 instance=ExtResource("5_r5")]
+transform = Transform3D(0.78753, 0, -1.00799, 0, 1.27916, 0, 1.00799, 0, 0.78753, 28.48, 0.60, -163.03)
+walk_through = true
+
+[node name="UpperFernA95" type="Node3D" parent="Props" unique_id=42991064 instance=ExtResource("4_r4")]
+transform = Transform3D(0.30230, 0, -1.21247, 0, 1.24959, 0, 1.21247, 0, 0.30230, 11.95, 0.60, -156.85)
+walk_through = true
+
+[node name="UpperDandelions100" type="Node3D" parent="Props" unique_id=994805286 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.50214, 0, 0.64271, 0, 0.81561, 0, -0.64271, 0, -0.50214, 25.29, 0.60, -163.52)
+walk_through = true
+
+[node name="UpperGrassClumpA101" type="Node3D" parent="Props" unique_id=220764381 instance=ExtResource("6_r6")]
+transform = Transform3D(0.41310, 0, -0.71552, 0, 0.82621, 0, 0.71552, 0, 0.41310, 35.72, 0.60, -157.48)
+walk_through = true
+
+[node name="UpperFernA102" type="Node3D" parent="Props" unique_id=1915840454 instance=ExtResource("4_r4")]
+transform = Transform3D(1.13433, 0, 0.03961, 0, 1.13502, 0, -0.03961, 0, 1.13433, 38.40, 0.60, -156.69)
+walk_through = true
+
+[node name="UpperSeedSpikes104" type="Node3D" parent="Props" unique_id=190010140 instance=ExtResource("5_r5")]
+transform = Transform3D(0.73117, 0, -0.49318, 0, 0.88195, 0, 0.49318, 0, 0.73117, 38.39, 0.60, -162.07)
+walk_through = true
+
+[node name="UpperGrassClumpA106" type="Node3D" parent="Props" unique_id=118536487 instance=ExtResource("6_r6")]
+transform = Transform3D(-1.28807, 0, -0.02248, 0, 1.28827, 0, 0.02248, 0, -1.28807, 40.38, 0.60, -163.41)
+walk_through = true
+
+[node name="UpperFernA107" type="Node3D" parent="Props" unique_id=540474934 instance=ExtResource("4_r4")]
+transform = Transform3D(0.71590, 0, 0.64460, 0, 0.96334, 0, -0.64460, 0, 0.71590, 2.25, 0.60, -156.91)
+walk_through = true
+
+[node name="UpperSeedSpikes108" type="Node3D" parent="Props" unique_id=1045168710 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.46496, 0, -0.77382, 0, 0.90277, 0, 0.77382, 0, -0.46496, 23.06, 0.60, -161.29)
+walk_through = true
+
+[node name="UpperFernA110" type="Node3D" parent="Props" unique_id=1336713504 instance=ExtResource("4_r4")]
+transform = Transform3D(1.19175, 0, 0.48150, 0, 1.28535, 0, -0.48150, 0, 1.19175, 8.61, 0.60, -162.06)
+walk_through = true
+
+[node name="UpperGrassClumpA118" type="Node3D" parent="Props" unique_id=821935474 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.45190, 0, -1.11848, 0, 1.20632, 0, 1.11848, 0, -0.45190, 5.34, 0.60, -163.09)
+walk_through = true
+
+[node name="UpperGrassClumpA120" type="Node3D" parent="Props" unique_id=137425299 instance=ExtResource("6_r6")]
+transform = Transform3D(0.06462, 0, -1.23308, 0, 1.23478, 0, 1.23308, 0, 0.06462, 34.43, 0.60, -162.43)
+walk_through = true
+
+[node name="UpperFernA122" type="Node3D" parent="Props" unique_id=249852447 instance=ExtResource("4_r4")]
+transform = Transform3D(1.25262, 0, -0.02186, 0, 1.25281, 0, 0.02186, 0, 1.25262, 23.24, 0.60, -163.39)
+walk_through = true
+
+[node name="UpperGrassClumpA123" type="Node3D" parent="Props" unique_id=968179484 instance=ExtResource("6_r6")]
+transform = Transform3D(0.70342, 0, -0.83830, 0, 1.09433, 0, 0.83830, 0, 0.70342, 16.92, 0.60, -157.19)
+walk_through = true
+
+[node name="UpperSedgeA124" type="Node3D" parent="Props" unique_id=771795161 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.14138, 0, 0.89261, 0, 0.90374, 0, -0.89261, 0, -0.14138, 20.59, 0.60, -157.95)
+walk_through = true
+
+[node name="UpperSeedSpikes125" type="Node3D" parent="Props" unique_id=224294752 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.76442, 0, -0.97841, 0, 1.24162, 0, 0.97841, 0, -0.76442, 35.45, 0.60, -157.20)
+walk_through = true
+
+[node name="UpperGrassClumpA126" type="Node3D" parent="Props" unique_id=1082347457 instance=ExtResource("6_r6")]
+transform = Transform3D(1.04689, 0, 0.58030, 0, 1.19696, 0, -0.58030, 0, 1.04689, 1.67, 0.60, -161.55)
+walk_through = true
+
+[node name="UpperFernA127" type="Node3D" parent="Props" unique_id=1366081757 instance=ExtResource("4_r4")]
+transform = Transform3D(0.70859, 0, -0.81514, 0, 1.08008, 0, 0.81514, 0, 0.70859, 8.57, 0.60, -156.91)
+walk_through = true
+
+[node name="UpperSedgeA128" type="Node3D" parent="Props" unique_id=1692465250 instance=ExtResource("7_r7")]
+transform = Transform3D(0.13736, 0, -1.11872, 0, 1.12712, 0, 1.11872, 0, 0.13736, 4.06, 0.60, -156.33)
+walk_through = true
+
+[node name="UpperDandelions129" type="Node3D" parent="Props" unique_id=1116292131 instance=ExtResource("3_r3")]
+transform = Transform3D(1.26530, 0, -0.22311, 0, 1.28482, 0, 0.22311, 0, 1.26530, 38.17, 0.60, -163.21)
+walk_through = true
+
+[node name="UpperFernA131" type="Node3D" parent="Props" unique_id=1353104960 instance=ExtResource("4_r4")]
+transform = Transform3D(0.57670, 0, -0.64049, 0, 0.86186, 0, 0.64049, 0, 0.57670, 17.61, 0.60, -156.90)
+walk_through = true
+
+[node name="UpperGrassClumpA134" type="Node3D" parent="Props" unique_id=1405852297 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.13276, 0, 0.94460, 0, 0.95389, 0, -0.94460, 0, -0.13276, 15.48, 0.60, -163.08)
+walk_through = true
+
+[node name="UpperFernA135" type="Node3D" parent="Props" unique_id=497709610 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.54387, 0, -0.87037, 0, 1.02632, 0, 0.87037, 0, -0.54387, 23.82, 0.60, -163.31)
+walk_through = true
+
+[node name="UpperGrassClumpA139" type="Node3D" parent="Props" unique_id=191820492 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.34749, 0, -1.06948, 0, 1.12451, 0, 1.06948, 0, -0.34749, 26.42, 0.60, -163.51)
+walk_through = true
+
+[node name="UpperSedgeA140" type="Node3D" parent="Props" unique_id=1098834063 instance=ExtResource("7_r7")]
+transform = Transform3D(-1.27380, 0, 0.00000, 0, 1.27380, 0, -0.00000, 0, -1.27380, 31.16, 0.60, -162.71)
+walk_through = true
+
+[node name="UpperSeedSpikes141" type="Node3D" parent="Props" unique_id=286997383 instance=ExtResource("5_r5")]
+transform = Transform3D(0.49089, 0, 1.15647, 0, 1.25634, 0, -1.15647, 0, 0.49089, 45.67, 0.60, -157.51)
+walk_through = true
+
+[node name="UpperSeedSpikes142" type="Node3D" parent="Props" unique_id=1855320156 instance=ExtResource("5_r5")]
+transform = Transform3D(-1.08229, 0, 0.37266, 0, 1.14465, 0, -0.37266, 0, -1.08229, 22.70, 0.60, -156.65)
+walk_through = true
+
+[node name="UpperGrassClumpA144" type="Node3D" parent="Props" unique_id=1224081254 instance=ExtResource("6_r6")]
+transform = Transform3D(0.73968, 0, 0.88151, 0, 1.15073, 0, -0.88151, 0, 0.73968, 42.46, 0.60, -162.89)
+walk_through = true
+
+[node name="UpperGrassClumpA146" type="Node3D" parent="Props" unique_id=998190447 instance=ExtResource("6_r6")]
+transform = Transform3D(0.48355, 0, -1.03699, 0, 1.14419, 0, 1.03699, 0, 0.48355, 22.30, 0.60, -163.55)
+walk_through = true
+
+[node name="UpperSedgeA147" type="Node3D" parent="Props" unique_id=1390590894 instance=ExtResource("7_r7")]
+transform = Transform3D(0.05679, 0, 1.08365, 0, 1.08514, 0, -1.08365, 0, 0.05679, 13.85, 0.60, -157.90)
+walk_through = true
+
+[node name="UpperDandelions148" type="Node3D" parent="Props" unique_id=266610701 instance=ExtResource("3_r3")]
+transform = Transform3D(0.91814, 0, -0.64289, 0, 1.12084, 0, 0.64289, 0, 0.91814, 44.64, 0.60, -157.50)
+walk_through = true
+
+[node name="UpperGrassClumpA150" type="Node3D" parent="Props" unique_id=951388269 instance=ExtResource("6_r6")]
+transform = Transform3D(-1.24260, 0, -0.33295, 0, 1.28643, 0, 0.33295, 0, -1.24260, 22.57, 0.60, -162.07)
+walk_through = true
+
+[node name="UpperDandelions151" type="Node3D" parent="Props" unique_id=894723640 instance=ExtResource("3_r3")]
+transform = Transform3D(0.26555, 0, 0.99104, 0, 1.02600, 0, -0.99104, 0, 0.26555, 18.02, 0.60, -157.22)
+walk_through = true
+
+[node name="UpperSedgeA152" type="Node3D" parent="Props" unique_id=917497682 instance=ExtResource("7_r7")]
+transform = Transform3D(0.88516, 0, 0.57483, 0, 1.05543, 0, -0.57483, 0, 0.88516, 30.54, 0.60, -163.33)
+walk_through = true
+
+[node name="UpperSedgeA153" type="Node3D" parent="Props" unique_id=1575484919 instance=ExtResource("7_r7")]
+transform = Transform3D(0.74841, 0, 0.50481, 0, 0.90274, 0, -0.50481, 0, 0.74841, 6.20, 0.60, -156.89)
+walk_through = true
+
+[node name="UpperDandelions158" type="Node3D" parent="Props" unique_id=26397264 instance=ExtResource("3_r3")]
+transform = Transform3D(0.54366, 0, -0.67137, 0, 0.86389, 0, 0.67137, 0, 0.54366, 29.86, 0.60, -157.29)
+walk_through = true
+
+[node name="UpperGrassClumpA159" type="Node3D" parent="Props" unique_id=50195981 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.06728, 0, -0.96211, 0, 0.96446, 0, 0.96211, 0, -0.06728, 38.72, 0.60, -156.80)
+walk_through = true
+
+[node name="UpperDandelions161" type="Node3D" parent="Props" unique_id=291292060 instance=ExtResource("3_r3")]
+transform = Transform3D(1.07809, 0, -0.50272, 0, 1.18954, 0, 0.50272, 0, 1.07809, 31.62, 0.60, -163.60)
+walk_through = true
+
+[node name="UpperGrassClumpA162" type="Node3D" parent="Props" unique_id=175308196 instance=ExtResource("6_r6")]
+transform = Transform3D(0.04505, 0, -0.85954, 0, 0.86072, 0, 0.85954, 0, 0.04505, 4.99, 0.60, -162.20)
+walk_through = true
+
+[node name="UpperSedgeA163" type="Node3D" parent="Props" unique_id=534152255 instance=ExtResource("7_r7")]
+transform = Transform3D(0.77992, 0, -0.18006, 0, 0.80043, 0, 0.18006, 0, 0.77992, 31.01, 0.60, -161.43)
+walk_through = true
+
+[node name="UpperGrassClumpA172" type="Node3D" parent="Props" unique_id=1036590772 instance=ExtResource("6_r6")]
+transform = Transform3D(-1.21415, 0, -0.21409, 0, 1.23288, 0, 0.21409, 0, -1.21415, 30.38, 0.60, -158.86)
+walk_through = true
+
+[node name="UpperDandelions173" type="Node3D" parent="Props" unique_id=1334420003 instance=ExtResource("3_r3")]
+transform = Transform3D(0.88891, 0, -0.74588, 0, 1.16039, 0, 0.74588, 0, 0.88891, 6.15, 0.60, -156.59)
+walk_through = true
+
+[node name="UpperFernA176" type="Node3D" parent="Props" unique_id=1449635380 instance=ExtResource("4_r4")]
+transform = Transform3D(0.62207, 0, -0.85620, 0, 1.05833, 0, 0.85620, 0, 0.62207, 39.90, 0.60, -156.64)
+walk_through = true
+
+[node name="UpperDandelions178" type="Node3D" parent="Props" unique_id=66554989 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.56275, 0, 0.62500, 0, 0.84102, 0, -0.62500, 0, -0.56275, 37.99, 0.60, -162.75)
+walk_through = true
+
+[node name="UpperSeedSpikes180" type="Node3D" parent="Props" unique_id=724942328 instance=ExtResource("5_r5")]
+transform = Transform3D(-1.15912, 0, -0.20438, 0, 1.17700, 0, 0.20438, 0, -1.15912, 16.71, 0.60, -161.73)
+walk_through = true
+
+[node name="UpperDandelions183" type="Node3D" parent="Props" unique_id=602314000 instance=ExtResource("3_r3")]
+transform = Transform3D(0.46646, 0, -0.91548, 0, 1.02747, 0, 0.91548, 0, 0.46646, 34.15, 0.60, -157.05)
+walk_through = true
+
+[node name="UpperGrassClumpA188" type="Node3D" parent="Props" unique_id=1937879650 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.97889, 0, 0.01709, 0, 0.97904, 0, -0.01709, 0, -0.97889, 12.28, 0.60, -163.25)
+walk_through = true
+
+[node name="UpperFernA192" type="Node3D" parent="Props" unique_id=1917466848 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.38347, 0, -1.11367, 0, 1.17784, 0, 1.11367, 0, -0.38347, 38.49, 0.60, -156.94)
+walk_through = true
+
+[node name="UpperFernA193" type="Node3D" parent="Props" unique_id=1904167650 instance=ExtResource("4_r4")]
+transform = Transform3D(0.82682, 0, -0.16072, 0, 0.84230, 0, 0.16072, 0, 0.82682, 30.79, 0.60, -158.58)
+walk_through = true
+
+[node name="UpperGrassClumpA195" type="Node3D" parent="Props" unique_id=884441668 instance=ExtResource("6_r6")]
+transform = Transform3D(0.68252, 0, 0.97474, 0, 1.18994, 0, -0.97474, 0, 0.68252, 38.73, 0.60, -157.42)
+walk_through = true
+
+[node name="UpperSedgeA196" type="Node3D" parent="Props" unique_id=1263691837 instance=ExtResource("7_r7")]
+transform = Transform3D(0.18646, 0, 0.87723, 0, 0.89683, 0, -0.87723, 0, 0.18646, 15.24, 0.60, -158.29)
+walk_through = true
+
+[node name="UpperGrassClumpA198" type="Node3D" parent="Props" unique_id=1761527147 instance=ExtResource("6_r6")]
+transform = Transform3D(0.73224, 0, 0.51272, 0, 0.89390, 0, -0.51272, 0, 0.73224, 1.84, 0.60, -162.92)
+walk_through = true
+
+[node name="UpperFernA201" type="Node3D" parent="Props" unique_id=1557125197 instance=ExtResource("4_r4")]
+transform = Transform3D(0.02062, 0, 1.18138, 0, 1.18156, 0, -1.18138, 0, 0.02062, 39.28, 0.60, -157.26)
+walk_through = true
+
+[node name="UpperSeedSpikes202" type="Node3D" parent="Props" unique_id=1112864399 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.84863, 0, -0.84863, 0, 1.20015, 0, 0.84863, 0, -0.84863, 17.09, 0.60, -157.14)
+walk_through = true
+
+[node name="UpperGrassClumpA206" type="Node3D" parent="Props" unique_id=530012520 instance=ExtResource("6_r6")]
+transform = Transform3D(0.03098, 0, 0.88703, 0, 0.88757, 0, -0.88703, 0, 0.03098, 42.43, 0.60, -156.88)
+walk_through = true
+
+[node name="UpperSedgeA208" type="Node3D" parent="Props" unique_id=1179101102 instance=ExtResource("7_r7")]
+transform = Transform3D(0.97741, 0, 0.37519, 0, 1.04694, 0, -0.37519, 0, 0.97741, 43.65, 0.60, -161.33)
+walk_through = true
+
+[node name="UpperGrassClumpA210" type="Node3D" parent="Props" unique_id=1915888662 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.78583, 0, 0.33357, 0, 0.85369, 0, -0.33357, 0, -0.78583, 27.93, 0.60, -161.86)
+walk_through = true
+
+[node name="UpperSeedSpikes211" type="Node3D" parent="Props" unique_id=1833214813 instance=ExtResource("5_r5")]
+transform = Transform3D(0.48045, 0, 0.73983, 0, 0.88215, 0, -0.73983, 0, 0.48045, 8.02, 0.60, -156.43)
+walk_through = true
+
+[node name="UpperGrassClumpA217" type="Node3D" parent="Props" unique_id=1677201147 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.80937, 0, 0.31069, 0, 0.86695, 0, -0.31069, 0, -0.80937, 23.56, 0.60, -163.18)
+walk_through = true
+
+[node name="UpperGrassClumpA218" type="Node3D" parent="Props" unique_id=1745578707 instance=ExtResource("6_r6")]
+transform = Transform3D(0.69224, 0, -1.02629, 0, 1.23793, 0, 1.02629, 0, 0.69224, 29.72, 0.60, -156.91)
+walk_through = true
+
+[node name="UpperGrassClumpA219" type="Node3D" parent="Props" unique_id=213910919 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.48913, 0, -0.72517, 0, 0.87471, 0, 0.72517, 0, -0.48913, 18.30, 0.60, -158.58)
+walk_through = true
+
+[node name="UpperDandelions220" type="Node3D" parent="Props" unique_id=783424131 instance=ExtResource("3_r3")]
+transform = Transform3D(-1.15988, 0, 0.04050, 0, 1.16059, 0, -0.04050, 0, -1.15988, 11.35, 0.60, -157.14)
+walk_through = true
+
+[node name="UpperDandelions222" type="Node3D" parent="Props" unique_id=256329967 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.45715, 0, 1.19092, 0, 1.27565, 0, -1.19092, 0, -0.45715, 3.07, 0.60, -156.85)
+walk_through = true
+
+[node name="UpperSedgeA227" type="Node3D" parent="Props" unique_id=960761364 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.88715, 0, 0.62119, 0, 1.08301, 0, -0.62119, 0, -0.88715, 22.16, 0.60, -158.47)
+walk_through = true
+
+[node name="UpperSedgeA228" type="Node3D" parent="Props" unique_id=278298673 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.36293, 0, -1.05403, 0, 1.11476, 0, 1.05403, 0, -0.36293, 28.44, 0.60, -156.84)
+walk_through = true
+
+[node name="UpperGrassClumpA229" type="Node3D" parent="Props" unique_id=281922956 instance=ExtResource("6_r6")]
+transform = Transform3D(0.66704, 0, -0.91811, 0, 1.13484, 0, 0.91811, 0, 0.66704, 45.01, 0.60, -161.42)
+walk_through = true
+
+[node name="UpperSeedSpikes230" type="Node3D" parent="Props" unique_id=769313548 instance=ExtResource("5_r5")]
+transform = Transform3D(1.07690, 0, 0.52524, 0, 1.19816, 0, -0.52524, 0, 1.07690, 45.05, 0.60, -161.58)
+walk_through = true
+
+[node name="UpperGrassClumpA233" type="Node3D" parent="Props" unique_id=62887952 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.47523, 0, 0.70455, 0, 0.84985, 0, -0.70455, 0, -0.47523, 15.16, 0.60, -163.56)
+walk_through = true
+
+[node name="UpperSedgeA234" type="Node3D" parent="Props" unique_id=831572013 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.32575, 0, 0.80627, 0, 0.86959, 0, -0.80627, 0, -0.32575, 19.07, 0.60, -158.31)
+walk_through = true
+
+[node name="UpperFernA235" type="Node3D" parent="Props" unique_id=1926552916 instance=ExtResource("4_r4")]
+transform = Transform3D(0.04030, 0, -1.15412, 0, 1.15482, 0, 1.15412, 0, 0.04030, 9.52, 0.60, -161.68)
+walk_through = true
+
+[node name="UpperDandelions237" type="Node3D" parent="Props" unique_id=827059087 instance=ExtResource("3_r3")]
+transform = Transform3D(0.50187, 0, -0.69077, 0, 0.85383, 0, 0.69077, 0, 0.50187, 14.18, 0.60, -162.56)
+walk_through = true
+
+[node name="UpperDandelions238" type="Node3D" parent="Props" unique_id=343437792 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.12622, 0, -0.89812, 0, 0.90694, 0, 0.89812, 0, -0.12622, 23.88, 0.60, -162.26)
+walk_through = true
+
+[node name="UpperGrassClumpA239" type="Node3D" parent="Props" unique_id=402160105 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.12897, 0, 0.91767, 0, 0.92668, 0, -0.91767, 0, -0.12897, 7.61, 0.60, -162.86)
+walk_through = true
+
+[node name="UpperSedgeA240" type="Node3D" parent="Props" unique_id=1613371234 instance=ExtResource("7_r7")]
+transform = Transform3D(0.01726, 0, 0.98860, 0, 0.98875, 0, -0.98860, 0, 0.01726, 34.13, 0.60, -157.66)
+walk_through = true
+
+[node name="UpperFernA244" type="Node3D" parent="Props" unique_id=1670621316 instance=ExtResource("4_r4")]
+transform = Transform3D(0.73470, 0, 0.87558, 0, 1.14299, 0, -0.87558, 0, 0.73470, 5.36, 0.60, -162.02)
+walk_through = true
+
+[node name="UpperFernA245" type="Node3D" parent="Props" unique_id=681476027 instance=ExtResource("4_r4")]
+transform = Transform3D(0.78455, 0, -0.43488, 0, 0.89701, 0, 0.43488, 0, 0.78455, 2.47, 0.60, -163.24)
+walk_through = true
+
+[node name="UpperSedgeA247" type="Node3D" parent="Props" unique_id=3225502 instance=ExtResource("7_r7")]
+transform = Transform3D(1.11799, 0, -0.13727, 0, 1.12638, 0, 0.13727, 0, 1.11799, 3.49, 0.60, -162.95)
+walk_through = true
+
+[node name="UpperGrassClumpA248" type="Node3D" parent="Props" unique_id=9208566 instance=ExtResource("6_r6")]
+transform = Transform3D(1.11765, 0, -0.45156, 0, 1.20543, 0, 0.45156, 0, 1.11765, 15.11, 0.60, -157.64)
+walk_through = true
+
+[node name="UpperGrassClumpA251" type="Node3D" parent="Props" unique_id=1380953105 instance=ExtResource("6_r6")]
+transform = Transform3D(0.75817, 0, -0.36979, 0, 0.84354, 0, 0.36979, 0, 0.75817, 2.30, 0.60, -163.15)
+walk_through = true
+
+[node name="UpperGrassClumpA252" type="Node3D" parent="Props" unique_id=44093214 instance=ExtResource("6_r6")]
+transform = Transform3D(0.72972, 0, 0.53017, 0, 0.90198, 0, -0.53017, 0, 0.72972, 6.89, 0.60, -157.74)
+walk_through = true
+
+[node name="UpperGrassClumpA253" type="Node3D" parent="Props" unique_id=214303919 instance=ExtResource("6_r6")]
+transform = Transform3D(0.79196, 0, -0.36930, 0, 0.87383, 0, 0.36930, 0, 0.79196, 1.13, 0.60, -163.51)
+walk_through = true
+
+[node name="UpperSeedSpikes262" type="Node3D" parent="Props" unique_id=1927485784 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.78610, 0, -0.33368, 0, 0.85398, 0, 0.33368, 0, -0.78610, 20.76, 0.60, -156.83)
+walk_through = true
+
+[node name="UpperGrassClumpA263" type="Node3D" parent="Props" unique_id=1436592182 instance=ExtResource("6_r6")]
+transform = Transform3D(0.49956, 0, 0.66294, 0, 0.83008, 0, -0.66294, 0, 0.49956, 39.69, 0.60, -158.84)
+walk_through = true
+
+[node name="UpperSedgeA264" type="Node3D" parent="Props" unique_id=123729276 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.72110, 0, -0.92297, 0, 1.17126, 0, 0.92297, 0, -0.72110, 32.72, 0.60, -163.28)
+walk_through = true
+
+[node name="UpperGrassClumpA268" type="Node3D" parent="Props" unique_id=973472308 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.76609, 0, -0.44230, 0, 0.88460, 0, 0.44230, 0, -0.76609, 25.43, 0.60, -162.71)
+walk_through = true
+
+[node name="UpperGrassClumpA269" type="Node3D" parent="Props" unique_id=895528146 instance=ExtResource("6_r6")]
+transform = Transform3D(0.88271, 0, 0.53039, 0, 1.02980, 0, -0.53039, 0, 0.88271, 38.33, 0.60, -162.34)
+walk_through = true
+
+[node name="UpperSedgeA270" type="Node3D" parent="Props" unique_id=220936119 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.34427, 0, -1.05954, 0, 1.11407, 0, 1.05954, 0, -0.34427, 2.93, 0.60, -163.67)
+walk_through = true
+
+[node name="UpperSeedSpikes271" type="Node3D" parent="Props" unique_id=1686036754 instance=ExtResource("5_r5")]
+transform = Transform3D(0.63133, 0, -0.51124, 0, 0.81237, 0, 0.51124, 0, 0.63133, 37.75, 0.60, -163.11)
+walk_through = true
+
+[node name="UpperGrassClumpA273" type="Node3D" parent="Props" unique_id=1251674242 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.70938, 0, -0.40956, 0, 0.81912, 0, 0.40956, 0, -0.70938, 13.22, 0.60, -163.45)
+walk_through = true
+
+[node name="UpperGrassClumpA274" type="Node3D" parent="Props" unique_id=492205458 instance=ExtResource("6_r6")]
+transform = Transform3D(1.03903, 0, 0.14603, 0, 1.04924, 0, -0.14603, 0, 1.03903, 11.52, 0.60, -157.04)
+walk_through = true
+
+[node name="UpperDandelions275" type="Node3D" parent="Props" unique_id=233850240 instance=ExtResource("3_r3")]
+transform = Transform3D(0.77206, 0, -0.25086, 0, 0.81179, 0, 0.25086, 0, 0.77206, 24.97, 0.60, -163.12)
+walk_through = true
+
+[node name="UpperFernA276" type="Node3D" parent="Props" unique_id=1093796840 instance=ExtResource("4_r4")]
+transform = Transform3D(0.30146, 0, -1.05130, 0, 1.09367, 0, 1.05130, 0, 0.30146, 9.77, 0.60, -157.16)
+walk_through = true
+
+[node name="UpperSedgeA278" type="Node3D" parent="Props" unique_id=1944981271 instance=ExtResource("7_r7")]
+transform = Transform3D(0.81675, 0, 0.76163, 0, 1.11676, 0, -0.76163, 0, 0.81675, 6.74, 0.60, -156.55)
+walk_through = true
+
+[node name="UpperSeedSpikes279" type="Node3D" parent="Props" unique_id=911007204 instance=ExtResource("5_r5")]
+transform = Transform3D(0.32710, 0, 1.06989, 0, 1.11877, 0, -1.06989, 0, 0.32710, 39.91, 0.60, -157.18)
+walk_through = true
+
+[node name="UpperSedgeA280" type="Node3D" parent="Props" unique_id=1493851647 instance=ExtResource("7_r7")]
+transform = Transform3D(0.78727, 0, -0.24069, 0, 0.82325, 0, 0.24069, 0, 0.78727, 12.44, 0.60, -161.26)
+walk_through = true
+
+[node name="UpperDandelions281" type="Node3D" parent="Props" unique_id=1415531584 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.18495, 0, 1.04891, 0, 1.06509, 0, -1.04891, 0, -0.18495, 43.73, 0.60, -156.92)
+walk_through = true
+
+[node name="UpperFernA282" type="Node3D" parent="Props" unique_id=1535627854 instance=ExtResource("4_r4")]
+transform = Transform3D(0.00000, 0, 1.07328, 0, 1.07328, 0, -1.07328, 0, 0.00000, 22.17, 0.60, -156.90)
+walk_through = true
+
+[node name="UpperSedgeA284" type="Node3D" parent="Props" unique_id=1277633877 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.98378, 0, 0.76861, 0, 1.24844, 0, -0.76861, 0, -0.98378, 29.51, 0.60, -162.40)
+walk_through = true
+
+[node name="UpperSeedSpikes288" type="Node3D" parent="Props" unique_id=365205712 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.12756, 0, -1.21368, 0, 1.22036, 0, 1.21368, 0, -0.12756, 11.49, 0.60, -156.84)
+walk_through = true
+
+[node name="UpperFernA290" type="Node3D" parent="Props" unique_id=607183020 instance=ExtResource("4_r4")]
+transform = Transform3D(1.15489, 0, -0.26663, 0, 1.18527, 0, 0.26663, 0, 1.15489, 3.16, 0.60, -162.48)
+walk_through = true
+
+[node name="UpperFernA292" type="Node3D" parent="Props" unique_id=871822217 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.56973, 0, -0.56973, 0, 0.80572, 0, 0.56973, 0, -0.56973, 42.04, 0.60, -158.39)
+walk_through = true
+
+[node name="UpperSedgeA293" type="Node3D" parent="Props" unique_id=1535308899 instance=ExtResource("7_r7")]
+transform = Transform3D(1.01097, 0, -0.14208, 0, 1.02090, 0, 0.14208, 0, 1.01097, 26.47, 0.60, -157.22)
+walk_through = true
+
+[node name="UpperGrassClumpA296" type="Node3D" parent="Props" unique_id=1509698366 instance=ExtResource("6_r6")]
+transform = Transform3D(1.14703, 0, -0.18167, 0, 1.16133, 0, 0.18167, 0, 1.14703, 24.82, 0.60, -157.89)
+walk_through = true
+
+[node name="UpperFernA297" type="Node3D" parent="Props" unique_id=60471034 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.83177, 0, 0.77564, 0, 1.13731, 0, -0.77564, 0, -0.83177, 44.69, 0.60, -163.63)
+walk_through = true
+
+[node name="UpperDandelions298" type="Node3D" parent="Props" unique_id=257825833 instance=ExtResource("3_r3")]
+transform = Transform3D(0.70655, 0, 1.04750, 0, 1.26352, 0, -1.04750, 0, 0.70655, 22.50, 0.60, -156.53)
+walk_through = true
+
+[node name="UpperDandelions299" type="Node3D" parent="Props" unique_id=1794509339 instance=ExtResource("3_r3")]
+transform = Transform3D(-1.24490, 0, -0.26461, 0, 1.27271, 0, 0.26461, 0, -1.24490, 39.77, 0.60, -161.89)
+walk_through = true
+
+[node name="UpperGrassClumpA300" type="Node3D" parent="Props" unique_id=228079571 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.48039, 0, -0.76879, 0, 0.90654, 0, 0.76879, 0, -0.48039, 26.41, 0.60, -156.31)
+walk_through = true
+
+[node name="UpperFernA306" type="Node3D" parent="Props" unique_id=299010674 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.80942, 0, -0.99955, 0, 1.28618, 0, 0.99955, 0, -0.80942, 9.27, 0.60, -163.44)
+walk_through = true
+
+[node name="UpperSaplingA310" type="Node3D" parent="Props" unique_id=99786810 instance=ExtResource("8_r8")]
+transform = Transform3D(0.34049, 0, -0.66825, 0, 0.75000, 0, 0.66825, 0, 0.34049, 15.00, 0.50, -163.30)
+
+[node name="UpperSaplingA311" type="Node3D" parent="Props" unique_id=1883122200 instance=ExtResource("8_r8")]
+transform = Transform3D(0.27239, 0, 0.53460, 0, 0.60000, 0, -0.53460, 0, 0.27239, 33.00, 0.50, -163.50)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=768514048 instance=ExtResource("9_r9")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
-kinds = PackedStringArray("plants/bracken_a", "plants/cattails_a", "plants/fern_b", "plants/marsh_reeds", "plants/sedge_a", "rocks/glacial_a", "rocks/glacial_b", "rocks/mossy_rock_a", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "trees/pine_tall_a", "trees/pine_tall_b", "trees/snag_a", "trees/snag_b", "trees/spruce_a", "trees/spruce_b", "trees/spruce_c", "trees/spruce_tall_a", "trees/spruce_tall_b", "wood/log_mossy_a", "wood/log_mossy_b", "wood/stump_mossy")
-things = PackedFloat32Array(18, -94.5, 6.03, 93.3, 235, 1.01, 18, -86.7, 6.64, 93.5, 241, 1.17, 18, -78.5, 7.29, 94.5, 89, 0.89, 17, -71.8, 7.38, 90.1, 181, 1.22, 17, -68.5, 7.95, 93.3, 170, 1.07, 17, -55.2, 9.09, 94.2, 145, 1.16, 18, -48.8, 9.54, 94.5, 48, 1.18, 17, -38.7, 10.20, 94.5, 156, 1.06, 18, -35.0, 10.34, 90.3, 106, 0.94, 18, -14.7, 14.07, 91.0, 156, 1.15, 18, -8.4, 16.25, 94.5, 238, 0.99, 18, 2.4, 18.40, 92.3, 328, 1.20, 7, 7.6, 19.68, 93.7, 198, 1.52, 5, 14.0, 20.42, 93.3, 301, 1.28, 13, 21.0, 21.75, 94.5, 245, 1.09, 10, 25.2, 21.36, 90.8, 101, 1.09, 15, 45.2, 27.04, 94.5, 218, 0.88, 11, 55.6, 28.93, 91.8, 256, 0.84, 10, 60.4, 29.23, 91.7, 183, 1.17, 16, 73.6, 27.11, 92.9, 99, 1.01, 6, 78.4, 25.90, 92.7, 76, 1.41, 13, 88.7, 24.12, 93.4, 251, 0.91, 18, -93.5, 5.74, 89.0, 209, 1.25, 18, -88.2, 5.68, 85.5, 18, 0.84, 17, -77.2, 6.46, 85.5, 161, 1.19, 18, -70.4, 7.10, 85.8, 1, 1.17, 11, -67.6, 7.38, 86.0, 190, 1.22, 18, -44.4, 9.34, 86.1, 314, 1.13, 17, -32.2, 10.47, 87.2, 169, 1.15, 18, -17.0, 12.72, 84.7, 72, 1.27, 15, -4.5, 15.94, 88.1, 265, 1.06, 16, -0.1, 15.81, 83.9, 357, 1.11, 17, 7.0, 18.24, 88.9, 27, 1.17, 18, 18.4, 18.90, 85.7, 58, 0.93, 17, 34.8, 22.91, 88.5, 288, 1.11, 14, 41.2, 24.66, 87.7, 287, 1.06, 16, 46.9, 26.14, 85.3, 228, 1.01, 18, 54.0, 27.81, 83.6, 165, 0.94, 17, 64.6, 28.77, 84.0, 31, 1.04, 17, 73.5, 27.53, 84.8, 341, 0.85, 11, 79.4, 25.91, 88.3, 256, 1.11, 17, 86.0, 24.43, 88.7, 212, 1.13, 18, 94.2, 23.42, 86.6, 89, 0.83, 18, -94.5, 4.88, 82.0, 102, 1.08, 11, -85.0, 4.96, 77.5, 64, 1.18, 17, -71.5, 6.47, 80.2, 66, 1.23, 17, -48.8, 8.58, 80.0, 219, 0.96, 18, -41.2, 9.10, 78.7, 273, 1.11, 17, -32.4, 10.00, 79.8, 342, 0.84, 17, -24.7, 11.06, 81.1, 48, 0.90, 18, -22.5, 11.08, 76.9, 43, 0.92, 18, -5.0, 14.08, 78.2, 248, 1.04, 18, 10.6, 16.54, 78.4, 219, 1.25, 18, 28.1, 19.87, 81.7, 35, 0.98, 12, 30.3, 20.23, 80.8, 28, 0.94, 14, 44.3, 24.26, 80.0, 182, 1.16, 15, 55.6, 26.84, 77.4, 115, 1.25, 18, 59.9, 27.42, 77.2, 55, 1.04, 6, 66.8, 27.64, 77.2, 117, 1.14, 10, 81.2, 25.46, 78.8, 111, 0.94, 17, 85.3, 24.44, 77.4, 158, 0.85, 17, 90.7, 23.38, 77.3, 328, 0.96, 17, -91.5, 3.93, 72.8, 114, 1.07, 12, -84.4, 4.77, 75.4, 48, 0.97, 18, -72.6, 5.38, 70.1, 242, 1.17, 18, -38.0, 8.88, 72.0, 8, 1.07, 18, -32.0, 9.52, 72.2, 112, 0.99, 17, -26.7, 10.25, 73.4, 201, 1.10, 11, -21.5, 10.82, 70.6, 76, 0.84, 18, -14.6, 12.04, 72.5, 259, 1.17, 13, -7.9, 13.04, 70.1, 14, 0.98, 17, 2.6, 14.79, 71.3, 287, 0.86, 17, 5.4, 15.38, 74.4, 213, 0.90, 17, 17.2, 17.14, 70.0, 286, 1.23, 17, 25.8, 18.66, 71.5, 293, 0.95, 18, 30.9, 19.75, 74.7, 284, 1.08, 17, 37.1, 21.24, 75.2, 83, 1.04, 16, 59.6, 25.40, 70.6, 90, 1.27, 11, 68.1, 26.54, 72.9, 30, 0.87, 16, 81.4, 24.96, 73.2, 183, 0.91, 16, 85.5, 24.14, 73.4, 307, 0.83, 13, -93.1, 2.97, 65.2, 312, 1.26, 17, -87.3, 3.74, 68.1, 257, 0.90, 18, -78.2, 4.33, 65.3, 338, 1.15, 17, -72.6, 4.85, 64.8, 332, 0.94, 18, -67.5, 5.77, 68.7, 193, 0.90, 17, -51.5, 7.09, 65.7, 71, 1.13, 18, -39.0, 8.26, 65.4, 153, 1.25, 18, -30.6, 9.20, 65.3, 102, 1.03, 17, -28.4, 9.60, 67.0, 307, 1.27, 18, -17.2, 11.21, 64.7, 224, 1.24, 18, -13.3, 11.96, 66.4, 151, 1.23, 17, 2.3, 14.66, 68.7, 314, 0.92, 13, 4.5, 14.94, 64.9, 39, 1.14, 18, 11.9, 16.17, 65.8, 295, 0.88, 18, 21.7, 17.81, 65.8, 266, 1.17, 11, 31.0, 19.37, 66.5, 117, 0.96, 17, 42.0, 21.52, 68.4, 110, 0.89, 5, 79.7, 23.67, 64.7, 334, 1.02, 18, -94.5, 2.19, 58.1, 243, 0.92, 17, -83.4, 3.06, 57.4, 79, 0.85, 18, -75.2, 4.15, 60.5, 340, 0.92, 18, -63.7, 5.48, 61.9, 164, 1.14, 18, -44.2, 7.03, 57.4, 350, 1.14, 17, -39.3, 7.57, 57.4, 336, 0.91, 18, -35.8, 8.05, 58.2, 71, 1.09, 17, -25.8, 9.34, 56.7, 122, 1.13, 17, -18.9, 10.74, 61.1, 47, 0.93, 18, -6.7, 12.85, 58.5, 356, 0.98, 12, 1.2, 14.24, 57.2, 140, 1.03, 13, 8.3, 15.45, 56.8, 71, 0.83, 13, 14.7, 16.49, 56.9, 119, 1.23, 12, 24.6, 18.11, 58.7, 14, 1.21, 17, 35.8, 19.83, 61.5, 23, 1.15, 17, 41.5, 20.33, 59.9, 87, 1.19, 17, 48.9, 20.93, 59.9, 277, 1.05, 12, 54.8, 21.64, 61.0, 198, 1.13, 11, 70.1, 22.09, 59.3, 145, 1.11, 18, 81.3, 22.99, 62.4, 226, 1.00, 5, 90.1, 21.72, 60.6, 157, 1.31, 15, -90.8, 2.11, 53.8, 108, 0.85, 17, -83.3, 2.71, 53.6, 203, 0.87, 12, -77.7, 3.23, 53.6, 163, 1.07, 17, -73.0, 3.69, 53.7, 145, 1.27, 12, -65.1, 4.33, 52.2, 6, 0.94, 18, -44.9, 6.53, 52.8, 75, 1.20, 12, -40.6, 6.85, 50.3, 167, 1.26, 13, -23.6, 9.45, 52.2, 228, 0.92, 17, -19.0, 10.24, 51.9, 167, 0.89, 18, -15.0, 11.04, 53.1, 101, 1.00, 12, -4.6, 12.99, 51.3, 124, 0.85, 17, -1.8, 13.52, 51.5, 171, 1.03, 18, 7.9, 15.36, 55.8, 302, 1.09, 13, 14.1, 16.34, 52.6, 254, 0.99, 18, 22.5, 17.69, 54.1, 75, 0.87, 18, 23.6, 17.82, 53.0, 144, 0.85, 18, 38.3, 19.51, 53.9, 51, 0.96, 18, 47.0, 19.62, 52.4, 198, 1.23, 18, 51.0, 20.14, 55.4, 117, 1.15, 18, 57.5, 19.24, 50.2, 29, 1.21, 11, 75.1, 19.74, 50.2, 351, 0.89, 14, 77.2, 20.46, 52.8, 232, 0.89, 12, -94.5, 1.47, 49.3, 262, 1.07, 11, -84.8, 2.07, 47.6, 246, 1.09, 12, -81.4, 2.17, 45.4, 84, 1.09, 17, -67.1, 3.51, 45.9, 40, 0.88, 17, -60.3, 4.16, 45.7, 80, 1.16, 13, -41.0, 6.69, 49.0, 211, 0.87, 18, -31.9, 7.69, 44.8, 0, 0.85, 15, -27.0, 8.58, 46.6, 196, 0.90, 17, -19.5, 9.80, 45.2, 20, 1.27, 18, -14.6, 10.69, 44.3, 180, 0.85, 12, -5.1, 12.66, 45.6, 93, 0.88, 17, 2.1, 14.17, 48.3, 94, 1.21, 13, 7.2, 15.12, 48.4, 187, 1.08, 18, 14.0, 16.24, 46.2, 127, 0.91, 13, 17.2, 16.77, 49.0, 36, 1.01, 18, 23.7, 17.71, 47.5, 334, 0.94, 15, 30.4, 18.40, 45.3, 298, 1.19, 18, 42.0, 18.92, 46.3, 179, 1.12, 18, 47.2, 18.89, 46.6, 270, 1.18, 17, 60.4, 18.87, 48.0, 310, 1.01, 17, 78.7, 18.74, 45.1, 60, 0.99, 6, 86.6, 19.03, 46.2, 128, 1.46, 18, 90.7, 19.27, 48.0, 67, 0.98, 18, -93.8, 0.90, 40.3, 207, 1.04, 18, -86.3, 1.15, 37.0, 159, 1.24, 18, -77.3, 2.01, 39.6, 181, 0.89, 13, -67.2, 3.05, 41.3, 19, 1.13, 17, -62.3, 3.62, 42.3, 115, 1.05, 18, -37.0, 6.60, 39.6, 24, 1.17, 18, -32.9, 7.24, 39.8, 142, 1.00, 12, -26.2, 8.31, 39.4, 232, 0.88, 11, -18.8, 9.54, 37.5, 47, 0.84, 18, -12.7, 10.96, 42.2, 69, 1.16, 18, -7.2, 11.82, 37.1, 224, 0.93, 17, 1.1, 13.61, 37.4, 183, 1.28, 17, 9.4, 15.37, 41.1, 167, 1.26, 17, 14.2, 16.20, 40.9, 314, 1.07, 18, 22.2, 17.35, 38.7, 270, 0.83, 13, 26.5, 17.91, 41.9, 185, 1.15, 17, 33.7, 18.19, 38.2, 206, 1.09, 17, 41.9, 18.14, 38.2, 318, 0.94, 12, 45.6, 18.18, 39.7, 192, 1.00, 17, 62.2, 18.02, 42.0, 66, 1.18, 17, 65.2, 17.50, 37.9, 188, 0.84, 12, 81.7, 17.65, 38.5, 306, 1.23, 17, 88.3, 18.17, 41.7, 225, 0.96, 17, 91.9, 17.55, 37.8, 119, 1.05, 18, -78.3, 1.30, 31.2, 111, 1.14, 17, -72.2, 1.97, 34.0, 134, 1.08, 13, -64.7, 2.42, 30.9, 220, 0.87, 12, -44.6, 5.11, 33.6, 184, 0.84, 17, -41.5, 5.38, 30.4, 327, 0.88, 17, -33.4, 6.86, 34.5, 66, 0.87, 17, -24.4, 8.30, 33.5, 21, 1.18, 12, -10.5, 10.97, 33.6, 242, 0.96, 17, -4.0, 12.34, 33.4, 56, 0.83, 18, -1.0, 12.95, 31.9, 79, 1.23, 13, 7.7, 14.84, 31.6, 218, 1.19, 17, 10.7, 15.44, 30.2, 144, 0.84, 17, 20.1, 17.04, 35.0, 202, 1.21, 18, 24.6, 17.49, 33.0, 42, 1.13, 13, 34.0, 18.01, 35.4, 165, 0.89, 17, 44.0, 17.50, 32.3, 303, 1.21, 17, 54.2, 17.40, 34.9, 40, 1.17, 18, 58.4, 16.96, 31.7, 233, 0.85, 12, 66.3, 16.80, 31.3, 130, 0.94, 11, 71.3, 16.72, 31.0, 149, 1.20, 11, -90.8, 0.30, 25.3, 59, 0.90, 18, -88.2, 0.47, 26.8, 30, 1.11, 17, -81.4, 0.94, 28.8, 185, 0.95, 17, -73.9, 1.36, 27.6, 1, 1.19, 18, -65.9, 2.03, 27.0, 82, 0.87, 17, -57.5, 2.84, 24.5, 122, 1.00, 17, -40.6, 5.38, 28.0, 352, 1.17, 15, -32.9, 6.41, 25.1, 269, 1.21, 13, -24.8, 7.76, 25.2, 254, 0.83, 18, -21.4, 8.33, 24.8, 189, 0.96, 18, -12.1, 10.30, 27.0, 159, 0.91, 18, -7.0, 11.29, 23.9, 108, 1.21, 18, -2.9, 12.40, 28.6, 275, 1.13, 17, 7.3, 14.57, 23.9, 30, 1.22, 13, 13.9, 16.01, 28.0, 18, 0.97, 18, 21.2, 17.02, 27.5, 295, 0.97, 18, 27.7, 17.34, 26.1, 48, 0.85, 15, 38.5, 17.14, 26.2, 355, 1.21, 13, 46.0, 16.97, 27.8, 207, 1.18, 12, 54.6, 16.64, 27.6, 193, 1.28, 18, 62.4, 16.13, 24.2, 242, 1.10, 17, 75.4, 16.49, 28.9, 0, 1.09, 12, 78.6, 16.16, 25.7, 356, 0.97, 18, 94.2, 16.41, 28.1, 143, 1.18, 17, -94.4, 0.06, 19.9, 357, 0.83, 17, -87.3, 0.34, 22.7, 281, 0.99, 17, -78.2, 0.72, 21.5, 332, 0.85, 18, -71.8, 1.00, 17.3, 1, 0.96, 17, -68.9, 1.41, 21.1, 260, 1.12, 13, -57.8, 2.61, 20.5, 148, 1.05, 18, -39.2, 5.04, 18.1, 351, 1.13, 12, -31.2, 6.47, 21.5, 61, 1.16, 17, -23.6, 7.82, 22.4, 20, 1.19, 17, -20.1, 8.41, 21.4, 227, 1.07, 18, -15.5, 9.26, 19.3, 194, 0.92, 17, -7.5, 10.90, 17.1, 153, 1.11, 12, 8.8, 14.74, 18.7, 109, 1.10, 17, 20.5, 16.67, 20.6, 284, 1.11, 17, 27.0, 16.76, 18.1, 334, 0.85, 17, 34.3, 16.63, 18.8, 106, 0.98, 18, 40.5, 16.50, 20.6, 284, 1.15, 12, 49.1, 16.06, 20.0, 106, 0.95, 17, 58.3, 15.68, 19.0, 257, 0.95, 18, 66.8, 15.54, 18.8, 80, 1.17, 18, 71.6, 15.65, 20.3, 274, 0.90, 18, 80.2, 15.64, 20.4, 112, 1.21, 18, 87.8, 15.76, 21.7, 168, 1.11, 12, -90.5, -0.00, 10.4, 183, 1.04, 17, -84.9, 0.15, 14.2, 78, 1.09, 17, -79.1, 0.37, 13.3, 78, 1.05, 18, -71.7, 0.87, 13.3, 152, 1.13, 18, -58.3, 2.22, 13.9, 186, 1.24, 18, -43.4, 3.99, 10.9, 71, 0.92, 17, -42.4, 4.38, 15.0, 150, 0.96, 17, -32.0, 5.80, 11.3, 77, 0.87, 13, -24.8, 7.22, 14.7, 211, 1.04, 18, -17.7, 8.55, 13.9, 104, 0.97, 17, -11.9, 9.77, 13.5, 81, 1.01, 13, -5.2, 11.29, 13.5, 60, 1.13, 18, 1.6, 12.87, 12.5, 45, 0.98, 17, 4.8, 13.58, 12.4, 170, 1.15, 17, 11.5, 15.00, 13.2, 284, 0.84, 18, 18.5, 15.86, 11.9, 237, 1.14, 17, 29.0, 16.02, 10.8, 204, 1.14, 11, 34.8, 16.12, 14.0, 108, 1.10, 18, 39.8, 15.86, 13.9, 224, 1.17, 17, 46.4, 15.71, 15.5, 168, 0.99, 18, 55.1, 15.02, 11.8, 147, 1.12, 17, 57.2, 15.26, 14.6, 175, 1.25, 11, 65.3, 15.14, 14.6, 319, 0.94, 17, 75.3, 15.02, 13.9, 43, 1.27, 18, 78.2, 15.11, 14.8, 8, 1.09, 17, 91.6, 14.85, 11.7, 176, 0.99, 15, -91.0, -0.02, 7.7, 71, 1.04, 17, -84.7, 0.08, 8.7, 35, 0.87, 15, -82.3, 0.15, 9.2, 260, 0.94, 17, -73.6, 0.45, 4.0, 150, 1.20, 18, -63.3, 1.25, 5.0, 188, 0.99, 11, -60.6, 1.61, 6.8, 176, 0.84, 12, -38.3, 4.62, 8.3, 146, 0.97, 17, -30.6, 5.77, 6.7, 166, 1.20, 18, -29.4, 5.99, 6.8, 63, 0.99, 18, -20.0, 7.72, 6.6, 329, 1.13, 17, -11.4, 9.58, 6.9, 32, 0.92, 17, -0.5, 12.15, 7.6, 259, 1.00, 18, 7.1, 13.92, 9.3, 26, 1.15, 18, 12.3, 14.78, 8.3, 24, 0.93, 13, 18.2, 15.25, 6.1, 25, 0.82, 18, 28.1, 15.20, 4.1, 13, 0.86, 15, 31.0, 15.52, 7.2, 150, 1.12, 13, 44.2, 14.59, 4.7, 126, 1.14, 18, 51.9, 14.87, 9.5, 143, 1.09, 17, 64.6, 14.04, 4.3, 9, 1.06, 17, 75.6, 14.51, 8.7, 267, 0.88, 17, 80.6, 14.61, 9.5, 354, 1.25, 18, 85.7, 14.41, 7.1, 101, 0.85, 15, -86.3, -0.02, -1.1, 113, 1.22, 17, -76.9, 0.16, -1.4, 355, 0.86, 17, -70.4, 0.49, -0.7, 179, 1.25, 18, -64.7, 0.98, 1.2, 133, 1.21, 17, -58.4, 1.47, -1.5, 146, 0.96, 17, -36.9, 4.41, 1.1, 36, 1.13, 17, -31.4, 5.07, -2.4, 32, 1.07, 17, -27.1, 6.05, 1.3, 294, 0.85, 18, -20.7, 7.16, -0.6, 79, 1.05, 12, -13.6, 8.85, 2.7, 234, 1.10, 18, -5.6, 10.51, -0.1, 169, 1.20, 17, 0.6, 11.79, -1.7, 54, 1.27, 18, 9.1, 13.55, 0.2, 243, 1.06, 18, 12.0, 14.01, 0.6, 206, 1.03, 18, 22.3, 14.88, 1.5, 39, 0.87, 12, 24.5, 14.22, -2.9, 129, 0.86, 11, 35.0, 13.91, -2.5, 256, 0.87, 17, 37.4, 14.04, -1.1, 355, 0.87, 18, 47.8, 13.53, -2.0, 326, 1.05, 18, 51.1, 13.77, 0.4, 58, 1.18, 17, 58.8, 13.68, 0.9, 122, 0.96, 12, 65.5, 13.37, -1.2, 70, 0.89, 18, 70.5, 13.61, 0.6, 302, 0.93, 18, 78.6, 13.35, -2.3, 306, 0.96, 13, 84.0, 13.50, -1.7, 68, 1.11, 18, -79.9, 0.01, -9.0, 77, 1.24, 18, -73.4, 0.18, -7.5, 311, 1.09, 18, -68.7, 0.49, -4.1, 309, 1.26, 17, -58.4, 1.34, -4.3, 235, 1.03, 11, -44.8, 2.85, -5.4, 344, 0.86, 13, -41.4, 3.33, -5.3, 52, 0.85, 13, -26.6, 5.73, -5.3, 137, 0.84, 18, -18.9, 6.96, -8.3, 71, 0.96, 17, -7.6, 9.71, -4.5, 284, 1.07, 17, 3.7, 11.71, -9.3, 313, 1.16, 18, 14.8, 13.68, -4.9, 181, 0.85, 17, 21.6, 13.77, -5.9, 315, 1.04, 17, 27.0, 13.35, -7.4, 170, 0.89, 17, 34.9, 12.99, -7.9, 153, 0.98, 17, 41.1, 12.65, -8.9, 41, 1.23, 17, 44.7, 12.96, -6.4, 108, 0.88, 11, 55.3, 12.36, -9.2, 226, 0.82, 15, 68.7, 12.74, -6.3, 44, 0.91, 17, 70.1, 13.06, -3.8, 226, 1.27, 12, 81.0, 13.19, -4.0, 299, 0.90, 18, 87.2, 12.80, -8.3, 254, 0.87, 12, 92.3, 12.86, -8.7, 105, 1.23, 12, -79.2, -0.01, -15.1, 168, 1.00, 18, -72.7, 0.14, -12.2, 140, 1.15, 12, -67.7, 0.39, -10.6, 203, 1.15, 17, -39.5, 3.28, -10.7, 202, 0.85, 13, -33.8, 3.96, -13.7, 182, 1.12, 18, -29.3, 4.52, -15.6, 292, 0.85, 18, -20.6, 6.39, -11.3, 311, 0.94, 18, -14.3, 7.27, -15.5, 27, 1.06, 17, -7.5, 9.15, -11.0, 219, 1.00, 18, -2.3, 9.94, -14.4, 182, 0.88, 17, 6.0, 11.53, -14.1, 83, 0.84, 17, 14.9, 12.21, -14.8, 102, 1.27, 17, 19.9, 12.26, -14.4, 119, 0.89, 12, 25.5, 12.83, -10.6, 209, 1.16, 18, 33.7, 12.14, -12.9, 25, 0.89, 18, 39.0, 11.58, -15.4, 124, 0.99, 17, 46.0, 12.31, -10.4, 99, 1.06, 12, 51.2, 11.48, -15.3, 319, 0.82, 17, 56.8, 11.45, -15.4, 31, 1.11, 18, 64.0, 11.91, -12.2, 341, 1.00, 18, 74.7, 12.20, -11.1, 311, 0.86, 18, 80.0, 12.06, -12.9, 181, 1.09, 12, -74.7, 0.01, -19.5, 128, 1.15, 18, -65.7, 0.25, -19.6, 198, 0.97, 12, -58.7, 0.72, -18.1, 158, 1.27, 17, -34.7, 3.50, -18.0, 98, 1.10, 12, -29.0, 4.12, -21.4, 300, 1.01, 13, -21.3, 5.54, -19.9, 168, 1.26, 11, -14.2, 6.93, -19.5, 330, 0.96, 18, 7.8, 11.11, -18.8, 56, 0.88, 18, 13.1, 11.67, -17.6, 161, 1.01, 17, 17.1, 10.82, -22.2, 182, 1.09, 12, 26.5, 10.69, -21.6, 204, 0.82, 18, 34.7, 11.21, -17.9, 20, 1.11, 13, 39.3, 10.67, -20.7, 38, 0.85, 15, 48.2, 10.36, -22.2, 205, 0.91, 12, 55.6, 10.95, -18.6, 249, 1.16, 17, 56.7, 10.30, -22.6, 250, 0.91, 17, 67.6, 10.91, -19.3, 288, 0.85, 18, 81.0, 10.91, -21.3, 100, 1.17, 17, 94.5, 11.32, -21.2, 181, 0.91, 18, -69.9, 0.02, -26.8, 213, 0.97, 18, -64.7, 0.17, -26.3, 217, 1.19, 18, -60.4, 0.30, -28.7, 84, 1.14, 11, -39.9, 2.16, -27.3, 273, 1.02, 18, -31.8, 3.25, -27.7, 38, 1.07, 12, -25.4, 4.39, -25.7, 277, 1.04, 18, -19.6, 5.28, -26.7, 204, 1.26, 17, -4.1, 8.39, -24.9, 32, 0.83, 18, 1.5, 9.22, -26.3, 85, 1.20, 11, 4.8, 9.79, -25.3, 209, 1.02, 18, 11.2, 10.19, -25.3, 87, 1.05, 17, 17.7, 9.86, -26.8, 118, 0.97, 17, 28.9, 9.58, -27.3, 231, 0.88, 18, 32.6, 9.77, -26.0, 79, 1.23, 12, 39.2, 9.68, -26.2, 155, 1.17, 17, 43.9, 10.01, -24.3, 290, 1.27, 17, 50.4, 9.41, -27.6, 54, 1.05, 13, 60.6, 10.04, -24.2, 102, 0.86, 11, 63.8, 9.79, -25.8, 215, 0.91, 18, 70.0, 10.05, -24.9, 122, 0.87, 17, 80.6, 9.72, -28.6, 190, 0.98, 18, 85.7, 9.88, -28.7, 144, 0.98, 18, 94.0, 10.20, -28.5, 348, 1.00, 17, -71.4, -0.02, -32.5, 86, 0.98, 17, -67.7, -0.00, -34.8, 156, 1.08, 17, -53.4, 0.47, -35.8, 246, 1.23, 12, -33.4, 2.46, -35.9, 204, 1.02, 18, -17.7, 5.14, -32.0, 147, 0.83, 18, -6.4, 7.08, -32.9, 306, 0.89, 13, 2.0, 8.03, -34.4, 223, 0.94, 17, 6.5, 8.91, -31.2, 281, 1.19, 17, 15.2, 8.03, -35.8, 172, 1.22, 13, 19.4, 8.65, -32.6, 231, 0.83, 17, 29.2, 8.02, -35.5, 299, 1.27, 11, 33.3, 8.50, -32.9, 82, 1.26, 18, 45.1, 8.81, -31.0, 61, 0.94, 18, 52.1, 8.56, -32.3, 187, 0.99, 17, -63.3, 0.02, -39.8, 267, 1.21, 17, -50.6, 0.47, -41.9, 221, 0.98, 18, -13.5, 5.06, -41.3, 243, 1.03, 11, -4.4, 6.81, -38.1, 121, 1.15, 18, -1.8, 6.44, -42.5, 221, 1.04, 13, 5.0, 6.81, -41.7, 263, 1.15, 18, 10.5, 7.66, -37.7, 75, 1.19, 15, 22.5, 7.13, -40.2, 181, 0.92, 12, 26.2, 6.85, -41.7, 106, 0.83, 18, 35.5, 7.09, -40.4, 106, 1.07, 17, 39.3, 7.26, -39.4, 222, 1.04, 17, 45.8, 7.71, -36.9, 308, 1.20, 17, 73.6, 7.01, -42.1, 21, 1.16, 17, 76.8, 7.51, -40.0, 359, 1.20, 17, -59.9, 0.04, -45.5, 23, 1.00, 18, -52.4, 0.30, -44.7, 210, 1.08, 17, -7.4, 4.95, -49.2, 291, 1.12, 18, -1.9, 6.13, -44.3, 142, 1.26, 12, 9.3, 6.41, -43.9, 232, 1.16, 17, 21.4, 5.46, -48.9, 31, 1.14, 18, 26.0, 6.16, -45.2, 109, 1.02, 18, 35.2, 6.25, -44.8, 276, 1.06, 17, 38.8, 6.39, -44.0, 206, 1.26, 17, 64.7, 5.87, -46.9, 345, 1.17, 18, 74.7, 6.30, -46.1, 325, 1.19, 18, 81.6, 6.74, -45.4, 325, 1.05, 13, 85.1, 7.25, -43.6, 289, 1.04, 11, 93.5, 6.78, -48.2, 278, 1.03, 17, -60.9, -0.03, -54.5, 223, 1.21, 18, -52.5, 0.10, -53.9, 13, 1.08, 18, -48.5, 0.32, -51.0, 243, 1.10, 17, -10.6, 4.18, -52.6, 252, 1.20, 17, -8.1, 4.05, -54.7, 307, 1.15, 18, -0.1, 4.33, -54.5, 40, 1.06, 18, 8.1, 4.36, -54.7, 149, 1.10, 13, 19.9, 4.34, -55.0, 233, 1.27, 17, 25.5, 4.62, -53.5, 111, 1.08, 13, 43.9, 4.32, -55.2, 309, 1.10, 17, 50.9, 4.52, -54.0, 261, 0.90, 17, 67.0, 5.16, -51.0, 295, 0.85, 13, 71.9, 4.65, -54.5, 357, 0.83, 18, 81.7, 5.58, -51.8, 96, 1.18, 18, 87.9, 5.70, -53.1, 118, 1.22, 17, 94.2, 6.41, -50.3, 269, 0.97, 18, -7.7, 3.52, -58.3, 276, 0.95, 11, -0.3, 3.00, -62.5, 176, 1.23, 12, 6.6, 3.60, -59.0, 142, 0.83, 13, 47.1, 3.76, -58.4, 150, 0.95, 13, 52.1, 3.66, -58.9, 219, 0.83, 18, 57.6, 3.53, -59.7, 116, 1.06, 18, 68.3, 3.80, -58.8, 245, 1.08, 17, 81.7, 3.95, -61.7, 313, 0.97, 17, 86.5, 4.21, -61.7, 126, 0.84, 15, 26.4, 2.20, -68.2, 114, 1.05, 17, 35.3, 2.12, -68.8, 40, 1.05, 11, 40.9, 2.51, -66.1, 127, 0.93, 11, 45.1, 2.84, -64.0, 202, 1.26, 13, 54.2, 2.48, -66.3, 118, 0.91, 17, 57.2, 2.58, -65.6, 221, 0.98, 13, 66.8, 2.86, -64.5, 141, 0.88, 17, 73.8, 3.09, -64.6, 254, 0.97, 18, -52.4, -0.03, -71.8, 63, 0.98, 17, 3.8, 1.40, -74.1, 52, 1.02, 18, 29.3, 1.81, -71.0, 153, 0.96, 12, 32.1, 1.53, -73.3, 12, 0.87, 18, 38.5, 1.63, -72.5, 328, 1.03, 13, 43.9, 1.51, -73.4, 312, 1.26, 17, 53.9, 1.56, -73.0, 182, 1.26, 17, 59.7, 1.40, -74.5, 1, 1.17, 18, 67.5, 1.45, -75.2, 174, 1.00, 18, 70.0, 2.02, -71.2, 279, 0.87, 17, 77.1, 2.06, -73.7, 259, 0.94, 17, 86.5, 2.44, -74.3, 348, 1.06, 11, 93.6, 2.42, -74.9, 9, 0.91, 17, -45.8, -0.01, -81.0, 1, 1.10, 11, -19.3, 0.57, -80.1, 110, 0.89, 17, -11.5, 0.66, -81.0, 64, 1.10, 13, -5.7, 0.72, -80.6, 229, 0.84, 11, -1.3, 0.93, -78.4, 68, 0.85, 18, 8.4, 0.59, -82.3, 21, 1.10, 18, 12.5, 0.71, -81.0, 157, 0.97, 17, 17.9, 0.60, -82.3, 121, 1.10, 17, 28.6, 1.14, -76.6, 186, 0.86, 17, 32.6, 1.03, -77.7, 155, 1.23, 11, 40.8, 1.08, -77.2, 326, 0.93, 17, 55.7, 0.77, -80.4, 161, 0.82, 18, 63.8, 0.71, -81.9, 105, 1.27, 18, 73.3, 1.18, -79.9, 316, 1.18, 17, 80.1, 1.51, -80.1, 140, 0.87, 17, 88.6, 1.95, -78.4, 238, 0.88, 18, 94.2, 1.59, -81.4, 96, 1.08, 17, -41.8, -0.01, -84.6, 172, 0.98, 17, -27.9, 0.03, -88.6, 353, 0.91, 13, -8.4, 0.45, -84.1, 122, 1.27, 18, 0.3, 0.44, -84.3, 31, 1.21, 17, 9.2, 0.21, -88.2, 227, 1.16, 17, 12.6, 0.49, -83.6, 243, 1.01, 11, 19.2, 0.36, -85.6, 340, 1.15, 18, 26.0, 0.25, -87.6, 262, 1.13, 12, 31.7, 0.50, -83.7, 219, 1.05, 11, 37.2, 0.26, -87.4, 359, 0.93, 17, 47.6, 0.38, -85.4, 163, 0.98, 17, 50.8, 0.28, -87.1, 341, 0.82, 18, 71.2, 0.41, -88.7, 241, 1.06, 17, 79.7, 0.73, -88.1, 119, 0.96, 18, 88.6, 1.31, -83.8, 125, 1.21, 12, -12.9, 0.10, -90.9, 338, 0.97, 18, -6.3, 0.03, -93.6, 34, 1.22, 12, -1.5, 0.04, -93.3, 94, 0.95, 13, 6.5, 0.05, -92.8, 244, 1.16, 18, 17.8, 0.02, -94.5, 289, 0.85, 18, 27.9, 0.03, -93.9, 286, 0.99, 17, 32.6, 0.02, -94.5, 212, 0.85, 18, 40.3, 0.02, -94.5, 189, 1.06, 17, 47.2, 0.03, -94.0, 281, 0.98, 13, 52.3, 0.04, -93.2, 296, 1.25, 17, 60.9, 0.03, -94.4, 15, 1.10, 17, 68.4, 0.23, -90.7, 241, 0.87, 18, 71.5, 0.25, -92.1, 29, 1.18, 11, 76.8, 0.42, -91.5, 158, 0.82, 18, 86.7, 0.70, -89.9, 299, 1.19, 18, 93.2, 0.43, -93.4, 186, 1.00, 6, -54.2, 9.03, 92.3, 48, 0.90, 19, 93.7, 23.76, 92.8, 175, 1.49, 2, -13.8, 12.79, 80.3, 309, 1.36, 2, -6.4, 13.68, 76.6, 198, 0.88, 0, 17.8, 17.71, 78.9, 121, 1.39, 19, 29.0, 19.41, 75.3, 156, 0.86, 20, 33.5, 20.77, 79.0, 313, 0.92, 0, 8.0, 15.63, 70.2, 286, 1.20, 8, 25.0, 18.41, 67.9, 265, 1.47, 6, 33.0, 19.89, 70.0, 335, 1.06, 9, -40.5, 7.83, 62.1, 294, 1.15, 9, -27.9, 9.26, 60.6, 251, 0.98, 9, 17.1, 16.99, 62.8, 270, 1.04, 9, -78.5, 3.63, 58.6, 74, 0.81, 20, -65.0, 4.97, 58.3, 279, 1.19, 2, -26.8, 9.03, 53.9, 74, 1.30, 21, 18.7, 17.10, 55.0, 239, 1.45, 8, 57.0, 19.86, 53.5, 293, 1.31, 21, 14.0, 16.28, 49.7, 198, 0.81, 8, 67.8, 19.34, 49.8, 344, 1.40, 0, -84.6, 1.77, 43.7, 110, 1.17, 9, -43.2, 5.56, 37.6, 166, 1.35, 21, -34.9, 6.96, 40.2, 226, 1.18, 20, -12.5, 10.80, 38.4, 146, 1.13, 8, 40.6, 18.43, 41.0, 117, 1.35, 2, -21.7, 8.59, 30.2, 262, 0.97, 0, 22.7, 17.25, 30.2, 342, 1.01, 2, 64.5, 17.28, 35.8, 233, 1.08, 2, -93.8, 0.19, 25.0, 195, 0.82, 0, -23.7, 8.05, 26.9, 257, 0.83, 19, 71.8, 16.21, 25.9, 56, 1.23, 20, -89.5, 0.19, 20.8, 119, 0.98, 9, -86.3, 0.21, 18.2, 0, 0.90, 6, -9.9, 10.33, 16.4, 308, 1.22, 2, -23.2, 7.46, 13.2, 106, 0.95, 21, -8.0, 10.53, 10.8, 21, 1.23, 2, -6.4, 10.78, 8.0, 74, 0.98, 8, 23.7, 15.86, 9.2, 84, 1.46, 2, -60.5, 1.42, 2.6, 82, 1.37, 2, -42.9, 3.84, 6.7, 244, 0.89, 21, -17.1, 8.09, 2.6, 245, 0.97, 2, -2.3, 11.40, 1.9, 215, 1.45, 20, 2.4, 12.58, 3.9, 157, 1.14, 21, 21.0, 15.49, 6.7, 198, 1.43, 19, 23.3, 15.43, 5.7, 152, 1.24, 19, 78.3, 14.24, 5.9, 320, 0.88, 2, -57.0, 1.38, -6.4, 91, 1.11, 19, 18.4, 13.76, -5.8, 258, 0.87, 20, 56.6, 13.09, -3.9, 341, 1.34, 8, -76.3, 0.04, -12.4, 139, 1.01, 19, -67.0, 0.37, -12.4, 353, 1.41, 8, -34.7, 4.04, -10.3, 139, 0.98, 21, -23.8, 5.78, -11.4, 247, 1.32, 9, -13.3, 8.05, -9.3, 257, 0.90, 2, 1.2, 11.19, -9.4, 47, 0.93, 20, 35.8, 12.33, -11.5, 110, 1.23, 0, 92.2, 12.38, -12.7, 199, 1.20, 19, -57.6, 0.75, -19.8, 267, 1.31, 2, -25.3, 5.22, -15.3, 209, 1.17, 19, 76.7, 9.74, -27.7, 311, 1.28, 2, 93.2, 10.50, -26.5, 160, 0.98, 21, 52.5, 8.99, -30.0, 201, 1.29, 2, -62.2, 0.03, -41.5, 195, 1.24, 20, -14.0, 5.21, -38.5, 1, 0.98, 0, -3.3, 6.62, -40.5, 351, 1.36, 19, 89.7, 7.82, -41.7, 253, 0.99, 2, 80.4, 6.30, -47.4, 257, 1.48, 2, 82.7, 6.40, -47.5, 306, 1.41, 2, -54.8, 0.04, -54.0, 5, 0.80, 6, -47.8, 0.24, -56.1, 84, 1.25, 19, 1.7, 4.01, -56.5, 8, 1.37, 20, 11.0, 4.66, -53.1, 357, 0.93, 0, 57.3, 3.90, -57.5, 55, 1.21, 0, 74.9, 4.43, -56.5, 211, 1.05, 9, 85.1, 5.42, -53.9, 330, 1.48, 19, 90.3, 5.19, -56.7, 51, 1.46, 21, 49.7, 2.67, -65.1, 119, 1.25, 2, 94.5, 3.73, -65.9, 113, 1.17, 2, 19.9, 1.61, -72.6, 20, 1.14, 8, 35.3, 1.85, -70.8, 349, 1.45, 0, 83.3, 2.71, -71.3, 339, 1.34, 9, 26.7, 1.39, -74.4, 263, 0.92, 2, 35.3, 0.85, -79.5, 17, 0.95, 21, 9.3, 0.46, -84.1, 304, 1.10, 20, 48.6, 0.54, -83.1, 211, 1.06, 2, 56.3, 0.48, -84.0, 54, 1.03, 21, -17.1, 0.04, -92.5, 13, 1.15, 2, 3.8, 0.04, -93.2, 87, 1.34, 2, 15.6, 0.07, -91.8, 156, 0.83, 0, 58.6, 0.04, -93.4, 103, 1.14, 2, 84.8, 0.58, -91.1, 259, 0.89, 4, -91.9, -0.04, -3.6, 247, 1.20, 3, -86.0, -0.03, -8.5, 290, 1.32, 4, -80.5, -0.03, -20.1, 250, 0.94, 1, -82.3, -0.04, -22.8, 16, 0.90, 6, -77.9, -0.04, -27.8, 278, 1.16, 3, -78.4, -0.04, -30.1, 258, 1.02, 1, -67.9, -0.04, -48.5, 164, 1.29)
+kinds = PackedStringArray("plants/bracken_a", "plants/cattails_a", "plants/fern_b", "plants/marsh_reeds", "rocks/glacial_a", "rocks/glacial_b", "rocks/mossy_rock_a", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "trees/pine_tall_a", "trees/pine_tall_b", "trees/snag_a", "trees/snag_b", "trees/spruce_a", "trees/spruce_b", "trees/spruce_c", "trees/spruce_tall_a", "trees/spruce_tall_b", "wood/log_mossy_a", "wood/log_mossy_b", "wood/stump_mossy")
+things = PackedFloat32Array(17, -94.5, 6.03, 93.3, 235, 1.01, 17, -86.7, 6.64, 93.5, 241, 1.17, 17, -78.5, 7.29, 94.5, 89, 0.89, 16, -71.8, 7.38, 90.1, 181, 1.22, 16, -68.5, 7.95, 93.3, 170, 1.07, 16, -55.2, 9.09, 94.2, 145, 1.16, 17, -48.8, 9.54, 94.5, 48, 1.18, 16, -38.7, 10.20, 94.5, 156, 1.06, 17, -35.0, 10.34, 90.3, 106, 0.94, 17, -14.7, 14.07, 91.0, 156, 1.15, 17, -8.4, 16.25, 94.5, 238, 0.99, 17, 2.4, 18.40, 92.3, 328, 1.20, 6, 7.6, 19.68, 93.7, 198, 1.52, 4, 14.0, 20.42, 93.3, 301, 1.28, 12, 21.0, 21.75, 94.5, 245, 1.09, 9, 25.2, 21.36, 90.8, 101, 1.09, 14, 45.2, 27.04, 94.5, 218, 0.88, 10, 55.6, 28.93, 91.8, 256, 0.84, 9, 60.4, 29.23, 91.7, 183, 1.17, 15, 73.6, 27.11, 92.9, 99, 1.01, 5, 78.4, 25.90, 92.7, 76, 1.41, 12, 88.7, 24.12, 93.4, 251, 0.91, 17, -93.5, 5.74, 89.0, 209, 1.25, 17, -88.2, 5.68, 85.5, 18, 0.84, 16, -77.2, 6.46, 85.5, 161, 1.19, 17, -70.4, 7.10, 85.8, 1, 1.17, 10, -67.6, 7.38, 86.0, 190, 1.22, 17, -44.4, 9.34, 86.1, 314, 1.13, 16, -32.2, 10.47, 87.2, 169, 1.15, 17, -17.0, 12.72, 84.7, 72, 1.27, 14, -4.5, 15.94, 88.1, 265, 1.06, 15, -0.1, 15.81, 83.9, 357, 1.11, 16, 7.0, 18.24, 88.9, 27, 1.17, 17, 18.4, 18.90, 85.7, 58, 0.93, 16, 34.8, 22.91, 88.5, 288, 1.11, 13, 41.2, 24.66, 87.7, 287, 1.06, 15, 46.9, 26.14, 85.3, 228, 1.01, 17, 54.0, 27.81, 83.6, 165, 0.94, 16, 64.6, 28.77, 84.0, 31, 1.04, 16, 73.5, 27.53, 84.8, 341, 0.85, 10, 79.4, 25.91, 88.3, 256, 1.11, 16, 86.0, 24.43, 88.7, 212, 1.13, 17, 94.2, 23.42, 86.6, 89, 0.83, 17, -94.5, 4.88, 82.0, 102, 1.08, 10, -85.0, 4.96, 77.5, 64, 1.18, 16, -71.5, 6.47, 80.2, 66, 1.23, 16, -48.8, 8.58, 80.0, 219, 0.96, 17, -41.2, 9.10, 78.7, 273, 1.11, 16, -32.4, 10.00, 79.8, 342, 0.84, 16, -24.7, 11.06, 81.1, 48, 0.90, 17, -22.5, 11.08, 76.9, 43, 0.92, 17, -5.0, 14.08, 78.2, 248, 1.04, 17, 10.6, 16.54, 78.4, 219, 1.25, 17, 28.1, 19.87, 81.7, 35, 0.98, 11, 30.3, 20.23, 80.8, 28, 0.94, 13, 44.3, 24.26, 80.0, 182, 1.16, 14, 55.6, 26.84, 77.4, 115, 1.25, 17, 59.9, 27.42, 77.2, 55, 1.04, 5, 66.8, 27.64, 77.2, 117, 1.14, 9, 81.2, 25.46, 78.8, 111, 0.94, 16, 85.3, 24.44, 77.4, 158, 0.85, 16, 90.7, 23.38, 77.3, 328, 0.96, 16, -91.5, 3.93, 72.8, 114, 1.07, 11, -84.4, 4.77, 75.4, 48, 0.97, 17, -72.6, 5.38, 70.1, 242, 1.17, 17, -38.0, 8.88, 72.0, 8, 1.07, 17, -32.0, 9.52, 72.2, 112, 0.99, 16, -26.7, 10.25, 73.4, 201, 1.10, 10, -21.5, 10.82, 70.6, 76, 0.84, 17, -14.6, 12.04, 72.5, 259, 1.17, 12, -7.9, 13.04, 70.1, 14, 0.98, 16, 2.6, 14.79, 71.3, 287, 0.86, 16, 5.4, 15.38, 74.4, 213, 0.90, 16, 17.2, 17.14, 70.0, 286, 1.23, 16, 25.8, 18.66, 71.5, 293, 0.95, 17, 30.9, 19.75, 74.7, 284, 1.08, 16, 37.1, 21.24, 75.2, 83, 1.04, 15, 59.6, 25.40, 70.6, 90, 1.27, 10, 68.1, 26.54, 72.9, 30, 0.87, 15, 81.4, 24.96, 73.2, 183, 0.91, 15, 85.5, 24.14, 73.4, 307, 0.83, 12, -93.1, 2.97, 65.2, 312, 1.26, 16, -87.3, 3.74, 68.1, 257, 0.90, 17, -78.2, 4.33, 65.3, 338, 1.15, 16, -72.6, 4.85, 64.8, 332, 0.94, 17, -67.5, 5.77, 68.7, 193, 0.90, 16, -51.5, 7.09, 65.7, 71, 1.13, 17, -39.0, 8.26, 65.4, 153, 1.25, 17, -30.6, 9.20, 65.3, 102, 1.03, 16, -28.4, 9.60, 67.0, 307, 1.27, 17, -17.2, 11.21, 64.7, 224, 1.24, 17, -13.3, 11.96, 66.4, 151, 1.23, 16, 2.3, 14.66, 68.7, 314, 0.92, 12, 4.5, 14.94, 64.9, 39, 1.14, 17, 11.9, 16.17, 65.8, 295, 0.88, 17, 21.7, 17.81, 65.8, 266, 1.17, 10, 31.0, 19.37, 66.5, 117, 0.96, 16, 42.0, 21.52, 68.4, 110, 0.89, 4, 79.7, 23.67, 64.7, 334, 1.02, 17, -94.5, 2.19, 58.1, 243, 0.92, 16, -83.4, 3.06, 57.4, 79, 0.85, 17, -75.2, 4.15, 60.5, 340, 0.92, 17, -63.7, 5.48, 61.9, 164, 1.14, 17, -44.2, 7.03, 57.4, 350, 1.14, 16, -39.3, 7.57, 57.4, 336, 0.91, 17, -35.8, 8.05, 58.2, 71, 1.09, 16, -25.8, 9.34, 56.7, 122, 1.13, 16, -18.9, 10.74, 61.1, 47, 0.93, 17, -6.7, 12.85, 58.5, 356, 0.98, 11, 1.2, 14.24, 57.2, 140, 1.03, 12, 8.3, 15.45, 56.8, 71, 0.83, 12, 14.7, 16.49, 56.9, 119, 1.23, 11, 24.6, 18.11, 58.7, 14, 1.21, 16, 35.8, 19.83, 61.5, 23, 1.15, 16, 41.5, 20.33, 59.9, 87, 1.19, 16, 48.9, 20.93, 59.9, 277, 1.05, 11, 54.8, 21.64, 61.0, 198, 1.13, 10, 70.1, 22.09, 59.3, 145, 1.11, 17, 81.3, 22.99, 62.4, 226, 1.00, 4, 90.1, 21.72, 60.6, 157, 1.31, 14, -90.8, 2.11, 53.8, 108, 0.85, 16, -83.3, 2.71, 53.6, 203, 0.87, 11, -77.7, 3.23, 53.6, 163, 1.07, 16, -73.0, 3.69, 53.7, 145, 1.27, 11, -65.1, 4.33, 52.2, 6, 0.94, 17, -44.9, 6.53, 52.8, 75, 1.20, 11, -40.6, 6.85, 50.3, 167, 1.26, 12, -23.6, 9.45, 52.2, 228, 0.92, 16, -19.0, 10.24, 51.9, 167, 0.89, 17, -15.0, 11.04, 53.1, 101, 1.00, 11, -4.6, 12.99, 51.3, 124, 0.85, 16, -1.8, 13.52, 51.5, 171, 1.03, 17, 7.9, 15.36, 55.8, 302, 1.09, 12, 14.1, 16.34, 52.6, 254, 0.99, 17, 22.5, 17.69, 54.1, 75, 0.87, 17, 23.6, 17.82, 53.0, 144, 0.85, 17, 38.3, 19.51, 53.9, 51, 0.96, 17, 47.0, 19.62, 52.4, 198, 1.23, 17, 51.0, 20.14, 55.4, 117, 1.15, 17, 57.5, 19.24, 50.2, 29, 1.21, 10, 75.1, 19.74, 50.2, 351, 0.89, 13, 77.2, 20.46, 52.8, 232, 0.89, 11, -94.5, 1.47, 49.3, 262, 1.07, 10, -84.8, 2.07, 47.6, 246, 1.09, 11, -81.4, 2.17, 45.4, 84, 1.09, 16, -67.1, 3.51, 45.9, 40, 0.88, 16, -60.3, 4.16, 45.7, 80, 1.16, 12, -41.0, 6.69, 49.0, 211, 0.87, 17, -31.9, 7.69, 44.8, 0, 0.85, 14, -27.0, 8.58, 46.6, 196, 0.90, 16, -19.5, 9.80, 45.2, 20, 1.27, 17, -14.6, 10.69, 44.3, 180, 0.85, 11, -5.1, 12.66, 45.6, 93, 0.88, 16, 2.1, 14.17, 48.3, 94, 1.21, 12, 7.2, 15.12, 48.4, 187, 1.08, 17, 14.0, 16.24, 46.2, 127, 0.91, 12, 17.2, 16.77, 49.0, 36, 1.01, 17, 23.7, 17.71, 47.5, 334, 0.94, 14, 30.4, 18.40, 45.3, 298, 1.19, 17, 42.0, 18.92, 46.3, 179, 1.12, 17, 47.2, 18.89, 46.6, 270, 1.18, 16, 60.4, 18.87, 48.0, 310, 1.01, 16, 78.7, 18.74, 45.1, 60, 0.99, 5, 86.6, 19.03, 46.2, 128, 1.46, 17, 90.7, 19.27, 48.0, 67, 0.98, 17, -93.8, 0.90, 40.3, 207, 1.04, 17, -86.3, 1.15, 37.0, 159, 1.24, 17, -77.3, 2.01, 39.6, 181, 0.89, 12, -67.2, 3.05, 41.3, 19, 1.13, 16, -62.3, 3.62, 42.3, 115, 1.05, 17, -37.0, 6.60, 39.6, 24, 1.17, 17, -32.9, 7.24, 39.8, 142, 1.00, 11, -26.2, 8.31, 39.4, 232, 0.88, 10, -18.8, 9.54, 37.5, 47, 0.84, 17, -12.7, 10.96, 42.2, 69, 1.16, 17, -7.2, 11.82, 37.1, 224, 0.93, 16, 1.1, 13.61, 37.4, 183, 1.28, 16, 9.4, 15.37, 41.1, 167, 1.26, 16, 14.2, 16.20, 40.9, 314, 1.07, 17, 22.2, 17.35, 38.7, 270, 0.83, 12, 26.5, 17.91, 41.9, 185, 1.15, 16, 33.7, 18.19, 38.2, 206, 1.09, 16, 41.9, 18.14, 38.2, 318, 0.94, 11, 45.6, 18.18, 39.7, 192, 1.00, 16, 62.2, 18.02, 42.0, 66, 1.18, 16, 65.2, 17.50, 37.9, 188, 0.84, 11, 81.7, 17.65, 38.5, 306, 1.23, 16, 88.3, 18.17, 41.7, 225, 0.96, 16, 91.9, 17.55, 37.8, 119, 1.05, 17, -78.3, 1.30, 31.2, 111, 1.14, 16, -72.2, 1.97, 34.0, 134, 1.08, 12, -64.7, 2.42, 30.9, 220, 0.87, 11, -44.6, 5.11, 33.6, 184, 0.84, 16, -41.5, 5.38, 30.4, 327, 0.88, 16, -33.4, 6.86, 34.5, 66, 0.87, 16, -24.4, 8.30, 33.5, 21, 1.18, 11, -10.5, 10.97, 33.6, 242, 0.96, 16, -4.0, 12.34, 33.4, 56, 0.83, 17, -1.0, 12.95, 31.9, 79, 1.23, 12, 7.7, 14.84, 31.6, 218, 1.19, 16, 10.7, 15.44, 30.2, 144, 0.84, 16, 20.1, 17.04, 35.0, 202, 1.21, 17, 24.6, 17.49, 33.0, 42, 1.13, 12, 34.0, 18.01, 35.4, 165, 0.89, 16, 44.0, 17.50, 32.3, 303, 1.21, 16, 54.2, 17.40, 34.9, 40, 1.17, 17, 58.4, 16.96, 31.7, 233, 0.85, 11, 66.3, 16.80, 31.3, 130, 0.94, 10, 71.3, 16.72, 31.0, 149, 1.20, 10, -90.8, 0.30, 25.3, 59, 0.90, 17, -88.2, 0.47, 26.8, 30, 1.11, 16, -81.4, 0.94, 28.8, 185, 0.95, 16, -73.9, 1.36, 27.6, 1, 1.19, 17, -65.9, 2.03, 27.0, 82, 0.87, 16, -57.5, 2.84, 24.5, 122, 1.00, 16, -40.6, 5.38, 28.0, 352, 1.17, 14, -32.9, 6.41, 25.1, 269, 1.21, 12, -24.8, 7.76, 25.2, 254, 0.83, 17, -21.4, 8.33, 24.8, 189, 0.96, 17, -12.1, 10.30, 27.0, 159, 0.91, 17, -7.0, 11.29, 23.9, 108, 1.21, 17, -2.9, 12.40, 28.6, 275, 1.13, 16, 7.3, 14.57, 23.9, 30, 1.22, 12, 13.9, 16.01, 28.0, 18, 0.97, 17, 21.2, 17.02, 27.5, 295, 0.97, 17, 27.7, 17.34, 26.1, 48, 0.85, 14, 38.5, 17.14, 26.2, 355, 1.21, 12, 46.0, 16.97, 27.8, 207, 1.18, 11, 54.6, 16.64, 27.6, 193, 1.28, 17, 62.4, 16.13, 24.2, 242, 1.10, 16, 75.4, 16.49, 28.9, 0, 1.09, 11, 78.6, 16.16, 25.7, 356, 0.97, 17, 94.2, 16.41, 28.1, 143, 1.18, 16, -94.4, 0.06, 19.9, 357, 0.83, 16, -87.3, 0.34, 22.7, 281, 0.99, 16, -78.2, 0.72, 21.5, 332, 0.85, 17, -71.8, 1.00, 17.3, 1, 0.96, 16, -68.9, 1.41, 21.1, 260, 1.12, 12, -57.8, 2.61, 20.5, 148, 1.05, 17, -39.2, 5.04, 18.1, 351, 1.13, 11, -31.2, 6.47, 21.5, 61, 1.16, 16, -23.6, 7.82, 22.4, 20, 1.19, 16, -20.1, 8.41, 21.4, 227, 1.07, 17, -15.5, 9.26, 19.3, 194, 0.92, 16, -7.5, 10.90, 17.1, 153, 1.11, 11, 8.8, 14.74, 18.7, 109, 1.10, 16, 20.5, 16.67, 20.6, 284, 1.11, 16, 27.0, 16.76, 18.1, 334, 0.85, 16, 34.3, 16.63, 18.8, 106, 0.98, 17, 40.5, 16.50, 20.6, 284, 1.15, 11, 49.1, 16.06, 20.0, 106, 0.95, 16, 58.3, 15.68, 19.0, 257, 0.95, 17, 66.8, 15.54, 18.8, 80, 1.17, 17, 71.6, 15.65, 20.3, 274, 0.90, 17, 80.2, 15.64, 20.4, 112, 1.21, 17, 87.8, 15.76, 21.7, 168, 1.11, 11, -90.5, -0.00, 10.4, 183, 1.04, 16, -84.9, 0.15, 14.2, 78, 1.09, 16, -79.1, 0.37, 13.3, 78, 1.05, 17, -71.7, 0.87, 13.3, 152, 1.13, 17, -58.3, 2.22, 13.9, 186, 1.24, 17, -43.4, 3.99, 10.9, 71, 0.92, 16, -42.4, 4.38, 15.0, 150, 0.96, 16, -32.0, 5.80, 11.3, 77, 0.87, 12, -24.8, 7.22, 14.7, 211, 1.04, 17, -17.7, 8.55, 13.9, 104, 0.97, 16, -11.9, 9.77, 13.5, 81, 1.01, 12, -5.2, 11.29, 13.5, 60, 1.13, 17, 1.6, 12.87, 12.5, 45, 0.98, 16, 4.8, 13.58, 12.4, 170, 1.15, 16, 11.5, 15.00, 13.2, 284, 0.84, 17, 18.5, 15.86, 11.9, 237, 1.14, 16, 29.0, 16.02, 10.8, 204, 1.14, 10, 34.8, 16.12, 14.0, 108, 1.10, 17, 39.8, 15.86, 13.9, 224, 1.17, 16, 46.4, 15.71, 15.5, 168, 0.99, 17, 55.1, 15.02, 11.8, 147, 1.12, 16, 57.2, 15.26, 14.6, 175, 1.25, 10, 65.3, 15.14, 14.6, 319, 0.94, 16, 75.3, 15.02, 13.9, 43, 1.27, 17, 78.2, 15.11, 14.8, 8, 1.09, 16, 91.6, 14.85, 11.7, 176, 0.99, 14, -91.0, -0.02, 7.7, 71, 1.04, 16, -84.7, 0.08, 8.7, 35, 0.87, 14, -82.3, 0.15, 9.2, 260, 0.94, 16, -73.6, 0.45, 4.0, 150, 1.20, 17, -63.3, 1.25, 5.0, 188, 0.99, 10, -60.6, 1.61, 6.8, 176, 0.84, 11, -38.3, 4.62, 8.3, 146, 0.97, 16, -30.6, 5.77, 6.7, 166, 1.20, 17, -29.4, 5.99, 6.8, 63, 0.99, 17, -20.0, 7.72, 6.6, 329, 1.13, 16, -11.4, 9.58, 6.9, 32, 0.92, 16, -0.5, 12.15, 7.6, 259, 1.00, 17, 7.1, 13.92, 9.3, 26, 1.15, 17, 12.3, 14.78, 8.3, 24, 0.93, 12, 18.2, 15.25, 6.1, 25, 0.82, 17, 28.1, 15.20, 4.1, 13, 0.86, 14, 31.0, 15.52, 7.2, 150, 1.12, 12, 44.2, 14.59, 4.7, 126, 1.14, 17, 51.9, 14.87, 9.5, 143, 1.09, 16, 64.6, 14.04, 4.3, 9, 1.06, 16, 75.6, 14.51, 8.7, 267, 0.88, 16, 80.6, 14.61, 9.5, 354, 1.25, 17, 85.7, 14.41, 7.1, 101, 0.85, 14, -86.3, -0.02, -1.1, 113, 1.22, 16, -76.9, 0.16, -1.4, 355, 0.86, 16, -70.4, 0.49, -0.7, 179, 1.25, 17, -64.7, 0.98, 1.2, 133, 1.21, 16, -58.4, 1.47, -1.5, 146, 0.96, 16, -36.9, 4.41, 1.1, 36, 1.13, 16, -31.4, 5.07, -2.4, 32, 1.07, 16, -27.1, 6.05, 1.3, 294, 0.85, 17, -20.7, 7.16, -0.6, 79, 1.05, 11, -13.6, 8.85, 2.7, 234, 1.10, 17, -5.6, 10.51, -0.1, 169, 1.20, 16, 0.6, 11.79, -1.7, 54, 1.27, 17, 9.1, 13.55, 0.2, 243, 1.06, 17, 12.0, 14.01, 0.6, 206, 1.03, 17, 22.3, 14.88, 1.5, 39, 0.87, 11, 24.5, 14.22, -2.9, 129, 0.86, 10, 35.0, 13.91, -2.5, 256, 0.87, 16, 37.4, 14.04, -1.1, 355, 0.87, 17, 47.8, 13.53, -2.0, 326, 1.05, 17, 51.1, 13.77, 0.4, 58, 1.18, 16, 58.8, 13.68, 0.9, 122, 0.96, 11, 65.5, 13.37, -1.2, 70, 0.89, 17, 70.5, 13.61, 0.6, 302, 0.93, 17, 78.6, 13.35, -2.3, 306, 0.96, 12, 84.0, 13.50, -1.7, 68, 1.11, 17, -79.9, 0.01, -9.0, 77, 1.24, 17, -73.4, 0.18, -7.5, 311, 1.09, 17, -68.7, 0.49, -4.1, 309, 1.26, 16, -58.4, 1.34, -4.3, 235, 1.03, 10, -44.8, 2.85, -5.4, 344, 0.86, 12, -41.4, 3.33, -5.3, 52, 0.85, 12, -26.6, 5.73, -5.3, 137, 0.84, 17, -18.9, 6.96, -8.3, 71, 0.96, 16, -7.6, 9.71, -4.5, 284, 1.07, 16, 3.7, 11.71, -9.3, 313, 1.16, 17, 14.8, 13.68, -4.9, 181, 0.85, 16, 21.6, 13.77, -5.9, 315, 1.04, 16, 27.0, 13.35, -7.4, 170, 0.89, 16, 34.9, 12.99, -7.9, 153, 0.98, 16, 41.1, 12.65, -8.9, 41, 1.23, 16, 44.7, 12.96, -6.4, 108, 0.88, 10, 55.3, 12.36, -9.2, 226, 0.82, 14, 68.7, 12.74, -6.3, 44, 0.91, 16, 70.1, 13.06, -3.8, 226, 1.27, 11, 81.0, 13.19, -4.0, 299, 0.90, 17, 87.2, 12.80, -8.3, 254, 0.87, 11, 92.3, 12.86, -8.7, 105, 1.23, 11, -79.2, -0.01, -15.1, 168, 1.00, 17, -72.7, 0.14, -12.2, 140, 1.15, 11, -67.7, 0.39, -10.6, 203, 1.15, 16, -39.5, 3.28, -10.7, 202, 0.85, 12, -33.8, 3.96, -13.7, 182, 1.12, 17, -29.3, 4.52, -15.6, 292, 0.85, 17, -20.6, 6.39, -11.3, 311, 0.94, 17, -14.3, 7.27, -15.5, 27, 1.06, 16, -7.5, 9.15, -11.0, 219, 1.00, 17, -2.3, 9.94, -14.4, 182, 0.88, 16, 6.0, 11.53, -14.1, 83, 0.84, 16, 14.9, 12.21, -14.8, 102, 1.27, 16, 19.9, 12.26, -14.4, 119, 0.89, 11, 25.5, 12.83, -10.6, 209, 1.16, 17, 33.7, 12.14, -12.9, 25, 0.89, 17, 39.0, 11.58, -15.4, 124, 0.99, 16, 46.0, 12.31, -10.4, 99, 1.06, 11, 51.2, 11.48, -15.3, 319, 0.82, 16, 56.8, 11.45, -15.4, 31, 1.11, 17, 64.0, 11.91, -12.2, 341, 1.00, 17, 74.7, 12.20, -11.1, 311, 0.86, 17, 80.0, 12.06, -12.9, 181, 1.09, 11, -74.7, 0.01, -19.5, 128, 1.15, 17, -65.7, 0.25, -19.6, 198, 0.97, 11, -58.7, 0.72, -18.1, 158, 1.27, 16, -34.7, 3.50, -18.0, 98, 1.10, 11, -29.0, 4.12, -21.4, 300, 1.01, 12, -21.3, 5.54, -19.9, 168, 1.26, 10, -14.2, 6.93, -19.5, 330, 0.96, 17, 7.8, 11.11, -18.8, 56, 0.88, 17, 13.1, 11.67, -17.6, 161, 1.01, 16, 17.1, 10.82, -22.2, 182, 1.09, 11, 26.5, 10.69, -21.6, 204, 0.82, 17, 34.7, 11.21, -17.9, 20, 1.11, 12, 39.3, 10.67, -20.7, 38, 0.85, 14, 48.2, 10.36, -22.2, 205, 0.91, 11, 55.6, 10.95, -18.6, 249, 1.16, 16, 56.7, 10.30, -22.6, 250, 0.91, 16, 67.6, 10.91, -19.3, 288, 0.85, 17, 81.0, 10.91, -21.3, 100, 1.17, 16, 94.5, 11.32, -21.2, 181, 0.91, 17, -69.9, 0.02, -26.8, 213, 0.97, 17, -64.7, 0.17, -26.3, 217, 1.19, 17, -60.4, 0.30, -28.7, 84, 1.14, 10, -39.9, 2.16, -27.3, 273, 1.02, 17, -31.8, 3.25, -27.7, 38, 1.07, 11, -25.4, 4.39, -25.7, 277, 1.04, 17, -19.6, 5.28, -26.7, 204, 1.26, 16, -4.1, 8.39, -24.9, 32, 0.83, 17, 1.5, 9.22, -26.3, 85, 1.20, 10, 4.8, 9.79, -25.3, 209, 1.02, 17, 11.2, 10.19, -25.3, 87, 1.05, 16, 17.7, 9.86, -26.8, 118, 0.97, 16, 28.9, 9.58, -27.3, 231, 0.88, 17, 32.6, 9.77, -26.0, 79, 1.23, 11, 39.2, 9.68, -26.2, 155, 1.17, 16, 43.9, 10.01, -24.3, 290, 1.27, 16, 50.4, 9.41, -27.6, 54, 1.05, 12, 60.6, 10.04, -24.2, 102, 0.86, 10, 63.8, 9.79, -25.8, 215, 0.91, 17, 70.0, 10.05, -24.9, 122, 0.87, 16, 80.6, 9.72, -28.6, 190, 0.98, 17, 85.7, 9.88, -28.7, 144, 0.98, 17, 94.0, 10.20, -28.5, 348, 1.00, 16, -71.4, -0.02, -32.5, 86, 0.98, 16, -67.7, -0.00, -34.8, 156, 1.08, 16, -53.4, 0.47, -35.8, 246, 1.23, 11, -33.4, 2.46, -35.9, 204, 1.02, 17, -17.7, 5.14, -32.0, 147, 0.83, 17, -6.4, 7.08, -32.9, 306, 0.89, 12, 2.0, 8.03, -34.4, 223, 0.94, 16, 6.5, 8.91, -31.2, 281, 1.19, 16, 15.2, 8.03, -35.8, 172, 1.22, 12, 19.4, 8.65, -32.6, 231, 0.83, 16, 29.2, 8.02, -35.5, 299, 1.27, 10, 33.3, 8.50, -32.9, 82, 1.26, 17, 45.1, 8.81, -31.0, 61, 0.94, 17, 52.1, 8.56, -32.3, 187, 0.99, 16, -63.3, 0.02, -39.8, 267, 1.21, 16, -50.6, 0.47, -41.9, 221, 0.98, 17, -13.5, 5.06, -41.3, 243, 1.03, 10, -4.4, 6.81, -38.1, 121, 1.15, 17, -1.8, 6.44, -42.5, 221, 1.04, 12, 5.0, 6.81, -41.7, 263, 1.15, 17, 10.5, 7.66, -37.7, 75, 1.19, 14, 22.5, 7.13, -40.2, 181, 0.92, 11, 26.2, 6.85, -41.7, 106, 0.83, 17, 35.5, 7.09, -40.4, 106, 1.07, 16, 39.3, 7.26, -39.4, 222, 1.04, 16, 45.8, 7.71, -36.9, 308, 1.20, 16, 73.6, 7.01, -42.1, 21, 1.16, 16, 76.8, 7.51, -40.0, 359, 1.20, 16, -59.9, 0.04, -45.5, 23, 1.00, 17, -52.4, 0.30, -44.7, 210, 1.08, 16, -7.4, 4.95, -49.2, 291, 1.12, 17, -1.9, 6.13, -44.3, 142, 1.26, 11, 9.3, 6.41, -43.9, 232, 1.16, 16, 21.4, 5.46, -48.9, 31, 1.14, 17, 26.0, 6.16, -45.2, 109, 1.02, 17, 35.2, 6.25, -44.8, 276, 1.06, 16, 38.8, 6.39, -44.0, 206, 1.26, 16, 64.7, 5.87, -46.9, 345, 1.17, 17, 74.7, 6.30, -46.1, 325, 1.19, 17, 81.6, 6.74, -45.4, 325, 1.05, 12, 85.1, 7.25, -43.6, 289, 1.04, 10, 93.5, 6.78, -48.2, 278, 1.03, 16, -60.9, -0.03, -54.5, 223, 1.21, 17, -52.5, 0.10, -53.9, 13, 1.08, 17, -48.5, 0.32, -51.0, 243, 1.10, 16, -10.6, 4.18, -52.6, 252, 1.20, 16, -8.1, 4.05, -54.7, 307, 1.15, 17, -0.1, 4.33, -54.5, 40, 1.06, 17, 8.1, 4.36, -54.7, 149, 1.10, 12, 19.9, 4.34, -55.0, 233, 1.27, 16, 25.5, 4.62, -53.5, 111, 1.08, 12, 43.9, 4.32, -55.2, 309, 1.10, 16, 50.9, 4.52, -54.0, 261, 0.90, 16, 67.0, 5.16, -51.0, 295, 0.85, 12, 71.9, 4.65, -54.5, 357, 0.83, 17, 81.7, 5.58, -51.8, 96, 1.18, 17, 87.9, 5.70, -53.1, 118, 1.22, 16, 94.2, 6.41, -50.3, 269, 0.97, 17, -7.7, 3.52, -58.3, 276, 0.95, 10, -0.3, 3.00, -62.5, 176, 1.23, 11, 6.6, 3.60, -59.0, 142, 0.83, 12, 47.1, 3.76, -58.4, 150, 0.95, 12, 52.1, 3.66, -58.9, 219, 0.83, 17, 57.6, 3.53, -59.7, 116, 1.06, 17, 68.3, 3.80, -58.8, 245, 1.08, 16, 81.7, 3.95, -61.7, 313, 0.97, 16, 86.5, 4.21, -61.7, 126, 0.84, 14, 26.4, 2.20, -68.2, 114, 1.05, 16, 35.3, 2.12, -68.8, 40, 1.05, 10, 40.9, 2.51, -66.1, 127, 0.93, 10, 45.1, 2.84, -64.0, 202, 1.26, 12, 54.2, 2.48, -66.3, 118, 0.91, 16, 57.2, 2.58, -65.6, 221, 0.98, 12, 66.8, 2.86, -64.5, 141, 0.88, 16, 73.8, 3.09, -64.6, 254, 0.97, 17, 3.8, 1.40, -74.1, 63, 0.98, 16, 29.3, 1.81, -71.0, 52, 1.02, 17, 32.1, 1.53, -73.3, 153, 0.96, 11, 38.5, 1.63, -72.5, 12, 0.87, 17, 43.9, 1.51, -73.4, 328, 1.03, 12, 53.9, 1.56, -73.0, 312, 1.26, 16, 59.7, 1.40, -74.5, 182, 1.26, 16, 67.5, 1.45, -75.2, 1, 1.17, 17, 70.0, 2.02, -71.2, 174, 1.00, 17, 77.1, 2.06, -73.7, 279, 0.87, 16, 86.5, 2.44, -74.3, 259, 0.94, 16, 93.6, 2.42, -74.9, 348, 1.06, 10, -45.8, -0.01, -81.0, 9, 0.91, 16, -19.3, 0.57, -80.1, 1, 1.10, 10, -11.5, 0.66, -81.0, 110, 0.89, 16, -5.7, 0.72, -80.6, 64, 1.10, 12, -1.3, 0.93, -78.4, 229, 0.84, 10, 8.4, 0.59, -82.3, 68, 0.85, 17, 12.5, 0.71, -81.0, 21, 1.10, 17, 17.9, 0.60, -82.3, 157, 0.97, 16, 28.6, 1.14, -76.6, 121, 1.10, 16, 32.6, 1.03, -77.7, 186, 0.86, 16, 40.8, 1.08, -77.2, 155, 1.23, 10, 55.7, 0.77, -80.4, 326, 0.93, 16, 63.8, 0.71, -81.9, 161, 0.82, 17, 73.3, 1.18, -79.9, 105, 1.27, 17, 80.1, 1.51, -80.1, 316, 1.18, 16, 88.6, 1.95, -78.4, 140, 0.87, 16, 94.2, 1.59, -81.4, 238, 0.88, 17, -41.8, -0.01, -84.6, 96, 1.08, 16, -27.9, 0.03, -88.6, 172, 0.98, 16, -8.4, 0.45, -84.1, 353, 0.91, 12, 0.3, 0.44, -84.3, 122, 1.27, 17, 9.2, 0.21, -88.2, 31, 1.21, 16, 12.6, 0.49, -83.6, 227, 1.16, 16, 19.2, 0.36, -85.6, 243, 1.01, 10, 26.0, 0.25, -87.6, 340, 1.15, 17, 31.7, 0.50, -83.7, 262, 1.13, 11, 37.2, 0.26, -87.4, 219, 1.05, 10, 47.6, 0.38, -85.4, 359, 0.93, 16, 50.8, 0.28, -87.1, 163, 0.98, 16, 71.2, 0.41, -88.7, 341, 0.82, 17, 79.7, 0.73, -88.1, 241, 1.06, 16, 88.6, 1.31, -83.8, 119, 0.96, 17, -12.9, 0.10, -90.9, 125, 1.21, 11, -6.3, 0.03, -93.6, 338, 0.97, 17, -1.5, 0.04, -93.3, 34, 1.22, 11, 6.5, 0.05, -92.8, 94, 0.95, 12, 17.8, 0.02, -94.5, 244, 1.16, 17, 27.9, 0.03, -93.9, 289, 0.85, 17, 32.6, 0.02, -94.5, 286, 0.99, 16, 40.3, 0.02, -94.5, 212, 0.85, 17, 47.2, 0.03, -94.0, 189, 1.06, 16, 52.3, 0.04, -93.2, 281, 0.98, 12, 60.9, 0.03, -94.4, 296, 1.25, 16, 68.4, 0.23, -90.7, 15, 1.10, 16, 71.5, 0.25, -92.1, 241, 0.87, 17, 76.8, 0.42, -91.5, 29, 1.18, 10, 86.7, 0.70, -89.9, 158, 0.82, 17, 93.2, 0.43, -93.4, 299, 1.19, 2, -85.7, 6.30, 89.6, 186, 1.16, 5, -39.4, 10.04, 92.3, 48, 0.90, 18, 91.9, 23.77, 90.4, 175, 1.49, 2, -83.5, 5.96, 85.4, 309, 1.36, 2, 90.8, 23.66, 84.5, 198, 0.88, 0, -35.8, 9.68, 80.3, 121, 1.39, 18, -18.2, 11.89, 78.7, 156, 0.86, 19, 0.9, 15.33, 80.3, 313, 0.92, 0, 8.4, 16.02, 76.6, 286, 1.20, 7, 32.5, 20.51, 78.9, 265, 1.47, 5, 92.0, 23.08, 75.6, 335, 1.06, 8, -92.4, 3.65, 70.9, 294, 1.15, 8, -42.6, 8.39, 71.2, 251, 0.98, 8, 22.8, 18.10, 70.2, 270, 1.04, 8, 39.7, 21.01, 67.9, 74, 0.81, 19, 47.8, 23.11, 70.0, 279, 1.19, 2, -87.7, 2.97, 60.6, 74, 1.30, 20, -25.7, 9.69, 62.1, 239, 1.45, 7, -13.2, 11.74, 60.6, 293, 1.31, 20, 31.9, 19.34, 62.8, 198, 0.81, 7, -87.5, 2.67, 57.2, 344, 1.40, 0, -63.7, 5.13, 58.6, 110, 1.17, 8, -50.2, 6.49, 58.3, 166, 1.35, 20, -12.0, 11.66, 53.9, 226, 1.18, 19, 33.4, 19.17, 55.0, 146, 1.13, 7, -34.8, 7.30, 45.4, 117, 1.35, 2, 28.8, 18.42, 49.7, 262, 0.97, 0, 38.6, 19.07, 48.3, 342, 1.01, 2, -91.9, 1.23, 43.5, 233, 1.08, 2, -69.8, 3.03, 43.7, 195, 0.82, 0, -28.5, 7.82, 37.6, 257, 0.83, 18, -20.1, 9.43, 40.2, 56, 1.23, 19, 55.4, 18.02, 41.0, 119, 0.98, 8, 79.2, 17.58, 38.1, 0, 0.90, 5, -6.9, 11.56, 30.2, 308, 1.22, 2, 37.5, 17.54, 30.2, 106, 0.95, 20, 50.1, 17.58, 35.4, 21, 1.23, 2, 79.2, 17.26, 35.8, 74, 0.98, 7, -79.0, 0.85, 25.0, 84, 1.46, 2, -24.0, 8.06, 28.3, 82, 1.37, 2, -8.9, 10.98, 26.9, 244, 0.89, 20, 86.6, 16.17, 25.9, 245, 0.97, 2, -74.8, 0.91, 20.8, 215, 1.45, 19, 4.8, 13.77, 16.4, 157, 1.14, 20, 24.5, 16.78, 18.8, 198, 1.43, 18, -18.4, 8.31, 11.6, 152, 1.24, 18, -8.4, 10.55, 13.2, 320, 0.88, 2, 38.5, 15.41, 9.2, 91, 1.11, 18, -2.3, 11.45, 2.6, 258, 0.87, 19, 17.1, 14.92, 3.9, 341, 1.34, 7, 35.8, 15.24, 6.7, 139, 1.01, 18, 38.1, 14.99, 5.7, 353, 1.41, 7, 93.1, 14.35, 5.9, 139, 0.98, 20, -77.1, 0.12, -3.6, 247, 1.32, 8, -31.7, 4.84, -5.2, 257, 0.90, 2, 33.2, 13.42, -5.8, 47, 0.93, 19, -61.5, 0.72, -12.4, 110, 1.23, 0, 1.5, 11.28, -9.3, 199, 1.20, 18, 16.0, 13.10, -9.4, 267, 1.31, 2, 50.6, 12.07, -11.5, 209, 1.17, 18, -42.8, 2.28, -19.8, 311, 1.28, 2, -10.5, 8.08, -15.3, 160, 0.98, 20, 83.8, 11.35, -18.8, 201, 1.29, 2, -67.5, 0.12, -22.8, 195, 1.24, 19, -63.1, 0.21, -27.8, 1, 0.98, 0, 91.5, 10.26, -27.7, 351, 1.36, 18, -16.0, 5.10, -35.7, 253, 0.99, 2, -47.4, 0.70, -41.5, 257, 1.48, 2, 0.8, 7.25, -38.5, 306, 1.41, 2, 11.5, 7.09, -40.5, 5, 0.80, 5, -53.2, 0.18, -48.5, 84, 1.25, 18, -2.6, 3.75, -57.7, 8, 1.37, 19, 16.5, 4.07, -56.5, 357, 0.93, 0, 45.9, 4.28, -55.4, 55, 1.21, 0, 72.0, 4.14, -57.5, 211, 1.05, 8, 89.7, 5.20, -56.5, 330, 1.48, 18, -0.8, 3.33, -60.4, 51, 1.46, 20, 64.5, 2.73, -65.1, 119, 1.25, 2, 34.7, 1.62, -72.6, 113, 1.17, 2, 50.0, 1.85, -70.8, 20, 1.14, 7, 41.4, 1.39, -74.4, 349, 1.45, 0, 50.0, 0.85, -79.5, 339, 1.34, 8, 24.1, 0.46, -84.1, 263, 0.92, 2, 71.1, 0.73, -84.0, 17, 0.95, 20, 3.3, 0.12, -90.3, 304, 1.10, 19, 30.4, 0.08, -91.8, 211, 1.06, 2, 73.3, 0.24, -93.4, 54, 1.03, 1, -70.4, -0.04, -42.5, 13, 1.10, 3, -58.4, -0.04, -72.6, 87, 1.26)
 
 [node name="Markers" type="Node3D" parent="." unique_id=1206542769]
 
-[node name="RegUpperJam1" type="Node3D" parent="Markers" unique_id=919561956 instance=ExtResource("4_r4")]
+[node name="RegUpperJam1" type="Node3D" parent="Markers" unique_id=919561956 instance=ExtResource("10_r10")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.00, 0.00, -160.00)
 region = "jam"
 
-[node name="RegUpperDarkShore7" type="Node3D" parent="Markers" unique_id=758976475 instance=ExtResource("4_r4")]
+[node name="RegUpperDarkShore7" type="Node3D" parent="Markers" unique_id=758976475 instance=ExtResource("10_r10")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 104.00, 17.62, -10.00)
 region = "dark_shore"

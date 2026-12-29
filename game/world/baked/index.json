@@ -52596,7 +52596,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "92a2057ece0f60b1fda01d5637627f475fa324df3a9cf457944878673e3a7e4b",
+	"digest": "b54370a1e22ba5af8897f5af39c8048580f96a0197d16c7f7b84a368e7847591",
 	"extent": [
 		384.0,
 		960.0,
@@ -55621,6 +55621,18 @@
 			"tile": [
 				20,
 				35
+			]
+		},
+		{
+			"at": [
+				5365.0,
+				8801.0
+			],
+			"name": "Drury",
+			"resident": "drury",
+			"tile": [
+				27,
+				45
 			]
 		}
 	],

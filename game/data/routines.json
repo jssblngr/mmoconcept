@@ -73,7 +73,13 @@
 		"far south sand": [1325.5, 3886],
 		"stars by the house": [1421.4, 3970.4, 1411.4, 3987.7, "up"],
 		"stars by the birch": [1434.6, 3975.4, 1424.6, 3992.7, "up"],
-		"stars on the path": [1429.6, 3963.6, 1419.6, 3980.9, "up"]
+		"stars on the path": [1429.6, 3963.6, 1419.6, 3980.9, "up"],
+		"jam west": [5341, 8801.6, 5341.6, 8806],
+		"jam lean": [5352.5, 8802.0, 5353.5, 8807],
+		"jam east": [5394, 8801.4, 5392.6, 8806],
+		"jam far end": [5414, 8801.8, 5414.4, 8807],
+		"jam downstream": [5381, 8797.8, 5380.4, 8793],
+		"jam lantern": [5366, 8800.8, 5367.6, 8802.6]
 	},
 	"residents": {
 		"quay": [
@@ -191,6 +197,12 @@
 		],
 		"unweaver": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2}
+		],
+		"drury": [
+			{"from": 5.5, "at": ["jam west", "jam lean", "home"], "linger": [40, 90]},
+			{"from": 12, "at": ["jam downstream", "home"], "linger": [90, 160]},
+			{"from": 14, "at": ["jam east", "jam far end", "jam downstream"], "linger": [40, 90]},
+			{"from": 19.5, "at": ["jam lantern", "home"], "linger": [140, 220]}
 		]
 	}
 }
