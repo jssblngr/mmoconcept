@@ -23,7 +23,9 @@ import upper
 BAKED = reach.BAKED
 OUT = Path(__file__).with_name("upper_dens.json")
 APART = 82                      # metres from any other den
-SHY = 52                        # hunters keep this far from the Long Carry
+SHY = 58                        # hunters keep this far from the Long Carry
+FAR = 150                       # and what lives under the Blackspruce keeps this far from it
+ASIDE = 32                      # and this far from the Dark Shore's own path: one hears it first
 HOME = 190                      # and this far from Sinners Refuge
 GENTLE = .34                    # share of them that hurt nobody, on the bright side
 # creature, variants, fewest, most, share
@@ -35,7 +37,7 @@ HUNTERS = {
     "downs":[("wolf","white_wolf",3,4,2),("gulon","gulon: 1, hoary_gulon: 2",1,1,2.5),("strider","white_strider: 3, grey_strider: 1",1,2,3),("stoat","white_stoat",2,4,2.5),
              ("beetle","rust_beetle",1,3,1.5),("mossback","lichen_mossback",1,1,1.5)],
     "wet":[("newt","spotted_newt: 3, red_newt: 1",2,4,3),("moose","cow_moose: 2, bull_moose: 1",1,2,2.5),("toad","bog_toad: 3, king_toad: 1",2,3,2.5),("strider","grey_strider: 1, crested_strider: 1",1,2,1.5)],
-    "dark":[("hound","gloam_hound",2,4,4),("wolf","black_wolf",3,5,3.5),("bristleback","black_bristleback",2,3,3),("lynx","shade_lynx",1,1,2.5),("bear","old_bear: 2, brown_bear: 1",1,1,2.5),
+    "dark":[("hound","gloam_hound",2,3,3.6),("wolf","black_wolf",2,4,3),("bristleback","black_bristleback",2,3,3),("lynx","shade_lynx",1,1,2.5),("bear","old_bear: 2, brown_bear: 1",1,1,2.5),
             ("gulon","hoary_gulon",1,1,2),("beetle","midnight_beetle",1,2,1.5),("moose","bull_moose",1,1,1.5),("mossback","elder_mossback: 1, lichen_mossback: 2",1,1,1.2)],
     "shore":[("newt","spotted_newt: 4, red_newt: 1",2,4,3),("toad","bog_toad: 2, red_toad: 1",2,3,2),("strider","crested_strider: 1, grey_strider: 2",1,2,2),("moose","cow_moose",1,2,1.5)],
 }
@@ -164,7 +166,8 @@ def main():
         g = {k:frontier.sample(f[k],x,n) for k in ("spruce","broad","marsh","heath")}
         dark = float(upper.country_of(np.array(x),np.array(n))["dark"])>.5
         home = math.dist((x,n),upper.REFUGE)
-        if dark:
+        carry = off(["LongCarry"],x,n)
+        if dark and carry>FAR and home>FAR:
             which = "dark"
         elif water[j,i]<14:
             which = "wet" if upper.drowned(x,n) else "shore"
@@ -174,12 +177,12 @@ def main():
             which = "downs"
         else:
             which = "hemlock" if g["spruce"]>g["broad"] and n>9000 else "bright"
-        gentle = dice.random()<(.14 if dark else GENTLE) or home<HOME
-        if not gentle and not dark and off(["LongCarry"],x,n)<SHY:
+        gentle = dice.random()<(.16 if which=="dark" else GENTLE) or home<HOME
+        if not gentle and which!="dark" and carry<SHY:
             if dice.random()<.35:
                 continue
             gentle = True
-        if not gentle and dark and lane<20:
+        if not gentle and which=="dark" and lane<ASIDE:
             continue
         pool = (QUIET if gentle else HUNTERS)[which]
         kind,variant,low,high,_ = dice.choices(pool,[r[4] for r in pool])[0]

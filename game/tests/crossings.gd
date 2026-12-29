@@ -4,7 +4,7 @@ extends SceneTree
 # each of the other places, along the roads and straight across the land, and never
 # stops to fight. Counted: how many dens come after them, how long the longest quiet
 # stretch is, and where they would have fallen. On the supply road it should be quiet.
-#   godot --headless -s tests/crossings.gd -- [route ...] [seeds=N] [measure] [ranks=N]
+#   godot --headless -s tests/crossings.gd -- [route ...] [seeds=N] [measure] [who] [ranks=N]
 # Every wound is healed at once so that one run measures the whole of the way: fell is
 # where the wounds had added up to all the Health they set out with.
 
@@ -42,6 +42,7 @@ func run():
 		if arg.begins_with("seeds="): seeds = int(arg.trim_prefix("seeds="))
 		elif arg.begins_with("ranks="): ranks = int(arg.trim_prefix("ranks="))
 		elif arg=="measure": measure = true
+		elif arg=="who": pass       # every bite: whose, and where
 		else: only.append(arg)
 	var m := Motion.new()
 	m.index_map()
@@ -88,6 +89,10 @@ func routes(m: Motion) -> Dictionary:
 		"Cedarhearth, wild":overland(m,HOME,CEDARHEARTH),
 		"Tamarak, wild":overland(m,HOME,TAMARAK),
 		"North wood, wild":overland(m,Vector2(1680,4560),Vector2(3040,4470)),
+		# Up the lakes and back down the other side (0.100, docs/upper-lakes.md).
+		"Long Carry":line.call("LongCarry"),
+		"Dark Shore":line.call("DarkShore"),
+		"Bald Downs":line.call("DownsWay"),
 		"Supply, to toll":east.filter(func(p): return p.x<=TOLL),
 		"Supply, to fort":east.filter(func(p): return p.x>=TOLL),
 	}
@@ -200,6 +205,8 @@ func cross(m: Motion,way: Array,roll: int,careful: bool,ranks: int) -> Dictionar
 			for s in e.roster.list:
 				if s.lunge>.27:
 					by[s.definition.id] = by.get(s.definition.id,0)+1
+					if "who" in OS.get_cmdline_user_args():
+						print("    %s of %s at %s" % [s.definition.id,s.origin,m.point.round()])
 			out.wounds += e.player.vitality-e.player.health
 			out.bites += 1
 			e.player.health = e.player.vitality
