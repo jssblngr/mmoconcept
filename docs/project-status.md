@@ -14,6 +14,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **How fast that is:** bots in mixed company reach 500 ranks in 9 to 11 hours of play and 1,000 in 27 to 37. [The review](review-0.99-beta.md) has the rest, and what it means for groups and for people alone.
 - [Choices](decisions.md#29-december--a-luggage-tag-for-the-closed-beta) · [How it works](technical-architecture.md#0103--the-luggage-tag) · [Tests](playtesting.md#0103--you-had-to-be-there) · [How to run a beta](host-guide.md#a-closed-beta)
 
+**GitHub ran every suite on `bb5369aa`: all passed.** The run before it found one thing, the version check still at 0.102.
+
 **Mac route, ten minutes, with a server.** In [playtesting](playtesting.md#0103--you-had-to-be-there).
 
 ## 0.102 · At your word · 29 December
