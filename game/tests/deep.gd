@@ -132,7 +132,7 @@ func beasts():
 		elif d.creature=="wisp":
 			lights += 1
 		else:
-			check(far+kinds[d.creature].range<560,"%s stays where the birds are (%d m in, and ranges %d)" % [d.name,far,kinds[d.creature].range])
+			check(far+kinds[d.creature].forms[0].range<560,"%s stays where the birds are (%d m in, and ranges %d)" % [d.name,far,kinds[d.creature].forms[0].range])
 	check(stones>=30 and lights>=30,"%d lots of stones, %d of lights" % [stones,lights])
 	print(stones," lots of stones · ",lights," of lights")
 

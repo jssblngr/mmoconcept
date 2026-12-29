@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.97 · And for Fighters · 28 December 2026
+
+- **Somebody has found the way to it for Fighters too.** What waits for those who have come a long way can be had by both now.
+- **A few things have moved in the woods past Fort Rostock.**
+- **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open them afterwards.
+
+## 0.96 · Somebody found the way · 28 December 2026
+
+- **Somebody has found the way to it.** What waits for those who have come a long way can be had now, by healers. Nobody has found it for Fighters yet.
+- **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open them afterwards.
+
 ## 0.95 · Something borrowed · 28 December 2026
 
 - **Something is there for those who have come a long way.** Nobody has found the way to it yet.

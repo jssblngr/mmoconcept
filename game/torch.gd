@@ -52,6 +52,15 @@ static func about(stage_: int) -> float:
 static func guttering(gives_: float) -> bool:
 	return gives_<LOW-.01
 
+# Whether a torch burns with the Sun's own fire (sunfire.gd) goes along with what it gives,
+# for whoever sees it.
+const HERS := 2.0
+static func told(gives_: float,hers: bool) -> float:
+	return gives_+HERS if hers and gives_>0 else gives_
+
+static func plain(told_: float) -> float:
+	return told_-HERS if told_>=HERS else told_
+
 # A save's word for it. Whatever is spoilt is a fresh one.
 static func read(saved) -> float:
 	return clampf(saved,0,BURNS-1.0) if (saved is float or saved is int) and is_finite(saved) else 0.0
@@ -63,8 +72,11 @@ static func burn(book,seconds: float) -> String:
 	var before: float = book.burned
 	book.burned += seconds
 	if book.burned<BURNS:
-		return GUTTERING if before<BURNS-GUTTERS and book.burned>=BURNS-GUTTERS else ""
+		if before<BURNS-GUTTERS and book.burned>=BURNS-GUTTERS:
+			return book.Sunfire.WORDS.next if book.fire.hers and book.bag.has(ITEM) else GUTTERING
+		return ""
 	use_up(book)
+	book.Sunfire.lose(book)
 	return OUT_MORE if book.bag.has(ITEM) else OUT
 
 static func use_up(book):

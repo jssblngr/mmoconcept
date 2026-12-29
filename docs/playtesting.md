@@ -3505,9 +3505,50 @@ Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [
 - **Not tried on a Mac.** Nobody has felt it in a fight yet, and it has no sound of its own.
 - **Not measured:** groups of more than three, Travellers in a company, and what lives in the Blackspruce beyond a blow by itself.
 
+## 0.96 · Somebody found the way
+
+Version 0.96.0, protocol 87, archive 33, tile check `26aca9ccfc54` as in 0.94. [What was decided](decisions.md#28-december--somebody-found-the-way) · [How it works](technical-architecture.md#096--the-healers-errand) · [What it is, with spoilers](teachers.md#what-a-healer-does-first)
+
+`tests/strays.gd` is new: that all three ways can be walked, what is said and to whom, everything that can go wrong on the way, two healers at once, how far the animals make way, older and spoilt saves, a shared world, and Shift+E with nothing of it saved. `sh tools/strays.sh` plays it with a real server and two clients. One claims to have done all of it and gets nothing. Each sees the other's. One signs out half way and finds everything as it was at the beginning of that walk, and the other gets there by nothing but what their own client is told. `tests/strays_views.gd` draws pictures.
+
+**Can it be done?** `tests/stray_walks.gd`: bots of 500 ranks on the real server world with everything that lives there, by night, with nothing lit and no hand raised. They know nothing but what somebody would see. The walks are named by their length.
+
+| | 831 m | 1,088 m | 1,253 m |
+| --- | ---: | ---: | ---: |
+| A healer alone, before the animals made way | 8 of 8 | 2 of 8 | 4 of 8 |
+| A healer alone, as it is now | 5 of 5 | 10 of 10 | 5 of 5 |
+| Time at a run | 129 s | 167 s | 198 s |
+| Worst Health on the way | 100% | 100% | 96% |
+
+With two Fighters beside them, before the 60 metres were set, it was 10 of 10 on each. The Fighters are bitten there, as anywhere.
+
+- **Expectations changed on purpose.** Without an ember the Moon's teacher says so before anything else, and each of the two gifts has its own switch.
+- **Not tried on a Mac.** No person has walked any of the three. Bots don't get lost by looking the wrong way.
+
+## 0.97 · And for Fighters
+
+Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was decided](decisions.md#28-december--and-for-fighters) · [How it works](technical-architecture.md#097--the-fighters-errand) · [What it is, with spoilers](teachers.md#what-a-fighter-does-first)
+
+`tests/sunfire.gd` is new: what is said and when, where it begins and at which hours, everything that ends it and what doesn't, sharing it, that the way is marked and can be walked, the end of it by day and by night, older and spoilt saves, a shared world, and Shift+E with nothing of it saved. `sh tools/sunfire.sh` plays it with a real server and two clients. One claims to have done all of it and gets nothing. One signs out in the middle and comes back with it. One takes it from the other. Both see the end. `tests/sunfire_views.gd` draws pictures.
+
+**Can it be done?** `tests/sunfire_walks.gd`: bots of 500 ranks on the real server world. They know the way, fight what comes at them, and never rest or eat. This is the last part, from the fort's gate on.
+
+| | Got there | Health left | And home again |
+| --- | ---: | ---: | ---: |
+| Alone by day, the wolves where they were | 8 of 8 | 15 to 73% | |
+| Alone by day, as it is now | 8 of 8 | 46 to 100% | 2 of 4 |
+| Alone by night, as it is now | 8 of 8 | 45 to 100% | 8 of 8 |
+| Two Fighters and a healer by night, the wolves where they were | 3 of 3 | 68 to 93% | |
+
+- **The whole way** is 6.4 km and took 17 minutes at a run, 13 of them to the fort. Alone by day, as it is now, 3 of 3 got there with 62 to 98% Health.
+- **Going home by day two of four fell,** both to the bristlebacks by the gate. By then it is done.
+- **The night is no harder than the day,** and that wasn't the plan. Something does come. Whoever keeps moving with a light is hardly touched.
+- **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
+- **Not tried on a Mac.** No person has gone the way.
+
 ## Down the river
 
-**Solo, on `claude/lore-canoe`, 28 December.** `tests/canoe.gd` as [before](#a-canoe-to-try), with 405 checks now: the river, both bridges and their trunks, the end of the ride, landings, ducking, and that nobody walks through the canoe.
+**Solo, on `main` since 28 December.** `tests/canoe.gd` as [before](#a-canoe-to-try), with 405 checks now: the river, both bridges and their trunks, the end of the ride, landings, ducking, and that nobody walks through the canoe.
 
 - **The glide is what it was.** 14 outings on still water, 42,000 steps, compared before and after: the same to the sixth decimal.
 - **Bots, from the lake to the end:** paddled down the middle about 9½ minutes, drifting about 20. Along the banks, blind, asleep on and off, against the current and pressed at the bridge: never off the water, 7.9 m/s at most, and free again from every bank and trunk. The river lets go at about (4502, 1915), beside open bank.

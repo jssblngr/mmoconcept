@@ -26382,20 +26382,6 @@
 		},
 		{
 			"at": [
-				5945.5,
-				4205.5
-			],
-			"count": 3.0,
-			"creature": "wolf",
-			"name": "DeepWolves",
-			"tile": [
-				30,
-				21
-			],
-			"variant": "black_wolf"
-		},
-		{
-			"at": [
 				6438.5,
 				4197.5
 			],
@@ -29023,6 +29009,20 @@
 				22
 			],
 			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				5990.5,
+				4360.5
+			],
+			"count": 3.0,
+			"creature": "wolf",
+			"name": "DeepWolves",
+			"tile": [
+				31,
+				22
+			],
+			"variant": "black_wolf"
 		},
 		{
 			"at": [
@@ -35811,20 +35811,6 @@
 		},
 		{
 			"at": [
-				5240.5,
-				5080.5
-			],
-			"count": 1.0,
-			"creature": "wisp",
-			"name": "Lights27_26",
-			"tile": [
-				27,
-				26
-			],
-			"variant": "far_wisp"
-		},
-		{
-			"at": [
 				5298.5,
 				5159.5
 			],
@@ -35850,6 +35836,20 @@
 				26
 			],
 			"variant": "field_hare: 4, jack_hare: 1"
+		},
+		{
+			"at": [
+				5240.5,
+				5080.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_26",
+			"tile": [
+				27,
+				26
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -52610,7 +52610,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "d76b33aeef8670701a1e9fbc550142df3af9b2f375ae85354d2961b6a76a8d0d",
+	"digest": "749682fc1d704a99ab16a2a3197453252a8d7cef6c7637f6bb8babcc09859de0",
 	"extent": [
 		384.0,
 		960.0,

@@ -23,6 +23,7 @@ const MOTES := 34
 const MIST := 100             # drawn after everything else,
 const OVER := 110             # and these after the mist
 const SOIL := [Color("2a1b11"),Color("4b3422")]
+const GREAT := 1.8            # how much larger one of the lost lights is (strays.gd)
 const UPWARD := 2.2           # and for the earth to fall away from somebody who comes up
 const HOMEWARD := 1.1         # seconds for the mist to go again
 # By night and by day.
@@ -184,6 +185,8 @@ func receive(lights: Array,tick: int):
 		var here = others.get(l[0])
 		if not here:
 			here = make_light()
+			if l[0]>=Wisp.LOST:
+				here.beast.scale = Vector3.ONE*GREAT
 			here.cursor = tick-5
 			others[l[0]] = here
 		if here.told and here.told.back()[1].distance_to(l[1])>12:

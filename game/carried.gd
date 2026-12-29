@@ -16,6 +16,10 @@ var flame: MeshInstance3D
 # What it gives (torch.gd): as last told, and as it shows, which follows slowly.
 var told := 1.0
 var gives := 1.0
+# Whether it burns with the Sun's own fire (sunfire.gd): pale gold, taller, with more
+# sparks, and it lights more. How far that has come over it follows as well.
+var hers := false
+var gold := 0.0
 # Guttering: 1, and less for a moment when it all but goes out. The flame and its
 # light (lamps.gd) dip together.
 var flick := 1.0
@@ -26,19 +30,27 @@ var _voice: AudioStreamPlayer3D
 
 # As it is when it is lit or first seen.
 func start(gives_: float):
-	told = gives_
-	gives = gives_
-	set_process(gives_<1.0)
+	told = Torch.plain(gives_)
+	hers = gives_>=Torch.HERS
+	gives = told
+	gold = float(hers)
+	set_process(told<1.0)
+
+# As somebody else has to be told it.
+func said() -> float:
+	return Torch.told(told,hers)
 
 func burn(gives_: float):
-	if told==gives_:
+	if said()==gives_:
 		return
-	told = gives_
+	told = Torch.plain(gives_)
+	hers = gives_>=Torch.HERS
 	set_process(true)
 
 func _process(dt):
 	# Slowly down, and at once up: then it is another one, lit from this.
 	gives = move_toward(gives,told,dt*(.04 if told<gives else 2.5))
+	gold = move_toward(gold,float(hers),dt*1.4)
 	_time += dt
 	var guttering := Torch.guttering(told)
 	if guttering:
@@ -53,8 +65,9 @@ func _process(dt):
 		flick = move_toward(flick,1.0,dt*4.0)
 	flame.burn(flick)
 	flame.sink(clampf((1.0-gives)/(1.0-Torch.LAST),0,1))
+	flame.gild(gold)
 	crackle(guttering)
-	if told==1.0 and gives==1.0 and flick==1.0:
+	if told==1.0 and gives==1.0 and flick==1.0 and gold==float(hers):
 		set_process(false)
 
 func crackle(on: bool):
@@ -112,7 +125,7 @@ func _ready():
 	flame.smoke = 2
 	flame.position.z = -HEAD+.05
 	add_child(flame)
-	if gives<1.0:
+	if gives<1.0 or gold>0:
 		_process(0.0)
 
 # Where the light is, in the world.

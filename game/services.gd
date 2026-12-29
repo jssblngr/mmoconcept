@@ -12,6 +12,8 @@ const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Strays = preload("res://strays.gd")
+const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
@@ -202,6 +204,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	if kindly:
 		message = kindly
 		book.fight.log_event("%s hands you a torch. F lights it." % person.title.get_slice(" ",0))
+	var smoke := Sunfire.welcome(book,id)
+	if smoke:
+		message = smoke
 	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":"","dearer":more}
 
 # What the fort asks on top while Barrow doesn't come (haul.gd). Nobody anywhere is paid
@@ -210,7 +215,7 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)
+	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)
 	if id==SENDER and book.could_cross(context.get("births",false)):
 		var words: Dictionary = Training.PEOPLES.crossing
 		if book.reviewing==CROSS:
@@ -429,7 +434,19 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	if id==SENDER and key.get_slice(" ",0)==CROSS:
 		return cross(book,key,context)
 	if key.begins_with(Loan.MARK):
-		return Loan.answer(book,id,key)
+		var told := Loan.answer(book,id,key)
+		if told and told.message==Loan.ALL.flourish.soon:
+			# And what it is waiting for (strays.gd).
+			told.message += " "+Strays.tell(book)
+		elif told and told.message==Loan.ALL.kindle.soon:
+			told.message = Sunfire.tell(book)
+		return told
+	if key==Sunfire.KEY:
+		var what := Sunfire.answer(book,id,key)
+		return {"message":what,"review":""} if what else {}
+	if key.begins_with(Strays.KEY):
+		var where := Strays.answer(book,id,key)
+		return {"message":where,"review":""} if where else {}
 	book.reviewing = ""
 	result.review = ""
 	if Needs.is_ours(key) and context.has("day"):

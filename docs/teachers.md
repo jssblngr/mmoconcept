@@ -405,12 +405,87 @@ Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are
 | For 120 seconds after | Balance comes back a quarter slower | the cold that follows moonlight, with 0.2 Spirit a second |
 
 - **When:** at 500 ranks over every skill together, counted as at [the toll](../game/data/gates.json). Below that neither of them says a word about it, whatever a client asks.
-- **Then a quest, which isn't in the game yet.** Until it is, **nobody can learn it,** and neither of them says a word whatever somebody's ranks (`quest` in [loans.json](../game/data/loans.json) is false). Once it is true, whoever has the ranks and not the quest hears "Not empty handed." from Ena and "Not yet. It's waiting for something." from Seren. The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
+- **Then a quest.** [A healer's](#what-a-healer-does-first) is in since 0.96 and [a Fighter's](#what-a-fighter-does-first) since 0.97. Whoever has the ranks and not the quest hears "Not yet. It's waiting for something." from Seren, and from Ena what she likes to be brought. `quest` in [loans.json](../game/data/loans.json), one for each, can shut either again. The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
 - **Half of it, and half the debt,** for every Traveller, and for a Fighter or healer with less than two thirds of what they know of fighting and healing on their own side ([training.gd](../game/training.gd) `leaning`).
 - **It is learned once and is no lesson.** It takes no place in the ledger and pulls towards nobody.
 - **At the wrong door** a healer hears from Ena that they live there already, and a Fighter from Seren that they smell of noon. Once a session.
-- **A Traveller** gets nothing from Seren: without an ember they can mend nobody. She says so.
+- **A Traveller** gets nothing from Seren: without an ember they can mend nobody. She says so before anything else: "You've nothing to put it in. Come back with a coal that's lit."
 - **A touch is enough,** even when the healer has no Spirit left. Two healers' never add up, and the quicker counts. It raises nobody.
 - **Against the Grafted** Kindle adds nothing near an ember, where a blow counts double already. The cold hides nobody from them.
 - **Nobody says** what it's called when somebody owes all three. The Earth's door isn't in the game yet.
 - **To try it alone:** Shift+B. Once for a Fighter of 500 ranks, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.
+
+### What a healer does first
+
+Since 0.96. *The creator, 28 December: three short walks, "as long as it's clear where the healer needs to bring it". Words, places and the rules below are proposals.*
+
+![One of the three by full moon, on the left, and without a moon, on the right](art/borrowing/lost-lights.jpg)
+
+*In the upper right picture a tree hides the light itself.*
+
+Everything the Moon lends is back by morning. Nearly everything. Three have got nearly home and don't know it, and Seren wants them brought to the water.
+
+| It waits | It wants | On foot | Who notices, once for each healer |
+| --- | --- | ---: | --- |
+| outside the fort's east gate | the river, by the timber mill | 831 m | Brin steps aside. **Oswin:** "Thirty-nine." |
+| at the broken shrine in Cedarhearth | the river, by Brannoch's camp | 1,088 m | **Brannoch:** "Sit down. It's still warm." |
+| at the mouth of the hive, on the North Farms | the lagoon, where Seren is | 1,253 m | **Seren** counts, over the water |
+
+- **Ask Seren,** at 500 ranks and with an ember. She names every place and its water, as often as somebody asks.
+- **At night, with nothing lit,** stand still near it for a second or two. It comes, and the log names the water once more.
+- **It goes ahead while you go the right way,** and when you stand still. When you go wrong it falls in behind you.
+- **A torch or an ember hides it.** Put it out, and it is there again. Mending is allowed.
+- **It can't be lost.** Falling, signing out and the morning send it back to where it waited. What is done is done.
+- **Animals leave alone whoever it goes with,** within 60 metres of its way, unless they have hurt one. Not their friends. The Grafted make way for nobody.
+- **Everybody near sees it,** and several healers can each have one.
+- **After the third** Seren teaches [what she has to teach](#borrowing-from-next-door).
+- **Nobody says whose they were.**
+
+**Mac route, five minutes, solo.**
+1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game and play alone.
+2. Press **Shift+E.** You are a healer of 500 ranks outside the fort's east gate, at half past ten under a full moon, with nothing lit. A small light hangs close by.
+3. Stand still for about two seconds. It comes, and the log says which water it wants.
+4. Go after it, in by the gate and west through the fort. Try going wrong on purpose. Press **F** for a torch, and **F** again.
+5. At the river it goes into the water, and out.
+6. **Shift+E** again is the broken shrine, and a third time the hive. Then come [the Fighter's](#what-a-fighter-does-first) four, and the eighth time you are yourself again, where and when you were. Nothing is saved in between.
+7. Whoever really has a healer of 500 ranks can go and ask Seren.
+
+*To judge:* was it clear where to go, without any arrow? Is it a joy to be led like that, or a nuisance? Did you notice what the animals do?
+
+### What a Fighter does first
+
+Since 0.97. *All of it is a proposal, and so are the words.*
+
+![Her fire on a torch and an ordinary one, and the kneeling company with the torch in the gap by day, and its fire burning by night](art/borrowing/suns-fire.jpg)
+
+*Above: her fire on the left, an ordinary torch on the right. Below: in the gap, by day. The fire burning, by night.*
+
+**Ena,** asked "Is that all I've got in me?": "You've got big. You've been living off the Earth since you could stand. She lends too, next door. But she likes to be brought something first."
+
+**"Brought what?"** "Twelve of them sat on that bench once, on their way out past Fort Rostock. They said they'd keep a fire going. I can't feel it any more. Take them one. Follow the little suns on the stones. And not off my stove. It has to be hers."
+
+1. **In the lighthouse,** by day and while the Sun is on the glass, step onto the pale round with a torch in your hand. After four seconds it goes out in the light and catches again. It's hers now. By night or under cloud Cobb says what he thinks of that. Nobody has to turn the glass.
+2. **Carry it, alive,** to Fort Rostock, out by the east gate and along the stones. It is 6.4 km, about 17 minutes at a run. A torch lasts 36.
+3. **The kneeling company** has room for one more. Stand in the gap for 20 seconds. Whoever goes away too soon begins those again, with the same flame.
+4. **Then it burns for a quarter of an hour,** for everybody to see. After dark it is noticed.
+5. **Back to Ena:** "You smell of smoke. No, don't tell me. Sit." And then she teaches [what she has to teach](#borrowing-from-next-door).
+
+- **Her fire is pale gold and taller,** with more sparks, and lights a little more. The satchel says whose it is.
+- **You are warned first:** "It's hers. Don't let it go out." That goes for F, the bow, emptying your hands and any weapon that leaves no hand for it. Only a second time within four seconds puts it out.
+- **It goes out** when the torch is put away, when both hands are needed, or when it burns down. Then it begins again in the lighthouse. **F** lights the next from the last before that.
+- **Rain does it no harm,** and the log says so once. Falling and signing out don't put it out either.
+- **It can be lit from somebody else's.** Whoever Ena has sent holds a torch close to a friend's that burns so, for a second or two, and it counts for them. From the company's fire it can't be lit: that one has been given away.
+- **Whoever has lit the fire has done it,** even if they fall on the way home.
+- **An ordinary torch does nothing there.** "It won't take. It isn't hers."
+- **The candle road leads there now.** It used to stop 400 metres short. Eight stones without candles go on from where it stopped, and on the last is the sun, over and over.
+- **A Traveller** can do this too, and borrows half.
+
+**Mac route, five minutes, solo.**
+1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game and play alone.
+2. Press **Shift+E four times,** waiting a moment each time. (The first three are the healer's.) You are a Fighter of 500 ranks in the lighthouse at noon, torch in hand. Step onto the pale round and wait.
+3. **Shift+E:** noon, on the lane where the candles stop, with her fire on your torch. Follow the stones, about a minute, and stand in the gap until the fire has caught.
+4. **Shift+E:** the same by night. Look about you once it burns.
+5. **Shift+E:** you are with Ena, and have done it. Talk to her.
+6. **Shift+E:** you are yourself again, where and when you were. Nothing is saved in between.
+
+*To judge:* can you tell her fire from any other, by day too? Did the stones take you there without a doubt? Is it long enough in the gap to be frightening by night, or too long?

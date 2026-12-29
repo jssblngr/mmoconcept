@@ -366,8 +366,10 @@ func teachers():
 	var far := book_of()
 	far.visits.assign([Loan.EARNED+"kindle"])
 	ranked(far,"Fighter",2000)
-	check(not Loan.DATA.quest and offered(far,"spring").is_empty() and talk(far,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])==["",""] and not Loan.learned(far,"kindle"),"while there is no quest the question comes up for nobody")
-	Loan.DATA.quest = true
+	check(Loan.ALL.kindle.quest and Loan.ALL.flourish.quest,"both can be earned")
+	Loan.ALL.kindle.quest = false
+	check(offered(far,"spring").is_empty() and talk(far,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])==["",""] and not Loan.learned(far,"kindle"),"while that is shut the question comes up for nobody")
+	Loan.ALL.kindle.quest = true
 	for kind in Loan.ALL:
 		var words: Dictionary = Loan.ALL[kind]
 		var id: String = words.teacher
@@ -379,7 +381,7 @@ func teachers():
 		ranked(b,words.role,499)
 		check(offered(b,id).is_empty() and talk(b,id,[ask,ask+" yes"])==["",""],"with 499 ranks nobody lets on that there is anything")
 		ranked(b,words.role,500)
-		check(b.ranks()==500 and offered(b,id)==[ask] and talk(b,id,[ask,ask+" yes"])==[words.soon,""] and not Loan.learned(b,kind),"with five hundred they are told not yet")
+		check(b.ranks()==500 and offered(b,id)==[ask] and talk(b,id,[ask])[0].begins_with(words.soon if kind=="flourish" else b.Sunfire.WORDS.tells) and talk(b,id,[ask+" yes"])==[""] and not Loan.learned(b,kind),"with five hundred they are told not yet")
 		b.visits.append(Loan.EARNED+kind)
 		check(talk(b,id,[ask+" yes"])==[""] and not Loan.learned(b,kind),"and with the rest done nobody has it without having asked")
 		var held: Dictionary = b.lessons.duplicate()
@@ -400,10 +402,13 @@ func teachers():
 	t.lessons.Watch = t.Training.threshold(250)
 	t.lessons.Tending = t.Training.threshold(250)
 	t.visits.append(Loan.EARNED+"kindle")
+	t.visits.append(Loan.EARNED+"flourish")
 	var both: Array = talk(t,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])
 	check(both[1]==Loan.ALL.kindle.learned+" "+Loan.ALL.kindle.halfway and Loan.has(t,"kindle"),"a Traveller gets what they can carry")
 	check(talk(t,"tidekeeper",[Loan.MARK+"flourish",Loan.MARK+"flourish yes"])==[Loan.ALL.flourish.halfway,""] and not Loan.learned(t,"flourish"),"and nothing from the Moon, without an ember")
-	Loan.DATA.quest = false
+	t.visits.clear()
+	t.heard.clear()
+	check(talk(t,"tidekeeper",[Loan.MARK+"flourish"])==[Loan.ALL.flourish.halfway] and offered(t,"tidekeeper").is_empty() and not t.strays.asked,"which is said before they are sent for anything")
 	check(book_of().Training.title("Kindling")=="Open Hand","Ena's first lesson has another name")
 
 func ranked(b,role: String,many: int):

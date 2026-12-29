@@ -195,7 +195,7 @@ static func look_of(g) -> PackedByteArray:
 			b.append(n)
 	# Last, with a torch in either hand: how much it still gives.
 	if Protocol.TORCH in [worn.Left,worn.Right]:
-		b.append(Protocol.torch_byte(book.torch_gives()))
+		b.append(Protocol.torch_byte(book.torch_told()))
 	return b
 
 # With their number and name before it.
@@ -387,7 +387,7 @@ static func board(world) -> Board:
 	out.piles = world.Vicinity.new(world.INTEREST)
 	for n in world.drops:
 		out.piles.add(world.drops[n].point,n)
-	out.plain = tail(world,out,[{},{},[],0.0,[]])
+	out.plain = tail(world,out,[{},{},[],0.0,[],0.0])
 	return out
 
 # What one client has been told so far. Only whoever composes for them looks at it.
@@ -674,7 +674,7 @@ static func main_part(world,g,board: Board,beyond: Array) -> PackedByteArray:
 				b.append(giver.number>>8&255)
 				b[count_at] += 1
 	var extras := []
-	if board.shines or world.pool.eggs>0 or world.adrift or world.drops and (beyond or board.piles.at(g.eye())):
+	if board.shines or world.pool.eggs>0 or world.adrift or world.strays.out or world.sunfire.high>0 or world.drops and (beyond or board.piles.at(g.eye())):
 		extras = world.extras(g,board.piles)
 	b.append_array(tail(world,board,extras) if extras else board.plain)
 	return b
@@ -741,8 +741,8 @@ static func own_row(world,g) -> PackedByteArray:
 	b.append(Loan.shown(g.book))
 	return b
 
-# What there is besides, the same for most. extras: piles, finds, glass, eggs and
-# lights, as in the frame that world.gd snapshot makes.
+# What there is besides, the same for most. extras: piles, finds, glass, eggs,
+# lights and the company's fire, as in the frame that world.gd snapshot makes.
 static func tail(world,board: Board,extras: Array) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
 	s.put_float(board.glow)
@@ -754,7 +754,7 @@ static func tail(world,board: Board,extras: Array) -> PackedByteArray:
 	s.put_float(world.clock.moon)
 	Protocol.put_piles(s,extras[0])
 	Protocol.put_finds(s,extras[1])
-	Protocol.put_glass(s,extras[2],extras[3])
+	Protocol.put_glass(s,extras[2],extras[3],extras[5])
 	s.put_u8(mini(63,extras[4].size()))
 	if extras[4]:
 		Protocol.put_lights(s,extras[4].slice(0,63),[])

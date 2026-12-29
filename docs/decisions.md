@@ -1746,7 +1746,7 @@ They are gone from today's files. The Git history still has them.
 
 **Decided by that:** a Fighter borrows from the Sun, a healer from the Moon and, later, a scholar from the Earth. Half as heavy again and then Balance a quarter slower; mending that goes on by itself and then the cold. Fifteen seconds of having it, 120 of owing it. A Traveller gets half.
 
-**And who can have it:** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." The quest is not decided and not built, so nobody can learn it yet.
+**And who can have it:** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." A healer's came with [0.96](#28-december--somebody-found-the-way). A Fighter's came with [0.97](#28-december--and-for-fighters).
 
 **Chosen for the prototype, not yet by the creator.**
 - **Who teaches it, and all the words.** [With spoilers](teachers.md#borrowing-from-next-door).
@@ -1758,5 +1758,40 @@ They are gone from today's files. The Git history still has them.
 - **Against what lives in the Blackspruce** a Fighter's gift adds nothing near an ember. The creator chose how strong they are.
 - **Ena's lesson Kindling is shown as Open Hand,** because the gift is called Kindle. Its id stays.
 
-**Not decided:** whether it is too strong when it's kept for the right moment, and the quest. With bots it took a company of three from about half of the hard fights to nearly nine in ten, and a little less for the Fighters hardly changed that ([figures](playtesting.md#095--something-borrowed)).
+**Not decided:** whether it is too strong when it's kept for the right moment. With bots it took a company of three from about half of the hard fights to nearly nine in ten, and a little less for the Fighters hardly changed that ([figures](playtesting.md#095--something-borrowed)).
 
+## 28 December · Somebody found the way
+
+*Version 0.96.0.*
+
+**Creator direction.** Of the first idea, six kilometres in one night without mending anybody: "the healer's quest sounds too difficult." Of one short walk: "I like it, but since it's shorter and easier, we should make healers repeat it 3 times with similarly short destinations, as long as it's clear where the healer needs to bring it."
+
+**Decided by that:** three short walks instead of one long one, and at every moment it is clear where to. [What they are, with spoilers](teachers.md#what-a-healer-does-first).
+
+**Chosen for the prototype, not yet by the creator.**
+- **It can't fail.** Mending is allowed. Falling, signing out and the morning put somebody back to where that walk began, and take nothing that is done.
+- **It leads while somebody walks the right way,** and not only while they stand still, as it was first thought of. Standing still to look took about three times as long.
+- **Animals leave alone whoever is on such a walk,** not their friends, nor anybody who has hurt them. What lives in the Blackspruce makes way for nobody. Without that rule a healer alone got through two walks of eight on the hardest of the three.
+- **Only within 60 metres of the way.** Otherwise it would be a free look at dangerous country.
+- **No arrow and no mark on the map.** If that isn't clear enough in play, they come next.
+- **Nobody without an ember is sent.** A Traveller hears that before they begin, and not after three walks.
+- **One switch for each gift,** so that healers don't wait for the Fighters.
+
+**Not decided:** whether it is a joy to be led like this, or a nuisance.
+
+## 28 December · And for Fighters
+
+*Version 0.97.0.*
+
+**Creator direction.** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you."
+
+**Chosen for the prototype, not yet by the creator.** [What it is, with spoilers](teachers.md#what-a-fighter-does-first).
+- **One journey and not a fight.** A Fighter alone, by day, should get through more often than not.
+- **It can fail, and then only this begins again:** nothing that somebody has is lost by it.
+- **Rain does it no harm.** Nobody can do anything about the weather.
+- **It can be shared,** with whoever has been told to do the same.
+- **Whoever has done it has done it,** even if they fall on the way home.
+- **The wolves by the lane** east of the fort have their den 150 metres into the forest now. With them where they were, a bot got there with 15 to 73% Health left, and now with 46 to 100%. Two bristlebacks just outside the gate stay.
+- **How frightening it is at the end** is left as it came out. By night it is no harder than by day.
+
+**Not decided:** whether the end wants to be more frightening by night.

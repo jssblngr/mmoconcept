@@ -48,8 +48,8 @@ pose = ""
 number = 16
 
 [node name="DeepCairn70" type="Node3D" parent="Props" unique_id=564365588 instance=ExtResource("2_r2")]
-transform = Transform3D(1.72189, 0, 0.31239, 0, 1.75000, 0, -0.31239, 0, 1.72189, 186.88, 18.85, -21.10)
-pose = "over"
+transform = Transform3D(1.32832, 0, 0.24099, 0, 1.35000, 0, -0.24099, 0, 1.32832, 186.88, 18.85, -21.10)
+pose = ""
 number = 17
 
 [node name="DeepSuit257" type="Node3D" parent="Props" unique_id=1544820336 instance=ExtResource("3_r3")]

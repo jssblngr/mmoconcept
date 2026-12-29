@@ -61,6 +61,11 @@ const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Strays = preload("res://strays.gd")
+const Sunfire = preload("res://sunfire.gd")
+var strays := Strays.new()   # solo play's (world.gd bring_home)
+var sunfire := Sunfire.new() # and the kneeling company's fire (world.gd rekindle)
+var hearth_view       # hearth_view.gd, that fire. Not on the server.
 const Dragged = preload("res://dragged.gd")
 const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -219,6 +224,10 @@ func _ready():
 		pool_view.name = "Pool"
 		add_child(pool_view)
 		pool_view.build(motion.map,land)
+		hearth_view = preload("res://hearth_view.gd").new()
+		hearth_view.name = "Hearth"
+		add_child(hearth_view)
+		hearth_view.build(land)
 	if not net:
 		making = Hands.new(motion)
 		making.threat = func(_who): return threatened()
@@ -537,6 +546,8 @@ func toggle_stone():
 func draw_blade(out: bool):
 	if fight.player.health<=0 or stage.at_it:
 		return
+	if (crowded_out() if out else book.worn.Right==book.TORCH) and not surely():
+		return
 	if net:
 		net.send("blade","","on" if out else "off")
 	elif book.sheathe(not out):
@@ -603,6 +614,10 @@ func torch_gives() -> float:
 		return book.torch_gives()
 	return hero.torch.told if hero.torch else Torch.about(book.torch_stage())
 
+# And as it is shown, with whose fire it is (torch.gd told).
+func torch_told() -> float:
+	return book.torch_told() if not net else hero.torch.said() if hero.torch else Torch.told(torch_gives(),book.Sunfire.hers(book))
+
 # Development, solo only: a night of their torch in a minute (torch.gd hurry), and then
 # their own torches back as they were.
 func hurry_torch():
@@ -611,9 +626,30 @@ func hurry_torch():
 	refresh()
 	persist()
 
+# The Sun's own fire (sunfire.gd) is put out only when they ask twice. Whether to go on
+# with something that would do it.
+const SURE := 4000           # milliseconds between the two, at most
+var _asked := -SURE
+func surely() -> bool:
+	if not Sunfire.hers(book):
+		return true
+	var now := Time.get_ticks_msec()
+	if now-_asked>SURE:
+		_asked = now
+		fight.log_event(Sunfire.WORDS.flame)
+		return false
+	_asked = -SURE
+	return true
+
+# Whether a weapon in the right hand would leave none for the torch in it.
+func crowded_out() -> bool:
+	return book.worn.Right==book.TORCH and (book.worn.Left!="" or book.stone)
+
 func take_torch(hand: String):
 	if hand=="next":
 		next_torch()
+		return
+	if hand=="" and not surely():
 		return
 	if net:
 		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
@@ -635,6 +671,8 @@ func toggle_bow():
 	if fight.player.health<=0 or stage.at_it or aboard():
 		return
 	var out: bool = not fight.archery.bow
+	if out and fight.archery.LOAN in book.visits and not surely():
+		return
 	if net:
 		net.send("bow","","on" if out else "off")
 		return
@@ -652,6 +690,8 @@ func toggle_bow():
 # Another of their own weapons in hand (0.83). The server decides online.
 func take_arm(id: String):
 	if voyage or fight.player.health<=0 or stage.at_it:
+		return
+	if id in book.arms and crowded_out() and not surely():
 		return
 	if net:
 		net.send("arm","",id)
@@ -846,7 +886,12 @@ func _unhandled_input(event):
 			KEY_A:
 				if not event.is_command_or_control_pressed():
 					open_page("abilities")
-			KEY_E: interact()
+			KEY_E:
+				# With Shift, development, solo only: the errands that come before borrowing.
+				if not event.shift_pressed:
+					interact()
+				elif not net and not event.is_command_or_control_pressed():
+					try_errand()
 			KEY_SPACE:
 				if fight.player.health<=0:
 					drift.ask()
@@ -1299,6 +1344,7 @@ func _physics_process(dt: float):
 		persist()
 	fight.roster.hour = clock.hour
 	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
+	sunfire.shine(fight.roster.sight)
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -1411,7 +1457,11 @@ func weathered():
 			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if Loan.pay(book,World.WEATHER_TICKS*World.DT):
 		persist()
-	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
+	Sunfire.rained_on(book,motion.rain())
+	if Sunfire.tend(book):
+		refresh()
+		persist()
+	if fight.player.health>0 and book.holding(book.TORCH) and not book.fire.hers and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)
 		persist()
@@ -1428,7 +1478,7 @@ func weathered():
 			if aboard():
 				canoe.burn()         # theirs stands at the bow
 			else:
-				hero.show_torch(book.holding(book.TORCH),book.torch_gives())
+				hero.show_torch(book.holding(book.TORCH),book.torch_told())
 			dirty = dirty or fposmod(book.burned,Torch.KEEPS_COUNT)<1.0
 	var from: Vector2 = motion.point
 	var line := "" if canoe and canoe.minds() else Services.ice(book,fight.engaged!=null)
@@ -1471,6 +1521,8 @@ func work(key: String):
 
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
+	bring_home(dt)
+	rekindle(dt)
 	if not folk or not folk.active:
 		return
 	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
@@ -1485,6 +1537,24 @@ func live(dt: float):
 		if not Needs.settled(book,line,today()):
 			murmurs.say(line[0],line[1])
 	folk.said.clear()
+
+# The kneeling company's fire (sunfire.gd), playing alone.
+func rekindle(dt: float):
+	var by: bool = fight.player.health>0 and motion.storey==0 and motion.point.distance_to(Sunfire.hearth())<World.INTEREST
+	if (by or sunfire.busy()) and sunfire.step(dt,[["you",book]] if by else [],fight.roster):
+		refresh()
+		persist()
+	hearth_view.high = sunfire.high
+
+# The lost lights (strays.gd), playing alone. Drawn like anybody's (wisp_view.gd).
+func bring_home(dt: float):
+	var here := [["you",book]] if book.strays.asked else []
+	if here and steps%30==0:
+		strays.look_round(clock.hour,here,[])
+	if strays.busy() and strays.step(dt,clock.hour,here,folk.said):
+		persist()
+	if drift and steps%3==0 and (strays.out or drift.others):
+		drift.receive(strays.about(motion.point,World.INTEREST).map(func(l): return [l[0],motion.point+l[1]]),steps)
 
 # Online: where the server says the residents near us are. One who should be
 # in sight here but was not sent has gone somewhere out of sight.
@@ -1537,6 +1607,9 @@ func shine(dt: float):
 				persist()
 			elif event[0]=="lamp":
 				Coal.rekindle(book,"lamp")
+				persist()
+			elif event[0]=="torch":
+				Sunfire.light(book)
 				persist()
 			else:
 				fight.log_event(Coal.DATA[event[0]])
@@ -1631,8 +1704,8 @@ var hurt_friends             # hurt_friends.gd
 func try_loan():
 	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
 		return
-	if book.lent or book.trying:
-		fight.log_event("Development · first give back what U or Z lent you")
+	if book.lent or book.trying or errand:
+		fight.log_event("Development · first give back what U, Z or Shift+E lent you")
 		return
 	free_hands()
 	if hurt_friends:
@@ -1653,6 +1726,98 @@ func try_loan():
 		Loan.try_on(book,Loan.KINDLE)
 		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Shift+B: a healer")
 	refresh()
+
+# Development, solo only: Shift+E goes through what comes before borrowing (strays.gd,
+# sunfire.gd). First a healer of 500 ranks at each of the lost lights, by night with nothing
+# lit, then a Fighter in the lighthouse at noon, and near the kneeling company at noon, there
+# by night, and with their teacher. The sky is clear. After the last they are back where they
+# stood, as they were, at the hour it was. Nothing is saved in between.
+var errand := {}             # the hour and the place before, and which is being tried
+const ERRANDS := ["glass","noon","night","told"]
+func try_errand():
+	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
+		return
+	if book.lent or book.trying or book.before and errand.is_empty():
+		fight.log_event("Development · first give back what U, Z or Shift+B lent you")
+		return
+	free_hands()
+	strays.out.clear()
+	sunfire = Sunfire.new()
+	fight.led = false
+	var lights: int = Strays.LIGHTS.size()
+	var all := lights+ERRANDS.size()
+	if errand.is_empty():
+		errand = {"at":motion.point,"hour":clock.hour,"moon":clock.moon,"held":weather.held,"next":0}
+		weather.held = "clear"
+		try_as(Loan.FLOURISH)
+		book.strays = Strays.blank()
+		book.strays.asked = true
+	elif errand.next>=all:
+		Loan.give_back(book)
+		clock.hour = errand.hour
+		clock.moon = errand.moon
+		weather.held = errand.held
+		weather.follow(clock)
+		var back: Vector2 = errand.at
+		errand = {}
+		arrive(back)
+		refresh()
+		fight.log_event("Development · you are yourself again, where and when you were")
+		persist()
+		return
+	var n: int = errand.next
+	errand.next += 1
+	var line := ""
+	if n<lights:
+		var light: Dictionary = Strays.LIGHTS[n]
+		book.strays.done.erase(light.id)
+		book.show_stone(false)
+		book.hold(book.TORCH,"")
+		turn_to(22.5)
+		arrive(light.way[0]+light.way[1].direction_to(light.way[0]).rotated(.9)*9.0)
+		line = "Stand still in the dark."
+	else:
+		if n==lights:
+			Loan.give_back(book)
+			try_as(Loan.KINDLE)
+		var step: String = ERRANDS[n-lights]
+		book.fire = Sunfire.blank()
+		book.fire.asked = true
+		if step!="told":
+			if book.torches()<2:
+				book.add(book.TORCH)
+				book.add(book.TORCH)
+			if book.holding(book.TORCH)=="":
+				book.hold(book.TORCH,"Left")
+			book.burned = 0.0
+		if step=="glass":
+			turn_to(12.0)
+			arrive(glass.centre+Vector2(0,-Sunglass.HALL+1.4))
+			line = "Take your torch to the pale round."
+		elif step=="told":
+			book.hold(book.TORCH,"")
+			book.fire.done = true
+			turn_to(12.0)
+			arrive(Residents.PEOPLE[Loan.ALL.kindle.teacher].place+Vector2(0,-2.0))
+			line = "Talk to %s." % Residents.PEOPLE[Loan.ALL.kindle.teacher].title.get_slice(" ",0)
+		else:
+			book.fire.hers = true
+			turn_to(12.0 if step=="noon" else 23.0)
+			arrive(Sunfire.TRY)
+			line = "Follow the stones to the fire that is out, and stand in the gap."
+	refresh()
+	fight.log_event("Development · %d of %d. %s Shift+E: %s" % [errand.next,all,line,"the next" if errand.next<all else "back to yourself"])
+
+# Somebody who could borrow this, and hasn't learned how.
+func try_as(id: String):
+	Loan.try_on(book,id)
+	book.visits.erase(Loan.MARK+id)
+	book.visits.erase(Loan.EARNED+id)
+
+func turn_to(hour: float):
+	clock.hour = hour
+	clock.moon = 14.0
+	weather.follow(clock)
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
@@ -1881,6 +2046,7 @@ func present(travel: Vector2, dt: float):
 		needs_view.advance(dt)
 	if pool_view:
 		pool_view.advance(motion.point,dt)
+		hearth_view.advance(motion.point,dt)
 		lagoon_view.visible = drift==null or not drift.out()     # nothing of it in the mist
 		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt,lights_of_their_own)
 	if dt>0:
@@ -2150,7 +2316,7 @@ func refresh():
 	hold_out(true)
 	arm_self()
 	hero.outfit_from(book)
-	hero.show_torch(book.holding(book.TORCH),torch_gives())
+	hero.show_torch(book.holding(book.TORCH),torch_told())
 	hero.show_bow(fight.archery.bow)
 	if canoe:
 		canoe.dress()
@@ -2693,6 +2859,9 @@ func respond(key: String):
 	var id := talk.speaker
 	if not talk.visible or key=="leave" or not in_talk(id) or threatened() or fight.player.health<=0:
 		talk.hide()
+		return
+	# A bow or a weapon that somebody puts into their hands.
+	if (id==Services.ARCHER and key==Services.BOW_TOPIC and fight.archery.LOAN not in book.visits or crowded_out() and key in book.Weapons.sold_by(id) and key not in book.arms) and not surely():
 		return
 	if key=="aid":
 		# Having your wounds tended is done sitting down.

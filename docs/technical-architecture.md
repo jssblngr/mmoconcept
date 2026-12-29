@@ -993,6 +993,33 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **It is drawn** by [borrowed.gd](../game/borrowed.gd), with two shaders that lie over the figure and light nothing. They are drawn once behind the loading screen ([firsts.gd](../game/firsts.gd)), so that the first time doesn't stutter.
 - **Shift+B, solo only,** puts the traveller by (`before`) and writes nothing until they are back.
 
+## 0.96 · The healer's errand
+
+*(Spoilers for what it is are in [teachers.md](teachers.md#what-a-healer-does-first).)*
+
+- **[strays.gd](../game/strays.gd) has all of it,** and [strays.json](../game/data/strays.json) the numbers, words and ways. The server steps it ([world.gd](../game/world.gd) `bring_home`), or solo play ([coast.gd](../game/coast.gd)). While nobody is on it, it costs one look at who is about, twice a second.
+- **Nothing a client can send belongs to it** but the questions to the teacher. Where somebody is, the server knows. A client is told where a light is and never whose.
+- **What is told** goes the way of the small lights that people are ([wisp.gd](../game/wisp.gd)), with numbers from 192 up (`LOST`). They are drawn larger, and light the ground ([lamps.gd](../game/lamps.gd)).
+- **Animals make way** by `led` on the encounter: in `advance` ([world.gd](../game/world.gd)) such a traveller isn't among those a creature may notice (`spares`). Playing alone the creature goes by somebody who isn't there (`nobody`).
+- **Saved** is `strays`: that they were asked, which are done, and who has said something about it. Archive 33. It is read with care, and a spoilt one is somebody who was never asked.
+- **The third** puts `earned flourish` among their visits, which [loan.gd](../game/loan.gd) `may_learn` asks for. `quest` in [loans.json](../game/data/loans.json) is one for each gift: true for both since 0.97.
+- **The ways** were found by [stray_ways.gd](../tools/stray_ways.gd), which keeps clear of dens. After a change to the land, run it and `tests/strays.gd`.
+- **Shift+E, solo only,** goes through the three and then puts the traveller back, as Shift+B does.
+
+## 0.97 · The Fighter's errand
+
+*(Spoilers for what it is are in [teachers.md](teachers.md#what-a-fighter-does-first).)*
+
+- **[sunfire.gd](../game/sunfire.gd) has all of it,** and [sunfire.json](../game/data/sunfire.json) the numbers, words and places. The server steps it ([world.gd](../game/world.gd) `rekindle`), or solo play.
+- **It is still a torch** ([torch.gd](../game/torch.gd)), with one mark more in the owner's record: `book.fire.hers`. Whatever takes a torch out of the hand ends up in `wardrobe.gd add`, or in `torch.gd burn`, and both take the mark away. So putting it out and lighting it again in the same moment gives an ordinary one.
+- **Where it begins** is one more thing that [sunglass.gd](../game/sunglass.gd) `brings` knows of.
+- **Told to others** as the highest bit of the byte that says how much a torch gives. In a row that is 2 more than it gives (`Torch.HERS`).
+- **The fire at the end** is the world's and not somebody's: `burns` and `high`, not saved, so a restart puts it out. It is told as a third bit beside the lighthouse's glass, and one byte. While it burns it is a light like any other to what lives there ([shun.gd](../game/shun.gd) `fires`).
+- **It is drawn** by [flame.gdshader](../game/art/flame.gdshader) with one number more, `gold`, and by [hearth_view.gd](../game/hearth_view.gd). Their light is in [lamps.gd](../game/lamps.gd).
+- **Saved** is `fire`: that they were asked, whether it burns and whether it is done. Archive 34.
+- **To make the end harder by night:** `catches` in sunfire.json (seconds one has to stay), `COMES` in sunfire.gd (how near they are at once, in metres) and `NERVE` in shun.gd, which goes for all of them everywhere.
+- **Shift+E, solo only,** goes on after the healer's three with four more, and then puts the traveller back.
+
 ## A server that is let down
 
 **Since 0.87.** What the server does so that a backup, a long pause, a restart or a power cut costs players little. The [review](review-0.84-scale.md#what-breaks-first) found each of these. `tests/steady.gd` and `tools/returning.sh` hold them.

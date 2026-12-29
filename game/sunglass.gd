@@ -75,9 +75,10 @@ static func azimuth(hour: float) -> float:
 	return fposmod(rad_to_deg(atan2(sin(yaw),-cos(yaw))),360.0)
 
 # What somebody has in their hand that light could do something to: -1 nothing,
-# 0 a coal that isn't awake, 1 one that is, 2 an ember that has gone dark.
+# 0 a coal that isn't awake, 1 one that is, 2 an ember that has gone dark, 3 a torch for
+# whoever has been told to bring the Sun's own fire somewhere (sunfire.gd).
 static func brings(book) -> int:
-	return 2 if Coal.dark(book) else int(Coal.awake(book)) if Coal.carried(book) else -1
+	return 3 if preload("res://sunfire.gd").wants(book) else 2 if Coal.dark(book) else int(Coal.awake(book)) if Coal.carried(book) else -1
 
 # How much of the Sun is hidden over a place, 0 to 1. The same cloud that
 # passes over the grass (skies.gd), worked out from the weather alone.
@@ -170,7 +171,13 @@ func advance(dt: float,hour: float,covered: float,people: Array) -> Array:
 func again(dt: float,people: Array,out: Array) -> bool:
 	var still := {}
 	for p in people:
-		if p[3]==2 and p[2]==0 and p[1].distance_to(centre)<ROUND:
+		if p[3] in [2,3] and p[2]==0 and p[1].distance_to(centre)<ROUND:
+			if p[3]==3 and sky!="fine":
+				# That needs the Sun itself.
+				still[p[0]] = 0.0
+				if warming.get(p[0],1.0)>0:
+					call_out(out,sky,true)
+				continue
 			still[p[0]] = warming.get(p[0],0.0)+dt
 			if turner=="" and asked=="":
 				var best := INF
@@ -181,10 +188,10 @@ func again(dt: float,people: Array,out: Array) -> bool:
 						along = i/32.0
 			if still[p[0]]>=AGAIN:
 				still.erase(p[0])
-				out.append(["lamp",p[0]])
+				out.append(["torch" if p[3]==3 else "lamp",p[0]])
 				flash = maxf(flash,.5)
 	warming = still
-	return not still.is_empty()
+	return still.values().any(func(t): return t>0)
 
 func find_people(people: Array):
 	turner = ""

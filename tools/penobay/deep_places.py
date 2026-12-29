@@ -65,7 +65,8 @@ def place(prop, marker, land):
     den("DeepGrouse",5905.5,4262.5,"grouse","wood_grouse",4)
     den("DeepLynx",5872.5,4078.5,"lynx","shade_lynx",1)
     den("DeepBristles",5925.5,4395.5,"bristleback","black_bristleback",2)
-    den("DeepWolves",5945.5,4205.5,"wolf","black_wolf",3)
+    # Well off the lane (0.97): whoever keeps to it by day is mostly left alone.
+    den("DeepWolves",5990.5,4360.5,"wolf","black_wolf",3)
 
     # ------------------------------------------------ 1. the last stumps
     way = deep.wound(deep.MOUTH)
@@ -103,9 +104,8 @@ def place(prop, marker, land):
     # ------------------------------------------------ 3. the candle road
     road = deep.cairns()
     for k,(x,n) in enumerate(road):
-        last = k==len(road)-1
         # What is scratched on it looks at the camera.
-        p("cairn",x,n,18+dice.uniform(-14,14),1.35+.4*last,pose="over" if last else "candle" if k<15 else "",number=k)
+        p("cairn",x,n,18+dice.uniform(-14,14),1.35,pose="candle" if k<15 else "",number=k)
 
     # ------------------------------------------------ 4. the lanterns
     way = deep.wound(deep.ASTRAY[1])
@@ -257,4 +257,8 @@ def place(prop, marker, land):
     lights += [(7098,4128),(7150,4140),(7205,4124),(7262,4112),(7312,4122),(7352,4150),(7376,4190)]
     for k,(x,n) in enumerate(lights):
         den(f"DeepLights{k+1}",round(x)+.5,round(n)+.5,"wisp","lost_wisp",1+(float(deep.depth(x,n))>800)+(float(deep.depth(x,n))>1150))
+    # And without candles on to the kneeling company. On the last there is the sun, over and over.
+    for k,(x,n) in enumerate(deep.ONWARD):
+        last = k==len(deep.ONWARD)-1
+        p("cairn",x,n,18+(k*37)%27-13,1.35+.4*last,pose="over" if last else "",number=len(road)+k)
     print("the deep forest:",count[0],"things,",fallen,"fallen by the way,",len(lights),"lots of lights",flush=True)

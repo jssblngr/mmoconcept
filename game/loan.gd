@@ -141,14 +141,15 @@ static func taught_by(id: String) -> String:
 
 # May they learn this? The one place where it is asked. SILENT: nobody lets on that there
 # is anything. NOT_YET: they have come far enough, and something is still to be done first.
-# What that is isn't in the game yet. When it is, it puts EARNED among their visits, and
-# "quest" in loans.json becomes true. Until then it is SILENT for everybody.
+# What that is puts EARNED among their visits (strays.gd for the Moon, sunfire.gd for the
+# Sun). "quest" in loans.json, one for each, can shut that again: then it is SILENT for
+# everybody.
 const SILENT := 0
 const NOT_YET := 1
 const YES := 2
 const EARNED := "earned "      # in book.visits, before the loan's id
 static func may_learn(book,id: String) -> int:
-	if not DATA.quest or learned(book,id) or book.ranks()<DATA.from:
+	if not ALL[id].quest or learned(book,id) or book.ranks()<DATA.from:
 		return SILENT
 	return YES if EARNED+id in book.visits else NOT_YET
 
@@ -170,8 +171,12 @@ static func answer(book,id: String,key: String) -> Dictionary:
 		return {}
 	var words: Dictionary = ALL[kind]
 	var line: String = words.learned
-	if part(book,kind)<=0 or kind==FLOURISH and not book.has_ember():
-		line = words.halfway if book.profession=="Traveller" else words.wrong
+	if part(book,kind)<=0:
+		line = words.wrong
+		book.heard[id+"/loan"] = [line]
+	elif kind==FLOURISH and not book.has_ember():
+		# Before they are sent for anything: nobody shall do all that for nothing.
+		line = words.halfway
 		book.heard[id+"/loan"] = [line]
 	elif may_learn(book,kind)!=YES:
 		line = words.soon
