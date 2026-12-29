@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.98 · The banks of the river · 29 December 2026
+
+![A high bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)
+
+- **You can't bring a canoe ashore just anywhere any more.** All the way from Talon Bend to Tamarak some banks of the river are too high and some too thick with trees.
+- **Land on the pale grey shingle.** You can see it from the water in good time, by night too.
+- **Long quiet reaches stay as open as they were,** and so do the bridges, the mill and every road along the water.
+- **Host and players update together.** Travelers keep everything. Whoever signed off where something stands now wakes a few steps from there.
+
 ## 0.97 · And for Fighters · 28 December 2026
 
 - **Somebody has found the way to it for Fighters too.** What waits for those who have come a long way can be had by both now.

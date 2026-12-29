@@ -10627,34 +10627,6 @@
 		},
 		{
 			"at": [
-				5291.5,
-				2444.5
-			],
-			"count": 1.0,
-			"creature": "moose",
-			"name": "Spruce27_12a",
-			"tile": [
-				27,
-				12
-			],
-			"variant": "cow_moose: 2, bull_moose: 1"
-		},
-		{
-			"at": [
-				5208.5,
-				2354.5
-			],
-			"count": 4.0,
-			"creature": "wolf",
-			"name": "Meadow27_12h",
-			"tile": [
-				27,
-				12
-			],
-			"variant": "grey_wolf"
-		},
-		{
-			"at": [
 				5216.5,
 				2400.5
 			],
@@ -10666,6 +10638,20 @@
 				12
 			],
 			"variant": "far_wisp"
+		},
+		{
+			"at": [
+				5291.5,
+				2444.5
+			],
+			"count": 1.0,
+			"creature": "moose",
+			"name": "Spruce27_12a",
+			"tile": [
+				27,
+				12
+			],
+			"variant": "cow_moose: 2, bull_moose: 1"
 		},
 		{
 			"at": [
@@ -35811,6 +35797,20 @@
 		},
 		{
 			"at": [
+				5240.5,
+				5080.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_26",
+			"tile": [
+				27,
+				26
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5298.5,
 				5159.5
 			],
@@ -35836,20 +35836,6 @@
 				26
 			],
 			"variant": "field_hare: 4, jack_hare: 1"
-		},
-		{
-			"at": [
-				5240.5,
-				5080.5
-			],
-			"count": 1.0,
-			"creature": "wisp",
-			"name": "Lights27_26",
-			"tile": [
-				27,
-				26
-			],
-			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -52610,7 +52596,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "749682fc1d704a99ab16a2a3197453252a8d7cef6c7637f6bb8babcc09859de0",
+	"digest": "983cd55c3c0194d2ef3866d40819c5ff3d48512f1ac871b6f788eab258f7bd29",
 	"extent": [
 		384.0,
 		960.0,

@@ -1,4 +1,4 @@
-# The banks of Saint Jonn's River (0.97, tools/penobay/banks.py): where a canoe can land and
+# The banks of Saint Jonn's River and the Aroostook (0.98, tools/penobay/banks.py): where a canoe can land and
 # where it can't, by the canoe's own rule, that nobody is shut in or wakes in a bank, and
 # that whoever walks there gets by.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/banks.gd
@@ -7,10 +7,6 @@ extends SceneTree
 const Glide = preload("res://canoe/glide.gd")
 const Trip = preload("res://canoe/trip.gd")
 const Ground = preload("res://world/ground.gd")
-# As in banks.py, by metres down the river from Talon Bend: right bank, then left.
-const PLAN := [[[130,290,"cut"],[320,440,"gravel"],[442,500,"wood"],[502,606,"gravel"],[610,720,"wood"],[740,840,"gravel"]],
-	[[80,170,"wood"],[176,264,"gravel"],[270,322,"wood"],[450,610,"cut"],[622,726,"gravel"],[740,860,"cut"]]]
-const FROM := Vector2(5130,5780)
 var failures := 0
 
 class Stand extends RefCounted:
@@ -33,12 +29,18 @@ func run():
 	var trip = Trip.new()
 	trip.coast = Stand.new()
 	trip.coast.motion = motion
-	var points: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/banks.json"))
+	# Written by banks.py: a place every five metres down the river, and the stretches
+	# by metres from Talon Bend: right bank, then left.
+	var written: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/banks.json"))
+	var points: Array = written.points
+	var kilometre := []
 	var shut := [0,0]
 	var both := 0
 	var longest := 0
+	var closest := 0
 	var count := 0
 	var said := {}
+	var wooded := 0
 	for row in points:                       # metres down, the middle, the way it goes
 		var s: float = row[0]
 		var way := Vector2(row[3],row[4])
@@ -58,20 +60,28 @@ func run():
 				shut[side] += 1
 				closed += 1
 				said[trip._refused] = said.get(trip._refused,0)+1
-			for part in PLAN[side]:
+			for part in written.plan[side]:
 				if s>part[0]+14 and s<part[1]-14:
 					if part[2]=="gravel":
 						check(open,"%s bank, %d m: gravel is a landing (%s)" % [["right","left"][side],s,trip._refused])
-					elif open:
+					elif part[2]=="wood":
+						wooded += 1
+					if open and part[2]!="gravel":
 						said["let in at "+part[2]] = said.get("let in at "+part[2],0)+1
 		count += 1
+		kilometre.append(closed)
+		if kilometre.size()>200:
+			kilometre.pop_front()
+		if kilometre.size()==200:
+			closest = maxi(closest,kilometre.reduce(func(a,b): return a+b,0))
 		both = both+1 if closed==2 else 0
 		longest = maxi(longest,both)
 	print("Of %d places: right bank shut %d, left %d, both at most %d m on end. %s" % [count,shut[0],shut[1],longest*5,said])
-	check(shut[0]+shut[1]<count*1.0+1,"at least as much open as shut")
+	print("In the closest kilometre %d of 100 are open" % (100-closest/4))
+	check(closest<=200,"at least as much open as shut, whichever kilometre one takes")
 	check(longest*5<=150,"nobody is shut in for more than 150 m")
 	check(said.get("let in at cut",0)==0,"nobody lands at a cut bank")
-	check(said.get("let in at wood",0)<=6,"and hardly anybody where the trees stand close")
+	check(said.get("let in at wood",0)<=wooded*.07,"and hardly anybody where the trees stand close")
 	# Whoever lay or stood there when it was open wakes on open ground close by.
 	var far := 0.0
 	var moved := 0
@@ -87,5 +97,26 @@ func run():
 			if wakes.distance_to(p)>8.5 or not motion.clear_spot(wakes,0):
 				check(false,"somebody at %s wakes at %s" % [p,wakes])
 	print("%d places by the water have something on them. Whoever was there wakes %.1f m off at most" % [moved,far])
+	level_water()
 	print("Banks failures ",failures)
 	quit(1 if failures else 0)
+
+# The water's surface runs level into a rock face, and the ground keeps its own shape.
+func level_water():
+	Ground.prime()
+	var side: int = Ground.SUB_POSTS
+	var posts := PackedVector3Array()
+	var paint := PackedColorArray()
+	for b in side:
+		for a in side:
+			# Water, one post of it lifted by the rock, rock, and flat rock with water beside it.
+			var y := -.45 if a<4 else .5 if a==4 else 1.7 if a<8 else -.3
+			posts.append(Vector3(a*2,y,b*2))
+			paint.append(Color(1,0,0) if a<5 or a>=20 else Color(0,1,0))
+	var before := posts.duplicate()
+	var level: PackedVector3Array = Ground.level_at_rock(posts,paint)
+	var row := side*3
+	check(posts==before,"the ground itself stays as it was")
+	check(is_equal_approx(level[row+4].y,-.45) and is_equal_approx(level[row+5].y,-.45) and paint[row+5].r>.5,"water runs level into the rock")
+	check(level[row+6].y>1.0 and paint[row+6].g>.5,"and no further")
+	check(is_equal_approx(level[row+19].y,-.3) and paint[row+19].g>.5,"low flat rock stays dry")

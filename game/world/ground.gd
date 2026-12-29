@@ -406,6 +406,7 @@ static func water_map() -> Texture2D:
 
 # What grows where: red broadleaf litter, green spruce needles, blue marsh,
 # alpha heath, 8 m a pixel. A world without the picture is open meadow.
+const STONY := Vector2(4150,5796)
 const BIOME := "res://world/biome.png"
 static func biome_map() -> Texture2D:
 	if ResourceLoader.exists(BIOME):
@@ -476,6 +477,10 @@ static func material_base() -> ShaderMaterial:
 		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
 		_material.set_shader_parameter("shingle",load("res://art/textures/shingle/color.jpg"))
 		_material.set_shader_parameter("biome",biome_map())
+		# Where the rivers' landings are, 8 m to a pixel from BOX's north-west (tools/penobay/banks.py).
+		var stony: Texture2D = load("res://world/shingle.png")
+		_material.set_shader_parameter("stony",stony)
+		_material.set_shader_parameter("stony_box",Vector4(STONY.x,STONY.y,stony.get_width()*8,stony.get_height()*8))
 		_material.set_shader_parameter("floors",load("res://art/flora/floors.webp"))
 		wet(_material)
 	return _material
@@ -561,12 +566,39 @@ static func water_arrays(vertices: PackedVector3Array,kinds: PackedByteArray,key
 		for a in SUB_POSTS:
 			colours[n] = _paint[kinds[row+mini((sx*step+a)*2,PIXELS-1)]]
 			n += 1
+	vertices = level_at_rock(vertices,colours)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_COLOR] = colours
 	arrays[Mesh.ARRAY_INDEX] = indices
 	return arrays
+
+# The surface lies on the ground's posts, so a rock face by a river would draw the water up
+# after it (0.98). Posts of rock beside a post of water, and clearly over it, get the
+# water's height instead and count as water: it runs level into the rock, which hides it.
+# So does a post of water that the rock next to it has lifted.
+const CLEAR := .6
+const LIFTED := .1
+static func level_at_rock(vertices: PackedVector3Array,colours: PackedColorArray) -> PackedVector3Array:
+	var was := colours.duplicate()
+	var level := vertices.duplicate()      # the ground's own mesh uses these too
+	for rock in [false,true]:              # the lifted water first, then the rock beside it
+		for n in was.size():
+			if was[n].g<.5 if rock else was[n].r<.5 or vertices[n].y<LIFTED:
+				continue
+			var a := n%SUB_POSTS
+			var b := n/SUB_POSTS
+			var low := INF
+			for q in range(maxi(b-1,0),mini(b+2,SUB_POSTS)):
+				for p in range(maxi(a-1,0),mini(a+2,SUB_POSTS)):
+					var k := q*SUB_POSTS+p
+					if was[k].r>.5:
+						low = minf(low,level[k].y)
+			if low<vertices[n].y-(CLEAR if rock else LIFTED):
+				level[n].y = low
+				colours[n] = _paint[WATER]
+	return level
 
 # What survey() and Map.read_chunk() look up, made once and only read from
 # then on. On the main thread, before another is asked to do either.

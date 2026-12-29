@@ -472,5 +472,6 @@ class Landscape:
         z = self.height[::-1]
         Image.fromarray(np.stack([z>>8,z&255,z>>8],axis=2).astype(np.uint8)).save(world/"relief.png")
         frontier.biome_picture().save(world/"biome.png",optimize=True)
+        banks.stony().save(world/"shingle.png",optimize=True)
         self.crops.crop((1152,2688,2112,4992)).transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(world/"crops.png")
         return macro

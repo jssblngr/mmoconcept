@@ -181,7 +181,7 @@ def read_uid(res_path):
             uid = uid_file.read_text().strip()
         else:
             head = full.read_text(errors="ignore")[:300]
-            m = re.search(r'uid="(uid://[^"]+)"', head)
+            m = re.search(r'\[gd_scene[^\]]*uid="(uid://[^"]+)"', head)
             if m:
                 uid = m.group(1)
     UID_CACHE[res_path] = uid

@@ -17,6 +17,8 @@ uniform sampler2D shingle : repeat_enable, filter_linear_mipmap;
 uniform sampler2D glare : repeat_enable, filter_linear; // art/waves.gdshader
 uniform sampler2D lanes : filter_linear, repeat_disable;
 uniform sampler2D biome : filter_linear, repeat_disable, hint_default_transparent;
+uniform sampler2D stony : filter_linear, repeat_disable, hint_default_black; // tools/penobay/banks.py
+uniform vec4 stony_box = vec4(0., 0., 1., 1.); // west, north, and how wide and deep
 uniform sampler2DArray floors : filter_linear_mipmap, repeat_enable;
 #include "res://world/room.gdshaderinc"
 uniform float dim = 1.0;
@@ -47,13 +49,18 @@ void vertex() {
 	int k = int(texelFetch(kinds, clamp(ivec2(UV / pixel_size), ivec2(0), textureSize(kinds, 0) - 1), 0).r * 255. / 40. + .5);
 	vec4 here = trusting(water_at(world.xz), k == 4 || k == 6 ? 1. : 0., k == 5 ? 1. : 0.);
 	over = 0.;
-	if (world.y < 1. || here.z > 0.) {
+	// A rock face is dry above the water's surface, and so is water's own ground where
+	// the rock beside it lifts it (ground.gd, level_at_rock): the green ends in a line.
+	float stands = world.y;
+	bool proud = (k == 5 && stands > .6 || k == 4 && stands > .1) && stands < 6.;
+	if (!proud && (world.y < 1. || here.z > 0.)) {
 		float lively = 1. - smoothstep(55., 95., distance(world, CAMERA_POSITION_WORLD));
 		float drop = bed_drop(here);
 		over = water_level(world.y, here, world.xz, lively) - world.y + drop;
 		VERTEX.y -= drop;
 		world.y -= drop;
 	}
+	if (proud) over = -stands;
 }
 
 int kind_at(ivec2 p) {
@@ -196,7 +203,20 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span, inout float pools)
 		// Wind ripples, shells and dry weed; greyer and stonier here and there.
 		vec4 sand = lay(5., field, dx, dy, g);
 		float coarse = smoothstep(.52, .74, textureGrad(grain, field * .05 + .3, dx * .05, dy * .05).r);
-		return vec4(sand.rgb * mix(vec3(.80, .77, .72), vec3(.66, .66, .64), coarse), .36 + .22 * sand.a);
+		vec4 beach = vec4(sand.rgb * mix(vec3(.80, .77, .72), vec3(.66, .66, .64), coarse), .36 + .22 * sand.a);
+		vec2 on = (field - stony_box.xy) * vec2(1., -1.) / stony_box.zw;
+		float shingly = on == clamp(on, 0., 1.) ? smoothstep(.25, .6, texture(stony, on).r + (g - .5) * .5) : 0.;
+		if (shingly > .01) {
+			// A river's landing: pale grey stones, small ones washed in between.
+			vec3 big = textureGrad(shingle, field * .19, dx * .19, dy * .19).rgb;
+			vec3 small = textureGrad(shingle, field.yx * .47 + .4, dx.yx * .47, dy.yx * .47).rgb;
+			vec3 stone = mix(small, big, smoothstep(.40, .56, g + (big.g - .4) * .5));
+			float grey = dot(stone, vec3(.33));
+			// Texture and light by themselves come out as snow.
+			stone = mix(vec3(grey), stone, .5) * vec3(1.06, 1.08, 1.12) * (.78 + .95 * grey) * (.88 + .24 * fine);
+			beach = mix(beach, vec4(stone, .36 + .4 * grey), shingly);
+		}
+		return beach;
 	}
 	return cliff_face(grain, world, facing, span, .35);
 }
@@ -240,6 +260,10 @@ void fragment() {
 		share[3] *= keep;
 		share[5] += bare;
 	}
+	// So does the bed where a rock face lifts it out of the water.
+	float face = share[4] * smoothstep(0., -.12, over) * smoothstep(.80, .66, facing.y);
+	share[4] -= face;
+	share[5] += face;
 	float water = share[4] + share[6];
 	vec3 color = vec3(0.);
 	float total = 0.;

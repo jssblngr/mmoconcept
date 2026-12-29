@@ -1795,3 +1795,17 @@ They are gone from today's files. The Git history still has them.
 - **How frightening it is at the end** is left as it came out. By night it is no harder than by day.
 
 **Not decided:** whether the end wants to be more frightening by night.
+
+## 29 December · The banks of the river
+
+*Version 0.98.0.*
+
+**Creator direction.** "you shouldn't be able to bring your canoe ashore just anywhere. Some riverbanks are too high or deeply forested. If that's not how the rivers/thoroughfares are currently, we should adjust them to be so." Of the first 800 metres: "Yes, do the whole river", with grey gravel at the landings.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Not evenly.** Two long quiet reaches have nothing at all, one of them half a kilometre. At one bend both sides stand high.
+- **About seven places in ten are open.** Both banks are never shut for more than about a hundred metres on end.
+- **Only landings are shingle.** An open bank keeps its sand, and one can land there as well.
+- **The woods are mostly bare trunks,** so that nobody is lost from sight in them.
+
+**Not decided:** the thoroughfares between the lakes. They come next, as a step of their own.

@@ -1068,14 +1068,17 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ## The banks of a river
 
-**A first stretch of 800 metres, 28 December,** from Talon Bend past the log bridge. [banks.py](../tools/penobay/banks.py) names each bank by metres down the river: `cut`, `wood` or `gravel`. What isn't named stays as it was. [landscape.py](../tools/penobay/landscape.py) asks it for the ground and [wilds.py](../tools/penobay/wilds.py) for the trees, so a full build keeps it.
+**The whole river, 0.98,** from Talon Bend to where it lets go above Tamarak: 4.7 km. [banks.py](../tools/penobay/banks.py) names each bank by metres down the middle: `cut`, `wood` or `gravel`. What isn't named stays as it was. [landscape.py](../tools/penobay/landscape.py) asks it for the ground and [wilds.py](../tools/penobay/wilds.py) for the trees, so a full build keeps it.
 
-- **Cut bank,** on the outside of a bend: a rock face nobody can walk on, 2.1 m high, and turf behind it that falls away over 40 m.
-- **Wood:** alder, spruce and willow about every two metres, from the water to ten metres in.
-- **Gravel,** on the inside: a pale landing 12 m wide.
+- **Cut bank,** on the outside of a bend: a rock face nobody can walk on, 2.1 m high or as high as its stretch says, and turf behind it that falls away over 40 m.
+- **Wood:** a trunk about every two metres, from the water to ten metres in. Most are bare. Crowns stand five metres apart and never on the side of the camera, so whoever walks there is seen.
+- **Gravel,** on the inside: a landing 12 m wide. It is `SAND` like any beach. `world/shingle.png` (8 m to a pixel) tells the ground shader to draw it as pale stones.
+- **Open on purpose:** 860 to 1060 m, 3080 to 3550 m, both bridges, the mill, the point where the two rivers meet, and everything after 4360 m.
 
-![A cut bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)
+![A high bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)
 
-**Measured:** six places in ten open, both banks shut for at most 35 m on end, five landings. Whoever signed off where something stands now wakes at most 3.5 m from there. `tests/banks.gd` holds all that. On the widest view the thickest spot draws 642,000 triangles in 139 draws where it was 220,000 in 111, as much as the Blackspruce by the fort. Open banks and cut banks cost what they did.
+**The water runs level into rock.** A river's surface takes its height from the ground's posts, which drew it up any rock face beside it. [ground.gd](../game/world/ground.gd) `level_at_rock` gives posts of rock that stand 0.6 m over a neighbouring post of water the water's height, in the surface's mesh only. The rock hides the rest. That goes for every shore.
 
-**After a change:** `python3 tools/penobay/build_world.py --force`, then import and `rebake.gd`. On another computer some 370 tiles differ by the last decimal of a tree's height. Put those back with Git and keep the river's.
+**Measured:** 73 places in 100 are open, 63 in the closest kilometre, and both banks are shut for at most 100 m on end. Whoever signed off where something stands now wakes at most 3.5 m from there. On the widest view the thickest woods draw 476,000 triangles in 170 draws where it was 211,000 in 105. The first sample, with more crowns, took 642,000. High banks and landings cost what the open bank did.
+
+**After a change:** `python3 tools/penobay/banks.py` writes down the stretches for `tests/banks.gd`. Then `python3 tools/penobay/build_world.py --force`, import and `rebake.gd`. A build also rewrites tiles that only differ by the last decimal of a tree's height, or that other tools have since had a hand in. Build once without the change and once with it, and take only the tiles that differ between the two.

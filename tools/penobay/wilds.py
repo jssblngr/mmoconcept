@@ -392,10 +392,14 @@ def grow(builders, land, roads):
         if banks.touches(ox,oy,TILE):
             # The thickets by the river and what lies on its landings, with dice of their own.
             before,rng = rng,np.random.default_rng(970000+gy*100+gx)
+            crowns = [r for r in spots]
             def by_the_river(x,n,kind,edge,free,f,wet,p,q):
                 for k in np.flatnonzero((kind==GRASS)&free&(p<banks.thicket(x,n,wet))):
                     if apart(x[k:k+1],n[k:k+1],1.45)[0]:
-                        add(pick(banks.TREES),x[k],n[k],rng.uniform(.8,1.2))
+                        leafy = banks.crown(x[k],n[k],wet[k]) and all(math.hypot(x[k]-a,n[k]-b)>banks.SPREAD for a,b in crowns)
+                        if leafy:
+                            crowns.append((x[k],n[k]))
+                        add(pick(banks.CROWNS if leafy else banks.BARE),x[k],n[k],rng.uniform(.8,1.2))
                         spots.append((x[k],n[k]))
             def washed_up(x,n,kind,edge,free,f,wet,p,q):
                 for k in np.flatnonzero((kind==SAND)&free&(p<banks.landing(x,n,wet))):
