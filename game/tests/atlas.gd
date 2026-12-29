@@ -256,8 +256,8 @@ func talking():
 	for page in 4:
 		for group in talk.groups():
 			for r in group[1]:
-				if r.kind in ["ware","sale"] and r.id not in met:
-					met.append(r.id)
+				if r.kind in ["ware","sale"] and r.key not in met:
+					met.append(r.key)
 		talk.sale_page += 1
 	check(["torch","bandage","grain","silk","shell","quill","scute","chitin"].all(func(id): return id in met),"and Marl gets round to everything (%s)" % [met])
 	# Bait and lures are for whoever has a rod (0.91).
