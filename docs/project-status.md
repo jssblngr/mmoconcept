@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Yes, build the channel", to a sketch of it and to turning the canoe round gently on Keg Lake.
 
-Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.99.0`, protocol 90, archive 34, and new land in three tiles: tile check `aef23b23f904`. The canoe itself is still for solo play.
+**On `main` since 29 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.99.0`, protocol 90, archive 34, and new land in three tiles: tile check `aef23b23f904`. The canoe itself is still for solo play.
 
 - **The channel between Talon Bend and Keg Lake,** 200 metres long and 60 wide, has banks like the river's: close trees and a high bank, a grey landing on either side, both mouths open.
 - **Mist on Keg Lake** lies where the built land ends, by day and by night. The canoe comes round about 45 metres before it, and one line says so. Before, it stopped dead in open water.
