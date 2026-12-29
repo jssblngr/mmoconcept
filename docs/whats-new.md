@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.101 · At your word · 29 December 2026
+
+![The orders for a lucid, above the bar](art/lucid/orders.jpg)
+
+- **You can tell a lucid what to do.** A small row above your bar, on 7, 8, 9 and 0: as they see fit, stay close, wait here, and lead them.
+- **Lead them, and you steer them yourself** for a short while, with your own eyes closed. A blow wakes you.
+- **Everybody can walk through a lucid now.**
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.100 · Fast asleep · 29 December 2026
 
 ![A friend's lucid beside the traveler who dreams them](art/lucid/beside.jpg)

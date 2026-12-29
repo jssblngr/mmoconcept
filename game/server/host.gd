@@ -726,6 +726,14 @@ func handle(s: Session,msg: Array):
 			var line: String = lucid(s,g,other) if op=="lucid" else world.lucids.let_go(s.who,other)
 			if line:
 				world.tell(s.who,World.Sharing.MARK+line)
+		"order":
+			# What those who walk with them are to do (server/lucid.gd).
+			if not g or not world.lucids.ORDERS.has(text_arg(msg,1)):
+				return
+			g.idle_tick = world.tick
+			var line: String = world.lucids.order(g,text_arg(msg,1))
+			if line:
+				g.fight.log_event(line)
 		_:
 			strike(s)
 
@@ -1047,6 +1055,10 @@ func run_tick():
 			if sessions.has(peer):
 				tell_shares(sessions[peer])
 	world.notices.clear()
+	for who in world.lucids.stirred:
+		if by_character.has(who):
+			send(by_character[who],Protocol.S_ORDERS,world.lucids.told(who))
+	world.lucids.stirred.clear()
 	if world.tick%ROSTER_EVERY==0:
 		tell_who()
 	for peer in drops.keys():

@@ -1,6 +1,20 @@
-# Thrice Owed · POC 0.100.0
+# Thrice Owed · POC 0.101.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.101 · At your word · 29 December
+
+**Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally", above the normal actions. And: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away."
+
+**On the branch `claude/clever-mayer-vrhqm3`, not on `main`,** together with 0.100. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.101.0`, protocol 92, archive 34, tile check still `aef23b23f904`. Shared play only.
+
+- **A small row above the bar while a lucid walks with you,** on the keys after the bar's own: 7 as they see fit, 8 stay close, 9 wait here, 0 lead them. No other key is new.
+- **Leading:** for 20 seconds you steer them, the view goes with them, and you stand still with your eyes closed. A blow opens them, and so do Esc and anything you do yourself. Then 30 seconds of rest.
+- **Left somewhere and called,** they walk back the way they went. If they get no further they are simply there, after 20 seconds at most. Go further than 35 metres, about as far as you can see them, and they come by themselves.
+- **Nobody is blocked by a lucid any more.** Everybody walks through them.
+- [Choices, and what is still open](decisions.md#29-december--at-your-word) · [How it works](technical-architecture.md#0101--orders-for-whoever-walks-with-you) · [Tests](playtesting.md#0101--at-your-word)
+
+**Next, for a session of its own:** all the development keys in one panel on Shift+F12, which can become a GM's. [The brief](dev-panel.md) has the list, and one decision that has to come first.
 
 ## 0.100 · Fast asleep · 29 December
 

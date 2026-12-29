@@ -66,6 +66,7 @@ Playing together
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
+| 7, 8, 9, 0 | While a [friend’s lucid](#telling-them-what-to-do) walks with you: as they see fit, stay close, wait here, lead them |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
@@ -180,6 +181,17 @@ A friend who is signed out can walk with you in their sleep. Press O, choose the
 You can bring one at a time. You have to have travelled together for a while first, and none of your own travelers can come. A lucid is as strong as you are, however far your friend has come, because you can't dream anybody stronger than yourself. So bring whom you like.
 
 Your friend learns a little from it, out of what you learn, as if you shared with them. They hear about it when they sign in, and that is also when their lucid leaves you. Nothing they own comes along, and nothing can happen to it.
+
+### Telling them what to do
+
+While somebody walks with you there is a small row above your bar. Click there, or press the number.
+
+- **7 · As they see fit.** What they do by themselves.
+- **8 · Stay close.** Right behind you, and they strike nobody, even if something is at them. A Healer still mends.
+- **9 · Wait here.** They stand where they are and see only to what comes to them. If you go so far that you lose sight of them, they stop waiting and come after you.
+- **0 · Lead them.** You close your eyes and steer them for a short while. The same key again or Esc brings you back. So does a blow, or anything you do yourself. Then they need a moment before you can do it again. To leave them somewhere, lead them there and press 9.
+
+When you call them back they walk, and if there is no way they are simply with you again after a while. You can walk through any lucid, whoever dreams them.
 
 A lucid is no substitute for company. Teachers don't count them, they win nothing, and Barrow wants to be raised by real hands.
 

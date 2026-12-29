@@ -3546,6 +3546,25 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.101 · At your word
+
+Version 0.101.0, protocol 92, archive 34, tile check `aef23b23f904`. [What was decided](decisions.md#29-december--at-your-word) · [How it works](technical-architecture.md#0101--orders-for-whoever-walks-with-you)
+
+**Mac route, ten minutes, `Kettlewick.command`.** Bring Thorn along as in [0.100](#0100--fast-asleep), steps 1 to 3. Then in Mara's window:
+1. **Look at the small row above your bar.** Is it plain what each of the four is for, without pointing at them?
+2. **9, and walk off.** Thorn waits. Keep going: at about the edge of what you can see they give up and come after you.
+3. **8, and walk into a creature.** Thorn keeps right behind you and strikes nobody. **7,** and they join in.
+4. **0, and steer.** You are Thorn for 20 seconds. Does it feel sluggish next to steering yourself? Is it plain that Mara is standing there with nobody at home?
+5. **Lead them round behind a house and press 9.** Walk to the other side and press 7. Do they find their way?
+6. **Lead them while a creature is at Mara.** The first blow should bring you back.
+
+- **`tests/lucid.gd`,** about 25 seconds: every order, by itself and in a fight, who may give one, the edge of how far one can be led, and everything that ends it.
+- **Sent somewhere awkward and called from far off,** in the same suite. 54 times: led about at random from the font, inside houses, upstairs and at the doorways of the hive, told to wait, and left as far as Mara got, up to 35 metres. All 54 were with her again within 20 seconds. From the font, houses and upstairs, 27 of 30 came on foot. In the hive she was mostly through a doorway and too far off already before she called, and there they are simply with her.
+- **`sh tools/lucid.sh`,** a minute and a half, a real server and two clients: by the keys, by a click and by Esc. While Thorn was led 13 metres, Mara didn't move and nothing had to be put right. This run found that a client could think the rest was over a moment before the server did.
+- **Linux, Godot 4.7.2: 0 failures** in route, combat, traveler, replay, hunt, lucid, accounts, sharing, select, content, chunking, picture, leaks, draw, company, barrow, group, hands, teachers, coach, archery, bar, system, chat, wisp, canoe, `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`.
+- **Pictures** of the row, while they wait, while they are led and beside an open page, and of the Keys page (`tests/lucid_views.gd`, with `orders`).
+- **Not tried on a Mac,** and nobody has led one by hand. How it feels over a slow connection is unknown.
+
 ## 0.100 · Fast asleep
 
 Version 0.100.0, protocol 91, archive 34, tile check `aef23b23f904`. [What was decided](decisions.md#29-december--fast-asleep) · [How it works](technical-architecture.md#0100--friends-who-walk-in-their-sleep)

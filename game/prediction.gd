@@ -105,8 +105,8 @@ func accept(f,frame,who) -> bool:
 		return false
 	neighbors.clear()
 	for name_tag in frame[1]:
-		# One's own lucids are no obstacle, except to a hand that would mend them (world.gd bodies).
-		if name_tag!=who and (not name_tag.ends_with("~"+who) or frame[1][name_tag][3]<frame[1][name_tag][17] and frame[1][who][16]):
+		# Lucids are no obstacle, except to a hand that would mend them (world.gd bodies).
+		if name_tag!=who and (not "~" in name_tag or frame[1][name_tag][3]<frame[1][name_tag][17] and frame[1][who][16]):
 			neighbors.append(frame[1][name_tag])
 	var row = frame[1][who]
 	var before: Vector2 = f.motion.point

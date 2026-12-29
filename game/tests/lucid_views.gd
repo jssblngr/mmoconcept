@@ -2,7 +2,8 @@
 # day and by night, and of the Travelers page. Server replies are injected.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1280x720x24" \
 #     godot --fixed-fps 60 --resolution 1280x720 -s tests/lucid_views.gd -- client
-# With "near" only the first. Images go to user://views/.
+# With "near" only the first, with "orders" only the row above the bar (orders.gd).
+# Images go to user://views/.
 extends SceneTree
 
 var scene
@@ -33,6 +34,35 @@ func show_world():
 		for other in net.others.values():
 			other.animate(scene,1./60)
 		await process_frame
+
+# The row above the bar: as they see fit, waiting with something to pick up, and led.
+func orders():
+	var row = scene.orders
+	var tell := func(order: String,led: float,rest: float):
+		net.on_packet(1,net.Protocol.message(net.Protocol.S_ORDERS,[["Thorn~Mara","Thorn",order,led,rest,world.lucids.ORDERS]]))
+	scene.zoom = 14
+	tell.call("free",0.0,0.0)
+	await show_world()
+	await shot("orders-free")
+	tell.call("wait",0.0,21.0)
+	scene.action.text = "Pick up  ·  E"
+	scene.action.show()
+	await shot("orders-wait")
+	scene.action.hide()
+	world.people["Thorn~Mara"].fight.motion.point += Vector2(4,7)
+	tell.call("wait",14.0,0.0)
+	row.lean = 1.0
+	await show_world()
+	for i in 12:
+		await show_world()
+	await shot("orders-lead")
+	tell.call("free",0.0,0.0)
+	scene.open_page("satchel")
+	await shot("orders-page")
+	scene.panel.hide()
+	scene.system.open("keys")
+	await shot("keys")
+	scene.system.hide()
 
 func run():
 	RenderingServer.render_loop_enabled = false
@@ -66,6 +96,10 @@ func run():
 	world.people.Wren.fight.motion.point = at+Vector2(-1.3,0)
 	for g in world.people.values():
 		g.fight.player.facing = Vector2(0,-1)
+	if "orders" in OS.get_cmdline_user_args():
+		await orders()
+		quit()
+		return
 	scene.zoom = 7
 	await show_world()
 	net.others["Thorn~Mara"].tag.show()

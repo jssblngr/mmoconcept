@@ -26,6 +26,7 @@ run halfway 45
 run hands 35
 run hive_fights 205
 run lagoon 35
+run lucid 40
 run moonlight 30
 run picture 50
 run plots 70
@@ -49,7 +50,7 @@ together forge 24
 together hands 26
 together life 23
 together loan 60
-together lucid 60
+together lucid 100
 together moon 105
 together online 158
 together returning 68

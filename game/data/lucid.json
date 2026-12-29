@@ -1,5 +1,5 @@
 {
-	"about": "A lucid is a friend's traveller who walks with you while the friend is signed out (server/lucid.gd). Online only. most: how many anybody may ever have with them. It is 1 for now, and while it is, no milestone opens a place, though they are remembered already. places: how many without any milestone. milestones: falls is the id of a creature or variant from creatures.json, and people is how many real travellers have to have had a part in it, lucids not counted. Each of them has a place more from then on. together: seconds two travellers must have been near each other before one can come as the other's lucid, and near is how near, in metres. together_dev is the same on a development server. whole: skills that come along as they are, before the rest is brought to your measure. whole_most: the most of the measure they may take, 0.5 being half. a_day: how much a friend may learn in a day from walking with others while asleep, 1 being what their next lesson takes. rest: seconds before one who has fallen can come again. stays: seconds one lies there when nobody near could raise them. lines: what is said. {who} is the friend, {with} whoever they walked with and {beast} the last creature, with a or an before it. Never a number in any of them.",
+	"about": "A lucid is a friend's traveller who walks with you while the friend is signed out (server/lucid.gd). Online only. most: how many anybody may ever have with them. It is 1 for now, and while it is, no milestone opens a place, though they are remembered already. places: how many without any milestone. milestones: falls is the id of a creature or variant from creatures.json, and people is how many real travellers have to have had a part in it, lucids not counted. Each of them has a place more from then on. together: seconds two travellers must have been near each other before one can come as the other's lucid, and near is how near, in metres. together_dev is the same on a development server. whole: skills that come along as they are, before the rest is brought to your measure. whole_most: the most of the measure they may take, 0.5 being half. a_day: how much a friend may learn in a day from walking with others while asleep, 1 being what their next lesson takes. rest: seconds before one who has fallen can come again. stays: seconds one lies there when nobody near could raise them. waits: how far off, in metres, you may go before one who was told to wait comes after you. lead: seconds you can steer one yourself, lead_rest: seconds until you can again, and reach: how far from you they can go meanwhile, in metres. lines: what is said. {who} is the friend, {with} whoever they walked with and {beast} the last creature, with a or an before it. Never a number in any of them.",
 	"most": 1,
 	"places": 1,
 	"milestones": [
@@ -14,6 +14,10 @@
 	"a_day": 1.0,
 	"rest": 300,
 	"stays": 20,
+	"waits": 35,
+	"lead": 20,
+	"lead_rest": 30,
+	"reach": 18,
 	"lines": {
 		"comes": "{who} walks beside you, fast asleep.",
 		"goes": "{who} turns over, and is gone.",
@@ -30,6 +34,13 @@
 		"tired": "{who} sleeps too deeply. Try again in a while.",
 		"fallen": "{who} fades where they fell.",
 		"lost": "The server can’t find {who}. Tell your host.",
+		"behind": "{who} can’t feel you any more, and comes after you.",
+		"leads": "You close your eyes, and see with {who}’s.",
+		"opens": "You open your eyes.",
+		"start": "You wake with a start.",
+		"sleepy": "{who} sleeps on. Try again in a moment.",
+		"hands": "Not while your hands are busy.",
+		"apart": "{who} is too far away from you.",
 		"dreamt": "You dreamt of walking with {with}.",
 		"hunted": "You dreamt of a hunt with {with}. The last thing you remember is {beast}."
 	}

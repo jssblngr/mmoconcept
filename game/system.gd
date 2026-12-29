@@ -45,6 +45,7 @@ const COLUMNS := [
 			["Cmd + click","Select a traveler","online"],
 			["S / U","Share with them, or stop","online"],
 			["P","Change places, even at a run","online"],
+			["7 – 0","Orders for your lucid","online"],
 			["F6","Back to your travelers","online"],
 		]],
 	],
@@ -78,7 +79,7 @@ const COLUMNS := [
 		]],
 	],
 ]
-const LINE := 20.0           # one key
+const LINE := 19.0           # one key
 const CAPS := 96.0           # room for the key itself
 var coast
 var page := "settings"

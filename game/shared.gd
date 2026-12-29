@@ -440,6 +440,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		Protocol.S_ENTERED:
 			coast.disembark()
 			coast.weather.trails.clear()
+			coast.orders.hear([])
 			who = data.name
 			character = who
 			phase = "world"
@@ -460,6 +461,8 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				coast.murmurs.say(data[0],data[1])
 		Protocol.S_CLOSE:
 			closed = data
+		Protocol.S_ORDERS:
+			coast.orders.hear(data)
 		Protocol.S_ROSTER, Protocol.S_CAME, Protocol.S_SHARES:
 			if bytes[0]==Protocol.S_ROSTER:
 				shares = data
@@ -504,6 +507,7 @@ func teardown_world():
 	coast.system.hide()
 	coast.action.hide()
 	coast.bar.hide()
+	coast.orders.hear([])
 	coast.hud.hide()
 	coast.dock.hide()
 	coast.panel.who = ""
@@ -818,9 +822,13 @@ func play(heading: Vector2,dt: float):
 	if bow.aiming:
 		bow.point(f,heading,coast.from_hero()/coast.get_viewport().get_visible_rect().size.y)
 	var walking: bool = coast.following and not bow.aiming
-	prediction.predict(f,heading,walking,bow.aiming)
+	# Whoever leads their lucid (orders.gd) stands still, and it goes where they steer.
+	var leads: bool = coast.orders.leading()
+	if leads:
+		bow.lower()
+	prediction.predict(f,Vector2.ZERO if leads else heading,walking and not leads,bow.aiming)
 	if linked():
-		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,walking,bow.aiming,bow.pull,bow.let_go),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
+		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,walking,bow.aiming,bow.pull,bow.let_go,leads),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
 	bow.advance(f,dt)
 	f.message_time -= dt
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)

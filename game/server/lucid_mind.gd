@@ -6,6 +6,10 @@ extends RefCounted
 #
 # They never begin a fight. They join one when something is after whoever they are
 # with, or once that one has struck it.
+#
+# Whoever dreams them can tell them otherwise (order): "free" is all of this, "close"
+# is right behind and no blow struck, and "wait" is to stay where they are and only see
+# to what reaches them there. And for a short while that one can steer them (led).
 
 const Care = preload("res://care.gd")
 const Scent = preload("res://world/scent.gd")
@@ -28,6 +32,20 @@ const MENDS := .9            # they mend whoever has less of their Health than t
 const FOR := [.45,.6]
 const WHILE := [.35,.6]
 
+const HOLD := 2.4            # who waits sees to nothing further from their place than this
+const NIGH := 5.0            # and who stays close to nobody further from their friend
+const HEEL := [1.4,2.2]      # CLOSE and FAR for whoever stays close
+const PATH := 120            # crumbs, while they have yet to walk the way
+const HOMEWARD := 15.0       # seconds they may take over it, as long as they get on
+
+var order := "free"
+var post := Vector2.INF      # where they wait
+var led := 0.0               # seconds they are still steered by their friend
+var was := 0.0               # the Health that one had a tick ago
+var homeward := 0.0          # seconds left to come back on foot from where they were sent
+var nearest := INF           # how near they have come meanwhile
+var gets_on := false         # they have passed another place of the way
+
 var trail := []              # where their friend has walked: [place, storey]
 var target = null            # the creature they are at
 var patient := ""            # whom they mend
@@ -45,6 +63,7 @@ func forget():
 	lost = false
 	late = 0.0
 	apart = 0.0
+	homeward = 0.0
 	held = 0
 	aside = 0
 	before = Vector2.INF
@@ -54,7 +73,14 @@ func think(world,l,g):
 	l.received = world.tick
 	m.passes = g.fight.motion.passes      # barred ways open for them as for their friend
 	tread(g)
-	if strayed(l,g):
+	if led>0:
+		follow_hand(world,l,g)
+		return
+	if order=="wait" and (lost or m.point.distance_to(g.fight.motion.point)>world.lucids.DATA.waits):
+		order = "free"
+		world.lucids.stirred[g.who] = true
+		g.fight.log_event(world.lucids.line("behind",l.dream.who))
+	if order!="wait" and strayed(l,g):
 		world.untended(l)
 		world.lucids.appear(l,g)
 	if (world.tick+l.number)%LOOKS==0:
@@ -69,11 +95,93 @@ func think(world,l,g):
 	var p = l.fight.player
 	var rests: bool = p.health<p.vitality and not target and g.safe()
 	if way==Vector2.ZERO and not patient and (not target or l.book.has_ember()):
-		# While their friend stands at a font, they see to their own wounds in it.
-		way = heading(l,m.map.near_font(m.point)) if rests and not l.safe() else Vector2.ZERO if rests else follow(l,g)
+		way = idle(l,g,rests)
 	l.direction = way.limit_length()
 	l.active = way!=Vector2.ZERO
 	l.tending = rests and not l.active and l.safe()
+
+# With nothing to see to.
+func idle(l,g,rests: bool) -> Vector2:
+	var at: Vector2 = l.fight.motion.point
+	if order=="wait":
+		return heading(l,post) if at.distance_to(post)>.5 else Vector2.ZERO
+	if rests:
+		# While their friend stands at a font, they see to their own wounds in it.
+		return Vector2.ZERO if l.safe() else heading(l,l.fight.motion.map.near_font(at))
+	return follow(l,g)
+
+# ------------------------------------------------------------ being told
+
+func tell(l,what: String):
+	order = what
+	post = l.fight.motion.point
+	target = null
+	patient = ""
+	walking = false
+	late = 0.0
+	apart = 0.0
+	homeward = HOMEWARD
+	nearest = INF
+
+# No blow of theirs falls.
+func holds_back() -> bool:
+	return order=="close" and led<=0
+
+func lead(g,time: float):
+	led = time
+	was = g.fight.player.health
+	target = null
+	patient = ""
+
+# They walk by themselves again, from where they are.
+func release(world,l,g,why:=""):
+	if led<=0:
+		return
+	led = 0.0
+	l.dream.again = world.tick+int(world.lucids.DATA.lead_rest*60)
+	l.fight.care.release()
+	tell(l,order)
+	world.lucids.stirred[g.who] = true
+	if why:
+		g.fight.log_event(world.lucids.line(why,l.dream.who))
+
+# They go where their friend steers them, who stands with closed eyes meanwhile. A blow
+# opens those, and so does whatever that one does with their own hands (world.gd action).
+func follow_hand(world,l,g):
+	led = maxf(0.001,led-DT)
+	var p = g.fight.player
+	var hurt: bool = p.health<was
+	was = p.health
+	if hurt or p.health<=0 or g.light:
+		return release(world,l,g,"start")
+	if led<=.001 or not world.lucids.in_reach(l,g) or world.making.busy(g.who):
+		return release(world,l,g,"opens")
+	retrace(l)
+	var way := Vector2.ZERO
+	if g.leads and world.tick-g.received<=20:
+		way = g.leads[0]
+	# Along the edge of how far they can go, and not beyond it.
+	var from: Vector2 = g.fight.motion.point
+	var out: Vector2 = from.direction_to(l.fight.motion.point)
+	if l.fight.motion.point.distance_to(from)>world.lucids.DATA.reach-.5 and way.dot(out)>0:
+		way -= out*way.dot(out)
+	l.direction = way.limit_length()
+	l.active = g.leads and g.leads[1] and way!=Vector2.ZERO
+	l.tending = false
+
+# The way back to their friend's footsteps, without its loops.
+func retrace(l):
+	var at: Vector2 = l.fight.motion.point
+	var storey: int = l.fight.motion.storey
+	if trail and trail[0][0].distance_squared_to(at)<CRUMB*CRUMB:
+		return
+	for i in range(trail.size()-1,-1,-1):
+		if trail[i][1]==storey and trail[i][0].distance_squared_to(at)<1.7:
+			trail = trail.slice(i)
+			return
+	trail.push_front([at,storey])
+	if trail.size()>PATH:
+		trail.pop_front()
 
 # ------------------------------------------------------------ walking
 
@@ -92,7 +200,7 @@ func tread(g):
 			lost = true
 	if trail.is_empty() or trail[-1][0].distance_squared_to(at)>=CRUMB*CRUMB:
 		trail.append([at,g.fight.motion.storey])
-		if trail.size()>CRUMBS:
+		if trail.size()>(PATH if order=="wait" or led>0 else CRUMBS):
 			trail.pop_front()
 
 func strayed(l,g) -> bool:
@@ -100,6 +208,17 @@ func strayed(l,g) -> bool:
 	var off: float = m.point.distance_to(g.fight.motion.point)
 	late = late+DT if off>BEHIND and not target else 0.0
 	apart = apart+DT if not m.shares_space(g.fight.motion) else 0.0
+	if late<=0 and apart<=0:
+		homeward = 0.0
+	elif homeward>0:
+		# Called back from somewhere, they walk, however far it is. Only if they get no
+		# further, or it takes them too long, are they simply there.
+		homeward -= DT
+		if gets_on or off<nearest-.3:
+			nearest = minf(nearest,off)
+			late = 0.0
+			apart = 0.0
+	gets_on = false
 	return lost or late>LATE or apart>APART
 
 func follow(l,g) -> Vector2:
@@ -113,7 +232,9 @@ func follow(l,g) -> Vector2:
 		# In their way. Whoever dreams them walks through them, but they needn't be asked.
 		var past: Vector2 = to.direction_to(at) if off>.05 else g.fight.player.facing.orthogonal()
 		return past*.6
-	walking = off>FAR or walking and off>CLOSE
+	var stops: float = HEEL[0] if order=="close" else CLOSE
+	var starts: float = HEEL[1] if order=="close" else FAR
+	walking = off>starts or walking and off>stops
 	if not walking:
 		held = 0
 		return Vector2.ZERO
@@ -121,11 +242,12 @@ func follow(l,g) -> Vector2:
 	for i in range(trail.size()-1,-1,-1):
 		if trail[i][0].distance_squared_to(at)<1.7 and trail[i][1]==m.storey:
 			trail = trail.slice(i+1)
+			gets_on = true
 			break
 	var goal := to
-	if trail and (off>FAR+1 or m.storey!=g.fight.motion.storey):
+	if trail and (off>starts+1 or m.storey!=g.fight.motion.storey):
 		goal = trail[0][0]
-	return heading(l,goal)*clampf(off/CLOSE-.4,.35,1.0)
+	return heading(l,goal)*clampf(off/stops-.4,.35,1.0)
 
 # Which way to walk for somewhere. Under the ground they know the tunnels. If
 # something holds them up they try to one side of it, and then the other.
@@ -151,12 +273,14 @@ func look(world,l,g):
 	var at: Vector2 = l.fight.motion.point
 	var best := INF
 	target = null
-	if g.fight.motion.storey==0 and l.fight.motion.storey==0:
+	if order!="close" and g.fight.motion.storey==0 and l.fight.motion.storey==0:
 		var some: Array = world.alarmed.duplicate()
 		if g.fight.engaged and g.fight.engaged not in some:
 			some.append(g.fight.engaged)
 		for s in some:
-			if s.health<=0 or s.point.distance_to(here)>LEASH:
+			if s.health<=0 or s.point.distance_to(here)>LEASH and order!="wait":
+				continue
+			if order=="wait" and (s.quarry!=l.who or s.point.distance_to(post)>HOLD):
 				continue
 			if not s.efforts.has(g.who) and s.quarry!=g.who and s.quarry!=l.who and not (s.quarry in world.lucids.out and world.people[s.quarry].dream.of==g.who):
 				continue
@@ -170,8 +294,11 @@ func look(world,l,g):
 	var worst := MENDS
 	var choice := ""
 	var kept := 1.0
+	var span: float = HOLD if order=="wait" else NIGH if order=="close" else COMPANY
+	if order=="wait":
+		here = post
 	for other in world.round_about(here):
-		if other==l or not other.peer and not other.dream or other.fight.motion.point.distance_to(here)>COMPANY or not other.fight.motion.shares_space(l.fight.motion):
+		if other==l or not other.peer and not other.dream or other.fight.motion.point.distance_to(here)>span or not other.fight.motion.shares_space(l.fight.motion):
 			continue
 		var p = other.fight.player
 		var part: float = p.health/p.vitality
@@ -235,7 +362,7 @@ func mend(world,l,g) -> Vector2:
 				return at.direction_to(to) if at.distance_to(to)>.05 else g.fight.player.facing
 			return heading(l,place_by(world,l,to))
 		patient = ""
-	if not target:
+	if not target or order=="wait":
 		return Vector2.ZERO
 	# Behind whoever they are with, and out of reach.
 	var stand: Vector2 = g.fight.motion.point-g.fight.motion.point.direction_to(target.point)*2.5

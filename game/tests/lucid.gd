@@ -29,7 +29,7 @@ func _initialize():
 	run.call_deferred()
 
 func run():
-	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","milestones","kept"]:
+	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","waiting","close","leading","astray","milestones","kept"]:
 		var began := Time.get_ticks_msec()
 		w = fresh()
 		call(part)
@@ -542,6 +542,311 @@ func fighting():
 	check(s.health<=0 and bit,"they fight beside her")
 	check(mara.book.practice>Lucid.worth(mara.book.lessons)-1 and mara.book.reserve>0,"and she learns from it")
 	check(w.lucids.asleep.Thorn.gain>0 and w.lucids.asleep.Thorn.beast==s.definition.name,"and so do they")
+
+# ------------------------------------------------------------ doing as they are told
+
+func apart(l,g) -> float:
+	return l.fight.motion.point.distance_to(g.fight.motion.point)
+
+func walk(g,way: Vector2,ticks: int,each:=Callable()):
+	for i in ticks:
+		w.steer(g,g.sequence+1,way,way!=Vector2.ZERO)
+		w.step()
+		if each:
+			each.call()
+
+func events(g) -> Array:
+	return g.fight.events
+
+func waiting():
+	var both := two(80,80,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	steps(60)
+	w.lucids.stirred.clear()
+	check(w.lucids.order(mara,"dance")=="" and l.dream.mind.order=="free" and not w.lucids.stirred,"an order nobody knows is none")
+	check(w.lucids.order(come("Wren","Fighter",{},Vector2(4,4)),"wait")=="" and l.dream.mind.order=="free","and nobody else gives any")
+	w.lucids.order(mara,"wait")
+	check(w.lucids.stirred.has("Mara") and w.lucids.told("Mara")[0].slice(0,3)==["Thorn~Mara","Thorn","wait"],"her client hears that they wait")
+	var post: Vector2 = l.fight.motion.point
+	walk(mara,Vector2.RIGHT,300)
+	check(l.fight.motion.point.distance_to(post)<.1 and apart(l,mara)>12,"they wait: %.1f m away" % apart(l,mara))
+	# What she fights is no business of theirs, but what is at them is.
+	var s = beast("holt_hound",Vector2.ZERO)
+	s.point = mara.fight.motion.point+Vector2(-7,0)
+	s.home = s.point
+	s.alert = true
+	s.quarry = "Mara"
+	s.efforts = {"Mara":5.0}
+	walk(mara,Vector2.ZERO,60)
+	check(s.efforts.has("Mara") and l.fight.motion.point.distance_to(post)<.1 and l.dream.mind.target==null,"they don't leave their place for a fight of hers")
+	s.point = post+Vector2(-1.4,0)
+	s.home = s.point
+	s.quarry = l.who
+	s.efforts = {}
+	var furthest := 0.0
+	var bit := false
+	for i in 1500:
+		if s.health<=0:
+			break
+		hale(l)
+		w.step()
+		bit = bit or s.efforts.has(l.who)
+		furthest = maxf(furthest,l.fight.motion.point.distance_to(post))
+	check(bit and s.health<=0 and furthest<4,"what comes to them they fight, and stay about there: %.1f m" % furthest)
+	s.health = 0
+	steps(240)
+	check(l.fight.motion.point.distance_to(post)<.8,"and then stand there again: %.2f" % l.fight.motion.point.distance_to(post))
+	# Called, they come the way she went, on their own feet.
+	var jumps := 0
+	var last: Vector2 = l.fight.motion.point
+	w.lucids.order(mara,"free")
+	for i in 420:
+		w.step()
+		jumps += int(last.distance_to(l.fight.motion.point)>1)
+		last = l.fight.motion.point
+	check(apart(l,mara)<5 and jumps==0,"called, they walk over: %.1f m, %d jumps" % [apart(l,mara),jumps])
+	# Too far off they come by themselves, wherever she is by then.
+	w.lucids.order(mara,"wait")
+	w.lucids.stirred.clear()
+	mara.fight.events.clear()
+	mara.fight.motion.point = mara.fight.motion.resume(World.FONT)
+	steps(5)
+	check(apart(l,mara)<3 and l.dream.mind.order=="free" and w.lucids.stirred.has("Mara"),"nobody waits for good")
+	check(events(mara)==[Lucid.line("behind","Thorn")],"and she hears of it: %s" % [events(mara)])
+
+func close():
+	var both := two(80,80,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	w.lucids.order(mara,"close")
+	var most := [0.0]
+	walk(mara,Vector2.RIGHT,60)
+	walk(mara,Vector2.UP,300,func(): most[0] = maxf(most[0],apart(l,mara)))
+	walk(mara,Vector2.ZERO,180)
+	check(most[0]<4 and apart(l,mara)<2.3,"right behind her: %.1f m at most, then %.1f" % [most[0],apart(l,mara)])
+	var s = beast("holt_hound",Vector2.ZERO)
+	s.health = 100000
+	s.point = mara.fight.motion.point+Vector2(3,0)
+	s.home = s.point
+	for i in 900:
+		hale(l)
+		hale(mara)
+		w.steer(mara,mara.sequence+1,mara.fight.motion.point.direction_to(s.point),true)
+		w.step()
+	check(s.efforts.has("Mara") and not s.efforts.has(l.who),"she fights and they don't, whatever is about: %s" % [s.efforts])
+	s.quarry = l.who
+	l.fight.motion.point = l.fight.motion.resume(s.point+Vector2(0,1.2))
+	for i in 300:
+		hale(l)
+		hale(mara)
+		w.step()
+	check(not s.efforts.has(l.who),"nor when it is at them")
+	w.lucids.order(mara,"free")
+	for i in 600:
+		hale(l)
+		hale(mara)
+		w.steer(mara,mara.sequence+1,mara.fight.motion.point.direction_to(s.point),true)
+		w.step()
+	check(s.efforts.has(l.who),"as they see fit, they join in again")
+	# A Healer who keeps close mends all the same.
+	w = fresh()
+	both = two(80,80)
+	mara = both[0]
+	l = both[1]
+	w.lucids.order(mara,"close")
+	mara.fight.player.health = mara.fight.player.vitality*.4
+	steps(900)
+	check(mara.fight.player.health>mara.fight.player.vitality*.8,"a Healer mends her from there: %.0f" % mara.fight.player.health)
+
+# As her client does it: the way they are to go, marked as theirs.
+func hand(g,way: Vector2,ticks: int,each:=Callable()):
+	for i in ticks:
+		w.steer(g,g.sequence+1,way,way!=Vector2.ZERO,[],true)
+		w.step()
+		if each:
+			each.call()
+
+func leading():
+	var both := two(80,80,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	steps(60)
+	var mind = l.dream.mind
+	# Asking for it without leave does nothing but stand.
+	var stood: Vector2 = mara.fight.motion.point
+	var theirs: Vector2 = l.fight.motion.point
+	hand(mara,Vector2.RIGHT,60)
+	check(mara.fight.motion.point.distance_to(stood)<.05 and l.fight.motion.point.distance_to(theirs)<.05,"who says that they lead, and doesn't, only stands there")
+	check(w.lucids.order(mara,"lead")==Lucid.line("leads","Thorn") and mind.led==Lucid.DATA.lead,"she leads them")
+	check(w.lucids.told("Mara")[0][3]>0,"and her client hears it")
+	hand(mara,Vector2.RIGHT,120)
+	check(mara.fight.motion.point.distance_to(stood)<.05,"she stands still herself")
+	check(l.fight.motion.point.x-theirs.x>6,"and they go where she says: %.1f m" % (l.fight.motion.point.x-theirs.x))
+	var most := [0.0]
+	hand(mara,Vector2.RIGHT,400,func(): most[0] = maxf(most[0],apart(l,mara)))
+	check(most[0]>Lucid.DATA.reach-2 and most[0]<Lucid.DATA.reach+1 and mind.led>0,"as far as they can go: %.1f m" % most[0])
+	hand(mara,Vector2.UP,200,func(): most[0] = maxf(most[0],apart(l,mara)))
+	check(most[0]<Lucid.DATA.reach+1 and mind.led>0,"and along the edge of it")
+	check(w.lucids.order(mara,"lead")=="","once is enough")
+	w.lucids.stirred.clear()
+	mara.fight.events.clear()
+	hand(mara,Vector2.ZERO,int(Lucid.DATA.lead*60)-715)
+	check(mind.led<=0 and events(mara)==[Lucid.line("opens","Thorn")] and w.lucids.stirred.has("Mara"),"for a short while: %s" % [events(mara)])
+	var jumps := 0
+	var last: Vector2 = l.fight.motion.point
+	for i in 480:
+		w.step()
+		jumps += int(last.distance_to(l.fight.motion.point)>1)
+		last = l.fight.motion.point
+	check(apart(l,mara)<5 and jumps==0,"then they walk back: %.1f m, %d jumps" % [apart(l,mara),jumps])
+	check(w.lucids.order(mara,"lead")==Lucid.line("sleepy","Thorn"),"and not again at once")
+	w.tick += int(Lucid.DATA.lead_rest*60)
+	# A blow opens her eyes, and so does her own hand.
+	w.lucids.order(mara,"lead")
+	hand(mara,Vector2.LEFT,30)
+	mara.fight.player.health -= 1
+	hand(mara,Vector2.LEFT,2)
+	check(mind.led<=0 and Lucid.line("start","Thorn") in events(mara),"a blow opens her eyes")
+	w.tick += int(Lucid.DATA.lead_rest*60)
+	w.lucids.order(mara,"lead")
+	w.action(mara,mara.request+1,"blade","","off")
+	check(mind.led<=0,"and so does whatever she does herself")
+	# What they are led to, they fight, for her.
+	w.tick += int(Lucid.DATA.lead_rest*60)
+	steps(300)
+	var s = beast("holt_hound",Vector2.ZERO)
+	s.point = mara.fight.motion.point+Vector2(9,0)
+	s.home = s.point
+	var bit := false
+	w.lucids.order(mara,"wait")
+	w.lucids.order(mara,"lead")
+	for i in 900:
+		if mind.led<=0 or s.health<=0:
+			break
+		hale(l)
+		hand(mara,l.fight.motion.point.direction_to(s.point),1)
+		bit = bit or s.efforts.has(l.who)
+	check(bit and s.health<=0 and mind.led>0,"led to a hound, they fight it")
+	# Left where they are if that is what they were told before.
+	s.health = 0
+	var at: Vector2 = l.fight.motion.point
+	w.lucids.order(mara,"wait")
+	check(mind.led<=0,"any other order lets go")
+	steps(200)
+	check(l.fight.motion.point.distance_to(at)<1 and mind.post==at,"and there they wait: %.2f" % l.fight.motion.point.distance_to(at))
+	# Nobody is led from the ground, from another floor or by somebody at work.
+	w.tick += int(Lucid.DATA.lead_rest*60)
+	mara.fight.motion.point += Vector2(-Lucid.DATA.reach-4,0)
+	check(w.lucids.order(mara,"lead")==Lucid.line("apart","Thorn"),"nor from too far away")
+	mara.fight.motion.point = at+Vector2(2,0)
+	mara.fight.player.health = 0
+	check(w.lucids.order(mara,"lead")==Lucid.line("down","Thorn"),"nor from the ground")
+	w.lucids.order(mara,"free")
+	check(mind.order=="free","from where one can still call them")
+	# Their own fall lets go as well.
+	hale(mara)
+	check(w.lucids.order(mara,"lead")==Lucid.line("leads","Thorn"),"once more")
+	l.fight.player.health = 0
+	steps(2)
+	check(mind.led<=0,"nobody leads who lies there")
+
+# Sent somewhere awkward, told to wait there and called from far off: on their feet as
+# long as there is a way, and never gone for good. Then the same without a call.
+func astray():
+	var both := two(80,80,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	var m = mara.fight.motion
+	var lm = l.fight.motion
+	var mind = l.dream.mind
+	seed(7)
+	var tally := {}
+	var slowest := 0.0
+	var places := [["town",World.FONT,0]]
+	for plan in houses(m):
+		places.append(["house",plan[1],0])
+	for tile in m.map.tiles.values():
+		for plan in tile.buildings:
+			for flight in plan.stairs.slice(0,1):
+				var head: Vector2 = flight.foot+flight.run+flight.run.normalized()*.6
+				if places.size()<7 and flight.low==0 and m.clear_spot(head,1):
+					places.append(["upstairs",head,1])
+	for s in m.map.seams.slice(0,4):
+		places.append(["hive",s.at-s["in"]*2.5,0])
+	for place in places:
+		for go in 6:
+			m.ensure_at(place[1])
+			m.velocity = Vector2.ZERO
+			m.storey = place[2]
+			m.point = m.resume(place[1]) if place[2]==0 else place[1]
+			w.lucids.order(mara,"free")
+			w.lucids.appear(l,mara)
+			l.dream.again = 0
+			hale(l)
+			hale(mara)
+			steps(5)
+			w.lucids.order(mara,"lead")
+			var way := Vector2.from_angle(randf()*TAU)
+			for i in 14:
+				if mind.led<=0:
+					break
+				way = way.rotated(randf_range(-1,1))
+				hand(mara,way,45)
+			w.lucids.order(mara,"wait")
+			# She goes off the other way as far as she gets, round corners too.
+			way = -way
+			var post: Vector2 = lm.point
+			for i in 12:
+				if m.point.distance_to(post)>31:
+					break
+				walk(mara,way,30)
+				if m.velocity.length()<1:
+					way = way.rotated(randf_range(1,2.5))
+			walk(mara,Vector2.ZERO,40)
+			var from := apart(l,mara)
+			var gave_up: bool = mind.order=="free"
+			w.lucids.order(mara,"free")
+			var leapt := false
+			var time := 0
+			while time<2400 and (apart(l,mara)>5 or not lm.shares_space(m)):
+				var before: Vector2 = lm.point
+				w.step()
+				time += 1
+				# A doorway of the hive is no leap (below).
+				if before.distance_to(lm.point)>1 and not m.map.seams.any(func(s): return absf(before.distance_to(lm.point)-s.shift.length())<1):
+					leapt = true
+			check(time<2400,"%s: they are with her again, from %.0f m" % [place[0],from])
+			slowest = maxf(slowest,time/60.0)
+			var row: Array = tally.get_or_add(place[0],[0,0,0,0.0])
+			row[0] += int(not leapt and not gave_up)
+			row[1] += int(leapt)
+			row[2] += int(gave_up)
+			row[3] = maxf(row[3],from)
+	for place in tally:
+		print("  %s: on foot %d, simply there %d (of those too far off already %d), from up to %.0f m" % ([place]+tally[place]))
+	print("  %.0f s at most" % slowest)
+	check(slowest<21,"it never takes long: %.0f s" % slowest)
+	# Without a call: past the limit they come, a little before it they don't.
+	m.storey = 0
+	m.point = field
+	w.lucids.order(mara,"free")
+	w.lucids.appear(l,mara)
+	w.lucids.order(mara,"wait")
+	var spot: Vector2 = lm.point
+	while mind.order=="wait" and m.point.distance_to(spot)<60:
+		walk(mara,Vector2.RIGHT,5)
+	check(absf(m.point.distance_to(spot)-Lucid.DATA.waits)<2,"as far as she can see them: %.0f m" % m.point.distance_to(spot))
+	walk(mara,Vector2.ZERO,600)
+	check(apart(l,mara)<5 and mind.order=="free","and then they are with her, as ever")
+	# Fallen and left behind, they don't keep their place for good.
+	l.fight.player.blow = 1
+	l.fight.player.health = 0
+	come("Ash","Healer",{"Raising":10,"Mending":50},lm.point-field+Vector2(3,0))
+	walk(mara,Vector2.LEFT,480)
+	check(apart(l,mara)>Lucid.DATA.waits and w.people.has(l.who) and l.fight.player.fall==1,"she leaves them lying beside a Healer who does nothing")
+	walk(mara,Vector2.ZERO,int(Lucid.DATA.stays*60)+60)
+	check(not w.people.has(l.who),"and they fade")
 
 # ------------------------------------------------------------ more than one
 

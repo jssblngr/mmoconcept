@@ -46,6 +46,7 @@ var save_path := ""
 var action := Button.new()
 const Bar = preload("res://bar.gd")
 var bar := Bar.new()
+var orders := preload("res://orders.gd").new()   # what whoever walks with them is to do
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
 var splash       # splash.gd, while the world is being built behind it
@@ -376,6 +377,9 @@ func _ready():
 	add_child(bar)
 	bar.build(self)
 	bar.set_process(not serving)
+	add_child(orders)
+	orders.build(self)
+	orders.set_process(net!=null and not serving)
 	add_child(dock)
 	dock.build(self)
 	dock.open.connect(open_page)
@@ -435,6 +439,8 @@ func _ready():
 		edge.content_margin_left = 16
 		edge.content_margin_right = 16
 	action.position -= Vector2(150,108)   # clear of the bar
+	orders.over(action)
+	orders.over(hint)
 	action.pressed.connect(interact)
 	action.hide()
 	sync_view()
@@ -742,7 +748,7 @@ func steer(on: bool):
 # The right button or Space, held: stop dead and turn away from the cursor.
 # Steering stays on, so whoever was running runs on when it is let go.
 func take_aim():
-	if aboard() or (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+	if aboard() or (net and not net.online) or orders.leading() or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 		return
 	tending = false
 	fight.care.release()
@@ -828,7 +834,7 @@ func _unhandled_input(event):
 				if forecast and forecast.visible:
 					forecast.hide()
 					return
-				var id := "" if stage.at_it else nearby_resident()
+				var id := "" if stage.at_it or orders.leading() else nearby_resident()
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.somebody(id).position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
@@ -861,6 +867,8 @@ func _unhandled_input(event):
 					if forecast:
 						forecast.hide()
 					system.hide()
+				elif orders.leading():
+					orders.let_go()
 				elif stage.at_it or under_way():
 					if stage.at_it:
 						work("leave")
@@ -877,12 +885,14 @@ func _unhandled_input(event):
 			KEY_M:
 				if not event.is_command_or_control_pressed():
 					open_page("map")
-			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
-				# Answers in a conversation, and the bar at any other time (bar.gd).
+			KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
+				# Answers in a conversation, and the bar at any other time (bar.gd). After
+				# it come the orders for whoever walks with them (orders.gd).
 				if talk.visible:
 					talk.pick(event.keycode-KEY_0)
 				elif not event.is_command_or_control_pressed():
 					bar.number(event.keycode-KEY_0,event.shift_pressed)
+					orders.number(event.keycode-KEY_0)
 			KEY_A:
 				if not event.is_command_or_control_pressed():
 					open_page("abilities")
@@ -2113,7 +2123,7 @@ func sync_view():
 	if jumped:
 		# Arriving, respawning or travelling: appear there rather than slide.
 		hero.reset_physics_interpolation()
-	place_camera(hero.position)
+	place_camera(orders.view(hero.position))
 	if sights:
 		sights.advance(fight,camera,zoom)
 
@@ -2132,7 +2142,7 @@ func lie_there():
 
 # Where the view and the sound are.
 func centre_stage() -> Vector3:
-	return drift.focus() if drift and drift.out() and drift.glim else hero.get_global_transform_interpolated().origin
+	return drift.focus() if drift and drift.out() and drift.glim else orders.view(hero.get_global_transform_interpolated().origin)
 
 func centre_ground() -> Vector2:
 	var p := centre_stage()

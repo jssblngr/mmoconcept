@@ -33,6 +33,7 @@ class Dream:
 	var real                 # the friend's own record as they left it. It only judges what they learn
 	var carry := 0.0
 	var lying := 0.0         # seconds in which nobody near could raise them
+	var again := 0           # the tick from which they can be led again
 	var mind = Mind.new()
 
 # Weak, because the world owns this object; a strong pair would never free.
@@ -45,6 +46,7 @@ var tired := {}              # the same -> the tick from which they can come aga
 var met := {}                # "Mara Thorn" -> seconds near each other, until it is enough
 var asleep := {}             # who -> what they have dreamt since they were last here
 var changed := false
+var stirred := {}            # whose client has something new to hear of those with them (told)
 var date := -1               # tests: the day it is
 
 func _init(owner_world):
@@ -176,6 +178,7 @@ func call_for(g,who: String,owner:="") -> String:
 	var note := dreamt(who)
 	note["with"] = g.who
 	changed = true
+	stirred[g.who] = true
 	return line("comes",who)
 
 func awake(who: String,owner: String) -> bool:
@@ -271,6 +274,7 @@ func appear(l,g):
 
 func part(l,said:=""):
 	out.erase(l.who)
+	stirred[l.dream.of] = true
 	world.untended(l)
 	l.fight.care.release()
 	world.making.forget(l.who)
@@ -323,13 +327,68 @@ func advance():
 			continue
 		var p = l.fight.player
 		if p.health<=0:
-			d.lying = d.lying+DT if p.fall==2 else 0.0
+			d.mind.release(world,l,g,"start")
+			# Left behind, they are as good as alone, whoever else is there.
+			d.lying = d.lying+DT if p.fall==2 or l.fight.motion.point.distance_to(g.fight.motion.point)>DATA.waits else 0.0
 			if d.lying>DATA.stays:
 				tired[l.who] = world.tick+int(DATA.rest*60)
 				part(l,"fallen")
 			continue
 		d.lying = 0.0
 		d.mind.think(world,l,g)
+
+# ------------------------------------------------------------ what they are told to do
+
+# Every order there is, in the order of the toolbar (client orders.gd). It shows what
+# it is told of, so whatever else follows somebody one day can know others.
+const ORDERS := ["free","close","wait","lead"]
+
+# Everybody who walks with them does as they say. Only one can be led: whoever is
+# nearest. Returns what to tell them if it can't be.
+func order(g,what: String) -> String:
+	var these := with(g.who)
+	if these.is_empty() or what not in ORDERS:
+		return ""
+	if what!="lead":
+		for l in these:
+			l.dream.mind.release(world,l,g)
+			l.dream.mind.tell(l,what)
+		stirred[g.who] = true
+		return ""
+	var from: Vector2 = g.fight.motion.point
+	these.sort_custom(func(a,b): return a.fight.motion.point.distance_squared_to(from)<b.fight.motion.point.distance_squared_to(from))
+	var l = these[0]
+	var who: String = l.dream.who
+	if g.light or g.fight.player.health<=0:
+		return line("down",who)
+	if these.any(func(one): return one.dream.mind.led>0):
+		return ""
+	if world.making.busy(g.who):
+		return line("hands",who)
+	# Their client counts by its own clock, and may be a moment ahead.
+	if world.tick<l.dream.again-60 or l.fight.player.health<=0:
+		return line("sleepy",who)
+	if not in_reach(l,g):
+		return line("apart",who)
+	g.halt()
+	g.tending = false
+	g.fight.care.release()
+	g.fight.archery.lower()
+	l.dream.mind.lead(g,DATA.lead)
+	stirred[g.who] = true
+	return line("leads",who)
+
+func in_reach(l,g) -> bool:
+	return l.fight.motion.shares_space(g.fight.motion) and l.fight.motion.point.distance_to(g.fight.motion.point)<=DATA.reach+1
+
+# They do something with their own hands, and for that the eyes have to be open.
+func look_up(g):
+	for l in with(g.who):
+		l.dream.mind.release(world,l,g,"opens")
+
+# What their client shows (protocol.gd S_ORDERS).
+func told(who: String) -> Array:
+	return with(who).map(func(l): return [l.who,l.dream.who,l.dream.mind.order,snappedf(l.dream.mind.led,.1),snappedf(maxf(0,(l.dream.again-world.tick)/60.0),.1),ORDERS])
 
 # ------------------------------------------------------------ what they learn
 

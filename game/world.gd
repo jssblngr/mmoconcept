@@ -111,6 +111,7 @@ class Guest:
 	var direction := Vector2.ZERO
 	var active := false
 	var let_go := 0       # times they have let a string go, as they count it
+	var leads := []       # where they send the lucid they lead (server/lucid.gd): [way, pressing]
 	var tending := false
 	var step_origin := Vector2.ZERO
 	var moved_tick := -1
@@ -204,7 +205,7 @@ class Guest:
 			return seq
 		return -1
 
-	# Where they say they are going: [sequence, heading, active, aim] of each
+	# Where they say they are going: [sequence, heading, active, aim, leads] of each
 	# message, already looked at (protocol.gd read_steer). A server that has fallen
 	# behind gets several from everybody each tick, so they are taken together.
 	func told_to(world,steers: Array):
@@ -222,11 +223,12 @@ class Guest:
 				idle_tick = tick
 			sequence = seq
 			received = tick
+			var input := [way.limit_length(),pressing,aim,one.size()>4 and one[4]]
 			if seq<=simulated:
 				# Late: its tick already ran on a guess. Steer the next guesses instead.
-				heed(world,[way.limit_length(),pressing,aim])
+				heed(world,input)
 			else:
-				pending[seq] = [way.limit_length(),pressing,aim]
+				pending[seq] = input
 				if pending.size()>MAX_PENDING:
 					pending.erase(oldest())
 
@@ -255,6 +257,14 @@ class Guest:
 	# What they ask for on this tick. Whoever is aiming stands where they are.
 	# How far the bow is drawn by now is counted here, never taken from them.
 	func heed(world,input: Array):
+		if input[3]:
+			# Their eyes are closed, and somebody else goes there.
+			leads = [input[0],input[1]]
+			direction = Vector2.ZERO
+			active = false
+			fight.archery.lower()
+			return
+		leads = []
 		direction = input[0]
 		active = input[1]
 		var aim: Array = input[2]
@@ -613,15 +623,17 @@ func gone(g: Guest):
 	vanished[g.number] = tick/Picture.ROUND
 
 # aim: [aiming, pull, times let go] (protocol.gd steer_bytes), or nothing.
-func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[]):
+func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[],leads:=false):
 	if direction.is_finite() and direction.length_squared()<=1.001:
-		g.told_to(self,[[seq,direction,active,aim]])
+		g.told_to(self,[[seq,direction,active,aim,leads]])
 
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
 	if not g.peer or number<=g.request:
 		return {}
 	g.request = number
 	g.idle_tick = tick
+	if lucids.out:
+		lucids.look_up(g)
 	var f = g.fight
 	var result := {}
 	if f.player.health<=0:
@@ -1436,7 +1448,9 @@ func step():
 		var target = f.engaged
 		var stood: int = target.health if target else 0
 		var struck: Array = f.archery.advance(f,DT,who,tick)
-		f.strike(who,tick)
+		# A lucid told to keep out of it only finishes a blow already begun.
+		if not (g.dream and g.dream.mind.holds_back()) or f.player.raised:
+			f.strike(who,tick)
 		if target and target.health<stood:
 			struck.append([target,stood-target.health])
 		for hit in struck:
@@ -2203,9 +2217,9 @@ func bodies(guest: Guest,reserve:=false) -> Array:
 	var m = guest.fight.motion
 	var here: Vector2 = m.point
 	for g: Guest in elbows.at(here):
-		# People walk through their own lucids, or one could stand in a doorway for good.
-		# But a hand that mends has to lean on somebody (prediction.gd accept).
-		if g==guest or g.dream and g.dream.of==guest.who and not (g.fight.player.health<g.fight.player.vitality and guest.fight.care.equipped(guest.book)):
+		# People walk through lucids, or one could be left in a doorway for good. But a
+		# hand that mends has to lean on somebody (prediction.gd accept).
+		if g==guest or g.dream and guest.peer and not (g.fight.player.health<g.fight.player.vitality and guest.fight.care.equipped(guest.book)):
 			continue
 		var there = g.fight.motion
 		if here.distance_squared_to(there.point)<1.0 and m.shares_space(there):

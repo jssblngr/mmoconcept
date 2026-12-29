@@ -131,6 +131,7 @@ func mara():
 	check(worst[0]>1 and worst[0]<10,"they keep up")
 	check(worst[1]<.6,"and are never in the way")
 	coast.following = false
+	await orders()
 	mark("walked")
 	await until(func(): return seen("hound"),"a hound",600)
 	coast.following = true
@@ -140,6 +141,68 @@ func mara():
 	coast.following = false
 	await until(func(): return seen("Thorn again"),"Thorn signs in again",3600)
 	await until(func(): return not net.dreams_of("Thorn") and net.others.has("Thorn"),"the lucid is gone, and there they are",600)
+
+func key(code: int):
+	var event := InputEventKey.new()
+	event.pressed = true
+	event.keycode = code
+	root.push_input(event)
+
+func theirs() -> Vector2:
+	return net.others["Thorn~Mara"].point
+
+# As anybody would: the row above the bar, by its keys and with the mouse.
+func orders():
+	var row = coast.orders
+	row._process(0)
+	check(row.visible and row.called()=="Thorn" and row.known()==["free","close","wait","lead"],"the orders are there")
+	for odd in [["order","dance"],["order"],["order",7],["order","lead","Mara"]]:
+		net.send_json(odd)
+	await still(20)
+	if row.leading():
+		row.let_go()
+	await until(func(): return not row.leading() and row.followers[0][2]=="free","nothing odd comes of odd ones",600)
+	key(KEY_9)
+	await until(func(): return row.followers[0][2]=="wait","9 lets them wait",300)
+	var post := theirs()
+	coast.following = true
+	for i in 240:
+		net.play(Vector2.LEFT,1./60)
+		await physics_frame
+	coast.following = false
+	await still(30)
+	check(theirs().distance_to(post)<.6 and theirs().distance_to(coast.motion.point)>8,"and they do: %.1f m off" % theirs().distance_to(coast.motion.point))
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = row.spot(1).get_center()
+	row._gui_input(click)
+	await until(func(): return row.followers[0][2]=="close" and theirs().distance_to(coast.motion.point)<3,"a click on the second calls them close",900)
+	# Led: they go, and Mara doesn't.
+	await until(func(): return row.rest()<=0,"ready to be led",3600)
+	var stood: Vector2 = coast.motion.point
+	coast.following = true
+	key(KEY_0)
+	check(not coast.following,"Mara stops first")
+	await until(func(): return row.leading(),"0 leads them",300)
+	check(coast.following,"and who was running runs on, as Thorn")
+	var began := theirs()
+	var worst := 0.0
+	for i in 150:
+		net.play(Vector2.RIGHT,1./60)
+		await physics_frame
+		worst = maxf(worst,net.prediction.offset.length())
+	check(theirs().x-began.x>5,"Thorn goes: %.1f m" % (theirs().x-began.x))
+	check(coast.motion.point.distance_to(stood)<1.2 and worst<.6,"and Mara doesn't: %.2f m, put right by %.2f" % [coast.motion.point.distance_to(stood),worst])
+	coast.net.set_process(true)
+	for i in 60:
+		row._process(1./60)
+	check(coast.orders.view(coast.hero.position).distance_to(net.others["Thorn~Mara"].position)<.7,"the view is with Thorn")
+	key(KEY_ESCAPE)
+	await until(func(): return not row.leading(),"Esc lets go",300)
+	check(not coast.following and row.rest()>0 and row.followers[0][2]=="close","with Mara standing there, and they stay close as before")
+	key(KEY_7)
+	await until(func(): return row.followers[0][2]=="free" and theirs().distance_to(coast.motion.point)<6,"7, and they do as they see fit",900)
 
 func back():
 	coast.following = false

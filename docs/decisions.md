@@ -1849,3 +1849,25 @@ They are gone from today's files. The Git history still has them.
 - Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in.
 - Whether a lucid may go wherever its friend has never been. Now it may.
 - Solo play has none.
+
+## 29 December · At your word
+
+*Version 0.101.0, on a branch.*
+
+**Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally? any others?" The toolbar goes above the normal actions. "This could be used as a [pet] toolbar for wardens if they can later learn to befriend creatures." Then: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away. How far away can you be and still be attached to the lucid? Would his pathing work to return to you? Does the lucid teleport back to you and return to normal behavior after a set distance of separation?"
+
+**Chosen for the prototype, not yet by the creator.**
+- **7, 8, 9 and 0,** right after the bar's 1 to 6, and only while somebody walks with you. The creator finds that there are too many odd keys already, so there is no other, and no new word to type.
+- **Stay close:** no blow of theirs falls, not even when something is at them. A Healer goes on mending, near you.
+- **Wait here:** they keep their place, and see only to what reaches them there.
+- **Leading is short and costs something.** 20 seconds, no more than 18 metres from you, then 30 of rest. You stand still meanwhile, and a blow brings you back. So nobody plays two travelers at once, and nobody hides behind a wall while a lucid fights.
+- **35 metres** is as far as you may leave one who waits. That is about where you lose sight of them. Then they stop waiting and come, on foot for a few seconds, and then they are simply there.
+- **Called from nearer, they walk back the way they went.** Only if they get no further for five seconds, or need more than about 15, are they simply there.
+- **One who fell and was left behind fades,** as one nobody can raise does, and their place is free again.
+- **Everybody walks through lucids now,** and not only whoever dreams them. Since they can be told to stand somewhere, one could have shut a door for others.
+
+**Where leading falls short.** Your own traveler moves the moment you steer. A lucid moves once the server has heard of it and told you, which is the way there and back and about a tenth of a second more. That is no worse than how everybody else is seen, but it is not how your own traveler feels. If it bothers anybody, the next thing to try is a click on a place for them to go to.
+
+**Other orders that were thought of.** "That one", to send them at one creature, is worth having once there are two of them, or a creature of a Warden's. "Go there" can be had now by leading them and then telling them to wait. Fighting whatever comes near is left out on purpose: a lucid never begins a fight.
+
+**A Warden's creatures** are an idea and nothing more. The row shows whatever orders the server says a follower knows, so it would need no second one.
