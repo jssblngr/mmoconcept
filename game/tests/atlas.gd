@@ -250,6 +250,16 @@ func talking():
 			if talk.height(talk.groups())>talk.MOST:
 				tight.append(id+" "+state)
 	check(tight.is_empty(),"everything fits in the window %s" % [tight])
+	# Marl has more to buy and sell than there is room for: page by page one gets to all of it.
+	talk.begin("marl",scene.book,{})
+	var met := []
+	for page in 4:
+		for group in talk.groups():
+			for r in group[1]:
+				if r.kind in ["ware","sale"] and r.id not in met:
+					met.append(r.id)
+		talk.sale_page += 1
+	check(["torch","bandage","grain","silk","shell","quill","scute","chitin"].all(func(id): return id in met),"and Marl gets round to everything (%s)" % [met])
 	# Bait and lures are for whoever has a rod (0.91).
 	var hooks: Array = Book.STOCK.quay.keys().filter(func(id): return Book.ITEMS[id].get("hook",false))
 	for rod in [false,true]:

@@ -292,9 +292,10 @@ func groups() -> Array:
 			if book.bag.get(id,0)>0 and id not in stall:
 				stall.append(id)
 		var pages := maxi(1,ceili(float(stall.size())/ON_STALL))
-		# Who sells as well has no room for both at once: what they sell comes after the last
-		# page of what they buy (0.100).
-		if wares and stall:
+		# Where there is no room for both at once, what they sell comes after the last page of
+		# what they buy (0.100).
+		var apart: bool = wares and stall and crowded(out,wares,person.topics.size()+asks.size())
+		if apart:
 			pages += 1
 			sale_page %= pages
 			var selling: Array = out.pop_back()
@@ -304,7 +305,7 @@ func groups() -> Array:
 				out.append(selling)
 		sale_page %= pages
 		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
-		if wares and stall and sale_page==pages-1:
+		if apart and sale_page==pages-1:
 			pass
 		elif goods:
 			out.append([buyer+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
@@ -320,6 +321,17 @@ func groups() -> Array:
 		out.append(["Ask",asks])
 	shelve(out)
 	return out
+
+# Whether what they sell and what they buy are too tall together, with each list as short as
+# shelve() can make it.
+func crowded(out: Array,wares: Array,questions: int) -> bool:
+	var trial := out.filter(func(group): return group[0]!="For sale")
+	trial.append(["",wares.slice(0,2)])
+	trial.append(["",stall.slice(0,ON_STALL).map(func(id): return row("sale",id,""))])
+	if questions:
+		trial.append(["",range(mini(2,questions)).map(func(_i): return row("plain","",""))])
+	# Nib with three goods and a question is eight over, and has always been left so.
+	return height(trial)>MOST+8
 
 # With more to sell and say than fits, the goods wait on further pages, and
 # then the questions, so nothing ever hides behind the Farewell (0.55, 0.62).
