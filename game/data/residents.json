@@ -503,7 +503,7 @@
 		"drury": {
 			"title": "Drury  ·  Of the last drive",
 			"size": [1.02, 1.03, 1.02],
-			"look": {"body": "human_m", "face": 4, "tone": 5, "beard": 5, "mends": true, "cloth": {"outer": "7a3f2c", "under": "6b6a52", "third": "3a332a"}, "hat": ["felt", "5a4a35", "2f3a2c"]},
+			"look": {"body": "thoom_m", "face": 3, "cloth": {"outer": "7a3f2c", "under": "6b6a52", "third": "3a332a"}},
 			"hello": "You’ve not moved anything, have you? Good. Don’t. It might be that one.",
 			"topics": {
 				"What are you looking for?": "The key log. There’s always one. Every jam that ever was is sitting on one log, and it knows it. Get that out and the whole lot goes.",

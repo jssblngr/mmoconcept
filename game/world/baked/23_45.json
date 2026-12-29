@@ -1068,5 +1068,8 @@
 		{"name":"RegUpperLongCarry3","region":"long_carry","at":[4600.0,8720.0]}
 	],
 	"arrivals": [],
-	"fonts": []
+	"fonts": [],
+	"roofs": [
+		[4560.0,8642.55,1.0,0.0,2.6,0.95,15.43]
+	]
 }

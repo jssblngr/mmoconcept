@@ -22,16 +22,16 @@ The whole region to scale, for judging sizes and distances. It shows the shape o
 
 [![Everywhere a traveller can walk, painted](art/travel-map-painted.jpg)](art/travel-map-painted.jpg)
 
-The world as built in 0.98. Everything inside the gold line can be walked on the first day, about 25 km². Fog covers what isn't in the game yet. The gold line, the routes and the minutes come from the game itself. [The same map, seen from straight above in the game](art/travel-map.jpg).
+The world as built in 0.100. Everything inside the gold line can be walked on the first day, about 30 km². Fog covers what isn't in the game yet. The gold line, the routes and the minutes come from the game itself. [The same map, seen from straight above in the game](art/travel-map.jpg).
 
 | From Pebblewick to | Running, by the shortest line |
 | --- | --- |
 | Tamarak | 9.9 minutes |
 | Cedarhearth | 10.4 minutes |
-| Sinners Refuge | about 12 minutes on from Cedarhearth, by the Long Carry |
+| Sinners Refuge | 20.5 minutes, past Cedarhearth and up the Long Carry |
 | Fort Rostock, by Chum's Toll | 10.8 minutes |
 | Fort Rostock, without paying | 14.3 minutes |
-| The farthest spot, in the southeast | 22.0 minutes, or 16.1 by the toll |
+| The farthest spot, on the east bank of Longreach | 24.1 minutes |
 
 The game's own movement code ran each of these, slopes included, with no creatures in the way. By road it is a little longer.
 
@@ -40,7 +40,7 @@ The game's own movement code ran each of these, slopes included, with no creatur
 
 **The woods beyond Fort Rostock are left in the fog on purpose.** The map leaves them out by itself, by the outline they are built from.
 
-**Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about six minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one.
+**Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about ten minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one.
 
 ## The land so far
 

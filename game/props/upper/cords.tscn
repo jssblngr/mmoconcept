@@ -5,3 +5,4 @@
 [node name="Cords" type="Node3D"]
 script = ExtResource("1_upper")
 kind = "cords"
+walk_through = true

@@ -26,5 +26,5 @@ void fragment() {
 	ROUGHNESS = .12;
 	SPECULAR = .55;
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(cos(world.x * 3. + TIME) * .06, 0., sin(world.z * 3.3 - TIME * .8) * .06, 0.)).xyz);
-	TONE_PAINTED
+	TONE_LAID_LIT
 }

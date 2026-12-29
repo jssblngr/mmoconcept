@@ -1129,7 +1129,7 @@ def overview(land, keys):
     font = lambda size: ImageFont.load_default(size)
     for name,x,n in [("Pebblewick",*FONT_POS),("Cedarhearth",*frontier.CEDARHEARTH),("Fort Rostock",*frontier.ROSTOCK),
                      ("Tamarak",*frontier.TAMARAK),("Chum's Toll",*frontier.TOLL),("Saint Jonn's Bridge",*frontier.JONNS),
-                     ("Logging camp",*frontier.CAMP)]:
+                     ("Logging camp",*frontier.CAMP),("Sinners Refuge",*upper.REFUGE)]:
         x,y = at(x,n)
         draw.ellipse((x-7,y-7,x+7,y+7),fill=(255,244,214),outline=(40,30,20))
         draw.text((x,y+10),name,font=font(26),fill=(255,248,226),stroke_width=3,stroke_fill=(30,24,18),anchor="ma")
@@ -1162,8 +1162,9 @@ def main():
 
     keys = sorted(frontier.tiles(water_mask()))
     land = Landscape(ALL_ROADS, set(keys))
-    if not part:
-        land.save(WORLD)
+    # Always, also with --upper: the tiles' heights are read against relief.png (ground.gd), so an
+    # old one lifts or sinks the ground of the new tiles.
+    land.save(WORLD)
 
     # Authored tiles (192x192 ground/height PNG + .tscn)
     print(f"Authoring {len(keys)} tiles (192m each)...", flush=True)

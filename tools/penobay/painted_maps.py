@@ -170,18 +170,18 @@ def travel():
     rim = ndimage.gaussian_filter((ndimage.binary_dilation(open_,iterations=4)&~ndimage.binary_erosion(open_,iterations=1)).astype(float),.8)[...,None]
     im = Image.fromarray(np.uint8(a*(1-rim)+np.array(GOLD)*rim))
     d = ImageDraw.Draw(im)
-    for name,colour in (("Fort Rostock",(250,246,232)),("Fort Rostock by the toll",(232,128,52)),("Tamarak",(250,246,232)),("Cedarhearth",(250,246,232))):
+    for name,colour in (("Fort Rostock",(250,246,232)),("Fort Rostock by the toll",(232,128,52)),("Tamarak",(250,246,232)),("Cedarhearth",(250,246,232)),("Sinners Refuge",(250,246,232))):
         line = [at(*p) for p in WALK["ways"][name]["points"]]
         d.line(line,fill=INK,width=10,joint="curve")
         d.line(line,fill=colour,width=5,joint="curve")
     mins = lambda k:f"{WALK['ways'][k]['minutes']:.1f} min"
-    for name,e,n,under in (("Pebblewick",2400,4330,["you land here"]),("Cedarhearth",3900,7470,[mins("Cedarhearth")]),("Tamarak",4420,1290,[mins("Tamarak")]),
+    for name,e,n,under in (("Pebblewick",2400,4330,["you land here"]),("Cedarhearth",3900,7470,[mins("Cedarhearth")]),("Tamarak",4420,1290,[mins("Tamarak")]),("Sinners Refuge",6330,9800,[mins("Sinners Refuge")]),
                            ("Fort Rostock",6080,4820,[mins("Fort Rostock by the toll")+" by the toll",mins("Fort Rostock")+" without paying"])):
         words(im,at(e,n),name,46)
         for i,line in enumerate(under):
             words(im,(at(e,n)[0],at(e,n)[1]+38+30*i),line,27,INK)
     for text,e,n,size,colour in (("Chum’s Toll",4080,3560,32,ORANGE),("Saint Jonn’s Bridge",3190,5580,30,SEPIA),("Logging camp",4010,6090,26,SEPIA),("Lighthouse",1010,4600,26,SEPIA),
-                                 ("North Farms",1800,4920,30,SEPIA),("South Farms",1500,2950,30,SEPIA),("Moonpool Basin",1760,6500,30,BLUE),("Talon Bend",5300,5930,32,BLUE),("Keg Lake",5760,7390,32,BLUE)):
+                                 ("North Farms",1800,4920,30,SEPIA),("South Farms",1500,2950,30,SEPIA),("Moonpool Basin",1760,6500,30,BLUE),("Talon Bend",5300,5930,32,BLUE),("Keg Lake",5760,7390,32,BLUE),("Crosswind",5080,8250,32,BLUE),("Mudpool",5930,9060,30,BLUE),("Longreach",6200,10330,34,BLUE)):
         words(im,at(e,n),text,size,colour)
     title(im,(430,150),"How far a traveller can go",86)
     y = 318

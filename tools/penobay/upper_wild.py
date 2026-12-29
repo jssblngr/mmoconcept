@@ -56,9 +56,13 @@ POCKETS = set()
 # place it wants, or none: "brink" is dry ground at the water, "top" is the very spot.
 CHOSEN = [
     # So that the Long Carry is quiet and not empty: somebody by the way every minute and a half or so.
-    ("CarryTusks",4474.5,7905.5,"bristleback","pale_bristleback: 3, moss_bristleback: 1",2),("CarryWolves",4436.5,8190.5,"wolf","grey_wolf",2),
-    ("CarryBoar",4638.5,8872.5,"boar","sow: 2, tusker: 1",2),("CarryLynx",4965.5,9022.5,"lynx","wood_lynx",1),
+    ("CarryTusks",4474.5,7905.5,"bristleback","pale_bristleback: 3, moss_bristleback: 1",2),("CarryWolves",4488.5,8200.5,"wolf","grey_wolf",2),
+    ("CarryBoar",4655.5,8855.5,"boar","sow: 2, tusker: 1",2),("CarryLynx",4970.5,9002.5,"lynx","wood_lynx",1),
     ("CarryBear",5478.5,9085.5,"bear","brown_bear",1),("CarryWinter",5520.5,9548.5,"wolf","grey_wolf: 2, white_wolf: 2",2),
+    # Near enough to see who goes by. The lone wolf is there for the herd.
+    ("CarryTrail",4494.5,8398.5,"wolf","grey_wolf",1),("CarryStoats",4838.5,8930.5,"stoat","dusk_stoat: 3, white_stoat: 1",2),
+    ("CarryGulon",5215.5,8985.5,"gulon","gulon",1),("CarryNotch",5442.5,9290.5,"bristleback","pale_bristleback",2),
+    ("DownsStoats",4055.5,9190.5,"stoat","white_stoat",3),("DownsBeetles",3848.5,8830.5,"beetle","rust_beetle",2),
     # And on the Dark Shore, where chance had left it quiet for too long.
     ("DarkWolves",6450.5,8911.5,"wolf","black_wolf",3),("DarkHounds",5996.5,8714.5,"hound","gloam_hound",2),("DarkNarrows",5420.5,8545.5,"wolf","black_wolf",2),
     ("DarkBear",6119.5,7632.5,"bear","old_bear",1),("DarkLast",6300.5,6811.5,"wolf","black_wolf",3),

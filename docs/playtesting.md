@@ -3548,7 +3548,7 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 
 ## 0.100 · Further north
 
-**Spoilers.** Version 0.100.0, protocol 91, archive 34, tile check `ecfee92f6d51`. [What was decided](decisions.md#29-december--further-north) · [The design, with spoilers](upper-lakes.md) · [How it works](technical-architecture.md#0100--the-upper-lakes)
+**Spoilers.** Version 0.100.0, protocol 91, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--further-north) · [The design, with spoilers](upper-lakes.md) · [How it works](technical-architecture.md#0100--the-upper-lakes)
 
 **Mac route, ten minutes, solo.** F9, then a stop under *The Upper Lakes*.
 1. **The Put-Down.** Look at what people have left, then run north on the road for two minutes. Does it feel like the start of somewhere? Is it too quiet, or too busy?
@@ -3563,7 +3563,22 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 
 **For two:** one at Say and one at Pardon, the two great stones on either side of Longreach. Say something.
 
-@@RESULTS@@
+**Linux, Godot 4.7.2, on the final land: 0 failures** in crossings (the Carry, the Downs and the Dark Shore), pockets and `reach.py` (4,275 places, none out of reach). On the land as it was one den earlier: reach, lake_animals, tall_tales, refuge, upper_marks (201 checks), canoe (449), landmarks, chunking, content, wild, respawn, draw, leaks, roofs, cast, atlas, tone, signs, elusive, creatures, banks and earth. Everything else is run by GitHub at every push.
+
+- **What the first full run found,** ten checks in all. Put right in the game: a frame of cords with no footprint said, a roof nobody had called dry, a pool in the wrong light, Marl's window too tall (she sells and buys, so what she sells is now the last page), Drury with a face that was taken (he's a Frosk now), and two roads too quiet.
+- **Found by drawing the map:** the small picture of the whole land's heights was older than the tiles. The ground was up to 13 metres wrong in a strip north-west of Keg Lake. `--upper` writes that picture too now.
+- **Checks that were changed on purpose,** because the world has new things in it:
+  - *draw:* the Bailiff leaves something rare as well.
+  - *respawn:* he and the slantbacks always come back to the same spot.
+  - *wild:* swimmers may be in the water, moths over it, and the herd is only counted along while nobody is near.
+  - *leaks:* the herd's way is read once and kept, so it's read before the counting starts.
+  - *reach:* no creature that swims or flies needs firm ground, only its den does.
+  - *walks:* 9.5 letters a tile, instead of 10,000 for the whole land.
+  - *cast:* ten of one people, not nine. *earth:* one of her statues is allowed west of the toll bar. *elusive:* lights by the lakes as well.
+- **Seen in pictures only:** each of the thirteen places by day, some at night, in mist and in snow, the herd on the road and by the lake, moths at a torch.
+- **Heaviest pictures:** supper in the Overdue 405 draws and 1.05 million triangles, the Open Camp at night 374 and 0.9 million, the Put-Down 320 and 0.64 million. Cedarhearth, for comparison, 232 and 0.4 million.
+- **Seen once and not looked into:** `meadow.gd` line 352, an index out of range, in a render script. Older than this work.
+- **Not tried on a Mac.**
 
 ## 0.99 · The way to Keg Lake
 

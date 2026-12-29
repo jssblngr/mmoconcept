@@ -1058,7 +1058,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 | [refuge.gd](../game/refuge.gd) | The Slate, what is carried between two people, the buyer |
 | [lake_life.gd](../game/lake_life.gd), [tall_tales.gd](../game/tall_tales.gd) | The habits of the nine creatures |
 
-- **Only the new land is built** by `python3 tools/penobay/build_world.py --upper`, in two minutes. It leaves every tile further south alone, but for the seam. Then `rebake.gd`, as always.
+- **Only the new land is built** by `python3 tools/penobay/build_world.py --upper`, in two minutes. It leaves every tile further south alone, but for the seam, and writes the pictures of the whole land (`relief.png`, `macro_ground.png`, `biome.png`) anew, since heights are read against them. Then `rebake.gd`, as always.
 - **Dens in two steps.** Those with a reason stand on the nearest ground that suits them to where they were wanted. The rest are chosen by the country round each open spot, always the same way. After a change of the land: build, bake, `upper_wild.py`, then `tests/pockets.gd`, and build and bake once more. `pockets.gd` names every den by which one of its creatures could turn up where nobody can walk to.
 - **The herd and the one with a name follow the clock,** not whoever is near. Their ways are lists of points in [herds.json](../game/data/herds.json) and [named.json](../game/data/named.json). They go in straight lines between them, so a way needs a point at every bend.
 - **Nothing new goes over the wire.** How the fire stands and how far the island looks go in a byte that already tells how high another fire burns: no two of them can be seen from one place. Creatures use the poses there are.

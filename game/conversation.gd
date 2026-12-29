@@ -292,9 +292,21 @@ func groups() -> Array:
 			if book.bag.get(id,0)>0 and id not in stall:
 				stall.append(id)
 		var pages := maxi(1,ceili(float(stall.size())/ON_STALL))
+		# Who sells as well has no room for both at once: what they sell comes after the last
+		# page of what they buy (0.100).
+		if wares and stall:
+			pages += 1
+			sale_page %= pages
+			var selling: Array = out.pop_back()
+			if sale_page==pages-1:
+				selling[0] += "  ·  %d of %d" % [pages,pages]
+				selling.append("next_goods")
+				out.append(selling)
 		sale_page %= pages
 		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
-		if goods:
+		if wares and stall and sale_page==pages-1:
+			pass
+		elif goods:
 			out.append([buyer+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
 		else:
 			out.append([buyer+" trade goods. You have none to sell yet.",[]])
