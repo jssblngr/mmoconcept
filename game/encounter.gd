@@ -96,6 +96,10 @@ class Roster:
 	# The hour of the day, and seconds since this world began.
 	var hour := 14.0
 	var clock := 0.0
+	# The great herds, by the places of their animals, and when they were last moved on (lake_life.gd).
+	var treks = null
+	var tended := -10.0
+	var loons := []           # which stretch of the night, who calls in it, and all of them
 	# Everybody's lights and eyes, for what can't bear them (shun.gd), and dice that
 	# no client can roll after us.
 	var sight := Shun.Sight.new()
@@ -685,6 +689,7 @@ func list_up():
 func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
 	roster.eyes = points
+	Wild.LakeLife.tend(self)
 	for i in roster.stirred:
 		if actors[i].bedded:
 			get_up(actors[i])
@@ -1621,6 +1626,8 @@ func take_on(target: Creature):
 		leaned_at = roster.clock
 		if leaned_at-leaned_from<Shun.PRESSED:
 			target = null
+	if target and Wild.LakeLife.spared(self,target):
+		target = null            # a camp jay is not walked into
 	if archery and archery.bow:
 		target = null            # the sword is away
 	engaged = target
@@ -1776,6 +1783,7 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 			log_event("You strike the %s." % target.definition.name)
 			if Shun.is_one(target):
 				Shun.struck(self,target,who)
+		Wild.LakeLife.returned(self,target,damage)
 
 func fell(target: Creature):
 	engaged = null
@@ -1827,7 +1835,9 @@ func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
 				target.contributors[who] = tick
 		if target.health==0:
 			fell(target)
+			Wild.LakeLife.returned(self,target,dealt)
 			return dealt
+		Wild.LakeLife.returned(self,target,dealt)
 		log_event(("Your blunt arrow bounces off the %s." if force<BLUNTED else "Your arrow strikes the %s.") % target.definition.name)
 	provoke(target,who)
 	return dealt

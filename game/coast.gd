@@ -1961,6 +1961,7 @@ func show_creatures(dt: float):
 				add_child(model)
 			creatures[animal.place] = model
 		seen[animal.place] = true
+		model.swims = model.look.has("draught") and motion.map.kind_at(animal.point)==Ground.WATER and not motion.frozen(animal.point)
 		model.move(animal,land,dt)
 	for place in creatures.keys():
 		if not seen.has(place):

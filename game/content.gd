@@ -99,10 +99,17 @@ static var HABITS := {
 	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
 	"shunner":["watch_radius","torch_radius","ember_radius","chase_speed","flee_speed","give_up_distance","leash"]+BITES,
 	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums","drifts"],
+	# Of the Upper Lakes (lake_life.gd)
+	"trek":["watch_radius","flee_radius","flee_speed","flee_distance","patrol_speed"]+BITES,
+	"diver":["watch_radius","flee_radius","hide_for","patrol_speed","patrol_reach"],
+	"builder":["watch_radius","flee_radius","flee_speed","hide_for","patrol_speed","patrol_reach"],
+	"romp":["watch_radius","flee_radius","flee_speed","hide_for","patrol_speed","patrol_reach"],
+	"guest":["watch_radius","flee_radius","flee_speed","patrol_speed","patrol_reach"],
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
-	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted"]
+	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted",
+	"caribou","loon","beaver","otter","camp_jay"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
@@ -135,6 +142,7 @@ static func check() -> Array[String]:
 	for file in FILES:
 		build(file,{},problems)
 	problems.append_array(load("res://world/map.gd").shared().check())
+	problems.append_array(load("res://lake_life.gd").check())
 	return problems
 
 static func placed_on_tile(id: String) -> bool:

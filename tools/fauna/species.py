@@ -956,3 +956,8 @@ ALL = {
     "heron":heron,"piper":piper,"grouse":grouse,"toad":toad,"scout":ant,"warrior":lambda: ant(True),"gull":gull,
     "lynx":lynx,"gulon":gulon,"newt":newt,"beetle":beetle,"grafted":grafted,
 }
+
+# The Upper Lakes (lakes.py)
+import lakes
+ALL.update({"caribou":lakes.caribou,"caribou_bull":lambda: lakes.caribou(True),"loon":lakes.loon,"beaver":lakes.beaver,
+    "otter":lakes.otter,"camp_jay":lakes.camp_jay})

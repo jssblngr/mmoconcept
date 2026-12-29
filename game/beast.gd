@@ -190,6 +190,37 @@ const FORMS := {
 		Pose.STALK:{SPLAY:1,NECK:16},
 		Pose.CALL:{PITCH:10,NECK:60,STIFF:1},
 		Pose.FEED:{SPLAY:.7,NECK:-6}}},
+	# The Upper Lakes (lake_life.gd). draught: it swims, and lies so many metres deep
+	# in the water. dives: LIFT below nothing takes it under.
+	"caribou":{"kin":"quad","model":{"caribou_bull":"caribou_bull","caribou":"caribou"},"shadow":[1.8,.55],"belly":.30,"flex":5.0,"leap":.12,"poses":{
+		Pose.FEED:{PITCH:-6,NECK:-78,HEAD:24,NIBBLE:1},
+		Pose.WATCH:{NECK:16,HEAD:-4,EAR:-1,STIFF:1},
+		Pose.WARN:{NECK:-36,HEAD:-30,PAW:1,EAR:1,TAIL:20},
+		Pose.CHARGE:{NECK:-50,HEAD:-34,EAR:1,TAIL:30},
+		Pose.CALL:{NECK:10,HEAD:24,JAW:.7,EAR:.5,STIFF:1}}},
+	"loon":{"kin":"bird","model":"loon","shadow":[.8,.25],"belly":.9,"beat":5.0,"draught":.145,"poses":{
+		Pose.EASY:{NECK:-4},
+		Pose.FEED:{NECK:-70,HEAD:-6,PITCH:-2,NIBBLE:.2},
+		Pose.WATCH:{NECK:14,HEAD:-4,STIFF:1},
+		Pose.CALL:{NECK:26,HEAD:30,JAW:.55,STIFF:1},
+		Pose.WARN:{NECK:-10,PITCH:-10,STIFF:1},
+		Pose.REST:{NECK:-34,HEAD:8,STIFF:1},
+		Pose.HIDE:{PITCH:-34,NECK:-24,LIFT:-1.5,STIFF:1}}},
+	"beaver":{"kin":"quad","model":"beaver","shadow":[1.1,.5],"belly":.78,"flex":5.0,"leap":.10,"span":1.3,"draught":.27,"dives":true,"poses":{
+		Pose.FEED:{PITCH:26,NECK:-22,HEAD:-10,NIBBLE:1,REAR:.55},
+		Pose.WATCH:{PITCH:10,NECK:12,HEAD:-6,EAR:-1,STIFF:1},
+		Pose.CALL:{PITCH:-12,TAIL:88,NECK:-6,STIFF:1},
+		Pose.HIDE:{PITCH:-16,NECK:-16,TAIL:-8,LIFT:-1.6,STIFF:1}}},
+	"otter":{"kin":"quad","model":"otter","shadow":[1.2,.5],"belly":.55,"bound":true,"leap":.55,"flex":17.0,"span":1.9,"stream":8.0,"draught":.255,"dives":true,"poses":{
+		Pose.WATCH:{PITCH:60,REAR:1,NECK:-24,HEAD:-32,EAR:-1,STIFF:.7},
+		Pose.FEED:{PITCH:-6,NECK:-34,HEAD:2,NIBBLE:1},
+		Pose.REST:{SINK:1,NECK:-4,HEAD:-4,SWAY:.9},
+		Pose.HIDE:{PITCH:-20,NECK:-12,LIFT:-1.4,STIFF:1}}},
+	"camp_jay":{"kin":"bird","model":"camp_jay","shadow":[.36,.42],"belly":.62,"beat":5.4,"poses":{
+		Pose.FEED:{PITCH:-30,NECK:-40,HEAD:-12,NIBBLE:1},
+		Pose.WATCH:{NECK:12,PITCH:8,STIFF:.7},
+		Pose.CALL:{NECK:16,HEAD:12,JAW:1,TAIL:18,WING:.2,STIFF:1},
+		Pose.FLY:{WING:1,LIFT:3.4,PITCH:3}}},
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
 }
 const FALLBACK := "weaver"
@@ -286,6 +317,9 @@ var turned := 0.0        # how far a crab goes sideways
 # set it before show_state; long legs wade, the rest swim. 0 is dry land.
 var water := 0.0
 var float_ := 0.0
+var swims := false       # whether it is out on open water, for whatever has a draught,
+var afloat := 0.0        # and how deep in it it lies
+var drawn_at := -1000.0  # and where the water stands on it
 var glow: MultiMeshInstance3D
 # The hive's own (0.49): its caste, whether its den is about to boil over, and
 # whether it is still in its egg.
@@ -414,6 +448,9 @@ func build(definition: Dictionary):
 	if form=="grafted" and not puppet:
 		puppet = preload("res://grafted.gd").new(self)
 	shade.visible = true
+	drawn_at = NAN
+	if body:
+		body.visible = true
 	shade.scale = Vector3.ONE
 	worn = Vector3(-1,-1,-1)
 	dyed = Color(0,0,0,-1)
@@ -437,6 +474,7 @@ func reset_stride():
 	moved = false
 	raised = Vector3.ZERO
 	float_ = 0
+	afloat = 0.0
 	now.fill(0)
 	rotation = Vector3.ZERO
 	if puppet:
@@ -561,6 +599,21 @@ func take_shape(land,view:=[]):
 		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
 		float_ = lerpf(float_,maxf(0,water-deep),share(5,dt))
 		position.y += float_
+	if look.has("draught"):
+		# The land's height out there is the water's own (sea.gd LOW), so what swims lies in it.
+		afloat = lerpf(afloat,look.draught*size if swims else 0.0,share(7,dt))
+		position.y -= afloat
+		if swims:
+			rotation.x = 0
+		var line: float = stood.y if swims else -1000.0
+		if line!=drawn_at:
+			drawn_at = line
+			fur.set_shader_parameter("waterline",line)
+			shade.visible = not swims
+		# Down there nobody sees it, nor its shadow.
+		body.visible = risen>-.75 or collapse>0
+	if look.get("dives",false):
+		position.y += minf(0,risen)
 	raised = position-stood
 	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 and not look.has("linger") else 0.0))
 	colour(s)

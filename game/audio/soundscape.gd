@@ -75,6 +75,7 @@ const VOICES := {
 	"beetle":{},"newt":{},"grafted":{},
 	"redjaw":{},"boar":{},"deer":{},"moose":{},"seal":{},"toad":{},
 	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
+	"caribou":{},"loon":{},"beaver":{},"otter":{},"camp_jay":{},
 }
 # Log lines (fight.log_event, solo and from the server) that carry a cue.
 const LESSON_LINE := " lesson completed."
@@ -97,6 +98,13 @@ const WEATHER := {
 	# Something on bark, above (tools/bark_sounds.py).
 	"patter":[["patter_1","patter_2","patter_3"],-11.0,1.2,"place"],
 	"scrape":[["scrape_1","scrape_2","scrape_3"],-17.0,1.0,"place"],
+	# The Upper Lakes (tools/lake_sounds.py).
+	"loon_wail":[["loon_wail_1","loon_wail_2","loon_wail_3"],-15.0,.7,"place"],
+	"loon_wail_far":[["loon_wail_far_1","loon_wail_far_2","loon_wail_far_3"],-15.0,.7,"place"],
+	"loon_laugh":[["loon_laugh_1","loon_laugh_2"],-17.0,.8,"place"],
+	"loon_laugh_far":[["loon_laugh_far_1","loon_laugh_far_2"],-17.0,.8,"place"],
+	"slap":[["slap_1","slap_2"],-9.0,1.0,"place"],
+	"jay":[["jay_1","jay_2","jay_3"],-20.0,1.5,"place"],
 }
 # A Healer giving their own Health (0.68, care.gd): a heartbeat for every so much
 # of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
@@ -537,6 +545,7 @@ func observe(dt: float):
 	update_care(dt)
 	birds(point,dt)
 	spots(point,dt)
+	loons(f,point)
 
 func update_beds(dt: float):
 	var gains := muffled(weathered(gains_for(zone)))
@@ -592,6 +601,8 @@ func creatures(f):
 					play("hit",spot)
 			if cry:
 				play(cry,spot)
+			if s.pose==Pose.CALL and was.get("pose",Pose.CALL)!=Pose.CALL and CALLS.has(s.definition.get("kind","")):
+				play(CALLS[s.definition.kind],spot)
 			if s.alert and not was.alert and voice.has("stir"):
 				play(voice.stir,spot)
 			if s.lunge>was.lunge+.1:
@@ -605,6 +616,7 @@ func creatures(f):
 		was.lunge = s.lunge
 		was.health = s.health
 		was.alert = s.alert
+		was.pose = s.pose
 		was.hidden = s.hidden or not near
 
 func traveller(actor, state, hero: bool):
@@ -847,6 +859,43 @@ func birds(point: Vector2,dt: float):
 		return
 	var away := Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(9.0,22.0)
 	play("bird",at(point+away,rng.randf_range(3.0,7.0)))
+
+# Who is heard when they hold their head up, or their tail (pose.gd CALL).
+const CALLS := {"beaver":"slap","camp_jay":"jay"}
+# Loons call to each other from lake to lake, much further than anybody is told of a bird.
+# Who and when is worked out here as the server works it out (lake_life.gd calls), and the
+# sound put a little way off in that direction, softer and more echo than voice from afar.
+const LakeLife = preload("res://lake_life.gd")
+const LOONS := 900.0         # metres
+const NEARBY := 170.0
+var loon_dens := []
+var loon_calls := []
+var loon_stretch := -1
+var loons_of := 0
+
+func loons(f,point: Vector2):
+	if f.get_instance_id()!=loons_of:
+		loons_of = f.get_instance_id()
+		loon_dens = LakeLife.lakes(f.actors)
+		loon_stretch = -1
+	if loon_dens.is_empty():
+		return
+	var now: float = coast.clock.hour*LakeLife.HOUR
+	var n := LakeLife.stretch(coast.clock.hour)
+	if n!=loon_stretch:
+		loon_stretch = n
+		loon_calls = LakeLife.calls(loon_dens,n).filter(func(c): return c[1]>now-1)
+	for c in loon_calls.duplicate():
+		if now<c[1]:
+			continue
+		loon_calls.erase(c)
+		var s = f.actors[loon_dens[c[0]][2]]
+		var there: Vector2 = s.point if coast.creatures.has(s.place) else LakeLife.berth(f,s,4.0)
+		var d := point.distance_to(there)
+		if now-c[1]>3 or d>LOONS or under_rock()>.5 or not LakeLife.wet(f,there):
+			continue
+		var quiet: float = maxf(0,d-60)*.013+12.0*smoothstep(.1,.6,coast.weather.fall)+(5.0 if coast.motion.storey!=0 else 0.0)
+		play(("loon_laugh" if c[2] else "loon_wail")+("_far" if d>NEARBY else ""),at(point+(there-point).limit_length(15.0),1.0),-quiet)
 
 func spots(point: Vector2,dt: float):
 	for i in SPOTS.size():

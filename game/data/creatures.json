@@ -303,6 +303,62 @@
 				"hums": "Which part of them hum, low, for whoever is near, from 0 to 1.",
 				"drifts": "While nobody follows it, it goes slowly along for so many metres, goes out, and begins again. 0: it keeps to its place."
 			}
+		},
+		"trek": {
+			"about": "A great herd that is always going somewhere, by a way written down in herds.json: round the hills, down to the water once a day and back again. Several dens may be one herd. They part round somebody who stands still, start aside from a runner, and all run when one is struck. One that can hurt you turns when it can't get away.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before they start aside.",
+				"flee_speed": "How fast they run.",
+				"flee_distance": "How far they run when one of them is struck.",
+				"patrol_speed": "How fast they walk while they graze. On the way they keep the herd's own pace.",
+				"damage": "Health one blow takes from a traveller who is not guarding (0: it never hurts anybody).",
+				"guard_reduction": "How much a traveller's full Balance takes off each blow.",
+				"bite_interval": "Seconds between blows.",
+				"wake_delay": "Seconds between lowering its head and coming."
+			}
+		},
+		"diver": {
+			"about": "Sits on open water where nobody walks. Goes under when somebody comes near, and comes up somewhere else. Calls at night, and another answers. Its marker stands on the shore: it finds the water by itself.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before it dives.",
+				"hide_for": "About how many seconds it stays under.",
+				"patrol_speed": "How fast it swims about.",
+				"patrol_reach": "How far from its own water it goes."
+			}
+		},
+		"builder": {
+			"about": "Busy by the water from dusk to dawn, ashore and afloat, and asleep in its lodge by day. When somebody comes near it slaps the water with its tail and is gone, and every animal along that shore looks up.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before it slaps and is gone.",
+				"flee_speed": "How fast it makes for the water.",
+				"hide_for": "About how many seconds it stays under.",
+				"patrol_speed": "How fast it goes about its work.",
+				"patrol_reach": "How far along the shore it works."
+			}
+		},
+		"romp": {
+			"about": "A few together, never still, in the water and out of it. They come and look at somebody who stands still for a while, and are off again. Run at them and they are gone under.",
+			"settings": {
+				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
+				"flee_radius": "How close a running traveller comes before they make for the water.",
+				"flee_speed": "How fast they run and swim when they mean it.",
+				"hide_for": "About how many seconds they stay under.",
+				"patrol_speed": "How fast they play.",
+				"patrol_reach": "How far from their den they go."
+			}
+		},
+		"guest": {
+			"about": "Keeps to the trees about its marker, which stands by a fire. When somebody rests there it flies down and keeps them company, very near. What anybody does to it happens to them as well.",
+			"settings": {
+				"watch_radius": "How near somebody has to be for it to take any notice. It comes when they rest within 9 m of its marker.",
+				"flee_radius": "How close a running traveller comes before it is off.",
+				"flee_speed": "How fast it flies.",
+				"patrol_speed": "How fast it hops.",
+				"patrol_reach": "How far off the trees are that it comes from."
+			}
 		}
 	},
 	"tempers": {
@@ -1693,6 +1749,127 @@
 			"wake_delay": 0.4,
 			"variants": {
 				"grafted": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"caribou": {
+			"habit": "trek",
+			"shape": "caribou",
+			"health": 5,
+			"radius": 0.5,
+			"hold_off": 1.2,
+			"respawn": 600.0,
+			"spread": 6.0,
+			"range": 0,
+			"xp": 20,
+			"lesson": 2.0,
+			"drops": {"venison": 0.45},
+			"return_speed": 1.6,
+			"watch_radius": 16.0,
+			"flee_radius": 5.5,
+			"flee_speed": 8.4,
+			"flee_distance": 46.0,
+			"patrol_speed": 0.9,
+			"damage": 0.0,
+			"guard_reduction": 0.0,
+			"bite_interval": 1.5,
+			"wake_delay": 0.6,
+			"variants": {
+				"caribou": {"weight": 5.0, "tint": "ffffff", "scale": 1.0},
+				"caribou_bull": {"weight": 1.0, "tint": "ffffff", "scale": 1.17, "flee_radius": 3.6, "health": 10, "xp": 62, "lesson": 7.5, "damage": 15.0, "guard_reduction": 6.0, "drops": {"venison": 0.5, "antler": 0.35}}
+			}
+		},
+		"loon": {
+			"habit": "diver",
+			"shape": "loon",
+			"health": 2,
+			"radius": 0.3,
+			"hold_off": 0.7,
+			"respawn": 600.0,
+			"spread": 3.0,
+			"range": 0,
+			"xp": 8,
+			"lesson": 0.5,
+			"drops": {"feather": 0.3},
+			"return_speed": 0.8,
+			"watch_radius": 30.0,
+			"flee_radius": 17.0,
+			"hide_for": 11.0,
+			"patrol_speed": 0.45,
+			"patrol_reach": 26.0,
+			"variants": {
+				"loon": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"beaver": {
+			"habit": "builder",
+			"shape": "beaver",
+			"underfoot": true,
+			"nocturnal": true,
+			"health": 4,
+			"radius": 0.35,
+			"hold_off": 0.8,
+			"respawn": 420.0,
+			"spread": 3.0,
+			"range": 0,
+			"xp": 14,
+			"lesson": 1.5,
+			"drops": {},
+			"return_speed": 1.2,
+			"watch_radius": 20.0,
+			"flee_radius": 11.0,
+			"flee_speed": 3.6,
+			"hide_for": 22.0,
+			"patrol_speed": 0.8,
+			"patrol_reach": 16.0,
+			"variants": {
+				"beaver": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"otter": {
+			"habit": "romp",
+			"shape": "otter",
+			"underfoot": true,
+			"health": 4,
+			"radius": 0.28,
+			"hold_off": 0.7,
+			"respawn": 420.0,
+			"spread": 3.0,
+			"range": 0,
+			"xp": 14,
+			"lesson": 1.5,
+			"drops": {},
+			"return_speed": 2.4,
+			"watch_radius": 24.0,
+			"flee_radius": 6.5,
+			"flee_speed": 6.8,
+			"hide_for": 6.0,
+			"patrol_speed": 2.7,
+			"patrol_reach": 18.0,
+			"variants": {
+				"otter": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"camp_jay": {
+			"habit": "guest",
+			"shape": "camp_jay",
+			"underfoot": true,
+			"health": 3,
+			"radius": 0.12,
+			"hold_off": 0.4,
+			"respawn": 600.0,
+			"spread": 4.0,
+			"range": 0,
+			"xp": 1,
+			"lesson": 0.0,
+			"drops": {},
+			"return_speed": 1.0,
+			"watch_radius": 32.0,
+			"flee_radius": 3.2,
+			"flee_speed": 7.0,
+			"patrol_speed": 1.1,
+			"patrol_reach": 20.0,
+			"variants": {
+				"camp_jay": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
 			}
 		}
 	}
