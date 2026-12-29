@@ -265,6 +265,12 @@ func unreachable(Hands) -> Array:
 		for person in people.values():
 			if person.place.distance_to(w.stand)<from.distance_to(w.stand):
 				from = person.place
+		# Where nobody lives, from the nearest place on the ways that has a name (tools/penobay/reach.py
+		# says whether those can be reached).
+		if from.distance_to(w.stand)>900:
+			for place in motion.map.regions:
+				if place.at.distance_to(w.stand)<from.distance_to(w.stand):
+					from = place.at
 		var open: bool = motion.clear_spot(w.stand,0) and w.away(w.stand)<=w.reach
 		if not open or load("res://tests/places.gd").route(motion,motion.resume(from),w.stand).is_empty():
 			out.append(id)

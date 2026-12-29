@@ -32,6 +32,9 @@
 		"pollock": {"title": "Pollock", "slot": "", "note": "A heavy bronze fish from under the pier.", "color": "8c7a45"},
 		"brook_trout": {"title": "Brook trout", "slot": "", "note": "Olive, spotted red and gold, with white-edged fins.", "color": "7f8a4a"},
 		"eel": {"title": "Eel", "slot": "", "note": "Difficult to hold, even now.", "color": "5a5a48"},
+		"landlocked_salmon": {"title": "Landlocked salmon", "slot": "", "note": "It meant to go to sea. Something came up.", "color": "9aa7ab"},
+		"cusk": {"title": "Cusk", "slot": "", "note": "Half an eel, half a cod, and sorry to have troubled you.", "color": "6a5f45"},
+		"togue": {"title": "Togue", "slot": "", "note": "Grey, spotted, and older than whoever caught it.", "color": "7c8272"},
 		"bait": {"title": "Bait", "slot": "", "note": "What lives on the bottom smells it a long way off.", "color": "b5835a", "hook": true, "stack": 40, "sold": "Fresh this morning. Don’t ask what it was yesterday. It’s for whatever lives on the bottom."},
 		"lure": {"title": "Lure", "slot": "", "note": "Whatever hunts takes it for something small and hurt.", "color": "e0c25a", "hook": true, "sold": "Brass and a feather. It’s for whatever hunts. If the line goes, it goes with it."},
 		"venison": {"title": "Haunch of venison", "slot": "", "note": "Dark, lean and heavier than it looks.", "color": "8a3f35"},
@@ -87,7 +90,8 @@
 		"skirt_short_woad": {"title": "Short skirt, woad", "slot": "Pants", "note": "Pleated wool, to just above the knee.", "color": "2c5787", "cut": "skirt_short", "dye": "2c5787", "only": "f", "soon": true},
 		"skirt_long": {"title": "Long skirt", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "d9caa2", "cut": "skirt_long", "only": "f", "soon": true},
 		"skirt_long_madder": {"title": "Long skirt, madder", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "9c3524", "cut": "skirt_long", "dye": "9c3524", "only": "f", "soon": true},
-		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true}
+		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true},
+		"bailiffs_reds": {"title": "Red undersuit", "slot": "Shirt", "note": "Eight buttons. Somebody is still looking for it.", "color": "b3231a", "cut": "fine_shirt", "dye": "b3231a", "rare": true}
 	},
 	"barred": {"Boots": ["halfling","thoom"], "Head": ["thoom","fen"]},
 	"starting_bag": ["torch","torch","torch"],
@@ -97,7 +101,8 @@
 		"loom": {"fern": 3, "tide": 6},
 		"reed": {"dusk": 9},
 		"factor": {"crown": 5, "torch": 1},
-		"quartermaster": {"bandage": 3}
+		"quartermaster": {"bandage": 3},
+		"marl": {"torch": 1, "bandage": 3, "bait": 1}
 	},
 	"torches": {
 		"host": "Take one. Everybody forgets. There’s a bucket of them by the door, and nobody’s ever asked why.",
@@ -110,8 +115,8 @@
 		"herbwife": "Take one. Everybody forgets. The moths will be pleased.",
 		"pathfinder": "I like the dark. You don’t, yet. Take one. Everybody forgets."
 	},
-	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "wisplight": 5, "lynx_pelt": 5, "gulon_pelt": 5, "beetle_horn": 4, "newt_skin": 2, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 1, "pollock": 1, "brook_trout": 1, "eel": 1},
-	"lots": {"chub": 5, "mackerel": 5, "flounder": 5, "brook_trout": 3, "eel": 3, "pollock": 2},
+	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "landlocked_salmon": 1, "cusk": 1, "togue": 1, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "wisplight": 5, "lynx_pelt": 5, "gulon_pelt": 5, "beetle_horn": 4, "newt_skin": 2, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 1, "pollock": 1, "brook_trout": 1, "eel": 1},
+	"lots": {"chub": 5, "mackerel": 5, "flounder": 5, "brook_trout": 3, "eel": 3, "pollock": 2, "landlocked_salmon": 2, "cusk": 3},
 	"by_the": {"bait": 20},
 	"first_pay": 3,
 	"stack": 10,

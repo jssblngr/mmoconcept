@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/bent_pine.gd" id="1_bent"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_trees"]
+[ext_resource type="ArrayMesh" path="res://art/upper/bent_a_near.res" id="3_near"]
+[ext_resource type="ArrayMesh" path="res://art/upper/bent_a_far.res" id="4_far"]
+[ext_resource type="PackedScene" path="res://world/markers/footprint.tscn" id="5_foot"]
+
+[node name="PineBentA" type="Node3D"]
+script = ExtResource("1_bent")
+surface = ExtResource("2_trees")
+
+[node name="Near" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_near")
+
+[node name="Far" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_far")
+
+[node name="Footprint" parent="." instance=ExtResource("5_foot")]
+radius = 0.34

@@ -212,7 +212,8 @@ func room():
 		p = p.move_toward(Vector2(5520,4180),5)
 		road.tread(p)
 	print("Everywhere: %d squares, %d characters. One road to the fort and back: %d squares, %d characters." % [all.count(),all.text().length(),road.count(),road.text().length()])
-	check(all.text().length()<10000,"under 10 KB for everywhere")
+	# Seven bytes a tile, in base64: it grows with the land (0.100 made it 1302 tiles).
+	check(all.text().length()<map.tile_keys.size()*9.5,"under ten characters a tile for everywhere (%d)" % all.text().length())
 	var took := {}
 	for who in ["nowhere","everywhere"]:
 		var book := Book.new()

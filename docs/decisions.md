@@ -1821,9 +1821,30 @@ They are gone from today's files. The Git history still has them.
 - **It belongs to the canoe.** Whoever stands on the shore without one doesn't see it.
 - **Only this one channel.** The three further north have no land yet.
 
+## 29 December · Further north
+
+*Version 0.100.0. **Spoilers.** The whole design is [a page of its own](upper-lakes.md).*
+
+**Creator direction.** "Lets expand our playable area all the way up to Longreach and Sinners Refuge. [...] This area should include new fauna and challenges, and interesting landmarks, etc. Build a world that you would want to live in and explore." With "some creative freedom".
+
+**What is the creator's:** the five lakes, their outlines and names, and the name *Sinners Refuge*.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Where it stands.** Where Longreach runs into Mudpool, as Sinclair does on the Fish River chain, whose lakes these are.
+- **What it is.** The place for whoever owes something they can't pay. The warmest on the island, in both senses.
+- **One road in, one dark way back, two ways across.** So one can go round it, and has a choice each time.
+- **Nothing up there is needed for anything.** No teacher, no quest, no gear one must have. One goes for the going.
+- **The loggers' tales are true.** Four creatures come out of them. Each has one trick that somebody can work out and show to somebody else.
+- **The dark ones keep off the road.** Hounds and black wolves have no den within 150 metres of the Long Carry.
+- **Two gifts are only looks:** what the named one leaves, and one's mark on the Slate. The second is kept with the traveller and never touches anything that counts.
+- **The north shore of Longreach is not built.** The canoe turns round in mist, as it did on Keg Lake in 0.99.
+- **The size of the walking records.** The server keeps where everybody has walked at up to 9.5 letters a tile. It was 10,000 for the whole world, and the world has grown past that: 12,152 for somebody who has been everywhere.
+
+**Left for the creator:** whether it stands in the right place, whether there should be teachers, whether [the blanket fence](upper-lakes.md#what-leans-on-the-fence) may stay, and what lies past Longreach.
+
 ## 29 December · Fast asleep
 
-*Version 0.100.0, on a branch.*
+*Version 0.101.0, on a branch. It comes with 0.102.*
 
 **Creator direction.** "You can only bring along lucidities [...] of characters who are not on your account." "The characters you bring along with you gain a small amount of experience, similar to a share." "They can retain their stat distribution, but the total averages to yours, since you're summoning them into your reality." Then: "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones you complete in the game."
 
@@ -1852,7 +1873,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 29 December · At your word
 
-*Version 0.101.0, on a branch.*
+*Version 0.102.0, on a branch.*
 
 **Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally? any others?" The toolbar goes above the normal actions. "This could be used as a [pet] toolbar for wardens if they can later learn to befriend creatures." Then: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away. How far away can you be and still be attached to the lucid? Would his pathing work to return to you? Does the lucid teleport back to you and return to normal behavior after a set distance of separation?"
 

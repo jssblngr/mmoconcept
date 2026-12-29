@@ -26,11 +26,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import deep, deep_places, frontier, places, prowl, stones, wilds
+    from . import deep, deep_places, frontier, places, prowl, stones, upper, upper_places, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
     import deep
     import deep_places
+    import upper
+    import upper_places
     import frontier
     import places
     import prowl
@@ -153,6 +155,7 @@ ALL_ROADS = [
     (ROAD_TIMBER, 3.6),
     *[(line, r) for line,(_,r) in zip(FOOTPATHS,frontier.TRAILS)],
     *deep.roads(),
+    *upper.roads(),
 ]
 
 # Width and depth of each stand in the first corner. Deciduous shelter belts
@@ -307,7 +310,7 @@ class TileBuilder:
 # POI Placement (Pebblewick, Farms, Beaches, Moonpool, Smuggler's Rest, Ebbrock, Gates)
 # ---------------------------------------------------------------------------
 
-def populate_world(builders, land):
+def populate_world(builders, land, planted=None):
     def get_b(e, n):
         return builders.get((int(e // TILE), int(n // TILE)))
 
@@ -843,13 +846,14 @@ def populate_world(builders, land):
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
     places.place(prop, marker, land, land.water)
     deep_places.place(prop, marker, land)
+    upper_places.place(prop, marker, land)
     write_roads()
     crags(prop, land)
     old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
     scatter(old, land)
     add_wildlife(old, land)
     wilds.settle(builders, land, ALL_ROADS)
-    wilds.grow(builders, land, ALL_ROADS)
+    wilds.grow(builders, land, ALL_ROADS, planted)
     prowl.place(builders)
     stones.place(builders)
 
@@ -866,6 +870,8 @@ def write_roads():
         end = {"Middle":4214,"North":4886,"South":3642}[name]        # the curtain
         while lines["Deep"+name][-1][1]>end:
             lines["Deep"+name].pop()
+    for name,points,_ in upper.lines():
+        lines[name] = points
     out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
     (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
     supply_road()
@@ -1123,7 +1129,7 @@ def overview(land, keys):
     font = lambda size: ImageFont.load_default(size)
     for name,x,n in [("Pebblewick",*FONT_POS),("Cedarhearth",*frontier.CEDARHEARTH),("Fort Rostock",*frontier.ROSTOCK),
                      ("Tamarak",*frontier.TAMARAK),("Chum's Toll",*frontier.TOLL),("Saint Jonn's Bridge",*frontier.JONNS),
-                     ("Logging camp",*frontier.CAMP)]:
+                     ("Logging camp",*frontier.CAMP),("Sinners Refuge",*upper.REFUGE)]:
         x,y = at(x,n)
         draw.ellipse((x-7,y-7,x+7,y+7),fill=(255,244,214),outline=(40,30,20))
         draw.text((x,y+10),name,font=font(26),fill=(255,248,226),stroke_width=3,stroke_fill=(30,24,18),anchor="ma")
@@ -1139,27 +1145,34 @@ def overview(land, keys):
 
 
 def main():
-    if "--force" not in sys.argv:
-        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits.")
+    # --upper: only the tiles round the Upper Lakes (upper.py), for whoever changes what stands
+    # there. The land itself, its pictures and every other tile stay as they are.
+    part = "--upper" in sys.argv
+    if "--force" not in sys.argv and not part:
+        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits, or --upper for those of the Upper Lakes.")
     print(f"Building The Penobay Reach Stage 1 ({GRID_W}x{GRID_H} grid @ {TILE}m = {WORLD_W}x{WORLD_H}m)...", flush=True)
 
     TILES.mkdir(parents=True, exist_ok=True)
     BAKED.mkdir(parents=True, exist_ok=True)
 
     # Blank 192x192 tile templates
-    Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
-    Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
+    if not part:
+        Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
+        Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
 
     keys = sorted(frontier.tiles(water_mask()))
     land = Landscape(ALL_ROADS, set(keys))
-    macro_img = land.save(WORLD)
+    # Always, also with --upper: the tiles' heights are read against relief.png (ground.gd), so an
+    # old one lifts or sinks the ground of the new tiles.
+    land.save(WORLD)
 
     # Authored tiles (192x192 ground/height PNG + .tscn)
     print(f"Authoring {len(keys)} tiles (192m each)...", flush=True)
     builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
-    populate_world(builders, land)
+    mine = [k for k in keys if not part or upper.mine(*k)]
+    populate_world(builders, land, mine)
 
-    for (gx, gy) in keys:
+    for (gx, gy) in mine:
         stem = f"{gx}_{gy}"
         g_path = TILES / f"{stem}_ground.png"
         h_path = TILES / f"{stem}_height.png"
@@ -1173,8 +1186,11 @@ def main():
     # Signposts (0.55): the plain ones placed above only keep their spots
     # clear of trees. These know where the roads go.
     import signs
-    signs.write(signs.plan())
+    signs.write(signs.plan(), {*mine,(22,37)} if part else None)       # the Carry begins there
 
+    if part:
+        print(f"{len(mine)} tiles written. Next run: godot --headless --path game -s world/rebake.gd", flush=True)
+        return
     stones.pines()
 
     overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)

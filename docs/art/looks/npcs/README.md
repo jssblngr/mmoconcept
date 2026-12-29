@@ -111,6 +111,10 @@ Chum fishes at the end of the pier, Tibb wanders, and Three sits by Mab's fire a
 
 **Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks, runs and looks up at the sky. [He sits down, too](#tibb-sitting-down-for-emotes).
 
+## Sinners Refuge
+
+*0.100. A first try, for the creator to change. Faces nobody else had.* **Nance**, a broad Human with an apron. **Anders**, a Frosk man, since theirs is the only cut without a cloak: he has no coat. **Bartle**, a Halfling. **Una**, an Alder with chalk on her hands. **Fenn**, a Dwarf woman in a leather apron. **Teague**, an Alder, and **Marl**, a Frosk. **Pell**, a Halfling, and **Osk**, a Minou. **Sergeant Lull**, a Knott in what was a soldier's red. **Old Josune**, a small Minou.
+
 **Nobody can choose the brothers' faces, or Three's.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
 
 ### Tibb sitting down, for emotes

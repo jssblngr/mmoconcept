@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://9o8ixij6ifke1"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=144047939]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=245652852]
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=712617281 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "rocks/mossy_rock_e", "trees/pine_tall_b", "trees/snag_b", "trees/spruce_tall_a", "trees/spruce_tall_b", "wood/log_mossy_b")
+things = PackedFloat32Array(5, 88.4, 0.01, -86.4, 188, 0.86, 7, 92.1, 0.02, -85.4, 97, 0.99, 4, -93.6, 0.05, -93.8, 298, 1.06, 6, 24.6, 0.01, -94.5, 265, 1.04, 7, 35.2, 0.06, -91.6, 1, 1.09, 7, 37.1, 0.07, -91.6, 195, 1.00, 6, 88.8, 0.15, -91.5, 165, 0.95, 5, 93.1, 0.40, -94.5, 185, 1.22, 8, 84.5, -0.00, -86.5, 145, 1.24, 8, 29.0, 0.05, -94.5, 129, 1.21, 0, 41.0, -0.03, -84.1, 90, 1.38, 3, 75.0, 0.00, -87.7, 328, 1.13, 1, -88.1, -0.03, -91.1, 44, 1.03, 2, -46.6, -0.04, -94.5, 97, 1.15)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1812065950]
+
+[node name="Upper31_38a" type="Node3D" parent="Markers" unique_id=1784208160 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 155.50, 0.10, -186.50)
+creature = "gulon"
+variant = "hoary_gulon"
+count = 1

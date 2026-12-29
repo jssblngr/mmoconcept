@@ -1,6 +1,6 @@
 extends MeshInstance3D
 
-# Mist on Keg Lake, where the built land ends (glide.gd UNBUILT). It hides that nothing is
+# Mist on Longreach, where the built land ends (glide.gd UNBUILT). It hides that nothing is
 # behind, and the canoe comes round before anybody is in the thick of it. Belongs to the
 # canoe (trip.gd): there only while somebody is near it on the water.
 # Three level sheets, one over the other, and mist.gdshader says how thick each is where.
@@ -8,7 +8,7 @@ extends MeshInstance3D
 const Glide = preload("res://canoe/glide.gd")
 const SEEN := 230.0          # metres from it, where it is made
 const HEIGHTS := [.45,1.15,2.0]
-const OVER := Rect2(5250,6780,1330,900)
+const OVER := Rect2(4700,10060,2980,692)
 
 static func wanted(p: Vector2) -> bool:
 	return Glide.to_the_mist(p)<SEEN

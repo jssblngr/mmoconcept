@@ -5,7 +5,8 @@
 		{"id": "chums_toll", "at": [4597, 3865], "faces": -25},
 		{"id": "tamarak", "at": [4341, 1790], "faces": -25},
 		{"id": "south_wood", "at": [2650, 1700], "faces": -25},
-		{"id": "cedarhearth", "at": [3830, 6700], "faces": -25, "broken": "It’s cold. Nobody’s in."}
+		{"id": "cedarhearth", "at": [3830, 6700], "faces": -25, "broken": "It’s cold. Nobody’s in."},
+		{"id": "sinners_refuge", "at": [6106, 9659], "faces": -25}
 	],
 	"touch": 3.5,
 	"price": {"first": 0.5, "second": 1.0, "less": 0.9, "most": 10, "hours": 10, "newcomer": 40},

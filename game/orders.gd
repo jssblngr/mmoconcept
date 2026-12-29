@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# What whoever walks with you is to do (0.101): a small row above the bar, on the keys
+# What whoever walks with you is to do (0.102): a small row above the bar, on the keys
 # after it, 7 to 0. It is there while somebody does walk with you. It shows and asks.
 # The server says who they are, what they are at and which orders they know
 # (protocol.gd S_ORDERS), and decides everything. So far that is a friend's lucid

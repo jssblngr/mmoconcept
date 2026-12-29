@@ -29,6 +29,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Sunfire = preload("res://sunfire.gd")
+const Upper = preload("res://upper.gd")
 const Dragged = preload("res://dragged.gd")
 const Furrows = preload("res://furrows.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -70,6 +71,7 @@ var drops := {}
 var furrows = Furrows.new()     # where bodies were dragged
 var strays := Strays.new()   # the lost lights that healers bring home
 var sunfire := Sunfire.new()  # the kneeling company's fire
+var upper := Upper.new()      # and what answers round the Upper Lakes
 var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
@@ -708,6 +710,12 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.speaker = ""
 			g.book.reviewing = ""
 		return {}
+	elif verb==Upper.VERB:
+		# The fire at the Open Camp (upper.gd): light it, or lay it for whoever is next.
+		var word := upper.tend(f.motion.point,f.motion.storey,key)
+		if word:
+			f.log_event(word)
+		return {}
 	elif verb=="pull":
 		pull(g)
 		return {}
@@ -901,7 +909,7 @@ func burned_down(g: Guest):
 	if not g.peer or g.book.holding(Wardrobe.TORCH)=="":
 		return
 	var was: int = g.book.torch_stage()
-	var line := Torch.burn(g.book,WEATHER_TICKS*DT)
+	var line := Torch.burn(g.book,WEATHER_TICKS*DT*Encounter.Tales.thirst(habitat.roster,g.at))
 	if line:
 		g.fight.log_event(line)
 	if line or g.book.torch_stage()!=was:
@@ -1027,6 +1035,16 @@ func rekindle(everybody: Array):
 		people[who].changed = true
 		people[who].dirty = true
 		checkpoint(people[who])
+
+# What answers round the Upper Lakes (upper.gd).
+const LOOKS_UP := 6
+func look_up(everybody: Array):
+	var here := []
+	for g: Guest in everybody:
+		if g.peer and g.up and g.fight.motion.storey==0 and g.fight.motion.point.distance_squared_to(Upper.island())<Upper.SEEN*Upper.SEEN:
+			here.append([g.fight.motion.point,g.fight.motion.velocity.length()])
+	if here or upper.busy():
+		upper.step(DT*LOOKS_UP,clock.hour,here)
 
 # The lost lights (strays.gd), for whoever is here.
 func bring_home(everybody: Array):
@@ -1409,6 +1427,8 @@ func step():
 	kindle()
 	steep()
 	rekindle(everybody)
+	if tick%LOOKS_UP==0:
+		look_up(everybody)
 	# Only creatures near somebody are up (encounter.gd waken). Keep the
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
@@ -2160,6 +2180,9 @@ func extras(viewer: Guest,about: Vicinity = null,always:=false) -> Array:
 	if strays.out:
 		lights += strays.about(centre,reach_of(viewer))
 	var hearth: float = sunfire.high if sunfire.high>0 and (not viewer or Sunfire.hearth().distance_squared_to(centre)<Sunfire.SEEN*Sunfire.SEEN) else 0.0
+	# The same byte tells of the fire at the Open Camp and of what lies in Mudpool.
+	if viewer and hearth<=0:
+		hearth = upper.told(centre)
 	if not always and piles.is_empty() and shines.is_empty() and eggs<=0 and lights.is_empty() and hearth<=0:
 		return []
 	return [piles,finds,shines,eggs,lights,hearth]

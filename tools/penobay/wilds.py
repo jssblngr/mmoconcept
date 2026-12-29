@@ -15,11 +15,12 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, label, map_coordinates
 
 if __package__:
-    from . import banks, deep, frontier
+    from . import banks, deep, frontier, upper
 else:
     import banks
     import deep
     import frontier
+    import upper
 
 TILE = 192
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
@@ -249,7 +250,44 @@ def under_chance(f, reach=1.):
     return np.where((high>.3)&(top<2),chance,chance*reach),top,high
 
 
-def grow(builders, land, roads):
+def by_the_channels(rows, ground, ox, oy, model):
+    """Chance leaves a gap in a thicket now and then that a canoe gets into, and three trunks on
+    a landing now and then that none does. On the short channels up the lakes (0.100) one of
+    either is a tenth of the bank, so there it is put right: canoe/trip.gd refuses."""
+    solid = lambda r: any(part in r[0] for part in ("trees/","deep/","rocks/","wood/"))
+    rng = np.random.default_rng(980000+oy+ox//TILE)
+    room = 12
+    around = ground[oy-room:oy+TILE+room,ox-room:ox+TILE+room]
+    off = distance_transform_edt(around!=WATER)[room:-room,room:-room]
+    n,x = np.mgrid[oy:oy+TILE,ox:ox+TILE]+.5
+    wood,gravel = banks.stands(x,n,"wood",5.)>.99,banks.stands(x,n,"gravel",8.)>0
+    kept = []
+    for r in rows:
+        i,j = int(r[1]-ox),int(r[2]-oy)
+        if solid(r) and gravel[j,i] and off[j,i]<11 and any(solid(q) and math.hypot(q[1]-r[1],q[2]-r[2])<8.8 for q in kept):
+            continue
+        kept.append(r)
+    stand = [(r[1],r[2]) for r in kept if solid(r)]
+    grass = ground[oy:oy+TILE,ox:ox+TILE]==GRASS
+    inner = np.zeros_like(grass); inner[1:-1,1:-1] = True
+    may = np.argwhere(grass&inner&(off>1.1)&(off<7)&wood)+.5
+    for j,i in np.argwhere(grass&wood&(off<4.2)):
+        here = (i+.5+ox,j+.5+oy)
+        while sum(math.dist(here,q)<3.7 for q in stand)<3 and len(may):
+            d = np.hypot(may[:,1]+ox-here[0],may[:,0]+oy-here[1])
+            near = [k for k in np.argsort(d)[:24] if d[k]<3.2 and all(math.hypot(may[k,1]+ox-a,may[k,0]+oy-b)>1. for a,b in stand)]
+            if not near:
+                break
+            v,u = may[near[int(rng.integers(min(len(near),5)))]]
+            which = [k for k,_ in banks.BARE][int(rng.integers(len(banks.BARE)))]
+            stand.append((u+ox,v+oy))
+            kept.append((model(which),u+ox,v+oy,int(rng.integers(360)),float(rng.uniform(.8,1.2))))
+    return kept
+
+
+def grow(builders, land, roads, planted=None):
+    """planted: the tiles to plant, or every one."""
+    planted = None if planted is None else set(planted)
     ground = np.asarray(land.ground)
     clear = Image.new("L",land.ground.size)
     draw = ImageDraw.Draw(clear)
@@ -262,7 +300,7 @@ def grow(builders, land, roads):
         draw.polygon([(x-3,n),(x+3,n),(x+9,n-11),(x+1,n-11)],fill=1)      # nothing between it and the camera
     for x,n in deep.glades():
         draw.ellipse((x-6,n-6,x+6,n+6),fill=1)
-    for x,n,w,h in deep.shapes():
+    for x,n,w,h in deep.shapes()+upper.shapes():
         draw.ellipse((x-w,n-h,x+w,n+h),fill=1)
     if __package__:
         from .landscape import CLIFFS, FIELDS
@@ -294,6 +332,8 @@ def grow(builders, land, roads):
         return {**f,"broad":near(broad,x,n),"spruce":near(spruce,x,n)}
     total = 0
     for (gx,gy),b in sorted(builders.items()):
+        if planted is not None and (gx,gy) not in planted:
+            continue
         rng = np.random.default_rng(777000+gy*100+gx)
         old = (gx,gy) in OLD
         ox,oy = b.ox,b.oy
@@ -331,7 +371,9 @@ def grow(builders, land, roads):
         def trees(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=0)
             wood = np.maximum(f["broad"],f["spruce"])
-            chance = deep.growing(x,n,tree_chance(f,wet,near(reach,x,n) if crossing else 1.))
+            chance = upper.growing(x,n,deep.growing(x,n,tree_chance(f,wet,near(reach,x,n) if crossing else 1.)))
+            # Trunks in the beavers' ponds, and no crowns.
+            open_ |= (kind==WATER)&free&upper.drowned(x,n)&(not crossing)
             if crossing:
                 open_ &= apart(x,n,2.6)
                 if not old:
@@ -347,6 +389,8 @@ def grow(builders, land, roads):
                 far = deep.depth(x[k],n[k])>0
                 if far:
                     table = deep.trees(x[k],n[k])
+                elif not old and not wall[k]:
+                    table = upper.trees(x[k],n[k],table)
                 which = pick(table)
                 if wall[k] and q[k]<.2:
                     which = pick(EDGE)
@@ -428,6 +472,8 @@ def grow(builders, land, roads):
             scatter(6.4,trees)
             scatter(7.2,under)
         rows += deep.threaded(rows,np.random.default_rng(590000+gy*100+gx))
+        if banks.touches(ox,oy,TILE,banks.WATERS[2:]):
+            rows = by_the_channels(rows,ground,ox,oy,model)
         if not rows:
             continue
         kinds = sorted({r[0] for r in rows})

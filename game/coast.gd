@@ -1,5 +1,6 @@
 extends Node3D
 
+const Soak = preload("res://soak.gd")
 const Reading = preload("res://reading.gd")
 const Tone = preload("res://tone.gd")
 const Character = preload("res://character.gd")
@@ -64,6 +65,9 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Sunfire = preload("res://sunfire.gd")
+const Upper = preload("res://upper.gd")
+var upper := Upper.new()     # what answers round the Upper Lakes, playing alone
+var upper_view               # upper_view.gd, how it looks. Not on the server.
 var strays := Strays.new()   # solo play's (world.gd bring_home)
 var sunfire := Sunfire.new() # and the kneeling company's fire (world.gd rekindle)
 var hearth_view       # hearth_view.gd, that fire. Not on the server.
@@ -229,6 +233,10 @@ func _ready():
 		hearth_view.name = "Hearth"
 		add_child(hearth_view)
 		hearth_view.build(land)
+		upper_view = preload("res://upper_view.gd").new()
+		upper_view.name = "Upper"
+		add_child(upper_view)
+		upper_view.build(self)
 	if not net:
 		making = Hands.new(motion)
 		making.threat = func(_who): return threatened()
@@ -1174,7 +1182,7 @@ func go_see(title: String,at: Vector2,what:=""):
 		return
 	arrive(at)
 	fight.log_event("Landmark · "+title)
-	if what in ["canoe","river","narrows"]:
+	if what in ["canoe","river","narrows","crosswind","refuge"]:
 		bring_canoe(what)
 
 # Development, solo only: a canoe on the shore, to try out (canoe/trip.gd). Loaded here,
@@ -1478,7 +1486,7 @@ func weathered():
 	if book.holding(book.TORCH):
 		# Their torch burns down (torch.gd; world.gd burned_down on the server).
 		var was: int = book.torch_stage()
-		var word := Torch.burn(book,World.WEATHER_TICKS*World.DT*Torch.haste(book))
+		var word := Torch.burn(book,World.WEATHER_TICKS*World.DT*Torch.haste(book)*fight.Tales.thirst(fight.roster,motion.point))
 		if word:
 			fight.log_event(word)
 		if word or book.torch_stage()!=was:
@@ -1533,6 +1541,7 @@ func work(key: String):
 func live(dt: float):
 	bring_home(dt)
 	rekindle(dt)
+	look_up(dt)
 	if not folk or not folk.active:
 		return
 	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
@@ -1555,6 +1564,26 @@ func rekindle(dt: float):
 		refresh()
 		persist()
 	hearth_view.high = sunfire.high
+
+# What answers round the Upper Lakes (upper.gd), playing alone.
+func look_up(dt: float):
+	var here := [[motion.point,motion.velocity.length()]] if fight.player.health>0 and motion.storey==0 else []
+	if upper.busy() or here and here[0][0].distance_to(Upper.island())<Upper.SEEN:
+		upper.step(dt,clock.hour,here)
+	upper_view.told(motion.point,upper.told(motion.point))
+
+# To the fire at the Open Camp: light it, or lay it for whoever is next.
+func tend_fire(what: String):
+	free_hands()
+	if net:
+		net.send(Upper.VERB,"",what)
+		return
+	var word := upper.tend(motion.point,motion.storey,what)
+	if word:
+		fight.log_event(word)
+
+func fire_here() -> String:
+	return upper_view.offer(motion) if upper_view and not threatened() else ""
 
 # The lost lights (strays.gd), playing alone. Drawn like anybody's (wisp_view.gd).
 func bring_home(dt: float):
@@ -1943,6 +1972,7 @@ func show_creatures(dt: float):
 				add_child(model)
 			creatures[animal.place] = model
 		seen[animal.place] = true
+		model.swims = model.look.has("draught") and motion.map.kind_at(animal.point)==Ground.WATER and not motion.frozen(animal.point)
 		model.move(animal,land,dt)
 	for place in creatures.keys():
 		if not seen.has(place):
@@ -2057,6 +2087,7 @@ func present(travel: Vector2, dt: float):
 	if pool_view:
 		pool_view.advance(motion.point,dt)
 		hearth_view.advance(motion.point,dt)
+		upper_view.advance(dt)
 		lagoon_view.visible = drift==null or not drift.out()     # nothing of it in the mist
 		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt,lights_of_their_own)
 	if dt>0:
@@ -2070,6 +2101,7 @@ func present(travel: Vector2, dt: float):
 		canoe.advance(dt)
 	if not net:
 		hero.borrow(Loan.shown(book))
+	Soak.into(hero,motion.point,travel!=Vector2.ZERO,dt,fight.player.health>0 and not aboard())
 	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:
@@ -2706,6 +2738,8 @@ func interact():
 		elif stage.offered():
 			stop()
 			work("begin")
+		elif fire_here():
+			tend_fire(fire_here())
 		elif safe() and fight.player.health<fight.player.vitality:
 			stop()
 			net.send("rest")
@@ -2733,6 +2767,8 @@ func interact():
 	elif stage.offered():
 		stop()
 		work("begin")
+	elif fire_here():
+		tend_fire(fire_here())
 	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
@@ -2801,6 +2837,8 @@ func update_actions(dt: float):
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
 		prompt = "E    "+stage.words
+	elif fire_here():
+		prompt = "E    "+Upper.DATA.camp[fire_here()]
 	elif down_here():
 		prompt = down_here()
 	elif bundles.any(loose):

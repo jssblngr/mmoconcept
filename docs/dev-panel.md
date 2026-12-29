@@ -1,6 +1,6 @@
 # One panel for development, and later for a GM
 
-A brief for whoever builds it. **Nothing of this is built yet.** Written on 29 December, at 0.101. The key list was read from `_unhandled_input` in [coast.gd](../game/coast.gd).
+A brief for whoever builds it. **Nothing of this is built yet.** Written on 29 December, at 0.102. The key list was read from `_unhandled_input` in [coast.gd](../game/coast.gd).
 
 ## What the creator asked for
 

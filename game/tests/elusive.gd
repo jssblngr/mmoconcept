@@ -149,7 +149,11 @@ func runs():
 func places():
 	var motion := Motion.new()
 	motion.index_map()
-	var ours: Array = motion.map.dens.filter(func(d): return d.variant=="far_wisp")
+	# The five on the Dark Shore of the upper lakes have a wood of their own (0.100).
+	var all: Array = motion.map.dens.filter(func(d): return d.variant=="far_wisp")
+	var lakes: Array = all.filter(func(d): return d.name.begins_with("UpperLights"))
+	check(lakes.size()==5 and lakes.all(func(d): return d.at.y>7000 and motion.map.region_at(d.at)!="blackspruce" and motion.clear_spot(d.at,0)),"and five round the upper lakes (%d)" % lakes.size())
+	var ours: Array = all.filter(func(d): return d not in lakes)
 	check(ours.size()==14,"every den of them is there (%d)" % ours.size())
 	var homes: Array = motion.map.fonts.map(func(f): return f.at)
 	for id in preload("res://residents.gd").PEOPLE:

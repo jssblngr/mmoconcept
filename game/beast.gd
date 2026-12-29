@@ -30,6 +30,7 @@ enum {
 	STIFF,   # holds still: no idling
 	SPLAY,   # feet out to the sides
 	FADE,
+	TUMBLE,  # over on its back, feet in the air (tall_tales.gd)
 	CHANNELS,
 }
 # What each pose asks for, by family. A form adds to or replaces these.
@@ -190,7 +191,61 @@ const FORMS := {
 		Pose.STALK:{SPLAY:1,NECK:16},
 		Pose.CALL:{PITCH:10,NECK:60,STIFF:1},
 		Pose.FEED:{SPLAY:.7,NECK:-6}}},
+	# The Upper Lakes (lake_life.gd). draught: it swims, and lies so many metres deep
+	# in the water. dives: LIFT below nothing takes it under.
+	"caribou":{"kin":"quad","model":{"caribou_bull":"caribou_bull","caribou":"caribou"},"shadow":[1.8,.55],"belly":.30,"flex":5.0,"leap":.12,"poses":{
+		Pose.FEED:{PITCH:-6,NECK:-78,HEAD:24,NIBBLE:1},
+		Pose.WATCH:{NECK:16,HEAD:-4,EAR:-1,STIFF:1},
+		Pose.WARN:{NECK:-36,HEAD:-30,PAW:1,EAR:1,TAIL:20},
+		Pose.CHARGE:{NECK:-50,HEAD:-34,EAR:1,TAIL:30},
+		Pose.CALL:{NECK:10,HEAD:24,JAW:.7,EAR:.5,STIFF:1}}},
+	"loon":{"kin":"bird","model":"loon","shadow":[.8,.25],"belly":.9,"beat":5.0,"draught":.145,"poses":{
+		Pose.EASY:{NECK:-4},
+		Pose.FEED:{NECK:-70,HEAD:-6,PITCH:-2,NIBBLE:.2},
+		Pose.WATCH:{NECK:14,HEAD:-4,STIFF:1},
+		Pose.CALL:{NECK:26,HEAD:30,JAW:.55,STIFF:1},
+		Pose.WARN:{NECK:-10,PITCH:-10,STIFF:1},
+		Pose.REST:{NECK:-34,HEAD:8,STIFF:1},
+		Pose.HIDE:{PITCH:-34,NECK:-24,LIFT:-1.5,STIFF:1}}},
+	"beaver":{"kin":"quad","model":"beaver","shadow":[1.1,.5],"belly":.78,"flex":5.0,"leap":.10,"span":1.3,"draught":.27,"dives":true,"poses":{
+		Pose.FEED:{PITCH:26,NECK:-22,HEAD:-10,NIBBLE:1,REAR:.55},
+		Pose.WATCH:{PITCH:10,NECK:12,HEAD:-6,EAR:-1,STIFF:1},
+		Pose.CALL:{PITCH:-12,TAIL:88,NECK:-6,STIFF:1},
+		Pose.HIDE:{PITCH:-16,NECK:-16,TAIL:-8,LIFT:-1.6,STIFF:1}}},
+	"otter":{"kin":"quad","model":"otter","shadow":[1.2,.5],"belly":.55,"bound":true,"leap":.55,"flex":17.0,"span":1.9,"stream":8.0,"draught":.255,"dives":true,"poses":{
+		Pose.WATCH:{PITCH:60,REAR:1,NECK:-24,HEAD:-32,EAR:-1,STIFF:.7},
+		Pose.FEED:{PITCH:-6,NECK:-34,HEAD:2,NIBBLE:1},
+		Pose.REST:{SINK:1,NECK:-4,HEAD:-4,SWAY:.9},
+		Pose.HIDE:{PITCH:-20,NECK:-12,LIFT:-1.4,STIFF:1}}},
+	"camp_jay":{"kin":"bird","model":"camp_jay","shadow":[.36,.42],"belly":.62,"beat":5.4,"poses":{
+		Pose.FEED:{PITCH:-30,NECK:-40,HEAD:-12,NIBBLE:1},
+		Pose.WATCH:{NECK:12,PITCH:8,STIFF:.7},
+		Pose.CALL:{NECK:16,HEAD:12,JAW:1,TAIL:18,WING:.2,STIFF:1},
+		Pose.FLY:{WING:1,LIFT:3.4,PITCH:3}}},
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
+	# What the loggers tell of (tall_tales.gd, tools/fauna/tales.py).
+	# slant: the slope, rising to its left, on which its uneven legs put it upright.
+	"slantback":{"kin":"quad","model":"slantback","shadow":[2.1,.6],"belly":.50,"flex":5.0,"slant":.42,"lies":.46,"dye":.55,"poses":{
+		Pose.WARN:{NECK:-34,HEAD:-30,PAW:1,EAR:1,STIFF:1},
+		Pose.CHARGE:{NECK:-40,HEAD:-34,EAR:1.2,PITCH:-3},
+		Pose.DAZED:{SWAY:1.5,NECK:6,HEAD:4,EAR:.8,JAW:.5},
+		Pose.REST:{TUMBLE:1,JAW:.8,EAR:.8,NECK:12},
+		Pose.CALL:{NECK:26,HEAD:26,JAW:.9,EAR:.6,STIFF:1}}},
+	"candle_moth":{"kin":"moth","model":"candle_moth","shadow":[.34,.25],"poses":{}},
+	# CALL is weeping, STALK coming nearer, WATCH not daring to, FEED sitting by somebody.
+	# HIDE is what is left when it has gone to pieces, REST that it isn't there.
+	"sorry":{"kin":"quad","model":"sorry","shadow":[.72,.5],"belly":.62,"flex":0.0,"leap":0.0,"sorry":true,"poses":{
+		Pose.CALL:{PITCH:40,REAR:.8,SINK:.35,NECK:-66,HEAD:-34,EAR:.1,TAIL:42},
+		Pose.WATCH:{PITCH:20,REAR:.35,SINK:.45,NECK:-26,HEAD:-16,EAR:.1,STIFF:1,TAIL:24},
+		Pose.STALK:{SINK:.12,NECK:-34,HEAD:-8,EAR:.1},
+		Pose.FEED:{PITCH:46,REAR:.45,SINK:.5,NECK:-20,HEAD:-20,EAR:.1,TAIL:48},
+		Pose.HIDE:{SINK:1,NECK:-40,EAR:.1},Pose.REST:{SINK:1,NECK:-40,EAR:.1}}},
+	# FEED is picking up what has fallen off it.
+	"bailiff":{"kin":"quad","model":"bailiff","shadow":[2.9,.6],"belly":.40,"flex":4.0,"washing":true,"poses":{
+		Pose.FEED:{PITCH:-13,NECK:-46,HEAD:-6,NIBBLE:.8,EAR:.4},
+		Pose.WARN:{NECK:-20,HEAD:-22,PAW:1,EAR:1,JAW:.35,SWAY:.1},
+		Pose.CHARGE:{NECK:-34,HEAD:-24,EAR:1.2,PITCH:-3},
+		Pose.CALL:{PITCH:26,REAR:.9,NECK:4,HEAD:10,JAW:1,EAR:1,STIFF:1}}},
 }
 const FALLBACK := "weaver"
 const JOLT := .24        # seconds a creature takes to get over a blade
@@ -286,6 +341,9 @@ var turned := 0.0        # how far a crab goes sideways
 # set it before show_state; long legs wade, the rest swim. 0 is dry land.
 var water := 0.0
 var float_ := 0.0
+var swims := false       # whether it is out on open water, for whatever has a draught,
+var afloat := 0.0        # and how deep in it it lies
+var drawn_at := -1000.0  # and where the water stands on it
 var glow: MultiMeshInstance3D
 # The hive's own (0.49): its caste, whether its den is about to boil over, and
 # whether it is still in its egg.
@@ -414,7 +472,14 @@ func build(definition: Dictionary):
 	if form=="grafted" and not puppet:
 		puppet = preload("res://grafted.gd").new(self)
 	shade.visible = true
+	drawn_at = NAN
+	if body:
+		body.visible = true
 	shade.scale = Vector3.ONE
+	seen_ = false
+	wet = 0.0
+	if puddle:
+		puddle.visible = false
 	worn = Vector3(-1,-1,-1)
 	dyed = Color(0,0,0,-1)
 	toward = Vector3.ZERO
@@ -437,6 +502,9 @@ func reset_stride():
 	moved = false
 	raised = Vector3.ZERO
 	float_ = 0
+	afloat = 0.0
+	seen_ = false
+	wet = 0
 	now.fill(0)
 	rotation = Vector3.ZERO
 	if puppet:
@@ -556,11 +624,29 @@ func take_shape(land,view:=[]):
 		"seal": seal()
 		"grafted": puppet.move(s,land,dt,travel)
 		"wisp": wisp(s,dt)
+		"moth": moth(s,dt)
+	if look.has("sorry"):
+		go_to_pieces(s,dt)
 	if water>0 or float_>0:
 		# Feet reach the bottom until it is over their hips; then they swim.
 		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
 		float_ = lerpf(float_,maxf(0,water-deep),share(5,dt))
 		position.y += float_
+	if look.has("draught"):
+		# The land's height out there is the water's own (sea.gd LOW), so what swims lies in it.
+		afloat = lerpf(afloat,look.draught*size if swims else 0.0,share(7,dt))
+		position.y -= afloat
+		if swims:
+			rotation.x = 0
+		var line: float = stood.y if swims else -1000.0
+		if line!=drawn_at:
+			drawn_at = line
+			fur.set_shader_parameter("waterline",line)
+			shade.visible = not swims
+		# Down there nobody sees it, nor its shadow.
+		body.visible = risen>-.75 or collapse>0
+	if look.get("dives",false):
+		position.y += minf(0,risen)
 	raised = position-stood
 	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 and not look.has("linger") else 0.0))
 	colour(s)
@@ -585,6 +671,17 @@ func lie_on(land,p: Vector2,dt: float):
 		var rise: float = land.at(p.x+ahead.x,p.y+ahead.y).y-land.at(p.x-ahead.x,p.y-ahead.y).y
 		slope = clampf(atan2(rise,size),-.5,.5)*look.get("lean",.85)
 	rotation.x = lerpf(rotation.x,slope,share(8,dt)) if dt>0 else slope
+	if look.has("slant"):
+		aslant(land,p,dt)
+
+# One with short legs on its left stands straight only with the hill on that side. On the
+# flat it leans, and the other way about it leans twice as far.
+func aslant(land,p: Vector2,dt: float):
+	var left := Vector2(-cos(rotation.y),-sin(rotation.y))*.5*size
+	var rise: float = land.at(p.x+left.x,p.y+left.y).y-land.at(p.x-left.x,p.y-left.y).y
+	var ground := atan2(rise,size)
+	var lean: float = lerpf(clampf(atan(look.slant)-ground,-.2,.95),-ground,maxf(clampf(now[TUMBLE],0,1),collapse))
+	rotation.z = lerpf(rotation.z,lean,share(6,dt)) if dt>0 else lean
 
 # Ease every part of the body toward what the pose asks.
 func feel(s,dt: float):
@@ -641,6 +738,8 @@ func colour(s):
 		fur.set_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
 	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
 	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
+	if look.kin=="moth":
+		mood.z = snappedf(fed*(.62+.12*wave(5.0)),.05)
 	if puppet:
 		# Below nothing: it is blue light that it catches.
 		mood.z = snappedf(puppet.caught if puppet.caught>=puppet.blue else -puppet.blue,.01)
@@ -727,6 +826,9 @@ func footfall(at: float,high: float) -> Vector3:
 	var e := w*w*(3-2*w)
 	return Vector3(-half+e*2*half,high*sin(PI*w),sin(PI*minf(1,w*1.15)))
 
+func s_id():
+	return actor.get("id") if actor and actor.get("id") else 0
+
 func wave(rate: float,late:=0.0) -> float:
 	return sin(clock*rate+seed_+late)
 
@@ -771,6 +873,15 @@ func quad():
 	if dead>0:
 		away = away.lerp(Vector3(0,-leg+low*.95,0),dead)
 		roll = lerpf(roll,look.get("fall",84.0 if not rigid else 24.0),dead)
+	var over: float = smoothstep(0,1,now[TUMBLE])*alive
+	if over>0:
+		# Downhill, which is to its right, and it rocks there.
+		away = away.lerp(Vector3(.25,-leg+look.lies,0),over)
+		roll = lerpf(roll,-168+9*sin(clock*5.1),over)
+	if look.has("sorry") and pose_==Pose.CALL:
+		var one := sob(clock,int(s_id()))
+		pitch += 5*one
+		away.y += leg*.05*one
 	# Rearing turns on the hips; a nod of the body is shared along the back.
 	var hips := lerpf(.35,1.0,rear) if not rigid else 1.0
 	seat(away,tilt(pitch*hips-flex,0,roll))
@@ -799,6 +910,8 @@ func quad():
 		# A toad breathes with its throat, and sings with it.
 		var full: float = maxf(0,wave(6.5))*.10+(.55+.3*wave(9.0) if want[PITCH]>=12 else 0.0)*smoothstep(4,12,now[PITCH])
 		skeleton.set_bone_pose_scale(rig.bones.throat,Vector3.ONE*(1+full*alive))
+	if look.has("washing"):
+		washing(alive)
 	for k in 2:
 		var side := -1.0 if k==0 else 1.0
 		var flick := twitch(.31*k)*alive
@@ -834,6 +947,12 @@ func quad():
 			tip = tip.lerp(l.tip*Vector3(1.12,1,1)+Vector3(0,0,leg*(.02 if fore else -.30)*float(not rigid)),sink)
 			fold = lerpf(fold,(74.0 if fore else -16.0)*float(not rigid),sink)
 		var foot := tilt(-fold)
+		if over>0:
+			# Running still, at the sky.
+			var kick := sin(clock*(9.0+l.pair)+i*1.9)
+			var held := spot_of[l.up]+basis_of[l.up]*(l.tip-rig.at[l.up]+Vector3(-l.side*leg*.06,leg*(.16+.14*absf(kick)),leg*.30*kick))
+			tip = tip.lerp(held,over)
+			foot = foot.slerp((basis_of[l.up]*tilt(-30*maxf(0,kick))).orthonormalized(),over)
 		var loose: float = maxf(dead,rear if fore else 0.0)
 		if loose>0:
 			# Hanging from the body, not standing.
@@ -842,6 +961,25 @@ func quad():
 			tip = tip.lerp(hang,loose)
 			foot = foot.slerp((frame*tilt(-40*rear)).orthonormalized(),loose)
 		reach(l,tip,foot)
+
+# What hangs on the Bailiff's antlers swings as he goes, and hangs straight down whatever
+# his head does. When he stops to pick something up it is the first of them, and it lies in
+# front of him until he has it.
+func washing(alive: float):
+	var head: int = rig.bones.head
+	var straight := basis_of[head].transposed()
+	fed = move_toward(fed,1.0 if pose_==Pose.FEED and alive>0 else 0.0,.03)
+	for i in range(1,5):
+		var bone: int = rig.bones["wash%d" % i]
+		var swing := tilt((7+9*moving)*sin(clock*(1.9+.23*i)+i*1.7)+16*minf(1.4,quick)*moving,0,5*sin(clock*1.3+i*2.1))
+		var at: Vector3 = rig.place[bone]
+		var lies := swing
+		if i==1 and fed>0:
+			var there := Vector3(.05,.06-rig.leg*0,-1.95)
+			at = at.lerp(straight*(there-spot_of[head]),smoothstep(0,.35,fed))
+			lies = swing.slerp(tilt(84,24),smoothstep(0,.35,fed))
+		skeleton.set_bone_pose_position(bone,at)
+		skeleton.set_bone_pose_rotation(bone,(straight*lies).get_rotation_quaternion())
 
 # ------------------------------------------------------------------ birds
 
@@ -1040,6 +1178,101 @@ func seal():
 		var tag := "_L" if k==0 else "_R"
 		hold("flip"+tag,tilt(0,side*(30*heave*sin(beat+.6)+20*swim),side*(6*wave(2.1,k)*idle+16*heave*hump-20*swim*sin(clock*2+k))))
 		hold("hind"+tag,tilt(-10*heave*hump,side*(8*wave(1.3,k)*idle+10*sin(beat-2.2)*go),0))
+
+# ------------------------------------------------------------------ sorry
+
+# How hard it weeps just now, 0 to 1: a few small breaths, one after another, and then a
+# while of nothing (soundscape.gd keeps time by the same). Its own for each of them.
+const WEEPS := 5.2           # seconds from one to the next
+static func sob(clock_: float,id: int) -> float:
+	var p := fposmod(clock_+id*1.37,WEEPS)
+	return pow(maxf(0,sin(p*TAU/.62)),2)*(1-p/2.5) if p<2.48 else 0.0
+
+# A puddle where it was, which dries. Whoever comes by later finds nothing at all.
+var puddle: MeshInstance3D
+var wet := 0.0
+var fallen := 0.0            # how far it has gone to pieces
+var seen_ := false
+func go_to_pieces(s,dt: float):
+	var pose := int(s.get("pose")) if s.get("pose")!=null else Pose.EASY
+	var gone := pose in [Pose.HIDE,Pose.REST]
+	if not seen_ or dt<=0:
+		fallen = 1.0 if gone else 0.0
+	seen_ = true
+	var before := fallen
+	fallen = move_toward(fallen,1.0 if gone else 0.0,dt*(1.5 if pose==Pose.HIDE else .7))
+	if pose==Pose.HIDE and before<1 and fallen>before:
+		wet = 1.0
+	wet = maxf(0,wet-dt/150.0) if gone else maxf(0,wet-dt)
+	body.visible = fallen<.98
+	var down := smoothstep(0,1,fallen)
+	body.scale = Vector3(1+.55*down,1-.96*down,1+.55*down) if wet>0 else Vector3.ONE*maxf(.01,1-down)
+	shade.scale = Vector3.ONE*maxf(.01,1-down)
+	if wet>0 and not puddle:
+		puddle = MeshInstance3D.new()
+		var pool := ImmediateMesh.new()
+		var stuff := StandardMaterial3D.new()
+		stuff.albedo_color = Color(.10,.12,.12,.78)
+		stuff.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		stuff.roughness = .04
+		stuff.metallic_specular = .9
+		stuff.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pool.surface_begin(Mesh.PRIMITIVE_TRIANGLES,stuff)
+		pool.surface_set_normal(Vector3.UP)
+		for i in 28:
+			for k in [-1,i,i+1]:
+				var a: float = k*TAU/28
+				var r: float = .40+.07*sin(a*3+1)+.05*sin(a*5+.4)
+				pool.surface_set_normal(Vector3(cos(a)*.12,1,sin(a)*.12).normalized() if k>=0 else Vector3.UP)
+				pool.surface_add_vertex(Vector3.ZERO if k<0 else Vector3(cos(a)*r,0,sin(a)*r*.86))
+		pool.surface_end()
+		puddle.mesh = pool
+		puddle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(puddle)
+	if puddle:
+		puddle.visible = wet>0
+		puddle.position.y = .025
+		puddle.scale = Vector3.ONE*maxf(.01,minf(down,smoothstep(0,.5,wet)))
+
+# ------------------------------------------------------------------ moth
+
+# Flat on a trunk by day, its head up. By night it flutters, and about a flame it hangs
+# with its wings going slowly. LIFT is how far off the ground, turned how awake it is.
+const PERCH := 1.45          # metres up a trunk, and up to PERCHES more
+const PERCHES := .5
+const FLIES := 1.35          # and by night, but as high as a torch is held when they are at one
+const FLAME := 1.95
+var aloft := FLIES
+var fed := 0.0
+func moth(s,dt: float):
+	var pose := int(s.get("pose")) if s.get("pose")!=null else Pose.EASY
+	var own := fposmod(float(s.get("id") if s.get("id") else 3)*.6180339,1.0)
+	turned = move_toward(turned,0.0 if pose==Pose.REST else 1.0,dt*1.4)
+	var up := smoothstep(0,1,turned)
+	var alive := 1-collapse
+	var drinks := pose==Pose.FEED
+	quick = lerpf(quick,3.2 if drinks else 9.5,share(5,dt))
+	stride = fposmod(stride+quick*dt,64.0)
+	var beat := sin(stride*TAU)
+	var perch := (PERCH+PERCHES*own)/size
+	aloft = lerpf(aloft,FLAME if drinks else FLIES,share(2,dt))
+	var high := (aloft+.22*own+.07*wave(1.7)+.05*wave(4.3,own*6))/size
+	var at := Vector3(.10*wave(2.3)*up,lerpf(perch,high,up)-.012*beat*up,.06*wave(1.9,1.0)*up)
+	at = at.lerp(Vector3(at.x,.03,at.z),collapse)
+	seat(at,tilt(lerpf(90.0,24.0 if drinks else 8.0,up)*alive,12*wave(1.1)*up,8*wave(1.6)*up+160*collapse))
+	# What it drinks shines through it.
+	fed = move_toward(fed,1.0 if drinks else 0.0,dt*.5)
+	hold("head",tilt(4*wave(1.3)*up))
+	hold("tail1",tilt(-10*up+4*beat*up))
+	for k in 2:
+		var side := -1.0 if k==0 else 1.0
+		var tag := "_L" if k==0 else "_R"
+		# Asleep the fore wings are drawn back over the hind ones.
+		var rise := (30+42*beat)*up*alive+(1.5+1.5*wave(.6))*(1-up)
+		hold("wing1"+tag,tilt(0,side*lerpf(26.0,0.0,up),side*rise))
+		hold("wing2"+tag,tilt(0,side*lerpf(10.0,0.0,up),side*(rise*.82-6*up)))
+		hold("ant"+tag,tilt(6*wave(2.1,k*2.0)*up))
+	shade.scale = Vector3.ONE*maxf(.01,up*alive*.8)
 
 # ------------------------------------------------------------------ wisp
 

@@ -25,10 +25,14 @@ const WARY := Vector2(64.0,18.0)  # metres from water that is no water for a can
 const VEER := .6          # how much of a turn in the river turns the canoe as well
 # Below here lie Tamarak's boardwalks and the white water between the islands.
 const ENDS := Rect2(4380,1500,720,385)
-# And here Keg Lake goes on, but the land isn't built (tests/canoe.gd compares it with the
-# map). Mist lies over it (mist.gd), and SHORT metres before it is no water for a canoe.
-const UNBUILT := [Rect2(5376,6912,1200,384),Rect2(5568,7296,1008,400)]
+# And here Longreach's arms go on, but the land isn't built (tests/canoe.gd compares it with
+# the map). Mist lies over it (mist.gd), and SHORT metres before it is no water for a canoe.
+const UNBUILT := [Rect2(4800,10560,1536,192),Rect2(6720,10368,960,384),Rect2(7296,10176,384,192)]
 const SHORT := 12.0
+# The old log jam between Crosswind and Mudpool (tools/penobay/upper.py). Nothing goes under
+# it: one gets out, and the canoe goes over on somebody's back.
+const JAM := Rect2(5325,8778,106,44)
+const HIGH_BRIDGE := Rect2(6256,9528,100,14)   # at Sinners Refuge
 const POST := .62         # metres kept from the middle of a bridge's trunk
 
 const Motion = preload("res://motion.gd")
@@ -267,18 +271,19 @@ static func runs(p: Vector2) -> Vector2:
 static func wet(motion: Motion,p: Vector2) -> bool:
 	return motion.map.kind_at(p)==Ground.WATER or boards(motion,p)
 
-# Under a bridge: boards, with the river running beneath them.
+# Under a bridge: boards, with the river running beneath them, or the one bridge that is
+# built high enough over still water.
 static func boards(motion: Motion,p: Vector2) -> bool:
-	return motion.map.kind_at(p)==Ground.DECK and runs(p).length()>.5
+	return motion.map.kind_at(p)==Ground.DECK and (runs(p).length()>.5 or HIGH_BRIDGE.has_point(p))
 
 # The sea, where a river breaks, and what lies past the end of this.
 static func closed(p: Vector2) -> bool:
 	var w := Ground.water_here(p)
-	return w.w>.03 or w.w<-.08 or ENDS.has_point(p) or to_the_mist(p)<SHORT
+	return w.w>.03 or w.w<-.08 or ENDS.has_point(p) or JAM.has_point(p) or to_the_mist(p)<SHORT
 
 # Metres to where nothing is built any more.
 static func to_the_mist(p: Vector2) -> float:
-	if p.y<6700 or p.y>7760:
+	if p.y<9900:
 		return INF
 	var near := INF
 	for r: Rect2 in UNBUILT:
@@ -295,7 +300,7 @@ static func posts(motion: Motion,p: Vector2) -> Array:
 		var off := p-Vector2(d[0],d[1])
 		var across := Vector2(d[2],d[3])
 		var along := Vector2(d[4],d[5])
-		if absf(off.dot(across))>d[6]+2.0 or absf(off.dot(along))>d[7]+1.0 or runs(Vector2(d[0],d[1])).length()<.5:
+		if absf(off.dot(across))>d[6]+2.0 or absf(off.dot(along))>d[7]+1.0 or (runs(Vector2(d[0],d[1])).length()<.5 and not HIGH_BRIDGE.has_point(Vector2(d[0],d[1]))):
 			continue
 		var rows := maxi(1,roundi(d[7]*2.0/6.0))
 		var gap: float = d[7]*2.0/rows

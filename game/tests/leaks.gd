@@ -36,6 +36,7 @@ func run():
 	var World = load("res://world.gd")
 	var w = World.new(scene.motion)
 	w.join("Warm",2)
+	w.step()                     # what is read once and kept, like the way of the great herd
 	w.leave("Warm")
 	w.people.erase("Warm")
 	var before := count()

@@ -168,7 +168,7 @@ def routes():
             raise SystemExit("The woods past Fort Rostock would be on the map. See deep.py past_gate.")
         print(f"{name:7s}{found[name].sum()*STEP*STEP/1e6:7.2f} km2 above ground",flush=True)
     fonts = {f["name"]:f["at"] for f in INDEX["fonts"]}
-    ends = {"Cedarhearth":fonts["CedarhearthSpring"],"Tamarak":fonts["TamarakSpring"],"Fort Rostock":fonts["RostockWell"]}
+    ends = {"Cedarhearth":fonts["CedarhearthSpring"],"Tamarak":fonts["TamarakSpring"],"Fort Rostock":fonts["RostockWell"],"Sinners Refuge":fonts["SinnersRefugeFont"]}
     start = land.cell(TILES["start"])
     out = {}
     for name,toll in (("first",False),("paid",True)):
@@ -197,7 +197,7 @@ def routes():
 
 # ------------------------------------------------------------ the picture
 
-WEST, EAST, SOUTH, NORTH = 160, 6560, 760, 7880       # as FRAME in travel_map.gd
+WEST, EAST, SOUTH, NORTH = 160, 7520, 760, 10752       # as FRAME in travel_map.gd
 METRES = 2                                            # to the pixel
 W, H = (EAST-WEST)//METRES, (NORTH-SOUTH)//METRES
 SIDE = 1000
@@ -280,7 +280,7 @@ def draw():
         zones = [(first,GOLD,3)]+([(taught,BLUE,4),(shared,PINK,4)] if secrets else [])
         im = paint(rgb,water,zones)
         name = "travel-map-secrets.jpg" if secrets else "travel-map.jpg"
-        annotate(im,data,walked,size,secrets).resize(((W+secrets*SIDE)*7//8,H*7//8),Image.Resampling.LANCZOS).save(OUT/name,quality=86)
+        annotate(im,data,walked,size,secrets).resize(((W+secrets*SIDE)*3//4,H*3//4),Image.Resampling.LANCZOS).save(OUT/name,quality=86)
         print("wrote",OUT/name)
 
 
@@ -324,7 +324,7 @@ def annotate(world, data, walked, size, secrets):
     def minutes(name):
         return f"{walked[name]['minutes']:.1f} min"
     ways = json.loads((WORK/"routes.json").read_text())
-    for name,colour in (("Fort Rostock",WHITE),("Fort Rostock by the toll",ORANGE),("Tamarak",WHITE),("Cedarhearth",WHITE)):
+    for name,colour in (("Fort Rostock",WHITE),("Fort Rostock by the toll",ORANGE),("Tamarak",WHITE),("Cedarhearth",WHITE),("Sinners Refuge",WHITE)):
         line = [at(*p) for p in ways[name]["points"][::6]+ways[name]["points"][-1:]]
         d.line(line,fill=INK,width=9,joint="curve")
         d.line(line,fill=colour,width=5,joint="curve")
@@ -333,6 +333,7 @@ def annotate(world, data, walked, size, secrets):
     place(fonts["CedarhearthSpring"],"Cedarhearth",[minutes("Cedarhearth")],0,-88,"mm")
     place(fonts["TamarakSpring"],"Tamarak",[minutes("Tamarak")],-26,-20,"rm")
     place(fonts["RostockWell"],"Fort Rostock",[minutes("Fort Rostock by the toll")+" by the toll",minutes("Fort Rostock")+" without paying"],24,-40,"lm")
+    place(fonts["SinnersRefugeFont"],"Sinners Refuge",[minutes("Sinners Refuge")],-26,-20,"rm")
     gate = INDEX["gates"][0]["at"]
     dot(gate,ORANGE)
     text(gate,"Chum's Toll",30,(255,190,130),dy=40)
@@ -344,11 +345,15 @@ def annotate(world, data, walked, size, secrets):
     text((1440,6070),"Moonpool Basin",30,(200,232,255),dy=-74,face="Serif-Bold")
     text((5560,7050),"Keg Lake",32,(200,232,255),face="Serif-Bold")
     text((5350,6060),"Talon Bend",32,(200,232,255),face="Serif-Bold")
+    text((5030,8250),"Crosswind",32,(200,232,255),face="Serif-Bold")
+    text((5960,9040),"Mudpool",32,(200,232,255),face="Serif-Bold")
+    text((6200,10330),"Longreach",36,(200,232,255),face="Serif-Bold")
     dot(SEAMS["MouthAbove"]["at"],PURPLE,9)
     text(SEAMS["MouthAbove"]["at"],"Redjaw Hive",28,(226,184,255),"lm",22)
     end = ways["farthest"]["points"][-1]
+    toll = minutes("farthest by the toll")
     dot(end,GOLD,9)
-    text(end,f"farthest walk: {minutes('farthest')} ({walked['farthest by the toll']['minutes']:.1f} by the toll)",27,(255,226,140),dx=-10,dy=40)
+    text(end,"farthest walk: "+minutes("farthest")+("" if toll==minutes("farthest") else f" ({toll} by the toll)"),27,(255,226,140),"rm",-18,44)
     if secrets:
         text((835,2038),"Ebbrock",28,(150,240,255),dy=46)
         dot(SEAMS["CrackAbove"]["at"],BLUE,9)

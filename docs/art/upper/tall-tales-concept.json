@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-29",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:3",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  }
+ ],
+ "prompt": "A model sheet of four invented creatures out of lumberjacks' tall tales, for a painterly fantasy game, on a plain warm grey background, evenly lit from the upper left, in the painted style of the reference. Each shown twice: from the side facing left, and small, from above and in front at about 34 degrees. Separate and complete, none overlapping. Believable animals, funny only because they are taken seriously. No writing, no lettering, no numbers.\n\n1. A slantback: a great shaggy mountain goat, as heavy as a bear, dark grey and cream, with thick curled horns. The two legs on its left side are clearly shorter than the two on its right, so that it stands level only on a steep slope. Standing on such a slope.\n2. A candle moth: a moth as big as two spread hands, furry and pale as candle wax, broad soft wings with faint grey rings, feathered feelers, a long curled tongue. Once with wings spread, once asleep, folded flat on spruce bark like a patch of lichen.\n3. A sorry: a small, baggy, sagging creature the size of a badger, with loose wrinkled skin several sizes too big, warts, drooping ears, thin tufts of hair, big wet eyes, weeping, holding the end of its own tail for comfort. Ugly and very easy to love.\n4. The Bailiff: an enormous beast, taller than two men, with the head, shoulders and clawed forelegs of a bear and the long hind legs, hooves and hindquarters of a moose, dark brown, grave and dignified like an official. A vast spread of moose antlers hung with other people's washing: shirts, a long red undersuit, a striped blanket, a sock. Beside it, for size, the small plain grey outline of a person.",
+ "sha256": "6f9231da08dbfe20ce51e84d0925ac405a13add3c0eec98889c00247e1519d46",
+ "tokens": {
+  "input": 1502,
+  "output": 1680,
+  "thought": 5257
+ }
+}

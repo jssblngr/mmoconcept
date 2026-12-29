@@ -44,7 +44,18 @@ KEG_RIGHT = [(61,111,"wood"),(121,161,"gravel"),(171,224,"wood")]
 KEG_LEFT = [(94,174,"cut",2.8),(184,239,"gravel")]
 KEG_SPAN = (49,247)
 KEG_BOX = (5470,6490,5730,6760)
-STONY = (4150,2100,5822,6820)  # both of them, in whole PIXELs, for world/shingle.png
+# The three above it (0.100), each upstream, from lake to lake. Between Crosswind and Mudpool
+# lies the Jam: a landing on both hands before it and after it, since nothing floats under it.
+FOOT_RIGHT = [(70,130,"wood"),(150,200,"gravel"),(215,262,"cut",2.6)]
+FOOT_LEFT = [(60,112,"cut",2.6),(124,196,"gravel"),(206,262,"wood")]
+FOOT_SPAN,FOOT_BOX = (50,275),(5440,7440,5800,7780)
+HEAD_RIGHT = [(22,56,"gravel"),(112,152,"gravel"),(168,232,"cut",2.8),(254,306,"wood")]
+HEAD_LEFT = [(20,54,"gravel"),(114,150,"gravel"),(164,228,"wood"),(240,300,"gravel")]
+HEAD_SPAN,HEAD_BOX = (24,330),(5230,8670,5700,9000)
+GATE_RIGHT = [(64,124,"cut",2.6),(138,186,"wood"),(252,306,"gravel")]
+GATE_LEFT = [(60,112,"wood"),(126,186,"gravel"),(246,300,"wood")]
+GATE_SPAN,GATE_BOX = (52,312),(6070,9330,6470,9710)
+STONY = (4150,2100,6446,9700)  # all of them, in whole PIXELs, for world/shingle.png
 HIGH = 2.1                 # metres a cut bank stands over the land behind the beach
 FACE = 2.7                 # metres from the water to the brink
 FADES = (9,46)             # and from where to where it goes down again inland
@@ -179,16 +190,19 @@ def the_river():
     return np.r_[smooth(JONN),down[meet:ends+1]]
 
 
-def the_thoroughfare():
+def the_thoroughfare(which=0,turned=True):
     if __package__:
         from .frontier import NARROWS
     else:
         from frontier import NARROWS
-    return smooth(NARROWS[0][::-1])
+    return smooth(NARROWS[which][::-1] if turned else NARROWS[which])
 
 
 WATERS = [Water("river",the_river,RIGHT,LEFT,SPAN,BOX,(np.inf,lambda s: np.where(s<900,150,172))),
-          Water("thoroughfare",the_thoroughfare,KEG_RIGHT,KEG_LEFT,KEG_SPAN,KEG_BOX,(46.,lambda s: 78.))]
+          Water("thoroughfare",the_thoroughfare,KEG_RIGHT,KEG_LEFT,KEG_SPAN,KEG_BOX,(46.,lambda s: 78.)),
+          Water("foot of Crosswind",lambda: the_thoroughfare(1),FOOT_RIGHT,FOOT_LEFT,FOOT_SPAN,FOOT_BOX,(46.,lambda s: 72.)),
+          Water("way to Mudpool",lambda: the_thoroughfare(2,False),HEAD_RIGHT,HEAD_LEFT,HEAD_SPAN,HEAD_BOX,(46.,lambda s: 72.)),
+          Water("way to Longreach",lambda: the_thoroughfare(3,False),GATE_RIGHT,GATE_LEFT,GATE_SPAN,GATE_BOX,(46.,lambda s: 72.))]
 
 
 def sculpt(ground,detail,wet,kinds):
@@ -196,8 +210,8 @@ def sculpt(ground,detail,wet,kinds):
         w.sculpt(ground,detail,wet,kinds)
 
 
-def touches(ox,oy,size):
-    return any(ox<x1 and ox+size>x0 and oy<n1 and oy+size>n0 for x0,n0,x1,n1 in (w.box for w in WATERS))
+def touches(ox,oy,size,waters=None):
+    return any(ox<x1 and ox+size>x0 and oy<n1 and oy+size>n0 for x0,n0,x1,n1 in (w.box for w in waters or WATERS))
 
 
 def stands(x,n,kind,soft):

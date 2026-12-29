@@ -3,7 +3,7 @@ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabl
 #include "res://art/tone.gdshaderinc"
 // Low mist on a lake (canoe/mist.gd). Everything comes from where a point lies.
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
-uniform vec4 unbuilt[2];          // west, south, east, north
+uniform vec4 unbuilt[3];          // west, south, east, north
 uniform vec2 boat;
 uniform float lit = 0.;            // whether a torch burns there
 global uniform vec3 air_haze;
@@ -19,7 +19,7 @@ void vertex() {
 void fragment() {
 	vec2 p = vec2(world.x, -world.z);
 	float off = 1e6;
-	for (int i = 0; i < 2; i++) off = min(off, distance(p, clamp(p, unbuilt[i].xy, unbuilt[i].zw)));
+	for (int i = 0; i < 3; i++) off = min(off, distance(p, clamp(p, unbuilt[i].xy, unbuilt[i].zw)));
 	// Banks of it that drift, each sheet another way, and wisps torn off in front.
 	vec2 drift = TIME * vec2(.0035, .0016) * (1. + sheet * .4);
 	float broad = texture(grain, p * .0085 + drift + sheet * .31).r;

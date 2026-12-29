@@ -71,8 +71,9 @@ func run():
 			test.step(Vector2.ZERO,false,DT)
 			check(actor.health==actor.definition.health and actor.dead_time==0 and not actor.alert,"on-time return "+mode)
 			check(actor.home==actor.point and actor.den==actor.point,"new home")
-			# A stone lies where it always lay (shun.gd).
-			check(actor.definition.habit=="shunner" or actor.point!=actor.habitat,"randomized position (%s)" % actor.definition.id)
+			# A stone lies where it always lay (shun.gd). The Bailiff has the one road to mind, and
+			# a slantback the one hill it is the right shape for (tall_tales.gd).
+			check(actor.definition.habit in ["shunner","bailiff","hillwalker"] or actor.point!=actor.habitat,"randomized position (%s)" % actor.definition.id)
 			points.append(actor.point)
 		check(points[0]==points[1] and points[1]==points[2],"same seed independent of player (%s, %s)" % [fight.actors[index].definition.id,points])
 	print("Respawn failures ", failures)

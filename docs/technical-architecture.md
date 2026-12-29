@@ -397,7 +397,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 *Since 0.64.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
 
 - **It is the traveller's own and secret.** It is in `record()`, which is saved, and not in `view()`, which is sent. No message reads or changes it, so a client can only walk.
-- **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 8,876.
+- **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 12,152 since the Upper Lakes (0.100).
 - **A save without it, or with a spoilt one,** opens as it is, with nowhere walked. So the archive's number stays, and 0.63 opens such a save too, but drops the line when it next saves.
 - **Being put somewhere** (F9, a font) ticks nothing until the next step.
 
@@ -1045,6 +1045,24 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **`drifts`** is a new setting of the habit `lure` ([wild.gd](../game/wild.gd)): so many metres along, out, and again.
 - **Lots of stones** are kept in `tools/penobay/stones.json`, and a full build places them.
 
+## 0.100 · The Upper Lakes
+
+**Spoilers.** What is there and why: [upper-lakes.md](upper-lakes.md). How it is made:
+
+| File | What it holds |
+| --- | --- |
+| [upper.py](../tools/penobay/upper.py) | The land north of 7,400: which country lies where, hills, the ways, clearings, what stays open, islets and the edge |
+| [upper_marks.py](../tools/penobay/upper_marks.py), [refuge.py](../tools/penobay/refuge.py) | What stands there |
+| [upper_wild.py](../tools/penobay/upper_wild.py) | Who lives there. It writes `upper_dens.json`, which the build reads |
+| [upper.gd](../game/upper.gd), [upper_view.gd](../game/upper_view.gd) | The two stones, the island and the fire: the rules, and the picture |
+| [refuge.gd](../game/refuge.gd) | The Slate, what is carried between two people, the buyer |
+| [lake_life.gd](../game/lake_life.gd), [tall_tales.gd](../game/tall_tales.gd) | The habits of the nine creatures |
+
+- **Only the new land is built** by `python3 tools/penobay/build_world.py --upper`, in two minutes. It leaves every tile further south alone, but for the seam, and writes the pictures of the whole land (`relief.png`, `macro_ground.png`, `biome.png`) anew, since heights are read against them. Then `rebake.gd`, as always.
+- **Dens in two steps.** Those with a reason stand on the nearest ground that suits them to where they were wanted. The rest are chosen by the country round each open spot, always the same way. After a change of the land: build, bake, `upper_wild.py`, then `tests/pockets.gd`, and build and bake once more. `pockets.gd` names every den by which one of its creatures could turn up where nobody can walk to.
+- **The herd and the one with a name follow the clock,** not whoever is near. Their ways are lists of points in [herds.json](../game/data/herds.json) and [named.json](../game/data/named.json). They go in straight lines between them, so a way needs a point at every bend.
+- **Nothing new goes over the wire.** How the fire stands and how far the island looks go in a byte that already tells how high another fire burns: no two of them can be seen from one place. Creatures use the poses there are.
+
 ## A canoe to try
 
 **Since 28 December, solo play only.** One canoe on Talon Bend, from F9's list, to find out whether gliding about on a lake is any fun. A stop in [landmarks.json](../game/data/landmarks.json) may end in `"canoe"`, and only then does `coast.gd bring_canoe` load the folder. Before that nothing of it is in memory, and whoever jumps away, sets sail or starts over has it thrown away.
@@ -1068,7 +1086,9 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ## The banks of a river
 
-**The way to Keg Lake, 0.99,** goes by the same rules: `banks.py` WATERS holds each water with its middle, its stretches and how far its banks reach. Another channel is one more line there.
+**The way to Keg Lake, 0.99,** goes by the same rules: `banks.py` WATERS holds each water with its middle, its stretches and how far its banks reach. Another channel is one more line there. So the three channels above it are (0.100): the foot of Crosswind, the way to Mudpool and the way to Longreach. They are short, so gravel lies on both hands of most of them. `STONY` in `banks.py` and in `ground.gd` says how far `world/shingle.png` reaches, and both must say the same.
+
+**The Jam and the high bridge, 0.100.** Nothing floats under the Jam: [glide.gd](../game/canoe/glide.gd) `JAM` counts as no water for a canoe, and there is a landing before and after it on either side. The bridge at Sinners Refuge is the one bridge over still water that is built high enough (`HIGH_BRIDGE`). A bridge over running water always is.
 
 **The whole river, 0.98,** from Talon Bend to where it lets go above Tamarak: 4.7 km. [banks.py](../tools/penobay/banks.py) names each bank by metres down the middle: `cut`, `wood` or `gravel`. What isn't named stays as it was. [landscape.py](../tools/penobay/landscape.py) asks it for the ground and [wilds.py](../tools/penobay/wilds.py) for the trees, so a full build keeps it.
 
@@ -1081,7 +1101,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 **Rock on a low bank is blended.** `cliff_face` paints along the nearest eighth of a turn, and as a wall or as a ledge. Three metres of bank go through several of those within one triangle, which drew its edges like folded paper. `low_face` in the ground shader runs them into each other below 3.5 m and lets go by 5 m. High cliffs, crags and caves are painted as before.
 
-**Where Keg Lake isn't built,** [glide.gd](../game/canoe/glide.gd) `UNBUILT` says so, and counts as water that is none for a canoe, as the white water above Tamarak does: the canoe is turned back over the last metres. `tests/canoe.gd` compares it with the map. [mist.gd](../game/canoe/mist.gd) lays three level sheets over it, there only while a canoe is within 230 m. In the thick of it a picture takes about a tenth longer on the software renderer. If more of the lake is built, change `UNBUILT` and nothing else.
+**Where Longreach isn't built** (until 0.99 that was Keg Lake), [glide.gd](../game/canoe/glide.gd) `UNBUILT` says so, and counts as water that is none for a canoe, as the white water above Tamarak does: the canoe is turned back over the last metres. `tests/canoe.gd` compares it with the map. [mist.gd](../game/canoe/mist.gd) lays three level sheets over it, there only while a canoe is within 230 m. In the thick of it a picture takes about a tenth longer on the software renderer. If more of the lake is built, change `UNBUILT`, and `OVER` in `mist.gd` with it.
 
 **The water runs level into rock.** A river's surface takes its height from the ground's posts, which drew it up any rock face beside it. [ground.gd](../game/world/ground.gd) `level_at_rock` gives posts of rock that stand 0.6 m over a neighbouring post of water the water's height, in the surface's mesh only. The rock hides the rest. That goes for every shore.
 
@@ -1089,7 +1109,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 **After a change:** `python3 tools/penobay/banks.py` writes down the stretches for `tests/banks.gd`. Then `python3 tools/penobay/build_world.py --force`, import and `rebake.gd`. A build also rewrites tiles that only differ by the last decimal of a tree's height, or that other tools have since had a hand in. Build once without the change and once with it, and take only the tiles that differ between the two.
 
-## 0.100 · Friends who walk in their sleep
+## 0.101 · Friends who walk in their sleep
 
 - **[lucid.gd](../game/server/lucid.gd) has all of it but the thinking,** and [lucid.json](../game/data/lucid.json) the numbers and words. The world owns it (`world.lucids`). Shared play only.
 - **A lucid is a Guest in `world.people` with nobody at the other end:** `peer` 0 and a `dream`. Whatever asks for a peer leaves them out by itself. The few places where they do count ask for `peer or dream`: who can be mended and raised, and whose hands heal. A new rule about people should ask for `peer`, unless lucids are meant.
@@ -1097,13 +1117,13 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Nothing of theirs is saved.** Their record has no file, and `checkpoint` leaves a dream alone. They are made from a few things of the friend's record (`likeness`): profession, body, looks, clothes and weapon. Never what somebody carries or owns.
 - **How strong:** `measured` seeks one factor for all the friend's ranks, so that what they took comes to no more than the dreamer's own.
 - **What they do** is in [lucid_mind.gd](../game/server/lucid_mind.gd): every tick a way and a press, as a client would send them. They follow in their friend's footsteps, a place every metre, through doors, up stairs and through the doorways of the hive. If they fall behind for five seconds, are on another floor for two and a half, or their friend is suddenly somewhere else, they are simply there.
-- **People walk through lucids,** on the server (`bodies`) and in [prediction.gd](../game/prediction.gd), or one could stand in a doorway for good. Until 0.101 only their own. Only a healer who could mend them is held up, because mending is leaning.
+- **People walk through lucids,** on the server (`bodies`) and in [prediction.gd](../game/prediction.gd), or one could stand in a doorway for good. Until 0.102 only their own. Only a healer who could mend them is held up, because mending is leaning.
 - **What they learn** comes out of `divert` in [sharing.gd](../game/server/sharing.gd), after real shares. It is kept in `lucid.json` in world-data until the friend signs in, and only then goes into their record. The same file has who has travelled with whom.
 - **Milestones** are `stood_` and the creature's id among somebody's visits. `witness` gives them to every real traveler who had a part in the fall ([draw.gd](../game/server/draw.gd) `took_part`, so only creatures with a draw can be one).
 - **What it costs:** thinking is about 15 millionths of a second a tick. Otherwise one lucid costs the server what one more player does.
 - **Two messages from the client,** `lucid` and `unlucid` with a name. [host.gd](../game/server/host.gd) `lucid` sees to it that they are friends, of another account, and that nobody of that account is signed in or aboard.
 
-## 0.101 · Orders for whoever walks with you
+## 0.102 · Orders for whoever walks with you
 
 - **[orders.gd](../game/orders.gd) is the row above the bar.** It knows nothing of lucids. `S_ORDERS` tells it, for each follower, the name they go by, what they are called, their order, how long they are still led, when they can be led again and which orders they know. It is sent whenever one of these changes (`lucids.stirred`). A follower of another kind needs an answer to `order` and `told` on the server and a line in `KNOWN` for every order that isn't there yet.
 - **One message from the client,** `order` with a word out of `ORDERS` in [lucid.gd](../game/server/lucid.gd). It goes to everybody who walks with that traveler. Only the nearest is led.

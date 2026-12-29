@@ -54,8 +54,8 @@ def place(prop, marker, land, water):
         if style=="pier":
             extras |= {"above":.55,"posts":2,"ropes":0}
         for k,(a,b) in enumerate(zip(cuts,cuts[1:])):
-            p("grey/pier" if style=="pier" else "grey/bridge", (a+b)/2, n, 90, 1., f"{name}{k+1}",
-              y if y is not None else (.35 if style=="pier" else .5), length=math.floor((b-a)*100-3)/100, **extras)
+            p("grey/pier" if style=="pier" else "upper/jam" if style=="jam" else "grey/bridge", (a+b)/2, n, 90, 1., f"{name}{k+1}",
+              y if y is not None else (.35 if style in ("pier","jam") else .5), length=math.floor((b-a)*100-3)/100, **extras)
 
     def along(name, e, n0, n1, width=2.6, y=.35):
         """The same, running north."""

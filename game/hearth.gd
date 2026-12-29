@@ -85,12 +85,16 @@ func note(line):
 	redraw()
 
 func hear(who,line):
-	if not bubbles.has(who):
+	var stone: bool = who==net.coast.Upper.STONE
+	if stone:
+		net.coast.upper_view.speak(line)
+	elif not bubbles.has(who):
 		var bubble = preload("res://speech.gd").new()
 		add_child(bubble)
 		skin(bubble,"normal")
 		bubbles[who] = bubble
-	bubbles[who].speak(line)
+	if not stone:
+		bubbles[who].speak(line)
 	lines.append(who+"    "+line)
 	if lines.size()>20:
 		lines.pop_front()

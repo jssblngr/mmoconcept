@@ -853,9 +853,15 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
 			return
 		g.speech = world.tick
+		# At one of the two stones by Longreach it comes out of the other as well.
+		var stone: Vector2 = World.Upper.across(g.fight.motion.point,g.fight.motion.storey)
 		for listener in world.people.values():
-			if listener.peer and hears(listener,g.fight.motion):
+			if not listener.peer:
+				continue
+			if hears(listener,g.fight.motion):
 				send(listener.peer,Protocol.S_HEAR,[s.who,line])
+			elif stone.is_finite() and listener.fight.motion.storey==0 and World.Upper.hears(listener.eye(),stone):
+				send(listener.peer,Protocol.S_HEAR,[World.Upper.STONE,line])
 		return
 	if verb=="ask":
 		g.request = number

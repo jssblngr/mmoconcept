@@ -204,6 +204,9 @@ func groups() -> Array:
 		if review!="trial":
 			out.append(["This cannot be undone",[row("vow","pledge "+review,"Become a "+review,review,"Permanent")]])
 		return out
+	# On the Slate goes one of these, and nothing else is talked about meanwhile (refuge.gd).
+	if offers and offers.all(func(o): return o[0].begins_with(Wardrobe.Refuge.KEY)):
+		return [["What did you do?",offers.map(func(o): return row("plain",o[0],o[1],"note"))]]
 	var lessons := []
 	var asks := []
 	var acts := []
@@ -220,7 +223,7 @@ func groups() -> Array:
 		if offer[0].begins_with(Wardrobe.Loan.MARK):
 			(acts if offer[0].ends_with(" yes") else asks).append(row("plain",offer[0],offer[1]))
 			continue
-		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY:
+		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]):
 			asks.append(row("plain",offer[0],offer[1]))
 			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")
@@ -283,17 +286,31 @@ func groups() -> Array:
 	wares.append_array(theirs)
 	if wares:
 		out.append(["For sale",wares])
-	if speaker=="factor":
+	if speaker in ["factor",Wardrobe.Refuge.DATA.buyer]:
+		var buyer: String = person.title.get_slice(" ",0)+" buys"
 		for id in Wardrobe.PRICES:
 			if book.bag.get(id,0)>0 and id not in stall:
 				stall.append(id)
 		var pages := maxi(1,ceili(float(stall.size())/ON_STALL))
+		# Where there is no room for both at once, what they sell comes after the last page of
+		# what they buy (0.100).
+		var apart: bool = wares and stall and crowded(out,wares,person.topics.size()+asks.size())
+		if apart:
+			pages += 1
+			sale_page %= pages
+			var selling: Array = out.pop_back()
+			if sale_page==pages-1:
+				selling[0] += "  ·  %d of %d" % [pages,pages]
+				selling.append("next_goods")
+				out.append(selling)
 		sale_page %= pages
 		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
-		if goods:
-			out.append(["Nib buys"+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
+		if apart and sale_page==pages-1:
+			pass
+		elif goods:
+			out.append([buyer+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
 		else:
-			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
+			out.append([buyer+" trade goods. You have none to sell yet.",[]])
 	for topic in person.topics:
 		asks.append(row("plain",topic,topic))
 	if curious:
@@ -304,6 +321,17 @@ func groups() -> Array:
 		out.append(["Ask",asks])
 	shelve(out)
 	return out
+
+# Whether what they sell and what they buy are too tall together, with each list as short as
+# shelve() can make it.
+func crowded(out: Array,wares: Array,questions: int) -> bool:
+	var trial := out.filter(func(group): return group[0]!="For sale")
+	trial.append(["",wares.slice(0,2)])
+	trial.append(["",stall.slice(0,ON_STALL).map(func(id): return row("sale",id,""))])
+	if questions:
+		trial.append(["",range(mini(2,questions)).map(func(_i): return row("plain","",""))])
+	# Nib with three goods and a question is eight over, and has always been left so.
+	return height(trial)>MOST+8
 
 # With more to sell and say than fits, the goods wait on further pages, and
 # then the questions, so nothing ever hides behind the Farewell (0.55, 0.62).

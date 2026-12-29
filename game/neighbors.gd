@@ -251,6 +251,10 @@ func _exit_tree():
 			Reading.take(path)
 	_asked.clear()
 
+# Somebody asleep doesn't turn round for anybody.
+static func sits_asleep(person: Dictionary) -> bool:
+	return person.get("seated",false) and not person.naps.is_empty()
+
 # His coach, behind where he is drawn.
 func drawn_by(cart,id: String,jumped: bool,dt: float):
 	var person: Dictionary = Residents.PEOPLE[id]
@@ -285,7 +289,7 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 			since[id] = 0.0
 		else:
 			since[id] += dt
-		if point.distance_to(place)>=SIGHT or stream and stream.hides(place):
+		if point.distance_to(place)>=SIGHT or stream and stream.hides(place) or person.perch>2 and preload("res://world/pieces/overdue.gd").lifted:
 			if actor.visible:
 				actor.visible = false
 				if carts.has(id):
@@ -305,7 +309,7 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		if not jumped and not person.walking and drawn[id].distance_squared_to(aim)<.0001:
 			drawn[id] = aim
 		if jumped or drawn[id]!=before:
-			actor.position = ground.at(drawn[id].x,drawn[id].y)
+			actor.position = ground.at(drawn[id].x,drawn[id].y)+Vector3.UP*person.perch
 		if not jumped:
 			walked[id] += drawn[id]-before
 		actor.visible = true
@@ -324,6 +328,8 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 			# He stays as he is, whoever comes, and only turns his head.
 			var out: Vector2 = manner.at.direction_to(manner.face)
 			angle = -atan2(out.x,out.y)
+		elif sits_asleep(person):
+			pass
 		elif still:
 			var look: Vector2 = drawn[id].direction_to(point)
 			if person.sits:
@@ -337,7 +343,9 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		if fishes and not actor.acting:
 			Angler.new().begin(actor,manner.face,sea)
 		elif sits and not actor.acting and actor.painted:
-			preload("res://sitting.gd").new().begin(actor)
+			var seat = preload("res://sitting.gd").new()
+			seat.asleep = not person.naps.is_empty()
+			seat.begin(actor)
 			if person.sits:
 				actor.acting.settled()
 		elif carts.has(id):

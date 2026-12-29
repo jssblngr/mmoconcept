@@ -53,7 +53,7 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tile_keys.size()==1026,"the frontier (0.48), the hive (0.49) and the deep forest (%d tiles)" % map.tile_keys.size())
+	check(map.tile_keys.size()==1302,"the frontier (0.48), the hive (0.49), the deep forest and the Upper Lakes (%d tiles)" % map.tile_keys.size())
 	check(map.lazy and map.tiles.size()<map.tile_keys.size(),"on-demand chunking boots without loading every chunk (%d/%d)" % [map.tiles.size(),map.tile_keys.size()])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
