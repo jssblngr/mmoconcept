@@ -313,6 +313,15 @@ def shapes():
     return out
 
 
+def mine(gx,gy):
+    """Whether a tile is one of these: any that holds or looks out on the new land."""
+    import frontier
+    _shape()
+    k = frontier.TILE//8
+    s = (slice(max(gy*k-7,0),(gy+1)*k+7),slice(max(gx*k-7,0),(gx+1)*k+7))
+    return bool(((_kept["open"][s]>0)&(_kept["new"][s]>.02)).any())
+
+
 def inside(x,n):
     """Metres inside the open country here, below nought outside it."""
     import frontier

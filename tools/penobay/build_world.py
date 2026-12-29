@@ -310,7 +310,7 @@ class TileBuilder:
 # POI Placement (Pebblewick, Farms, Beaches, Moonpool, Smuggler's Rest, Ebbrock, Gates)
 # ---------------------------------------------------------------------------
 
-def populate_world(builders, land):
+def populate_world(builders, land, planted=None):
     def get_b(e, n):
         return builders.get((int(e // TILE), int(n // TILE)))
 
@@ -853,7 +853,7 @@ def populate_world(builders, land):
     scatter(old, land)
     add_wildlife(old, land)
     wilds.settle(builders, land, ALL_ROADS)
-    wilds.grow(builders, land, ALL_ROADS)
+    wilds.grow(builders, land, ALL_ROADS, planted)
     prowl.place(builders)
     stones.place(builders)
 
@@ -1145,27 +1145,33 @@ def overview(land, keys):
 
 
 def main():
-    if "--force" not in sys.argv:
-        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits.")
+    # --upper: only the tiles round the Upper Lakes (upper.py), for whoever changes what stands
+    # there. The land itself, its pictures and every other tile stay as they are.
+    part = "--upper" in sys.argv
+    if "--force" not in sys.argv and not part:
+        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits, or --upper for those of the Upper Lakes.")
     print(f"Building The Penobay Reach Stage 1 ({GRID_W}x{GRID_H} grid @ {TILE}m = {WORLD_W}x{WORLD_H}m)...", flush=True)
 
     TILES.mkdir(parents=True, exist_ok=True)
     BAKED.mkdir(parents=True, exist_ok=True)
 
     # Blank 192x192 tile templates
-    Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
-    Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
+    if not part:
+        Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
+        Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
 
     keys = sorted(frontier.tiles(water_mask()))
     land = Landscape(ALL_ROADS, set(keys))
-    macro_img = land.save(WORLD)
+    if not part:
+        land.save(WORLD)
 
     # Authored tiles (192x192 ground/height PNG + .tscn)
     print(f"Authoring {len(keys)} tiles (192m each)...", flush=True)
     builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
-    populate_world(builders, land)
+    mine = [k for k in keys if not part or upper.mine(*k)]
+    populate_world(builders, land, mine)
 
-    for (gx, gy) in keys:
+    for (gx, gy) in mine:
         stem = f"{gx}_{gy}"
         g_path = TILES / f"{stem}_ground.png"
         h_path = TILES / f"{stem}_height.png"
@@ -1179,8 +1185,11 @@ def main():
     # Signposts (0.55): the plain ones placed above only keep their spots
     # clear of trees. These know where the roads go.
     import signs
-    signs.write(signs.plan())
+    signs.write(signs.plan(), set(mine) if part else None)
 
+    if part:
+        print(f"{len(mine)} tiles written. Next run: godot --headless --path game -s world/rebake.gd", flush=True)
+        return
     stones.pines()
 
     overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)

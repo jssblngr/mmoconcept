@@ -250,7 +250,9 @@ def under_chance(f, reach=1.):
     return np.where((high>.3)&(top<2),chance,chance*reach),top,high
 
 
-def grow(builders, land, roads):
+def grow(builders, land, roads, planted=None):
+    """planted: the tiles to plant, or every one."""
+    planted = None if planted is None else set(planted)
     ground = np.asarray(land.ground)
     clear = Image.new("L",land.ground.size)
     draw = ImageDraw.Draw(clear)
@@ -295,6 +297,8 @@ def grow(builders, land, roads):
         return {**f,"broad":near(broad,x,n),"spruce":near(spruce,x,n)}
     total = 0
     for (gx,gy),b in sorted(builders.items()):
+        if planted is not None and (gx,gy) not in planted:
+            continue
         rng = np.random.default_rng(777000+gy*100+gx)
         old = (gx,gy) in OLD
         ox,oy = b.ox,b.oy

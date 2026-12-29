@@ -263,11 +263,13 @@ def plan():
     return out
 
 
-def write(signs):
-    """Swap the sign nodes in the tile scenes and leave the rest alone."""
+def write(signs, only=None):
+    """Swap the sign nodes in the tile scenes, or in those tiles only, and leave the rest alone."""
     changed = 0
     for path in sorted(world.TILES.glob("*_*.tscn")):
         gx, gy = map(int, path.stem.split("_"))
+        if only is not None and (gx, gy) not in only:
+            continue
         mine = [s for s in signs if (int(s["at"][0] // 192), int(s["at"][1] // 192)) == (gx, gy)]
         old = text = path.read_text()
         refs = {rp: rid for rp, rid in re.findall(r'path="([^"]+)" id="([^"]+)"', text)}
