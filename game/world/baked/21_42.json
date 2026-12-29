@@ -412,7 +412,7 @@
 		{"name":"Upper21_42b","creature":"beetle","count":3,"at":[4042.5,8067.5],"variant":"rust_beetle"},
 		{"name":"Upper21_42c","creature":"wolf","count":3,"at":[4104.5,8144.5],"variant":"white_wolf"},
 		{"name":"Upper21_42d","creature":"beetle","count":2,"at":[4120.5,8251.5],"variant":"rust_beetle"},
-		{"name":"Upper21_42e","creature":"mossback","count":1,"at":[4189.5,8071.5],"variant":"lichen_mossback"}
+		{"name":"Upper21_42e","creature":"gulon","count":1,"at":[4189.5,8071.5],"variant":"gulon: 1, hoary_gulon: 2"}
 	],
 	"residents": [],
 	"regions": [

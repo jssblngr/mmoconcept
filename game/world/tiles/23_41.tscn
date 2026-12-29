@@ -22,7 +22,7 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.
 region = "long_carry"
 
 [node name="CarryTusks" type="Node3D" parent="Markers" unique_id=772446474 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 67.50, 13.96, -21.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.50, 13.82, -22.50)
 creature = "bristleback"
 variant = "pale_bristleback: 3, moss_bristleback: 1"
 count = 2
@@ -35,6 +35,6 @@ count = 3
 
 [node name="Upper23_41b" type="Node3D" parent="Markers" unique_id=1828462266 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 40.50, 11.98, -105.50)
-creature = "wolf"
-variant = "grey_wolf"
-count = 2
+creature = "fox"
+variant = "red_fox"
+count = 1

@@ -504,7 +504,7 @@
 	"dens": [
 		{"name":"LodgeMiddle","creature":"beaver","count":3,"at":[5157.5,9228.5],"variant":"beaver"},
 		{"name":"Upper26_48a","creature":"deer","count":3,"at":[5057.5,9318.5],"variant":"doe: 3, stag: 1"},
-		{"name":"Upper26_48b","creature":"bear","count":1,"at":[5093.5,9399.5],"variant":"brown_bear: 3, old_bear: 1"}
+		{"name":"Upper26_48b","creature":"moose","count":1,"at":[5093.5,9399.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [],
 	"regions": [

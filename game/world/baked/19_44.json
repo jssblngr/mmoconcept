@@ -416,8 +416,8 @@
 		{"name":"Upper19_44a","creature":"beetle","count":2,"at":[3659.5,8484.5],"variant":"rust_beetle"},
 		{"name":"Upper19_44b","creature":"marmot","count":4,"at":[3749.5,8630.5],"variant":"moor_marmot: 3, hoary_marmot: 1"},
 		{"name":"Upper19_44c","creature":"fox","count":1,"at":[3823.5,8535.5],"variant":"moor_fox"},
-		{"name":"Upper19_44d","creature":"grouse","count":7,"at":[3770.5,8472.5],"variant":"moor_grouse"},
-		{"name":"Upper19_44e","creature":"marmot","count":5,"at":[3698.5,8563.5],"variant":"moor_marmot: 3, hoary_marmot: 1"}
+		{"name":"Upper19_44d","creature":"beetle","count":3,"at":[3770.5,8472.5],"variant":"rust_beetle"},
+		{"name":"Upper19_44e","creature":"beetle","count":2,"at":[3698.5,8563.5],"variant":"rust_beetle"}
 	],
 	"residents": [],
 	"regions": [],

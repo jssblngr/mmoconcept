@@ -434,9 +434,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Upper20_42a","creature":"gulon","count":1,"at":[4021.5,8154.5],"variant":"gulon: 1, hoary_gulon: 2"},
-		{"name":"Upper20_42b","creature":"grouse","count":4,"at":[3912.5,8169.5],"variant":"moor_grouse"},
-		{"name":"Upper20_42c","creature":"wolf","count":4,"at":[3935.5,8253.5],"variant":"white_wolf"},
-		{"name":"Upper20_42d","creature":"mossback","count":1,"at":[3941.5,8074.5],"variant":"lichen_mossback"}
+		{"name":"Upper20_42b","creature":"hare","count":3,"at":[3912.5,8169.5],"variant":"white_hare: 2, dune_hare: 1"},
+		{"name":"Upper20_42c","creature":"strider","count":1,"at":[3935.5,8253.5],"variant":"white_strider: 3, grey_strider: 1"},
+		{"name":"Upper20_42d","creature":"beetle","count":1,"at":[3941.5,8074.5],"variant":"rust_beetle"}
 	],
 	"residents": [],
 	"regions": [],

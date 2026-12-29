@@ -1116,7 +1116,7 @@
 	"dens": [
 		{"name":"Upper29_44a","creature":"deer","count":1,"at":[5713.5,8512.5],"variant":"stag"},
 		{"name":"Upper29_44b","creature":"grouse","count":2,"at":[5614.5,8600.5],"variant":"wood_grouse"},
-		{"name":"Upper29_44c","creature":"mossback","count":1,"at":[5646.5,8458.5],"variant":"elder_mossback: 1, lichen_mossback: 2"}
+		{"name":"Upper29_44c","creature":"bristleback","count":3,"at":[5646.5,8458.5],"variant":"black_bristleback"}
 	],
 	"residents": [],
 	"regions": [

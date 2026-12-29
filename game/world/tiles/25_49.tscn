@@ -30,12 +30,12 @@ count = 3
 
 [node name="Upper25_49c" type="Node3D" parent="Markers" unique_id=1928364870 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 179.50, 13.62, -162.50)
-creature = "gulon"
-variant = "gulon"
+creature = "beetle"
+variant = "midnight_beetle: 1, horned_beetle: 2"
 count = 1
 
 [node name="Upper25_49d" type="Node3D" parent="Markers" unique_id=241177697 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 132.50, 9.53, -35.50)
-creature = "stoat"
-variant = "white_stoat"
-count = 2
+creature = "hare"
+variant = "white_hare"
+count = 3

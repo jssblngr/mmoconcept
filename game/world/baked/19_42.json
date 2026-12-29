@@ -443,7 +443,7 @@
 	"dens": [
 		{"name":"Upper19_42a","creature":"gulon","count":1,"at":[3723.5,8177.5],"variant":"gulon: 1, hoary_gulon: 2"},
 		{"name":"Upper19_42b","creature":"strider","count":1,"at":[3815.5,8206.5],"variant":"white_strider: 3, grey_strider: 1"},
-		{"name":"Upper19_42c","creature":"wolf","count":4,"at":[3834.5,8106.5],"variant":"white_wolf"}
+		{"name":"Upper19_42c","creature":"hare","count":3,"at":[3834.5,8106.5],"variant":"white_hare: 2, dune_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -24,6 +24,6 @@ count = 2
 
 [node name="Upper23_46b" type="Node3D" parent="Markers" unique_id=955905534 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 121.50, 14.37, -44.50)
-creature = "lynx"
-variant = "wood_lynx"
-count = 1
+creature = "moose"
+variant = "cow_moose: 2, bull_moose: 1"
+count = 2

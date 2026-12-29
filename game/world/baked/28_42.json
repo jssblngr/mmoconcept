@@ -989,7 +989,7 @@
 	"dens": [
 		{"name":"Upper28_42a","creature":"gulon","count":1,"at":[5399.5,8193.5],"variant":"hoary_gulon"},
 		{"name":"Upper28_42b","creature":"hound","count":2,"at":[5476.5,8156.5],"variant":"gloam_hound"},
-		{"name":"Upper28_42c","creature":"hound","count":2,"at":[5525.5,8078.5],"variant":"gloam_hound"}
+		{"name":"Upper28_42c","creature":"wolf","count":2,"at":[5525.5,8078.5],"variant":"black_wolf"}
 	],
 	"residents": [],
 	"regions": [],

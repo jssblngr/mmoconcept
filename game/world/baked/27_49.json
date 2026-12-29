@@ -970,7 +970,7 @@
 	"dens": [
 		{"name":"Upper27_49a","creature":"fox","count":1,"at":[5283.5,9566.5],"variant":"black_fox: 2, red_fox: 1"},
 		{"name":"Upper27_49b","creature":"moose","count":2,"at":[5230.5,9498.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Upper27_49c","creature":"bear","count":1,"at":[5330.5,9457.5],"variant":"brown_bear: 3, old_bear: 1"}
+		{"name":"Upper27_49c","creature":"lynx","count":1,"at":[5330.5,9457.5],"variant":"wood_lynx: 2, shade_lynx: 1"}
 	],
 	"residents": [],
 	"regions": [],

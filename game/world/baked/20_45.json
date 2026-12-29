@@ -412,7 +412,7 @@
 		{"name":"Upper20_45a","creature":"stoat","count":3,"at":[3939.5,8769.5],"variant":"white_stoat"},
 		{"name":"Upper20_45b","creature":"hare","count":3,"at":[4007.5,8815.5],"variant":"white_hare: 2, dune_hare: 1"},
 		{"name":"Upper20_45c","creature":"strider","count":1,"at":[3992.5,8647.5],"variant":"white_strider: 3, grey_strider: 1"},
-		{"name":"Upper20_45d","creature":"grouse","count":6,"at":[3858.5,8803.5],"variant":"moor_grouse"}
+		{"name":"Upper20_45d","creature":"mossback","count":1,"at":[3858.5,8803.5],"variant":"lichen_mossback"}
 	],
 	"residents": [],
 	"regions": [],

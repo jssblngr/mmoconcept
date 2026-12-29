@@ -36,6 +36,6 @@ count = 5
 
 [node name="Upper21_47d" type="Node3D" parent="Markers" unique_id=250071294 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 22.50, 18.73, -8.50)
-creature = "strider"
-variant = "white_strider: 3, grey_strider: 1"
-count = 2
+creature = "marmot"
+variant = "moor_marmot: 3, hoary_marmot: 1"
+count = 6

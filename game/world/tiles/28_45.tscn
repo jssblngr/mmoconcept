@@ -55,6 +55,6 @@ resident = "drury"
 
 [node name="Upper28_45a" type="Node3D" parent="Markers" unique_id=334725835 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 78.50, 6.67, -111.50)
-creature = "hound"
-variant = "gloam_hound"
-count = 2
+creature = "gulon"
+variant = "hoary_gulon"
+count = 1

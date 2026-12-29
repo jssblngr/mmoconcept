@@ -36,12 +36,12 @@ count = 1
 
 [node name="Upper19_44d" type="Node3D" parent="Markers" unique_id=1303190785 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 122.50, 21.68, -24.50)
-creature = "grouse"
-variant = "moor_grouse"
-count = 7
+creature = "beetle"
+variant = "rust_beetle"
+count = 3
 
 [node name="Upper19_44e" type="Node3D" parent="Markers" unique_id=321588408 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 50.50, 20.62, -115.50)
-creature = "marmot"
-variant = "moor_marmot: 3, hoary_marmot: 1"
-count = 5
+creature = "beetle"
+variant = "rust_beetle"
+count = 2

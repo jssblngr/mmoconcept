@@ -367,7 +367,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper18_46a","creature":"strider","count":1,"at":[3589.5,8915.5],"variant":"white_strider: 3, grey_strider: 1"}
+		{"name":"Upper18_46a","creature":"grouse","count":7,"at":[3589.5,8915.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [],

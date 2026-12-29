@@ -422,7 +422,7 @@
 		{"name":"Upper21_47a","creature":"wolf","count":3,"at":[4139.5,9063.5],"variant":"white_wolf"},
 		{"name":"Upper21_47b","creature":"gulon","count":1,"at":[4153.5,9146.5],"variant":"gulon: 1, hoary_gulon: 2"},
 		{"name":"Upper21_47c","creature":"marmot","count":5,"at":[4036.5,9210.5],"variant":"moor_marmot: 3, hoary_marmot: 1"},
-		{"name":"Upper21_47d","creature":"strider","count":2,"at":[4054.5,9032.5],"variant":"white_strider: 3, grey_strider: 1"}
+		{"name":"Upper21_47d","creature":"marmot","count":6,"at":[4054.5,9032.5],"variant":"moor_marmot: 3, hoary_marmot: 1"}
 	],
 	"residents": [],
 	"regions": [],

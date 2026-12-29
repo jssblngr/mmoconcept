@@ -511,7 +511,7 @@
 	"dens": [
 		{"name":"LodgeNorth","creature":"beaver","count":2,"at":[5218.5,9284.5],"variant":"beaver"},
 		{"name":"Upper27_48a","creature":"grouse","count":3,"at":[5374.5,9312.5],"variant":"wood_grouse"},
-		{"name":"Upper27_48b","creature":"gulon","count":1,"at":[5191.5,9407.5],"variant":"gulon"}
+		{"name":"Upper27_48b","creature":"bear","count":1,"at":[5191.5,9407.5],"variant":"brown_bear: 3, old_bear: 1"}
 	],
 	"residents": [],
 	"regions": [

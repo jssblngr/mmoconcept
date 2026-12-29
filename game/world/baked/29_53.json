@@ -1080,7 +1080,7 @@
 		{"name":"LoonsLongreachWest","creature":"loon","count":2,"at":[5630.5,10360.5],"variant":"loon"},
 		{"name":"Upper29_53a","creature":"moose","count":2,"at":[5758.5,10186.5],"variant":"cow_moose: 2, bull_moose: 1"},
 		{"name":"Upper29_53b","creature":"moose","count":2,"at":[5674.5,10243.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Upper29_53c","creature":"grouse","count":3,"at":[5719.5,10355.5],"variant":"wood_grouse"}
+		{"name":"Upper29_53c","creature":"fox","count":1,"at":[5719.5,10355.5],"variant":"black_fox: 2, red_fox: 1"}
 	],
 	"residents": [],
 	"regions": [],

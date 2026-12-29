@@ -405,8 +405,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Upper22_44a","creature":"wolf","count":3,"at":[4332.5,8586.5],"variant":"white_wolf"},
-		{"name":"Upper22_44b","creature":"wolf","count":3,"at":[4415.5,8610.5],"variant":"grey_wolf"},
-		{"name":"Upper22_44c","creature":"grouse","count":6,"at":[4331.5,8499.5],"variant":"moor_grouse"}
+		{"name":"Upper22_44b","creature":"boar","count":2,"at":[4415.5,8610.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Upper22_44c","creature":"grouse","count":5,"at":[4331.5,8499.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [],

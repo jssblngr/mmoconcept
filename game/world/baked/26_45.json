@@ -385,7 +385,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Upper26_45a","creature":"newt","count":4,"at":[5066.5,8783.5],"variant":"spotted_newt: 4, red_newt: 1"},
-		{"name":"Upper26_45b","creature":"newt","count":3,"at":[5156.5,8780.5],"variant":"spotted_newt: 4, red_newt: 1"}
+		{"name":"Upper26_45b","creature":"strider","count":1,"at":[5156.5,8780.5],"variant":"crested_strider: 1, grey_strider: 2"}
 	],
 	"residents": [],
 	"regions": [],

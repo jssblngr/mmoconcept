@@ -59,6 +59,9 @@ CHOSEN = [
     ("CarryTusks",4474.5,7905.5,"bristleback","pale_bristleback: 3, moss_bristleback: 1",2),("CarryWolves",4436.5,8190.5,"wolf","grey_wolf",2),
     ("CarryBoar",4638.5,8872.5,"boar","sow: 2, tusker: 1",2),("CarryLynx",4965.5,9022.5,"lynx","wood_lynx",1),
     ("CarryBear",5478.5,9085.5,"bear","brown_bear",1),("CarryWinter",5520.5,9548.5,"wolf","grey_wolf: 2, white_wolf: 2",2),
+    # And on the Dark Shore, where chance had left it quiet for too long.
+    ("DarkWolves",6450.5,8911.5,"wolf","black_wolf",3),("DarkHounds",5996.5,8714.5,"hound","gloam_hound",2),("DarkNarrows",5420.5,8545.5,"wolf","black_wolf",2),
+    ("DarkBear",6119.5,7632.5,"bear","old_bear",1),("DarkLast",6300.5,6811.5,"wolf","black_wolf",3),
     # Lights among the trees across the water, after dark, for whoever looks over from the Refuge.
     ("UpperLights1",6640.5,9330.5,"wisp","far_wisp",3),("UpperLights2",6450.5,8800.5,"wisp","far_wisp",3),
     ("UpperLights3",5760.5,8380.5,"wisp","far_wisp",2),("UpperLights4",6560.5,7230.5,"wisp","far_wisp",3),

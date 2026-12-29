@@ -18,6 +18,6 @@ things = PackedFloat32Array(14, -93.1, 18.13, 94.1, 173, 0.99, 11, -86.9, 18.81,
 
 [node name="Upper34_38a" type="Node3D" parent="Markers" unique_id=288899406 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 167.50, 20.62, -108.50)
-creature = "gulon"
-variant = "hoary_gulon"
+creature = "mossback"
+variant = "elder_mossback: 1, lichen_mossback: 2"
 count = 1

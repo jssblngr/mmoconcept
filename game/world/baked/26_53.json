@@ -361,7 +361,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper26_53a","creature":"beetle","count":1,"at":[5182.5,10299.5],"variant":"midnight_beetle: 1, horned_beetle: 2"}
+		{"name":"Upper26_53a","creature":"bear","count":1,"at":[5182.5,10299.5],"variant":"brown_bear: 3, old_bear: 1"}
 	],
 	"residents": [],
 	"regions": [

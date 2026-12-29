@@ -24,8 +24,8 @@ count = 2
 
 [node name="Upper31_44b" type="Node3D" parent="Markers" unique_id=1734756787 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 21.50, 17.77, -48.50)
-creature = "mossback"
-variant = "elder_mossback: 1, lichen_mossback: 2"
+creature = "moose"
+variant = "bull_moose"
 count = 1
 
 [node name="Upper31_44c" type="Node3D" parent="Markers" unique_id=1746801246 instance=ExtResource("3_r3")]

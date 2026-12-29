@@ -782,7 +782,7 @@
 	"dens": [
 		{"name":"Upper32_48a","creature":"bristleback","count":3,"at":[6222.5,9288.5],"variant":"black_bristleback"},
 		{"name":"Upper32_48b","creature":"grouse","count":2,"at":[6191.5,9398.5],"variant":"wood_grouse"},
-		{"name":"Upper32_48c","creature":"beetle","count":2,"at":[6318.5,9352.5],"variant":"midnight_beetle"}
+		{"name":"Upper32_48c","creature":"bristleback","count":2,"at":[6318.5,9352.5],"variant":"black_bristleback"}
 	],
 	"residents": [],
 	"regions": [

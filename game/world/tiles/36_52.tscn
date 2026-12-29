@@ -23,18 +23,18 @@ region = "pardon_shore"
 
 [node name="Upper36_52a" type="Node3D" parent="Markers" unique_id=461450880 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 0.10, -171.50)
-creature = "moose"
-variant = "bull_moose"
-count = 1
+creature = "wolf"
+variant = "black_wolf"
+count = 3
 
 [node name="Upper36_52b" type="Node3D" parent="Markers" unique_id=1242731267 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 30.50, 0.12, -118.50)
 creature = "bristleback"
 variant = "black_bristleback"
-count = 3
+count = 2
 
 [node name="Upper36_52c" type="Node3D" parent="Markers" unique_id=1715628011 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 136.50, 19.80, -63.50)
-creature = "hound"
-variant = "gloam_hound"
-count = 3
+creature = "fox"
+variant = "black_fox"
+count = 1

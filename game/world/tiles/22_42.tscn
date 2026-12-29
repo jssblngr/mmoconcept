@@ -24,6 +24,6 @@ count = 1
 
 [node name="Upper22_42b" type="Node3D" parent="Markers" unique_id=1194815006 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 16.68, -51.50)
-creature = "stoat"
-variant = "white_stoat"
-count = 3
+creature = "grouse"
+variant = "moor_grouse"
+count = 4
