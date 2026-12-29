@@ -1,6 +1,20 @@
-# Thrice Owed · POC 0.97.0
+# Thrice Owed · POC 0.98.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.98 · The banks of the river · 29 December
+
+**Creator direction.** "you shouldn't be able to bring your canoe ashore just anywhere. Some riverbanks are too high or deeply forested. If that's not how the rivers/thoroughfares are currently, we should adjust them to be so." And of the first 800 metres: "Yes, do the whole river".
+
+Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.98.0`, protocol 89, archive 34, and new land along the river: tile check `983cd55c3c01`. The canoe itself is still for solo play.
+
+- **From Talon Bend to Tamarak** some banks are too high to land at and some too thick with trees. About seven places in ten stay open, among them two long quiet reaches, both bridges, the mill and every road.
+- **Landings are pale grey shingle now,** by day and by night. The first 800 metres have it as well.
+- **Whoever walks in the riverside woods stays visible.** Most trunks there are bare.
+- **Water meets rock in a clean line,** at every shore. It used to climb a little way up the face.
+- [Choices](decisions.md#29-december--the-banks-of-the-river) · [How it works](technical-architecture.md#the-banks-of-a-river) · [Tests](playtesting.md#098--the-banks-of-the-river)
+
+**Mac route, five minutes, solo.** In [playtesting](playtesting.md#098--the-banks-of-the-river).
 
 ## 0.97 · And for Fighters · 28 December
 

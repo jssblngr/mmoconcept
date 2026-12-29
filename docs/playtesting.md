@@ -3546,6 +3546,27 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.98 · The banks of the river
+
+Version 0.98.0, protocol 89, archive 34, tile check `983cd55c3c01`. [What was decided](decisions.md#29-december--the-banks-of-the-river) · [How it works](technical-architecture.md#the-banks-of-a-river)
+
+**Mac route, five minutes, solo.** Nothing of the canoe is saved.
+1. **F9, "A canoe by the log bridge", E** to get in. You are standing by the first grey landing.
+2. **Let the river take you, and keep near one bank.** The left one soon stands high: "Too high here." Then come close trees: "You'd never get it through those trees."
+3. **Go on for about three minutes.** There is a long quiet reach, and after it both sides stand high.
+4. **Land on the grey shingle just past that,** on either side, with E. Did you see it in good time?
+5. **Walk back up into the trees by the water.** Can you always see yourself?
+6. **Once more at night with a torch,** if there is time. Is the grey still easy to find? Does the fan stay as it was by the woods?
+
+`tests/banks.gd` tries both banks every five metres by the canoe's own rule: every landing lets somebody in, no high bank does, 11 places in the woods do, and 73 in 100 are open over the whole river. It also looks for whoever would wake inside something, and at how water meets rock.
+
+- **Linux, Godot 4.7.2, on the new land: 0 failures** in banks, canoe, tiles, relief, chunking, landscape, content, water, roads, ways, strays, sunfire, deep, fishing, walks, route, combat, traveler, replay, hunt, landmarks, tempers, plots, settlement, walls, lagoon, wisp, accounts, sharing, select, `life.sh`, `strays.sh`, `shared.sh` and `online.sh`. `reach.py`: 3,814 places, none out of reach.
+- **`shared.sh` failed once,** when it ran beside another test with a server and never got a connection. By itself it passed.
+- **The healer's three walks** still end where they did, two of them at this water: bots got home 12 of 12.
+- **Bots in the canoe:** paddled from the lake to the end about 9 minutes, drifting about 20. Along both banks, blind, asleep on and off, against the current and pressed at the bridge as well: never off the water, 7.9 m/s at most, and free again from every bank. One, blindfolded, needed more than nine seconds to get away at the very end, where the river lets go.
+- **Pictures** of six places by day and night. The sea's shores were compared with 0.97 and look the same.
+- **Not tried on a Mac.** The drawing cost is counted in triangles, not in frames a second.
+
 ## Down the river
 
 **Solo, on `main` since 28 December.** `tests/canoe.gd` as [before](#a-canoe-to-try), with 405 checks now: the river, both bridges and their trunks, the end of the ride, landings, ducking, and that nobody walks through the canoe.
