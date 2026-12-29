@@ -2,6 +2,12 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Review · How fast should the closed beta be? · 29 December
+
+**Creator direction.** "I'd like to be able to progress to high end within a few days or a week during the closed beta phase", perhaps by a piece of jewellery that testers keep afterwards, "but it does nothing".
+
+**Written, nothing built.** [The review](review-0.99-beta.md) proposes a necklace of about 25 times the experience and says what has to come with it. Two answers are open: whether to build it so, and whether testers keep their ranks when the beta ends.
+
 ## 0.99 · The way to Keg Lake · 29 December
 
 **Creator direction.** "Yes, build the channel", to a sketch of it and to turning the canoe round gently on Keg Lake.
