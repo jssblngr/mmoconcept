@@ -9,7 +9,7 @@
 		"goose": {"did": "I let the goose out.", "says": "On purpose? No, don’t say. “Goose. Out.” There. Did it look happy, at least?", "called": "the one with the goose"},
 		"read": {"did": "I said I’d read it.", "says": "And they asked you which bit you liked. Oh, love. “Said they’d read it.” There’s four of you on that side.", "called": "the one who said they’d read it"},
 		"jar": {"did": "I put the jar back empty.", "says": "With the lid on? That’s the bit that gets people. “Jar. Lid.” You’ll feel better in a minute.", "called": "the one with the jar"},
-		"name": {"did": "I’ve forgotten their name, and it’s too late to ask.", "says": "How long have you known them? No, that’s too long. “Name.” I’ll leave a gap, in case.", "called": "the one who can’t ask the name"},
+		"name": {"did": "It’s too late to ask their name now.", "says": "How long have you known them? No, that’s too long. “Name.” I’ll leave a gap, in case.", "called": "the one who can’t ask the name"},
 		"waved": {"did": "They weren’t waving at me. I waved back.", "says": "And then you scratched your head with it, as if that was the plan. “Waved.” We all saw, and we’ve all done it.", "called": "the one who waved"},
 		"pie": {"did": "I said I’d made it myself.", "says": "Was it good? Then somebody ought to know who did make it. “Pie. Somebody else’s.” There.", "called": "the one with the pie"},
 		"spoon": {"did": "I’ve still got their spoon.", "says": "Is it a nice one? It’s always a nice one. “Spoon.” Don’t send it back now. They’d only wonder.", "called": "the one with the spoon"},

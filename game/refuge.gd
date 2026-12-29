@@ -68,4 +68,4 @@ static func bought(count: int,left: int,lot: int,glints: String) -> String:
 
 # Whether the Bailiff has been, on a day of the world. The same everywhere, for everybody.
 static func been(day: float) -> bool:
-	return posmod(floori(day)*7+3,DATA.bailiff)==0
+	return posmod(floori(day)*7+4,DATA.bailiff)==0

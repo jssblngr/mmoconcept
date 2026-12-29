@@ -112,7 +112,7 @@ Nine or so, of all peoples. Each has done one thing. They tell it differently ev
 - **The Slate** has eight things on it. Una asks, one picks, and about one greeting in three there goes by it afterwards. It is kept with the traveller (`deed` in the save, left out while there is none, so old saves load). A client only says which of the eight, and the server looks up the rest.
 - **Teague and Marl** have six messages for each other, carried by whoever asks him if there is anything to pass on. It starts again another day.
 - **Trade.** Marl buys at Nib's prices, and sells torches, bandages and bait at what they cost elsewhere. No settlement has an inn that charges, so nor does this one. *Soup is words.*
-- **Snow** lies nowhere in the Refuge or at the Kettles, in the picture or underfoot.
+- **Snow** lies nowhere in the Refuge or at the Kettles, in the picture or underfoot. In winter the road comes in out of the white at the gate.
 - **The Bailiff** has been on one day in five, worked out from the day alone. The lines are bare then, and people mention it. *Nothing ties it to where the creature is.*
 - **Elsewhere:** Hob has lost a ladder, Marra knows of a house with one table, Brannoch has sent people up, and Tam sees the smoke.
 
