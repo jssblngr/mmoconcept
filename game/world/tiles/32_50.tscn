@@ -30,7 +30,7 @@ region = "sinners_refuge"
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 183.50, 0.00, -97.50)
 creature = "heron"
 variant = "grey_heron: 3, night_heron: 1"
-count = 2
+count = 1
 
 [node name="Upper32_50b" type="Node3D" parent="Markers" unique_id=551371575 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 12.50, 7.57, -163.50)
@@ -42,10 +42,10 @@ count = 4
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 86.50, 5.98, -48.50)
 creature = "hare"
 variant = "white_hare"
-count = 3
+count = 2
 
 [node name="Upper32_50d" type="Node3D" parent="Markers" unique_id=592121812 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 99.50, 6.32, -148.50)
-creature = "hare"
-variant = "white_hare"
-count = 2
+creature = "fox"
+variant = "black_fox: 2, red_fox: 1"
+count = 1

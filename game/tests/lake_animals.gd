@@ -353,6 +353,8 @@ func camp_jay():
 func on_tiles():
 	var map = World.Encounter.Map.shared()
 	var were: Array = map.dens.duplicate()
+	# Without those that live up the lakes, so that the ones counted are these.
+	map.dens.assign(were.filter(func(d): return d.creature not in ["caribou","loon","beaver","otter","camp_jay"]))
 	var add := func(id: String,name: String,at: Vector2,count: int,mix := ""):
 		map.dens.append({"tile":map.key_at(at),"name":name,"creature":id,"count":count,"variant":mix,"at":at})
 	for d in 4:

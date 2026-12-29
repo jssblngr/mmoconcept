@@ -23,18 +23,18 @@ region = "mudpool"
 
 [node name="Upper32_48a" type="Node3D" parent="Markers" unique_id=1088036130 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 78.50, 0.00, -72.50)
+creature = "bristleback"
+variant = "black_bristleback"
+count = 3
+
+[node name="Upper32_48b" type="Node3D" parent="Markers" unique_id=143546232 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 47.50, 0.04, -182.50)
 creature = "grouse"
 variant = "wood_grouse"
 count = 2
 
-[node name="Upper32_48b" type="Node3D" parent="Markers" unique_id=143546232 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 47.50, 0.04, -182.50)
-creature = "mossback"
-variant = "elder_mossback: 1, lichen_mossback: 2"
-count = 1
-
 [node name="Upper32_48c" type="Node3D" parent="Markers" unique_id=433910657 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 174.50, 18.50, -136.50)
-creature = "wolf"
-variant = "black_wolf"
-count = 3
+creature = "bear"
+variant = "old_bear: 2, brown_bear: 1"
+count = 1

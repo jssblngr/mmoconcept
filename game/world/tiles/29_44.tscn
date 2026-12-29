@@ -23,18 +23,18 @@ region = "dark_shore"
 
 [node name="Upper29_44a" type="Node3D" parent="Markers" unique_id=1297682355 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 145.50, 22.30, -64.50)
-creature = "hound"
-variant = "gloam_hound"
-count = 2
+creature = "bristleback"
+variant = "black_bristleback"
+count = 3
 
 [node name="Upper29_44b" type="Node3D" parent="Markers" unique_id=1221830043 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 46.50, 22.52, -152.50)
-creature = "hound"
-variant = "gloam_hound"
-count = 4
+creature = "fox"
+variant = "black_fox"
+count = 1
 
 [node name="Upper29_44c" type="Node3D" parent="Markers" unique_id=168407179 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 78.50, 23.15, -10.50)
-creature = "bristleback"
-variant = "black_bristleback"
-count = 2
+creature = "deer"
+variant = "stag"
+count = 1

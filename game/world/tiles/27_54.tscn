@@ -29,18 +29,18 @@ count = 3
 
 [node name="Upper27_54b" type="Node3D" parent="Markers" unique_id=1239800281 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 162.50, 0.02, -49.50)
-creature = "heron"
-variant = "grey_heron: 3, night_heron: 1"
-count = 2
+creature = "newt"
+variant = "spotted_newt: 4, red_newt: 1"
+count = 4
 
 [node name="Upper27_54c" type="Node3D" parent="Markers" unique_id=1158896711 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 44.50, 17.27, -13.50)
-creature = "grouse"
-variant = "wood_grouse"
-count = 4
+creature = "hare"
+variant = "white_hare"
+count = 3
 
 [node name="Upper27_54d" type="Node3D" parent="Markers" unique_id=1526413694 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 12.50, 19.19, -93.50)
-creature = "lynx"
-variant = "wood_lynx: 2, shade_lynx: 1"
-count = 1
+creature = "grouse"
+variant = "wood_grouse"
+count = 3

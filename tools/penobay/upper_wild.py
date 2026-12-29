@@ -53,7 +53,7 @@ QUIET = {
 # place it wants, or none: "brink" is dry ground at the water, "top" is the very spot.
 CHOSEN = [
     # Lights among the trees across the water, after dark, for whoever looks over from the Refuge.
-    ("UpperLights1",6640.5,9330.5,"wisp","far_wisp",3),("UpperLights2",6560.5,8780.5,"wisp","far_wisp",3),
+    ("UpperLights1",6640.5,9330.5,"wisp","far_wisp",3),("UpperLights2",6450.5,8800.5,"wisp","far_wisp",3),
     ("UpperLights3",5760.5,8380.5,"wisp","far_wisp",2),("UpperLights4",6560.5,7230.5,"wisp","far_wisp",3),
     ("UpperLights5",6060.5,7760.5,"wisp","far_wisp",2),
     # The great herd of the Bald Downs. Where it walks is in game/data/herds.json.
@@ -80,6 +80,8 @@ CHOSEN = [
     # Somebody weeping, well off the road, among hemlocks and spruces.
     ("SorryCarry",4790.5,8720.5,"sorry","sorry",1),("SorryFlats",5530.5,9280.5,"sorry","sorry",1),("SorryBench",5760.5,9930.5,"sorry","sorry",1),
     ("SorryPardon",6640.5,9700.5,"sorry","sorry",1),("SorryDark",6540.5,9010.5,"sorry","sorry",1),("SorryKeg",6490.5,7360.5,"sorry","sorry",1),
+    # The Bailiff's end of the Long Carry. The road he walks is in game/data/named.json.
+    ("Bailiff",4686.5,7558.5,"bailiff","bailiff",1,"top"),
     # Pale things on the trunks along the Dark Shore. Each lot is a torch gone early.
     ("MothsBridge",6462.5,9380.5,"candle_moth","candle_moth",5),("MothsFlight",6440.5,9130.5,"candle_moth","candle_moth",6),
     ("MothsCamp",6240.5,8700.5,"candle_moth","candle_moth",5),("MothsJam",5580.5,8730.5,"candle_moth","candle_moth",5),

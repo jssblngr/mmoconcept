@@ -421,8 +421,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper20_47a","creature":"marmot","count":4,"at":[3894.5,9060.5],"variant":"moor_marmot: 3, hoary_marmot: 1"},
-		{"name":"Upper20_47b","creature":"mossback","count":1,"at":[3952.5,9147.5],"variant":"lichen_mossback"}
+		{"name":"Upper20_47a","creature":"fox","count":1,"at":[3894.5,9060.5],"variant":"moor_fox"},
+		{"name":"Upper20_47b","creature":"grouse","count":7,"at":[3952.5,9147.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [

@@ -18,9 +18,9 @@ things = PackedFloat32Array(13, -20.1, 28.73, 89.8, 209, 1.00, 14, -12.4, 28.83,
 
 [node name="Upper30_43a" type="Node3D" parent="Markers" unique_id=346707608 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 154.50, 22.35, -25.50)
-creature = "beetle"
-variant = "midnight_beetle"
-count = 1
+creature = "hound"
+variant = "gloam_hound"
+count = 2
 
 [node name="UpperLights3" type="Node3D" parent="Markers" unique_id=448943411 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.50, 22.83, -124.50)

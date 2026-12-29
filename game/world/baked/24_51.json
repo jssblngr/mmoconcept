@@ -326,7 +326,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper24_51a","creature":"bear","count":1,"at":[4688.5,9793.5],"variant":"brown_bear: 3, old_bear: 1"}
+		{"name":"Upper24_51a","creature":"beetle","count":1,"at":[4688.5,9793.5],"variant":"midnight_beetle: 1, horned_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

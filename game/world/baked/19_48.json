@@ -410,8 +410,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper19_48a","creature":"gulon","count":1,"at":[3709.5,9329.5],"variant":"gulon: 1, hoary_gulon: 2"},
-		{"name":"Upper19_48b","creature":"mossback","count":1,"at":[3809.5,9313.5],"variant":"lichen_mossback"}
+		{"name":"Upper19_48a","creature":"marmot","count":5,"at":[3709.5,9329.5],"variant":"moor_marmot: 3, hoary_marmot: 1"},
+		{"name":"Upper19_48b","creature":"beetle","count":2,"at":[3809.5,9313.5],"variant":"rust_beetle"}
 	],
 	"residents": [],
 	"regions": [],

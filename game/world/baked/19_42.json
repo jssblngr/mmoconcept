@@ -441,9 +441,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper19_42a","creature":"mossback","count":1,"at":[3723.5,8177.5],"variant":"lichen_mossback"},
-		{"name":"Upper19_42b","creature":"mossback","count":1,"at":[3815.5,8206.5],"variant":"lichen_mossback"},
-		{"name":"Upper19_42c","creature":"mossback","count":1,"at":[3834.5,8106.5],"variant":"lichen_mossback"}
+		{"name":"Upper19_42a","creature":"strider","count":1,"at":[3723.5,8177.5],"variant":"white_strider: 3, grey_strider: 1"},
+		{"name":"Upper19_42b","creature":"wolf","count":4,"at":[3815.5,8206.5],"variant":"white_wolf"},
+		{"name":"Upper19_42c","creature":"marmot","count":4,"at":[3834.5,8106.5],"variant":"moor_marmot: 3, hoary_marmot: 1"}
 	],
 	"residents": [],
 	"regions": [],

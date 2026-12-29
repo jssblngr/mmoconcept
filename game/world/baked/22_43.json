@@ -403,7 +403,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper22_43a","creature":"mossback","count":1,"at":[4344.5,8318.5],"variant":"lichen_mossback"},
+		{"name":"Upper22_43a","creature":"wolf","count":3,"at":[4344.5,8318.5],"variant":"white_wolf"},
 		{"name":"Upper22_43b","creature":"mossback","count":1,"at":[4283.5,8419.5],"variant":"lichen_mossback"}
 	],
 	"residents": [],
