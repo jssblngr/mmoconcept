@@ -46,6 +46,7 @@ func run():
 	shores(motion)
 	edges(motion)
 	down_the_river(motion)
+	unbuilt(motion)
 	await outing()
 	print("Canoe: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -461,6 +462,7 @@ func outing():
 	scene.canoe.put_away()
 	check(scene.canoe==null,"put away, it is gone")
 	await down_there()
+	await to_the_mist()
 	# Shared play has none of it.
 	scene.net = Node.new()
 	scene.go_see("A canoe",Vector2(5662,5937),"canoe")
@@ -504,6 +506,67 @@ func down_there():
 		motion._unindex_circle(Vector3(bare.x-1.5-k*.8,bare.y+k-1,.5),motion.props)
 	scene.arrive(Vector2(5236,5722))
 	await steps(.3)
+
+# The third line: by the way to Keg Lake, and the mist where the land isn't built.
+func to_the_mist():
+	var motion = scene.motion
+	scene.go_see("A canoe by the way to Keg Lake",Vector2(5671,6526.4),"narrows")
+	await steps(.3)
+	check(motion.point.distance_to(Vector2(5671,6526.4))<1.0 and "canoe" in scene.action.text,"one lies by the way to Keg Lake (%s, %s)" % [motion.point,scene.action.text])
+	key(KEY_E)
+	await steps(2.5)
+	check(scene.aboard() and Glide.fits(motion,motion.point,scene.canoe.glide.heading),"and it goes off the bank there")
+	check(scene.canoe.mist==null,"no mist on Talon Bend")
+	# Over it, right to where it closes in, and with all they have straight on.
+	var g = scene.canoe.glide
+	g.at = Vector2(5610,6800)
+	g.heading = PI*.5
+	g.velocity = Vector2(0,3)
+	motion.point = g.at
+	scene.stream.update(g.at)
+	scene.canoe._told = 0.0
+	scene.fight.events.clear()
+	var near := INF
+	for i in 60*50:
+		g.step(motion,Vector2(0,1),true,1/60.0)
+		near = minf(near,Glide.to_the_mist(g.at))
+	check(near>30 and near<70,"paddled straight at it, one gets no nearer than %.0f m" % near)
+	scene.canoe.step(Vector2(0,1),true,1/60.0)
+	scene.canoe.advance(1/60.0)
+	check(scene.canoe.mist!=null,"mist lies there")
+	check(scene.fight.events.any(func(line): return "mist closes in" in str(line)),"and it is said (%s)" % [scene.fight.events])
+	scene.canoe.step(Vector2(0,1),true,1/60.0)
+	check(scene.fight.events.filter(func(line): return "mist closes in" in str(line)).size()==1,"once")
+	g.at = Vector2(5600,6560)
+	scene.canoe.advance(1/60.0)
+	check(scene.canoe.mist==null,"gone again behind them")
+	scene.arrive(Vector2(5236,5722))
+	await steps(.3)
+
+# Glide.UNBUILT is written by hand. It has to be where the map has nothing.
+func unbuilt(motion):
+	var wrong := 0
+	for x in range(5200,6560,16):
+		for y in range(6784,7480,16):
+			var p := Vector2(x+3,y+3)
+			if Ground.from_shore(p.x,p.y)>0 and motion.map.covers(p)==(Glide.to_the_mist(p)==0.0):
+				wrong += 1
+	check(wrong==0,"mist lies over all of Keg Lake that isn't built, and over nothing else (%d)" % wrong)
+	# From everywhere that one can be, straight for the nearest edge.
+	for from: Vector2 in [Vector2(5610,6800),Vector2(5900,6800),Vector2(6200,6840),Vector2(5300,7050),Vector2(5330,7200),Vector2(5330,7380),Vector2(5500,7380)]:
+		motion.ensure_at(from)
+		if not Glide.bears(motion,from):
+			continue
+		for way: Vector2 in [Vector2(0,1),Vector2(1,0),Vector2(1,1),Vector2(1,-1)]:
+			var g := Glide.new()
+			g.at = from
+			g.heading = way.angle()
+			var off := 0
+			for i in 60*45:
+				g.step(motion,way.normalized(),true,1/60.0)
+				if not Glide.fits(motion,g.at,g.heading) or Glide.to_the_mist(g.at)<Glide.SHORT:
+					off += 1
+			check(off==0,"from %s toward %s nobody gets past the mist (%s)" % [from,way,g.at])
 
 func everybody():
 	var glide = scene.canoe.glide

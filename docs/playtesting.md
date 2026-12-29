@@ -3546,6 +3546,23 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.99 · The way to Keg Lake
+
+Version 0.99.0, protocol 90, archive 34, tile check `aef23b23f904`. [What was decided](decisions.md#29-december--the-way-to-keg-lake) · [How it works](technical-architecture.md#the-banks-of-a-river)
+
+**Mac route, five minutes, solo.** Nothing of the canoe is saved.
+1. **F9, "A canoe by the way to Keg Lake", E** to get in. The mouth of the channel is just west of you.
+2. **Up through it, north.** Trees on the right, a high bank on the left. Try to land at each. Then land on the grey shingle, on either side.
+3. **On, straight out onto Keg Lake,** and don't stop. Does the mist feel like the lake, or like an edge? Does the canoe come round gently?
+4. **Try to get past it** along either shore.
+5. **Once more at night with a torch.** Does the fan stay as it was in the mist?
+
+- **Bots on Keg Lake:** straight at the mist, slantwise, along both shores, drifting asleep and blind. None came nearer to the edge than 38 metres, most 45 to 50, and all got away again.
+- **`tests/banks.gd`** goes over both waters. Of the channel 68 places in 100 are open, and both banks are nowhere shut at once. Whoever would wake inside something is looked for along every bank now, which had only been done for the first 800 metres of the river: 3.5 metres at most.
+- **Linux, Godot 4.7.2, on the new land: 0 failures** in banks, canoe (442 checks), tiles, relief, chunking, landscape, landmarks, content, water, tone, roads, ways, strays, sunfire, deep, fishing, walks, route, combat, traveler, replay, hunt, tempers, plots, settlement, walls, lagoon, wisp, leaks, weather, accounts, sharing, `life.sh`, `shared.sh` and `online.sh`. `reach.py`: 3,814 places, none out of reach.
+- **`tone` failed once** when four suites ran at a time, on files that take long to load, and passed twice by itself.
+- **Not tried on a Mac.**
+
 ## 0.98 · The banks of the river
 
 Version 0.98.0, protocol 89, archive 34, tile check `983cd55c3c01`. [What was decided](decisions.md#29-december--the-banks-of-the-river) · [How it works](technical-architecture.md#the-banks-of-a-river)

@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.98.0. The server uses protocol 89 and should report tile check `983cd55c3c01`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97. Keep your world-data folder when updating.
+Update players and host together to 0.99.0. The server uses protocol 90 and should report tile check `aef23b23f904`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 

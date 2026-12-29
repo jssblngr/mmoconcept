@@ -25,6 +25,10 @@ const WARY := Vector2(64.0,18.0)  # metres from water that is no water for a can
 const VEER := .6          # how much of a turn in the river turns the canoe as well
 # Below here lie Tamarak's boardwalks and the white water between the islands.
 const ENDS := Rect2(4380,1500,720,385)
+# And here Keg Lake goes on, but the land isn't built (tests/canoe.gd compares it with the
+# map). Mist lies over it (mist.gd), and SHORT metres before it is no water for a canoe.
+const UNBUILT := [Rect2(5376,6912,1200,384),Rect2(5568,7296,1008,400)]
+const SHORT := 12.0
 const POST := .62         # metres kept from the middle of a bridge's trunk
 
 const Motion = preload("res://motion.gd")
@@ -270,7 +274,16 @@ static func boards(motion: Motion,p: Vector2) -> bool:
 # The sea, where a river breaks, and what lies past the end of this.
 static func closed(p: Vector2) -> bool:
 	var w := Ground.water_here(p)
-	return w.w>.03 or w.w<-.08 or ENDS.has_point(p)
+	return w.w>.03 or w.w<-.08 or ENDS.has_point(p) or to_the_mist(p)<SHORT
+
+# Metres to where nothing is built any more.
+static func to_the_mist(p: Vector2) -> float:
+	if p.y<6700 or p.y>7760:
+		return INF
+	var near := INF
+	for r: Rect2 in UNBUILT:
+		near = minf(near,p.distance_to(p.clamp(r.position,r.end)))
+	return near
 
 # The trunks a log bridge stands on, near p, as world/pieces/trestle.gd sets them.
 static func posts(motion: Motion,p: Vector2) -> Array:

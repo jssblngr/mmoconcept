@@ -1,6 +1,20 @@
-# Thrice Owed · POC 0.98.0
+# Thrice Owed · POC 0.99.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.99 · The way to Keg Lake · 29 December
+
+**Creator direction.** "Yes, build the channel", to a sketch of it and to turning the canoe round gently on Keg Lake.
+
+Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.99.0`, protocol 90, archive 34, and new land in three tiles: tile check `aef23b23f904`. The canoe itself is still for solo play.
+
+- **The channel between Talon Bend and Keg Lake,** 200 metres long and 60 wide, has banks like the river's: close trees and a high bank, a grey landing on either side, both mouths open.
+- **Mist on Keg Lake** lies where the built land ends, by day and by night. The canoe comes round about 45 metres before it, and one line says so. Before, it stopped dead in open water.
+- **F9 has "A canoe by the way to Keg Lake"** in the list, so nobody has to cross Talon Bend first.
+- **The three channels further north** have no land yet. They get their banks when that is built.
+- [Choices](decisions.md#29-december--the-way-to-keg-lake) · [How it works](technical-architecture.md#the-banks-of-a-river) · [Tests](playtesting.md#099--the-way-to-keg-lake)
+
+**Mac route, five minutes, solo.** In [playtesting](playtesting.md#099--the-way-to-keg-lake).
 
 ## 0.98 · The banks of the river · 29 December
 

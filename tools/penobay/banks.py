@@ -1,4 +1,5 @@
-"""The banks of Saint Jonn's River and the Aroostook, in east/north metres (0.98).
+"""The banks of Saint Jonn's River and the Aroostook (0.98), and of the thoroughfare between
+Talon Bend and Keg Lake (0.99), in east/north metres.
 
 The creator, 28 December: "you shouldn't be able to bring your canoe ashore just
 anywhere. Some riverbanks are too high or deeply forested." So a river that bends has
@@ -10,7 +11,8 @@ and wilds.py for the trees.
 
 Stretches go by metres along the middle of the river (landscape.py JONN, then AROO), from
 where it leaves Talon Bend. "right" is the bank on the right hand of whoever goes down it.
-A cut bank may say how high it stands.
+A cut bank may say how high it stands. The thoroughfare goes the same way from Talon Bend up
+to Keg Lake (frontier.py NARROWS), beginning in the lake itself.
 
     python3 tools/penobay/banks.py      says how much is open and how much is shut, and
                                         writes the same down for game/tests/banks.gd
@@ -36,7 +38,13 @@ LEFT = [(80,170,"wood"),(176,264,"gravel"),(270,322,"wood"),(450,610,"cut"),(622
         (3700,3935,"cut",2.6),(3960,4045,"gravel"),(4200,4320,"wood")]
 SPAN = (60,4800)           # from the lake to where the river lets go
 SHUT = ("cut","wood")
-BOX = (4150,2100,5422,5796)  # west, south, east, north of all that, in whole PIXELs
+BOX = (4150,2100,5422,5796)  # west, south, east, north of all that
+# From Talon Bend: the banks begin at 49 m and end at 247 m, and both mouths stay open.
+KEG_RIGHT = [(61,111,"wood"),(121,161,"gravel"),(171,224,"wood")]
+KEG_LEFT = [(94,174,"cut",2.8),(184,239,"gravel")]
+KEG_SPAN = (49,247)
+KEG_BOX = (5470,6490,5730,6760)
+STONY = (4150,2100,5822,6820)  # both of them, in whole PIXELs, for world/shingle.png
 HIGH = 2.1                 # metres a cut bank stands over the land behind the beach
 FACE = 2.7                 # metres from the water to the brink
 FADES = (9,46)             # and from where to where it goes down again inland
@@ -49,125 +57,175 @@ BARE = [("deep/pole_a",1.6),("deep/pole_b",1.6),("deep/pole_c",1),("deep/pole_d"
 SPREAD = 5.2               # metres between two crowns
 STONES = [("rocks/shore_rocks_a",2),("rocks/scree_a",2.4),("rocks/shale_flat",2.2),("wood/log_fallen",.35),("wood/branches",.5)]
 PIXEL = 8                  # metres to one of world/shingle.png
-_kept = {}
-
-
 def ease(a,b,v):
     t = np.clip((v-a)/(b-a),0,1)
     return t*t*(3-2*t)
 
 
-def middle():
-    """Points down the river every two metres, each with how far down it is."""
-    if "middle" not in _kept:
-        from scipy.interpolate import CubicSpline
-        if __package__:
-            from .landscape import AROO,JONN
-        else:
-            from landscape import AROO,JONN
-        def smooth(points):
-            pts = np.asarray(points,float)
-            t = np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts[:,:2],axis=0),axis=1))]
-            return CubicSpline(t,pts)(np.arange(0,t[-1],2.))[:,:2]
-        down = smooth(AROO)
-        meet = np.argmin(np.hypot(*(down-JONN[-1][:2]).T))
-        ends = np.argmax(down[:,1]<1885)
-        fine = np.r_[smooth(JONN),down[meet:ends+1]]
-        _kept["middle"] = fine,np.r_[0,np.cumsum(np.linalg.norm(np.diff(fine,axis=0),axis=1))]
-    return _kept["middle"]
+class Water:
+    """One water with banks: its middle, its stretches, and how far from the middle they reach."""
+    def __init__(self,name,line,right,left,span,box,wide):
+        self.name,self.line,self.right,self.left,self.span,self.box,self.wide = name,line,right,left,span,box,wide
+        self.kept = {}
 
+    def middle(self):
+        """Points down it every two metres, each with how far down it is."""
+        if "middle" not in self.kept:
+            fine = self.line()
+            self.kept["middle"] = fine,np.r_[0,np.cumsum(np.linalg.norm(np.diff(fine,axis=0),axis=1))]
+        return self.kept["middle"]
 
-def where(x,n):
-    """Metres down the river, and whether that is the right bank."""
-    from scipy.spatial import cKDTree
-    line,along = middle()
-    _,k = cKDTree(line).query(np.stack([np.ravel(x),np.ravel(n)],1))
-    k = np.clip(k,1,len(line)-2)
-    way = line[k+1]-line[k-1]
-    off = np.stack([np.ravel(x),np.ravel(n)],1)-line[k]
-    right = way[:,0]*off[:,1]-way[:,1]*off[:,0]<0
-    return along[k].reshape(np.shape(x)),right.reshape(np.shape(x))
+    def where(self,x,n):
+        """Metres down it, whether that is the right bank, and how far from the middle."""
+        from scipy.spatial import cKDTree
+        line,along = self.middle()
+        far,k = cKDTree(line).query(np.stack([np.ravel(x),np.ravel(n)],1))
+        k = np.clip(k,1,len(line)-2)
+        way = line[k+1]-line[k-1]
+        off = np.stack([np.ravel(x),np.ravel(n)],1)-line[k]
+        right = way[:,0]*off[:,1]-way[:,1]*off[:,0]<0
+        return along[k].reshape(np.shape(x)),right.reshape(np.shape(x)),far.reshape(np.shape(x))
 
+    def share(self,s,right,kind,soft=0.,tall=False):
+        """How much each place belongs to such a stretch: 0 outside, 1 within, easing over soft metres."""
+        out = np.zeros(np.shape(s))
+        for side,stretches in ((True,self.right),(False,self.left)):
+            for a,b,k,*high in stretches:
+                if k==kind:
+                    w = (high[0]/HIGH if high and tall else 1)*(ease(a,a+soft,s)*(1-ease(b-soft,b,s)) if soft else ((s>=a)&(s<b)).astype(float))
+                    out = np.maximum(out,np.where(right==side,w,0))
+        return out
 
-def share(s,right,kind,soft=0.,tall=False):
-    """How much each place belongs to such a stretch: 0 outside, 1 within, easing over soft metres."""
-    out = np.zeros(np.shape(s))
-    for side,stretches in ((True,RIGHT),(False,LEFT)):
-        for a,b,k,*high in stretches:
-            if k==kind:
-                w = (high[0]/HIGH if high and tall else 1)*(ease(a,a+soft,s)*(1-ease(b-soft,b,s)) if soft else ((s>=a)&(s<b)).astype(float))
-                out = np.maximum(out,np.where(right==side,w,0))
-    return out
+    def stands(self,x,n,kind,soft):
+        """The same for places, and nothing round the corner on a lake's own shore."""
+        s,right,far = self.where(x,n)
+        return self.share(s,right,kind,soft)*(far<self.wide[0])
 
-
-def shape(wet):
-    """All of it at once, a metre to a cell: distance from the water, and each kind's share."""
-    if "shape" not in _kept:
+    def sculpt(self,ground,detail,wet,kinds):
+        """The ground: brinks, faces, turf and gravel. detail is landscape.py's, 255 for four metres."""
+        from PIL import Image
         from scipy.ndimage import distance_transform_edt
-        x0,n0,x1,n1 = BOX
+        grass,sand,water,cliff = kinds
+        x0,n0,x1,n1 = self.box
         room = 60
         near = np.asarray(wet.crop((x0-room,n0-room,x1+room,n1+room)))>0
         off = distance_transform_edt(~near)[room:-room,room:-room]
         n,x = np.mgrid[n0:n1,x0:x1]+.5
-        s,right = where(x,n)
-        # Only this river's banks, and no pool behind them.
-        line,_ = middle()
-        from scipy.spatial import cKDTree
-        far,_ = cKDTree(line).query(np.stack([x.ravel(),n.ravel()],1))
-        mine = far.reshape(x.shape)<np.where(s<900,150,172)
-        _kept["shape"] = off,s,right,mine,x,n
-    return _kept["shape"]
+        s,right,far = self.where(x,n)
+        mine = far<self.wide[1](s)      # only this water's banks, and no pool behind them
+        share = self.share
+        # Bitten rather than drawn.
+        ragged = np.sin(x/5.3+1.7*np.sin(n/7.1))+np.sin(n/4.1+2.1*np.sin(x/9.7))+.7*np.sin(x/1.9+n/2.3)
+        cut = share(s,right,"cut",16.)*mine
+        brink = FACE+.34*ragged
+        # The wall begins a metre out, or its foot would lift the water's edge.
+        lift = share(s,right,"cut",16.,True)*mine*(HIGH+.16*ragged)*ease(0,1.,(off-1.1)/(brink-1.1))*(1-ease(FADES[0]+2*ragged,FADES[1],off))
+        box = (slice(n0,n1),slice(x0,x1))
+        detail[box] = np.maximum(detail[box],np.round(np.clip(lift,0,4)*255/4).astype(np.uint8))
+        now = np.asarray(ground.crop((x0,n0,x1,n1))).copy()
+        dry = (now!=water)&(off>0)&mine
+        wood = share(s,right,"wood",6.)*mine
+        now[dry&(now==sand)&((cut>.35)|(wood>.5))&(off<14)] = grass
+        now[dry&(cut*HIGH>.75)&(off<brink)] = cliff
+        gravel = share(s,right,"gravel",10.)*mine
+        now[dry&(now==grass)&(gravel>.3)&(off<GRAVEL*gravel+.8*ragged)] = sand
+        ground.paste(Image.fromarray(now),(x0,n0))
+
+    def figures(self):
+        a,b = self.span
+        shut = []
+        for rows,name in ((self.right,"right"),(self.left,"left")):
+            m = np.zeros(b-a,bool)
+            for f,t,k,*_ in rows:
+                if k in SHUT:
+                    m[max(f-a,0):t-a] = True
+            shut.append(m)
+            print(f"{self.name}, {name}: {m.sum()} m shut of {b-a}, landings "+", ".join(f"{r[0]} to {r[1]}" for r in rows if r[2]=="gravel"))
+        runs,here = [],0
+        for v in np.r_[shut[0]&shut[1],False]:
+            if v: here += 1
+            elif here: runs.append(here); here = 0
+        km = min(1000,b-a)
+        most = np.convolve(shut[0]+shut[1].astype(float),np.ones(km)/(2*km),"valid").max()
+        print(f"open {100-50*(shut[0].mean()+shut[1].mean()):.0f} in 100, in the closest {km} m {100-100*most:.0f}, both shut at most {max(runs,default=0)} m in one go")
+
+    def written(self):
+        """What game/tests/banks.gd goes by: a place every five metres, and the stretches."""
+        line,along = self.middle()
+        points = []
+        for s in range(self.span[0],min(self.span[1],int(along[-1])-4),5):
+            k = int(np.clip(np.searchsorted(along,s),2,len(line)-3))
+            way = line[k+2]-line[k-2]
+            way = way/np.hypot(*way)
+            points.append([s,*(round(float(v),3) for v in (*line[k],*way))])
+        return {"name":self.name,"plan":[self.right,self.left],"points":points}
+
+
+def smooth(points):
+    from scipy.interpolate import CubicSpline
+    pts = np.asarray(points,float)
+    t = np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts[:,:2],axis=0),axis=1))]
+    return CubicSpline(t,pts)(np.arange(0,t[-1],2.))[:,:2]
+
+
+def the_river():
+    if __package__:
+        from .landscape import AROO,JONN
+    else:
+        from landscape import AROO,JONN
+    down = smooth(AROO)
+    meet = np.argmin(np.hypot(*(down-JONN[-1][:2]).T))
+    ends = np.argmax(down[:,1]<1885)
+    return np.r_[smooth(JONN),down[meet:ends+1]]
+
+
+def the_thoroughfare():
+    if __package__:
+        from .frontier import NARROWS
+    else:
+        from frontier import NARROWS
+    return smooth(NARROWS[0][::-1])
+
+
+WATERS = [Water("river",the_river,RIGHT,LEFT,SPAN,BOX,(np.inf,lambda s: np.where(s<900,150,172))),
+          Water("thoroughfare",the_thoroughfare,KEG_RIGHT,KEG_LEFT,KEG_SPAN,KEG_BOX,(46.,lambda s: 78.))]
 
 
 def sculpt(ground,detail,wet,kinds):
-    """The ground: brinks, faces, turf and gravel. detail is landscape.py's, 255 for four metres."""
-    from PIL import Image
-    grass,sand,water,cliff = kinds
-    x0,n0,x1,n1 = BOX
-    off,s,right,mine,x,n = shape(wet)
-    # Bitten rather than drawn.
-    ragged = np.sin(x/5.3+1.7*np.sin(n/7.1))+np.sin(n/4.1+2.1*np.sin(x/9.7))+.7*np.sin(x/1.9+n/2.3)
-    cut = share(s,right,"cut",16.)*mine
-    brink = FACE+.34*ragged
-    # The wall begins a metre out, or its foot would lift the water's edge.
-    lift = share(s,right,"cut",16.,True)*mine*(HIGH+.16*ragged)*ease(0,1.,(off-1.1)/(brink-1.1))*(1-ease(FADES[0]+2*ragged,FADES[1],off))
-    box = (slice(n0,n1),slice(x0,x1))
-    detail[box] = np.maximum(detail[box],np.round(np.clip(lift,0,4)*255/4).astype(np.uint8))
-    now = np.asarray(ground.crop((x0,n0,x1,n1))).copy()
-    dry = (now!=water)&(off>0)&mine
-    wood = share(s,right,"wood",6.)*mine
-    now[dry&(now==sand)&((cut>.35)|(wood>.5))&(off<14)] = grass
-    now[dry&(cut*HIGH>.75)&(off<brink)] = cliff
-    gravel = share(s,right,"gravel",10.)*mine
-    now[dry&(now==grass)&(gravel>.3)&(off<GRAVEL*gravel+.8*ragged)] = sand
-    ground.paste(Image.fromarray(now),(x0,n0))
+    for w in WATERS:
+        w.sculpt(ground,detail,wet,kinds)
 
 
 def touches(ox,oy,size):
-    x0,n0,x1,n1 = BOX
-    return ox<x1 and ox+size>x0 and oy<n1 and oy+size>n0
+    return any(ox<x1 and ox+size>x0 and oy<n1 and oy+size>n0 for x0,n0,x1,n1 in (w.box for w in WATERS))
+
+
+def stands(x,n,kind,soft):
+    return np.maximum.reduce([w.stands(x,n,kind,soft) for w in WATERS])
 
 
 def stony():
     """Where sand is shingle: world/shingle.png, north at the top. The ground shader reads it."""
     from PIL import Image
-    x0,n0,x1,n1 = BOX
+    x0,n0,x1,n1 = STONY
     n,x = np.mgrid[n0+PIXEL/2:n1:PIXEL,x0+PIXEL/2:x1:PIXEL]
-    s,right = where(x,n)
-    return Image.fromarray(np.uint8(np.round(255*share(s,right,"gravel",10.)))[::-1])
+    out = np.zeros(x.shape)
+    for w in WATERS:
+        a,b,c,d = w.box
+        out = np.maximum(out,w.stands(x,n,"gravel",10.)*((x>a)&(x<c)&(n>b)&(n<d)))
+    return Image.fromarray(np.uint8(np.round(255*out))[::-1])
 
 
 def thicket(x,n,wet):
     """How likely a trunk is, of those tried so closely: where the woods come down to the water."""
-    s,right = where(x,n)
-    stand = share(s,right,"wood",5.)
-    return np.where((wet>THICK[0])&(wet<THICK[1]),.97*stand,0)
+    return np.where((wet>THICK[0])&(wet<THICK[1]),.97*stands(x,n,"wood",5.),0)
 
 
 def crown(x,n,wet):
     """Whether a crown may stand here at all, or would hide the thicket from the camera."""
-    line,along = middle()
-    s,_ = where(np.array([x]),np.array([n]))
+    w = min(WATERS,key=lambda w: w.where(np.array([x]),np.array([n]))[2][0])
+    line,along = w.middle()
+    s = w.where(np.array([x]),np.array([n]))[0]
     mid = line[np.argmin(abs(along-s[0]))]
     toward = (mid[0]-x)*.5-(mid[1]-n)*.866      # the water lies towards the camera
     return wet>5.5 if toward>0 else wet<7.
@@ -175,41 +233,10 @@ def crown(x,n,wet):
 
 def landing(x,n,wet):
     """And a stone or a stick of driftwood."""
-    s,right = where(x,n)
-    return np.where((wet>1.5)&(wet<GRAVEL-1),.17*share(s,right,"gravel",8.),0)
-
-
-def figures():
-    a,b = SPAN
-    shut = []
-    for rows,name in ((RIGHT,"right"),(LEFT,"left")):
-        m = np.zeros(b-a,bool)
-        for f,t,k,*_ in rows:
-            if k in SHUT:
-                m[max(f-a,0):t-a] = True
-        shut.append(m)
-        print(f"{name}: {m.sum()} m shut of {b-a}, landings "+", ".join(f"{r[0]} to {r[1]}" for r in rows if r[2]=="gravel"))
-    both = shut[0]&shut[1]
-    runs,here = [],0
-    for v in np.r_[both,False]:
-        if v: here += 1
-        elif here: runs.append(here); here = 0
-    any_km = np.convolve(shut[0]+shut[1].astype(float),np.ones(1000)/2000,"valid")
-    print(f"open {100-50*(shut[0].mean()+shut[1].mean()):.0f} in 100, in the closest kilometre {100-100*any_km.max():.0f}, both shut at most {max(runs,default=0)} m in one go")
-
-
-def written():
-    """What game/tests/banks.gd goes by: a place every five metres, and the stretches."""
-    line,along = middle()
-    points = []
-    for s in range(SPAN[0],int(along[-1])-4,5):
-        k = int(np.clip(np.searchsorted(along,s),2,len(line)-3))
-        way = line[k+2]-line[k-2]
-        way = way/np.hypot(*way)
-        points.append([s,*(round(float(v),3) for v in (*line[k],*way))])
-    return {"plan":[RIGHT,LEFT],"points":points}
+    return np.where((wet>1.5)&(wet<GRAVEL-1),.17*stands(x,n,"gravel",8.),0)
 
 
 if __name__=="__main__":
-    figures()
-    (Path(__file__).resolve().parents[2]/"game/tests/banks.json").write_text(json.dumps(written(),separators=(",",":")))
+    for w in WATERS:
+        w.figures()
+    (Path(__file__).resolve().parents[2]/"game/tests/banks.json").write_text(json.dumps([w.written() for w in WATERS],separators=(",",":")))

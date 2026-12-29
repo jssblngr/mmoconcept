@@ -1808,4 +1808,15 @@ They are gone from today's files. The Git history still has them.
 - **Only landings are shingle.** An open bank keeps its sand, and one can land there as well.
 - **The woods are mostly bare trunks,** so that nobody is lost from sight in them.
 
-**Not decided:** the thoroughfares between the lakes. They come next, as a step of their own.
+**The thoroughfares between the lakes** came next: [the way to Keg Lake](#29-december--the-way-to-keg-lake).
+
+## 29 December · The way to Keg Lake
+
+*Version 0.99.0.*
+
+**Creator direction.** "Yes, build the channel", to a sketch, with the canoe turned round gently on Keg Lake.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Mist, and not a wall.** It thickens over the last 80 metres, and the canoe comes round before anybody is in the thick of it. It says so once, and again only after 40 seconds.
+- **It belongs to the canoe.** Whoever stands on the shore without one doesn't see it.
+- **Only this one channel.** The three further north have no land yet.

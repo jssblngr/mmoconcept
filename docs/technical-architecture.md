@@ -1068,6 +1068,8 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ## The banks of a river
 
+**The way to Keg Lake, 0.99,** goes by the same rules: `banks.py` WATERS holds each water with its middle, its stretches and how far its banks reach. Another channel is one more line there.
+
 **The whole river, 0.98,** from Talon Bend to where it lets go above Tamarak: 4.7 km. [banks.py](../tools/penobay/banks.py) names each bank by metres down the middle: `cut`, `wood` or `gravel`. What isn't named stays as it was. [landscape.py](../tools/penobay/landscape.py) asks it for the ground and [wilds.py](../tools/penobay/wilds.py) for the trees, so a full build keeps it.
 
 - **Cut bank,** on the outside of a bend: a rock face nobody can walk on, 2.1 m high or as high as its stretch says, and turf behind it that falls away over 40 m.
@@ -1078,6 +1080,8 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 ![A high bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)
 
 **Rock on a low bank is blended.** `cliff_face` paints along the nearest eighth of a turn, and as a wall or as a ledge. Three metres of bank go through several of those within one triangle, which drew its edges like folded paper. `low_face` in the ground shader runs them into each other below 3.5 m and lets go by 5 m. High cliffs, crags and caves are painted as before.
+
+**Where Keg Lake isn't built,** [glide.gd](../game/canoe/glide.gd) `UNBUILT` says so, and counts as water that is none for a canoe, as the white water above Tamarak does: the canoe is turned back over the last metres. `tests/canoe.gd` compares it with the map. [mist.gd](../game/canoe/mist.gd) lays three level sheets over it, there only while a canoe is within 230 m. In the thick of it a picture takes about a tenth longer on the software renderer. If more of the lake is built, change `UNBUILT` and nothing else.
 
 **The water runs level into rock.** A river's surface takes its height from the ground's posts, which drew it up any rock face beside it. [ground.gd](../game/world/ground.gd) `level_at_rock` gives posts of rock that stand 0.6 m over a neighbouring post of water the water's height, in the surface's mesh only. The rock hides the rest. That goes for every shore.
 

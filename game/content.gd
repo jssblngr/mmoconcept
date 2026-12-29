@@ -654,7 +654,7 @@ static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictio
 	return out
 
 # 0.48: the places F9 lists in solo play (landmarks.gd).
-const WAITING := ["canoe","river"]   # what a stop may have waiting there (coast.gd go_see)
+const WAITING := ["canoe","river","narrows"]   # what a stop may have waiting there (coast.gd go_see)
 static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","groups"],"the file")
 	var places := section(names,"places")
@@ -667,7 +667,7 @@ static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 		var stops := []
 		for stop in d.stops:
 			if not (stop is Array and stop.size() in [3,4] and (stop.size()==3 or stop[3] in WAITING) and stop[0] is String and stop[1] is float and stop[2] is float):
-				c.say('group "%s": each stop is ["what the list says", metres east, metres north], and perhaps "canoe" or "river".' % d.title)
+				c.say('group "%s": each stop is ["what the list says", metres east, metres north], and perhaps "canoe", "river" or "narrows".' % d.title)
 				continue
 			var label: String = c.fill(stop[0],places,'landmark "%s"' % stop[0])
 			stops.append([label.left(1).to_upper()+label.substr(1),Vector2(stop[1],stop[2]),stop[3] if stop.size()==4 else ""])

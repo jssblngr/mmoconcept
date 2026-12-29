@@ -4,6 +4,14 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.99 · The way to Keg Lake · 29 December 2026
+
+![Both banks of the way to Keg Lake, and mist on the lake by day and by night](art/canoe/keg.jpg)
+
+- **The water between Talon Bend and Keg Lake has banks of its own now:** a high one, close trees, and a grey landing on either side.
+- **Mist lies out on Keg Lake.** A canoe comes round before it is lost in it.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.98 · The banks of the river · 29 December 2026
 
 ![A high bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)

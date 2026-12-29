@@ -406,7 +406,7 @@ static func water_map() -> Texture2D:
 
 # What grows where: red broadleaf litter, green spruce needles, blue marsh,
 # alpha heath, 8 m a pixel. A world without the picture is open meadow.
-const STONY := Vector2(4150,5796)
+const STONY := Vector2(4150,6820)
 const BIOME := "res://world/biome.png"
 static func biome_map() -> Texture2D:
 	if ResourceLoader.exists(BIOME):
@@ -477,7 +477,7 @@ static func material_base() -> ShaderMaterial:
 		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
 		_material.set_shader_parameter("shingle",load("res://art/textures/shingle/color.jpg"))
 		_material.set_shader_parameter("biome",biome_map())
-		# Where the rivers' landings are, 8 m to a pixel from BOX's north-west (tools/penobay/banks.py).
+		# Where the rivers' landings are, 8 m to a pixel from STONY's north-west (tools/penobay/banks.py).
 		var stony: Texture2D = load("res://world/shingle.png")
 		_material.set_shader_parameter("stony",stony)
 		_material.set_shader_parameter("stony_box",Vector4(STONY.x,STONY.y,stony.get_width()*8,stony.get_height()*8))

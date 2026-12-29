@@ -1164,7 +1164,7 @@ func go_see(title: String,at: Vector2,what:=""):
 		return
 	arrive(at)
 	fight.log_event("Landmark · "+title)
-	if what in ["canoe","river"]:
+	if what in ["canoe","river","narrows"]:
 		bring_canoe(what)
 
 # Development, solo only: a canoe on the shore, to try out (canoe/trip.gd). Loaded here,
