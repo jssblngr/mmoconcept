@@ -102,12 +102,13 @@ static var HABITS := {
 	# From the loggers' tales (tall_tales.gd)
 	"hillwalker":["watch_radius","warn_radius","aggro_radius","warn_for","charge_speed","charge_reach","daze","tempts","totters","lies_for","opens","wise_for","round","give_up_distance","leash","patrol_speed"]+BITES,
 	"torchmoth":["watch_radius","settles","drinks","leash","patrol_speed"],
+	"bailiff":["warn_radius","aside","warn_for","charge_speed","charge_reach","daze","sheds","within","picks_for","opens","again","give_up_distance","leash","patrol_speed"]+BITES,
 	"ashamed":["watch_radius","minds","bears","waits","settles","patrol_speed"],
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
 	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted",
-	"slantback","candle_moth","sorry"]
+	"slantback","candle_moth","sorry","bailiff"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
@@ -1801,10 +1802,20 @@ static func build_named(c: Checker,source: Dictionary,residents,items,creatures)
 			continue
 		if creatures is Dictionary and id not in forms:
 			c.say('%s: there is no creature or variant with that id in creatures.json.%s' % [where,c.guess(id,forms)])
-		c.only(named[id],["leaves","found"],where)
+		c.only(named[id],["leaves","found","road","waits"],where)
 		var one := {"leaves":c.text(named[id],"leaves",where),"found":c.text(named[id],"found",where)}
+		# The way it walks, for one that has a way of its own (tall_tales.gd).
+		if named[id].has("road"):
+			one["road"] = PackedVector2Array()
+			one["waits"] = c.number(named[id],"waits",where,0.0)
+			var points = named[id].road
+			if points is Array and points.size()>=2 and points.all(func(p): return p is Array and p.size()==2 and p.all(func(q): return q is float or q is int)):
+				for p in points:
+					one.road.append(Vector2(p[0],p[1]))
+			else:
+				c.say('%s: road should be two or more points, each as [east, north].' % where)
 		parts.append(one.leaves)
-		if items is Dictionary and (not catalogue.has(one.leaves) or catalogue[one.leaves].get("slot")!="" or not catalogue[one.leaves].get("rare",false)):
+		if items is Dictionary and (not catalogue.has(one.leaves) or catalogue[one.leaves].get("slot")!="" and not catalogue[one.leaves].has("cut") or not catalogue[one.leaves].get("rare",false)):
 			c.say('%s: "%s" should be a rare item in items.json that isn’t worn.%s' % [where,one.leaves,c.guess(one.leaves,catalogue.keys())])
 		out.creatures[id] = one
 	var pieces: Dictionary = c.group(source,"pieces","the file")

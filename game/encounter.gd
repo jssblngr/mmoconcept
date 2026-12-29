@@ -104,6 +104,8 @@ class Roster:
 	# On a server that has it, the native part (server/melee.gd). It knows where every
 	# creature is because each of them says so, whoever moves it.
 	var melee: RefCounted
+	# Those that go on with their day where nobody is (tall_tales.gd), by place.
+	var walkers := PackedInt32Array()
 
 class Creature:
 	var home: Vector2
@@ -478,6 +480,8 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			if kind.habit=="skittish":
 				creature.clock = den.at.x*2.7+i
 			roster.places[creature.id] = creature.place
+			if kind.habit=="bailiff":
+				roster.walkers.append(creature.place)
 			pack.append(actors.size())
 			actors.append(creature)
 			creature.shared_mind = actors[pack[0]].id
@@ -687,6 +691,8 @@ func list_up():
 func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
 	roster.eyes = points
+	if roster.walkers:
+		Tales.abroad(self)
 	for i in roster.stirred:
 		if actors[i].bedded:
 			get_up(actors[i])

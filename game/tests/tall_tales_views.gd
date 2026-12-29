@@ -9,7 +9,6 @@ const Motion = preload("res://motion.gd")
 const Pose = preload("res://pose.gd")
 const Tales = preload("res://tall_tales.gd")
 const DT := 1.0/60
-const HILL := Vector2(6928,3840)
 var scene
 var out := "user://"
 
@@ -94,17 +93,22 @@ func shoot(label: String):
 	root.get_texture().get_image().save_png(out.path_join(label+".png"))
 
 func slantback():
-	stage(HILL+Vector2(24,0),14.0,false)
-	var s = put("slantback",HILL,HILL+Vector2(15,-5))
-	await live(2.0)
+	# The side of a hill on the North Moor, and the top of it as it sees it.
+	var side := Vector2(2004,6708)
+	var top := side+Vector2(.6,.8)*16
+	stage(side+Vector2(-2.6,-3.4),14.0,false,11.0)
+	var s = put("slantback",top,side+Vector2(-1.4,.9))
+	s.facing = Tales.way(scene.fight,s)
+	scene.fight.player.facing = Vector2(.6,.8)
+	await live(1.6)
 	await shoot("slantback-round")
-	stage(s.point+Vector2(3.4,-1),14.0,false,11.0)
+	s.point = side-Vector2(.6,.8)*.9+Vector2(1.0,-.75)
 	s.health = 25
-	s.dead_time = 0
 	s.felt = 26
-	await live(1.2)
+	s.mood = Tales.ROUND
+	await live(1.3)
 	await shoot("slantback-totters")
-	await live(2.0)
+	await live(2.2)
 	await shoot("slantback-down")
 
 func moth():
@@ -114,7 +118,7 @@ func moth():
 		put("candle_moth",Vector2(5714.6,3907.3)+Vector2.from_angle(i*1.3)*.6,at+Vector2.from_angle(i*1.1)*6)
 	await live(9.0)
 	await shoot("moth-asleep")
-	stage_only(at,23.5,true,11.0)
+	stage_only(at,23.5,true,8.0)
 	await live(9.0)
 	await shoot("moth-torch")
 	scene.zoom = 18.0
@@ -123,7 +127,7 @@ func moth():
 
 func sorry():
 	var at := Vector2(5720,3908)
-	stage(at,23.5,true,9.0)
+	stage(at,23.5,true,7.0)
 	var s = put("sorry",at+Vector2(-1,3.4),at+Vector2(-1,3.4))
 	scene.fight.player.facing = Vector2(.8,-.6)
 	s.facing = Vector2(.5,-.8)
@@ -138,3 +142,18 @@ func sorry():
 	s.tale.gone = true
 	await live(4.0)
 	await shoot("sorry-gone")
+
+const DOWNS := Vector2(2620,6830)
+func bailiff():
+	var at := DOWNS
+	stage(at,10.0,false,11.0)
+	preload("res://named.gd").CREATURES.bailiff.road = PackedVector2Array([at+Vector2(-30,4),at+Vector2(60,4)])
+	var s = put("bailiff",at,at+Vector2(-8,4))
+	s.facing = Vector2.RIGHT
+	s.tale.t = 22.0/s.definition.patrol_speed
+	await live(3.0)
+	await shoot("bailiff-walks")
+	s.mood = Tales.PICKS
+	s.since = 0
+	await live(1.6)
+	await shoot("bailiff-picks")

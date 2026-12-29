@@ -15,6 +15,7 @@ const Pose = preload("res://pose.gd")
 const Balance = preload("res://tests/balance.gd")
 const DT := 1.0/60
 var failures := 0
+var dens := []
 
 func check(ok,label):
 	if not ok:
@@ -28,12 +29,15 @@ func _initialize():
 	run.call_deferred()
 
 func run():
+	dens = Motion.new().map.dens
 	var only := OS.get_cmdline_user_args()
-	for part in [slantback,trick,moth,torch,sorry]:
+	for part in [slantback,trick,moth,torch,sorry,bailiff,company]:
 		if only and part.get_method() not in only:
 			continue
 		var began := Time.get_ticks_msec()
 		part.call()
+		if dens:
+			Motion.new().map.dens = dens         # one map for everybody
 		print("%-10s %6d ms  %d failures so far" % [part.get_method(),Time.get_ticks_msec()-began,failures])
 	print("Tall tales failures ",failures)
 	quit(1 if failures else 0)
@@ -429,3 +433,121 @@ func sorry():
 		if s.point.distance_to(Vector2(7,0))<3: break
 	evening(e,1.0,func(_t): return [[Vector2(7,0),Vector2.LEFT]])
 	check(s.tale.gone,"whoever peeks spoils it")
+
+# ------------------------------------------------------------ the Bailiff
+
+const Named = preload("res://named.gd")
+const Party = preload("res://tests/party.gd")
+
+func bailiff():
+	var him: Dictionary = Named.CREATURES.bailiff
+	var kept := [him.road,him.waits]
+	him.road = PackedVector2Array([Vector2(0,0),Vector2(60,0),Vector2(60,60)])
+	him.waits = 10.0
+	var m := hill(Vector2(900,0))
+	var got := alone("bailiff",m,Vector2.ZERO)
+	var e: Encounter = got[0]
+	var s = got[1]
+	e.roster.hour = 10.0
+	var go := func(seconds: float):
+		for i in roundi(seconds/DT):
+			e.roster.clock += DT
+			e.advance_creature(s,DT)
+	var takes: float = 120/s.definition.patrol_speed
+	go.call(takes*.25)
+	check(s.point.distance_to(Vector2(30,0))<1.5 and s.facing.dot(Vector2.RIGHT)>.9,"it walks up its road (%s)" % s.point)
+	go.call(takes*.75+4)
+	check(s.point.distance_to(Vector2(60,60))<1.0 and s.pose==Pose.WATCH,"and stands at the end of it (%s)" % s.point)
+	go.call(6+takes*.5)
+	check(s.point.distance_to(Vector2(60,0))<2.0,"and comes back (%s)" % s.point)
+	# Beside it, and then in its way.
+	m.point = s.point+Vector2(-6,3.2)
+	go.call(3.0)
+	check(s.mood==Tales.ROUND and not s.alert,"it minds nobody who stands aside")
+	m.point = s.point+s.facing*6
+	go.call(1.0)
+	check(s.mood==Tales.WARN and said(e,"come past"),"whoever stands in its way is told")
+	m.point = s.point+s.facing*6+s.facing.orthogonal()*3.5
+	go.call(.5)
+	check(s.mood==Tales.ROUND and not s.alert,"and may still stand aside")
+	m.point = s.point+s.facing*6
+	var ran := false
+	for i in 60*8:
+		m.point = s.point+s.facing*6 if s.mood==Tales.WARN else m.point
+		go.call(DT)
+		ran = ran or s.mood==Wild.CHARGE
+	check(ran,"or be run down")
+	# Hard blows bring the washing off, soft ones don't.
+	got = alone("bailiff",m,Vector2.ZERO)
+	e = got[0]
+	s = got[1]
+	m.point = Vector2(0,-3)
+	for i in 12:
+		s.health -= 1
+		go_on(e,s,1.5)
+	check(s.mood!=Tales.PICKS and Tales.open(s)==1.0,"a few small blows are nothing to it")
+	for i in 5:
+		s.health -= 2
+		go_on(e,s,.4)
+	check(s.mood==Tales.PICKS and s.pose==Pose.FEED and Tales.open(s)>1 and s.cooldown>0,"struck hard, it stops to pick something up")
+	go_on(e,s,5.0)
+	check(s.mood!=Tales.PICKS,"and then has it")
+	for i in 5:
+		s.health -= 2
+		go_on(e,s,.4)
+	check(s.mood!=Tales.PICKS,"not again at once")
+	him.road = kept[0]
+	him.waits = kept[1]
+	# Its day goes on where nobody is, and the night doesn't.
+	var motion := Motion.new()
+	motion.index_map()
+	var road := PackedVector2Array()
+	for d in motion.map.dens:
+		if d.name=="HoltEast":
+			road = PackedVector2Array([d.at,d.at+Vector2(400,0)])
+	him.road = road
+	him.waits = 45.0
+	motion.map.dens = [{"tile":motion.map.key_at(road[0]),"name":"Road","creature":"bailiff","count":1,"variant":"bailiff","at":road[0]}]
+	var w := World.new(motion,"user://bailiff")
+	w.habitat.populate()
+	w.clock.hour = 9.0
+	var b = w.habitat.actors[0]
+	w.join("Wren",2)
+	w.people["Wren"].fight.motion.point = motion.resume(road[0]+Vector2(0,-600))
+	for i in 60*60: w.step()
+	check(b.bedded and absf(b.point.distance_to(road[0])-60*b.definition.patrol_speed)<4,"nobody near, and it has gone on all the same (%.0f m)" % b.point.distance_to(road[0]))
+	w.people["Wren"].fight.motion.point = motion.resume(b.point+Vector2(0,-20))
+	for i in 60*5: w.step()
+	check(not b.bedded and absf(b.point.distance_to(road[0])-65*b.definition.patrol_speed)<6,"whoever comes by finds it where it should be")
+	w.clock.hour = 23.0
+	for i in 60*3: Tales.goes_on(b,23.0,1.0)
+	check(Tales.on_the_road(b,b.tale.t)[2],"by night it goes no further than the end")
+	him.road = kept[0]
+	him.waits = kept[1]
+
+func go_on(e: Encounter,s,seconds: float):
+	for i in roundi(seconds/DT):
+		e.roster.clock += DT
+		e.player.health = e.player.vitality
+		e.advance_creature(s,DT)
+
+# Beside Old Marrow, with the party the balance is measured with.
+func company():
+	var party := Party.new()
+	var him: Dictionary = Named.CREATURES.bailiff
+	var kept: PackedVector2Array = him.road
+	him.road = PackedVector2Array()
+	print("              won  seconds  raises  fell   (of 6)")
+	var got := {}
+	for row in [["three",500,2,1],["four",500,3,1],["five",500,3,2],["three",900,2,1]]:
+		var people := []
+		for i in row[2]: people.append(["Fighter",Balance.spread("Fighter","even",row[1])])
+		for i in row[3]: people.append(["Healer",Balance.spread("Healer","even",row[1])])
+		for foe in ["old_marrow","bailiff"] if row[0]=="four" else ["bailiff"]:
+			var r := party.many(people,[foe,1],6)
+			got["%s %d %s" % [row[0],row[1],foe]] = r
+			print("  %-5s of %d, %-10s %2.0f  %5.0f   %5.1f  %5.1f" % [row[0],row[1],foe,r.won*6,r.seconds,r.raises,r.fell])
+	him.road = kept
+	check(got["three 500 bailiff"].won<=.35,"three of 500 are too few")
+	check(got["four 500 bailiff"].won>=.5 and got["five 500 bailiff"].won>=.8,"four of 500 can do it, and five should")
+	check(got["three 900 bailiff"].won>=.8,"or three who have been at it for long")

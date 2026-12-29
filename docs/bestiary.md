@@ -394,12 +394,17 @@ The lagoon (tile 2_15) is empty, kept for the first shared encounter.
 
 **Spoilers.** What they tell in Cedarhearth about the [upper lakes](upper-lakes.md), and it's all true. Built in [tall_tales.gd](../game/tall_tales.gd), modelled by [tales.py](../tools/fauna/tales.py). The idea comes from the lumberjacks' own tales. The animals, names and rules are ours.
 
+![The slantback on its back, the Bailiff on his road, candle moths at a torch, and a sorry sitting behind somebody](art/upper/tall-tales.jpg)
+
+*At play zoom and nearer, on land that was there already.*
+
 | Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | **slantback** | hillwalker | 30 | 44 | 190 | 15 | venison 50% |
 | old slantback | hillwalker | 42 | 50 | 260 | 22 | venison 50% |
 | **candle moth** | torchmoth | 1 | 0 | 0 | 0 | none |
 | **sorry** | ashamed | – | 0 | 0 | 0 | none |
+| **the Bailiff** | bailiff | 130 | 58 | 430 | 25 | venison and a shed antler, always. Now and then a red undersuit |
 
 ### The slantback
 
@@ -445,3 +450,25 @@ One says "a sorry", and "two sorries". **No line in the game explains it, and no
 - **Walk off, and that's all right.** It sits a while longer, goes home, and doesn't weep again that night.
 - **It can't be struck,** by blade or arrow. It teaches nothing and leaves nothing. What there is to have is that it stops.
 - **By day** there's nothing there.
+
+### The Bailiff
+
+- **What one sees.** The front of a bear, the back of a moose, and moose antlers hung with other people's washing. There is one.
+- **He walks one road, up and back, all day,** at 1.7 metres a second, and stands 45 seconds at each end. He does it whether anybody is there or not. By night he stays at the end he has come to. The road is a list of points in [named.json](../game/data/named.json).
+- **He leaves alone whoever stands aside.** Whoever is less than 9 metres ahead and 2.6 to the side is in his way. He stops and lowers his head. After three and a half seconds he comes through.
+- **Struck, he fights as Old Marrow does.** He charges in a straight line, and is dazed when he misses.
+- **When he loses 7 hits within 6 seconds, the undersuit falls off,** and he stops to pick it up. That takes 4 seconds. He bites nobody, nothing glances off him, and each blow does 1.25 times as much. It can't happen again for 14 seconds after that. So it pays to strike together.
+- **The red undersuit** comes as Old Marrow's claw does: one time in twenty at first, and likelier each time he leaves nothing. It's a shirt to be seen in and does nothing else. He is back after 40 minutes.
+- **No tracks yet.** The game has nothing that leaves prints on bare ground.
+
+*Measured on the server with the [balance suite](../game/tests/balance.gd)'s bots, six fights each.*
+
+| Company | Won | Seconds | Falls |
+| --- | ---: | ---: | ---: |
+| two Fighters and a Healer, 500 ranks | 0 of 6 | 51 | 3.7 |
+| three and one, 500 | 5 of 6 | 98 | 1.8 |
+| three and two, 500 | 6 of 6 | 45 | 1.0 |
+| two and one, 900 | 6 of 6 | 53 | 0.5 |
+| *Old Marrow,* three and one, 500 | 0 of 6 | 66 | 4.0 |
+
+Without the washing, three and one of 500 lost all eight fights. So he is easier than Old Marrow for those who strike together, and about as hard for those who don't.

@@ -10,10 +10,11 @@ extends RefCounted
 
 const Pose = preload("res://pose.gd")
 const Wild = preload("res://wild.gd")
-const HABITS := ["hillwalker","torchmoth","ashamed"]
+const HABITS := ["hillwalker","torchmoth","ashamed","bailiff"]
 # Creature.mood. ROUND is what lie_down leaves everybody in.
 enum {ROUND,LOOK=80,WARN,WIND,CHARGE,STAND,HURRY,TOTTER,DOWN,
-	COMES,SITS,LEAVES}
+	COMES,SITS,LEAVES,
+	PICKS}
 
 static func is_one(s) -> bool:
 	return s.definition.habit in HABITS
@@ -23,6 +24,8 @@ static func heeds(s,p: Vector2,pace: float) -> bool:
 	var d: float = p.distance_to(s.point)
 	if k.habit=="torchmoth":
 		return s.sight!=null and flame(s,s.sight)!=Vector2.INF and flame(s,s.sight).distance_to(p)<.1
+	if k.habit=="bailiff":
+		return in_the_way(s,p) if s.mood==ROUND and s.health>=s.felt else d<k.give_up_distance
 	if k.habit=="hillwalker" and s.mood==ROUND and s.health>=s.felt:
 		# Whoever is in front of it before whoever is nearer behind.
 		var a: float = s.facing.angle_to(s.point.direction_to(p))
@@ -44,7 +47,7 @@ static func out_of_reach(s) -> bool:
 # How much more a blow or an arrow does to it just now than to anything else, 1 being the
 # usual. Whatever lies open is hit by any hand (encounter.gd miss_chance).
 static func open(s) -> float:
-	return s.definition.get("opens",1.0) if s.mood==DOWN and is_one(s) else 1.0
+	return s.definition.get("opens",1.0) if s.mood in [DOWN,PICKS] and is_one(s) else 1.0
 
 static func provoke(e,s):
 	match s.definition.habit:
@@ -52,6 +55,9 @@ static func provoke(e,s):
 			if s.mood in [ROUND,LOOK]:
 				s.alert = true
 				choose(e,s)
+		"bailiff":
+			if s.mood in [ROUND,WARN]:
+				rouse(e,s)
 
 static func advance(e,s,dt: float):
 	s.since += dt
@@ -59,6 +65,7 @@ static func advance(e,s,dt: float):
 		"hillwalker": hillwalker(e,s,dt)
 		"torchmoth": torchmoth(e,s,dt)
 		"ashamed": ashamed(e,s,dt)
+		"bailiff": bailiff(e,s,dt)
 
 static func distance(e,s) -> float:
 	return s.point.distance_to(e.motion.point) if e.motion.storey==0 and e.player.health>0 else INF
@@ -209,9 +216,9 @@ static func hillwalker(e,s,dt: float):
 		DOWN:
 			s.pose = Pose.REST
 			s.alert = false
+			s.facing = way(e,s)      # rolled over along the hill, not down it
 			if s.since>k.lies_for:
 				s.tale.wise = s.clock+k.wise_for
-				s.facing = way(e,s)
 				if keeps(s,there) and d<INF:
 					choose(e,s)
 				else:
@@ -449,3 +456,139 @@ static func ashamed(e,s,dt: float):
 			s.pose = Pose.WATCH if looked>0 else Pose.FEED if t.quiet else Pose.CALL
 			if t.trust>k.waits:
 				Wild.turn_to(s,COMES)
+
+# ------------------------------------------------------------ the Bailiff
+
+# One road, up and back, all day, whether anybody is there or not. s.tale.t is how far on
+# it is, in seconds of walking and standing, and where that is follows from the road alone.
+static func road(s) -> PackedVector2Array:
+	return preload("res://named.gd").CREATURES.get(s.definition.id,{}).get("road",PackedVector2Array())
+
+static func waits(s) -> float:
+	return preload("res://named.gd").CREATURES.get(s.definition.id,{}).get("waits",0.0)
+
+# So far on: [where, which way, whether it stands at an end].
+static func on_the_road(s,t: float) -> Array:
+	var way_ := road(s)
+	if way_.size()<2:
+		return [s.den,s.facing,true]
+	var long := 0.0
+	for i in way_.size()-1:
+		long += way_[i].distance_to(way_[i+1])
+	var takes: float = long/s.definition.patrol_speed
+	var rest := waits(s)
+	var at := fposmod(t,2*(takes+rest))
+	var back := at>=takes+rest
+	if back:
+		at -= takes+rest
+	var stands := at>=takes
+	var left: float = minf(at,takes)*s.definition.patrol_speed
+	if back:
+		left = long-left
+	for i in way_.size()-1:
+		var leg: float = way_[i].distance_to(way_[i+1])
+		if left<=leg or i==way_.size()-2:
+			var dir := way_[i].direction_to(way_[i+1])
+			return [way_[i]+dir*minf(left,leg),-dir if back else dir,stands]
+		left -= leg
+	return [way_[0],Vector2.UP,true]
+
+# Its day goes on by so much. When it is dark it stays at the end it has come to.
+static func goes_on(s,hour: float,dt: float):
+	var t: float = s.tale.get("t",0.0)
+	if not (Wild.by_night(hour) and on_the_road(s,t)[2]):
+		t += dt
+	s.tale.t = t
+
+# Where nobody is, it is moved along once a second (encounter.gd waken).
+static func abroad(e):
+	var now: float = e.roster.clock
+	for i in e.roster.walkers:
+		var s = e.actors[i]
+		var since: float = now-s.tale.get("abroad",now)
+		if since>=0 and since<1.0 and s.tale.has("abroad"):
+			continue
+		s.tale.abroad = now
+		if s.bedded and s.health>0 and since>0:
+			goes_on(s,e.roster.hour,since)
+			s.point = on_the_road(s,s.tale.t)[0]
+
+static func in_the_way(s,p: Vector2) -> bool:
+	var there: Vector2 = p-s.point
+	var on: float = there.dot(s.facing)
+	return on>0 and on<s.definition.warn_radius and absf(there.cross(s.facing))<s.definition.aside
+
+static func rouse(e,s):
+	s.home = s.point
+	s.alert = true
+	s.cooldown = s.definition.wake_delay
+	Wild.turn_to(s,Wild.WIND)
+	e.log_event("The %s puts its head down." % s.definition.name)
+
+static func bailiff(e,s,dt: float):
+	var k: Dictionary = s.definition
+	var d := distance(e,s)
+	var there: Vector2 = e.motion.point
+	var lost: int = maxi(0,s.felt-s.health)
+	s.felt = s.health
+	var t: Dictionary = s.tale
+	if lost>0:
+		t.blows = t.get("blows",[]).filter(func(b): return s.clock-b[0]<k.within)
+		t.blows.append([s.clock,lost])
+		if s.mood!=PICKS and t.get("again",0.0)<=s.clock and t.blows.reduce(func(sum,b): return sum+b[1],0)>=k.sheds:
+			# Struck so hard that something comes off. It can't leave that lying there.
+			t.again = s.clock+k.picks_for+k.again
+			t.blows = []
+			s.alert = true
+			Wild.turn_to(s,PICKS)
+			e.log_event("Somebody’s washing comes off its antlers. The %s stops to pick it up." % k.name)
+	match s.mood:
+		PICKS:
+			s.pose = Pose.FEED
+			s.alert = true
+			s.cooldown = maxf(s.cooldown,.3)
+			if s.since>k.picks_for:
+				if keeps(s,there) and d<INF:
+					Wild.turn_to(s,Wild.WIND)
+				else:
+					calm_down(s)
+		Wild.WIND,Wild.CHARGE,Wild.DAZED:
+			Wild.charging(e,s,dt)
+			if s.mood==Wild.WARN:
+				Wild.turn_to(s,WARN)
+		WARN:
+			s.pose = Pose.WARN
+			s.alert = true
+			s.cooldown = maxf(s.cooldown,.2)
+			if lost>0:
+				rouse(e,s)
+			elif not in_the_way(s,there) or d==INF:
+				# They have stood aside. That was all it wanted.
+				calm_down(s)
+			elif s.since>k.warn_for:
+				rouse(e,s)
+		_:
+			s.alert = false
+			if lost>0 and d<k.give_up_distance:
+				rouse(e,s)
+				return
+			if d<INF and in_the_way(s,there):
+				Wild.turn_to(s,WARN)
+				s.alert = true
+				e.log_event("The %s would like to come past." % k.name)
+				return
+			if s.since>25 and s.hurt():
+				Wild.mend(s)
+				s.felt = s.health
+			var now := on_the_road(s,t.get("t",0.0))
+			var off: float = s.point.distance_to(now[0])
+			if off<4.0:
+				goes_on(s,e.roster.hour,dt)
+			if off>.4:
+				s.pose = Pose.EASY
+				if Wild.go(e,s,now[0],k.patrol_speed if off<1.5 else k.return_speed,dt) and off>4:
+					# It can't get back to it that way: on from the nearest it can.
+					t.t = t.get("t",0.0)+1.0
+			else:
+				s.facing = s.facing.slerp(now[1],minf(1,dt*2)) if s.facing.dot(now[1])>-.95 else s.facing.rotated(dt*2)
+				s.pose = Pose.REST if Wild.by_night(e.roster.hour) and now[2] else Pose.WATCH if now[2] else Pose.EASY

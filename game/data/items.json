@@ -87,7 +87,8 @@
 		"skirt_short_woad": {"title": "Short skirt, woad", "slot": "Pants", "note": "Pleated wool, to just above the knee.", "color": "2c5787", "cut": "skirt_short", "dye": "2c5787", "only": "f", "soon": true},
 		"skirt_long": {"title": "Long skirt", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "d9caa2", "cut": "skirt_long", "only": "f", "soon": true},
 		"skirt_long_madder": {"title": "Long skirt, madder", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "9c3524", "cut": "skirt_long", "dye": "9c3524", "only": "f", "soon": true},
-		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true}
+		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true},
+		"bailiffs_reds": {"title": "Red undersuit", "slot": "Shirt", "note": "Eight buttons. Somebody is still looking for it.", "color": "b3231a", "cut": "fine_shirt", "dye": "b3231a", "rare": true}
 	},
 	"barred": {"Boots": ["halfling","thoom"], "Head": ["thoom","fen"]},
 	"starting_bag": ["torch","torch","torch"],

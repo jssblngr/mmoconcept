@@ -209,6 +209,12 @@ const FORMS := {
 		Pose.STALK:{SINK:.12,NECK:-34,HEAD:-8,EAR:.5},
 		Pose.FEED:{PITCH:46,REAR:.45,SINK:.5,NECK:-20,HEAD:-20,EAR:0},
 		Pose.HIDE:{SINK:1,NECK:-40,EAR:1},Pose.REST:{SINK:1,NECK:-40,EAR:1}}},
+	# FEED is picking up what has fallen off it.
+	"bailiff":{"kin":"quad","model":"bailiff","shadow":[2.9,.6],"belly":.40,"flex":4.0,"washing":true,"poses":{
+		Pose.FEED:{PITCH:-13,NECK:-46,HEAD:-6,NIBBLE:.8,EAR:.4},
+		Pose.WARN:{NECK:-20,HEAD:-22,PAW:1,EAR:1,JAW:.35,SWAY:.1},
+		Pose.CHARGE:{NECK:-34,HEAD:-24,EAR:1.2,PITCH:-3},
+		Pose.CALL:{PITCH:26,REAR:.9,NECK:4,HEAD:10,JAW:1,EAR:1,STIFF:1}}},
 }
 const FALLBACK := "weaver"
 const JOLT := .24        # seconds a creature takes to get over a blade
@@ -620,7 +626,8 @@ func lie_on(land,p: Vector2,dt: float):
 func aslant(land,p: Vector2,dt: float):
 	var left := Vector2(-cos(rotation.y),-sin(rotation.y))*.5*size
 	var rise: float = land.at(p.x+left.x,p.y+left.y).y-land.at(p.x-left.x,p.y-left.y).y
-	var lean: float = clampf(atan(look.slant)-atan2(rise,size),-.2,.95)*(1-now[TUMBLE])*(1-collapse)
+	var ground := atan2(rise,size)
+	var lean: float = lerpf(clampf(atan(look.slant)-ground,-.2,.95),-ground,maxf(clampf(now[TUMBLE],0,1),collapse))
 	rotation.z = lerpf(rotation.z,lean,share(6,dt)) if dt>0 else lean
 
 # Ease every part of the body toward what the pose asks.
@@ -850,6 +857,8 @@ func quad():
 		# A toad breathes with its throat, and sings with it.
 		var full: float = maxf(0,wave(6.5))*.10+(.55+.3*wave(9.0) if want[PITCH]>=12 else 0.0)*smoothstep(4,12,now[PITCH])
 		skeleton.set_bone_pose_scale(rig.bones.throat,Vector3.ONE*(1+full*alive))
+	if look.has("washing"):
+		washing(alive)
 	for k in 2:
 		var side := -1.0 if k==0 else 1.0
 		var flick := twitch(.31*k)*alive
@@ -899,6 +908,25 @@ func quad():
 			tip = tip.lerp(hang,loose)
 			foot = foot.slerp((frame*tilt(-40*rear)).orthonormalized(),loose)
 		reach(l,tip,foot)
+
+# What hangs on the Bailiff's antlers swings as he goes, and hangs straight down whatever
+# his head does. When he stops to pick something up it is the first of them, and it lies in
+# front of him until he has it.
+func washing(alive: float):
+	var head: int = rig.bones.head
+	var straight := basis_of[head].transposed()
+	fed = move_toward(fed,1.0 if pose_==Pose.FEED and alive>0 else 0.0,.03)
+	for i in range(1,5):
+		var bone: int = rig.bones["wash%d" % i]
+		var swing := tilt((7+9*moving)*sin(clock*(1.9+.23*i)+i*1.7)+16*minf(1.4,quick)*moving,0,5*sin(clock*1.3+i*2.1))
+		var at: Vector3 = rig.place[bone]
+		var lies := swing
+		if i==1 and fed>0:
+			var there := Vector3(.05,.06-rig.leg*0,-1.95)
+			at = at.lerp(straight*(there-spot_of[head]),smoothstep(0,.35,fed))
+			lies = swing.slerp(tilt(84,24),smoothstep(0,.35,fed))
+		skeleton.set_bone_pose_position(bone,at)
+		skeleton.set_bone_pose_rotation(bone,(straight*lies).get_rotation_quaternion())
 
 # ------------------------------------------------------------------ birds
 

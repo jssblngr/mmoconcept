@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from clay import Clay, FUR, LEG, FEATHER, SKIN, HORN, SIDES, ease, hexed, mix, noise, unit
-from species import limbs, up
+from species import claws, limbs, up
 
 # How much higher its left feet stand than its right, half each way. beast.gd "slant" is
 # the slope on which that puts it upright.
@@ -164,4 +164,80 @@ def sorry():
     return c
 
 
-ALL = {"slantback":slantback,"candle_moth":candle_moth,"sorry":sorry}
+def cloth(c,bone,top,quads,color,trim=None,face=(0,0,1)):
+    """Something hung by its top edge: flat quads (x0,x1,y0,y1 below the top, in metres),
+    with a front and a back and a little belly in it. trim colours the hems."""
+    z = unit(np.asarray(face,float)); x = unit(np.cross([0,1,0],z)); o = np.asarray(top,float)
+    v,n,f,k = [],[],[],[]
+    for x0,x1,y0,y1 in quads:
+        for side in (1,-1):
+            b = len(v)
+            for i in range(4):
+                for j in range(3):
+                    a,d = x0+(x1-x0)*j/2,y0+(y1-y0)*i/3
+                    v.append(o+x*a-[0,d,0]+z*(.03*math.sin(a*19+d*7)+.05*d+.004*side)); n.append(unit(z*side+x*.35*math.cos(a*19)*side))
+                    k.append(hexed(trim) if trim and i==3 else hexed(color)*(.92+.16*(j==1)))
+            for i in range(3):
+                for j in range(2):
+                    q = b+i*3+j
+                    t = [(q,q+3,q+1),(q+1,q+3,q+4)]
+                    f += t if side>0 else [(p[0],p[2],p[1]) for p in t]
+    f,v = np.array(f),np.array(v)
+    w = np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+    flip = np.einsum("ij,ij->i",w,np.array(n)[f].mean(1))<0
+    f[flip] = f[flip][:,::-1]
+    c.piece(v,n,f,np.array(k),FEATHER,.05,c.weigh(bone,len(v)))
+
+
+SHIRT = [(-.17,.17,0,.46),(-.33,-.17,.02,.34),(.17,.33,.02,.34)]
+UNDERSUIT = [(-.17,.17,0,.40),(-.32,-.17,.02,.36),(.17,.32,.02,.36),(-.17,-.02,.40,.86),(.02,.17,.40,.86)]
+TOWEL = [(-.13,.13,0,.50)]
+SOCK = [(-.045,.045,0,.26),(-.045,.12,.22,.31)]
+
+
+def bailiff():
+    """The front of a bear and the back of a moose, a rack as wide as a cart, and on it
+    what has gone missing from people's lines."""
+    c = Clay("bailiff",vox=.0235,tris=1380,soft=.15,skin=.08)
+    B,D,T,M,P = "33241a","1d1510","8a6a4a","6b5442","a08a72"
+    c.bone("root",(0,1.46,.66)); c.bone("spine",(0,1.42,.14),"root"); c.bone("chest",(0,1.34,-.38),"spine")
+    c.bone("neck",(0,1.40,-.68),"chest"); c.bone("head",(0,1.50,-1.00),"neck"); c.bone("jaw",(0,1.40,-1.09),"head"); c.bone("tail1",(0,1.56,.96),"root")
+    # Behind: narrow, high and long in the leg.
+    c.ball((0,1.42,.62),(.27,.34,.40),"root",M); c.cone((0,1.42,.52),(0,1.34,-.10),.29,.37,("root","spine"),M,sx=.84)
+    # Before: all shoulder.
+    c.cone((0,1.32,.02),(0,1.28,-.36),.36,.42,("spine","chest"),B,sx=.90); c.ball((0,1.27,-.42),(.38,.44,.36),"chest",B)
+    c.ball((0,1.62,-.38),(.21,.19,.30),"chest",B,k=.16); c.ball((0,1.06,-.06),(.28,.22,.44),"spine",D)
+    c.cone((0,1.40,-.60),(0,1.51,-.97),.31,.225,("chest","neck"),B,sx=.9)
+    c.ball((0,1.55,-1.04),(.205,.195,.21),"head",B,k=.09); c.cone((0,1.51,-1.15),(0,1.46,-1.38),.115,.075,"head",T,k=.05,fur=.4); c.cone((0,1.435,-1.13),(0,1.395,-1.32),.072,.048,"jaw",T,k=.03,fur=.4)
+    c.ball((0,1.49,-1.44),(.044,.034,.027),"head","0f0b0a",SKIN,0,k=.012,tag="nose")
+    limbs(c,0,[(.27,1.20,-.42),(.30,.68,-.30),(.28,.18,-.40),(.28,0,-.43)],[.25,.155,.108,.112],[B,B,D],"chest",paw=D,fur=.7,bulk=((0,0,0),(.14,.30,.25)))
+    limbs(c,1,[(.17,1.42,.66),(.20,1.00,.50),(.175,.64,.82),(.175,0,.74)],[.23,.105,.055,.048],[M,D,P],"root",hoof="17110e",bulk=((0,-.05,0),(.13,.33,.26)))
+    def paint(p,n,k,t):
+        k = mix(k,hexed("5d4330"),ease(.1,.9,up(n))*ease(1.3,1.65,p[:,1])*ease(.25,-.1,p[:,2])*.6)
+        k = mix(k,hexed("86705a"),ease(.2,.9,up(n))*ease(.15,.5,p[:,2])*.5)
+        k = mix(k,hexed(P),ease(.80,.62,p[:,1])*ease(.3,.45,p[:,2])*(p[:,1]>.12)*.7)
+        k = mix(k,hexed(T),ease(-1.22,-1.30,p[:,2])*.5*(1-t.get("nose",0)))
+        return k*(.76+.46*noise(p*[1,1,.5],.09,2))[:,None]
+    c.paint = paint; c.model()
+    c.twin(lambda s,tag,m: (c.bone("ear"+tag,m((.150,1.70,-.96)),"head"),c.ear(m((.145,1.67,-.96)),m((.215,1.82,-.94)),.075,"ear"+tag,B,"5c4331",m((.15,0,-1)),round_=True)))
+    lift = np.array([0,-.30,-.02])
+    for s,tag in SIDES:
+        c.eye((s*.088,1.575,-1.215),.021,"head","140c08","6a3a18",(s*.5,.12,-.8))
+        g = lambda p,s=s: ((p[0]*1.08+.02)*s,p[1]+lift[1],p[2]+lift[2])
+        c.tube([g((.05,2.02,-.99)),g((.24,2.07,-.99))],[.044,.040],"head","7b6248",HORN,.3,sides=6,steps=2)
+        c.tube([g((.22,2.07,-.99)),g((.44,2.13,-.95)),g((.68,2.28,-.87)),g((.86,2.50,-.75))],[.040,.135,.19,.055],"head","96794f",HORN,.35,sides=8,steps=5,flat=.16,face=(-.35*s,1,.05),cup=-.1,back="7b6248")
+        for a,b in [((.38,2.11,-1.05),(.45,2.31,-1.26)),((.54,2.20,-1.05),(.68,2.42,-1.24)),((.70,2.32,-1.0),(.89,2.57,-1.10)),((.84,2.46,-.86),(1.05,2.70,-.88)),((.79,2.45,-.68),(.97,2.67,-.56))]:
+            m = (np.array(a)+b)/2+[.02,-.03,0]
+            c.tube([g(a),g(m),g(b)],[.037,.028,.001],"head","a88b64",HORN,.2,sides=4,steps=2,tip="e2d5bb")
+    claws(c,0,(.28,0,-.43),.112,"b5a486",.10)
+    c.tufts(lambda p,n: ease(.5,.75,p[:,1])*ease(.9,.4,up(n))*ease(.2,-.05,p[:,2])*(p[:,2]>-.95),(0,-.7,1),.17,.040,150,tip=None,lift=.16,seed=2)
+    c.tufts(lambda p,n: ease(.24,0,np.abs(p[:,0]))*ease(.3,.8,up(n))*(p[:,2]>-.9)*(p[:,2]<.1),(0,.05,1),.15,.038,44,tip="6d4f36",lift=.38,seed=3)
+    c.tube([(0,1.58,1.00),(0,1.50,1.07),(0,1.40,1.08)],[.05,.04,.005],"tail1",M,FUR,.7,sides=5,steps=2)
+    # Other people's washing. The undersuit is the one that comes off (beast.gd washing).
+    for name,at,quads,col,trim,face in (("wash1",(-.66,1.88,-1.00),UNDERSUIT,"b3231a","7f1610",(.15,0,-1)),("wash2",(.60,1.87,-1.03),SHIRT,"e6dcc4","cbbd9c",(-.2,0,-1)),
+            ("wash3",(-.93,2.13,-.80),SOCK,"5c6a78","d8cdb6",(.5,0,-1)),("wash4",(.93,2.12,-.78),TOWEL,"7d93a6","e6dcc4",(-.5,0,-1))):
+        c.bone(name,at,"head"); cloth(c,name,at,quads,col,trim,face)
+    return c
+
+
+ALL = {"slantback":slantback,"candle_moth":candle_moth,"sorry":sorry,"bailiff":bailiff}

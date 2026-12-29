@@ -2,7 +2,7 @@
 	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number. kill_lines: what the log says when a creature falls: defeat while it still teaches, little when it barely does, slaughter when it teaches nothing; {name} is its name.",
 	"settings": {
 		"habit": "How it behaves: one of the habits below. A new habit needs a programmer.",
-		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp, slantback, candle_moth or sorry. A new shape needs a programmer.",
+		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound, mossback, deer, moose, boar, bear, wolf, fox, marmot, seal, heron, piper, grouse, gull, toad, ant, wisp, slantback, candle_moth, sorry or bailiff. A new shape needs a programmer.",
 		"health": "How many hits it takes (a whole number).",
 		"radius": "Its body, for spacing from other creatures.",
 		"hold_off": "How close a traveller can come to its centre. Swings reach a little beyond this, and so do its bites.",
@@ -348,6 +348,29 @@
 				"waits": "How long they have to stand like that before it comes.",
 				"settles": "How far behind somebody it sits down.",
 				"patrol_speed": "How fast it comes."
+			}
+		},
+		"bailiff": {
+			"about": "Walks one long road, up and back, all day, and stands a while at each end (named.json, road). By night it stays at the end it comes to. It minds nobody who stands aside. Whoever stands in its way is warned, and then charged. Struck, it fights as a bear does. When enough blows land in a short time some of its washing comes off, and it stops to pick it up, and nothing glances off it then.",
+			"settings": {
+				"warn_radius": "How far ahead it minds somebody in its way.",
+				"aside": "How far to the side of its way is out of it.",
+				"warn_for": "How long it warns before it means it.",
+				"charge_speed": "How fast it charges, in a straight line.",
+				"charge_reach": "How far a charge carries it.",
+				"daze": "How long it stands dazed after a charge that hit nothing.",
+				"sheds": "How many hits have to land for something to come off.",
+				"within": "In how many seconds they have to.",
+				"picks_for": "How long it takes to pick it up.",
+				"opens": "How much more a blow does in that time, 1 being the usual.",
+				"again": "How many seconds until something can come off again.",
+				"give_up_distance": "It gives up once its quarry is this far away.",
+				"leash": "It gives up once its quarry is this far from where it left its road.",
+				"patrol_speed": "How fast it walks.",
+				"damage": "Health one bite takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between turning on a traveller and the first bite."
 			}
 		}
 	},
@@ -1824,6 +1847,41 @@
 			"patrol_speed": 0.8,
 			"variants": {
 				"sorry": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
+		},
+		"bailiff": {
+			"habit": "bailiff",
+			"shape": "bailiff",
+			"health": 130,
+			"radius": 1.05,
+			"hold_off": 2.1,
+			"respawn": 2400.0,
+			"spread": 0.0,
+			"range": 0,
+			"xp": 430,
+			"lesson": 25.0,
+			"drops": {"venison": 1.0, "antler": 1.0},
+			"return_speed": 3.0,
+			"warn_radius": 9.0,
+			"aside": 2.6,
+			"warn_for": 3.5,
+			"charge_speed": 8.6,
+			"charge_reach": 16.0,
+			"daze": 1.5,
+			"sheds": 7.0,
+			"within": 6.0,
+			"picks_for": 4.0,
+			"opens": 1.25,
+			"again": 14.0,
+			"give_up_distance": 40.0,
+			"leash": 70.0,
+			"patrol_speed": 1.7,
+			"damage": 58.0,
+			"guard_reduction": 15.0,
+			"bite_interval": 1.8,
+			"wake_delay": 0.7,
+			"variants": {
+				"bailiff": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
 			}
 		}
 	}

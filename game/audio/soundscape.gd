@@ -78,6 +78,7 @@ const VOICES := {
 	# From the loggers' tales (tall_tales.gd)
 	"slantback":{"stir":"bear_growl","bite":"bristle_bite","die":"bear_die"},
 	"candle_moth":{},"sorry":{},
+	"bailiff":{"stir":"bear_growl","bite":"bear_growl","die":"bear_die"},
 }
 # Log lines (fight.log_event, solo and from the server) that carry a cue.
 const LESSON_LINE := " lesson completed."
