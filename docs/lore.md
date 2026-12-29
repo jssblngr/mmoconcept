@@ -1316,6 +1316,8 @@ She isn't. Nobody at the Refuge sleeps any more, and she minds that more than th
 
 **The pools** each have one egg at the bottom that has hatched. Together they hum, slightly out of tune. *From the class session, and I like it very much:* each pool teaches one small thing of its own, so that the way round the lake is the scholars' book. If any pool can put out one of [the free lamps](#the-free-lamps), then Pip's is only the nearest. *To be decided.*
 
+**The mist on Keg Lake.** *(Proposed on 29 December, being built with the channel between Talon Bend and Keg Lake.)* Whoever paddles north from Talon Bend gets as far as Keg Lake. There a bank of mist lies on the water by day and by night, and the canoe comes round. "The mist closes in ahead. You bring the canoe round." It lies there because the land behind it isn't built, and because nobody at Longreach wants visitors. *When the north is built, whoever has been told the name finds the way through.*
+
 **It's on no map.** Not on the painted one and not on Tam's. The name appears only once you've been told it there.
 
 ### What it needs
