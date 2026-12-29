@@ -1933,6 +1933,8 @@ func show_creatures(dt: float):
 				add_child(model)
 			creatures[animal.place] = model
 		seen[animal.place] = true
+		if sea and model.look.get("floats",false):
+			model.water = maxf(0,sea.height(animal.point)-land.at(animal.point.x,animal.point.y).y) if motion.map.kind_at(animal.point)==Ground.WATER else 0.0
 		model.move(animal,land,dt)
 	for place in creatures.keys():
 		if not seen.has(place):

@@ -60,7 +60,7 @@ Each kind (`"rat"`, `"hound"`, …) has:
 
 | Field | Meaning |
 | --- | --- |
-| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`, and since 0.48 `herd`, `flock`, `wary`, `prowler`, `guardian`, `stalker`, `lunger` or `lure`, and since 0.49 `swarm` (the redjaws). The file's `habits` section explains each one and lists its settings in plain words. |
+| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`, and since 0.48 `herd`, `flock`, `wary`, `prowler`, `guardian`, `stalker`, `lunger` or `lure`, since 0.49 `swarm` (the redjaws), and for the Upper Lakes `trek`, `diver`, `builder`, `romp` and `guest`. The file's `habits` section explains each one and lists its settings in plain words. |
 | `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`, the wild animals of 0.48, and since 0.77 `lynx`, `gulon`, `newt` or `beetle`. |
 | `health` | Hits it takes. |
 | `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
@@ -99,6 +99,8 @@ A variant may also have its own `respawn`, as the elder mossback does.
 **Add a kind.** Copy a whole kind with the habit and shape you want, give it a new id and its own first variant (the first variant's id is usually the kind's), and name every variant in names.json. New drops need an entry in items.json first (and a price under Nib's `buys` to make it sellable).
 
 **Dens of the open country** (0.77) are not placed by hand. [prowl.py](../tools/penobay/prowl.py) rolls 1,908 of them from its tables (`NEAR`, `FIRST`, `HUNTERS`, `QUIET`), and `python3 tools/penobay/prowl.py roll`, then `patch`, writes them into the tiles. Bake afterwards. Who suits which distance is in [hunting](hunting.md).
+
+**Move a herd.** [herds.json](../game/data/herds.json) says where the caribou go: `round`, the way they graze about the hills and back to its first point; `way`, from there to the water's edge; `leaves`, the hour they set out; `stays`, how many hours they drink; and `pace`, metres a second. All in dry, open ground. Every caribou den within 900 m of a herd's way belongs to it.
 
 **Add a den.** In a tile, drag in `world/markers/den.tscn` and choose the kind, how many and, optionally, a variant or a mix ([workshop](workshop.md#4-dens-residents-regions-ways-the-font-and-the-arrival-point)).
 

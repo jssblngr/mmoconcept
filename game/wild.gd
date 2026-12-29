@@ -18,15 +18,16 @@ const Ground = preload("res://world/ground.gd")
 enum {CALM,LOOK,BOLT,AIR,HIDDEN,CREEP,POUNCE,EAT,WARN,WIND,CHARGE,DAZED,SHADOW,RING,ROUT}
 
 const Shun = preload("res://shun.gd")
+const LakeLife = preload("res://lake_life.gd")   # caribou, loon, beaver, otter and camp jay
 const HABITS := ["herd","flock","wary","prowler","guardian","stalker","lunger","lure","shunner"]
 # Where nothing can reach it: in the air, down its hole or under the water.
-const GONE := ["wary","lure"]
+const GONE := ["wary","lure","diver","builder","romp"]
 const CALLING := 30.0        # how far one kind's alarm makes others look up
 const FULL := 5.5            # a traveller at this speed makes all the noise there is
 const HUSH := .45            # one standing still makes this share of it
 
 static func handles(habit: String) -> bool:
-	return habit in HABITS
+	return habit in HABITS or LakeLife.handles(habit)
 
 static func out_of_reach(s) -> bool:
 	return s.unseen or s.pose in [Pose.CLIMB,Pose.MOUNT] or s.pose==Pose.FLY or (s.pose==Pose.HIDE and s.definition.habit in GONE)
@@ -130,7 +131,7 @@ static func alarm(e,s,from: Vector2):
 	for m in e.roster.list:
 		if m==s or m.health<=0 or m.definition.get("kind")==s.definition.kind or not handles(m.definition.habit):
 			continue
-		if m.mood==CALM and m.definition.habit in ["herd","flock","wary","prowler"] and m.point.distance_to(s.point)<CALLING:
+		if m.mood==CALM and m.definition.habit in ["herd","flock","wary","prowler"]+LakeLife.HABITS and m.point.distance_to(s.point)<CALLING:
 			turn_to(m,LOOK)
 			m.aim = from
 			m.facing = m.point.direction_to(from)
@@ -168,6 +169,9 @@ static func mend(s):
 static func provoke(e,s):
 	var k: Dictionary = s.definition
 	var from: Vector2 = e.motion.point
+	if LakeLife.handles(k.habit):
+		LakeLife.provoke(e,s)
+		return
 	match k.habit:
 		Shun.HABIT: Shun.shot(e,s)
 		"herd": startle(e,s,from)
@@ -194,6 +198,9 @@ static func provoke(e,s):
 static func advance(e,s,dt: float):
 	if s.definition.habit==Shun.HABIT:
 		Shun.advance(e,s,dt)
+		return
+	if LakeLife.handles(s.definition.habit):
+		LakeLife.advance(e,s,dt)
 		return
 	s.since += dt
 	var k: Dictionary = s.definition

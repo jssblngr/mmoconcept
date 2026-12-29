@@ -75,6 +75,7 @@ const VOICES := {
 	"beetle":{},"newt":{},"grafted":{},
 	"redjaw":{},"boar":{},"deer":{},"moose":{},"seal":{},"toad":{},
 	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
+	"caribou":{},"loon":{},"beaver":{},"otter":{},"camp_jay":{},
 }
 # Log lines (fight.log_event, solo and from the server) that carry a cue.
 const LESSON_LINE := " lesson completed."

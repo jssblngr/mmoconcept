@@ -96,6 +96,9 @@ class Roster:
 	# The hour of the day, and seconds since this world began.
 	var hour := 14.0
 	var clock := 0.0
+	# The great herds, by the places of their animals, and when they were last moved on (lake_life.gd).
+	var treks = null
+	var tended := -10.0
 	# Everybody's lights and eyes, for what can't bear them (shun.gd), and dice that
 	# no client can roll after us.
 	var sight := Shun.Sight.new()
@@ -685,6 +688,7 @@ func list_up():
 func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
 	roster.eyes = points
+	Wild.LakeLife.tend(self)
 	for i in roster.stirred:
 		if actors[i].bedded:
 			get_up(actors[i])

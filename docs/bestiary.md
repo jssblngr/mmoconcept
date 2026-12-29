@@ -367,6 +367,21 @@ Old Marrow is one bear with one den. It appears only there.
 
 Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py), and for the 1,908 dens of 0.77 in [prowl.py](../tools/penobay/prowl.py).
 
+## The Upper Lakes
+
+The real animals of the [Upper Lakes](upper-lakes.md#what-lives-up-here). Models by [lakes.py](../tools/fauna/lakes.py), habits in [lake_life.gd](../game/lake_life.gd). Nothing bought or downloaded.
+
+**What players are meant to work out.**
+
+- *trek* (caribou): the whole herd has a place to be at every hour, whether or not anybody is there. It grazes round the hills, sets out in the afternoon, walks down to the lake in a long file, drinks, and walks back. At night it lies down. Stand still by the way and they part round you, close enough to touch. Run at them and those nearest start aside. Strike one and they all run. A cow never hurts anybody. A bull does when he has been struck, or when somebody keeps right beside him for two and a half seconds and won't let him go. Then he charges once, and leaves. Bulls are larger and darker, and let people come nearer.
+
+| Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **caribou** | trek | 5 | 0 | 20 | 2 | venison 45% |
+| caribou bull | trek | 10 | 15 | 62 | 7.5 | venison 50%, antler 35% |
+
+**Where the herd goes** stands in [herds.json](../game/data/herds.json), in metres and hours. A den holds twelve at most, so a herd of 45 is four dens, all with their markers near the way. They find their herd by themselves.
+
 ## Where they lived in 0.39
 
 *The rest of this section describes the map before the Penobay Reach. It is kept for the numbers.*
