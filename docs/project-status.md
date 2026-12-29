@@ -8,7 +8,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Lets expand our playable area all the way up to Longreach and Sinners Refuge. [...] This area should include new fauna and challenges, and interesting landmarks, etc. Build a world that you would want to live in and explore." With "some creative freedom". **Everything but the lakes and the name is a proposal,** built so that it can be walked through and changed: [the design, with spoilers](upper-lakes.md).
 
-**On the branch `claude/elegant-lovelace-83ddn9`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.100.0`, protocol 91, archive 34, and 276 new tiles: tile check `79607d6d04d4`.
+**On `main` since 29 December.** The creator put it there before playing it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.100.0`, protocol 91, archive 34, and 276 new tiles: tile check `79607d6d04d4`.
 
 - **The land** round Crosswind, Mudpool and the south of Longreach. One road in, the Long Carry, and one dark way back under the Blackspruce, so that it makes a round. About 30 km² can be walked on the first day now, where it was 25. Pebblewick to Sinners Refuge is 20 and a half minutes at a run.
 - **Sinners Refuge:** a long house where everybody eats, seven cabins, eleven people, a wall where one chalks up what one did, warm pools to sit in, and the Earth's statue in a shawl. It stands where Longreach runs into Mudpool, which is a guess.
