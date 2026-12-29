@@ -2,6 +2,8 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+**Waiting for the creator:** [is the pace right?](review-0.99-progression.md) A review of ranks and progression, with a proposal for a closed beta. Nothing of it is built.
+
 ## 0.99 · The way to Keg Lake · 29 December
 
 **Creator direction.** "Yes, build the channel", to a sketch of it and to turning the canoe round gently on Keg Lake.

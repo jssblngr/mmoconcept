@@ -419,7 +419,7 @@ Damage a minute against an easy creature that stands still, evenly trained. Fart
 
 ### Ranks over years of play
 
-A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.68.
+A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.68. *The row for a Healer who is always alone is out of date since [Healers aren't made to be alone](#an-old-healer-alone): measured on 0.99.0 they stand at 186 after a year. [New figures and what follows from them](review-0.99-progression.md).*
 
 | Ranks after this many hours of play | 2 | 10 | 25 | 50 | 130 | 260 | 520 | 780 | 1,300 | 2,600 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
