@@ -71,7 +71,7 @@ A set of training materials holds three to nine lessons. When it is full, whatev
 
 **The fourth line was my first attempt.** Somebody who never opens the ledger stays in one skill, and every rank in it costs more than the last. So the necklace goes on to whatever in the ledger they know least. Whoever wants only one thing takes the others out.
 
-**As built it saves only a little time against the bonus alone** for somebody as orderly as the bot, who changes sets at once and never forgets. What it does is that nobody loses anything who isn't, and nobody has to walk back for more of the same. Somebody who never goes back to a teacher at all still gets to 500 in 9 hours and to 1,000 in 29.
+**As built it saves only a little time against the bonus alone** for somebody as orderly as the bot, who changes sets at once and never forgets. People aren't like that, and they lose nothing by it now. Nobody has to walk back for more of the same either. Somebody who never goes back to a teacher at all still gets to 500 in 9 hours and to 1,000 in 29.
 
 **Larger sets for everybody would be the wrong repair.** Making them smaller again after the beta would leave saved travellers whose ledgers the game refuses to open.
 
@@ -93,6 +93,7 @@ A set of training materials holds three to nine lessons. When it is full, whatev
 - **Four or five testers at 800 to 1,000 ranks can do everything.** At 600 the Queen needs six or more.
 - **Company matters more the further one gets.** At 170 ranks a Fighter in a three learns about 2.5 times as fast as one alone, at 270 three times, at 950 nearly eight times.
 - **A lone Healer gets stuck.** They reach 100 ranks at a good pace, and from about 170 on almost nothing they can beat teaches them anything. This follows from [Healers not made to be alone](decisions.md#25-december--healers-not-made-to-be-alone), and no bonus repairs it: even at ×25 they need over 100 hours to reach 250.
+- **Not measured:** since 0.101 a friend who is signed out can walk with somebody in their sleep. That should help whoever is alone, Healers most of all.
 - **So invite groups,** or agree on evenings. Two Fighters and a Healer learned fastest of the companies I measured.
 
 ## The necklace

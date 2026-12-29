@@ -3560,7 +3560,7 @@ Version 0.103.0, protocol 94, archive 35, tile check `79607d6d04d4`. [What was d
 
 **Only people can judge:** whether a week of this feels like a game or like a rush, and whether the numbers hold. After two and a half hours in a group of three with the tag on, everybody should have about 200 to 250 ranks.
 
-**Linux, Godot 4.7.2.** RESULTS
+**Linux, Godot 4.7.2, with 0.102 merged in: 0 failures** in tag, lucid, sharing, accounts, named, satchel and settlement, and in `tools/tag.sh`, `life.sh`, `shared.sh` and `online.sh`. Before that merge also select, untraining, chest, wire, kindling, needs and born. Every other suite is left to [GitHub](#tests-that-run-by-themselves), and its outcome is in the [project status](project-status.md).
 
 - **New suite,** `tests/tag.gd`: who gets one and when, that it is multiplied once, after a debt and only while worn, twelve lives of random hunting with nothing lost and every save opening again, that nobody can pass it on, what a client is told, both ways of `reset-ranks`, among them a file that can't be read, which is left as it was, and somebody who learns asleep. Five faults put in on purpose were each found.
 - **New with a real server and client,** `tools/tag.sh`: a pledge to Varn, the satchel and the ledger by their own buttons, the host taking ranks back while they play and after the server has stopped, and the same world once the beta is over.
