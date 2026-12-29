@@ -1926,7 +1926,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction: nobody gains by being away.** "Say 20 people summon me. [...] We need to ensure this isn't exploited for experience gain or that it incentives people to stay logged out and earn faster experience than actually playing."
 - **The measure for the day belongs to the friend** and not to whoever dreams them. Twenty fill the same measure sooner. *Measured: 600 with one and 600 with twenty, for somebody of 60 ranks.*
-- **It also has a ceiling now, 900 experience a day** (`day_most`). A lesson alone was no limit, because lessons take more and more: for somebody of 1,000 ranks it could be 11,840. Hunting alone brings 5,300 to 6,600 an hour ([bots](economy.md)), so a whole day of being dreamt of is worth less than about ten minutes of play.
+- **It also has a ceiling now, 900 experience a day** (`day_most`). A lesson alone was no limit, because lessons take more and more: for somebody of 1,000 ranks it could be 11,840. Hunting alone brings 5,300 to 6,600 an hour ([bots](economy.md)), so a whole day of being dreamt of is worth about ten minutes of play. The exception is an experienced Healer alone, who learns little that way anyhow: 900 an hour at 150 ranks and next to nothing from 200 on. In a three they learn as much as the Fighters do.
 - **Signing in and out begins no new day,** and nor does somebody new who dreams of them. The day changes at midnight, universal time.
 - **Nothing is made:** all of it comes out of what the dreamers would have learned.
 
