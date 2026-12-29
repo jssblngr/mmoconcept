@@ -1,6 +1,21 @@
-# Thrice Owed · POC 0.99.0
+# Thrice Owed · POC 0.100.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.100 · Fast asleep · 29 December
+
+**Creator direction.** "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones". Only travelers of other accounts, in the shape of their own training but at your measure, and they learn a little by it, as from a share.
+
+**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac, and no person has played with one. **Host and players update together.** Version `0.100.0`, protocol 91, archive 34, tile check still `aef23b23f904`. Shared play only.
+
+- **A friend who is signed out can walk with you in their sleep,** as their *lucid*. Travelers page (O), choose the friend, **Bring along**. Or `/lucid Name` and `/unlucid`.
+- **As strong as you are,** whoever it is. A newcomer and a veteran of a thousand ranks do about equally well beside you.
+- **They follow, fight what is after you, mend and raise.** They start nothing, win nothing, and are no company for a teacher.
+- **They learn a tenth,** out of what you learn, up to about a lesson a day, and hear of it when they sign in.
+- **One at a time.** Whoever stands at the fall of Old Marrow with one more real traveler, or of the hive's Queen with two more, has that kept in their save from now on. It opens a second and a third place once `most` in [lucid.json](../game/data/lucid.json) is raised.
+- [Choices, and what is still open](decisions.md#29-december--fast-asleep) · [How it works](technical-architecture.md#0100--friends-who-walk-in-their-sleep) · [Tests](playtesting.md#0100--fast-asleep)
+
+**Mac route, ten minutes, `Kettlewick.command`.** In [playtesting](playtesting.md#0100--fast-asleep).
 
 ## 0.99 · The way to Keg Lake · 29 December
 

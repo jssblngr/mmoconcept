@@ -40,6 +40,7 @@ const ROOT := "user://shared-v1/"
 const FRIENDS := "user://friends-v1/"
 const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
+const Lucid = preload("res://server/lucid.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Wisp = preload("res://wisp.gd")
@@ -58,6 +59,7 @@ const MAX_PENDING := 8    # steering inputs held at most; older ones are skipped
 const GUESS_TICKS := 6    # repeat the last direction this long while inputs are late
 var storage: String
 var sharing = Sharing.new(self)
+var lucids = Lucid.new(self)     # friends who walk along in their sleep
 var draw
 # [character name, line] for the host to deliver to that character only.
 var notices := []
@@ -98,6 +100,7 @@ class Guest:
 	var book = preload("res://wardrobe.gd").new()
 	var who := ""
 	var peer := 0
+	var dream             # whose lucid this is (server/lucid.gd), and then nobody is at the other end. Or null
 	var expires := 0
 	var sequence := 0     # newest steering input received
 	var simulated := 0    # newest input the server's position accounts for
@@ -338,7 +341,7 @@ class Guest:
 					dirty = true
 		fights = f.engaged!=null or p.exhausted or p.raised!=null or not bow.idle()
 		rests = tending or p.dressed
-		heals = peer!=0 and (book.has_ember() or f.care.practice_patient!=null)
+		heals = (peer!=0 or dream!=null) and (book.has_ember() or f.care.practice_patient!=null)
 
 	# Whatever their hands are at ends, and their feet go on (coast.gd).
 	func free_hands():
@@ -471,6 +474,7 @@ func join(who: String,peer: int,owner:="") -> String:
 		return "Already traveling. Choose another name or retry shortly."
 	if g and owner and g.book.owner!=owner:
 		return "That traveler belongs to another account."
+	lucids.wake(who,owner)
 	if not g:
 		g = guest()
 		var f = g.fight
@@ -503,6 +507,7 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.last_health = g.fight.player.health
 	g.halt()
 	wake_around(g.fight.motion.point)
+	lucids.remember(g)
 	return ""
 
 var arrivals := 0
@@ -515,6 +520,8 @@ func tell(who: String,line: String,urgent:=false):
 	notices.append([who,line,urgent])
 
 func checkpoint(g: Guest):
+	if g.dream:
+		return               # nothing of a lucid is ever kept
 	var p = g.fight.player
 	# A fall deepens while lying (0.40); save it a whole point at a time.
 	var state := [g.fight.motion.point,g.fight.motion.storey,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.quiet,floori(Care.depth(p))]
@@ -576,6 +583,7 @@ func leave(who: String):
 	var g: Guest = people[who]
 	give_back(who)
 	sharing.leave(who)
+	lucids.leave(who)
 	interrupt(g)
 	making.stop(who,"gone")
 	paid(g)
@@ -626,6 +634,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if verb!="return":
 			return {}
 		interrupt(g)
+		lucids.leave(g.who)
 		Wisp.end(self,g)
 		Services.depart(g.book)
 		make_room(f.motion,g)
@@ -960,6 +969,8 @@ func live():
 			turned_over(g)
 			waned(g)
 			repaid(g)
+			if g.peer:
+				lucids.meet(g)
 		var f = g.fight
 		var m = f.motion
 		var p: Vector2 = m.point
@@ -1182,6 +1193,10 @@ func award(s,finisher):
 		if g.peer and tick-g.hinted>=WASTED_EVERY and g.book.example_of(s.definition)<.5 and gains.keys().any(func(o): return o!=who and people[o].book.gain_for(s.definition)>0):
 			g.hinted = tick
 			g.fight.log_event(HELPING.wasted)
+	lucids.witness(s)
+	# Whoever dreams a lucid did what the lucid did.
+	if finisher.dream and people.has(finisher.dream.of):
+		finisher = people[finisher.dream.of]
 	var helpers := lend_hand(s,gains)
 	for who in gains:
 		var g: Guest = people[who]
@@ -1348,9 +1363,11 @@ func step():
 		if tick>=drops[n].until:
 			hand_back(drops[n])
 			drops.erase(n)
+	if lucids.out:
+		lucids.advance()
 	for who in people.keys():
 		var g: Guest = people[who]
-		if not g.peer and tick>=g.expires:
+		if not g.peer and not g.dream and tick>=g.expires:
 			checkpoint(g)
 			gone(g)
 			weather.trails.forget(who)
@@ -1735,7 +1752,7 @@ func round_about(p: Vector2) -> Array:
 func hands_near(fight) -> Array:
 	var reaches := []
 	for other: Guest in round_about(fight.motion.point):
-		if other.fight!=fight and other.peer and other.fight.motion.point.distance_to(fight.motion.point)<=HELP_NEAR and other.fight.care.equipped(other.book) and fight.motion.shares_space(other.fight.motion):
+		if other.fight!=fight and (other.peer or other.dream and fight!=coach.fight) and other.fight.motion.point.distance_to(fight.motion.point)<=HELP_NEAR and other.fight.care.equipped(other.book) and fight.motion.shares_space(other.fight.motion):
 			reaches.append(other.fight.player.raise_depth)
 	return reaches
 
@@ -1756,7 +1773,7 @@ func offer(g: Guest):
 	if g.active and g.direction.length()>=.18:
 		if gathered!=tick:
 			for other: Guest in people.values():
-				if other!=g and other.peer and other.fight.player.health<other.fight.player.vitality:
+				if other!=g and (other.peer or other.dream) and other.fight.player.health<other.fight.player.vitality:
 					close.append(other)
 		elif wounded:
 			# Whoever is further off than a hand reaches, and what it gives spreads from
@@ -1765,11 +1782,12 @@ func offer(g: Guest):
 			var far: float = Care.REACH+f.player.reach+f.player.circle_radius+TOUCH
 			var all: Array = hands.at(here)
 			for other: Guest in wounded if wounded.size()<all.size() else all:
-				if other!=g and other.peer and other.at.distance_squared_to(here)<far*far and other.fight.player.health<other.fight.player.vitality:
+				if other!=g and (other.peer or other.dream) and other.at.distance_squared_to(here)<far*far and other.fight.player.health<other.fight.player.vitality:
 					close.append(other)
 		for other: Guest in close:
 			patients.append(other.fight)
-	if coach.fight:
+	# Barrow asks for real hands.
+	if coach.fight and not g.dream:
 		patients.append(coach.fight)
 	if f.care.practice_patient:
 		patients.append(f.care.practice_patient)
@@ -1788,7 +1806,8 @@ func offer(g: Guest):
 		if other.fight==patient:
 			other.dirty = other.dirty or raised
 			if raised:
-				remember("raised",{"who":Coach.NAME if other==coach else other.who,"helper":g.who})
+				if not g.dream and (other==coach or not other.dream):
+					remember("raised",{"who":Coach.NAME if other==coach else other.who,"helper":g.who})
 				var lifters := people.values().filter(func(h): return h.peer and h.fight.get_instance_id() in f.care.lifted)
 				for h in lifters:
 					draw.note(h.who,other.fight.motion.point)
@@ -2184,7 +2203,9 @@ func bodies(guest: Guest,reserve:=false) -> Array:
 	var m = guest.fight.motion
 	var here: Vector2 = m.point
 	for g: Guest in elbows.at(here):
-		if g==guest:
+		# People walk through their own lucids, or one could stand in a doorway for good.
+		# But a hand that mends has to lean on somebody (prediction.gd accept).
+		if g==guest or g.dream and g.dream.of==guest.who and not (g.fight.player.health<g.fight.player.vitality and guest.fight.care.equipped(guest.book)):
 			continue
 		var there = g.fight.motion
 		if here.distance_squared_to(there.point)<1.0 and m.shares_space(there):

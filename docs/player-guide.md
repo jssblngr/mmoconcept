@@ -96,7 +96,7 @@ Playing together
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
 
-You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
+You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name`, `/lucid Name`, `/unlucid` or `/who` into speech.
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
 
@@ -171,6 +171,17 @@ Friends
 Press O, choose a traveler and choose Befriend. You can also type a name into the box at the top and press Enter, even when they are away. Your friends stay on the list with a mark for here or away, and you are told when one arrives.
 
 The list belongs to your account, so all your travelers share it. Nobody is told that you added or removed them. Neither list shows where anyone is. To find someone who shares with you, use Sense.
+
+Friends who are asleep
+----------------------
+
+A friend who is signed out can walk with you in their sleep. Press O, choose them and choose Bring along. You will know their *lucid* by how pale they are. They follow you, fight what is after you and mend you if they are a Healer. If they fall, raise them as you would anybody. Let go sends them back to sleep.
+
+You can bring one at a time. You have to have travelled together for a while first, and none of your own travelers can come. A lucid is as strong as you are, however far your friend has come, because you can't dream anybody stronger than yourself. So bring whom you like.
+
+Your friend learns a little from it, out of what you learn, as if you shared with them. They hear about it when they sign in, and that is also when their lucid leaves you. Nothing they own comes along, and nothing can happen to it.
+
+A lucid is no substitute for company. Teachers don't count them, they win nothing, and Barrow wants to be raised by real hands.
 
 The hour
 --------

@@ -20,6 +20,7 @@ var chosen := Label.new()
 var actions := HBoxContainer.new()
 var share_button := Button.new()
 var sense_button := Button.new()
+var dream_button := Button.new()     # in place of the last for a friend who is away
 var friend_button := Button.new()
 var hint := Label.new()
 
@@ -55,7 +56,7 @@ func build(owner_net):
 	add_child(chosen)
 	add_child(actions)
 	actions.add_theme_constant_override("separation",8)
-	for b in [share_button,sense_button,friend_button]:
+	for b in [share_button,sense_button,dream_button,friend_button]:
 		actions.add_child(b)
 		b.focus_mode = Control.FOCUS_NONE
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -71,6 +72,8 @@ func build(owner_net):
 	sense_button.text = "Sense"
 	sense_button.tooltip_text = "After sharing a while, sense the broad region they are in"
 	sense_button.pressed.connect(func(): net.sense(net.selected))
+	dream_button.tooltip_text = "A friend who is signed out can walk with you in their sleep, as strong as you are"
+	dream_button.pressed.connect(func(): net.dream(subject(),not net.dreams_of(subject())))
 	friend_button.tooltip_text = "Friends stay on this list while they are away. Nobody is told."
 	friend_button.pressed.connect(func(): net.befriend(subject(),not subject() in friends()))
 	add_child(hint)
@@ -158,6 +161,10 @@ func refresh():
 	share_button.text = "Unshare" if who in net.shares.out else "Share"
 	share_button.disabled = not present and who not in net.shares.out
 	sense_button.disabled = who not in net.shares.out
+	var walks: bool = net.dreams_of(who)
+	dream_button.visible = walks or who in known and not present
+	dream_button.text = "Let go" if walks else "Bring along"
+	sense_button.visible = not dream_button.visible
 	friend_button.text = "Unfriend" if who in known else "Befriend"
 	friend_button.disabled = who==""
 
@@ -177,7 +184,7 @@ func entry(who: String,present: bool):
 	var marks := ""
 	if who in net.shares.out: marks += "  →"
 	if who in net.shares.get("in",[]): marks += "  ←"
-	b.text = who+("  (you)" if who==net.who else "")+marks+("" if present else "   away")
+	b.text = who+("  (you)" if who==net.who else "")+marks+("   walks with you" if net.dreams_of(who) else "" if present else "   away")
 	b.add_theme_font_size_override("font_size",15)
 	b.add_theme_color_override("font_color",BRIGHT if on else PAPER if present else Color("928c77"))
 	b.add_theme_color_override("font_hover_color",BRIGHT)

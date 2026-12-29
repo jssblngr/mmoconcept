@@ -49,6 +49,7 @@ together forge 24
 together hands 26
 together life 23
 together loan 60
+together lucid 60
 together moon 105
 together online 158
 together returning 68

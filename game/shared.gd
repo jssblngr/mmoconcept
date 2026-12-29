@@ -543,7 +543,7 @@ func disconnect_user(reason: String):
 func select(name_tag: String):
 	selected = name_tag
 	for tag in others:
-		others[tag].set_selected(tag==selected)
+		others[tag].set_selected(tag.get_slice("~",0)==selected)
 	roster.refresh()
 
 # Command-click on Mac or Control-click elsewhere. Empty ground clears.
@@ -558,8 +558,13 @@ func select_at(screen: Vector2):
 		if anchor.distance_to(screen)<best:
 			best = anchor.distance_to(screen)
 			choice = tag
+	# Somebody's lucid stands for the friend it is of.
+	var asleep := "~" in choice
+	choice = choice.get_slice("~",0)
 	select(choice)
-	if choice:
+	if asleep:
+		coast.fight.log_event("Selected "+choice+", who is fast asleep")
+	elif choice:
 		coast.fight.log_event("Selected "+choice+(" · S shares, U unshares" if choice not in shares.out else " · U unshares"))
 
 var last_social := []   # the latest share, unshare or sense request
@@ -574,6 +579,16 @@ func befriend(name_tag: String,on: bool):
 	if name_tag and online:
 		last_social = ["friend" if on else "unfriend",name_tag]
 		send_json(last_social)
+
+# A friend who is signed out walks along in their sleep, or is let go. Without a
+# name whoever is there goes (server/lucid.gd). The server decides.
+func dream(name_tag: String,on: bool):
+	if online and (name_tag or not on):
+		last_social = ["lucid" if on else "unlucid",name_tag]
+		send_json(last_social)
+
+func dreams_of(name_tag: String) -> bool:
+	return others.has(name_tag+"~"+who)
 
 func sense(name_tag: String):
 	if name_tag and online:
@@ -598,10 +613,16 @@ func slash(line: String) -> bool:
 			if not name_tag:
 				coast.fight.log_event("Select a traveler or type /"+verb+" Name")
 			befriend(name_tag,verb=="friend")
+		"lucid":
+			if not name_tag:
+				coast.fight.log_event("Select a friend or type /lucid Name")
+			dream(name_tag,true)
+		"unlucid":
+			dream(words[1].capitalize() if words.size()>1 else "",false)
 		"who","travelers","friends":
 			roster.toggle()
 		_:
-			coast.fight.log_event("Try /share, /sense, /friend or /who")
+			coast.fight.log_event("Try /share, /sense, /friend, /lucid or /who")
 	return true
 
 # ---------------------------------------------------------------- frames
@@ -686,11 +707,13 @@ func make_others():
 		var actor = preload("res://companion.gd").new()
 		coast.add_child(actor)
 		actor.setup(name_tag,data)
-		actor.set_selected(name_tag==selected)
+		actor.set_selected(name_tag.get_slice("~",0)==selected)
 		actor.lively = others.size()<LIVELY
 		actor.turn = others.size()
 		others[name_tag] = actor
 		actor.receive(data,about_tick)
+		if name_tag.ends_with("~"+who):
+			roster.refresh()
 
 func snapshot(frame: Array):
 	var f = coast.fight
@@ -748,6 +771,8 @@ func snapshot(frame: Array):
 		if not frame[1].has(name_tag):
 			others[name_tag].queue_free()
 			others.erase(name_tag)
+			if name_tag.ends_with("~"+who):
+				roster.refresh()
 	unmade.clear()
 	about = frame[1]
 	about_tick = frame[0]

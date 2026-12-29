@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.100 · Fast asleep · 29 December 2026
+
+![A friend's lucid beside the traveler who dreams them](art/lucid/beside.jpg)
+
+- **A friend who is signed out can walk with you in their sleep.** Press O, choose them and choose **Bring along**. Shared worlds only, and one at a time.
+- **They are as strong as you are,** whoever they are, and follow, fight, mend and raise.
+- **They learn a little by it,** out of what you learn, and hear of it when they sign in.
+- **You have to have travelled together for a while first,** and it can't be one of your own.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.99 · The way to Keg Lake · 29 December 2026
 
 ![Both banks of the way to Keg Lake, and mist on the lake by day and by night](art/canoe/keg.jpg)

@@ -3546,6 +3546,33 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.100 · Fast asleep
+
+Version 0.100.0, protocol 91, archive 34, tile check `aef23b23f904`. [What was decided](decisions.md#29-december--fast-asleep) · [How it works](technical-architecture.md#0100--friends-who-walk-in-their-sleep)
+
+**Mac route, ten minutes, `Kettlewick.command`.** A development server and two windows, Mara and Thorn. Nothing touches your own world.
+1. **Stand the two together** for about ten seconds. On a real server it takes ten minutes.
+2. **In Mara's window:** O, choose Thorn, **Befriend**. Then close Thorn's window and wait about ten seconds.
+3. **O, choose Thorn, Bring along.** Is it plain at a glance that this isn't really Thorn? Too pale, or not enough?
+4. **Run about with them,** through a door, around the houses, and stop suddenly. Do they get in your way?
+5. **Go hunting.** Does it feel like company, or like a tool? Do they do anything foolish?
+6. **Bring Thorn back:** type 2 in the Terminal window and press Return. The lucid leaves, and Thorn hears what they dreamt.
+
+- **`tests/lucid.gd`,** a few seconds: who may come and who not, how strong they are, that no save is touched, that they count for nobody, what they learn and its measure for a day, following across country, through houses, over six flights of stairs, through all twenty doorways of the hive and after a leap, mending, raising, fighting, the milestones, and what outlasts a restart.
+- **`sh tools/lucid.sh`,** a minute, a real server and two clients: they meet, one signs out and comes along by the button on the page, both hunt, and the friend comes back and has learned it. The client also asks for five it may not have, and gets none. Mara walked straight through her lucid and was never put right.
+- **Bots, 30 to 40 fights each.** How often a bot won with one lucid, a Healer beside a Fighter or the other way round. About 15 points either way are chance.
+
+| You | Against | A lucid like you | Of a veteran, 1,000 ranks | Of a newcomer, 20 ranks | Two like you |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fighter, 60 ranks | 3 holt hounds | 38% | 35% | 25% | 97% |
+| Fighter, 150 ranks | 2 gloam hounds | 27% | 18% | 15% | 90% |
+| Healer, 60 ranks | 3 holt hounds | 68% | 65% | 63% | not tried |
+| Healer, 150 ranks | 2 gloam hounds | 43% | not tried | not tried | 100% |
+
+- **Linux, Godot 4.7.2: 0 failures** in route, combat, traveler, replay, hunt, lucid, accounts, sharing, select, content, chunking, picture, leaks, draw, company, barrow, group, hands, teachers, coach, `life.sh`, `shared.sh`, `online.sh` and `lucid.sh`. After those only how a lucid follows through the hive and a reused name were changed, and the lucid suite was run again.
+- **Pictures** of a lucid by day and by night and of the page (`tests/lucid_views.gd`).
+- **Not tried on a Mac,** and no person has played with one. In the hive they have only followed there, and never fought.
+
 ## 0.99 · The way to Keg Lake
 
 Version 0.99.0, protocol 90, archive 34, tile check `aef23b23f904`. [What was decided](decisions.md#29-december--the-way-to-keg-lake) · [How it works](technical-architecture.md#the-banks-of-a-river)

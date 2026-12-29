@@ -1354,6 +1354,11 @@ static func drained(skin: Color) -> Color:
 # What lies over the figure, one over the other so that none hides another:
 # paleness on the face, earth, moonlight, and the light of mending or of giving.
 var soil := []               # what they wear, and the face (mud.gd), or nothing
+var veil := []               # the same of somebody who is asleep (server/lucid.gd)
+func dreamt():
+	for i in 2:
+		veil.append(ShaderMaterial.new())
+		veil[i].shader = preload("res://art/lucid.gdshader")
 func overlay():
 	var light: Material = rim if halo and halo.visible else null
 	var over := [light,light]          # what they wear, and the face
@@ -1375,6 +1380,9 @@ func overlay():
 	for i in soil.size():
 		soil[i].next_pass = over[i]
 		over[i] = soil[i]
+	for i in veil.size():
+		veil[i].next_pass = over[i]
+		over[i] = veil[i]
 	for part in Guise.Face.parts(skeleton):
 		part.material_overlay = over[0]
 	var face = skeleton.get_node_or_null("Face")

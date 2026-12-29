@@ -1820,3 +1820,32 @@ They are gone from today's files. The Git history still has them.
 - **Mist, and not a wall.** It thickens over the last 80 metres, and the canoe comes round before anybody is in the thick of it. It says so once, and again only after 40 seconds.
 - **It belongs to the canoe.** Whoever stands on the shore without one doesn't see it.
 - **Only this one channel.** The three further north have no land yet.
+
+## 29 December · Fast asleep
+
+*Version 0.100.0, on a branch.*
+
+**Creator direction.** "You can only bring along lucidities [...] of characters who are not on your account." "The characters you bring along with you gain a small amount of experience, similar to a share." "They can retain their stat distribution, but the total averages to yours, since you're summoning them into your reality." Then: "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones you complete in the game."
+
+**Not settled, in the creator's words.** "Being able to summon players makes a huge change to a multiplayer game and allows way more solo play. The whole concept of this is to strongly promote and encourage group play. However, playing a lot of retail FFXI lately does make me appreciate having trusts and being able to make progress solo. So I'm a little torn on the best vision for this game."
+
+**Proposed for that:** a lucid gives you a chance alone, and real friends stay clearly better. And every further place is earned beside real people, so that summoning grows out of playing together and doesn't replace it.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Brought to your measure, not averaged with it.** An average with a veteran is still far stronger than you. In trials a friend of a thousand ranks won about nine fights in ten where one at your measure won two to four.
+- **Raising and Fitness come along whole,** up to half of the measure. A veteran whose Raising shrank could raise nobody.
+- **Only friends who are signed out,** with nobody of their account in the world. The real one comes first: when they sign in, the lucid is gone.
+- **Only somebody you have travelled with,** ten minutes near each other in all. This also makes a second account less handy, though it doesn't prevent one.
+- **They count for nobody.** No company for a teacher, no loot, no experience for the lucid itself, no part in a milestone. Barrow wants real hands.
+- **What they strike down is yours,** and you learn as far as your own part went, as with anybody.
+- **They never begin a fight.**
+- **Milestones ask who stood there, and not who holds the prize.** A claw can be handed round, and only one of a group wins it. Old Marrow with two real travelers, the hive's Queen with three.
+- **Their name,** lucid, and how pale they are.
+
+**What two would do.** Of 30 fights that nobody wins alone, one lucid at your measure won between a quarter and two thirds, and two won nine in ten or all. So a second place changes far more than the first, and should come late. It could also come weaker.
+
+**Not decided.**
+- Whether there should ever be more than one, and what for. Clearing a part of the Delves is an idea, but nothing there counts as cleared yet.
+- Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in.
+- Whether a lucid may go wherever its friend has never been. Now it may.
+- Solo play has none.

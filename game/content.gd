@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -204,6 +204,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"loans": return build_loans(c,source,raw("residents",sources))
 		"strays": return build_strays(c,source,raw("residents",sources))
+		"lucid": return build_lucid(c,source,raw("creatures",sources))
 		"sunfire": return build_sunfire(c,source)
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
@@ -1015,6 +1016,38 @@ static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
 			c.say('%s: "role" should be Fighter or Healer.' % id)
 		if residents is Dictionary and not known.has(out.loans[id].teacher):
 			c.say('%s: there is no resident "%s" in residents.json.%s' % [id,out.loans[id].teacher,c.guess(out.loans[id].teacher,known.keys())])
+	return out
+
+# Friends who walk along in their sleep (server/lucid.gd).
+const LUCID := ["together","together_dev","near","a_day","rest","stays"]
+const LUCID_LINES := ["comes","goes","none","already","stranger","new","own","awake","woke","full","danger","down","tired","fallen","lost","dreamt","hunted"]
+static func build_lucid(c: Checker,source: Dictionary,creatures) -> Dictionary:
+	c.only(source,["about","most","places","milestones","whole","whole_most","lines"]+LUCID,"the file")
+	var out := {"most":c.whole(source,"most","the file",0),"places":c.whole(source,"places","the file",0),"milestones":[],"whole":[],"whole_most":c.number(source,"whole_most","the file",0,1),"lines":{}}
+	for key in LUCID:
+		out[key] = c.number(source,key,"the file",0,86400)
+	var known := section(creatures,"creatures").keys()
+	for kind in section(creatures,"creatures").values():
+		if kind is Dictionary and kind.get("variants") is Dictionary:
+			known += kind.variants.keys()
+	for one in source.get("milestones") if source.get("milestones") is Array else []:
+		if not one is Dictionary:
+			c.say("milestones: every milestone should be a group in { }.")
+			continue
+		c.only(one,["falls","people"],"milestones")
+		var id := c.text(one,"falls","milestones")
+		out.milestones.append({"falls":id,"people":c.whole(one,"people","milestones",1)})
+		if creatures is Dictionary and id not in known:
+			c.say('milestones: there is no creature "%s" in creatures.json.%s' % [id,c.guess(id,known)])
+	for skill in source.get("whole") if source.get("whole") is Array else []:
+		if skill is String:
+			out.whole.append(skill)
+		else:
+			c.say('"whole" should be a list of skills in quotes.')
+	var lines: Dictionary = c.group(source,"lines","the file")
+	c.only(lines,LUCID_LINES,"lines")
+	for key in LUCID_LINES:
+		out.lines[key] = c.text(lines,key,"lines")
 	return out
 
 # The lost lights a healer brings home (strays.gd). Spoilers.

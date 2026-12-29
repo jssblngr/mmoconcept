@@ -1,0 +1,609 @@
+# Friends who walk along in their sleep (server/lucid.gd), on the authoritative world
+# without a network: who may come, how strong they are, what they do, what they learn,
+# and that they count for nobody and never touch a save.
+# XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lucid.gd
+extends SceneTree
+
+const World = preload("res://world.gd")
+const Motion = preload("res://motion.gd")
+const Training = preload("res://training.gd")
+const Encounter = preload("res://encounter.gd")
+const Lucid = preload("res://server/lucid.gd")
+const Balance = preload("res://tests/balance.gd")
+const DT := 1.0/60
+
+var failures := 0
+var w
+var field: Vector2           # open ground, with nothing about
+var number := 0
+
+func check(ok,label):
+	if not ok:
+		printerr("FAIL ",label)
+		failures += 1
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	run.call_deferred()
+
+func run():
+	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","milestones","kept"]:
+		var began := Time.get_ticks_msec()
+		w = fresh()
+		call(part)
+		print("%-10s %.1f s" % [part,(Time.get_ticks_msec()-began)/1000.0])
+	print("Lucid failures ",failures)
+	quit(1 if failures else 0)
+
+# A world with nothing in it but what a test puts there.
+func fresh():
+	number += 1
+	var motion := Motion.new()
+	motion.index_map()
+	for d in motion.map.dens:
+		if d.name=="HoltEast":
+			field = d.at
+	# One of each, far from everybody. beast() fetches them.
+	motion.map.dens = []
+	for id in ["holt_hound","old_marrow","redjaw_queen"]:
+		for kind in Encounter.KINDS:
+			if Encounter.KINDS[kind].forms.any(func(f): return f.id==id):
+				motion.map.dens.append({"tile":motion.map.key_at(field),"name":"Trial "+id,"creature":kind,"count":1,"variant":id,"at":field+Vector2(0,150)})
+	var world = World.new(motion,"user://lucid-%d" % number)
+	world.dev = true
+	world.lucids.date = 100
+	return world
+
+# Somebody on an account of their own, with some training, on the open ground.
+func come(who: String,role: String,ranks: Dictionary,at:=Vector2.ZERO):
+	check(w.join(who,w.people.size()+2,"")=="","%s comes" % who)
+	var g = w.people[who]
+	g.book.owner = "account of "+who
+	g.book.profession = role
+	g.book.stone = role=="Healer"
+	for skill in ranks:
+		g.book.lessons[skill] = Training.threshold(int(ranks[skill]))
+	g.book.practice = Lucid.worth(g.book.lessons)
+	g.book.apply_training()
+	hale(g)
+	g.fight.motion.point = g.fight.motion.resume(field+at)
+	g.dirty = true
+	w.checkpoint(g)
+	return g
+
+func hale(g):
+	var p = g.fight.player
+	p.health = p.vitality
+	p.spirit = p.spirit_max
+	p.balance = p.capacity
+
+func away(who: String):
+	w.leave(who)
+	w.people.erase(who)
+
+func steps(count: int,each:=Callable()):
+	for i in count:
+		if each:
+			each.call()
+		w.step()
+
+func know(a: String,b: String):
+	w.lucids.met[Lucid.pair(a,b)] = 1e6
+
+func heard(who: String) -> Array:
+	return w.notices.filter(func(n): return n[0]==who).map(func(n): return n[1])
+
+# Mara awake and Thorn signed out, who know each other.
+func two(mine:=60,theirs:=60,me:="Fighter",them:="Healer") -> Array:
+	come("Thorn",them,Balance.spread(them,"even",theirs),Vector2(1.5,0))
+	var mara = come("Mara",me,Balance.spread(me,"even",mine))
+	know("Mara","Thorn")
+	away("Thorn")
+	var said: String = w.lucids.call_for(mara,"Thorn","account of Thorn")
+	check(said==Lucid.line("comes","Thorn"),"Thorn comes: "+said)
+	return [mara,w.people.get("Thorn~Mara")]
+
+# ------------------------------------------------------------ how strong
+
+func price(lessons: Dictionary) -> int:
+	return Lucid.worth(lessons)
+
+func measure():
+	var mine := 0
+	for skill in Balance.spread("Fighter","even",150).values():
+		mine += Training.threshold(skill)
+	for one in [["veteran","Healer",1000],["equal","Healer",150],["newcomer","Healer",20],["fighter","Fighter",700]]:
+		var own := {}
+		var ranks: Dictionary = Balance.spread(one[1],"even",one[2])
+		for skill in ranks:
+			own[skill] = Training.threshold(int(ranks[skill]))
+		var got: Dictionary = Lucid.measured(own,mine)
+		check(price(got)<=mine and price(got)>mine*.9,"%s is brought to the measure: %d of %d" % [one[0],price(got),mine])
+		check(got.keys().all(func(skill): return own.get(skill,0)>0 or got[skill]==0),"%s learns nothing they never trained" % one[0])
+		for skill in got:
+			var cap: int = Training.cap(skill)
+			check(cap<=0 or Training.rank(got[skill])<=cap,"%s keeps to the cap of %s" % [one[0],skill])
+			check(got[skill]==Training.threshold(Training.rank(got[skill])),"%s has whole ranks in %s" % [one[0],skill])
+		if one[0]=="veteran":
+			check(Training.rank(got.Raising)==int(ranks.Raising),"a veteran's Raising comes along whole")
+			check(Training.rank(got.Mending)<int(ranks.Mending),"and their Mending doesn't")
+			# Their shape stays: whatever they had more of they still have more of.
+			for a in own:
+				for b in own:
+					if a not in Lucid.DATA.whole and b not in Lucid.DATA.whole and Training.cap(a)<=0 and Training.cap(b)<=0 and own[a]>own[b]:
+						check(got[a]>=got[b],"%s stays above %s" % [a,b])
+	var none: Dictionary = Lucid.measured({"Endurance":0,"Poise":0},mine)
+	check(price(none)<=mine and price(none)>mine*.8,"somebody who never trained anything comes with the plainest skills")
+	check(price(Lucid.measured({"Endurance":Training.threshold(30)},0))==0,"nobody is more than somebody with nothing")
+	var tiny: Dictionary = Lucid.measured({"Raising":Training.threshold(10),"Mending":Training.threshold(100)},600)
+	check(price(tiny)<=600 and tiny.Raising<=300 and tiny.Mending>0,"what comes along whole leaves room for the rest")
+
+# ------------------------------------------------------------ who may come
+
+func manners():
+	var mara = come("Mara","Fighter",Balance.spread("Fighter","even",40))
+	var thorn = come("Thorn","Healer",Balance.spread("Healer","even",40),Vector2(1.5,0))
+	come("Oak","Fighter",Balance.spread("Fighter","even",40),Vector2(-1.5,0))
+	var ask := func(who): return w.lucids.call_for(mara,who,"account of "+who)
+	check(ask.call("Thorn")==Lucid.line("awake","Thorn"),"nobody comes who is here")
+	w.lucids.met.clear()
+	steps(660)
+	check(w.lucids.acquainted("Mara","Thorn") and w.lucids.acquainted("Thorn","Mara"),"ten seconds together are enough on a development server")
+	w.dev = false
+	check(not w.lucids.acquainted("Mara","Thorn"),"and not on any other")
+	w.dev = true
+	away("Thorn")
+	check(w.lucids.call_for(mara,"Mara","account of Mara")==Lucid.line("own","Mara"),"nobody dreams of themselves")
+	check(w.lucids.call_for(mara,"Thorn","account of Mara")==Lucid.line("own","Thorn"),"or of anybody on their own account")
+	check(w.lucids.call_for(mara,"Nobody","")==Lucid.line("new","Nobody"),"or of a stranger")
+	know("Mara","Nobody")
+	w.lucids.met.erase(Lucid.pair("Mara","Thorn"))
+	check(ask.call("Thorn")==Lucid.line("new","Thorn"),"they must have travelled together")
+	know("Mara","Thorn")
+	check(w.lucids.call_for(mara,"Nobody","")==Lucid.line("lost","Nobody") and w.lucids.out.is_empty(),"somebody without a record doesn't come")
+	check(w.lucids.call_for(mara,"Thorn","somebody else")==Lucid.line("lost","Thorn"),"nor with the wrong account")
+	check(ask.call("Thorn")==Lucid.line("comes","Thorn"),"Thorn comes")
+	var l = w.people["Thorn~Mara"]
+	check(l.fight.motion.point.distance_to(mara.fight.motion.point)<2,"beside her")
+	check(ask.call("Thorn")==Lucid.line("already","Thorn"),"once")
+	know("Mara","Oak")
+	away("Oak")
+	check(ask.call("Oak")==Lucid.line("full","Oak"),"and one at a time")
+	check(w.lucids.let_go("Mara")==Lucid.line("goes","Thorn") and not w.people.has("Thorn~Mara"),"she lets them go")
+	check(w.lucids.let_go("Mara")==Lucid.line("none"),"there is nobody left to let go")
+	check(ask.call("Oak")==Lucid.line("comes","Oak"),"and then another may come")
+	check(not World.valid_name("Thorn~Mara"),"no traveller can have a lucid's name")
+	mara.fight.player.health = 0
+	check(ask.call("Thorn")==Lucid.line("down","Thorn"),"nobody comes to somebody who lies there")
+	hale(mara)
+	# Somebody else can dream of the same friend, at their own measure.
+	var pell = come("Pell","Fighter",Balance.spread("Fighter","even",10),Vector2(3,0))
+	know("Pell","Oak")
+	check(w.lucids.call_for(pell,"Oak","account of Oak")==Lucid.line("comes","Oak"),"two can dream of the same friend")
+	check(Lucid.worth(w.people["Oak~Pell"].book.lessons)<Lucid.worth(w.people["Oak~Mara"].book.lessons),"each at their own measure")
+	away("Pell")
+	check(not w.people.has("Oak~Pell") and w.people.has("Oak~Mara"),"they go with whoever dreams them")
+	check(w.join("Oak",9)=="" and not w.people.has("Oak~Mara"),"and when they wake")
+	check(Lucid.line("woke","Oak") in heard("Mara").map(func(l_): return l_.trim_prefix("✦ ")),"she is told")
+	w.people.Oak.peer = 0
+	w.people.Oak.expires = w.tick+480
+	check(ask.call("Oak")==Lucid.line("awake","Oak"),"and they don't come while they are still leaving")
+
+# ------------------------------------------------------------ nothing of them is kept
+
+func sleep():
+	come("Thorn","Healer",Balance.spread("Healer","even",400),Vector2(1.5,0))
+	var mara = come("Mara","Fighter",Balance.spread("Fighter","even",60))
+	know("Mara","Thorn")
+	w.people.Thorn.book.bag["bread"] = 3
+	w.people.Thorn.dirty = true
+	away("Thorn")
+	var path: String = w.path_for("Thorn")
+	var was := FileAccess.get_file_as_string(path)
+	w.lucids.call_for(mara,"Thorn")
+	var l = w.people["Thorn~Mara"]
+	check(l.book.bag.is_empty() and l.book.glints==0,"they bring nothing they own")
+	check(l.book.file=="" and l.dream.real.file=="","neither record knows where it was saved")
+	check(Lucid.worth(l.book.lessons)<=Lucid.worth(mara.book.lessons),"no more than Mara")
+	l.dirty = true
+	l.fight.player.health = 12
+	steps(90)
+	w.checkpoint(l)
+	for g in w.people.values():
+		g.dirty = true
+		w.checkpoint(g)
+	check(FileAccess.get_file_as_string(path)==was,"the friend's save is what it was, to the letter")
+	check(not FileAccess.file_exists(w.path_for("Thorn~Mara")) and DirAccess.get_files_at(w.storage).size()<=4,"and a lucid has none")
+	check(l.fight.motion.passes==mara.fight.motion.passes,"barred ways are open to them as to her")
+
+# ------------------------------------------------------------ they count for nobody
+
+func nobody():
+	var both := two(60,60,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	steps(5)
+	check(w.context(mara).company==0,"they are no company for a teacher")
+	check(not w.sharing.online(l.who) and w.sharing.share("Mara",l.who).ends_with("not in the world."),"nobody shares with them")
+	check(w.action(l,1,"gather","","").is_empty(),"nobody acts in their name")
+	l.told_to(w,[[1,Vector2.RIGHT,true,[]]])
+	check(l.sequence==0,"or steers them")
+	# Alone they earn nobody anything, and with her only her.
+	var s = beast("holt_hound",Vector2(3,0))
+	s.efforts = {l.who:40}
+	s.contributors = {l.who:w.tick}
+	var before: int = mara.book.practice
+	w.award(s,l)
+	check(l.book.practice==Lucid.worth(l.book.lessons) and mara.book.practice==before,"a lucid learns nothing, and Mara nothing for watching")
+	check(w.news.is_empty() or w.news.all(func(n): return not str(n.words).contains("~")),"nobody hears of them")
+	var marrow = beast("old_marrow",Vector2(3,0))
+	w.draw.keepers.append(marrow)
+	marrow.alert = true
+	w.draw.note(l.who,marrow.point)
+	check(marrow.part.is_empty(),"they take no part in what is drawn for")
+	w.draw.note("Mara",marrow.point)
+	check(marrow.part.has("Mara"),"and Mara does")
+	marrow.efforts = {l.who:40,"Mara":4}
+	marrow.contributors = {"Mara":w.tick}
+	w.award(marrow,l)
+	check(w.news.any(func(n): return n.words.get("who")=="Mara"),"what they brought down she did")
+	check(w.news.all(func(n): return not str(n.words).contains("~")),"and nobody hears of a lucid")
+	# On the wire they are a name like any other, and one's own is no obstacle.
+	var card: PackedByteArray = preload("res://picture.gd").card(l)
+	check(card[2]=="Thorn~Mara".length(),"their name goes on a card")
+	mara.fight.motion.point = field
+	l.fight.motion.point = field+Vector2(.5,0)
+	w.elbows.follow(mara,field)
+	w.elbows.follow(l,field)
+	check(w.bodies(mara).is_empty() and w.bodies(l).size()==1,"she walks through her own lucid, which doesn't walk through her")
+
+func beast(id: String,off: Vector2):
+	var s = w.habitat.at_den("Trial "+id)
+	check(s and s.definition.id==id,"a "+id)
+	s.health = s.definition.health
+	s.home = field+off
+	s.point = field+off
+	s.alert = false
+	return s
+
+# ------------------------------------------------------------ what they learn
+
+func learning():
+	var both := two(60,60)
+	var mara = both[0]
+	var l = both[1]
+	var kind: Dictionary = Encounter.FORMS.holt_hound
+	check(l.dream.real.share_of(kind)>.9,"a hound still teaches Thorn")
+	var kept := 0
+	var given := 0
+	for i in 5:
+		kept += w.sharing.divert("Mara",kind,37)
+		given += 37
+	var note: Dictionary = w.lucids.asleep.Thorn
+	check(note.gain>0 and kept+note.gain==given,"nothing is made and nothing lost: %d and %d of %d" % [kept,note.gain,given])
+	check(absf(note.gain-given*.1)<=1.5,"a tenth, as with a share")
+	# A day has its measure.
+	for i in 400:
+		w.sharing.divert("Mara",kind,60)
+	var most := ceili(maxi(Lucid.LEAST,l.dream.real.next_lesson())*Lucid.DATA.a_day)
+	check(note.gain<=most and note.gain>most*.9,"no more than a lesson in a day: %d of %d" % [note.gain,most])
+	check(w.sharing.divert("Mara",kind,60)==60,"and what they can't take stays with Mara")
+	var so_far: int = note.gain
+	w.lucids.date += 1
+	w.sharing.divert("Mara",kind,60)
+	check(note.gain>so_far,"the next day they can learn again")
+	# A friend with a share as well has both, and neither from nothing.
+	come("Ivy","Fighter",Balance.spread("Fighter","even",60),Vector2(2,2))
+	w.sharing.share("Mara","Ivy")
+	so_far = note.gain
+	var ivy: int = w.people.Ivy.book.practice
+	kept = 0
+	for i in 10:
+		kept += w.sharing.divert("Mara",kind,50)
+	check(kept+note.gain-so_far+w.people.Ivy.book.practice-ivy==500,"with a share besides, it still comes to the same")
+	# Awake again.
+	w.notices.clear()
+	var was: int = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn"))).practice
+	var due: int = note.gain
+	check(w.join("Thorn",20)=="","Thorn wakes")
+	check(w.people.Thorn.book.practice==was+due,"what they dreamt is theirs: %d and %d" % [was,due])
+	check(int(JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn"))).practice)==was+due,"and saved")
+	check(heard("Thorn").any(func(line): return "Mara" in line and "a holt hound" in line),"they remember: "+str(heard("Thorn")))
+	check(heard("Thorn").all(func(line): return RegEx.create_from_string("[0-9]").search(line)==null),"without a number")
+	check(note.gain==0 and note.today>0,"it is given once, and the day goes on")
+	away("Thorn")
+	w.notices.clear()
+	w.join("Thorn",21)
+	check(heard("Thorn").is_empty(),"a night without dreams is told of by nobody")
+	check(w.people.Thorn.book.practice==was+due,"and brings nothing")
+	# Whoever has outgrown a creature learns nothing from it, however they came.
+	away("Thorn")
+	var old = come("Pell","Healer",Balance.spread("Healer","even",900),Vector2(3,0))
+	know("Mara","Pell")
+	away("Pell")
+	w.lucids.call_for(mara,"Pell","account of Pell")
+	check(w.people.has("Pell~Mara") and old!=null,"a veteran comes too")
+	check(w.sharing.divert("Mara",kind,60)>=54 and w.lucids.asleep.Pell.gain==0,"and learns nothing from hounds")
+
+# ------------------------------------------------------------ walking along
+
+func walking():
+	var both := two(60,60,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	var worst := [0.0]
+	var jumps := [0]
+	var last := [l.fight.motion.point]
+	var look := func():
+		worst[0] = maxf(worst[0],l.fight.motion.point.distance_to(mara.fight.motion.point))
+		if last[0].distance_to(l.fight.motion.point)>1:
+			jumps[0] += 1
+		last[0] = l.fight.motion.point
+	# A minute across country and back, round whatever stands there.
+	for leg in [Vector2.RIGHT,Vector2(1,1).normalized(),Vector2.UP,Vector2.LEFT,Vector2(-1,-1).normalized(),Vector2.DOWN]:
+		for i in 300:
+			w.steer(mara,mara.sequence+1,leg,true)
+			w.step()
+			look.call()
+	check(worst[0]<8 and jumps[0]==0,"they keep up: %.1f m at most, %d jumps" % [worst[0],jumps[0]])
+	w.steer(mara,mara.sequence+1,Vector2.ZERO,false)
+	steps(180)
+	check(not l.active and l.fight.motion.point.distance_to(mara.fight.motion.point)<4.2,"and stand when she stands")
+	check(l.fight.motion.point.distance_to(mara.fight.motion.point)>.7,"not on her feet")
+	# Through a town, by the ways people walk: from the font in and out of houses.
+	var ways: int = 0
+	for plan in houses(mara.fight.motion):
+		mara.fight.motion.point = plan[0]
+		w.lucids.appear(l,mara)
+		last[0] = l.fight.motion.point
+		steps(20)
+		last[0] = l.fight.motion.point
+		var inside := false
+		for goal in plan:
+			for i in 420:
+				var m = mara.fight.motion
+				if m.point.distance_to(goal)<.4:
+					break
+				w.steer(mara,mara.sequence+1,m.point.direction_to(goal),true)
+				w.step()
+				look.call()
+			w.steer(mara,mara.sequence+1,Vector2.ZERO,false)
+			steps(200,look)
+			inside = inside or l.fight.motion.map.building_at(l.fight.motion.point)!=null
+		ways += int(inside)
+		check(l.fight.motion.point.distance_to(mara.fight.motion.point)<6 and l.fight.motion.storey==mara.fight.motion.storey,"in and out of a house after her")
+	check(ways>0,"they have been in a house: %d" % ways)
+	print("  after her through houses with %d jumps" % jumps[0])
+	# Suddenly somewhere else, they are there as well.
+	mara.fight.motion.point = mara.fight.motion.resume(World.FONT)
+	steps(3)
+	mara.fight.motion.point = field
+	steps(3)
+	check(l.fight.motion.point.distance_to(field)<3,"wherever she is, there they are")
+	# At the font they rest by themselves.
+	mara.fight.motion.point = mara.fight.motion.resume(World.FONT+Vector2(2.5,0))
+	w.lucids.appear(l,mara)
+	l.fight.player.health = l.fight.player.vitality*.5
+	steps(1200)
+	check(l.fight.player.health==l.fight.player.vitality,"they rest at the font: %.0f" % l.fight.player.health)
+
+# Through all twenty doorways of the hive, where a step comes out somewhere else.
+func below():
+	var both := two(60,60,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	var m = mara.fight.motion
+	var lagged := []
+	for s in m.map.seams:
+		m.ensure_at(s.at)
+		m.point = s.at-s["in"]*2.5
+		m.storey = 0
+		m.passes = {"HiveCrack":true,"OldCutFall":true}
+		w.lucids.appear(l,mara)
+		var worst := 0
+		var leaps := 0
+		for i in 240:
+			var before: Vector2 = l.fight.motion.point
+			w.steer(mara,mara.sequence+1,s["in"],i<150)
+			m.passes = {"HiveCrack":true,"OldCutFall":true}
+			w.step()
+			var far: float = before.distance_to(l.fight.motion.point)
+			# Through the doorway is no leap: that one is exactly as long as the doorway is.
+			leaps += int(far>1 and absf(far-s.shift.length())>1)
+			worst = maxi(worst,0 if l.fight.motion.point.distance_to(m.point)<9 else worst+1)
+		if m.point.distance_to(s.at+s.shift)>20:
+			print("  Mara didn't get through ",s.name)
+		check(l.fight.motion.point.distance_to(m.point)<9,"%s: they are with her after it" % s.name)
+		if leaps:
+			lagged.append(s.name)
+	check(lagged.is_empty(),"on their own feet: %s" % [lagged])
+	# Up every flight of stairs there is, and down again.
+	for tile in [Vector2i(5,22),Vector2i(7,20)]:
+		m.map.ensure_chunk(tile)
+	var flights := 0
+	lagged.clear()
+	for tile in m.map.tiles.values():
+		for plan in tile.buildings:
+			for flight in plan.stairs:
+				var way: Vector2 = flight.run.normalized()
+				var head: Vector2 = flight.foot+flight.run
+				if not m.clear_spot(flight.foot-way*.6,flight.low) or not m.clear_spot(head+way*.6,flight.low+1):
+					continue
+				flights += 1
+				for up in [true,false]:
+					m.storey = flight.low if up else flight.low+1
+					m.point = flight.foot-way*.6 if up else head+way*.6
+					w.lucids.appear(l,mara)
+					var goal: Vector2 = head+way*.6 if up else flight.foot-way*.6
+					var leaps := 0
+					for i in 420:
+						var before: Vector2 = l.fight.motion.point
+						w.steer(mara,mara.sequence+1,m.point.direction_to(goal),m.point.distance_to(goal)>.2 and i<240)
+						w.step()
+						leaps += int(before.distance_to(l.fight.motion.point)>1)
+					check(m.storey==(flight.low+1 if up else flight.low),"Mara is up or down")
+					check(l.fight.motion.point.distance_to(m.point)<9 and l.fight.motion.shares_space(m),"and they with her: %.1f m, %d and %d" % [l.fight.motion.point.distance_to(m.point),l.fight.motion.storey,m.storey])
+					if leaps:
+						lagged.append([plan.centre,flight.low,up])
+	check(flights>=5,"there are houses with stairs")
+	print("  over %d flights of stairs, and by simply being there: %s" % [flights,lagged])
+
+# Doors of houses: before the door, inside it, and before it again.
+func houses(m) -> Array:
+	var out := []
+	m.map.ensure_chunk(m.map.key_at(World.FONT))
+	m.ensure_at(World.FONT)
+	for tile in m.map.tiles.values():
+		for plan in tile.buildings:
+			for k in 72:
+				var middle: Vector2 = plan.bounds.get_center()
+				var way := Vector2.from_angle(TAU*k/72)
+				var far: float = plan.bounds.size.length()/2+2.0
+				if out.size()<3 and range(0,int(far/.25)).all(func(i): return m.clear_spot(middle+way*(far-i*.25),0)):
+					out.append([middle+way*far,middle+way*.5,middle+way*far])
+					break
+	return out
+
+# ------------------------------------------------------------ mending
+
+func mending():
+	var both := two(80,80)
+	var mara = both[0]
+	var l = both[1]
+	mara.fight.player.health = mara.fight.player.vitality*.4
+	steps(900)
+	check(mara.fight.player.health>mara.fight.player.vitality*.8,"they mend her: %.0f" % mara.fight.player.health)
+	hale(l)
+	mara.fight.player.blow = 5
+	mara.fight.player.health = 0
+	var up := false
+	for i in 1200:
+		w.step()
+		up = up or mara.fight.player.health>0
+	check(up,"and put her back on her feet")
+	check(w.news.is_empty(),"which is nobody's news")
+	# And she them, which teaches her as with anybody (credit_raise).
+	var other = fresh()
+	w = other
+	both = two(80,80,"Healer","Fighter")
+	mara = both[0]
+	l = both[1]
+	var s = beast("holt_hound",Vector2(30,0))
+	s.felled = {l.who:10.0}
+	l.fight.player.blow = 5
+	l.fight.player.health = 0
+	steps(5)
+	for i in 600:
+		var m = mara.fight.motion
+		w.steer(mara,mara.sequence+1,m.point.direction_to(l.fight.motion.point),true)
+		w.step()
+		if l.fight.player.health>0:
+			break
+	check(l.fight.player.health>0 and s.raisers.has("Mara"),"a lucid can be raised, and it teaches")
+	var weak: float = l.fight.player.health
+	for i in 240:
+		w.steer(mara,mara.sequence+1,mara.fight.motion.point.direction_to(l.fight.motion.point),true)
+		w.step()
+	check(l.fight.player.health>weak+10,"and mended by leaning on them, as anybody: %.0f and %.0f" % [weak,l.fight.player.health])
+	# One whom nobody can raise fades, and sleeps a while.
+	mara.fight.motion.point += Vector2(60,0)
+	l.fight.motion.point = field
+	l.fight.player.blow = 100
+	l.fight.player.health = 0
+	mara.book.stone = false
+	for i in int(Lucid.DATA.stays*60)+120:
+		w.step()
+	check(not w.people.has("Thorn~Mara"),"one whom nobody can raise fades")
+	check(w.lucids.call_for(mara,"Thorn","account of Thorn")==Lucid.line("tired","Thorn"),"and doesn't come again at once")
+	w.tick += int(Lucid.DATA.rest*60)
+	check(w.lucids.call_for(mara,"Thorn","account of Thorn")==Lucid.line("comes","Thorn"),"but in a while")
+
+# ------------------------------------------------------------ fighting
+
+func fighting():
+	var both := two(80,80,"Fighter","Fighter")
+	var mara = both[0]
+	var l = both[1]
+	var s = beast("holt_hound",Vector2(30,0))
+	steps(240)
+	check(not s.alert and s.health==s.definition.health and l.dream.mind.target==null,"they start nothing by themselves")
+	check(l.fight.motion.point.distance_to(mara.fight.motion.point)<5,"and stay with her")
+	s = beast("holt_hound",Vector2(7,0))
+	var bit := false
+	for i in 1800:
+		if s.health<=0:
+			break
+		var m = mara.fight.motion
+		w.steer(mara,mara.sequence+1,m.point.direction_to(s.point),true)
+		w.step()
+		bit = bit or s.efforts.has(l.who)
+	check(s.health<=0 and bit,"they fight beside her")
+	check(mara.book.practice>Lucid.worth(mara.book.lessons)-1 and mara.book.reserve>0,"and she learns from it")
+	check(w.lucids.asleep.Thorn.gain>0 and w.lucids.asleep.Thorn.beast==s.definition.name,"and so do they")
+
+# ------------------------------------------------------------ more than one
+
+func milestones():
+	var both := two(60,60)
+	var mara = both[0]
+	check(Lucid.DATA.most==1 and Lucid.places(mara.book)==1,"one for now")
+	var ivy = come("Ivy","Fighter",Balance.spread("Fighter","even",60),Vector2(0,2))
+	for m in Lucid.DATA.milestones:
+		var s = beast(m.falls,Vector2(4,0))
+		w.draw.keepers = [s]
+		s.alert = true
+		w.draw.note("Mara",s.point)
+		w.draw.note("Thorn~Mara",s.point)
+		w.award(s,mara)
+		check(Lucid.DEED+m.falls not in mara.book.visits,"alone with a lucid %s is no milestone" % m.falls)
+		s.alert = true
+		var there := [mara,ivy]
+		if m.people>2:
+			w.draw.note("Mara",s.point)
+			w.draw.note("Ivy",s.point)
+			w.award(s,mara)
+			check(Lucid.DEED+m.falls not in mara.book.visits,"nor for too few")
+			if not w.people.has("Oak"):
+				come("Oak","Healer",Balance.spread("Healer","even",60),Vector2(0,-2))
+			there.append(w.people.Oak)
+			s.alert = true
+		for g in there:
+			w.draw.note(g.who,s.point)
+		w.award(s,ivy)
+		check(there.all(func(g): return Lucid.DEED+m.falls in g.book.visits),"with real friends %s is, for each of them" % m.falls)
+	check(Lucid.places(mara.book)==1,"and while there may be only one, one it stays")
+	var most: int = Lucid.DATA.most
+	Lucid.DATA.most = 3
+	check(Lucid.places(mara.book)==1+Lucid.DATA.milestones.size() and Lucid.places(ivy.book)==Lucid.places(mara.book),"once there may be more, each milestone counts")
+	come("Pell","Healer",Balance.spread("Healer","even",60),Vector2(3,0))
+	know("Mara","Pell")
+	away("Pell")
+	check(w.lucids.call_for(mara,"Pell","account of Pell")==Lucid.line("comes","Pell") and w.lucids.with("Mara").size()==2,"and a second friend comes")
+	steps(120)
+	Lucid.DATA.most = most
+	# It is in her save, as everything she has done.
+	w.checkpoint(mara)
+	var saved = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Mara")))
+	check(saved.visits.has(Lucid.DEED+Lucid.DATA.milestones[0].falls),"and it is kept")
+
+# ------------------------------------------------------------ over a restart
+
+func kept():
+	check(preload("res://server/vault.gd").backed_up("lucid.json"),"and it is in every backup")
+	two(60,60)
+	w.sharing.divert("Mara",Encounter.FORMS.holt_hound,200)
+	var words := JSON.stringify(w.lucids.record())
+	var again = fresh()
+	again.lucids.restore(JSON.parse_string(words))
+	check(again.lucids.acquainted("Mara","Thorn") and again.lucids.asleep.Thorn.gain==w.lucids.asleep.Thorn.gain and again.lucids.asleep.Thorn.gain>0,"what they know and dreamt outlasts the server")
+	again.lucids.restore({"met":{"A B":"x","C D":-4,"E F":INF},"asleep":{"Oak":{"gain":-5},"Pell":7,"Ivy":{"gain":3,"day":1,"today":1,"with":4,"beast":""}}})
+	check(not again.lucids.met.has("A B") and not again.lucids.met.has("C D") and not again.lucids.asleep.has("Oak") and not again.lucids.asleep.has("Pell") and not again.lucids.asleep.has("Ivy"),"nothing spoilt is believed")
+	again.lucids.restore(null)
+	again.lucids.restore([])
+	again.lucids.date = 105
+	again.lucids.asleep["Rue"] = {"gain":0,"day":100,"today":9,"with":"","beast":""}
+	check(not again.lucids.record().asleep.has("Rue"),"what is over is forgotten")
+	again.lucids.forget("Thorn")
+	check(not again.lucids.asleep.has("Thorn") and not again.lucids.acquainted("Mara","Thorn"),"and somebody new with an old name begins with nothing")
