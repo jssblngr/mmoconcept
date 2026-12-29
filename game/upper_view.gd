@@ -57,10 +57,10 @@ func build(owner_):
 	ashes = thing(cinders(),Forge.paint(),ground)
 	for p in Upper.DATA.island.west:
 		var mist: MeshInstance3D = Flame.new()
-		mist.bed = .62
+		mist.bed = .95
 		mist.tongues = 0
 		mist.embers = 0
-		mist.smoke = 6
+		mist.smoke = 6            # as much as a kettle
 		mist.position = Vector3(p.x-.3,.65,-p.y)
 		add_child(mist)
 		mist.visibility_range_end = 0.0
@@ -148,7 +148,7 @@ func lie_in_wait(p: Vector2,dt: float):
 	for k in mists.size():
 		mists[k].visible = away<520.0 and out>.01
 		if mists[k].visible:
-			mists[k].burn(out*(1.9 if k==0 else 1.5))
+			mists[k].burn(out*(2.6 if k==0 else 2.1))
 	if away<60.0 and int(t)!=_breath:
 		_breath = int(t)
 		if coast.sea and coast.sea.ripples:

@@ -21,7 +21,7 @@ STRUNG = [(0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(6,0),(1,3),(0,5)]
 # The dams one can walk along: from, to. Water lies on both sides.
 # One tile ends at 9216, and no dam may reach over that.
 DAMS = [((5086,9203),(5086,9215.96)),((5086,9216.04),(5086,9249)),((5086,9249),(5106,9301)),((5179,9238),(5174,9296)),((5019,9196),(5012,9161)),((5226,9192),(5262,9192))]
-LODGES = [(5058,9226,1.15),(5130,9268,1.3),(5205,9262,1.),(5010,9180,.9),(5250,9203,.95)]
+LODGES = [(5076.5,9229,1.15),(5111,9284,1.25),(5166,9263,1.05),(5025,9178,.9),(5247,9201.5,1.)]
 
 
 def place(prop, marker, land):
@@ -91,7 +91,7 @@ def place(prop, marker, land):
         p("dam",(x0+x1)/2,(n0+n1)/2,math.degrees(math.atan2(x0-x1,n1-n0)),1.,y=.22,
           length=round(math.hypot(x1-x0,n1-n0),2),width=1.7)
     for k,(x,n,s) in enumerate(LODGES):
-        p("lodge",x,n,k*67,s,y=-.12,number=k)
+        p("lodge",x,n,k*67,s,y=-.42,number=k)
     set_ = []
     for _ in range(4000):
         x,n = dice.uniform(5000,5250),dice.uniform(9165,9335)
@@ -103,19 +103,25 @@ def place(prop, marker, land):
 
     # ------------------------------------------------ 6. the Jam: upper.py CROSSINGS, and what grows on it
     y = .60
+    grown = [[],[]]
     for k in range(230):
         x = dice.uniform(5334,5422)
         if abs(x-5376)<1:
             continue
         side = dice.choice((-1,1))
         n = 8800+side*(dice.uniform(1.1,3.6) if k%3 else dice.uniform(2.6,3.7))
-        kind = dice.choice(["grass_clump_a","grass_clump_a","seed_spikes","fern_a","dandelions","sedge_a"])
-        p("plants/"+kind,x,n,dice.randrange(360),dice.uniform(.8,1.3),y=y,walk=True)
+        grown[x>5376].append((dice.choice([0,0,1,2,3,4]),x,n,dice.randrange(360),dice.uniform(.8,1.3)))
+    # All of it in a few draws (plants/stand.tscn, as the woods are).
+    kinds = ["grass_clump_a","seed_spikes","fern_a","dandelions","sedge_a"]
+    for k,rows in enumerate(grown):
+        x0 = (5353,5401)[k]
+        p("plants/stand",x0,8800,0,1.,y=0.,kinds="PackedStringArray(%s)" % ", ".join(f'"plants/{w}"' for w in kinds),
+          things="PackedFloat32Array(%s)" % ", ".join(f"{w}, {a-x0:.1f}, {y:.2f}, {8800-c:.1f}, {t}, {s:.2f}" for w,a,c,t,s in rows))
     for x,n,s in [(5347,8803.4,.7),(5363,8803.6,.85),(5391,8803.3,.75),(5409,8803.5,.6)]:
         p("trees/sapling_a",x,n,x*7%360,s,y=y-.1)
     p("village/stool",5366.5,8802.3,20,1.2,y=y)
     p("goods/lantern",5367.6,8802.6,0,1.,y=y)
-    marker("resident",5365,8801,"Drury",0,{"resident":"drury"})
+    marker("resident",5381,8801,"Drury",0,{"resident":"drury"})
 
     # ------------------------------------------------ 11. Say and Pardon
     for k,(x,n) in enumerate([(6262,9990),(6862,9888)]):
