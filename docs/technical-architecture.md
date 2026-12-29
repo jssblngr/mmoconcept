@@ -1077,6 +1077,8 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ![A high bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)
 
+**Rock on a low bank is blended.** `cliff_face` paints along the nearest eighth of a turn, and as a wall or as a ledge. Three metres of bank go through several of those within one triangle, which drew its edges like folded paper. `low_face` in the ground shader runs them into each other below 3.5 m and lets go by 5 m. High cliffs, crags and caves are painted as before.
+
 **The water runs level into rock.** A river's surface takes its height from the ground's posts, which drew it up any rock face beside it. [ground.gd](../game/world/ground.gd) `level_at_rock` gives posts of rock that stand 0.6 m over a neighbouring post of water the water's height, in the surface's mesh only. The rock hides the rest. That goes for every shore.
 
 **Measured:** 73 places in 100 are open, 63 in the closest kilometre, and both banks are shut for at most 100 m on end. Whoever signed off where something stands now wakes at most 3.5 m from there. On the widest view the thickest woods draw 476,000 triangles in 170 draws where it was 211,000 in 105. The first sample, with more crowns, took 642,000. High banks and landings cost what the open bank did.

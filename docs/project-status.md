@@ -12,7 +12,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Landings are pale grey shingle now,** by day and by night. The first 800 metres have it as well.
 - **Whoever walks in the riverside woods stays visible.** Most trunks there are bare.
 - **Water meets rock in a clean line,** at every shore. It used to climb a little way up the face.
-- **Not right yet:** a high bank that faces the camera shows straight edges between its light and dark sides, as if folded from paper.
+- **High banks that face the camera** look like one piece of rock now, and no longer as if folded from paper. Only the painting changed: neither land nor protocol.
 - [Choices](decisions.md#29-december--the-banks-of-the-river) · [How it works](technical-architecture.md#the-banks-of-a-river) · [Tests](playtesting.md#098--the-banks-of-the-river)
 
 **Mac route, five minutes, solo.** In [playtesting](playtesting.md#098--the-banks-of-the-river).

@@ -177,6 +177,28 @@ vec4 track(vec2 field, vec2 dx, vec2 dy, float g) {
 	return vec4(color, .38 + .3 * soil.a - .14 * rut);
 }
 
+// Rock is painted along the nearest eighth of a turn, and as a wall or as a ledge. On
+// a bank a few metres high both change within one triangle and drew its edges, like
+// folded paper. There the two paintings run into each other. High cliffs stay as they are.
+vec4 low_face(float span) {
+	float low = 1. - smoothstep(3.5, 5., world.y);
+	if (low < .01) return cliff_face(grain, world, facing, span, .35);
+	float eighths = atan(facing.z, facing.x) * 1.27324;
+	float turn = floor(eighths);
+	float next = smoothstep(.5 - .3 * low, .5 + .3 * low + .001, eighths - turn);
+	float ledge = smoothstep(.74 - .16 * low, .74 + .16 * low + .001, facing.y);
+	vec4 sum = vec4(0.);
+	for (int i = 0; i < 4; i++) {
+		float w = (i % 2 == 0 ? 1. - next : next) * (i < 2 ? 1. - ledge : ledge);
+		if (w < .02) continue;
+		float at = (turn + float(i % 2)) * .785398;
+		float up = i < 2 ? min(facing.y, .73) : max(facing.y, .75);
+		float out_ = sqrt(1. - up * up);
+		sum += vec4(cliff_face(grain, world, vec3(cos(at) * out_, up, sin(at) * out_), span, .35).rgb, 1.) * w;
+	}
+	return vec4(sum.rgb / sum.a, .87);
+}
+
 // The colour of one kind, and in w how proud it stands where kinds meet.
 vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span, inout float pools) {
 	float g = textureGrad(grain, field * .09, dx * .09, dy * .09).r;
@@ -218,7 +240,7 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span, inout float pools)
 		}
 		return beach;
 	}
-	return cliff_face(grain, world, facing, span, .35);
+	return low_face(span);
 }
 
 void fragment() {
