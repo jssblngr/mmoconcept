@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally", above the normal actions. And: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away."
 
-**On the branch `claude/clever-mayer-vrhqm3`, not on `main`,** together with 0.101. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.102.0`, protocol 93, archive 34, tile check still `79607d6d04d4`, on top of 0.100. Shared play only.
+**On `main` since 29 December,** together with 0.101. The creator put it there before playing it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.102.0`, protocol 93, archive 34, tile check still `79607d6d04d4`, on top of 0.100. Shared play only.
 
 - **A small row above the bar while a lucid walks with you,** on the keys after the bar's own: 7 as they see fit, 8 stay close, 9 wait here, 0 lead them. No other key is new.
 - **Leading:** for 20 seconds you steer them, the view goes with them, and you stand still with your eyes closed. A blow opens them, and so do Esc and anything you do yourself. Then 30 seconds of rest.
@@ -20,7 +20,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones". Only travelers of other accounts, in the shape of their own training but at your measure, and they learn a little by it, as from a share.
 
-**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac, and no person has played with one. **Host and players update together.** It never was on `main` by itself and comes with 0.102. Shared play only.
+**On `main` since 29 December, with 0.102.** It never was there by itself. Built and tested on Linux, not tried on a Mac, and no person has played with one. **Host and players update together.** Shared play only.
 
 - **A friend who is signed out can walk with you in their sleep,** as their *lucid*. Travelers page (O), choose the friend, **Bring along**. Or `/lucid Name` and `/unlucid`.
 - **As strong as you are,** whoever it is. A newcomer and a veteran of a thousand ranks do about equally well beside you.

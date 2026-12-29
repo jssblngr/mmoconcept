@@ -1844,7 +1844,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 29 December · Fast asleep
 
-*Version 0.101.0, on a branch. It comes with 0.102.*
+*Version 0.101.0. It came to `main` with 0.102.*
 
 **Creator direction.** "You can only bring along lucidities [...] of characters who are not on your account." "The characters you bring along with you gain a small amount of experience, similar to a share." "They can retain their stat distribution, but the total averages to yours, since you're summoning them into your reality." Then: "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones you complete in the game."
 
@@ -1873,7 +1873,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 29 December · At your word
 
-*Version 0.102.0, on a branch.*
+*Version 0.102.0.*
 
 **Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally? any others?" The toolbar goes above the normal actions. "This could be used as a [pet] toolbar for wardens if they can later learn to befriend creatures." Then: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away. How far away can you be and still be attached to the lucid? Would his pathing work to return to you? Does the lucid teleport back to you and return to normal behavior after a set distance of separation?"
 
