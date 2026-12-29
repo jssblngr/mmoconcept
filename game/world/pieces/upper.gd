@@ -25,6 +25,33 @@ const RINGS := {
 	"lodge":[[0,0,1.9],[-1.5,.4,1.0],[1.5,.3,1.0]],
 	"greatstone":[[-.75,0,.8],[0,0,.95],[.75,0,.8]],"snout":[[0,0,1.25]]}
 
+# What is cut in the beam of the Open Camp. Whoever stands by reads it on a card, as they
+# would a signpost (waymark.gd), which asks for these two.
+const RULE := "Leave it as you’d have liked to find it."
+var arms: Array[String] = []
+var note := ""
+
+func set_up():
+	super()
+	if kind!="leanto" or not is_inside_tree() or has_node("_Rule"):
+		return
+	note = "Cut in the beam: “%s”" % RULE
+	if not Engine.is_editor_hint():
+		add_to_group("signposts")
+	var cut := Label3D.new()
+	cut.name = "_Rule"
+	cut.text = RULE
+	cut.font_size = 40
+	cut.outline_size = 0
+	cut.pixel_size = .0070
+	cut.modulate = Color("241a10")
+	cut.shaded = true
+	cut.double_sided = false
+	cut.alpha_cut = Label3D.ALPHA_CUT_DISCARD
+	cut.visibility_range_end = 40.0
+	cut.position = Vector3(0,2.38,1.364)
+	add_child(cut)
+
 func automatic() -> Array:
 	match kind:
 		"leanto":
@@ -285,7 +312,7 @@ func leanto() -> Array:
 	for x in range(8):
 		Jetty.grained(f,Vector3(0,.5,1).normalized())
 		var a := -2.7+x*.771
-		f.stick(Vector3(a,1.16,-1.55),Vector3(a,2.60,1.62),.055,.05,Jetty.tone(f,bark),6)
+		f.stick(Vector3(a,1.16,-1.55),Vector3(a,2.44,1.18),.055,.05,Jetty.tone(f,bark),6)
 	var g := Forge.new(331)
 	# Bark in sheets, laid like slates, and moss where nobody has been up to see.
 	for row in 6:
@@ -332,11 +359,11 @@ func lodge() -> Array:
 			var far: float = 2.35*cos(t*PI*.5)*(1.0+.09*sin(i*2.7+number))+.02
 			return Vector3(cos(a)*far*1.12,1.62*sin(t*PI*.5)-.25,sin(a)*far)))
 	for r in 4:
-		between(g,rings[r],rings[r+1],MUD.darkened(.12*(r%2)))
+		between(g,rings[r],rings[r+1],MUD.darkened(.35+.12*(r%2)))
 	# Sticks, peeled and grey, any way at all but mostly down.
-	for k in 150:
+	for k in 230:
 		var a := g.rng.randf()*TAU
-		var t := g.rng.randf()
+		var t := pow(g.rng.randf(),1.7)
 		var far := 2.45*cos(t*PI*.5)
 		var y := 1.66*sin(t*PI*.5)-.20
 		var at := Vector3(cos(a)*far*1.12,y,sin(a)*far)

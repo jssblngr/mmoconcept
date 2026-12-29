@@ -13,6 +13,19 @@
 			["{heron_steps}", 3090, 5176],
 			["The halfway fire", 3768, 3885]
 		]},
+		{"title": "Past the Notch", "stops": [
+			["{notch}, the Put-Down", 4690, 7543],
+			["The Argument", 4639, 8328],
+			["The Open Camp", 4560, 8636],
+			["The Three Rounds", 3905, 8650],
+			["{lodge_flats}, a dam", 5086, 9205],
+			["{jam}", 5365, 8799],
+			["The Last Bench", 5562, 10334],
+			["Say", 6262, 9986],
+			["Pardon", 6862, 9884],
+			["The drive camp", 6050, 8688],
+			["The island in {mudpool}", 5914, 9194]
+		]},
 		{"title": "Lakes and wild country", "stops": [
 			["{talon}", 5236, 5722],
 			["A canoe on {talon}", 5665.2, 5937.4, "canoe"],

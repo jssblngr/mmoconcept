@@ -68,6 +68,35 @@ Nobody explains it. Ask, and they say: "Well. It's cold out there." It's [them](
 
 *Never seen, never named, no picture, no entry. The fence creaks at night, all along, as if a good many people had sat down against it.*
 
+## The places as built
+
+*Built 29 December. Everything of [the places](#the-places) but Sinners Refuge, the Kettles and the blanket fence. What stands where is [upper_marks.py](../tools/penobay/upper_marks.py), the things themselves are [pieces/upper.gd](../game/world/pieces/upper.gd) and [jam.gd](../game/world/pieces/jam.gd), and what answers somebody is [upper.gd](../game/upper.gd) with its words and places in [upper.json](../game/data/upper.json).*
+
+![The Open Camp by night](art/upper/open-camp.jpg)
+
+- **The Put-Down.** A bath with rain in it, half a spinet propped on logs, a clock, an anvil, an anchor, a loom, a grindstone, a cart, trunks. And the door, shut, in its own frame, with a knocker.
+- **The Argument.** The woods' own pines, bowed over. The cords have one low tone, made in code. It drops by a third as the sky closes, which it does before it rains, and grows with the wind.
+- **The Open Camp.** Laid, burning or out. E lights it. It burns ten minutes. Then E is *Lay it again for whoever is next*. Whoever comes after finds it as it was left. If nobody laid it, it's ashes. The rule can be read on the beam, and on a card near it. After a restart of the server it is laid.
+- **Lodge Flats.** Four dams one can walk along, over the big pond from shore to shore and back, and five lodges.
+- **The Jam.** Seven metres wide, heaped high up the river and low towards the camera. Drury works his way along it from west to east every day, and knows whose boots those are.
+- **Say and Pardon.** Within five metres of one, what is said is heard within nine metres of the other. The other stone says it: *The stone*, and never who it was. It has the length and pace of all speech, since it is the same speech, and nobody on the way hears it. A light has no voice there either. Playing alone, whoever stands still at one for a quarter of a minute may get a word back, about one time in five, and not again for a long while.
+- **The island.** Two stones that breathe out four times a minute, by the world's own clock, so everybody sees the same breath. For half an hour or so either side of midnight, if somebody is near and nobody runs, the third opens after a quarter of a minute, turns to whoever is nearest, looks for a little over a minute, and shuts. It shuts at once if anybody runs.
+- **The Last Bench** stands at the water's edge at 5562, 10337, fifty metres on from where the way ends. At the place on the list there was only grass to look at. Flat stones lead there.
+- **The drive camp.** Four shelves of boots. One pair is missing, and stands outside.
+- **The Three Rounds.** A cairn on each. Fences across the path, the first stretch of each laid flat, the way everything goes. A boulder on the inside, rubbed smooth at one height, with wool on it.
+
+![Whoever stands there around midnight](art/upper/mudpool.jpg)
+
+**Fish.** At the Last Bench, by the beach: cusk by night, salmon morning and evening, togue early, and Old Interest from late afternoon until morning. They are only data. Each goes by the name of a fish that behaves as it does (a salmon is a trout there), so nothing new is sent. **Old Interest** takes small fish off the line, as Old Arrears does. He can be held by the best there is, who misses none of fifteen quick pulls. He goes back.
+
+**What was decided on the way**
+- How the fire stands, and how far the eye is open, go in the byte that already tells how high the kneeling company's fire burns. No two of the three can be seen from one place. No new message, and nothing saved.
+- The lakes are wide and the camera sees some thirty metres, so **the island can't be seen from either shore** in ordinary play. One has to go there, by canoe. The mist is drawn to five hundred metres, for whoever sees that far from a height.
+- In winter the ice doesn't yet leave that side free.
+- Nobody can sit down by the fire: players can't sit anywhere yet.
+
+**Tests:** `tests/upper_marks.gd`, and `sh tools/upper.sh` for the stones and the fire with a server and two players. `tests/upper_views.gd` makes the pictures.
+
 ## Who lives in Sinners Refuge
 
 Nine or so, of all peoples. Each has done one thing. They tell it differently every time, and it's never quite as bad as they think.

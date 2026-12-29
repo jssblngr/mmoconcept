@@ -10,17 +10,17 @@ script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1848965744]
 
-[node name="UpperRails358" type="Node3D" parent="Props" unique_id=1690317904 instance=ExtResource("2_r2")]
+[node name="UpperRails140" type="Node3D" parent="Props" unique_id=1881110454 instance=ExtResource("2_r2")]
 transform = Transform3D(0.37622, 0, -1.03366, 0, 1.10000, 0, 1.03366, 0, 0.37622, 83.66, 30.53, -155.73)
 number = 0
 pose = "flat"
 walk_through = true
 
-[node name="UpperRails359" type="Node3D" parent="Props" unique_id=562958395 instance=ExtResource("2_r2")]
+[node name="UpperRails141" type="Node3D" parent="Props" unique_id=253120439 instance=ExtResource("2_r2")]
 transform = Transform3D(0.48221, 0, -0.98867, 0, 1.10000, 0, 0.98867, 0, 0.48221, 91.11, 28.70, -153.47)
 number = 0
 
-[node name="UpperRubbed360" type="Node3D" parent="Props" unique_id=907875780 instance=ExtResource("3_r3")]
+[node name="UpperRubbed142" type="Node3D" parent="Props" unique_id=138099860 instance=ExtResource("3_r3")]
 transform = Transform3D(-1.06733, 0, -0.26611, 0, 1.10000, 0, 0.26611, 0, -1.06733, 40.37, 31.70, -160.68)
 number = 0
 

@@ -18,7 +18,7 @@ length = 36.0
 width = 1.7
 
 [node name="UpperLodge58" type="Node3D" parent="Props" unique_id=1845763503 instance=ExtResource("3_r3")]
-transform = Transform3D(-0.03315, 0, -0.94942, 0, 0.95000, 0, 0.94942, 0, -0.03315, 66.00, -0.12, -179.00)
+transform = Transform3D(-0.03490, 0, -0.99939, 0, 1.00000, 0, 0.99939, 0, -0.03490, 63.00, -0.42, -177.50)
 number = 4
 
 [node name="UpperGnawed67" type="Node3D" parent="Props" unique_id=763135722 instance=ExtResource("4_r4")]

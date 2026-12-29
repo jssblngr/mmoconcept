@@ -15,23 +15,23 @@ script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1827922760]
 
-[node name="UpperGreatstone314" type="Node3D" parent="Props" unique_id=1417193172 instance=ExtResource("2_r2")]
+[node name="UpperGreatstone96" type="Node3D" parent="Props" unique_id=1443791319 instance=ExtResource("2_r2")]
 transform = Transform3D(1.08673, 0, -0.27095, 0, 1.12000, 0, 0.27095, 0, 1.08673, 118.00, 6.40, -6.00)
 number = 0
 
-[node name="UpperMossyRockA315" type="Node3D" parent="Props" unique_id=1443926475 instance=ExtResource("3_r3")]
+[node name="UpperMossyRockA97" type="Node3D" parent="Props" unique_id=410985475 instance=ExtResource("3_r3")]
 transform = Transform3D(0.45000, 0, 0.00000, 0, 0.45000, 0, -0.00000, 0, 0.45000, 121.38, 5.94, -7.03)
 
-[node name="UpperMossyRockB316" type="Node3D" parent="Props" unique_id=268485281 instance=ExtResource("4_r4")]
+[node name="UpperMossyRockB98" type="Node3D" parent="Props" unique_id=151587544 instance=ExtResource("4_r4")]
 transform = Transform3D(0.11922, 0, 0.51642, 0, 0.53000, 0, -0.51642, 0, 0.11922, 120.01, 6.04, -8.49)
 
-[node name="UpperMossyRockC317" type="Node3D" parent="Props" unique_id=96697110 instance=ExtResource("5_r5")]
+[node name="UpperMossyRockC99" type="Node3D" parent="Props" unique_id=1253500379 instance=ExtResource("5_r5")]
 transform = Transform3D(-0.54826, 0, 0.26741, 0, 0.61000, 0, -0.26741, 0, -0.54826, 117.87, 6.24, -9.00)
 
-[node name="UpperMossyRockD318" type="Node3D" parent="Props" unique_id=1218828915 instance=ExtResource("6_r6")]
+[node name="UpperMossyRockD100" type="Node3D" parent="Props" unique_id=529064588 instance=ExtResource("6_r6")]
 transform = Transform3D(-0.28319, 0, -0.34972, 0, 0.45000, 0, 0.34972, 0, -0.28319, 115.78, 6.51, -8.36)
 
-[node name="UpperMossyRockE319" type="Node3D" parent="Props" unique_id=273062169 instance=ExtResource("7_r7")]
+[node name="UpperMossyRockE101" type="Node3D" parent="Props" unique_id=1218968771 instance=ExtResource("7_r7")]
 transform = Transform3D(0.32630, 0, -0.41765, 0, 0.53000, 0, 0.41765, 0, 0.32630, 114.54, 6.76, -6.83)
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=43492485 instance=ExtResource("8_r8")]

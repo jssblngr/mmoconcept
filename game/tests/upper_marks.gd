@@ -13,6 +13,9 @@ const Protocol = preload("res://protocol.gd")
 const Ground = preload("res://world/ground.gd")
 const Marks = preload("res://world/pieces/upper.gd")
 const Content = preload("res://content.gd")
+const Bench = preload("res://tests/making/bench.gd")
+const Fishing = preload("res://making/fishing.gd")
+const Angling = preload("res://angling.gd")
 var motion
 var checks := 0
 var failures := 0
@@ -35,6 +38,7 @@ func run():
 	told()
 	places()
 	drury()
+	fish()
 	print("Upper marks: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
 
@@ -117,6 +121,8 @@ func told():
 		s.seek(0)
 		var back: float = Protocol.get_glass(s)[2]
 		check(Upper.offer(Upper.camp(),0,back)==Upper.offer(Upper.camp(),0,value) and absf(back-value)<.005,"%.2f comes out as %.3f" % [value,back])
+	var hum: AudioStreamWAV = View.drone()
+	check(hum.data.size()==44100 and hum.loop_end==22050,"the cords have a tone that meets itself")
 	check(View.note(.95,0)<View.note(.1,0)-.2,"the cords hum lower before it rains")
 
 func open(p: Vector2) -> bool:
@@ -150,6 +156,24 @@ func places():
 
 # As upper_marks.py has them.
 const DAMS := [[Vector2(5086,9203),Vector2(5086,9249)],[Vector2(5086,9249),Vector2(5106,9301)],[Vector2(5179,9238),Vector2(5174,9296)],[Vector2(5019,9196),Vector2(5012,9161)],[Vector2(5226,9192),Vector2(5262,9192)]]
+
+# The beach at the Last Bench. The fish of the lakes are data (data/making.json): each goes by
+# the name of one that behaves as it does.
+func fish():
+	var bench := Bench.new(3)
+	var w = bench.work("longreach")
+	check(bench.motion.clear_spot(w.stand,0) and w.away(w.stand)<=w.reach,"one can stand there and cast")
+	for from in [w.stand,Vector2(5552,10350),Vector2(5590,10351.5)]:
+		for k in 16:
+			check(w.water(Fishing.lands(from,Vector2.from_angle(k*TAU/16)*.6,w.tuning,w.water)),"a cast from %s finds water" % from)
+	var kinds: Dictionary = w.tuning.kinds
+	check(kinds.trout.item=="landlocked_salmon" and kinds.eel.item=="cusk" and kinds.pollock.item=="togue" and kinds.old.title=="Old Interest","salmon, cusk, togue and him")
+	check(bench.work("west_water").tuning.kinds.trout.item=="brook_trout" and bench.work("west_water").tuning.kinds.old.title=="Old Arrears" and kinds.chub.item=="chub","and nobody else's fish have changed")
+	for fish in w.shoal:
+		check(w.water(w.place_of(fish.entry,0,3.0)),"%s lives in the water" % fish.spec.title)
+	var spare := Angling.best_spare()
+	check(Angling.fight(kinds.pollock,20.0,spare,w.tuning).beyond and not Angling.fight(kinds.pollock,60.0,0,w.tuning).beyond,"a togue wants somebody who can fish")
+	check(Angling.fight(kinds.old,80.0,0,w.tuning).beyond and not Angling.ready(kinds.old,85.0,0,w.tuning) and not Angling.fight(kinds.old,100.0,spare,w.tuning).beyond,"and he the best there is")
 
 func drury():
 	var man: Dictionary = Residents.PEOPLE.drury
