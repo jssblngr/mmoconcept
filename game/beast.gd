@@ -204,11 +204,11 @@ const FORMS := {
 	# CALL is weeping, STALK coming nearer, WATCH not daring to, FEED sitting by somebody.
 	# HIDE is what is left when it has gone to pieces, REST that it isn't there.
 	"sorry":{"kin":"quad","model":"sorry","shadow":[.72,.5],"belly":.62,"flex":0.0,"leap":0.0,"sorry":true,"poses":{
-		Pose.CALL:{PITCH:40,REAR:.8,SINK:.35,NECK:-66,HEAD:-34,EAR:.6},
-		Pose.WATCH:{PITCH:20,REAR:.35,SINK:.45,NECK:-26,HEAD:-16,EAR:1,STIFF:1},
-		Pose.STALK:{SINK:.12,NECK:-34,HEAD:-8,EAR:.5},
-		Pose.FEED:{PITCH:46,REAR:.45,SINK:.5,NECK:-20,HEAD:-20,EAR:0},
-		Pose.HIDE:{SINK:1,NECK:-40,EAR:1},Pose.REST:{SINK:1,NECK:-40,EAR:1}}},
+		Pose.CALL:{PITCH:40,REAR:.8,SINK:.35,NECK:-66,HEAD:-34,EAR:.1,TAIL:42},
+		Pose.WATCH:{PITCH:20,REAR:.35,SINK:.45,NECK:-26,HEAD:-16,EAR:.1,STIFF:1,TAIL:24},
+		Pose.STALK:{SINK:.12,NECK:-34,HEAD:-8,EAR:.1},
+		Pose.FEED:{PITCH:46,REAR:.45,SINK:.5,NECK:-20,HEAD:-20,EAR:.1,TAIL:48},
+		Pose.HIDE:{SINK:1,NECK:-40,EAR:.1},Pose.REST:{SINK:1,NECK:-40,EAR:.1}}},
 	# FEED is picking up what has fallen off it.
 	"bailiff":{"kin":"quad","model":"bailiff","shadow":[2.9,.6],"belly":.40,"flex":4.0,"washing":true,"poses":{
 		Pose.FEED:{PITCH:-13,NECK:-46,HEAD:-6,NIBBLE:.8,EAR:.4},

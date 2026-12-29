@@ -16,7 +16,7 @@ def slantback():
     """A goat as heavy as a bear, in a coat to its knees. The legs on its left are short,
     because that is where the hill is."""
     c = Clay("slantback",vox=.0185,tris=1250,soft=.12,skin=.06)
-    B,D,P = "938467","3f342a","c9baa0"
+    B,D,P = "5b4f43","2b2420","a89a82"
     c.bone("root",(0,1.00,.42)); c.bone("spine",(0,1.03,.06),"root"); c.bone("chest",(0,1.04,-.32),"spine")
     c.bone("neck",(0,1.12,-.54),"chest"); c.bone("head",(0,1.30,-.80),"neck"); c.bone("jaw",(0,1.22,-.88),"head"); c.bone("tail1",(0,1.12,.76),"root")
     c.ball((0,.99,.40),(.28,.32,.34),"root",B); c.cone((0,1.00,.32),(0,1.01,-.28),.32,.34,("root","chest"),B,sx=.86)
@@ -43,8 +43,8 @@ def slantback():
                 w = radii[3]
                 c.cone(q[3]+[t*w*.42,w*.95,-w*.1],q[3]+[t*w*.5,w*.35,-w*.75],w*.62,w*.5,names[2],"1b1512",HORN,.1,k=.004,tag="hoof")
     def paint(p,n,k,t):
-        k = mix(k,hexed(P),ease(.2,.95,up(n))*ease(1.05,1.35,p[:,1])*.55)
-        k = mix(k,hexed("6f6353"),ease(.95,.70,p[:,1])*ease(.45,.7,p[:,1])*.55)
+        k = mix(k,hexed(P),ease(-.35,.5,up(n))*ease(.75,1.10,p[:,1])*ease(-.22,.0,p[:,2])*.85)
+        k = mix(k,hexed("3f362e"),ease(.95,.70,p[:,1])*ease(.45,.7,p[:,1])*.55)
         k = mix(k,hexed(D),ease(.05,0,np.abs(p[:,0]))*ease(.5,.9,up(n))*(p[:,2]>-.6)*.45)       # a dark line down its back
         k = mix(k,hexed(D),ease(-.92,-.99,p[:,2])*ease(.3,.8,up(n))*.35)
         return k*(.76+.46*noise(p*[1,.45,1],.07,5))[:,None]
@@ -53,15 +53,15 @@ def slantback():
     for s,tag in SIDES:
         c.eye((s*.096,1.355,-.925),.021,"head","120d08","b98a34",(s,.12,-.42))
         # Heavy horns: up, back and out, ridged by the years.
-        c.tube([(s*.055,1.42,-.80),(s*.13,1.62,-.70),(s*.24,1.68,-.46),(s*.36,1.58,-.26),(s*.42,1.44,-.20)],[.062,.056,.046,.030,.002],"head","6d5c47",HORN,.35,sides=6,steps=9,tip="3a2f25")
+        c.tube([(s*.055,1.42,-.80),(s*.13,1.60,-.72),(s*.22,1.62,-.52),(s*.29,1.45,-.40),(s*.32,1.25,-.50),(s*.35,1.20,-.70),(s*.40,1.30,-.80)],[.072,.070,.064,.056,.044,.028,.002],"head","97815c",HORN,.45,sides=6,steps=13,tip="c9b48c")
     down = lambda p: np.stack([np.sign(p[:,0])*.12,-np.ones(len(p)),np.full(len(p),.18)],-1)
     # The coat: long locks all round, hanging, and longest along the belly.
-    c.tufts(lambda p,n: ease(.72,.86,p[:,1])*ease(1.18,.96,p[:,1])*ease(.15,.6,np.abs(n[:,0])+.5*np.abs(n[:,2]))*(p[:,2]>-.62),down,.30,.036,190,tip="b7a888",lift=.10,seed=2,jitter=.16)
-    c.tufts(lambda p,n: ease(.9,.7,p[:,1])*ease(-.1,-.7,up(n))*(p[:,1]>.55),(0,-1,.2),.24,.036,60,color="7d705d",tip="a4977f",lift=.4,seed=3,jitter=.16)
-    c.tufts(lambda p,n: ease(.16,0,np.abs(p[:,0]))*ease(.3,.8,up(n))*(p[:,2]>-.7)*(p[:,2]<.6),(0,.1,1),.15,.032,46,tip="efe6d2",lift=.42,seed=4)
-    c.tufts(lambda p,n: ease(.2,.7,np.abs(n[:,0]))*(p[:,1]>.34)*(p[:,1]<.72),(0,-1,.1),.15,.026,60,tip="8d806b",lift=.14,seed=5)
-    c.tufts(lambda p,n: ease(0,-.7,up(n)-.3*n[:,2])*(p[:,2]<-.5)*(p[:,2]>-.78)*(p[:,1]>.95),(0,-1,.1),.26,.034,34,tip="efe6d2",lift=.25,seed=6)
-    c.tube([(0,1.14,-.98),(0,.98,-1.02),(0,.80,-.99)],[.050,.036,.003],"jaw",P,FUR,.8,sides=5,steps=3,tip="efe6d2")
+    c.tufts(lambda p,n: ease(.72,.86,p[:,1])*ease(1.18,.96,p[:,1])*ease(.15,.6,np.abs(n[:,0])+.5*np.abs(n[:,2]))*(p[:,2]>-.62),down,.30,.036,190,tip=None,lift=.10,seed=2,jitter=.16)
+    c.tufts(lambda p,n: ease(.9,.7,p[:,1])*ease(-.1,-.7,up(n))*(p[:,1]>.55),(0,-1,.2),.24,.036,60,color="3f362e",tip="5f5447",lift=.4,seed=3,jitter=.16)
+    c.tufts(lambda p,n: ease(.16,0,np.abs(p[:,0]))*ease(.3,.8,up(n))*(p[:,2]>-.7)*(p[:,2]<.6),(0,.1,1),.15,.032,46,tip="4a4038",lift=.42,seed=4)
+    c.tufts(lambda p,n: ease(.2,.7,np.abs(n[:,0]))*(p[:,1]>.34)*(p[:,1]<.72),(0,-1,.1),.15,.026,60,tip="4d443a",lift=.14,seed=5)
+    c.tufts(lambda p,n: ease(0,-.7,up(n)-.3*n[:,2])*(p[:,2]<-.5)*(p[:,2]>-.78)*(p[:,1]>.95),(0,-1,.1),.26,.034,34,color="332b25",tip="5b4f43",lift=.25,seed=6)
+    c.tube([(0,1.14,-.98),(0,.98,-1.02),(0,.80,-.99)],[.050,.036,.003],"jaw","332b25",FUR,.8,sides=5,steps=3,tip="5b4f43")
     c.tube([(0,1.14,.72),(0,1.17,.85),(0,1.05,.93)],[.06,.05,.005],"tail1",B,FUR,.8,sides=5,steps=3)
     return c
 
@@ -70,7 +70,7 @@ def candle_moth():
     """A moth as big as two hands, the grey-green and white of what grows on bark. Bones
     wing<1 fore, 2 hind>_L/R turn at the shoulder; there are no legs to speak of."""
     c = Clay("candle_moth",vox=.0045,tris=420,soft=.018,skin=.012,detail=3.)
-    W,G,D = "c4c3ae","8f9a80","55584a"
+    W,G,D = "d6cfb6","a59f88","625a4a"
     c.bone("root",(0,0,0)); c.bone("head",(0,.004,-.045),"root"); c.bone("tail1",(0,0,.03),"root")
     c.ball((0,.004,-.018),(.026,.024,.034),"root",W,FUR,.9); c.ball((0,.004,-.058),(.017,.016,.016),"head",W,FUR,.7)
     c.cone((0,0,.012),(0,-.004,.098),.022,.009,("root","tail1"),W,fur=.8)
@@ -102,7 +102,7 @@ def sorry():
     """A small thing in a skin two sizes too large for it, with warts and hardly any hair.
     Its eyes are good. Somebody should tell it."""
     c = Clay("sorry",vox=.0070,tris=1800,soft=.040,skin=.024,detail=2.2)
-    B,D,P = "8c7763","5a4a3e","b59f86"
+    B,D,P = "85766a","8a6058","b88f80"
     c.bone("root",(0,.215,.13)); c.bone("spine",(0,.235,.02),"root"); c.bone("chest",(0,.240,-.09),"spine")
     c.bone("neck",(0,.255,-.15),"chest"); c.bone("head",(0,.315,-.225),"neck"); c.bone("jaw",(0,.285,-.255),"head"); c.bone("tail1",(0,.22,.27),"root")
     def flesh(a,b,ra,rb,bone,col=B,**k):
@@ -117,8 +117,8 @@ def sorry():
     for z,y,r,o in ((-.112,.226,.133,"chest"),(-.152,.236,.128,"neck"),(-.190,.250,.114,"neck")):
         c.ball((0,y,z),(r,r*1.02,.026),o,B,SKIN,.6,k=.006,pitch=30)
     flesh((0,.265,-.14),(0,.305,-.22),.085,.078,("chest","neck"))
-    c.ball((0,.330,-.245),(.083,.074,.080),"head",B,SKIN,.5,k=.03); flesh((0,.306,-.285),(0,.283,-.345),.052,.043,"head",P,k=.022,sx=1.12)
-    flesh((0,.272,-.262),(0,.256,-.325),.043,.030,"jaw",P,k=.012); c.ball((0,.300,-.386),(.030,.022,.016),"head","4a3436",SKIN,.1,k=.008,tag="nose")
+    c.ball((0,.330,-.245),(.083,.074,.080),"head",B,SKIN,.5,k=.03); flesh((0,.306,-.285),(0,.279,-.372),.052,.040,"head","a88a7c",k=.022,sx=1.10)
+    flesh((0,.272,-.262),(0,.250,-.348),.043,.028,"jaw",P,k=.012); c.ball((0,.300,-.412),(.031,.024,.018),"head","1f1717",SKIN,.1,k=.008,tag="nose")
     for s in (-1,1):
         c.ball((s*.055,.262,-.285),(.026,.044,.036),"head",P,SKIN,.55,k=.010,roll=s*8)     # jowls
         c.ball((s*.045,.362,-.292),(.030,.012,.022),"head",B,SKIN,.5,k=.008,roll=s*20,pitch=-12)   # a worried brow
@@ -139,7 +139,7 @@ def sorry():
     def paint(p,n,k,t):
         k = mix(k,hexed(D),ease(.45,.72,noise(p,.060,6))*.50)
         k = mix(k,hexed(P),ease(-.1,-.8,up(n))*.45)
-        k = mix(k,hexed("96706a"),ease(.35,.20,p[:,1])*ease(-.24,-.34,p[:,2])*.35)
+        k = mix(k,hexed("ece4d8"),ease(.030,.014,np.abs(p[:,0]))*ease(.315,.345,p[:,1])*ease(-.21,-.26,p[:,2])*(1-t.get("nose",0))*.9)      # a white blaze
         return k*(.80+.36*noise(p,.022,3))[:,None]
     c.paint = paint; c.model()
     b = c.body
@@ -151,16 +151,17 @@ def sorry():
         if all(np.linalg.norm(v-q)>.036 for q in spots) and (abs(v[0])>.02 or v[2]>-.2):
             spots.append(v); r = rng.uniform(.0065,.0135); n = b["n"][i]
             bone = c.bones[int(np.argmax(b["w"][i]))]
-            c.tube([v-n*r*.5,v+n*r*.30,v+n*r*.62],[r*1.2,r*1.0,r*.55],bone,"857560",SKIN,.5,sides=6,steps=2,tip="a89078"); c.pieces[-1]["w"][:] = b["w"][i]
+            c.tube([v-n*r*.5,v+n*r*.30,v+n*r*.62],[r*1.2,r*1.0,r*.55],bone,"9a7266",SKIN,.5,sides=6,steps=2,tip="c08d80"); c.pieces[-1]["w"][:] = b["w"][i]
             if rng.random()<.22:
                 d = unit(n+rng.normal(0,.3,3))
                 c.tube([v+n*r*.4,v+d*.026+[0,-.006,0]],[.0013,.0003],bone,"3a322a",FUR,.3,sides=3,steps=1); c.pieces[-1]["w"][:] = b["w"][i]
     for s,tag in SIDES:
         c.bone("ear"+tag,(s*.066,.362,-.215),"head")
-        c.ear((s*.062,.362,-.215),(s*.140,.275,-.205),.040,"ear"+tag,B,"a07f78",(s*.4,-.2,-1),kind=SKIN,round_=True,cup=.2)
+        c.ear((s*.062,.362,-.215),(s*.112,.185,-.245),.052,"ear"+tag,"76605a","a9786e",(-s*.95,-.1,-.3),kind=SKIN,round_=True,cup=.25)
         c.eye((s*.043,.338,-.303),.0225,"head","1a120e","6b4a2c",(s*.45,.25,-.85))
-    c.tube([(0,.225,.262),(0,.215,.300),(.012,.180,.318)],[.018,.012,.003],"tail1",B,SKIN,.5,sides=5,steps=3)
-    c.tufts(lambda p,n: ease(.03,0,np.abs(p[:,0]))*ease(.5,.9,up(n))*(p[:,2]<-.18)*(p[:,1]>.37),(0,.3,.6),.050,.004,9,color="3a322a",tip="5c5146",lift=.7,seed=3,jitter=.4)
+    c.bone("tail2",(.02,.10,.36),"tail1")
+    c.tube([(0,.225,.250),(.004,.165,.315),(.03,.075,.385),(.10,.032,.455),(.20,.026,.455)],[.030,.025,.020,.014,.004],["tail1","tail2"],"857068",SKIN,.5,sides=6,steps=8)
+    c.tufts(lambda p,n: ease(.03,0,np.abs(p[:,0]))*ease(.5,.9,up(n))*(p[:,2]<-.18)*(p[:,1]>.37),(0,.3,.6),.050,.004,11,color="cfc6ba",tip="f0eae0",lift=.7,seed=3,jitter=.4)
     return c
 
 

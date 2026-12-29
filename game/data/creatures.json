@@ -1799,7 +1799,7 @@
 			"wake_delay": 0.7,
 			"variants": {
 				"slantback": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
-				"old_slantback": {"weight": 1.0, "tint": "5d5348", "scale": 1.16, "health": 42, "xp": 260, "lesson": 22.0, "damage": 50.0, "guard_reduction": 14.0, "totters": 2.1, "lies_for": 5.0, "wise_for": 12.0}
+				"old_slantback": {"weight": 1.0, "tint": "b9b2a4", "scale": 1.16, "health": 42, "xp": 260, "lesson": 22.0, "damage": 50.0, "guard_reduction": 14.0, "totters": 2.1, "lies_for": 5.0, "wise_for": 12.0}
 			}
 		},
 		"candle_moth": {
