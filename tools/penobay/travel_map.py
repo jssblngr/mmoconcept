@@ -14,6 +14,8 @@ from numba import njit
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+import deep
+
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = json.loads((ROOT/"game/world/baked/index.json").read_text())
 OUT = ROOT/"docs/art"
@@ -65,9 +67,21 @@ class Sheet:
         cells[j0:j1,i0:i1][np.hypot(x-t*dx,n-t*dn)<r-.001] = value
 
 
+def fogged(easts, norths):
+    """Whether each place lies past Fort Rostock's east gate. Those woods stay in the fog on
+    purpose (docs/world-map.md): no gold, no ways, no picture. Their outline is deep.py's own."""
+    past = deep.past_gate()
+    return past[np.clip((norths/8).astype(int),0,past.shape[0]-1)][:,np.clip((easts/8).astype(int),0,past.shape[1]-1)]
+
+
+def middles(low, count, step):
+    return low+(np.arange(count)+.5)*step
+
+
 def reach(land, hive, ways, toll):
     """What can be walked to on the surface and below, with these ways open."""
     up,down = land.open.copy(),hive.open.copy()
+    up &= ~fogged(middles(land.east,up.shape[1],STEP),middles(land.north,up.shape[0],STEP))
     for w in (WAYS[name] for name in ways):
         below = w["tile"][0]>=DEEP
         (hive if below else land).stamp(down if below else up,w["a"],w["b"],w["r"],True)
@@ -149,6 +163,9 @@ def routes():
     found = {}
     for name,ways,toll in [("first",[],False),("paid",[],True),("taught",TAUGHT,True),("all",TAUGHT+SHARED,True)]:
         found[name],found[name+"_hive"] = reach(land,hive,ways,toll)
+        j,i = np.nonzero(found[name][::8,::8])
+        if deep.depth(land.east+i*8*STEP,land.north+j*8*STEP).any():
+            raise SystemExit("The woods past Fort Rostock would be on the map. See deep.py past_gate.")
         print(f"{name:7s}{found[name].sum()*STEP*STEP/1e6:7.2f} km2 above ground",flush=True)
     fonts = {f["name"]:f["at"] for f in INDEX["fonts"]}
     ends = {"Cedarhearth":fonts["CedarhearthSpring"],"Tamarak":fonts["TamarakSpring"],"Fort Rostock":fonts["RostockWell"]}
@@ -201,7 +218,8 @@ def draw():
         raise SystemExit("The game could not walk to "+", ".join(lost))
 
     def frame(a, per):
-        """Averages cells or ground pixels down to the picture's own."""
+        """Averages cells or ground pixels down to the picture's own, as far as it reaches."""
+        a = a[:,:int(EAST-east)//METRES*per]
         a = a.reshape(a.shape[0]//per,per,a.shape[1]//per,per).mean((1,3))[::-1]
         out = np.zeros((H,W))
         x,y = int(east-WEST)//METRES,H-int(north-SOUTH)//METRES-a.shape[0]
@@ -217,7 +235,7 @@ def draw():
         im = Image.open(f).convert("RGB")
         im = im.resize((im.width//METRES,im.height//METRES),Image.Resampling.LANCZOS)
         near.paste(im,((x*TILE-WEST)//METRES,(NORTH-y*TILE)//METRES-im.height))
-    want = {(x//2,y//2) for x,y in TILES["tiles"] if x<DEEP}
+    want = {(x//2,y//2) for x,y in TILES["tiles"] if x<DEEP and x//2*2*TILE<EAST}
     if len(blocks)!=len(want):
         raise SystemExit(f"{len(want)-len(blocks)} overhead pictures are missing. See the logs in {WORK}.")
     picture.paste(near,(0,0),Image.fromarray(built))
@@ -245,6 +263,11 @@ def draw():
         return np.isin(marks,1+np.flatnonzero(ndimage.sum(m,marks,range(1,n+1))>60))
 
     first = area(data["first"])
+    # Past the fort the picture shows bare mountains, as beyond the other cliffs, and nothing of the woods.
+    fog = ndimage.distance_transform_edt(~fogged(middles(WEST,W,METRES),middles(SOUTH,H,METRES)[::-1]))
+    bare = np.median(rgb[~built&(water<.5)&(fog>100)&(fog<300)],0)
+    soft = ndimage.gaussian_filter(((fog<70)&~ndimage.binary_dilation(first,iterations=12)).astype(float),4)[...,None]
+    rgb = rgb*(1-soft)+bare*soft
     # For the painted map (painted_maps.py): the same land, ways and minutes.
     Image.fromarray(np.uint8(first)*255).resize((W//2,H//2)).convert("1").save(ROOT/"tools/penobay/walk.png",optimize=True)
     ways = json.loads((WORK/"routes.json").read_text())

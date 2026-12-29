@@ -5,6 +5,8 @@
 #   sh tools/penobay/travel_map.sh
 # Needs the project imported, Godot 4.7.2 on PATH (or GODOT=/path/to/godot),
 # xvfb, DejaVu fonts, and Python with numpy, scipy, numba and Pillow.
+# "Illegal instruction" in the logs on another machine than last time: the graphics
+# driver kept shaders made for the old one. Set MESA_SHADER_CACHE_DISABLE=true.
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 godot="${GODOT:-godot}"

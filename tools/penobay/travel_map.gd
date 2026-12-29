@@ -119,7 +119,7 @@ func photograph(shard: int,shards: int):
 	scene.light.sun.directional_shadow_max_distance = 620
 	var blocks := {}
 	for key in Map.shared().tile_keys:
-		if not Ground.deep(key):
+		if not Ground.deep(key) and key.x/SPAN*SPAN*Map.TILE<FRAME.end.x:
 			blocks[Vector2i(key.x/SPAN,key.y/SPAN)] = true
 	var list := blocks.keys()
 	list.sort()
