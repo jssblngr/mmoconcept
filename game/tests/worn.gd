@@ -238,6 +238,13 @@ func rules():
 	check(b.record().worn.Shirt=="flax","nor saved")
 	b.try_on(false)
 	check(b.outfit().Shirt=="flax","and off again")
+	for shown in [false,true]:
+		b.geared = shown
+		b.hood = shown
+		b.try_on(true)
+		check(b.geared and not b.hood and b.record().get("geared",false)==shown and b.record().hood==shown,"seen in it, and what is saved is as before")
+		b.try_on(false)
+		check(b.geared==shown and b.hood==shown,"and so is how they are seen, afterwards")
 	b.viewing = true
 	b.try_on(true)
 	check(not b.trying,"never online")

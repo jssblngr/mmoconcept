@@ -15,8 +15,9 @@ const TABS := {"settings":"Settings","graphics":"Graphics","keys":"Keys"}
 const CLOSE := Rect2(WIDE-40,8,32,32)
 const PICK := 270.0          # how wide the choices at the right of a row are
 const NOTCHES := 12          # steps of volume, 3 dB each, as F1 and F2 move it
-# Every key, for now, the development ones too. Cmd is written ⌘ on a Mac and
-# Ctrl elsewhere. The last word says where a key works, if not everywhere.
+# Every key. Cmd is written ⌘ on a Mac and Ctrl elsewhere. The last word says
+# where a key works, if not everywhere: "dev" is wherever the development panel
+# has something on it (dev_list.gd).
 # tests/system.gd fails when the game answers to a key that is missing here.
 const COLUMNS := [
 	[
@@ -55,27 +56,13 @@ const COLUMNS := [
 			["V","Camera angle"],
 			["Scroll, +, −","Zoom"],
 			["F11","Full screen"],
+			["F3","Frame rate and position"],
 			["F4","Hide the interface"],
 			["F8","Sound on or off"],
 			["F1 / F2","Quieter, louder"],
 		]],
 		["Development",[
-			["F3","Frame rate and position"],
-			["F7","Next body. Shift, solo: look"],
-			["K, X","Invincible, and to fall","solo"],
-			["R","Restart at full strength","solo"],
-			["Ctrl + Shift + R","Erase all and start fresh","solo"],
-			["S","Learn a lesson. Shift: ten","solo"],
-			["Shift + L, B, E","Torch, borrowing, errand","solo"],
-			["T, Y","Hour, and moon. Shift: back","solo"],
-			["W","Seasons and weather","solo"],
-			["F9","Places. Shift: next region","solo"],
-			["F10","A helper stands here","solo"],
-			["D","Dazed. Shift: another kind","solo"],
-			["J","Painted look. Shift: back","solo"],
-			["U, Z","All clothes, and each weapon","solo"],
-			["N","Sail in again. Aboard: skip on","solo"],
-			["Shift + C, G, H","A look’s cloak, sword, hood","solo"],
+			["Shift + F12","All of it, in one panel","dev"],
 		]],
 	],
 ]
@@ -357,6 +344,8 @@ func draw_keys():
 	words("Grey keys do nothing "+("online." if coast.net else "in solo play.")+(" On a laptop the F keys may need fn." if OS.get_name()=="macOS" else ""),Vector2(LEFT,HIGH-14),ACROSS,13,MUTED)
 
 func works(entry: Array) -> bool:
+	if entry.size()>2 and entry[2]=="dev":
+		return not coast.dev.List.of(coast).is_empty()
 	return entry.size()<3 or (entry[2]=="online")==(coast.net!=null)
 
 static func spelled(keys: String) -> String:

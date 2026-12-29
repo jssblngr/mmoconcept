@@ -3546,6 +3546,29 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.103 · One key for all of it
+
+Version 0.103.0, protocol 94, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel)
+
+**Older routes below name keys that are gone.** [Which button each one is now](dev-panel.md#which-key-is-which-button).
+
+**Mac route, five minutes, solo.**
+1. **Shift+F12,** or fn+Shift+F12 on a MacBook. Does it open? Point at a few buttons and read the line below.
+2. **Press An hour on** until it is dark, then **Seasons and weather…** and choose something. Esc.
+3. **Shift+F12, Go to a place…** Pick one. Is anything cut off?
+4. **Run, and open the panel while running.** You should run on. Press **Nothing hurts** on the way.
+5. **Next look** and **Next weapon,** a few times each. Can you see enough of yourself beside the panel? Then **All clothes**, and again for your own.
+6. **Erase everything…,** and then **Keep them.** Is it plain enough what it would do?
+7. **Press the old keys:** T, K, R, S, N. Nothing should happen.
+- *To judge:* is anything missing, or in the wrong group? Is there one you press so often that it should have a key again?
+
+- **`tests/dev_panel.gd`,** ten seconds: everything of the brief is on it once, every word fits, it stands clear of bar, prompt and dock at three window sizes, it takes turns with the other pages, the old keys do nothing alone with or without Shift and Ctrl, erasing asks and "twice on the same place" isn't yes, what works aboard, and what a real and a development server's players get. It also presses whatever isn't marked as kept and compares the save. **That found one:** All clothes was saved as "in their own clothes". Put right.
+- **The tests that pressed the old keys** press the panel now, or call what the key called: route, landmarks, canoe, sunfire, strays, voyage, daze, wisp, peers, training, loan, torches, named, weapons, lagoon, archery, stride and system. None was taken out. `daze` tried that Ctrl+D is not D, and now that D is nothing.
+- **`tests/system.gd`** also looks the other way round now: no key stands on the Keys page that nothing listens for.
+- **Linux, Godot 4.7.2: 0 failures** before (27 suites and `life.sh`) and after, in route, combat, traveler, hunt, replay, landmarks, canoe, sunfire, strays, voyage, daze, wisp, training, loan, torches, named, weapons, lagoon, moonlight, stride, archery, bar, satchel, giving, select, display, atlas, worn, born, ember, accounts, sharing, company, content, chat, hands, system, chunking, `life.sh`, `shared.sh` and `online.sh`. In `shared.sh` a client changes its body by the panel on a real development server.
+- **Pictures** at 1280 × 720 (`tests/dev_panel_views.gd`): beside the bar, asking, with the character page in its place and back, aboard, and on a development server.
+- **Not tried on a Mac.** Whether macOS or the Godot editor keeps Shift+F12 for itself is unknown.
+
 ## 0.102 · At your word
 
 Version 0.102.0, protocol 93, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--at-your-word) · [How it works](technical-architecture.md#0102--orders-for-whoever-walks-with-you)

@@ -35,7 +35,7 @@ static var FIRST_BAG: String = GOODS.first_bag
 static var CHARTS: Dictionary = Content.data("maps").charts
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may have: the painted figures (painted.gd CAST, which the
-# server need not load to check a name), in the order F7 steps through them.
+# server need not load to check a name), in the order the development panel steps through them.
 # Cosmetic only: the server stores the choice and shows it to others but never
 # reads it for play. Append only: snapshots send a place in this list.
 const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f",
@@ -370,7 +370,8 @@ var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Bo
 # really wear and own stays as it is.
 var trying := false
 var tried := {}
-# And the body they do it in, which solo play can change for a look (J, F7).
+var unseen := [false,false]     # whether their own clothes and their hood showed before
+# And the body they do it in, which solo play can change for a look.
 var shown_body := ""
 
 func fitting() -> String:
@@ -385,10 +386,16 @@ func outfit() -> Dictionary:
 	return out
 
 func try_on(on: bool):
+	var was := trying
 	trying = on and not viewing
 	tried = {}
-	geared = geared or trying
-	hood = hood and not trying
+	if trying and not was:
+		unseen = [geared,hood]
+		geared = true
+		hood = false
+	elif was and not trying:
+		geared = unseen[0]
+		hood = unseen[1]
 
 # ---- who can wear what (data/items.json barred, only, band)
 
@@ -1275,7 +1282,7 @@ func record() -> Dictionary:
 		data["under"] = under
 	if guise!=Guise.PLAIN:
 		data["guise"] = guise
-	if geared:
+	if unseen[0] if trying else geared:
 		data["geared"] = true
 	if not Needs.bare(errands):
 		data["errands"] = errands
@@ -1424,7 +1431,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":archive.NEWEST,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":archive.NEWEST,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":unseen[1] if trying else hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 

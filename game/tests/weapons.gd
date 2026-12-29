@@ -298,12 +298,9 @@ func keys():
 		scene.try_weapon(false)
 		check(scene.book.lent=="","and there is nothing to try there")
 		scene.disembark()
-	var event := InputEventKey.new()
-	event.keycode = KEY_Z
-	event.pressed = true
 	var had := []
 	for i in 4:
-		scene._unhandled_input(event) if scene.has_method("_unhandled_input") else scene._input(event)
+		scene.dev.use("weapon")
 		had.append(scene.book.wielded())
 		check(scene.hero.weapon==scene.book.wielded() and scene.panel.actor.weapon==scene.hero.weapon,"both pictures show it: "+scene.hero.weapon)
 		scene.fight.player.cooldown = 0.0
@@ -311,7 +308,7 @@ func keys():
 			scene.present(Vector2.ZERO,DT)
 		check((scene.hero.made!=null and scene.hero.made.visible)==scene.hero.Moves.MODELS.has(scene.hero.weapon) or scene.hero.reach.has("Sword"),"in the hand: "+scene.hero.weapon)
 	had.sort()
-	check(had==["Dagger","Maul","Short","Sword"],"Z goes round them all (%s)" % [had])
+	check(had==["Dagger","Maul","Short","Sword"],"it goes round them all (%s)" % [had])
 	# The number of the sword goes to the other one, once there is one.
 	scene.book.lent = ""
 	scene.book.blade = "Dagger"
@@ -326,7 +323,7 @@ func keys():
 	check(scene.bar.Deeds.note(scene,"sword").contains("dagger"),"and it says which comes next")
 	scene.panel.act(["Dagger","arm"])
 	check(scene.book.blade=="Dagger","or from the page")
-	# Online the key does nothing at all.
+	# Online it does nothing at all.
 	scene.net = Link.new()
 	scene.try_weapon(false)
 	var was: String = scene.book.wielded()

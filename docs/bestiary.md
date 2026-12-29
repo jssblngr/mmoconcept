@@ -139,7 +139,7 @@ What holds: by blue light, whoever keeps away from them goes unnoticed about hal
 | A moose | 12 | 0% | 50% | 100% |
 | Two gloam hounds | 13.5 | 0% | 0% | 0% |
 
-**To look at them on a Mac, solo, unharmed:** **Shift+W** takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further **Shift+W** asks for something else: fold up, strike, fall apart, and at last it takes you to a real lot of stones, where nothing is held back.
+**To look at them on a Mac, solo, unharmed:** **Wood creatures** on the development panel (**Shift+F12**) takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further press asks for something else: fold up, strike, fall apart, and at last it takes you to a real lot of stones, where nothing is held back.
 
 ## Danger, since 0.77
 

@@ -57,7 +57,7 @@ func run():
 	print("Grafted seen failures %d · %s" % [failures,steps])
 	quit(1 if failures else 0)
 
-# Shift+W to its end, as a key press comes: before the frame's own work (grafted_show.gd).
+# The look at them to its end, as a press comes: before the frame's own work (grafted_show.gd).
 # Once the preview is over, nobody at the real stones may be left undrawn.
 func after_the_show():
 	scene.arrive(load("res://grafted_show.gd").HERE)

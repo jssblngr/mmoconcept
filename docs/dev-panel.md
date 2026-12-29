@@ -1,52 +1,57 @@
 # One panel for development, and later for a GM
 
-A brief for whoever builds it. **Nothing of this is built yet.** Written on 29 December, at 0.102. The key list was read from `_unhandled_input` in [coast.gd](../game/coast.gd).
+**The solo panel is built,** in 0.103. **The GM's part is a proposal,** and nothing of it is built or decided.
+
+![The panel, beside the bar](art/interface/development.jpg)
 
 ## What the creator asked for
 
 "We need to clean up the interface and actions. So many random keybinds and button presses, especially for our solo dev mode. Can we please move all of the dev actions into a single organized panel under one button [...] that same dev menu will become a gm menu on the live server and allow gm powers."
 
 - **The key is Shift+F12.** It was to be Insert at first, which Mac laptops don't have. The key above Tab stays free for something players can do. On a MacBook it is probably fn+Shift+F12. Nothing in the game uses F12.
-- **It is work for a session of its own.**
 
-## What moves in
+## Which key is which button
 
-Everything here is solo play only, unless it says otherwise. Once the panel has it, its key should go.
+For older routes and notes that still name the keys. Everything here is solo play only, unless it says otherwise.
 
-| Group | Now on | What it does |
+| Group | Was on | Button |
 | --- | --- | --- |
-| Time and weather | T, Shift+T | An hour on, or back |
-| | Y, Shift+Y | The moon's next phase, or the last |
-| | W | Season, weather, snow and hour ([forecast.gd](../game/forecast.gd), a panel already) |
-| Places | F9, Shift+F9 | The list of places ([landmarks.gd](../game/landmarks.gd), a panel already), or the next region |
-| | N | Sail in again. Aboard, it skips a step ([voyage.gd](../game/voyage/voyage.gd)) |
-| Yourself | K | Nothing hurts you |
-| | X | Fall where you stand |
-| | S, Shift+S | Learn one lesson, or ten. **Kept in the save** |
-| | R | Start again at full strength |
-| | Ctrl+Shift+R | **Erases the whole save.** The panel should ask first |
-| To try | Shift+E | The errands |
-| | Shift+B, Shift+F3 | What is borrowed, and what the hill gives |
-| | Shift+L | A torch burns down in a minute |
-| | D, Shift+D | Dazed, and another kind |
-| | Shift+K | Creatures with a name fall at one blow and leave their part |
-| | F10, Shift+F10 | A helper stands here, or is badly hurt |
-| | Shift+W | The Blackspruce animals side by side |
-| Looks | F7, Shift+F7, J, Shift+J | Bodies and painted looks. F7 works on a development server too |
-| | U | Every garment there is |
-| | Z, Shift+Z | Each weapon |
-| | G, H, Shift+C | A look's sword, hood and cloak |
-| The picture | F3 | Frame rate and position. Online too, and in System already |
-| | F4 | Hides the interface. Online too |
+| Time and weather | T, Shift+T | **An hour on**, **An hour back** |
+| | Y, Shift+Y | **Next moon**, **Previous moon** |
+| | W | **Seasons and weather…** ([forecast.gd](../game/forecast.gd)) |
+| Places | F9 | **Go to a place…** ([landmarks.gd](../game/landmarks.gd)) |
+| | Shift+F9 | **Next region** |
+| | N | **Sail in again**, *kept*. Aboard it is **Skip a step**, on a development server too |
+| Yourself | K | **Nothing hurts** |
+| | X | **Fall down** |
+| | R | **Start again at full strength** |
+| | S, Shift+S | **Learn a lesson**, **Learn ten**, *kept* |
+| | Ctrl+Shift+R | **Erase everything…**, *kept*. Asks first |
+| To try | Shift+E | **The errands** |
+| | Shift+B | **Borrowing** |
+| | Shift+W | **Wood creatures** |
+| | Shift+K | **Named ones**. The part they leave is *kept* |
+| | D, Shift+D | **Dazed**, **Another kind** |
+| | F10, Shift+F10 | **A helper here**, **A hurt helper** |
+| | Shift+L | **Quick torch** |
+| | Shift+F3 | **The hill's light** |
+| Looks | F7 | **Next body**. On a development server too, where it is *kept* |
+| | Shift+F7 | **Next study** |
+| | J, Shift+J | **Next look**, **Previous look** |
+| | Z, Shift+Z | **Next weapon**, **Own training** |
+| | U | **All clothes** |
+| | G | **Hide the sword** |
+| | H | **Raise the hood** |
+| | Shift+C | **Next cloak** |
+| The picture | F3, F4 | **Frame rate**, **Hide all this**. Both keys stay, online too |
 
-- **S and U** mean something else online, where they share and stop sharing. With the development keys gone they mean one thing.
-- **F3 and F4** are useful to players as well. Whether they stay on keys is a choice.
-- **The Keys page** ([system.gd](../game/system.gd) `COLUMNS`) loses its Development half, and `tests/system.gd` checks that every key is listed.
-- **Tests press these keys:** landmarks, canoe, sunfire, voyage, daze, wisp, peers and training. They should then ask the panel, or call what the key called.
+*Kept* means kept in the save, and has an orange mark on the panel. S and U mean one thing now: to share with somebody online, and to stop.
+
+**How it is made** and how to add to it: [technical architecture](technical-architecture.md#0103--the-development-panel). **A route to try it:** [playtesting](playtesting.md#0103--one-key-for-all-of-it).
 
 ## The part that needs a decision first
 
-[AGENTS.md](../AGENTS.md) says: "Keep every gameplay decision on the server and admin commands off the network." A GM menu on the live server puts some of them on the network. So the creator has to change that rule knowingly before anything of it is built. The solo panel needs no such decision and can come first.
+[AGENTS.md](../AGENTS.md) says: "Keep every gameplay decision on the server and admin commands off the network." A GM menu on the live server puts some of them on the network. So the creator has to change that rule knowingly before anything of it is built.
 
 **Proposed for the live server, not decided:**
 - **Being a GM is given on the server's own machine,** in its console, to an account by name. Nothing a client sends can make anybody one.
@@ -57,4 +62,4 @@ Everything here is solo play only, unless it says otherwise. Once the panel has 
 - **How a GM looks is there already:** `cloak NAME` in the server window gives them the hooded figure ([host guide](host-guide.md)). It gives no powers.
 - **Play and work apart.** A GM who learns or wins something with these powers cheapens it for the others. Either the powers belong to a traveler of their own, or using one ends what could be learned for a while.
 
-**The smallest step to try it:** the panel in solo play, filled from a list. Then the same panel on the private development server with two or three commands, since that server is nobody's real world.
+**The smallest step to try it:** the panel is filled from a list already, and has a short list of its own on the private development server. Two or three commands could be tried there next, since that server is nobody's real world.

@@ -674,7 +674,7 @@ static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictio
 		out[id] = gate
 	return out
 
-# 0.48: the places F9 lists in solo play (landmarks.gd).
+# 0.48: the places the development panel lists in solo play (landmarks.gd).
 const WAITING := ["canoe","river","narrows","crosswind","refuge"]   # what a stop may have waiting there (coast.gd go_see)
 static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","groups"],"the file")

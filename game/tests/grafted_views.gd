@@ -249,7 +249,7 @@ func gait():
 		if t<.1: c.position = at+off
 		c.position = c.position.lerp(at+off,.15)
 
-# What Shift+W shows, asked for in turn.
+# What the panel shows of them, asked for in turn.
 func show():
 	stand(HERE,23.5,true,18,20)
 	for i in 4:

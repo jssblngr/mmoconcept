@@ -1,7 +1,7 @@
 extends RefCounted
 
-# Development, solo only: somebody to be found by. F10 leaves a helper standing
-# somewhere. If you fall far from them (X falls at will), get up as a light and
+# Development, solo only: somebody to be found by. The panel leaves a helper standing
+# somewhere. If you fall far from them (the panel does that at will), get up as a light and
 # come close, they follow it, at a runner's pace and round whatever a runner has
 # to go round, and raise you once they reach your body. Nobody online is ever
 # followed by one, and a real friend may do as they like.

@@ -199,4 +199,4 @@ There is nothing new to see, only things that should not have changed. Two minut
 
 1. By the font at Pebblewick (East 1440, North 3935): **E** still rests, speaks to residents and picks up piles, as before.
 2. **F** lights the torch, **Shift+F** changes hands. The code that holds the arm up was tidied, so look that it is still held up and ahead, standing and running.
-3. **F7** through a few bodies with the torch lit.
+3. **Next body**, on the development panel (**Shift+F12**), through a few bodies with the torch lit.

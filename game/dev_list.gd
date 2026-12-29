@@ -1,0 +1,190 @@
+# What stands on the development panel (dev_panel.gd), and what each of it does.
+# The panel itself knows none of this: it draws whatever list it is given, so that
+# another list can stand there for somebody else (docs/dev-panel.md).
+#
+# Playing alone it is all of it. On a private development server it is the little
+# that server allows (world.gd, "body"), and on any other server nothing, so the
+# panel does not open there. Nothing here is a power over a server: what is asked
+# of one it checks for itself, as it always has.
+#
+# A list is columns of groups, a group is [title, rows], a row is one item or two:
+#   id     what tests and the panel call it by
+#   label  what the button says
+#   does   what it does, told below when it is pointed at
+#   run    what happens
+#   on     whether it is so now (drawn in gold)
+#   no     why it can't be done now, or ""
+#   kept   whether it changes the save for good (a gold mark)
+#   asks   what is asked first, or ""
+extends RefCounted
+
+const Wardrobe = preload("res://wardrobe.gd")
+const Moonlight = preload("res://moonlight.gd")
+# The studies, in the order of traveler.gd preview_fern.
+const STUDIES := ["Painted traveler","Fern","Fern human • equipped gear","Tide","Tide human • equipped gear",
+	"Knott","Knott • equipped gear","Frosk","Frosk • equipped gear","Male Alder","Male Alder • equipped gear",
+	"Female Alder","Female Alder • equipped gear","Male Dwarf","Male Dwarf • equipped gear",
+	"Female Dwarf","Female Dwarf • equipped gear","Female Knott","Female Knott • equipped gear",
+	"Female Frosk","Female Frosk • equipped gear"]
+const AT_SEA := "Not aboard ship."
+const DOWN := "Not while you are down."
+const BUSY := "Not while your hands are at work."
+const AFLOAT := "Not in the canoe."
+
+static func item(id: String,label: String,does: String,run: Callable,more:={}) -> Dictionary:
+	var out := {"id":id,"label":label,"does":does,"run":run,"on":false,"no":"","kept":false,"asks":""}
+	out.merge(more,true)
+	return out
+
+static func of(coast) -> Array:
+	if not coast.net:
+		return alone(coast)
+	return shared(coast) if coast.net.get("dev")==true else []
+
+# ---------------------------------------------------------------- the lists
+
+static func alone(coast) -> Array:
+	var book = coast.book
+	var fight = coast.fight
+	var hero = coast.hero
+	# Why not, from what always can be done to what needs most.
+	var ashore: String = AT_SEA if coast.voyage else ""
+	var up: String = ashore if ashore else DOWN if fight.player.health<=0 else ""
+	var land: String = up if up else AFLOAT if coast.aboard() else ""
+	var hands: String = up if up else BUSY if coast.stage.at_it else ""
+	var both: String = land if land else hands
+	return [[
+		["Time and weather",[
+			[item("hour_back","An hour back","The world's clock goes back an hour.",hour.bind(coast,-1.0),{"no":ashore}),
+			item("hour","An hour on","The world's clock goes on an hour.",hour.bind(coast,1.0),{"no":ashore})],
+			[item("moon_back","Previous moon","Back to the moon's last phase, at the same hour.",moon.bind(coast,true),{"no":ashore}),
+			item("moon","Next moon","On to the moon's next phase, at the same hour.",moon.bind(coast,false),{"no":ashore})],
+			[item("weather","Seasons and weather…","Any month, sky, snow, ice or hour at once. Opens in place of this.",coast.open_forecast,{"no":ashore})],
+		]],
+		["Places",[
+			[item("places","Go to a place…","The list of places, the canoe's among them. Opens in place of this.",coast.open_landmarks,{"no":ashore})],
+			[item("region","Next region","Each named region of the map in turn.",coast.jump.bind(""),{"no":up}),
+			item("skip","Skip a step","On to the next part of the passage, or ashore from the last.",coast.voyage.skip,{"no":"Not behind the curtain." if coast.voyage.busy else ""}) if coast.voyage else
+			item("sail","Sail in again","Over from the mainland once more, to choose again who you are. What you have and know stays.",coast.sail_again,{"no":up,"kept":true})],
+		]],
+		["Yourself",[
+			[item("invincible","Nothing hurts","Nothing can hurt you until you press it again, start again or quit.",invincible.bind(coast),{"on":fight.invincible,"no":up}),
+			item("fall","Fall down","You fall where you stand, as if beaten.",func(): coast.friend_here().fell(),{"no":up})],
+			[item("restart","Start again at full strength","At the font, well, and owing nobody. What lies on the ground is gone.",coast.reset.bind(false),{"no":ashore})],
+			[item("lesson","Learn a lesson","One lesson in the skill you are training. It is yours for good.",coast.cram.bind(1),{"no":up,"kept":true}),
+			item("lessons","Learn ten","Ten lessons in the skill you are training. They are yours for good.",coast.cram.bind(10),{"no":up,"kept":true})],
+			[item("erase","Erase everything…","Your traveler and all they have and know. It asks first.",coast.reset.bind(true),{"kept":true,
+				"asks":"Erase this traveler, with all they have and know, and begin again aboard ship? There is no way back."})],
+		]],
+	],[
+		["To try",[
+			[item("errand","The errands","What comes before borrowing, a step at each press: three for a healer, four for a Fighter, then yourself again.",coast.try_errand,{"on":not coast.errand.is_empty(),"no":both}),
+			item("loan","Borrowing","A Fighter who can borrow, then a healer with three hurt friends, then yourself again.",coast.try_loan,{"on":not book.before.is_empty() and coast.errand.is_empty(),"no":both})],
+			[item("wood","Wood creatures","What lives in the Blackspruce, close by and harmless. Each press asks them for something else.",coast.look_at_them,{"on":coast.wood_show!=null,"no":up}),
+			item("named","Named ones","The next creature with a name falls at one blow and leaves its part. The part is yours for good.",named.bind(coast),{"on":coast.named.sure,"no":ashore,"kept":true})],
+			[item("daze","Dazed","About twelve seconds in which your eyes lie. Again to clear them.",coast.be_dazed.bind(false),{"on":coast.daze!=null,"no":land}),
+			item("daze_kind","Another kind","Dazed with another way to tell who is real, or without the swaying.",coast.be_dazed.bind(true),{"no":land})],
+			[item("helper","A helper here","Somebody waits where you stand, and counts as company. Again beside them sends them away.",coast.place_helper,{"on":coast.helper_at.is_finite(),"no":land}),
+			item("hurt","A hurt helper","A helper badly hurt before you, and your Spirit is out.",coast.hurt_helper,{"no":land if land else "" if fight.care.equipped(book) else "For a Healer with the ember in hand."})],
+			[item("torch","Quick torch","Your torch burns a night in a minute. Again for your own torches as they were.",coast.hurry_torch,{"on":not book.hurried.is_empty(),"no":ashore}),
+			item("light","The hill's light","The light that ten lessons on the hill would give, until you press it again or quit.",coast.lend_light,{"on":Moonlight.lent,"no":ashore})],
+		]],
+		["Looks",[
+			[item("body","Next body","The next of the peoples, fighting as one born to them until your next lesson.",body.bind(coast),{"no":ashore}),
+			item("study","Next study","The old studies in turn: Fern, Tide, the Knotts, Frosks, Alders and Dwarves.",study.bind(coast),{"on":hero.fern_preview!=0,"no":ashore})],
+			[item("look_back","Previous look","The body before this one, for its looks alone.",look.bind(coast,-1),{"no":ashore}),
+			item("look","Next look","The body after this one, for its looks alone.",look.bind(coast,1),{"no":ashore})],
+			[item("weapon","Next weapon","Every weapon in turn, as if trained for it.",coast.try_weapon.bind(false),{"no":hands}),
+			item("training","Own training","The weapon in your hand with the training you really have, and back.",coast.try_weapon.bind(true),{"no":hands})],
+			[item("clothes","All clothes","Every garment there is, on the character page. Again for your own.",coast.try_clothes,{"on":book.trying,"no":hands}),
+			item("sword","Hide the sword","The sword out of sight, or back, for a look.",sword.bind(coast),{"on":hero.blade_stowed,"no":ashore if ashore else "" if hero.fern_preview or hero.painted else "This look has no sword to hide."})],
+			[item("hood","Raise the hood","The hood up or down.",hood.bind(coast),{"on":hero.hood_up if hero.hood_cloth else hero.trial_hood,"no":ashore if ashore else "" if hooded(coast) else "This look has no hood."}),
+			item("cloak","Next cloak","The cloaks of an Alder or Dwarf study in turn, and none.",cloak.bind(coast),{"no":ashore if ashore else "" if hero.paired_preview() else "Only for the Alders and Dwarves among the studies."})],
+		]],
+		["The picture",[picture(coast)]],
+	]]
+
+# A development server only listens on the computer it runs on, and says so when
+# somebody comes in (host.gd). Whoever claims it is one gains nothing by it.
+static func shared(coast) -> Array:
+	var rows := [[item("body","Next body","The next of the peoples. The server keeps it with your traveler.",body.bind(coast),{"no":AT_SEA if coast.voyage else "","kept":true})]]
+	if coast.voyage:
+		rows.append([item("skip","Skip a step","On to the next part of the passage, or ashore from the last.",coast.voyage.skip,{"no":"Not behind the curtain." if coast.voyage.busy else ""})])
+	return [[["Development server",rows]],[["The picture",[picture(coast)]]]]
+
+static func picture(coast) -> Array:
+	return [item("readout","Frame rate","Frame rate and position at the upper left. Also F3.",func(): coast.set_readout(not coast.debug),{"on":coast.debug}),
+		item("survey","Hide all this","Nothing over the picture. F4 hides it too, and brings it back.",coast.survey.bind(true))]
+
+# ---------------------------------------------------------------- what they do
+# What is more than a line or two, or has a rule of its own, is in coast.gd.
+
+static func say(coast,line: String):
+	coast.fight.log_event("Development · "+line)
+
+static func hour(coast,by: float):
+	coast.clock.skip(by)
+	coast.weather.follow(coast.clock)
+	say(coast,"%s, %s" % [coast.clock.describe(coast.clock.hour).capitalize(),coast.clock.phase(coast.clock.moon)])
+
+static func moon(coast,back: bool):
+	coast.clock.next_phase(back)
+	coast.weather.follow(coast.clock)
+	say(coast,coast.clock.phase(coast.clock.moon).capitalize())
+
+static func invincible(coast):
+	coast.fight.invincible = not coast.fight.invincible
+	say(coast,"Nothing can hurt you" if coast.fight.invincible else "You can be hurt again")
+
+static func named(coast):
+	coast.named.sure = not coast.named.sure
+	say(coast,"One blow fells the next one with a name, and it leaves its part" if coast.named.sure else "Those with a name are themselves again")
+
+# Solo: until they quit. Online a request; the server keeps the choice with the
+# traveler and shows it to everyone once it agrees.
+static func body(coast):
+	var next := beside(coast,1)
+	if coast.net:
+		coast.net.send("body","",next)
+	else:
+		coast.play_as(next)
+		coast.try_birth(next)
+
+static func look(coast,by: int):
+	coast.play_as(beside(coast,by))
+
+static func beside(coast,by: int) -> String:
+	var all: Array = Wardrobe.BODIES
+	return all[posmod(all.find(coast.hero.body)+by,all.size())]
+
+static func study(coast):
+	var mode: int = (coast.hero.fern_preview+1)%STUDIES.size()
+	for figure in [coast.hero,coast.panel.actor]:
+		figure.preview_fern(mode)
+	coast.panel.refresh(coast.book)
+	say(coast,STUDIES[mode])
+
+static func sword(coast):
+	var stow: bool = not coast.hero.blade_stowed
+	for figure in [coast.hero,coast.panel.actor]:
+		figure.preview_blade(stow)
+	say(coast,"Sword hidden" if stow else "Sword back")
+
+static func hooded(coast) -> bool:
+	return coast.hero.hood_cloth!=null or coast.hero.concept_preview() and not coast.book.worn.Mantle
+
+static func hood(coast):
+	var cloth: bool = coast.hero.hood_cloth!=null
+	var up: bool = not (coast.hero.hood_up if cloth else coast.hero.trial_hood)
+	for figure in [coast.hero,coast.panel.actor]:
+		if cloth:
+			figure.raise_hood(up)
+		else:
+			figure.preview_hood(up)
+	say(coast,"Hood raised" if up else "Hood lowered")
+
+static func cloak(coast):
+	for figure in [coast.hero,coast.panel.actor]:
+		figure.cycle_cloak_cut()
+	var pair: Array = coast.hero.cloak_pair()
+	say(coast,["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][coast.hero.cloak_cut])

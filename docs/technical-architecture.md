@@ -1123,6 +1123,15 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **What it costs:** thinking is about 15 millionths of a second a tick. Otherwise one lucid costs the server what one more player does.
 - **Two messages from the client,** `lucid` and `unlucid` with a name. [host.gd](../game/server/host.gd) `lucid` sees to it that they are friends, of another account, and that nobody of that account is signed in or aboard.
 
+## 0.103 · The development panel
+
+- **[dev_panel.gd](../game/dev_panel.gd) is the window** and knows nothing of what stands on it. **[dev_list.gd](../game/dev_list.gd) is the list:** `of(coast)` gives columns of groups of rows. Each item has its `id`, its words, what `run`s, whether it is `on`, why it can't be done now (`no`), whether the save keeps it (`kept`) and what it `asks` first. The list is made anew for every picture, so the panel is never out of step with the game.
+- **To add something,** add an item there and its id to `ALL` in `tests/dev_panel.gd`. No key, and nothing in coast.gd.
+- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one, and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
+- **It gives no power over a server.** The one request is `body`, as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
+- **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
+- **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
+
 ## 0.102 · Orders for whoever walks with you
 
 - **[orders.gd](../game/orders.gd) is the row above the bar.** It knows nothing of lucids. `S_ORDERS` tells it, for each follower, the name they go by, what they are called, their order, how long they are still led, when they can be led again and which orders they know. It is sent whenever one of these changes (`lucids.stirred`). A follower of another kind needs an answer to `order` and `told` on the server and a line in `KNOWN` for every order that isn't there yet.

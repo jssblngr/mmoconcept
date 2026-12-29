@@ -17,7 +17,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 ## Painted travellers · everyone's body since 0.58
 
-**Since 0.58** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#058--the-passage). They are saved and shared, and residents wear them in cloth of their own. The bodies made of pieces remain only for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
+**Since 0.58** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#058--the-passage). They are saved and shared, and residents wear them in cloth of their own. The bodies made of pieces remain only for the solo previews, **Next study** on the [development panel](dev-panel.md) (**Shift+F12**), where every control named below has its button. The notes below about the preview stand as history where they say otherwise.
 
 **The hooded traveller** (`cloaked`) is the fifteenth: a long wool cloak with the hood up over a face in shadow, made for this project by [tools/cloaked.py](../tools/cloaked.py) in Blender. 27,020 triangles against the human man's 23,159, with the same sizes of picture and the same clips. Its cloak and hood move as the other capes do. The figure stands 1.80 m, so that short and tall peoples both come as a surprise.
 
@@ -32,7 +32,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 [Fourteen fixed-outfit characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.
 
-- In solo play press **J** for the next painted traveller and **Shift+J** for the previous one. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
+- In solo play open the development panel (**Shift+F12**): **Next look** and **Previous look** go through the painted travellers. **Hide the sword** hides it or brings it back. **Raise the hood** raises or lowers it the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
 - In [Character studio](#character-studio) they are listed first under each people, marked **Painted**. Sword, moonstone and hood switches work there. Clothing choices do not, because each outfit is part of the model.
 
 | | |
@@ -100,7 +100,7 @@ The crown follows Head directly. Two damped springs drive four child joints in t
 
 ## Fern Traveller · solo human playtest
 
-Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare twenty-one views.
+Launch solo in Godot 4.7.2. Press **Shift+F12** (add **Fn** on a Mac using media keys), then **Next study**. Open **I** for the satchel mirror. Repeat it to compare twenty-one views.
 
 1. **Fern concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
 2. **Fern equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
@@ -122,15 +122,15 @@ Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media 
 18. **Female Zo equipped gear** keeps her wrist guards and uses the satchel mantle.
 19. **Female Thoom concept** shows Ripple’s coral crest and star chart at 80% scale. Raising the hood tucks the crest away.
 20. **Female Thoom equipped gear** dyes her ankle wraps and keeps her webbed feet visible.
-21. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
+21. **Standard human** restores the normal model. **Next body** still steps through the existing bodies. The preview stays out of saves and shared play.
 
-In any of the twenty preview views, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
+In any of the twenty preview views, press **Hide the sword**, and again to draw it. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **Raise the hood** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
 
 Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The fitted grips, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
 
 ### Elf cloaks
 
-Press **Shift+C** in either Elf concept view to try the other cloak, remove it, then restore the original. In equipped view the cycle goes from the inventory slot to Stars, Rust, no cloak and back to the inventory slot. Switch views to clear the override. These previews grant no items. The satchel mirror follows the same controls.
+Press **Next cloak** in either Elf concept view to try the other cloak, remove it, then restore the original. In equipped view the cycle goes from the inventory slot to Stars, Rust, no cloak and back to the inventory slot. Switch views to clear the override. These previews grant no items. The satchel mirror follows the same controls.
 
 The [male](art/concepts/characters/elf-male.png) and [female](art/concepts/characters/elf-female.png) project sheets provide the painted maps for the original Blender meshes. The hands, sword, fitted hood and circlet reuse project geometry. The assets remain under the project's existing terms. No external asset pack was used.
 
@@ -138,13 +138,13 @@ Both Elves use Fern’s 46 joints plus two lower cloak joints parented to Cape. 
 
 ### Dwarf cloaks
 
-In either concept view, **Shift+C** tries the other Dwarf cloak, removes it and restores the original. In equipped view it cycles from your inventory mantle through Bracken, Aster, no cloak and back. This visual override resets on switching views. Use **I** to inspect the mirror. Compare a high step and a tight turn with both cloaks, then try the hood and circlet separately. The beard stays visible under the hood.
+In either concept view, **Next cloak** tries the other Dwarf cloak, removes it and restores the original. In equipped view it cycles from your inventory mantle through Bracken, Aster, no cloak and back. This visual override resets on switching views. Use **I** to inspect the mirror. Compare a high step and a tight turn with both cloaks, then try the hood and circlet separately. The beard stays visible under the hood.
 
 On the male Dwarf, Ember uses Bracken’s fitted shoulder folds and a longer back panel. On the female Dwarf, Ember follows Aster’s crossed shawl, gold piping and split train. Fern reaches the elbows with saffron edging. Tidekeeper’s cape is shorter and squarer. Vesper tails have a split indigo train and pale stars. All four inventory mantles use the fitted shoulders and existing cloak joints on both Dwarves. Shader dye IDs 8–11 tint Aster’s painted folds and 12 adds the stars on Bracken’s Vesper hem. Check that the male Dwarf’s braids sit outside the collar with the hood up and down.
 
 The original Blender studies and the project’s [male](art/concepts/characters/dwarf-male.png) and [female](art/concepts/characters/dwarf-female.png) Dwarf sheets supply the geometry and painted maps. The generated hair, wool and leather colours are baked into the meshes. The articulated hands, grips, sword, fitted hood and circlet derive from existing project assets under the same terms. No outside assets were added.
 
-These solo studies use the 48-joint preview rig at 0.8 scale with wider arm offsets and matching inverse binds. The shoulders follow the arms while the long cloak blends thigh and cape motion along its side folds. The two cloak panels share the existing damped motion. There is no cloth collision simulation. Test the purse, beard and hem during fast turns and falls. The original F7 bodies still use their own animation rig.
+These solo studies use the 48-joint preview rig at 0.8 scale with wider arm offsets and matching inverse binds. The shoulders follow the arms while the long cloak blends thigh and cape motion along its side folds. The two cloak panels share the existing damped motion. There is no cloth collision simulation. Test the purse, beard and hem during fast turns and falls. The original bodies still use their own animation rig.
 
 ### Fitting held items
 
@@ -213,7 +213,7 @@ A fixed-outfit human made from a model the creator's son supplied. It led to the
 
 One character built to see how close the game as it is can come to its [concept sheet](art/concepts/characters/elf-male.png) and to [The Tidal Gate](art/concepts/scenes/tidal-gate.png). [The face against the sheet, before and after the second pass](art/characters/fine-elf-face.jpg) · [Heads: the current human against the trial](art/characters/fine-elf-heads.jpg) · [Cloth and boots](art/characters/fine-elf-cloth.jpg) · [The six clips](art/characters/fine-elf-motion.jpg) · [In the real coast at three zooms, beside the painting](art/characters/fine-elf-world.jpg). The sheet and close-ups are lit by a soft key from the front left, as the concept sheets are. The coast captures use the game's own sun and sky.
 
-He is an eighth body, `elf_m`, reachable only in solo play with **F7** or `-- --elf_m`. He is one fixed outfit and ignores the wardrobe. Saves, the network, the six wardrobe bodies and their files are unchanged.
+He is an eighth body, `elf_m`, reachable only in solo play with **Next body** on the development panel or `-- --elf_m`. He is one fixed outfit and ignores the wardrobe. Saves, the network, the six wardrobe bodies and their files are unchanged.
 
 **Why the six look sloppy up close, and what the trial does instead.**
 
@@ -275,7 +275,7 @@ Every improvement below was first switched on only for the halflings, so the app
 
 ### In the game
 
-**F7** in solo play steps through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. Launching with `-- --elf`, `-- --dwarf_m`, `-- --halfling_f` and so on starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
+**Next body** on the solo development panel steps through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. Launching with `-- --elf`, `-- --dwarf_m`, `-- --halfling_f` and so on starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
 
 [traveler.gd](../game/traveler.gd) mounts the model for the body's skeleton and swaps it when the body changes skeleton. The footing shade, the healing halo and ripple, the hand stone and the swing streak scale with the body, and the satchel mirror steps closer to a small traveller without hiding that they are small. Unchanged, and worth your judgement: movement speed, melee range and collision are the same for every body, so a halfling's sword visibly reaches about 0.9 m where the human's reaches 1.4 m, while hits land at the same range. Name tags, companions and remote players are still drawn as humans.
 
@@ -307,7 +307,7 @@ Every improvement below was first switched on only for the halflings, so the app
 
 [Four bodies in flax](art/characters/dwarf-line.jpg) · [Faces](art/characters/dwarf-faces.jpg) · [Rear view](art/characters/dwarf-back.jpg) · [Hoods](art/characters/dwarf-hoods.jpg) · [Six clips slowed for review](art/characters/dwarves.mp4)
 
-In solo play, **F7** cycles human → Human New → elf → male dwarf → female dwarf → halfling man → halfling woman → human. The satchel mirror follows the choice. Start directly with `-- --dwarf_m` or `-- --dwarf_f`. As with the elf, the choice lasts for the solo session. It stays out of saves and network messages.
+In solo play, **Next body** on the development panel cycles human → Human New → elf → male dwarf → female dwarf → halfling man → halfling woman → human. The satchel mirror follows the choice. Start directly with `-- --dwarf_m` or `-- --dwarf_f`. As with the elf, the choice lasts for the solo session. It stays out of saves and network messages.
 
 The dwarves stand about 1.39 m tall including hair. Both have broader shoulders, short legs, full-size feet and round ears. He has a copper beard with two bound plaits and a swept moustache. She has temple braids and a coiled knot held by a brass pin. The hood replaces scalp hair, leaving the beard. A wide leather belt with a diamond buckle and studs ties the two outfits together.
 
@@ -350,7 +350,7 @@ One skinned mesh and one material per character. [character.gd](../game/characte
 
 [traveler.gd](../game/traveler.gd) keeps its old interface: `dress(cut, head, shirt, pants, boots, hood)`, `outfit_from(book)`, the healing overlay, `dye`, `show_stone` and `arc_anchor`. It adds `set_body("elf")`, `beard`, `hooded` and `wearing`, the list of pieces worn. Item ids, the Healer-only white shirt, Ember ownership and the hood option are unchanged, so saves need nothing new.
 
-**Playing as the elf.** In solo play press **F7** to switch through all seven models. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
+**Playing as the elf.** In solo play press **Next body** on the development panel to switch through all seven models. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
 
 **What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice; skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
 

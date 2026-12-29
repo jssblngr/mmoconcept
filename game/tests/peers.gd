@@ -12,7 +12,7 @@ var lead := false
 var buddy := ""
 var root_path := ""
 # 0.39: what the server's records carried into this client's log. Lines
-# about creatures, learning or teaching are words only (keys such as F7
+# about creatures, learning or teaching are words only (presses such as the next body
 # and item pickups such as "+ 1  silk" may show digits).
 var subjects := []
 var heard := {}
@@ -150,15 +150,12 @@ func run():
 	print("Speech round trip us ",Time.get_ticks_usec()-sent)
 	net.send("wear","hide","off")
 	await until(func():return spoken().size()==2 and net.others[buddy].clothing==["","","flax","slate","",false,false,""],"speech and equipment")
-	# F7 online: a request the server answers; the choice is kept and shown.
+	# The development panel on a development server: a request the server answers; the choice is kept and shown.
 	if lead:
-		var f7 := InputEventKey.new()
-		f7.keycode = KEY_F7
-		f7.pressed = true
-		coast._unhandled_input(f7)
-		await until(func():return coast.book.body=="human_f" and coast.hero.body=="human_f","F7 online human_f")
-		coast._unhandled_input(f7)
-		await until(func():return coast.book.body=="elf_m" and coast.hero.body=="elf_m" and coast.panel.actor.body=="elf_m","F7 online elf_m")
+		coast.dev.use("body")
+		await until(func():return coast.book.body=="human_f" and coast.hero.body=="human_f","another body online human_f")
+		coast.dev.use("body")
+		await until(func():return coast.book.body=="elf_m" and coast.hero.body=="elf_m" and coast.panel.actor.body=="elf_m","another body online elf_m")
 	else:
 		await until(func():return net.others[buddy].body=="elf_m","companion body")
 		net.send("body","","giant")

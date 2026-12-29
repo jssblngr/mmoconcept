@@ -66,7 +66,7 @@ static func way(at: Vector3) -> Array:
 
 # How far the fog has thinned, 0 to 1: a little with each lesson from Pip, less each
 # time, and never all of it. Nothing on the page says so or why. Whoever has been
-# lent the light for a try (coast.gd, Shift+F3) sees what comes with it.
+# lent the light for a try (coast.gd lend_light) sees what comes with it.
 static func clear(book) -> float:
 	var ranks: float = maxf(Moonlight.ranks(book),Moonlight.OWN.from if Moonlight.lent else 0)
 	return DATA.fog.most*ranks/(ranks+DATA.fog.half)

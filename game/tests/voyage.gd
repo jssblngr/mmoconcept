@@ -587,17 +587,14 @@ func solo():
 	await scene_changed
 	scene = current_scene
 	check(scene.voyage==null and scene.book.body=="dwarf_m" and scene.hero.painted=="dwarf_m" and scene.hero.weapon=="Dagger","the same dwarf next time")
-	# Sailing in again (N) with a bow in hand: it stays ashore, and so does the
+	# Sailing in again with a bow in hand: it stays ashore, and so does the
 	# captain's pay.
 	scene.book.visits.append(scene.fight.archery.LOAN)
 	scene.book.take_bow(true)
 	scene.refresh()
 	check(scene.hero.bow!=null,"a bow in hand")
 	var purse: int = scene.book.glints
-	var n := InputEventKey.new()
-	n.keycode = KEY_N
-	n.pressed = true
-	scene._unhandled_input(n)
+	scene.dev.use("sail")
 	v = scene.voyage
 	check(v!=null and scene.hero.bow==null and not scene.fight.archery.bow,"no bow aboard")
 	scene.refresh()

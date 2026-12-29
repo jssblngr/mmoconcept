@@ -100,7 +100,7 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first.
 2. In GitHub Desktop pull `main`, let the longer import finish and press **F5**.
 3. **Shift+G**. Then **C** and change shirt, trousers and cloak. Run, turn hard, stop, swing at a rat in a long cloak.
-4. **J** steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
+4. **Next look** on the development panel (**Shift+F12**) steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
 5. **F3** in the square with a long cloak on. What is the frame rate, beside your painted outfit?
 6. **C**, and take everything off, a piece at a time. Look at the neck from the front, the side and behind, zoomed right in. Then only trousers, only boots, only the shirt, and a cloak over nothing. Run and swing in each.
 7. Stand still with nothing in your hands. Do they hang as you wanted?
@@ -200,7 +200,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 2. **A module `tools/looks/wear_<set>.py`** with a list `GARMENTS`. Each function makes one `Garment` in the stance of the painting, in metres. It's then carried to all fourteen bodies by the anatomy they share, pushed clear of what is under it, hung on their bones, fitted under the cloaks and painted from the sheet.
 3. **`python3 tools/looks/wear.py <set> [bodies] [garments] [--draft | --shape | --paint]`** writes `game/art/worn/<garment>`. Then `godot --headless --import`.
 4. **An item** in [items.json](../game/data/items.json) with `cut` (the folder), and if it needs them `dye`, `only`, `band`, `soon`. All planned ones are there already.
-5. **Pictures:** `python3 tools/looks/wear_board.py out.jpg all --wear=,,fine_shirt,slate,hide,leather_gloves --cut=chest`. In the game: solo, **U**, then the character page.
+5. **Pictures:** `python3 tools/looks/wear_board.py out.jpg all --wear=,,fine_shirt,slate,hide,leather_gloves --cut=chest`. In the game: solo, **All clothes** on the development panel (**Shift+F12**), then the character page.
 6. **`tests/worn.gd`** checks every garment on every body it's made for, and that nothing is as bright as a healer's linen.
 
 | Tool | What it has |
@@ -228,7 +228,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ![The leather set on nine bodies, from in front and behind, and running in a long cloak](art/clothing/leather.jpg)
 
-*Since 25 December. Made by [wear_leather.py](../tools/looks/wear_leather.py) from [the painting](art/concepts/equipment/leather.jpg). Tested on Linux, not on a Mac. Only looks, and nobody can come by it yet: **U** in solo play to try it on.*
+*Since 25 December. Made by [wear_leather.py](../tools/looks/wear_leather.py) from [the painting](art/concepts/equipment/leather.jpg). Tested on Linux, not on a Mac. Only looks, and nobody can come by it yet: **All clothes** on the development panel (**Shift+F12**) to try it on.*
 
 | Piece | Made for | Triangles | What stands off the body |
 | --- | --- | ---: | --- |
@@ -258,7 +258,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ![The mail on several bodies](art/clothing/mail.jpg)
 
-*Since 25 December. Tested on Linux, not on a Mac. Nobody can come by it yet: solo, **U**, then the character page.*
+*Since 25 December. Tested on Linux, not on a Mac. Nobody can come by it yet: solo, **All clothes** on the development panel (**Shift+F12**), then the character page.*
 
 - **Five pieces,** after [the painted sheet](art/concepts/equipment/mail.jpg): hauberk, leggings, gloves, boots and coif. Hauberk, leggings and gloves are for all fourteen bodies, boots and coif for the ten each that can wear them.
 - **The rings are one pattern everywhere,** drawn by [wear_mail.py](../tools/looks/wear_mail.py) and not taken from the painting, which only has them where it looks straight on. The cloth is laid out flat first, so they aren't smeared anywhere.
@@ -332,7 +332,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ![Quilted coat, felt hat and ankle wraps on five of the bodies](art/clothing/clothes.jpg)
 
-*Since 25 December. Made by [wear_clothes.py](../tools/looks/wear_clothes.py). Tested on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **U**, then the character page.*
+*Since 25 December. Made by [wear_clothes.py](../tools/looks/wear_clothes.py). Tested on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **All clothes** on the development panel (**Shift+F12**), then the character page.*
 
 | Piece | Who | Triangles | |
 | --- | --- | ---: | --- |
@@ -369,7 +369,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ![All four on a Human, a Halfling, a Frosk and a Dwarf, from in front and behind, and each one close up](art/clothing/finds.jpg)
 
-*Since 25 December. **Spoiler.** Made by [wear_finds.py](../tools/looks/wear_finds.py) and [wear_seal.py](../tools/looks/wear_seal.py). There is no painting of them: shape and colours are drawn in code. Seen on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **U**, then the character page.*
+*Since 25 December. **Spoiler.** Made by [wear_finds.py](../tools/looks/wear_finds.py) and [wear_seal.py](../tools/looks/wear_seal.py). There is no painting of them: shape and colours are drawn in code. Seen on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **All clothes** on the development panel (**Shift+F12**), then the character page.*
 
 | Piece | Who | Triangles | From across a square |
 | --- | --- | ---: | --- |

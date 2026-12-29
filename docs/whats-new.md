@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.103 · One key for all of it · 29 December 2026
+
+![The development panel, beside the bar](art/interface/development.jpg)
+
+- **Playing alone, everything for trying things out is on one panel,** on **Shift+F12**: the hour, the weather, places to go to, lessons, looks, weapons. On a Mac laptop it may be fn+Shift+F12.
+- **Its old keys do nothing any more.** Nobody loses a save to a slip of the hand: erasing everything asks first.
+- **F3 and F4 stay,** alone and together: frame rate and position, and hiding the interface.
+- **The list of places fits the screen again.** Its outer columns were cut off in a small window.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.102 · At your word · 29 December 2026
 
 ![The orders for a lucid, above the bar](art/lucid/orders.jpg)

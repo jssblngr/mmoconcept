@@ -360,19 +360,15 @@ func solo():
 	check(finds.size()==1 and scene.bundles.size()==2,"it lies apart from the hide")
 	check(said(scene.fight,Named.CREATURES[HIM].found),"and he is told")
 	check(not FileAccess.file_exists("user://named.json"),"a test keeps nothing")
-	var e := InputEventKey.new()
-	e.keycode = KEY_K
-	e.shift_pressed = true
-	e.pressed = true
-	scene._unhandled_input(e)
-	check(scene.named.sure and not scene.fight.invincible,"Shift+K, for trying it")
+	scene.dev.use("named")
+	check(scene.named.sure and not scene.fight.invincible,"for trying it")
 	scene.motion.point = scene.motion.resume(Vector2(3478,1417))
 	scene.fight.step(Vector2.ZERO,false,1.0/60)
 	var bear = scene.fight.roster.list.filter(func(s): return s.definition.id==HIM)
 	check(bear.size()==1 and bear[0].health==100,"he is himself")
 	scene._physics_process(1.0/60)
 	check(bear and bear[0].health==1,"and then one blow from falling")
-	scene._unhandled_input(e)
+	scene.dev.use("named")
 	check(not scene.named.sure,"until it is pressed again")
 	b.bag = {PART:1,CLAW:1,"torch":1}
 	for id in [PART,CLAW]:

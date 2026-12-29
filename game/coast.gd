@@ -50,6 +50,7 @@ var bar := Bar.new()
 var orders := preload("res://orders.gd").new()   # what whoever walks with them is to do
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
+var dev := preload("res://dev_panel.gd").new()   # Shift+F12: development, in one place (dev_list.gd)
 var splash       # splash.gd, while the world is being built behind it
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
@@ -89,25 +90,25 @@ var lagoon_view
 var pool_view         # moonpool_view.gd, the pool on the hill. Not on the server.
 var needs_view        # needs_view.gd, what somebody is missing. Not on the server.
 var lighthouse_view   # lighthouse_view.gd, its glass and its light. Not on the server.
-# Development, solo only (F10): a helper who stands where you leave them.
+# Development, solo only: a helper who stands where you leave them.
 var helper_level := 0
 var helper_at := Vector2.INF
 var helper
 var helper_state = preload("res://player.gd").new()
-var helper_hurt             # their fight, once Shift+F10 has hurt them
+var helper_hurt             # their fight, once they are to be hurt
 var talk := preload("res://conversation.gd").new()
-var landmarks                    # F9's list; solo play only (landmarks.gd)
+var landmarks                    # the list of places; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
 var furrows = preload("res://furrows.gd").new()     # solo: where a body was dragged
 var furrowed := []       # and what shows of it from here (furrows.gd about)
 var furrow_view          # furrow_view.gd. Not on the server.
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
-var friend       # friend.gd, solo development only: F10's helper follows such a light
-var wood_show    # grafted_show.gd, solo development only: null unless Shift+W has begun it
-var daze         # daze/daze.gd, solo development only: null unless D has begun it
-var dazing       # daze/ready.gd, which makes that ready: null until D is first pressed
+var friend       # friend.gd, solo development only: the helper follows such a light
+var wood_show    # grafted_show.gd, solo development only: null unless the panel has begun it
+var daze         # daze/daze.gd, solo development only: null unless the panel has begun it
+var dazing       # daze/ready.gd, which makes that ready: null until it is first asked for
 var blows        # blows.gd, what a blow that lands looks like
-var canoe        # canoe/trip.gd, solo development only: null until F9 brings one
+var canoe        # canoe/trip.gd, solo development only: null until the list of places brings one
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -122,7 +123,7 @@ var clock := preload("res://clock.gd").new()
 # The weather (0.59): the same, solo play works it out and the server tells it.
 var weather := preload("res://weather.gd").new()
 var skies        # skies.gd, what the weather looks like. Not on the server.
-var forecast     # forecast.gd, W: any weather at once. Solo play only.
+var forecast     # forecast.gd: any weather at once. Solo play only.
 var light        # daylight.gd, follows the hour. Not on the server.
 var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
 var meadow       # meadow.gd, plants underfoot. Not on the server.
@@ -382,6 +383,8 @@ func _ready():
 	panel.request_outfit.connect(show_gear)
 	system.coast = self
 	add_child(system)
+	dev.coast = self
+	add_child(dev)
 	add_child(bar)
 	bar.build(self)
 	bar.set_process(not serving)
@@ -477,6 +480,7 @@ func sail(trip: Dictionary):
 	talk.hide()
 	stop()
 	system.hide()
+	dev.hide()
 	if panel.visible:
 		panel.toggle()
 	if landmarks:
@@ -582,6 +586,16 @@ func toggle_light():
 		fight.log_event(word)
 	persist()
 
+# Development, solo only: over from the mainland again, to choose again. What they
+# have and know stays; they are paid once.
+func sail_again():
+	if net or voyage or fight.player.health<=0:
+		return
+	book.voyage = Wardrobe.embark()
+	book.sailed = true
+	persist()
+	sail(book.voyage)
+
 # Something from the next door along (loan.gd), once they have learned how to ask.
 func borrow(id: String):
 	if fight.player.health<=0:
@@ -636,7 +650,7 @@ func torch_told() -> float:
 # their own torches back as they were.
 func hurry_torch():
 	Torch.hurry(book,book.hurried.is_empty())
-	fight.log_event("Development · your torch burns a night in a minute. Shift+L again for your own torches as they were" if book.hurried else "Development · your own torches, as they were")
+	fight.log_event("Development · your torch burns a night in a minute. Again for your own torches as they were" if book.hurried else "Development · your own torches, as they were")
 	refresh()
 	persist()
 
@@ -745,7 +759,7 @@ func try_clothes():
 	book.try_on(not book.trying)
 	book.shown_body = hero.body
 	refresh()
-	fight.log_event("Development · every garment there is, on the character page. U puts them away." if book.trying else "Development · back in your own clothes.")
+	fight.log_event("Development · Every garment there is. All clothes again on the panel for your own" if book.trying else "Development · Back in your own clothes")
 	if book.trying and not (panel.visible and panel.page=="character"):
 		open_page("character")
 
@@ -866,7 +880,7 @@ func _unhandled_input(event):
 				# way to the System window.
 				if drift.not_yet():
 					pass
-				elif talk.visible or panel.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+				elif talk.visible or panel.visible or system.visible or dev.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 					talk.hide()
 					if panel.visible:
 						panel.toggle()
@@ -875,6 +889,7 @@ func _unhandled_input(event):
 					if forecast:
 						forecast.hide()
 					system.hide()
+					dev.hide()
 				elif orders.leading():
 					orders.let_go()
 				elif stage.at_it or under_way():
@@ -885,11 +900,8 @@ func _unhandled_input(event):
 					open_page("system")
 			KEY_I: open_page("satchel")
 			KEY_L:
-				# With Shift, development, solo only: a night of the torch in a minute.
 				if not event.shift_pressed:
 					open_page("ledger")
-				elif not net and not voyage and not event.is_command_or_control_pressed():
-					hurry_torch()
 			KEY_M:
 				if not event.is_command_or_control_pressed():
 					open_page("map")
@@ -905,20 +917,13 @@ func _unhandled_input(event):
 				if not event.is_command_or_control_pressed():
 					open_page("abilities")
 			KEY_E:
-				# With Shift, development, solo only: the errands that come before borrowing.
 				if not event.shift_pressed:
 					interact()
-				elif not net and not event.is_command_or_control_pressed():
-					try_errand()
 			KEY_SPACE:
 				if fight.player.health<=0:
 					drift.ask()
 				else:
 					take_aim()
-			KEY_X:
-				# Development, solo only: fall where you stand.
-				if not net and not event.is_command_or_control_pressed():
-					friend_here().fell()
 			KEY_Q:
 				if event.is_command_or_control_pressed():
 					pass
@@ -931,150 +936,32 @@ func _unhandled_input(event):
 			KEY_F:
 				if not event.is_command_or_control_pressed():
 					toggle_torch(event.shift_pressed)
-			KEY_F3:
-				if event.shift_pressed:
-					lend_light()
-				else:
-					set_readout(not debug)
+			KEY_F3: set_readout(not debug)
 			KEY_F4: survey(not surveying)
-			KEY_H:
-				if not net and hero.hood_cloth:
-					var up: bool = not hero.hood_up
-					for figure in [hero,panel.actor]:
-						figure.raise_hood(up)
-					fight.log_event("Hood raised" if up else "Hood lowered")
-				elif not net and hero.concept_preview() and not book.worn.Mantle:
-					var raised: bool = not hero.trial_hood
-					hero.preview_hood(raised)
-					panel.actor.preview_hood(raised)
 			KEY_C:
-				if event.is_command_or_control_pressed():
-					return
-				if not event.shift_pressed:
+				if not event.shift_pressed and not event.is_command_or_control_pressed():
 					open_page("character")
-				elif not net and hero.paired_preview():
-					hero.cycle_cloak_cut()
-					panel.actor.cycle_cloak_cut()
-					var pair: Array = hero.cloak_pair()
-					fight.log_event(["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][hero.cloak_cut])
 			KEY_G:
 				if event.shift_pressed:
 					show_gear(not book.geared)
-				elif not net and (hero.fern_preview or hero.painted):
-					var stow: bool = not hero.blade_stowed
-					hero.preview_blade(stow)
-					panel.actor.preview_blade(stow)
-					fight.log_event("Sword hidden for preview" if stow else "Sword drawn")
-			KEY_J:
-				# Development, solo only: the painted travellers in turn. They were
-				# on N until the map took it (0.56).
-				if not net:
-					var cast: Array = Wardrobe.BODIES
-					play_as(cast[posmod(cast.find(hero.body)+(-1 if event.shift_pressed else 1),cast.size())])
-			KEY_D:
-				# Development, solo only: a test of eyes that lie (daze/daze.gd).
-				if not net and not event.is_command_or_control_pressed():
-					be_dazed(event.shift_pressed)
-			KEY_Z:
-				# Development, solo only: the weapons in turn (0.76).
-				if not net and not event.is_command_or_control_pressed():
-					try_weapon(event.shift_pressed)
-			KEY_F7:
-				if event.shift_pressed and not net:
-					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
-							"Tide • G sword • H hood","Tide human • equipped gear",
-							"Knott • G sword • H hood","Knott • equipped gear",
-							"Frosk • G sword • H hood","Frosk • equipped gear",
-							"Male Alder • Shift+C cloak • G sword • H hood","Male Alder • equipped gear • Shift+C cloak",
-							"Female Alder • Shift+C cloak • G sword • H hood","Female Alder • equipped gear • Shift+C cloak",
-							"Male Dwarf • Shift+C cloak • G sword • H hood","Male Dwarf • equipped gear • Shift+C cloak",
-							"Female Dwarf • Shift+C cloak • G sword • H hood","Female Dwarf • equipped gear • Shift+C cloak",
-							"Female Knott • G sword • H hood","Female Knott • equipped gear",
-							"Female Frosk • G sword • H hood","Female Frosk • equipped gear"]
-					var mode: int = (hero.fern_preview+1)%previews.size()
-					hero.preview_fern(mode)
-					panel.actor.preview_fern(mode)
-					panel.refresh(book)
-					fight.log_event(previews[mode])
-					return
-				# Step to the next body. Solo: this session only, not saved.
-				# Online: a request; the server keeps the choice with the
-				# traveller and shows it to everyone once it agrees.
-				var bodies: Array = Wardrobe.BODIES
-				var next: String = bodies[(bodies.find(hero.body)+1)%bodies.size()]
-				if not dev_bodies():
-					return
-				if net:
-					net.send("body","",next)
-				else:
-					play_as(next)
-					try_birth(next)
 			KEY_B:
-				# With Shift, development, solo only: borrowing, for a try.
 				if not event.shift_pressed:
 					fight.log_event(bearing())
-				elif not net and not event.is_command_or_control_pressed():
-					try_loan()
-			KEY_F10:
+			KEY_F12:
+				# Everything for development, which had a key each until 0.103.
 				if event.shift_pressed:
-					hurt_helper()
-				else:
-					place_helper()
-			KEY_K:
-				if event.shift_pressed:
-					# Development, solo only: the next creature with a name leaves
-					# its part (named.gd), and one good blow fells it.
-					if not net and not event.is_command_or_control_pressed():
-						named.sure = not named.sure
-						fight.log_event("Development · one blow fells the next one with a name, and it leaves its part" if named.sure else "Development · those with a name are themselves again")
-				elif not net and not event.is_command_or_control_pressed() and fight.player.health>0:
-					fight.invincible = not fight.invincible
-					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
-			KEY_T:
-				# Development, solo only: an hour on, or with Shift an hour back.
-				if not net and not event.is_command_or_control_pressed():
-					clock.skip(-1.0 if event.shift_pressed else 1.0)
-					weather.follow(clock)
-					fight.log_event("Development · %s, %s" % [clock.describe(clock.hour).capitalize(),clock.phase(clock.moon)])
-			KEY_Y:
-				# Development, solo only: on to the moon's next phase, or back.
-				if not net and not event.is_command_or_control_pressed():
-					clock.next_phase(event.shift_pressed)
-					weather.follow(clock)
-					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
-			KEY_W:
-				# Development, solo only: any season and weather at once. With Shift,
-				# what lives in the Blackspruce, to look at (grafted_show.gd).
-				if event.shift_pressed:
-					if not net and not voyage and not event.is_command_or_control_pressed() and fight.player.health>0:
-						look_at_them()
-				elif forecast and not event.is_command_or_control_pressed():
-					open_forecast()
-			KEY_F9:
-				# Solo only: the landmark list. With Shift, the next named region.
-				if event.shift_pressed:
-					jump("")
-				elif landmarks:
-					open_landmarks()
+					dev.toggle()
 			KEY_F6:
 				if net:
 					net.return_to_select()
 			KEY_O:
 				open_page("travelers")
 			KEY_S, KEY_U:
-				if not net and event.keycode==KEY_U and not event.is_command_or_control_pressed():
-					try_clothes()
-				elif not net and event.keycode==KEY_S and not event.is_command_or_control_pressed():
-					# Development, solo only: a lesson learned, or with Shift ten.
-					cram(10 if event.shift_pressed else 1)
-				elif net and not event.is_command_or_control_pressed():
+				if net and not event.is_command_or_control_pressed():
 					if net.selected:
 						net.toggle_share(net.selected,event.keycode==KEY_S)
 					else:
 						fight.log_event("⌘/Ctrl-click a traveler first, or press O")
-			KEY_R:
-				if not net:
-					reset(event.shift_pressed and event.ctrl_pressed)
 			KEY_P:
 				# Past whoever is in the way without breaking stride (world.gd).
 				if net:
@@ -1083,14 +970,6 @@ func _unhandled_input(event):
 			KEY_MINUS: zoom += 1
 			KEY_F11:
 				toggle_fullscreen()
-			KEY_N:
-				# Development, solo only: over from the mainland again, to choose
-				# again. What they have and know stays; they are paid once.
-				if not net and fight.player.health>0:
-					book.voyage = Wardrobe.embark()
-					book.sailed = true
-					persist()
-					sail(book.voyage)
 	zoom = clampf(zoom,11,22)
 
 # ---------------------------------------------------------------- settings
@@ -1155,26 +1034,30 @@ func quit():
 	persist()
 	get_tree().quit()
 
-# F9's list (landmarks.gd). It stands alone: nothing else stays open under it.
+# Whatever is open closes, for something that stands alone.
+func make_way():
+	survey(false)
+	talk.hide()
+	if voyage and voyage.parley.visible:
+		voyage.close()
+	system.hide()
+	dev.hide()
+	if landmarks:
+		landmarks.hide()
+		forecast.hide()
+	if panel.visible:
+		panel.toggle()
+
+# The list of places (landmarks.gd), from the development panel.
 func open_landmarks():
-	forecast.hide()
-	if not landmarks.visible:
-		talk.hide()
-		system.hide()
-		if panel.visible:
-			panel.toggle()
-		stop()
+	make_way()
+	stop()
 	landmarks.toggle()
 
-# W's panel (forecast.gd), on its own like F9's list.
+# Any weather at once (forecast.gd), likewise.
 func open_forecast():
-	if not forecast.visible:
-		talk.hide()
-		system.hide()
-		landmarks.hide()
-		if panel.visible:
-			panel.toggle()
-		stop()
+	make_way()
+	stop()
 	forecast.toggle()
 
 func go_see(title: String,at: Vector2,what:=""):
@@ -1197,9 +1080,9 @@ func bring_canoe(place:="canoe"):
 func aboard() -> bool:
 	return canoe!=null and canoe.afloat
 
-# Solo development jump to a region marker, for testing the world. Shift+F9
+# Solo development jump to a region marker, for testing the world. The panel
 # goes to the next named region in turn; `-- --at=id`
-# starts at the first marker of region id. Like R, it is not part of the
+# starts at the first marker of region id. It is not part of the
 # game and does nothing online.
 func jump(region: String):
 	if net or fight.player.health<=0:
@@ -1224,7 +1107,7 @@ func jump(region: String):
 	jumped = target
 	var mark: Dictionary = list[target]
 	arrive(mark.at)
-	fight.log_event("Development jump · %s · %s (Shift+F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
+	fight.log_event("Development · %s · %s" % [Content.names().regions.get(mark.region,mark.region),mark.name])
 
 func arrive(at: Vector2):
 	if canoe:
@@ -1260,6 +1143,7 @@ func survey(enabled: bool):
 	if enabled:
 		talk.hide()
 		system.hide()
+		dev.hide()
 		if panel.visible:
 			panel.toggle()
 
@@ -1326,7 +1210,7 @@ func pointer() -> Vector2:
 	return at
 
 func over_window(at: Vector2) -> bool:
-	for window in [panel if panel.page!="map" else null,talk,voyage.parley if voyage else null]:
+	for window in [panel if panel.page!="map" else null,talk,dev,voyage.parley if voyage else null]:
 		if window and window.visible and window.get_global_rect().has_point(at):
 			return true
 	return false
@@ -1725,7 +1609,7 @@ func lights_of_their_own() -> Array:
 			out.append(Vector4(at.x,at.z,actor.moon.reach,smoothstep(0.0,.12,actor.moon.level)*lerpf(.4,1.0,actor.moon.level)))
 	return out
 
-# Development, solo only: Shift+F3 lends them what ten lessons on the hill would
+# Development, solo only: lends them what ten lessons on the hill would
 # bring, until it is pressed again or the game is closed. SPOILERS: moonlight.gd.
 func lend_light():
 	if net:
@@ -1734,9 +1618,9 @@ func lend_light():
 		Moonlight.put_out(book)
 	Moonlight.lent = not Moonlight.lent
 	refresh()
-	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
+	fight.log_event("Development · the hill’s light is lent to you until you quit" if Moonlight.lent else "Development · the hill’s light is given back")
 
-# Development, solo only: Shift+B makes them a Fighter of 500 ranks who can borrow
+# Development, solo only: makes them a Fighter of 500 ranks who can borrow
 # from the Sun, pressed again a healer who can from the Moon, with three friends who
 # are hurt, and then whoever they were. Nothing is saved in between.
 var hurt_friends             # hurt_friends.gd
@@ -1744,7 +1628,7 @@ func try_loan():
 	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
 		return
 	if book.lent or book.trying or errand:
-		fight.log_event("Development · first give back what U, Z or Shift+E lent you")
+		fight.log_event("Development · first give back the clothes, the weapon or the errand you are trying")
 		return
 	free_hands()
 	if hurt_friends:
@@ -1760,13 +1644,13 @@ func try_loan():
 		hurt_friends.coast = self
 		add_child(hurt_friends)
 		hurt_friends.gather()
-		fight.log_event("Development · a healer who can borrow from the Moon. Press into your friends. Shift+B: yourself")
+		fight.log_event("Development · a healer who can borrow from the Moon. Press into your friends. Again for yourself")
 	else:
 		Loan.try_on(book,Loan.KINDLE)
-		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Shift+B: a healer")
+		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Again for a healer")
 	refresh()
 
-# Development, solo only: Shift+E goes through what comes before borrowing (strays.gd,
+# Development, solo only: goes through what comes before borrowing (strays.gd,
 # sunfire.gd). First a healer of 500 ranks at each of the lost lights, by night with nothing
 # lit, then a Fighter in the lighthouse at noon, and near the kneeling company at noon, there
 # by night, and with their teacher. The sky is clear. After the last they are back where they
@@ -1777,7 +1661,7 @@ func try_errand():
 	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
 		return
 	if book.lent or book.trying or book.before and errand.is_empty():
-		fight.log_event("Development · first give back what U, Z or Shift+B lent you")
+		fight.log_event("Development · first give back the clothes, the weapon or the borrowing you are trying")
 		return
 	free_hands()
 	strays.out.clear()
@@ -1845,7 +1729,7 @@ func try_errand():
 			arrive(Sunfire.TRY)
 			line = "Follow the stones to the fire that is out, and stand in the gap."
 	refresh()
-	fight.log_event("Development · %d of %d. %s Shift+E: %s" % [errand.next,all,line,"the next" if errand.next<all else "back to yourself"])
+	fight.log_event("Development · %d of %d. %s Again for %s" % [errand.next,all,line,"the next" if errand.next<all else "yourself"])
 
 # Somebody who could borrow this, and hasn't learned how.
 func try_as(id: String):
@@ -1858,8 +1742,8 @@ func turn_to(hour: float):
 	clock.moon = 14.0
 	weather.follow(clock)
 
-# Development, solo only: F10 leaves a helper standing where you are, or
-# moves them there; F10 beside them sends them away. They press whatever
+# Development, solo only: leaves a helper standing where you are, or
+# moves them there; asked for beside them, sends them away. They press whatever
 # they stand on and count as company. Never online.
 func place_helper():
 	if net or fight.player.health<=0 or aboard():
@@ -1880,7 +1764,7 @@ func place_helper():
 		add_child(helper)
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	friend_here().stay()
-	fight.log_event("A helper waits here, and will follow a wandering light. F10 beside them sends them away.")
+	fight.log_event("A helper waits here, and will follow a wandering light. Again beside them sends them away.")
 
 func friend_here():
 	if not friend:
@@ -1898,9 +1782,9 @@ func look_at_them():
 		wood_show.queue_free()
 		wood_show = null
 
-# Development, solo only: D begins about twelve seconds in which the eyes are not to
-# be trusted, and clears them again. Shift+D changes what kind (daze/daze.gd). Loaded
-# here, so that there is nothing of it anywhere before the key.
+# Development, solo only: begins about twelve seconds in which the eyes are not to
+# be trusted, and clears them again, or changes what kind (daze/daze.gd). Loaded
+# here, so that there is nothing of it anywhere before it is asked for.
 func be_dazed(other: bool):
 	if net or voyage or fight.player.health<=0 or aboard():
 		return
@@ -1910,7 +1794,7 @@ func be_dazed(other: bool):
 		add_child(dazing)
 	dazing.key(other)
 
-# Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
+# Development, solo only: puts the helper badly hurt before a Healer who has
 # no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).
 func hurt_helper():
 	if net or aboard() or not fight.care.equipped(book):
@@ -2332,7 +2216,7 @@ func play_as(body: String):
 	book.shown_body = body
 	panel.refresh(book)
 	if dev_bodies():
-		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
+		fight.log_event("Development · playing as the %s" % Content.names().peoples[body])
 
 # Somebody born to their people fights as one of those, until they learn a lesson or
 # come back another day (0.82). Who they are in their save stays as it is.
@@ -2345,14 +2229,14 @@ func try_birth(body: String):
 		fight.player.health = fight.player.vitality
 
 # Who you are is settled aboard ship. Only solo play and a development server
-# let F7 change it.
+# let the development panel change it.
 func dev_bodies() -> bool:
 	return not net or net.dev
 
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
-	# A body tried on for a look (F7) looks as it would on arrival. Aboard, the voyage knows.
+	# A body tried on for a look looks as it would on arrival. Aboard, the voyage knows.
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hold_out(true)
@@ -2411,6 +2295,7 @@ func open_page(page: String):
 	if forecast:
 		forecast.hide()
 	talk.hide()
+	dev.hide()
 	if page=="system":
 		stop()
 		if panel.visible:
@@ -2873,7 +2758,7 @@ func converse(id: String):
 
 # Solo play: who stands near, for residents who care (services.gd allowed).
 func context() -> Dictionary:
-	# The solo helper (F10) counts as company.
+	# The solo helper counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
 	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),
 		# The chart in the ledger (lean.gd) is on trial, and only here.

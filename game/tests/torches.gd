@@ -361,7 +361,7 @@ func creatures():
 		was = stands
 	motion.map.dens = all
 
-# The key that hurries it leaves nothing behind.
+# What hurries it leaves nothing behind.
 func hurried():
 	for held in [0.0,700.0]:
 		var b := book_of()
@@ -456,15 +456,15 @@ func solo():
 	press.call(KEY_F)
 	press.call(KEY_F)
 	check(root.find_children("Smoke*","MeshInstance3D",true,false).size()==1,"solo: which one put by never leaves")
-	# The key that hurries it, and the game after it.
+	# What hurries it, and the game after it.
 	var before := [scene.book.torches(),scene.book.burned]
-	press.call(KEY_L,true)
+	scene.dev.use("torch")
 	press.call(KEY_F)
 	for i in 90:
 		second.call()
-	check(scene.book.torches()<before[0],"solo: Shift+L burns a night in a minute")
+	check(scene.book.torches()<before[0],"solo: the panel burns a night in a minute")
 	press.call(KEY_F)
-	press.call(KEY_L,true)
+	scene.dev.use("torch")
 	check([scene.book.torches(),scene.book.burned]==before and scene.book.hurried.is_empty(),"solo: and again, it was never so (%d, %.0f)" % [scene.book.torches(),scene.book.burned])
 	second.call()
 	check(scene.book.burned-before[1]<=1.0,"solo: a second is a second again")

@@ -1,5 +1,5 @@
-# 0.59: W in solo play. Any month, any sky, snow by the foot and frozen lakes at
-# once, for looking at the weather without waiting weeks for it. Like F9's list
+# 0.59, solo play, from the development panel. Any month, any sky, snow by the foot and frozen lakes at
+# once, for looking at the weather without waiting weeks for it. Like the list of places
 # it is never built in shared play, where the server has the only say. What is
 # chosen here lasts until the game is closed and is never saved.
 extends "res://vellum.gd"
@@ -87,7 +87,7 @@ func go(title_: String,at: Vector2):
 	coast.go_see(title_,at)
 
 # The first midnight of the month, clear and with no moon, where the hills fall
-# away to the north. T moves the night on by an hour, Shift+T back.
+# away to the north. The development panel moves the night on by an hour, or back.
 func stars():
 	sky("clear")
 	coast.clock.skip(-fposmod(coast.clock.day,Clock.MONTH)*24.0)
@@ -117,7 +117,7 @@ func _draw():
 	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
 	frame(Rect2(6,6,size.x-12,size.y-12),Color.TRANSPARENT,Color("615638"))
 	title("Seasons and weather",38,22,GOLD,0,WIDE)
-	title("Solo play only   ·   W or Esc to close   ·   nothing here is saved",59,13,MUTED,0,WIDE)
+	title("Solo play only   ·   Esc to close   ·   nothing here is saved",59,13,MUTED,0,WIDE)
 	if not coast or not coast.weather.running:
 		return
 	var weather = coast.weather

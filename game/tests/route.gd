@@ -19,38 +19,29 @@ func _initialize():
 	root.add_child(scene)
 	await process_frame
 	m = scene.motion
-	var switch := InputEventKey.new()
-	switch.keycode = KEY_F7
-	switch.pressed = true
 	var clothes: Array = scene.hero.attire.duplicate()
 	var bodies: Array = scene.Wardrobe.BODIES
 	check(scene.hero.body==bodies[0] and scene.hero.painted==bodies[0],"a painted figure from the start")
 	for body in bodies.slice(1)+[bodies[0]]:
-		scene._unhandled_input(switch)
-		check(scene.hero.body==body and scene.panel.actor.body==body,"F7 mirror "+body)
+		scene.dev.use("body")
+		check(scene.hero.body==body and scene.panel.actor.body==body,"next body, mirror "+body)
 		check(scene.panel.actor.skeleton.get_node("Outfit").mesh==scene.hero.skeleton.get_node("Outfit").mesh,"preview in mirror "+body)
-		check(scene.hero.attire==clothes,"F7 keeps clothes")
+		check(scene.hero.attire==clothes,"another body keeps clothes")
 		scene.hero.pose(Vector2.ZERO,0,scene.fight.player)
 		var rig: Skeleton3D = scene.hero.skeleton
 		var foot := rig.find_bone("BootR")
-		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.006,"F7 planted "+body+" %.4f"%(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y))
-	switch.keycode = KEY_J
+		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.006,"planted "+body+" %.4f"%(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y))
 	for id in bodies.slice(1)+[bodies[0],bodies[-1]]:
-		switch.shift_pressed = id==bodies[-1] and scene.hero.painted==bodies[0]
-		scene._unhandled_input(switch)
-		check(scene.hero.painted==id and scene.panel.actor.painted==id,"J mirror "+id)
+		scene.dev.use("look_back" if id==bodies[-1] and scene.hero.painted==bodies[0] else "look")
+		check(scene.hero.painted==id and scene.panel.actor.painted==id,"next look, mirror "+id)
 		if scene.hero.hood_cloth:
-			var lift := InputEventKey.new()
-			lift.keycode = KEY_H
-			lift.pressed = true
 			for up in [true,false]:
-				scene._unhandled_input(lift)
+				scene.dev.use("hood")
 				for figure in [scene.hero,scene.panel.actor]:
-					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
-		check(scene.hero.attire==clothes and scene.hero.body==id,"J keeps clothes "+id)
-	switch.shift_pressed = false
-	scene._unhandled_input(switch)
-	check(scene.hero.painted==bodies[0],"J comes round to the first")
+					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"hood %s %s"%[id,up])
+		check(scene.hero.attire==clothes and scene.hero.body==id,"another look keeps clothes "+id)
+	scene.dev.use("look")
+	check(scene.hero.painted==bodies[0],"the looks come round to the first")
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
@@ -158,10 +149,7 @@ func _initialize():
 	scene.streak.visible = true
 	scene.following = true
 	m.velocity = Vector2.RIGHT
-	var reset_key := InputEventKey.new()
-	reset_key.keycode = KEY_R
-	reset_key.pressed = true
-	scene._unhandled_input(reset_key)
+	scene.dev.use("restart")
 	check(scene.fight.player.health==100 and scene.hud.fight==scene.fight and m.point==m.START,"reset after falling")
 	check(scene.fight.player.balance==100 and scene.fight.events.is_empty(),"resources and messages reset")
 	check(old.player.balance==3 and old.at_den("FarmEdge").health==0,"reset leaves old actors independent")
@@ -184,30 +172,24 @@ func _initialize():
 	quit(failures)
 
 func check_invincibility(scene):
-	var key := InputEventKey.new()
-	key.keycode = KEY_K
-	key.pressed = true
 	var fight = scene.fight
 	var beast = fight.at_den("FarmEdge")
 	check(not fight.invincible,"ordinary damage by default")
 	scene.net = {"online":true,"lobby":{"input":{"visible":false}}}
-	scene._unhandled_input(key)
+	scene.dev.use("invincible")
 	scene.net = null
-	check(not fight.invincible,"shared play ignores K")
-	scene._unhandled_input(key)
-	key.echo = true
-	scene._unhandled_input(key)
-	key.echo = false
-	check(fight.invincible,"K toggles once per press")
+	check(not fight.invincible,"never in shared play")
+	scene.dev.use("invincible")
+	check(fight.invincible,"beyond harm at a press")
 	fight.player.health = 1
 	fight.player.dodge = -1
 	fight.bite(beast,Vector2.RIGHT)
 	check(fight.player.health==1 and beast.lunge>0 and beast.cooldown>0,"protected bite still animates and cools down")
-	scene._unhandled_input(key)
+	scene.dev.use("invincible")
 	fight.bite(beast,Vector2.RIGHT)
 	check(not fight.invincible and fight.player.health==0,"second press restores lethal damage")
 	fight.player.health = fight.player.vitality
-	scene._unhandled_input(key)
+	scene.dev.use("invincible")
 	scene.reset(false)
 	check(not scene.fight.invincible,"solo reset clears protection")
 

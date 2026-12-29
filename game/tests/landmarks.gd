@@ -1,4 +1,4 @@
-# 0.48: F9's list of landmarks in solo play. Every stop is on open ground and
+# 0.48: the list of landmarks in solo play, from the development panel. Every stop is on open ground and
 # close to where it says, the list opens, goes and closes, and shared play has
 # none of it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/landmarks.gd
@@ -48,18 +48,16 @@ func run():
 	scene.set_physics_process(false)
 	var list = scene.landmarks
 	check(list and not list.visible,"the list starts closed")
-	key(scene,KEY_F9)
-	check(list.visible,"F9 opens it")
-	key(scene,KEY_F9)
-	check(not list.visible,"and closes it")
-	key(scene,KEY_F9)
+	check(scene.dev.use("places") and list.visible,"the development panel opens it")
 	key(scene,KEY_ESCAPE)
 	check(not list.visible,"so does Escape")
-	key(scene,KEY_F9)
+	scene.dev.use("places")
 	key(scene,KEY_I)
 	check(not list.visible and scene.panel.visible,"the satchel takes its place")
-	key(scene,KEY_F9)
+	scene.dev.use("places")
 	check(list.visible and not scene.panel.visible,"and gives it back")
+
+	check(list.size.x<=1280 and 360+list.size.y*.5<=720-20-44-4,"it fits 1280 × 720, clear of the bar (%s)" % list.size)
 
 	var seen := {}
 	var stops := 0
@@ -81,11 +79,11 @@ func run():
 
 	# A click on a row goes there and closes the list. The rows are laid out
 	# as they are drawn, so draw them once by hand when nothing is on screen.
-	key(scene,KEY_F9)
+	scene.dev.use("places")
 	if list.choices.is_empty():
 		for i in list.groups.size():
 			for k in list.groups[i].stops.size():
-				list.choices[Rect2(20+list.COLUMN*i,list.TOP+list.ROW*k,list.COLUMN-12,list.ROW-5)] = list.groups[i].stops[k]
+				list.choices[Rect2(20+list.COLUMN*i,list.TOP+list.ROW*k,list.COLUMN-12,list.ROW-4)] = list.groups[i].stops[k]
 	var rect: Rect2 = list.choices.keys()[2]
 	var target: Array = list.choices[rect]
 	click(list,rect)

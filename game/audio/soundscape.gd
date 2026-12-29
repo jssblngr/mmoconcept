@@ -14,9 +14,8 @@ extends Node
 # (cobbles, decks, grass, earth, sand), the water chart (sea.gd), Moonpool's
 # centre marker and the villagers' named spots (data/routines.json).
 #
-# Keys: F8 sound on/off, F1 quieter, F2 louder (F9 and F10 are the solo
-# development jump and helper), or the System window. The choice is kept in user://client.cfg
-# under [sound]. docs/sound.md explains the palette.
+# Keys: F8 sound on/off, F1 quieter, F2 louder, or the System window. The choice is
+# kept in user://client.cfg under [sound]. docs/sound.md explains the palette.
 
 const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")

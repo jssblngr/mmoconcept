@@ -36,9 +36,9 @@ func key(code: int,shift:=false,ctrl:=false):
 func looks(who) -> Array:
 	return who.find_children("*","MeshInstance3D",true,false).map(func(p): return [p.name,p.material_override]+range(p.mesh.get_surface_count() if p.mesh else 0).map(func(i): return p.get_surface_override_material(i)))
 
-# D, and what has to be made ready first: a little in each frame.
+# The panel's button, and what has to be made ready first: a little in each frame.
 func press(shift:=false) -> int:
-	key(KEY_D,shift)
+	scene.dev.use("daze_kind" if shift else "daze")
 	var frames := 0
 	while not scene.daze and frames<1000:
 		scene.dazing._process(DT)
@@ -94,8 +94,8 @@ func run():
 	scene.net = null
 	other.free()
 	check(scene.daze==null and not ResourceLoader.has_cached("res://daze/ready.gd"),"never in shared play")
-	key(KEY_D,false,true)
-	check(scene.daze==null,"Ctrl+D is not D")
+	key(KEY_D)
+	check(scene.daze==null and scene.dazing==null,"nor by a key of its own")
 
 	# Standing.
 	scene.place_helper()
@@ -174,11 +174,11 @@ func run():
 	scene.dazing._process(DT)
 	scene.dazing.drop()
 	check(scene.dazing.kept.is_empty() and scene.dazing.next==null,"and can be let go of")
-	key(KEY_D)
-	key(KEY_D)
+	scene.dev.use("daze")
+	scene.dev.use("daze")
 	for i in 300:
 		scene.dazing._process(DT) if scene.dazing.at_it else null
-	check(scene.daze==null,"D twice, before it has begun, is nothing at all")
+	check(scene.daze==null,"twice, before it has begun, is nothing at all")
 
 	# Hemmed in, and out again past somebody.
 	fresh()
@@ -202,8 +202,8 @@ func run():
 	check(scene.book.moon.on and scene.daze.ones.all(func(o): return o.lie<.01),"their own moonlight shows who is who")
 	scene.toggle_light()
 	scene.lend_light()
-	key(KEY_D)
-	check(scene.daze.age>=scene.daze.BACK,"D again clears it")
+	scene.dev.use("daze")
+	check(scene.daze.age>=scene.daze.BACK,"again clears it")
 	play(20.0)
 	check(scene.daze==null,"to the end")
 
@@ -223,15 +223,15 @@ func run():
 	play(20.0)
 
 	# Whatever else happens, it lets go.
-	for what in ["F10 and gone","R","a fall","another place"]:
+	for what in ["the helper gone","a new start","a fall","another place"]:
 		fresh()
 		press()
 		play(5.0)
 		check(scene.daze!=null,"begun before "+what)
 		match what:
-			"F10 and gone": scene.motion.point = scene.helper_at; key(KEY_F10)
-			"R": key(KEY_R)
-			"a fall": key(KEY_X)
+			"the helper gone": scene.motion.point = scene.helper_at; scene.dev.use("helper")
+			"a new start": scene.dev.use("restart")
+			"a fall": scene.dev.use("fall")
 			"another place": scene.arrive(ROAD+Vector2(300,60))
 		for i in 3:
 			scene._physics_process(DT)
@@ -240,7 +240,7 @@ func run():
 	fresh()
 	var frames := press(true)
 	print("made ready again in %d frames" % frames)
-	check(scene.dazing.choice==1 and scene.daze,"Shift+D is the next kind")
+	check(scene.dazing.choice==1 and scene.daze,"another kind is the next kind")
 	play(5.0)
 	check(scene.daze.ones[1].guise.find_children("*","MeshInstance3D",true,false).all(func(m): return m.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF),"in which the false ones throw no shadow")
 

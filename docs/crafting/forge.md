@@ -60,7 +60,7 @@ Pictures looked at: in the fire, half beaten, ready and quenched. **Not tested:*
 
 ## Mac route
 
-Solo, F5, two minutes. **F9** to *the Fighter's Yard, beside Linnet*, a few steps to (1496, 3922), and **E**.
+Solo, F5, two minutes. **Shift+F12**, **Go to a place…**, to *the Fighter's Yard, beside Linnet*, a few steps to (1496, 3922), and **E**.
 
 1. Point at the bar in the fire, wait for yellow, **E**.
 2. **E** on whatever stands above the chalk. When it goes cold, just **E** again.

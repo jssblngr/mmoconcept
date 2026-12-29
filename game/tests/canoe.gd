@@ -257,7 +257,7 @@ func outing():
 	var book = scene.book
 	var motion = scene.motion
 	check(scene.canoe==null and not ResourceLoader.has_cached("res://canoe/trip.gd"),"nothing of it is loaded before it is asked for")
-	check(list_stop().size()==3 and "Talon Bend" in list_stop()[0],"F9 lists it")
+	check(list_stop().size()==3 and "Talon Bend" in list_stop()[0],"the list of places has it")
 	scene.arrive(Vector2(5236,5722))
 	await steps(1)
 	var before := as_it_was()
@@ -309,9 +309,9 @@ func outing():
 	check(not scene.fight.archery.aiming,"nor draws a bow")
 	key(KEY_Q)
 	check(not scene.fight.archery.bow,"nor takes one up")
-	key(KEY_F10)
+	scene.dev.use("helper")
 	check(scene.helper==null,"nor leaves a helper on the water")
-	key(KEY_D)
+	scene.dev.use("daze")
 	check(scene.dazing==null,"nor is dazed")
 	key(KEY_I)
 	check(scene.panel.visible,"the satchel opens")
@@ -409,7 +409,7 @@ func outing():
 	scene.arrive(Vector2(5236,5722))
 	await steps(.8)
 	same(before,"after a fall")
-	# F9 twice, out on the lake.
+	# The list of places twice, out on the lake.
 	await to_the_lake()
 	key(KEY_E)
 	await steps(2)

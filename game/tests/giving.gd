@@ -394,7 +394,7 @@ func stopped():
 	press(1.5)
 	check(healer.fight.player.health==hp and hp>1,"as pale as they left, and nothing goes on by itself")
 
-# Solo, with the development helper (Shift+F10).
+# Solo, with the development helper (a hurt helper).
 func alone():
 	var coast = load("res://coast.tscn").instantiate()
 	root.add_child(coast)
@@ -422,6 +422,6 @@ func alone():
 	go.call(2.0,true)
 	check(f.player.beats>=2 and coast.helper_state.health>25 and coast.helper_state.mending>0,"pressed again, it goes on (%d beats)" % f.player.beats)
 	coast.place_helper()
-	check(coast.helper==null and coast.patients().is_empty(),"F10 beside them sends them away, as ever")
+	check(coast.helper==null and coast.patients().is_empty(),"asked for again beside them sends them away, as ever")
 	print("Giving failures ",failures)
 	quit(1 if failures else 0)

@@ -390,9 +390,9 @@ func played():
 	var disk := FileAccess.get_file_as_string(book.file)
 	var before := kept(book)
 	for i in 4:
-		key(KEY_E,true)
+		scene.dev.use("errand")
 		await process_frame
-	check(scene.motion.point.distance_to(scene.glass.centre)<Sunglass.HALL and Sunfire.wants(book) and scene.clock.hour==12.0,"Shift+E, the fourth time: in the lighthouse at noon, torch in hand")
+	check(scene.motion.point.distance_to(scene.glass.centre)<Sunglass.HALL and Sunfire.wants(book) and scene.clock.hour==12.0,"the errands, the fourth time: in the lighthouse at noon, torch in hand")
 	scene.motion.point = scene.glass.centre+Vector2(.6,.4)
 	for i in 60*7:
 		scene._physics_process(DT)
@@ -441,7 +441,7 @@ func played():
 	scene.draw_blade(true)
 	check(Sunfire.hers(book) and book.holding("torch")=="Left","where there is a hand left for it nobody is warned")
 	for hour in [12.0,23.0]:
-		key(KEY_E,true)
+		scene.dev.use("errand")
 		await process_frame
 		check(Sunfire.hers(book) and scene.clock.hour==hour and scene.motion.point.distance_to(Sunfire.TRY)<4,"then on the lane by the last candles, at %d" % hour)
 	put(book,Sunfire.gap())
@@ -451,11 +451,11 @@ func played():
 		scene._physics_process(DT)
 		scene.hearth_view.advance(scene.motion.point,DT)
 	check(book.fire.done and scene.hearth_view.glow>.9 and scene.hearth_view.flame.visible,"it burns")
-	key(KEY_E,true)
+	scene.dev.use("errand")
 	await process_frame
 	check(Services.greet(book,"spring",{"hour":12.0}).message==Sunfire.WORDS.smoke and scene.motion.point.distance_to(scene.Residents.PEOPLE.spring.place)<5,"then their teacher")
 	check(FileAccess.get_file_as_string(book.file)==disk,"nothing is written meanwhile")
-	key(KEY_E,true)
+	scene.dev.use("errand")
 	await process_frame
 	var after := kept(book)
 	for data in [before,after]:

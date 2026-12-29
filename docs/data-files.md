@@ -4,7 +4,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 
 | File | What it holds |
 | --- | --- |
-| [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
+| [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, [who they are and what they wear](art/looks/npcs/README.md#changing-somebodys-look). Where they stand is set by resident markers on the world tiles. `"waiting": true` is for somebody who is made and not in the world yet: a title and a `look`, and nothing else. Take it out when they have a place and something to say. |
 | [weapons.json](../game/data/weapons.json) | Since 0.76, what is held to fight with: how hard, how often, what it costs, what training it asks for, and what is said of it. How it moves is code (moves.gd) |
 | [earth.json](../game/data/earth.json) | Going to ground after a fall: the shrines, what it costs and for how long, and what is said |
@@ -187,7 +187,7 @@ Since 0.58 **voyage.json** holds everything said aboard the Marigold, how many `
 
 ## The landmark list
 
-Since 0.48 **landmarks.json** is the list F9 opens in solo play. Each stop is `["what the list says", metres east, metres north]`. Add, move or rename one there. `tests/landmarks.gd` visits every stop and names any that lands in water or against a wall.
+Since 0.48 **landmarks.json** is the list that **Go to a place…** on the development panel (Shift+F12) opens in solo play. Each stop is `["what the list says", metres east, metres north]`. Add, move or rename one there. `tests/landmarks.gd` visits every stop and names any that lands in water or against a wall.
 
 ## Maps
 

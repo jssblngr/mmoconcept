@@ -302,16 +302,12 @@ func asked(scene):
 	scene.book = b
 	b.collect("guard","Poise")
 	b.manage("Poise","train")
-	var event := InputEventKey.new()
-	event.pressed = true
-	event.keycode = KEY_S
-	scene._unhandled_input(event)
-	check(b.level("Poise")==1 and "Poise 1" in scene.fight.events.back(),"S teaches a lesson and says so")
-	event.shift_pressed = true
-	scene._unhandled_input(event)
-	check(b.level("Poise")==11 and scene.fight.player.capacity>100,"Shift+S ten, and they count at once")
+	scene.dev.use("lesson")
+	check(b.level("Poise")==1 and "Poise 1" in scene.fight.events.back(),"the panel teaches a lesson and says so")
+	scene.dev.use("lessons")
+	check(b.level("Poise")==11 and scene.fight.player.capacity>100,"or ten, and they count at once")
 	scene.fight.player.health = 0
-	scene._unhandled_input(event)
+	scene.dev.use("lessons")
 	check(b.level("Poise")==11,"not for the fallen")
 	scene.fight.player.health = 50
 	scene.net = RefCounted.new()

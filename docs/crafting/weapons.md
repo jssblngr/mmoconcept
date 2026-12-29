@@ -24,7 +24,7 @@ This answers what [the class session](https://github.com/jssblngr/mmoconcept/blo
 - **Three ways to tell them apart:** how they move, how they sound, and how hard the creature is thrown.
 - **The three states are in,** by the numbers in arms.md, and only the maul asks for anything yet.
 - **Two hands are real for the maul.** A torch, an ember or a bow puts it by.
-- **Nobody can get a maul in play.** **Z** in solo play goes round the three. It isn't saved, and online the key does nothing.
+- **Nobody can get a maul in play.** **Next weapon**, on the solo development panel (**Shift+F12**), goes round them. It isn't saved, and there is no such thing online.
 - **Whoever is here already keeps a sword's blow.** Travellers who came by ship had a dagger that struck like a sword. They now carry a sword that shows it.
 
 **Not built:** giving and selling, the place at the hip and on the back that others can see, and every other weapon on this page.

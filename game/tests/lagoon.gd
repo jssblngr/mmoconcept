@@ -840,7 +840,7 @@ func solo():
 	scene.clock.moon = 14.0
 	scene.motion.point = out
 	tick.call(1.0)
-	key(scene,KEY_X)
+	scene.dev.use("fall")
 	tick.call(6.0)
 	check(scene.fight.player.health<=0 and scene.motion.point.distance_to(out)<.2 and view.visible and view.rocks.visible,"solo: under a moon one lies on the rocks (%s)" % scene.motion.point)
 	key(scene,KEY_SPACE)

@@ -49,7 +49,7 @@ The mirror has two pages. On the first you choose a hairstyle and its colour, a 
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask Tarn, once, or your host, who can always put you back aboard.
+If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press Shift+F12 and choose **Sail in again**; whoever comes ashore that way is born to their people. Online, ask Tarn, once, or your host, who can always put you back aboard.
 
 **Who your people are matters a little.** A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
 
@@ -77,22 +77,13 @@ Playing together
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | Shift+G | Show the clothes you wear, or your people’s painted outfit |
-| U | Solo play only: a trunk with every garment there is, to try on from the character page. Press it again and you are back in your own. It is not kept, and it spoils a few surprises. |
+| Shift+F12 | Solo play only: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
 | P | Change places with the traveler closest to you. Run up behind someone, press it, and run on past them. |
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
-| F7 | Solo play only: step to the next body, for looking at them. It is not kept. |
-| Shift+F7 | In solo play, cycle through Fern, Tide, male Knott, male Frosk, both Alders, both Dwarves, female Knott and female Frosk. Each has a concept look followed by your equipped gear. Press again to return to your own look. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
-| J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
-| N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
-| Shift+C | In solo Alder and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
-| Z / Shift+Z | Solo play only: try the dagger, the sword and a maul in turn, as if you had the training. With Shift, the one in your hand with the training you really have. It is not kept. |
-| K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
-| S / Shift+S | Solo play only: learn one lesson at once in the skill you are training, or ten. Materials don't run out. With nothing in training, the experience is saved for whatever you train next. **It is kept in your save.** |
-| W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
-| F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
+| F3, F4 | Frame rate and position. Hide the interface, and bring it back. |
 | F11 | Full screen, and back to what you had |
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
@@ -219,7 +210,7 @@ Something has been digging under the North Farms, too. Corrie, who used to farm 
 - One that is chasing you may not be alone. Know which way is out.
 - Deeper is harder, every time. The lowest floor is for an organised group.
 
-In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
+In solo play the development panel (Shift+F12) moves the hour and the moon on or back.
 
 Seasons and weather
 -------------------

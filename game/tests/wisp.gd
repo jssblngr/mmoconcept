@@ -756,8 +756,8 @@ func alone():
 			coast.book.walks.add(Walks.square(from)+Vector2i(x,y))
 	coast.arrive(from+Vector2(-25,-22))
 	var body: Vector2 = coast.motion.point
-	tap(coast,KEY_X)
-	check(coast.fight.player.health<=0,"X falls")
+	coast.dev.use("fall")
+	check(coast.fight.player.health<=0,"one falls at will")
 	coast._physics_process(World.DT)
 	tap(coast,KEY_SPACE)
 	check(not coast.drift.out(),"no getting up by accident")
@@ -792,8 +792,8 @@ func alone():
 	for i in 90:
 		coast._physics_process(World.DT)
 	check(coast.drift.amount==0 and coast.drift.home==0 and not coast.drift.mist.visible and coast.meadow.visible and coast.hero.visible,"the mist is gone and all is there again")
-	# Leaving with E, and R, while one is out.
-	tap(coast,KEY_X)
+	# Leaving with E, and starting again, while one is out.
+	coast.dev.use("fall")
 	breathe(coast)
 	tap(coast,KEY_SPACE)
 	check(coast.drift.out(),"up again")
@@ -804,14 +804,14 @@ func alone():
 	coast.interact()
 	check(coast.fight.player.health>0 and not coast.drift.out(),"to ground from wherever the light is")
 	coast._physics_process(World.DT)
-	tap(coast,KEY_X)
+	coast.dev.use("fall")
 	breathe(coast)
 	tap(coast,KEY_SPACE)
 	check(coast.drift.out(),"up again")
 	coast._physics_process(World.DT)
 	coast.reset(false)
 	coast._physics_process(World.DT)
-	check(not coast.drift.out() and coast.fight.player.health>0,"and R begins again")
+	check(not coast.drift.out() and coast.fight.player.health>0,"and a new start begins again")
 	coast.queue_free()
 	await process_frame
 

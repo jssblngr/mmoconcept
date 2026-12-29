@@ -169,7 +169,7 @@ func bring_friend():
 			if coast.motion.clear_spot(there):
 				spot = there
 				break
-		# F10 puts them where the traveller is (coast.gd hurt_helper does the same).
+		# The panel puts them where the traveller is (coast.gd hurt_helper does the same).
 		coast.helper_at = Vector2.INF
 		coast.motion.point = spot
 		coast.place_helper()

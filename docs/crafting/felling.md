@@ -41,4 +41,4 @@ sh tools/film.sh /tmp/ash.avi work=ash_left mind=woodcutter way=plain seconds=30
 
 ## Mac route
 
-Solo, F5, two minutes. **F9** to *Pebblewick, the font*, northeast past the tavern to (1473, 4011). **E** at a tree, **E** at the log, and on to the next. Is that simple enough? Is it too slow?
+Solo, F5, two minutes. **Shift+F12**, **Go to a place…**, to *Pebblewick, the font*, northeast past the tavern to (1473, 4011). **E** at a tree, **E** at the log, and on to the next. Is that simple enough? Is it too slow?

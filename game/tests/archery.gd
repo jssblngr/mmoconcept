@@ -752,7 +752,7 @@ func scene():
 		game.stop()
 		if look is String and look:
 			game.hero.set_body("human_m")
-	key(game,KEY_R,true)
+	game.dev.use("restart")
 	check(game.fight.archery==bow and bow.bow and bow.arrows==Archery.QUIVER and bow.flights.is_empty(),"a restart fills the quiver")
 	key(game,KEY_Q,true)
 	check(not bow.bow and game.hero.bow==null and "Sword" in game.hero.wearing,"Q again, and the sword is back")

@@ -1129,7 +1129,7 @@ func solo_own(scene):
 	scene.fight.events.clear()
 	bar.number(6,false)
 	check(not book.moon.on and scene.fight.events.is_empty(),"solo: and the key says nothing (%s)" % [scene.fight.events])
-	# Shift+F3 lends it for a try, in solo play alone, and leaves the save as it was.
+	# The panel lends it for a try, in solo play alone, and leaves the save as it was.
 	var before: String = JSON.stringify(book.record().lessons)
 	scene.lend_light()
 	run_.call(.2)

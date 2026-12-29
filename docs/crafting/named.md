@@ -144,12 +144,12 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 
 Solo, about eight minutes. Nothing here can be reached in a shared world.
 
-1. Take a traveller who has had a few lessons. Press **F9** and choose *Old Marrow's country*. Press **K**, so nothing can hurt you, and **Shift+K**, so that one good blow brings him down and he is sure to leave it. The log confirms both.
+1. Take a traveller who has had a few lessons. Open the development panel (**Shift+F12**), **Go to a place…**, and choose *Old Marrow's country*. On the panel turn on **Nothing hurts**, and **Named ones**, so that one good blow brings him down and he is sure to leave it. The log confirms both.
 2. His den is about sixty steps south-east. Bring him down. Do you see the claw lying there, and would you know it for one? Pick everything up. *(A brand-new traveller mostly misses him, and may need a few minutes.)*
 3. Open the satchel (**I**) and choose the claw. Try to set it down.
-4. Press **F9** and go inside Fort Rostock. Talk to Petra and ask her. Say no first, then ask again. If you are short of glints, sell the other hides to Nib in Pebblewick.
+4. Press **Go to a place…** and go inside Fort Rostock. Talk to Petra and ask her. Say no first, then ask again. If you are short of glints, sell the other hides to Nib in Pebblewick.
 5. Open the character page (**C**), choose the neck, and put it on. Is the page too crowded with five places on the left?
-6. Talk to Petra once more. Then press **F9** for the Southern Forest and find Wynn, the charcoal burner, south-east of there at (2258, 1677). **F3** shows where you are. The first time you meet she only says hello.
+6. Talk to Petra once more. Then choose **Go to a place…** for the Southern Forest and find Wynn, the charcoal burner, south-east of there at (2258, 1677). **F3** shows where you are. The first time you meet she only says hello.
 7. If you have Bram's hilt, fight something. You shouldn't feel a difference, and nobody should.
 
 **To judge.** Do you care about it? Would you wear it if you knew it was 1%, and does it matter that nobody tells you? Is a week of evenings right for it, or too long?

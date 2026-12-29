@@ -531,6 +531,7 @@ func put_back():
 	bubbles.clear()
 	coast.action.hide()
 	coast.system.hide()
+	coast.dev.hide()
 	coast.dock.fit()
 	coast.waymark.show()
 	if ported():
@@ -725,7 +726,7 @@ func present(travel: Vector2,dt: float):
 	coast.action.visible = word!="" and not engaged() and not busy and not coast.surveying
 	coast.action.text = "E    "+word
 	banner.text = "Aboard the %s\n%s" % [says.ship,errand()]
-	banner.visible = not coast.surveying and not engaged() and not busy and not coast.system.visible
+	banner.visible = not coast.surveying and not engaged() and not busy and not coast.system.visible and not coast.dev.visible
 	coast.info.visible = coast.debug
 	if coast.debug:
 		var at := plan.local(motion.point)
@@ -945,6 +946,7 @@ func asks(d: Dictionary) -> Array:
 func talk(id: String,text:=""):
 	speaking = id
 	coast.system.hide()
+	coast.dev.hide()
 	for speaker in bubbles:
 		bubbles[speaker].remaining = 0.0
 	match id:
@@ -1213,9 +1215,10 @@ func input(event):
 					look_away()
 					return
 				# As ashore: what is open closes, then you stop, then System.
-				if parley.visible or coast.system.visible:
+				if parley.visible or coast.system.visible or coast.dev.visible:
 					close()
 					coast.system.hide()
+					coast.dev.hide()
 				elif coast.under_way():
 					coast.stop()
 				elif not busy:
@@ -1226,17 +1229,14 @@ func input(event):
 					parley.pick(event.keycode-KEY_0)
 			KEY_V:
 				coast.turn_view()
-			KEY_N:
-				if coast.dev_bodies() and not busy:
-					skip()
+			KEY_F12:
+				if event.shift_pressed:
+					coast.dev.toggle()
 			KEY_F3: coast.set_readout(not coast.debug)
 			KEY_F4: coast.survey(not coast.surveying)
 			KEY_F6:
 				if coast.net:
 					coast.net.return_to_select()
-			KEY_R:
-				if not coast.net and event.shift_pressed and event.ctrl_pressed:
-					coast.reset(true)
 			KEY_EQUAL, KEY_PLUS: coast.zoom -= 1
 			KEY_MINUS: coast.zoom += 1
 			KEY_F11: coast.toggle_fullscreen()

@@ -4,7 +4,7 @@
 
 *Work* is everybody's time together, gathering included. *Depth* is how far somebody has to be in the craft. **Where, when and from whom is the creator's to say,** so the last column is empty but for what is on sale already.
 
-**Model:** *made* is a garment that fits everybody and can be tried on in solo play with **U**. *Built* is in the game. *Planned* is only written down.
+**Model:** *made* is a garment that fits everybody and can be tried on in solo play with **All clothes** on the development panel (**Shift+F12**). *Built* is in the game. *Planned* is only written down.
 
 ## Clothing
 

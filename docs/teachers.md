@@ -150,7 +150,7 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 
 ![Lit again, in the middle of the night](art/lighthouse/lit-again-at-night.jpg)
 
-**Solo testing.** **F10** on the brass ring leaves a helper at the glass, and it holds the glass as long as the gleam stays near them. **T** skips an hour. The solo panel’s weather holds a clear sky.
+**Solo testing.** Everything here is on the development panel (**Shift+F12**). **A helper here**, pressed on the brass ring, leaves somebody at the glass, and it holds the glass as long as the gleam stays near them. **An hour on** skips an hour. **Seasons and weather…** holds a clear sky.
 
 **Somebody from before 0.62.** Healers keep everything and hold an ember. A Traveller the spring had answered gets a coal from Sella that is awake already. A Traveller with Pip’s unbound stone has an ember, and only has to go to Sella.
 
@@ -163,9 +163,9 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 | ![The coal in the light](art/lighthouse/lighting-below.jpg) | ![At the glass](art/lighthouse/lighting-above.jpg) |
 | ![From the pier, as a coal is lit](art/lighthouse/lit-from-the-pier.jpg) | ![A coal, nearly there, and an ember by night and by day](art/lighthouse/ember.jpg) |
 
-1. Press **N** for a new traveller, or play on with a Traveller you have. Ask Sella about the Healer.
+1. Press **Sail in again** on the development panel (**Shift+F12**) for a new traveller, or play on with a Traveller you have. Ask Sella about the Healer.
 2. Listen, ask about, and help five people. Look at the bottom of the satchel (**I**) now and then. After the fourth, ask Orris about Tovin.
-3. When the coal is awake, ask Sella what it wants. Walk to the lighthouse. **T** skips an hour if it is night.
+3. When the coal is awake, ask Sella what it wants. Walk to the lighthouse. **An hour on** helps if it is night.
 4. Talk to Cobb, ask him to hold the glass, and stand in the light. Walk with it.
 5. Then the other job: climb to the gallery and walk round the brass ring with the gleam.
 6. Go back to Sella and pledge. Heal somebody.
@@ -313,10 +313,10 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **A playtest route,** solo, about three minutes.
 
-1. **F9**, Moonpool Basin. Press **T** until it is night, walk over the water and up the hill. If the log says “New moon”, press **Y** until it says “Full moon”.
+1. Open the development panel (**Shift+F12**), **Go to a place…**, Moonpool Basin. Press **An hour on** until it is night, walk over the water and up the hill. If the log says “New moon”, press **Next moon** until it says “Full moon”.
 2. What do you see first, and when do you see the house? Walk round it, and try to walk into it and over the boat.
 3. Stand still in the pool until it’s on you, without a torch. Then talk to Pip and ask both questions.
-4. Press **T** until noon and look at the pipe. Then once more until the evening.
+4. Press **An hour on** until noon and look at the pipe. Then once more until the evening.
 5. Press **V** for the other two views.
 
 *To judge:* would you know this house again at the other end of the world? Does it take anything away from the pool? Is the pale place over the door plain enough, or too plain? Does it run as smoothly there as before?
@@ -372,26 +372,26 @@ The lower number is for lighting it only with all their Spirit, the higher for l
 
 Solo, about five minutes.
 
-1. Press **F9** and choose Moonpool Basin. Walk north to the water. By day there is nothing there.
-2. Press **T**, an hour at a time, until it is night. If the log says “New moon” or a crescent, press **Y** until it says “Full moon”. Look at the water, and walk over.
+1. Open the development panel (**Shift+F12**), press **Go to a place…** and choose Moonpool Basin. Walk north to the water. By day there is nothing there.
+2. Press **An hour on** until it is night. If the log says “New moon” or a crescent, press **Next moon** until it says “Full moon”. Look at the water, and walk over.
 3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for forty seconds. Then try it with a torch in your hand.
 4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
-5. Talk to Pip. Then press **T** until morning and wade home.
+5. Talk to Pip. Then press **An hour on** until morning and wade home.
 
-**For the light of their own,** which takes ten lessons to earn: **Shift+F3** lends it to you until you press it again or quit. Solo only, and nothing of it is saved.
+**For the light of their own,** which takes ten lessons to earn: **The hill's light**, on the development panel, lends it to you until you press it again or quit. Solo only, and nothing of it is saved.
 
-1. Look at the bar, then press **Shift+F3** and look again.
+1. Look at the bar, then press **The hill's light** and look again.
 2. By night, get in the pool and talk to Pip. Is the lesson on offer? Leave the light alone while the pool’s is still on you.
 3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.
-6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home. If you like, fall on the rocks (**X**), get up (**Space**), and see where your body is after half a minute.
+6. Press **Next moon** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home. If you like, fall on the rocks (**Fall down**), get up (**Space**), and see where your body is after half a minute.
 
-**For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
+**For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **A hurt helper**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
 
 **To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Is their own light worth the cold? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
-**Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.
+**Solo testing.** **A helper here**, on the development panel (**Shift+F12**) in solo play, leaves a helper standing where you are; again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.
 
 ## Borrowing from next door
 
@@ -413,7 +413,7 @@ Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are
 - **A touch is enough,** even when the healer has no Spirit left. Two healers' never add up, and the quicker counts. It raises nobody.
 - **Against the Grafted** Kindle adds nothing near an ember, where a blow counts double already. The cold hides nobody from them.
 - **Nobody says** what it's called when somebody owes all three. The Earth's door isn't in the game yet.
-- **To try it alone:** Shift+B. Once for a Fighter of 500 ranks, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.
+- **To try it alone:** **Borrowing**, on the development panel (**Shift+F12**). Once for a Fighter of 500 ranks, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.
 
 ### What a healer does first
 
@@ -443,11 +443,11 @@ Everything the Moon lends is back by morning. Nearly everything. Three have got 
 
 **Mac route, five minutes, solo.**
 1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game and play alone.
-2. Press **Shift+E.** You are a healer of 500 ranks outside the fort's east gate, at half past ten under a full moon, with nothing lit. A small light hangs close by.
+2. Press **Shift+F12** and **The errands.** You are a healer of 500 ranks outside the fort's east gate, at half past ten under a full moon, with nothing lit. A small light hangs close by.
 3. Stand still for about two seconds. It comes, and the log says which water it wants.
 4. Go after it, in by the gate and west through the fort. Try going wrong on purpose. Press **F** for a torch, and **F** again.
 5. At the river it goes into the water, and out.
-6. **Shift+E** again is the broken shrine, and a third time the hive. Then come [the Fighter's](#what-a-fighter-does-first) four, and the eighth time you are yourself again, where and when you were. Nothing is saved in between.
+6. **The errands** again is the broken shrine, and a third time the hive. Then come [the Fighter's](#what-a-fighter-does-first) four, and the eighth time you are yourself again, where and when you were. Nothing is saved in between.
 7. Whoever really has a healer of 500 ranks can go and ask Seren.
 
 *To judge:* was it clear where to go, without any arrow? Is it a joy to be led like that, or a nuisance? Did you notice what the animals do?
@@ -482,10 +482,10 @@ Since 0.97. *All of it is a proposal, and so are the words.*
 
 **Mac route, five minutes, solo.**
 1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game and play alone.
-2. Press **Shift+E four times,** waiting a moment each time. (The first three are the healer's.) You are a Fighter of 500 ranks in the lighthouse at noon, torch in hand. Step onto the pale round and wait.
-3. **Shift+E:** noon, on the lane where the candles stop, with her fire on your torch. Follow the stones, about a minute, and stand in the gap until the fire has caught.
-4. **Shift+E:** the same by night. Look about you once it burns.
-5. **Shift+E:** you are with Ena, and have done it. Talk to her.
-6. **Shift+E:** you are yourself again, where and when you were. Nothing is saved in between.
+2. Press **Shift+F12** and **The errands four times,** waiting a moment each time. (The first three are the healer's.) You are a Fighter of 500 ranks in the lighthouse at noon, torch in hand. Step onto the pale round and wait.
+3. **The errands:** noon, on the lane where the candles stop, with her fire on your torch. Follow the stones, about a minute, and stand in the gap until the fire has caught.
+4. **The errands:** the same by night. Look about you once it burns.
+5. **The errands:** you are with Ena, and have done it. Talk to her.
+6. **The errands:** you are yourself again, where and when you were. Nothing is saved in between.
 
 *To judge:* can you tell her fire from any other, by day too? Did the stones take you there without a doubt? Is it long enough in the gap to be frightening by night, or too long?

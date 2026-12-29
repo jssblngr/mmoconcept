@@ -365,15 +365,15 @@ func played():
 	var disk := FileAccess.get_file_as_string(book.file)
 	var before := kept(book)
 	for light in Strays.LIGHTS:
-		key(KEY_E,true)
+		scene.dev.use("errand")
 		await process_frame
-		check(scene.motion.point.distance_to(light.way[0])<12 and scene.clock.hour>22 and Strays.on(book) and not book.stone,"Shift+E: at %s, by night, with nothing lit" % light.id)
+		check(scene.motion.point.distance_to(light.way[0])<12 and scene.clock.hour>22 and Strays.on(book) and not book.stone,"the errands: at %s, by night, with nothing lit" % light.id)
 		for i in 240:
 			scene._physics_process(DT)
 		check(scene.strays.out.has("you") and scene.strays.out.you.mode==Strays.GOES and scene.drift.others.size()==1,"and it comes, to be seen")
 	# The Sun's errands come after them (tests/sunfire.gd).
 	for i in 1+scene.ERRANDS.size():
-		key(KEY_E,true)
+		scene.dev.use("errand")
 		await process_frame
 	var after := kept(book)
 	for data in [before,after]:

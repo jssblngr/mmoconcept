@@ -398,7 +398,7 @@ func check_fern(concept: int):
 	check(original==actor.skeleton.get_node("Outfit").mesh,"own figure restored")
 	actor.preview_fern(concept)
 	actor.set_body("elf_f")
-	check(actor.painted=="elf_f" and actor.holding_stone(),"plain F7 leaves the preview with the stone")
+	check(actor.painted=="elf_f" and actor.holding_stone(),"an ordinary body leaves the preview with the stone")
 	actor.free()
 
 # Sample identical baked clips with and without the secondary motion.

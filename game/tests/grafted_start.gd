@@ -1,5 +1,5 @@
 extends SceneTree
-# What the first Shift+W after a fresh start costs, frame by frame, and that it
+# What the first look at them after a fresh start costs, frame by frame, and that it
 # comes, goes on and goes away. Run it with a screen for times worth reading.
 #   xvfb-run -a -s "-screen 0 640x360x24" godot --audio-driver Dummy --rendering-driver opengl3 --fixed-fps 60 -s tests/grafted_start.gd
 # With "cold" it leaves out making ready, for comparison.

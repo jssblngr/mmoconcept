@@ -1892,3 +1892,18 @@ They are gone from today's files. The Git history still has them.
 **Other orders that were thought of.** "That one", to send them at one creature, is worth having once there are two of them, or a creature of a Warden's. "Go there" can be had now by leading them and then telling them to wait. Fighting whatever comes near is left out on purpose: a lucid never begins a fight.
 
 **A Warden's creatures** are an idea and nothing more. The row shows whatever orders the server says a follower knows, so it would need no second one.
+
+## 29 December · One key for all of it
+
+*Version 0.103.0.*
+
+**Creator direction.** "we need to clean up the interface and actions. so many random keybinds and buttons presses, especially for our solo dev mode. Can we please move all of the dev actions into a single organized panel under one button, like insert key or something maybe? that same dev menu will become a gm menu on the live server and allow gm powers". Then, of the key: "how about shift f12 instead. i can foresee backtick being used for something later or with player abilities".
+
+**Chosen for the prototype, not yet by the creator.**
+- **F3 and F4 stay on their keys and are on the panel too.** They are useful to players and work online, and F4 has to bring the interface back when there is no panel to press.
+- **R and Ctrl+Shift+R are gone with the rest,** so nobody starts again or erases a save by a slip.
+- **The panel stays open** until it is closed, so that an hour can be pressed five times. It closes only for something that opens in its place. It doesn't stop whoever is running.
+- **On a private development server** it holds one thing, the next body, as F7 did there, and aboard ship the next step, as N did. Anywhere else online it doesn't open.
+- **All clothes** used to leave a traveler in their own clothes for good, and to save it. Now they are seen afterwards as they were before.
+
+**Not decided.** Whether there is ever a GM's list, and everything about it. [The proposal](dev-panel.md#the-part-that-needs-a-decision-first) stands as it was.

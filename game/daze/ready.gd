@@ -22,7 +22,7 @@ const NOTHING := 1
 const TINY := .002
 const FAR := 13.0              # beyond the reach of a torch, where paints are worked out again
 
-# What Shift+D goes through: what gives the false ones away, and how much of the
+# What “another kind” goes through: what gives the false ones away, and how much of the
 # swaying there is. 0 leaves the change of places and nothing that moves the view.
 const KINDS := [["breath",1.0],["shadow",1.0],["breath",0.0],["shadow",0.0]]
 const TOLD := {"breath":"the living have breath","shadow":"the false ones throw no shadow"}
@@ -70,7 +70,7 @@ func sway() -> float:
 	return KINDS[choice][1]
 
 func tell():
-	coast.fight.log_event("Development · Dazed: %s, %s. Shift+D changes that, D clears it." % [TOLD[clue()],"swaying" if sway()>0 else "no swaying"])
+	coast.fight.log_event("Development · Dazed: %s, %s." % [TOLD[clue()],"swaying" if sway()>0 else "no swaying"])
 
 # ---------------------------------------------------------------- making ready
 

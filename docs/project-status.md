@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.102.0
+# Thrice Owed · POC 0.103.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.103 · One key for all of it · 29 December
+
+**Creator direction.** "So many random keybinds and buttons presses, especially for our solo dev mode. Can we please move all of the dev actions into a single organized panel under one button". Then: "how about shift f12 instead."
+
+**On `claude/dev-panel`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.103.0`, protocol 94, archive 34, tile check still `79607d6d04d4`, on top of 0.102. Solo play only, but for one button on a private development server.
+
+- **Shift+F12 opens one panel** at the right, with all that had a key, in six groups. Point at a button to read what it does. What is switched on is gold, and what can't be done now is grey and says why.
+- **An orange mark** is on whatever the save keeps. **Erase everything** asks, with its answer in another place than the button.
+- **The old keys are gone.** Older routes on these pages still name them: [which button each one is now](dev-panel.md#which-key-is-which-button).
+- **F3 and F4 stay on their keys,** and are on the panel as well.
+- **F7 on a private development server** is there as well, as the only thing of it. On any other server the panel doesn't open.
+- **The list of places** was wider than a window of 1280 and lay over the bar. It fits now.
+- [Choices, and what is still open](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel) · [Tests](playtesting.md#0103--one-key-for-all-of-it)
+
+**Next, and not before the creator decides it:** the same panel for a GM on the live server. [What is proposed](dev-panel.md#the-part-that-needs-a-decision-first), and the rule it would change.
 
 ## 0.102 · At your word · 29 December
 
@@ -13,8 +29,6 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Left somewhere and called,** they walk back the way they went. If they get no further they are simply there, after 20 seconds at most. Go further than 35 metres, about as far as you can see them, and they come by themselves.
 - **Nobody is blocked by a lucid any more.** Everybody walks through them.
 - [Choices, and what is still open](decisions.md#29-december--at-your-word) · [How it works](technical-architecture.md#0102--orders-for-whoever-walks-with-you) · [Tests](playtesting.md#0102--at-your-word)
-
-**Next, for a session of its own:** all the development keys in one panel on Shift+F12, which can become a GM's. [The brief](dev-panel.md) has the list, and one decision that has to come first.
 
 ## 0.101 · Fast asleep · 29 December
 

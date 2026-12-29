@@ -66,7 +66,7 @@ var draw
 var notices := []
 var habitat
 var people := {}
-var dev := false      # a development server (host.gd): F7 changes bodies
+var dev := false      # a development server (host.gd): bodies can be changed
 var drops := {}
 var furrows = Furrows.new()     # where bodies were dragged
 var strays := Strays.new()   # the lost lights that healers bring home

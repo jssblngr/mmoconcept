@@ -118,7 +118,7 @@ Drag a marker from `game/world/markers` into the tile, then choose in the Inspec
 | --- | --- | --- |
 | `den.tscn` (red) | **Creature** (a kind from `data/creatures.json`), **Count** 1–12, **Variant** (since 0.39) | That many creatures live here and come back here after they fall, behaving by their kind's habit. **Variant** blank: each creature rolls the kind's usual mix. One variant id, such as `jack_hare`: only that one. A mix such as `field_hare: 6, jack_hare: 1`: mostly field hares, rarely a jack. Each creature rolls again every time it comes back, the same way on every computer. The marker's label shows the first variant's name. |
 | `resident.tscn` (blue) | **Resident** from `data/residents.json` | That resident stands here instead of their old place and can be talked to. A resident stands in one place only. |
-| `region.tscn` (yellow) | **Region** from `data/names.json` | Names the area for rescue, fall and bearing messages. Every point on the tiles takes the nearest region marker, so a large area has several markers with the same region. At least one is needed. F9 visits one marker per region. |
+| `region.tscn` (yellow) | **Region** from `data/names.json` | Names the area for rescue, fall and bearing messages. Every point on the tiles takes the nearest region marker, so a large area has several markers with the same region. At least one is needed. **Next region** on the development panel visits one marker per region. |
 | `font.tscn` | none | The font: where travellers rest, are healed by Sella and return when they depart. Keep exactly one; it is in 4_9. |
 | `arrival.tscn` (green) | none | Where fresh and returning travellers appear. Keep exactly one, within 2.5 m of the font. |
 | `way.tscn` (violet, since 0.40) | **Site** (blank for a Pathfinding way), **Rank**, **Length**, **Width** | A concealed way: a strip along the marker's red arrow that only a traveller with at least that much Pathfinding can walk, even over water. Everyone else and every creature stops at its edge. Both ends must be on ground anyone can stand on. With a **Site** (such as `lagoon`) it is instead opened for everyone by that shared discovery, and the start of the arrow is the shore end: anyone may always walk back that way. Adding a way needs no code. |
@@ -133,7 +133,7 @@ A new region needs its words first: add a line under `"regions"` in `game/data/n
 ## 5. Play it
 
 1. Press **F5**. Godot saves your tiles, the game bakes the ones that changed (under a second) and starts.
-2. You start where your solo save left you, or at the font. **F9** opens a [list of landmarks](data-files.md#the-landmark-list); click one to go there. **Shift+F9** jumps to the next named region (one marker per region, nearest the font first). Both work in solo play only and are never sent to a server.
+2. You start where your solo save left you, or at the font. On the development panel (**Shift+F12**), **Go to a place…** opens a [list of landmarks](data-files.md#the-landmark-list); click one to go there. **Next region** jumps to the next named region (one marker per region, nearest the font first). Both work in solo play only and are never sent to a server.
 3. Walk into the building you moved: it should stop you. Find your den: its creatures appear near it within a moment.
 
 To start straight at a region, add `--at=netting` (or any region id from `data/names.json`, such as `wend` or `gloamholt`) to **Project › Project Settings › Editor › Run › Main Run Args** (tick **Advanced Settings** to see it). Remove it to start at your save again.

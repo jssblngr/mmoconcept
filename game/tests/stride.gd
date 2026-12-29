@@ -232,7 +232,7 @@ func standing():
 	check(not game.following,"and so does leaving the game's window")
 
 func aboard():
-	key(KEY_N)
+	game.dev.use("sail")
 	var ship = game.voyage
 	check(ship!=null,"aboard")
 	ship.busy = false

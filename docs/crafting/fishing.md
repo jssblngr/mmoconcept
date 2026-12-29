@@ -176,7 +176,7 @@ Filmed and looked at: a mackerel by day from cast to satchel, a pollock lost by 
 
 Solo, F5, about ten minutes. F3 shows the coordinates.
 
-1. **Tarn** lends the rod. By day they are on the West Pier, about (1300, 3927). After seven in the evening they are in the tavern. **T** skips an hour.
+1. **Tarn** lends the rod. By day they are on the West Pier, about (1300, 3927). After seven in the evening they are in the tavern. **An hour on**, on the development panel (**Shift+F12**), skips an hour.
 2. **The beach** just north of the pier, about (1315, 3944). Catch a few mackerel. Everything there can be landed from the first day.
 3. **The end of the pier at high water** (three o'clock, day or night). Hook a pollock. Is it clear at once that it is too strong? Is losing it a reason to come back, or only annoying?
 4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 10 glints, buy it and look at it in your hands.

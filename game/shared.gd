@@ -54,7 +54,7 @@ var probing := false
 var auto_enter := ""
 var sailing := {}      # a passage under way: what the server was last told
 var told := 0.0        # and how long ago
-var dev: bool:         # a development server, which lets F7 change bodies
+var dev: bool:         # a development server, whose development panel has something on it (dev_list.gd)
 	get: return welcome.get("dev",false)==true
 
 func start(args):
@@ -505,6 +505,7 @@ func teardown_world():
 	if coast.panel.visible:
 		coast.panel.toggle()
 	coast.system.hide()
+	coast.dev.hide()
 	coast.action.hide()
 	coast.bar.hide()
 	coast.orders.hear([])

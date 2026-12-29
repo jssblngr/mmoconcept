@@ -710,7 +710,7 @@ func solo():
 	talk.call("care","Healer")
 	scene.respond("pledge Healer")
 	check(scene.book.profession=="Healer" and scene.hero.holding_stone() and scene.hero.ember_heat==1.0,"solo: a Healer with an ember in hand")
-	# A helper left on the ring (F10) holds the glass while the gleam is near.
+	# A helper left on the ring holds the glass while the gleam is near.
 	scene.book.profession = "Traveller"
 	scene.book.stone = false
 	scene.book.coal = Coal.enough()

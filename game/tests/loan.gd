@@ -539,10 +539,10 @@ func solo():
 	for i in 3:
 		await process_frame
 	check(scene.bar.key_of("kindle")==0,"nobody sees it who hasn't got it")
-	key(KEY_B,true)
+	scene.dev.use("loan")
 	for i in 3:
 		await process_frame
-	check(book.profession=="Fighter" and Loan.has(book,"kindle") and book.ranks()==500 and Loan.part(book,"kindle")==1.0,"Shift+B: a Fighter of 500 ranks who has learned it")
+	check(book.profession=="Fighter" and Loan.has(book,"kindle") and book.ranks()==500 and Loan.part(book,"kindle")==1.0,"borrowing: a Fighter of 500 ranks who has learned it")
 	var slot: int = scene.bar.key_of("kindle")
 	check(slot>0,"and finds it on their bar")
 	key(KEY_0+slot)
@@ -565,15 +565,15 @@ func solo():
 	scene.persist()
 	check(FileAccess.get_file_as_string(book.file)==disk,"nothing of the try is saved")
 	scene.fight.player.health = 0.0
-	key(KEY_R)
+	scene.dev.use("restart")
 	await process_frame
-	check(book.ranks()==500 and book.profession=="Fighter" and Loan.has(book,"kindle") and book.loan==Loan.blank() and scene.fight.player.low==1.0 and scene.fight.player.health==scene.fight.player.vitality,"R after a fall: well, owing nothing, and still the Fighter of the try")
+	check(book.ranks()==500 and book.profession=="Fighter" and Loan.has(book,"kindle") and book.loan==Loan.blank() and scene.fight.player.low==1.0 and scene.fight.player.health==scene.fight.player.vitality,"a new start after a fall: well, owing nothing, and still the Fighter of the try")
 	check(FileAccess.get_file_as_string(book.file)==disk,"and nothing of that is saved either")
 	scene.motion.point = Places.OPEN
-	key(KEY_B,true)
+	scene.dev.use("loan")
 	for i in 3:
 		await process_frame
-	check(book.profession=="Healer" and Loan.has(book,"flourish") and book.stone and scene.hurt_friends.friends.size()==3,"Shift+B again: a healer, with three friends who are hurt")
+	check(book.profession=="Healer" and Loan.has(book,"flourish") and book.stone and scene.hurt_friends.friends.size()==3,"borrowing again: a healer, with three friends who are hurt")
 	check(book.ranks()==500 and not scene.fight.player.low<1,"of 500 ranks, who owes nobody")
 	slot = scene.bar.key_of("flourish")
 	check(slot>0,"with it on their bar")
@@ -589,13 +589,13 @@ func solo():
 	check(friend[1].loan and friend[1].loan.covers() and scene.hero.loan.hands.level>.9,"it is to be seen on whoever goes on mending, and at the hands")
 	scene.persist()
 	check(FileAccess.get_file_as_string(book.file)==disk,"and nothing of that is saved either")
-	key(KEY_B,true)
+	scene.dev.use("loan")
 	await process_frame
 	check(scene.hurt_friends==null,"the friends go with the try")
 	var after := kept(book)
 	for data in [before,after]:
 		data.erase("state")
-	check(after==before and not scene.fight.player.low<1,"Shift+B again: exactly as they were")
+	check(after==before and not scene.fight.player.low<1,"borrowing again: exactly as they were")
 	if after!=before:
 		for k in before:
 			if after.get(k)!=before[k]:

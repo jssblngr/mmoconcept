@@ -73,7 +73,7 @@ func listed():
 	for column in System.COLUMNS:
 		for group in column:
 			for entry in group[1]:
-				check(entry.size()<3 or entry[2] in ["solo","online"],"%s says where it works" % entry[0])
+				check(entry.size()<3 or entry[2] in ["online","dev"],"%s says where it works" % entry[0])
 				for part in entry[0].replace(" + "," ").replace(" / "," ").replace(","," ").split(" ",false):
 					shown.append(part)
 	var spelled := {"ESCAPE":"Esc","ENTER":"Enter","KP_ENTER":"Enter","SPACE":"Space","EQUAL":"+","PLUS":"+","MINUS":"−"}
@@ -86,7 +86,16 @@ func listed():
 				continue          # 1 – 6, 1 – 9 and 7 – 0
 			found += 1
 			check(spelled.get(name_,name_) in shown,"%s in %s is on the Keys page" % [name_,path])
-	check(found>40,"the keys were found (%d)" % found)
+	check(found>30,"the keys were found (%d)" % found)
+	# And the other way round: no key is told of that nothing listens for (0.103).
+	var heard := ""
+	for path in ["res://coast.gd","res://audio/soundscape.gd"]:
+		heard += FileAccess.get_file_as_string(path)
+	for part in shown:
+		if part.length()<=3 and part.unicode_at(0)<128 and not part in ["Cmd","Esc","+","or"]:
+			check(("KEY_"+part) in heard,"%s on the Keys page does something" % part)
+	var last: Array = System.COLUMNS[1][-1]
+	check(last[0]=="Development" and last[1].size()==1,"development has one key")
 
 # What one part of the game keeps, another does not lose.
 func kept():
@@ -127,11 +136,11 @@ func escape():
 	check(not system.visible,"the cog closes it")
 	# The solo list of places (landmarks.gd) stands alone as well.
 	system.open()
-	key(KEY_F9)
+	scene.dev.use("places")
 	check(scene.landmarks.visible and not system.visible,"the list of places takes its place")
 	key(KEY_ESCAPE)
 	check(not scene.landmarks.visible and not system.visible,"Esc closes that and no more")
-	key(KEY_F9)
+	scene.dev.use("places")
 	scene.dock.open.emit("system")
 	check(system.visible and not scene.landmarks.visible,"and System takes it back")
 	key(KEY_ESCAPE)
@@ -146,10 +155,10 @@ func escape():
 	check(not system.visible,"nothing is left over a picture")
 	scene.survey(false)
 
-# N sails in again (0.58), and System is the one window there is aboard.
+# Sailing in again (0.58), and System is the one window there is aboard.
 func aboard():
-	key(KEY_N)
-	check(scene.voyage!=null and not scene.panel.visible,"N sails")
+	scene.dev.use("sail")
+	check(scene.voyage!=null and not scene.panel.visible,"it sails")
 	check(scene.dock.visible and scene.dock.pages()==["system"],"with only the cog to press")
 	key(KEY_M)
 	key(KEY_I)

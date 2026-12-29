@@ -1,7 +1,7 @@
 extends Node3D
 
 # Out on a lake in a canoe, to find out whether that is any fun. Solo play only: coast.gd
-# makes this when it is picked from F9's list, and nothing of it is read before that.
+# makes this when it is picked from the list of places, and nothing of it is read before that.
 # Whoever jumps away, sets sail or starts over leaves it behind, and then it is gone.
 #
 # How it goes over the water is glide.gd, and how it feels are the numbers at its top.
@@ -21,7 +21,7 @@ const Soundscape = preload("res://audio/soundscape.gd")
 const LIES := Vector2(5662.8,5937.0)
 const POINTS := 2.59         # radians, as Glide.heading
 const BESIDE := Vector2(5665.2,5937.4)
-# What F9's list may ask for (coast.gd go_see): where it lies, points, and one stands.
+# What the list of places may ask for (coast.gd go_see): where it lies, points, and one stands.
 const PLACES := {"canoe":[LIES,POINTS,BESIDE],"river":[Vector2(5007.8,5463.2),.2,Vector2(5005.7,5464.8)],"narrows":[Vector2(5668.0,6524.6),-1.9,Vector2(5671.0,6526.4)],
 	# Up the lakes (0.100).
 	"crosswind":[Vector2(4744.1,8314.9),.39,Vector2(4742.2,8312.4)],"refuge":[Vector2(6040.0,9488.0),-1.57,Vector2(6038.4,9490.4)]}

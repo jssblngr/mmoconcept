@@ -1,9 +1,9 @@
 extends Node3D
 
-# To look at them, and no part of the game: development, solo only (Shift+W in
-# coast.gd). Five of what lives in the Blackspruce, that do nothing to anybody
-# and that nobody can hit. Every press asks them for something else. Loaded with
-# the key; nothing here is saved, sent or known to a server.
+# To look at them, and no part of the game: development, solo only (coast.gd
+# look_at_them). Five of what lives in the Blackspruce, that do nothing to anybody
+# and that nobody can hit. Every press asks them for something else. Loaded when
+# asked for; nothing here is saved, sent or known to a server.
 
 const Beast = preload("res://beast.gd")
 const Pose = preload("res://pose.gd")
@@ -14,7 +14,7 @@ const EDGE := 6.2        # metres from whoever they follow: where a torch gives 
 const COUNT := 5
 const FAR := 70.0        # metres round here in which everybody else is out of sight
 const TOLD := ["They come, and keep to the edge of your light. Walk about.",
-	"They fold up. T goes on an hour, to see them by day.",
+	"They fold up. Go on an hour or two to see them by day.",
 	"They wake, and strike at nothing.",
 	"They fall apart."]
 
@@ -36,7 +36,7 @@ var coast
 var step := -1
 var since := 0.0
 var unseen := []
-var guarded := false     # whether they were beyond harm already (K)
+var guarded := false     # whether they were beyond harm already
 var waiting := false     # until they are ready to be seen (grafted_ready.gd)
 var all := []            # [model, state]
 
@@ -82,7 +82,7 @@ func next(scene) -> bool:
 			coast.arrive(near[0].at+Vector2(0,-24))
 			coast.fight.log_event("Development · These were only to look at. The real ones lie just north of you, and they can hurt you.")
 		return false
-	coast.fight.log_event("Development · %s Shift+W goes on." % TOLD[step])
+	coast.fight.log_event("Development · %s Again for %s." % [TOLD[step],"the next" if step<TOLD.size()-1 else "the real ones"])
 	return true
 
 # Everybody is drawn again and can be hurt again. It is thrown away only at the end of the
