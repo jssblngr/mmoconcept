@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/overdue.gd" id="1_overdue"]
+[ext_resource type="Script" path="res://world/pieces/flame.gd" id="2_smoke"]
+
+[node name="Overdue" type="Node3D"]
+script = ExtResource("1_overdue")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+
+[node name="_Grass" type="MultiMeshInstance3D" parent="."]
+
+[node name="_Smoke" type="MeshInstance3D" parent="."]
+script = ExtResource("2_smoke")
+bed = 0.42
+tongues = 0
+embers = 0
+smoke = 5

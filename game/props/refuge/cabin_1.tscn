@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/refuge.gd" id="1_refuge"]
+[ext_resource type="Script" path="res://world/pieces/flame.gd" id="2_smoke"]
+
+[node name="RefugeCabin1" type="Node3D"]
+script = ExtResource("1_refuge")
+kind = "own_house"
+
+[node name="Timber" type="MeshInstance3D" parent="."]
+
+[node name="_Smoke" type="MeshInstance3D" parent="."]
+script = ExtResource("2_smoke")
+bed = 0.32
+tongues = 0
+embers = 0
+smoke = 4

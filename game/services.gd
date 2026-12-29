@@ -13,6 +13,7 @@ const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const Refuge = preload("res://refuge.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
@@ -124,6 +125,8 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 static func greet(book,id: String,context:={}) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	var message: String = person.hello
+	if book.reviewing==Refuge.SLATE:
+		book.reviewing = ""
 	if not allowed(book,id,context) and not hidden(book,id):
 		message = Training.COURSES[id].lines.refuse
 	if id==Training.CHAMPION.resident:
@@ -177,7 +180,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
 			var noticed := Lean.notice(book,id) if context.get("chart",false) and not missed else ""
-			message = missed if missed else noticed if noticed else Voices.greeting(book,id,message,context,chance)
+			var called := Refuge.hail(book,id,chance) if not missed and not noticed else ""
+			message = missed if missed else noticed if noticed else called if called else Voices.greeting(book,id,message,context,chance)
 		var brought := Moonlight.brought(book,id,context)
 		if brought:
 			message = brought
@@ -215,7 +219,7 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)
+	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)
 	if id==SENDER and book.could_cross(context.get("births",false)):
 		var words: Dictionary = Training.PEOPLES.crossing
 		if book.reviewing==CROSS:
@@ -441,6 +445,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		elif told and told.message==Loan.ALL.kindle.soon:
 			told.message = Sunfire.tell(book)
 		return told
+	if Refuge.ours(key):
+		return Refuge.answer(book,id,key)
 	if key==Sunfire.KEY:
 		var what := Sunfire.answer(book,id,key)
 		return {"message":what,"review":""} if what else {}
@@ -574,6 +580,11 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			fight.log_event(MAP_LINE % Wardrobe.CHARTS[key].title)
 		else:
 			result.message = "You already have that one." if book.has_chart(key) else "A few glints short, I’m afraid."
+	elif id==Refuge.DATA.buyer and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
+		var good := key.trim_prefix(ALL)
+		var count: int = book.sellable(good) if key.begins_with(ALL) else Wardrobe.lot(good)
+		var sold: int = count if book.trade(id,good,count) else 0
+		result.message = Refuge.bought(sold,book.bag.get(good,0),Wardrobe.lot(good),glints(Wardrobe.worth(good,sold)))
 	elif id=="factor" and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
 		var good := key.trim_prefix(ALL)
 		var lot := Wardrobe.lot(good)
@@ -617,7 +628,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = Angling.unready(book,key)
 		elif book.trade(id,key,1,more):
 			result.selected = key
-			result.message = item.get("sold",item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold)
+			result.message = Refuge.DATA.sold if id==Refuge.DATA.buyer else item.get("sold",item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold)
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
 		elif key==Torch.ITEM and book.has_enough(key):

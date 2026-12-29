@@ -52,6 +52,17 @@ static func coldness(p: Vector2,height: float) -> float:
 			break
 	return c+maxf(height-LOW,0.0)*LAPSE*smoothstep(COLDER[0][0],COLDER[1][0],p.y)
 
+# Where the ground is warm, and nobody says why (docs/upper-lakes.md): the houses of
+# Sinners Refuge and the Kettles. No snow lies there: east and north, how far it is bare,
+# how far until there is as much as anywhere, and how much narrower it is north and south.
+# art/weather.gdshaderinc has the same numbers.
+const WARM := [[Vector2(6110,9640),58.0,92.0,1.1],[Vector2(5870,9783),17.0,34.0,1.0]]
+static func bare_ground(p: Vector2) -> float:
+	var out := 1.0
+	for w in WARM:
+		out *= smoothstep(w[1],w[2],((p-w[0])*Vector2(1,w[3])).length())
+	return out
+
 # A place's share of something kept by coldness.
 static func look(kept: PackedFloat32Array,c: float) -> float:
 	var x := c/STEP
@@ -117,7 +128,7 @@ func snowing_at(p: Vector2,height: float) -> float:
 	return fall*white(warmth_at(p,height)) if fall>0 else 0.0
 
 func snow_at(p: Vector2,height: float) -> float:
-	return 0.0 if bare else look(snow,coldness(p,height))
+	return 0.0 if bare else look(snow,coldness(p,height))*bare_ground(p)
 
 # A torch in the rain: LASTS seconds on average in the hardest there is, longer
 # in less, and about as likely to spit and go out as to light. Snow is dry and

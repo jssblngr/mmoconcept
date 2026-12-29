@@ -9,11 +9,12 @@ from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
 if __package__:
-    from . import banks, deep, frontier, upper
+    from . import banks, deep, frontier, refuge, upper
 else:
     import banks
     import deep
     import frontier
+    import refuge
     import upper
 
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
@@ -336,6 +337,10 @@ class Landscape:
             path(draw,line,1.1,EARTH)
         for x,y,r,kind in frontier.YARDS:
             oval(draw,x,y,r,kind)
+        for x,y,r in refuge.YARDS:
+            oval(draw,x,y,r,EARTH)
+        for x,y,r in refuge.PAVED:
+            oval(draw,x,y,r,COBBLES)
         # Bare earth under the cave, a little inside its knoll's outline.
         for x,y,r in [(1400,4112,14.5),(1390,4111,7),(1410,4112,7),(1410,4118,6.5),(1405,4101,4)]:
             oval(draw,x,y,r,EARTH)

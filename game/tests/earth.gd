@@ -139,7 +139,9 @@ func statues():
 		m.point = m.resume(Earth.lap(s))
 		check(m.point.distance_to(Earth.lap(s))<1.5,"%s has room in front of him (%.1f m)" % [s.id,m.point.distance_to(Earth.lap(s))])
 		for gate in map.gates:
-			check(s.at.x<gate.at.x or s.broken,"%s is on this side of the gate" % s.id)
+			# Nobody may come up past a bar without having paid at it. Sinners Refuge lies
+			# further east, but one walks there from Cedarhearth and never sees the bar.
+			check(s.at.x<gate.at.x or s.broken or s.id=="sinners_refuge" and s.at.y>gate.at.y+5000,"%s is on this side of the gate" % s.id)
 	var book := fresh()
 	var far: Dictionary = Earth.STATUES[2]
 	check(Earth.nearest(book,far.at).id==Earth.STATUES[0].id,"whoever has touched none comes up at the first")

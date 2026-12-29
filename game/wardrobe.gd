@@ -5,6 +5,7 @@ const Guise = preload("res://guise.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
+const Refuge = preload("res://refuge.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
@@ -742,6 +743,8 @@ var seasoned := 0.0
 var former_ranks := 0
 # Going to ground (earth.gd): how often, how long it is owed, whom they touched.
 var earth := Earth.blank()
+# What they said they did, on the Slate in Sinners Refuge (refuge.gd). "" for nothing yet.
+var deed := ""
 # How many ranks fewer they have since Spirit and Flow became Kindling (0.68).
 # The captain at the toll still counts them.
 var melted := 0
@@ -789,7 +792,7 @@ static func worth(id: String,count: int) -> int:
 
 # dearer: what is asked on top of the price, just now (haul.gd).
 func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
-	if who=="factor" and PRICES.has(id) and count>0 and count%lot(id)==0 and bag.get(id,0)>=count:
+	if who in ["factor",Refuge.DATA.buyer] and PRICES.has(id) and count>0 and count%lot(id)==0 and bag.get(id,0)>=count:
 		glints += worth(id,count)
 		spend(id,count)
 		return true
@@ -1294,6 +1297,8 @@ func record() -> Dictionary:
 		data["fire"] = Sunfire.kept(self)
 	if not Earth.bare(earth):
 		data["earth"] = earth
+	if deed:
+		data["deed"] = deed
 	if crafts:
 		data["crafts"] = crafts
 	if hurried:
@@ -1511,6 +1516,7 @@ func restore_record(data):
 		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
 			slips[id] = clampi(int(let_slip[id]),0,999)
 	earth = Earth.read(data.get("earth"))
+	deed = Refuge.deed(data.get("deed"))
 	walks.read(data.get("walks",""),data.get("found",0))
 	# Read with care: a spoiled craft is forgotten and never loses the traveller.
 	crafts = {}

@@ -87,6 +87,37 @@ Nine or so, of all peoples. Each has done one thing. They tell it differently ev
 
 **Everything of the Sun's followers stops at the Notch.** They have been up once, very cheerful, to offer a free light. "We said we'd have to think about it. That was nine years ago. We're still thinking."
 
+## Sinners Refuge as built
+
+*29 December 2026. Everything here is a first try, and in code or plain text.*
+
+![The green and the Overdue at dusk](art/upper/refuge-built-dusk.jpg)
+
+![The Kettles after dark](art/upper/refuge-built-kettles.jpg)
+
+| | Where | What there is |
+| --- | --- | --- |
+| **The gate** | 6050, 9629 | The name on a board, a leaf off its hinge, and Lull |
+| **The Overdue** | 6146, 9656 | One walks in from the south, which has no wall. A hearth, one table laid for everybody and one over, two box beds. Bartle, his quilt and the ladder are on the roof |
+| **The green** | 6106, 9659 | The Earth's statue in a patchwork shawl. Whoever has touched it comes up here |
+| **The Slate** | 6098, 9626 | Tallies, a goose, a ladder, a horse with a line through it, a canoe with two in it |
+| **Seven cabins** | round the green | One under an upturned boat, one with three doors, one thatched to the ground, one that leans, one under turf, one with a hoist, and one that is just a cabin |
+| **The canoe shed** | 6153, 9624 | Four canoes on arms, half of one on trestles, and the one that was sold twice |
+| **The Late Risers' bed** | 6100, 9606 | Out of doors, under a sail, with a door on it |
+| **The Kettles** | 5870, 9783 | Five pools. Step in over the low stones and stand still, and you sit down |
+| **The blanket fence** | 6394, 9562 to 6404, 9444 | The blankets are on the outside, with a gap for the road |
+
+**Who.** Nance, Anders, Bartle, Una, Fenn, Sergeant Lull and Old Josune as above. The two who share a canoe are **Teague** and **Marl**. The Late Risers are **Pell** and **Osk**, asleep until noon. What they say is in `residents.json`, `voices.json` and `refuge.json`, and where they go in `routines.json`.
+
+- **The Slate** has eight things on it. Una asks, one picks, and about one greeting in three there goes by it afterwards. It is kept with the traveller (`deed` in the save, left out while there is none, so old saves load). A client only says which of the eight, and the server looks up the rest.
+- **Teague and Marl** have six messages for each other, carried by whoever asks him if there is anything to pass on. It starts again another day.
+- **Trade.** Marl buys at Nib's prices, and sells torches, bandages and bait at what they cost elsewhere. No settlement has an inn that charges, so nor does this one. *Soup is words.*
+- **Snow** lies nowhere in the Refuge or at the Kettles, in the picture or underfoot. In winter the road comes in out of the white at the gate.
+- **The Bailiff** has been on one day in five, worked out from the day alone. The lines are bare then, and people mention it. *Nothing ties it to where the creature is.*
+- **Elsewhere:** Hob has lost a ladder, Marra knows of a house with one table, Brannoch has sent people up, and Tam sees the smoke.
+
+**Left out:** nobody walks down to hang the blankets, since it is five minutes there and back and everybody has to be findable. Nobody from the Refuge bathes in the Kettles, for the same reason.
+
 ## What lives up here
 
 **From the woods and lakes as they are**
