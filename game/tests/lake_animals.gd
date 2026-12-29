@@ -31,7 +31,7 @@ func run():
 	var wanted := ""
 	for arg in OS.get_cmdline_user_args():
 		wanted = arg.trim_prefix("only=")
-	for part in [data,caribou,bull,loon,night_calls,beaver,otter,camp_jay,cost]:
+	for part in [data,caribou,bull,loon,night_calls,beaver,otter,camp_jay,on_tiles,cost]:
 		if wanted and part.get_method()!=wanted:
 			continue
 		var began := Time.get_ticks_msec()
@@ -346,6 +346,61 @@ func camp_jay():
 	j.health = 1
 	while j.health==1: e.pierce(j,1.0)
 	check(p.health<p.vitality*.7+1,"with an arrow as well")
+
+# Placed as they will be, by markers on a tile, in a world that is lived in.
+func on_tiles():
+	var map = World.Encounter.Map.shared()
+	var were: Array = map.dens.duplicate()
+	var add := func(id: String,name: String,at: Vector2,count: int,mix := ""):
+		map.dens.append({"tile":map.key_at(at),"name":name,"creature":id,"count":count,"variant":mix,"at":at})
+	for d in 4:
+		add.call("caribou","Herd %d" % d,HERD[d][0],HERD[d][1],"caribou: 8, caribou_bull: 1")
+	add.call("loon","Loon",SHORE,2)
+	add.call("beaver","Lodge",SHORE+Vector2(-3,3),2)
+	add.call("otter","Holt",SHORE+Vector2(-6,9),4)
+	add.call("camp_jay","Jay",Vector2(4836,5870),1)
+	var w = World.new(Motion.new())
+	map.dens.assign(were)
+	w.habitat.populate()
+	w.join("Ash",2)
+	var g = w.people.Ash
+	var mine := func(kind): return w.habitat.actors.filter(func(s): return s.definition.kind==kind)
+	var herd: Array = mine.call("caribou")
+	check(herd.size()==45 and herd.any(func(s): return s.definition.id=="caribou_bull"),"four dens are one herd, with bulls in it")
+	w.clock.hour = 15.45
+	g.fight.motion.point = Vector2(4836,5870)
+	var passed := {}
+	for i in 60*100:
+		g.fight.player.health = g.fight.player.vitality
+		w.clock.hour = 15.45+i*DT/Life.HOUR
+		w.step()
+		for s in herd:
+			if s.point.distance_to(Vector2(4836,5870))<30: passed[s.id] = true
+	check(passed.size()>=43,"on a server the herd goes by as well (%d of 45)" % passed.size())
+	var jay = mine.call("camp_jay")[0]
+	check(jay.point.distance_to(g.fight.motion.point)<5,"and the jay has come (%.1f m)" % jay.point.distance_to(g.fight.motion.point))
+	w.clock.hour = 19.0
+	g.fight.motion.point = SHORE+Vector2(-18,14)
+	var looked := false
+	for i in 60*30:
+		g.fight.player.health = g.fight.player.vitality
+		w.step()
+		looked = looked or mine.call("otter").any(func(s): return s.point.distance_to(g.fight.motion.point)<4)
+	for kind in ["loon","beaver","otter"]:
+		var all: Array = mine.call(kind)
+		check(all.all(func(s): return not s.asleep and Life.fits(w.habitat,s.point) and s.point.distance_to(SHORE)<45),"%s are at their shore" % kind)
+	check(mine.call("loon").all(func(s): return Life.wet(w.habitat,s.point)),"the loons on the water")
+	check(looked,"and the otters have come to look")
+	# Whoever strikes the jay down goes down as well, and the world knows of it.
+	var p = g.fight.player
+	p.health = p.vitality
+	jay.health = 1
+	jay.definition = jay.definition.duplicate()
+	jay.definition.health = 1
+	while jay.health>0: g.fight.pierce(jay,1.0,"Ash",w.tick)
+	check(p.health<=0,"who kills a jay goes down with it")
+	for i in 30: w.step()
+	check(p.health<=0,"and lies there")
 
 # What a step of the world costs with the whole herd up, beside the same with nobody.
 func cost():

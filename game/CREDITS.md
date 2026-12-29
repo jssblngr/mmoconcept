@@ -191,6 +191,8 @@ The sounds of rain, a snowstorm and steps in snow are the project's own, made fr
 tools/weather_sounds.py. No recording was used. So is the heartbeat of a Healer giving their own
 Health, made from sines by tools/heart_sound.py. What patters on bark (patter_1 to 3) is made from noise
 and damped tones by tools/bark_sounds.py, and so is what is dragged through needles (scrape_1 to 3).
+The loons, the beaver's tail and the camp jay (loon_*, slap_*, jay_*) are made from sines and noise
+by tools/lake_sounds.py. Nothing was recorded.
 
 ## Painted travellers
 
