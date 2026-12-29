@@ -11,7 +11,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **When your friend signs in, their lucid stays with you for a few minutes more,** and grows paler. You are told when it begins and when it is nearly over. They won't leave you in the middle of a fight.
 - **They are never both in one place.** If your friend comes near, the lucid is gone, and you have the real one.
 - **Whoever was dreamt of remembers one thing:** whose face it was. And they are told if they learned anything by it.
-- **Two lucids of one friend** can't stand side by side either. Whoever was called first stays.
+- **Any number of you can bring the same friend,** side by side. They learn no more by it than from one of you, and never as much in a day as by playing for a few minutes.
 - **Host and players update together.** Travelers keep everything.
 
 ## 0.103 · One key for all of it · 29 December 2026

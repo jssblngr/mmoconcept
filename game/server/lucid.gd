@@ -14,8 +14,11 @@ extends RefCounted
 # here until they sign in. No lucid ever touches anybody's save.
 #
 # When the friend signs in the dream goes on for a while (0.104), so that nobody loses
-# a companion in the middle of something. But they are never both in one place, nor are
-# two lucids of one friend, and by then nothing is learned asleep any more.
+# a companion in the middle of something. But they are never both in one place, and by
+# then nothing is learned asleep any more.
+#
+# Any number of people can dream of the same friend, side by side too. What the friend
+# learns has one measure for the day all the same, however many they are (allowance).
 
 const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
@@ -150,8 +153,6 @@ func call_for(g,who: String,owner:="") -> String:
 		return line("awake",who)
 	if not acquainted(g.who,who):
 		return line("new",who)
-	if out.values().any(func(l): return l.dream.who==who and too_near(l,g)):
-		return line("taken",who)
 	if with(g.who).size()>=places(g.book):
 		return line("full",who)
 	if g.threatened():
@@ -183,8 +184,7 @@ func call_for(g,who: String,owner:="") -> String:
 	appear(l,g)
 	world.people[name_] = l
 	out[name_] = l
-	var note := dreamt(who)
-	note["with"] = g.who
+	face(dreamt(who),g.who)
 	changed = true
 	stirred[g.who] = true
 	return line("comes",who)
@@ -353,20 +353,13 @@ func apart_from(l,g) -> bool:
 	return true
 
 # Once a tick, after everybody has moved and before anybody is told: nobody is ever in
-# one place with their own lucid, nor with a second of the same friend. That one goes
-# who was called later. DATA.both is more than twice as far as anybody is shown
+# one place with their own lucid. DATA.both is at least twice as far as anybody is shown
 # (World.INTEREST), so nobody between them sees the two either.
 func keep_apart():
-	var first := {}
 	for l in out.values():
-		var d: Dream = l.dream
-		if d.up.any(func(who): return world.people.has(who) and apart_from(l,world.people[who])):
-			continue
-		var others: Array = first.get_or_add(d.who,[])
-		if others.any(func(one): return too_near(one,l)):
-			part(l,"twice",true)
-		else:
-			others.append(l)
+		for who in l.dream.up:
+			if world.people.has(who) and apart_from(l,world.people[who]):
+				break
 
 # The friend is up. When the time is over they go, but not in the middle of a fight or
 # from beside somebody who has fallen, unless that takes very long. Returns whether they
@@ -389,14 +382,14 @@ func remember(g):
 	var note: Dictionary = asleep.get(g.who,{})
 	if not note.get("with",""):
 		return
-	world.tell(g.who,world.Sharing.MARK+line("dreamt",g.who,{"with":note["with"]}))
+	world.tell(g.who,world.Sharing.MARK+line("crowd" if note.get("more",false) else "dreamt",g.who,{"with":note["with"]}))
 	if note.gain>0:
 		g.book.absorb(note.gain)
 		g.changed = true
 		g.dirty = true
 		world.checkpoint(g)
 		world.tell(g.who,world.Sharing.MARK+line("learned",g.who))
-	note.merge({"gain":0,"with":""},true)
+	note.merge({"gain":0,"with":"","more":false},true)
 	changed = true
 
 # ------------------------------------------------------------ a tick
@@ -479,7 +472,18 @@ func told(who: String) -> Array:
 # ------------------------------------------------------------ what they learn
 
 func dreamt(who: String) -> Dictionary:
-	return asleep.get_or_add(who,{"gain":0,"day":0,"today":0,"with":""})
+	return asleep.get_or_add(who,{"gain":0,"day":0,"today":0,"with":"","more":false})
+
+# Whom they saw last, and whether there was anybody else.
+func face(note: Dictionary,of: String):
+	note.more = note.get("more",false) or note["with"] not in ["",of]
+	note["with"] = of
+
+# The most a friend can learn in a day by all who dream of them together: what their next
+# lesson takes, but no more than day_most, because lessons take more and more. So nobody
+# does better asleep than by playing for a few minutes.
+static func allowance(book) -> int:
+	return mini(int(DATA.day_most),ceili(DATA.a_day*maxi(LEAST,book.next_lesson())))
 
 # Their part of a gain, exactly as with a share, up to a measure for the day. What
 # doesn't reach them stays with whoever dreams them. Returns what that one keeps.
@@ -491,12 +495,12 @@ func share(earner: String,kind: Dictionary,gain: int,kept: int) -> int:
 		if d.up:
 			continue             # they are awake, and learn by what they do themselves
 		var note := dreamt(d.who)
-		note["with"] = earner
+		face(note,earner)
 		changed = true
 		if note.day!=today():
 			note.day = today()
 			note.today = 0
-		var room := mini(room_for(d.real),ceili(DATA.a_day*maxi(LEAST,d.real.next_lesson()))-int(note.today))
+		var room := mini(room_for(d.real),allowance(d.real)-int(note.today))
 		var owed: float = gain*world.Sharing.FRACTION*d.real.share_of(kind)+d.carry
 		var units := clampi(floori(owed),0,mini(kept,maxi(0,room)))
 		d.carry = minf(owed-units,1.0)
@@ -535,7 +539,7 @@ func restore(saved):
 	for who in notes if notes is Dictionary else {}:
 		var one = notes[who]
 		if one is Dictionary and ["gain","day","today"].all(func(k): return number(one.get(k))) and one.get("with") is String:
-			asleep[who] = {"gain":int(one.gain),"day":int(one.day),"today":int(one.today),"with":one["with"]}
+			asleep[who] = {"gain":int(one.gain),"day":int(one.day),"today":int(one.today),"with":one["with"],"more":one.get("more")==true}
 
 static func number(n) -> bool:
 	return (n is float or n is int) and is_finite(n) and n>=0 and n<1e9

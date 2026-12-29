@@ -17,7 +17,7 @@ var selected := false
 var ring: MeshInstance3D
 var shot := -1              # the last of their arrows seen to leave (archery.gd)
 
-func setup(who,row):
+func setup(who,row,me:=""):
 	point = row[0]
 	rotation.y = -atan2(row[2].x,row[2].y)
 	# Somebody's lucid is called "Thorn~Mara" (server/lucid.gd) and is shown as Thorn.
@@ -26,7 +26,9 @@ func setup(who,row):
 	add_child(tag)
 	name_tag = real
 	if real!=who:
-		name_tag = real+"’s lucid"
+		# More than one can dream of the same friend: whose this is, unless it is one's own.
+		var of: String = who.get_slice("~",1)
+		name_tag = real+"’s lucid"+("" if me in ["",of] else ", with "+of)
 		dreamt()
 	tag.text = name_tag
 	tag.position.y = 2.15

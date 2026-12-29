@@ -10,7 +10,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 - **Five minutes,** one on a development server, in which the lucid grows paler for whoever dreams them. Until now they were gone the moment the friend signed in, even out of a fight.
 - **A minute more at most** if there is a fight, or somebody lies there, when the time is up.
-- **Never nearer than 100 metres** to their friend, nor to another lucid of the same friend. Nobody is shown others further off than 50, so nobody can see both.
+- **Never nearer than 100 metres** to their friend. Nobody is shown others further off than 50, so nobody can see both.
+- **Any number of people can dream of the same friend,** side by side.
+- **A friend learns the same in a day whether one dreams of them or twenty,** and at most what about ten minutes of hunting bring. Until now only a lesson was the limit, and a veteran's lesson can take two hours.
 - **The friend remembers a face,** and is told if they learned anything. That second line was missing until now.
 - **They learn nothing asleep any more** once they are awake.
 - [Choices, and what is still open](decisions.md#29-december--waking-up) · [How it works](technical-architecture.md#0104--waking-up) · [Tests](playtesting.md#0104--waking-up)

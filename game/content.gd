@@ -1039,8 +1039,8 @@ static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
 	return out
 
 # Friends who walk along in their sleep (server/lucid.gd).
-const LUCID := ["together","together_dev","near","a_day","rest","stays","waits","lead","lead_rest","reach","wakes","wakes_dev","almost","over","both"]
-const LUCID_LINES := ["comes","goes","none","already","stranger","new","own","awake","woke","full","danger","down","tired","fallen","lost","behind","leads","opens","start","sleepy","hands","apart","taken","stirs","almost","near","twice","settles","dreamt","learned"]
+const LUCID := ["together","together_dev","near","a_day","day_most","rest","stays","waits","lead","lead_rest","reach","wakes","wakes_dev","almost","over","both"]
+const LUCID_LINES := ["comes","goes","none","already","stranger","new","own","awake","woke","full","danger","down","tired","fallen","lost","behind","leads","opens","start","sleepy","hands","apart","stirs","almost","near","settles","dreamt","crowd","learned"]
 static func build_lucid(c: Checker,source: Dictionary,creatures) -> Dictionary:
 	c.only(source,["about","most","places","milestones","whole","whole_most","lines"]+LUCID,"the file")
 	var out := {"most":c.whole(source,"most","the file",0),"places":c.whole(source,"places","the file",0),"milestones":[],"whole":[],"whole_most":c.number(source,"whole_most","the file",0,1),"lines":{}}

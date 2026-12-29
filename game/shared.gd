@@ -711,7 +711,7 @@ func make_others():
 		var data = about[name_tag]
 		var actor = preload("res://companion.gd").new()
 		coast.add_child(actor)
-		actor.setup(name_tag,data)
+		actor.setup(name_tag,data,who)
 		actor.set_selected(name_tag.get_slice("~",0)==selected)
 		actor.lively = others.size()<LIVELY
 		actor.turn = others.size()

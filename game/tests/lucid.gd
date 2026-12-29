@@ -29,7 +29,7 @@ func _initialize():
 	run.call_deferred()
 
 func run():
-	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","waiting","close","leading","astray","waking","company","milestones","kept"]:
+	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","waiting","close","leading","astray","waking","company","many","milestones","kept"]:
 		var began := Time.get_ticks_msec()
 		w = fresh()
 		call(part)
@@ -183,7 +183,6 @@ func manners():
 	hale(mara)
 	# Somebody else can dream of the same friend, at their own measure.
 	var pell = come("Pell","Fighter",Balance.spread("Fighter","even",10),Vector2(3,0))
-	pell.fight.motion.point = pell.fight.motion.resume(field-Vector2(0,Lucid.DATA.both+20))
 	know("Pell","Oak")
 	check(w.lucids.call_for(pell,"Oak","account of Oak")==Lucid.line("comes","Oak"),"two can dream of the same friend")
 	check(Lucid.worth(w.people["Oak~Pell"].book.lessons)<Lucid.worth(w.people["Oak~Mara"].book.lessons),"each at their own measure")
@@ -291,7 +290,7 @@ func learning():
 	# A day has its measure.
 	for i in 400:
 		w.sharing.divert("Mara",kind,60)
-	var most := ceili(maxi(Lucid.LEAST,l.dream.real.next_lesson())*Lucid.DATA.a_day)
+	var most := Lucid.allowance(l.dream.real)
 	check(note.gain<=most and note.gain>most*.9,"no more than a lesson in a day: %d of %d" % [note.gain,most])
 	check(w.sharing.divert("Mara",kind,60)==60,"and what they can't take stays with Mara")
 	var so_far: int = note.gain
@@ -1026,28 +1025,61 @@ func company():
 	w.step()
 	check(not w.people.has("Thorn~Mara") and heard("Mara")==[said("woke")],"nor near them")
 	w.leave("Rue")
-	# Two who dream of one friend.
+	# Somebody else's lucid is nobody's business.
 	again.call()
-	var ash = come("Ash","Fighter",Balance.spread("Fighter","even",60))
-	know("Ash","Thorn")
-	ash.fight.motion.point = mara.fight.motion.point+Vector2(4,0)
-	check(w.lucids.call_for(ash,"Thorn","account of Thorn")==Lucid.line("taken","Thorn") and not w.people.has("Thorn~Ash"),"nobody calls a second one beside the first")
-	ash.fight.motion.point = there
-	check(w.lucids.call_for(ash,"Thorn","account of Thorn")==Lucid.line("comes","Thorn"),"but far away")
+	come("Pell","Healer",Balance.spread("Healer","even",60),mara.fight.motion.point-field+Vector2(3,0))
 	steps(5)
-	check(w.people.has("Thorn~Ash") and w.people.has("Thorn~Mara"),"and both are there")
-	w.notices.clear()
-	ash.fight.motion.point = mara.fight.motion.point+Vector2(4,0)
-	w.people["Thorn~Ash"].fight.motion.point = ash.fight.motion.point+Vector2(1,0)
-	w.step()
-	check(w.people.has("Thorn~Mara") and not w.people.has("Thorn~Ash") and heard("Ash")==[said("twice")] and heard("Mara").is_empty(),"when they meet, whoever was called later goes")
-	# And one of somebody else is nobody's business.
-	come("Pell","Healer",Balance.spread("Healer","even",60),there-field+Vector2(3,0))
-	know("Ash","Pell")
-	away("Pell")
-	w.lucids.call_for(ash,"Pell","account of Pell")
-	steps(5)
-	check(w.people.has("Pell~Ash") and w.people.has("Thorn~Mara"),"two of two friends walk side by side")
+	check(w.people.has("Thorn~Mara"),"whoever else comes by changes nothing")
+
+# Twenty people dream of one friend, side by side, and hunt all day long.
+func many():
+	var kind: Dictionary = Encounter.FORMS.holt_hound
+	var learns := func(crowd: int,ranks: int) -> Dictionary:
+		w = fresh()
+		come("Thorn","Healer",Balance.spread("Healer","even",ranks),Vector2(1.5,0))
+		away("Thorn")
+		var before: int = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn"))).practice
+		var all := []
+		for i in crowd:
+			var who := "Friend"+String.chr(97+i)
+			var g = come(who,"Fighter",Balance.spread("Fighter","even",ranks),Vector2(i%5,-2-i/5))
+			know(who,"Thorn")
+			check(w.lucids.call_for(g,"Thorn","account of Thorn")==Lucid.line("comes","Thorn"),"%s brings Thorn" % who)
+			all.append(who)
+		steps(5)
+		check(w.lucids.out.size()==crowd,"all %d of them are there, side by side" % crowd)
+		# Whatever teaches Thorn most.
+		var best: Dictionary = kind
+		for id in Encounter.FORMS:
+			if w.people["Thorn~Frienda"].dream.real.share_of(Encounter.FORMS[id])>w.people["Thorn~Frienda"].dream.real.share_of(best):
+				best = Encounter.FORMS[id]
+		var kept := 0
+		for hunt in 400:
+			for who in all:
+				kept += w.sharing.divert(who,best,150)
+		var note: Dictionary = w.lucids.asleep.Thorn
+		check(kept+note.gain==400*crowd*150,"nothing comes from nowhere")
+		var real = w.people["Thorn~Frienda"].dream.real
+		check(note.gain>0 and note.gain<=Lucid.allowance(real) and note.gain<=Lucid.DATA.day_most,"%d dream of a Thorn of %d ranks, who learns %d of %d in a day" % [crowd,ranks,note.gain,Lucid.allowance(real)])
+		print("  %2d dream of somebody of %4d ranks: %d learned in a day, and the next lesson takes %d" % [crowd,ranks,note.gain,real.next_lesson()])
+		return {"gain":note.gain,"note":note,"before":before}
+	var one: Dictionary = learns.call(1,60)
+	var twenty: Dictionary = learns.call(20,60)
+	check(absi(one.gain-twenty.gain)<=40,"twenty teach no more than one: %d and %d" % [one.gain,twenty.gain])
+	# Neither signing in and out again, nor somebody new, begins another day.
+	check(w.join("Thorn",60,"account of Thorn")=="" and w.people.Thorn.book.practice==twenty.before+twenty.gain,"all of it is theirs once")
+	check(w.lucids.out.is_empty(),"and all of them are gone at once")
+	check(heard("Thorn")[0].begins_with(w.Sharing.MARK+Lucid.line("crowd").get_slice("{",0).left(40)) and heard("Thorn")[1]==said("learned"),"they remember many: "+str(heard("Thorn")))
+	w.leave("Thorn")
+	var g = come("Una","Fighter",Balance.spread("Fighter","even",60),Vector2(0,3))
+	know("Una","Thorn")
+	w.lucids.call_for(g,"Thorn","account of Thorn")
+	for hunt in 100:
+		w.sharing.divert("Una",kind,150)
+	check(twenty.note.gain<=40,"no second helping on the same day: %d" % twenty.note.gain)
+	# A veteran's lessons take ever more, and a day asleep doesn't.
+	var old: Dictionary = learns.call(20,1000)
+	check(old.gain==Lucid.DATA.day_most,"nor does it grow with somebody's years")
 
 func milestones():
 	var both := two(60,60)

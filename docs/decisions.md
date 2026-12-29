@@ -1920,8 +1920,15 @@ They are gone from today's files. The Git history still has them.
 - **Learning ends when they wake up.** Nobody learns in two places at once.
 - **Not in the middle of a fight.** When the time is up they stay until it is over, a minute at most.
 - **If the friend leaves again within the five minutes, the dream holds.** That is kind to whoever has a bad connection.
-- **Two lucids of one friend don't meet either.** Whoever was called later goes. Until now two people could each bring the same friend and stand side by side.
 - **They grow paler,** so that there is no clock to watch.
+
+**Creator decision: any number of people can bring the same friend.** "Those are dream versions. I think multiple people should be able to call the same friend." A rule that two of them could not meet was built and taken out again on the same day.
+
+**Creator direction: nobody gains by being away.** "Say 20 people summon me. [...] We need to ensure this isn't exploited for experience gain or that it incentives people to stay logged out and earn faster experience than actually playing."
+- **The measure for the day belongs to the friend** and not to whoever dreams them. Twenty fill the same measure sooner. *Measured: 600 with one and 600 with twenty, for somebody of 60 ranks.*
+- **It also has a ceiling now, 900 experience a day** (`day_most`). A lesson alone was no limit, because lessons take more and more: for somebody of 1,000 ranks it could be 11,840. Hunting alone brings 5,300 to 6,600 an hour ([bots](economy.md)), so a whole day of being dreamt of is worth less than about ten minutes of play.
+- **Signing in and out begins no new day,** and nor does somebody new who dreams of them. The day changes at midnight, universal time.
+- **Nothing is made:** all of it comes out of what the dreamers would have learned.
 
 **Chosen for the prototype, not yet by the creator.**
 - **A minute on a development server** instead of five, so that it can be tried.
@@ -1930,4 +1937,4 @@ They are gone from today's files. The Git history still has them.
 - **They also stay up to a minute if you have fallen** when the time is up.
 - **Travelers page:** a friend who is awake can be shared with and sensed again at once. `/unlucid` still sends their lucid away.
 
-**Not decided.** Two people who dream of the same friend can take each other's lucid away by walking up: whoever was called later is gone, without a warning. That follows from the rule. If it is ever used to annoy, the later one could get the few minutes too, as long as nobody sees both.
+**Not decided.** Every traveler has a day of their own, so somebody with several on one account could have each of them dreamt of. If that ever matters, the measure can belong to the account.
