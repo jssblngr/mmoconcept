@@ -1185,7 +1185,7 @@ def main():
     # Signposts (0.55): the plain ones placed above only keep their spots
     # clear of trees. These know where the roads go.
     import signs
-    signs.write(signs.plan(), set(mine) if part else None)
+    signs.write(signs.plan(), {*mine,(22,37)} if part else None)       # the Carry begins there
 
     if part:
         print(f"{len(mine)} tiles written. Next run: godot --headless --path game -s world/rebake.gd", flush=True)

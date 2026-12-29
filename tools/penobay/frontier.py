@@ -328,7 +328,7 @@ def tiles(water):
         for gx in range(WIDTH//TILE):
             if reach[gy*k:(gy+1)*k,gx*k:(gx+1)*k].any():
                 keys.add((gx,gy))
-    return keys
+    return keys.union(upper.OVER_WATER).difference(upper.IN_THE_MIST)
 
 
 def country():

@@ -1,5 +1,5 @@
 {
-	"about": "The landmark list that F9 opens in solo play (0.48, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. Three also have \"canoe\", \"river\" or \"narrows\" at the end: something to try out waits there. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
+	"about": "The landmark list that F9 opens in solo play (0.48, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. Five also have \"canoe\", \"river\", \"narrows\", \"crosswind\" or \"refuge\" at the end: something to try out waits there. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
 	"groups": [
 		{"title": "The frontier", "stops": [
 			["{tollboard}, at the bar", 4648, 3850],
@@ -12,6 +12,23 @@
 			["{shingle_ford}, the ford", 4608, 1712],
 			["{heron_steps}", 3090, 5176],
 			["The halfway fire", 3768, 3885]
+		]},
+		{"title": "The Upper Lakes", "stops": [
+			["{notch}, where {long_carry} begins", 4664, 7470],
+			["The pines over {crosswind}", 4632, 8312],
+			["A canoe on {crosswind}", 4742.2, 8312.4, "crosswind"],
+			["The open camp", 4545, 8630],
+			["{bald_downs}", 3862, 8560],
+			["{lodge_flats}", 5100, 9192],
+			["{jam}", 5316, 8800],
+			["{sinners_refuge}", 6104, 9624],
+			["A canoe at {sinners_refuge}", 6038.4, 9490.4, "refuge"],
+			["{kettles}", 5880, 9762],
+			["{longreach}, at the stone", 6250, 9980],
+			["{longreach}, on the far side", 6856, 9874],
+			["The end of the way north", 5572, 10278],
+			["{dark_shore}, the drive camp", 6050, 8674],
+			["{dark_shore}, across {keg}", 6432, 7150]
 		]},
 		{"title": "Lakes and wild country", "stops": [
 			["{talon}", 5236, 5722],

@@ -111,7 +111,9 @@ class Roads:
         ring = [(1440 + 20 * math.sin(a * math.tau / 24), 3936 + 20 * math.cos(a * math.tau / 24)) for a in range(25)]
         # So does a line across Cedarhearth, to where the timber road sets out.
         across = [frontier.NORTH[-1], frontier.TIMBER[0]]
-        self.lines = [(ring, 1.0), (across, 1.0), *world.ALL_ROADS]
+        # And one up to where the path through the Northwood does.
+        north = [frontier.NORTH[-1], frontier.NORTHWOOD[0]]
+        self.lines = [(ring, 1.0), (across, 1.0), (north, 1.0), *world.ALL_ROADS]
         self.at, self.links, owner = [], [], []
         for k, (line, _) in enumerate(self.lines):
             last = None

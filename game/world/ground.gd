@@ -406,7 +406,7 @@ static func water_map() -> Texture2D:
 
 # What grows where: red broadleaf litter, green spruce needles, blue marsh,
 # alpha heath, 8 m a pixel. A world without the picture is open meadow.
-const STONY := Vector2(4150,6820)
+const STONY := Vector2(4150,9700)
 const BIOME := "res://world/biome.png"
 static func biome_map() -> Texture2D:
 	if ResourceLoader.exists(BIOME):

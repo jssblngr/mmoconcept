@@ -397,7 +397,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 *Since 0.64.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
 
 - **It is the traveller's own and secret.** It is in `record()`, which is saved, and not in `view()`, which is sent. No message reads or changes it, so a client can only walk.
-- **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 8,876.
+- **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 12,152 since the Upper Lakes (0.100).
 - **A save without it, or with a spoilt one,** opens as it is, with nowhere walked. So the archive's number stays, and 0.63 opens such a save too, but drops the line when it next saves.
 - **Being put somewhere** (F9, a font) ticks nothing until the next step.
 
@@ -1068,7 +1068,9 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ## The banks of a river
 
-**The way to Keg Lake, 0.99,** goes by the same rules: `banks.py` WATERS holds each water with its middle, its stretches and how far its banks reach. Another channel is one more line there.
+**The way to Keg Lake, 0.99,** goes by the same rules: `banks.py` WATERS holds each water with its middle, its stretches and how far its banks reach. Another channel is one more line there. So the three channels above it are (0.100): the foot of Crosswind, the way to Mudpool and the way to Longreach. They are short, so gravel lies on both hands of most of them. `STONY` in `banks.py` and in `ground.gd` says how far `world/shingle.png` reaches, and both must say the same.
+
+**The Jam and the high bridge, 0.100.** Nothing floats under the Jam: [glide.gd](../game/canoe/glide.gd) `JAM` counts as no water for a canoe, and there is a landing before and after it on either side. The bridge at Sinners Refuge is the one bridge over still water that is built high enough (`HIGH_BRIDGE`). A bridge over running water always is.
 
 **The whole river, 0.98,** from Talon Bend to where it lets go above Tamarak: 4.7 km. [banks.py](../tools/penobay/banks.py) names each bank by metres down the middle: `cut`, `wood` or `gravel`. What isn't named stays as it was. [landscape.py](../tools/penobay/landscape.py) asks it for the ground and [wilds.py](../tools/penobay/wilds.py) for the trees, so a full build keeps it.
 
@@ -1081,7 +1083,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 **Rock on a low bank is blended.** `cliff_face` paints along the nearest eighth of a turn, and as a wall or as a ledge. Three metres of bank go through several of those within one triangle, which drew its edges like folded paper. `low_face` in the ground shader runs them into each other below 3.5 m and lets go by 5 m. High cliffs, crags and caves are painted as before.
 
-**Where Keg Lake isn't built,** [glide.gd](../game/canoe/glide.gd) `UNBUILT` says so, and counts as water that is none for a canoe, as the white water above Tamarak does: the canoe is turned back over the last metres. `tests/canoe.gd` compares it with the map. [mist.gd](../game/canoe/mist.gd) lays three level sheets over it, there only while a canoe is within 230 m. In the thick of it a picture takes about a tenth longer on the software renderer. If more of the lake is built, change `UNBUILT` and nothing else.
+**Where Longreach isn't built** (until 0.99 that was Keg Lake), [glide.gd](../game/canoe/glide.gd) `UNBUILT` says so, and counts as water that is none for a canoe, as the white water above Tamarak does: the canoe is turned back over the last metres. `tests/canoe.gd` compares it with the map. [mist.gd](../game/canoe/mist.gd) lays three level sheets over it, there only while a canoe is within 230 m. In the thick of it a picture takes about a tenth longer on the software renderer. If more of the lake is built, change `UNBUILT`, and `OVER` in `mist.gd` with it.
 
 **The water runs level into rock.** A river's surface takes its height from the ground's posts, which drew it up any rock face beside it. [ground.gd](../game/world/ground.gd) `level_at_rock` gives posts of rock that stand 0.6 m over a neighbouring post of water the water's height, in the surface's mesh only. The rock hides the rest. That goes for every shore.
 

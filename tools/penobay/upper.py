@@ -62,6 +62,13 @@ FLATS = (5120,9240,250,150)            # Lodge Flats: x, n, half width, half dep
 PONDS = [(5060,9225,27),(5095,9240,30),(5128,9222,24),(5178,9262,28),(5210,9248,24),(5012,9180,17),(5250,9200,15),(5140,9308,15)]
 # The islands: one may land on every one of them. x, n, radius.
 ISLETS = [(6640,10110,96),(5960,9190,60),(4990,8270,62),(5800,7060,96),(5560,7230,64)]
+# Tiles of nothing but water, so that a canoe can cross the middle of every lake, and one that
+# Longreach's mist takes instead (game/canoe/glide.gd UNBUILT).
+OVER_WATER = [(28,36),(31,36),(31,37),(27,40),(26,44),(33,53),(32,54),(33,54)]
+IN_THE_MIST = [(27,55)]
+# From the old lake path along the north of Keg Lake to its outlet, where one looks up the way
+# to Crosswind and can go no further without a canoe. No feet have worn it.
+UNWORN = [(5190,7400),(5330,7466),(5470,7530),(5570,7562),(5602,7524),(5598,7575),(5596,7612),(5550,7638),(5512,7668)]
 # Kept open whatever the edge does: x, n, radius.
 CLEARINGS = [(4690,7545,52),(4640,8330,60),(4560,8650,40),(6110,9640,130),(5870,9780,62),(6262,9990,40),(6862,9885,44),
              (5560,10288,40),(6050,8690,46),(6400,9500,48),(5300,8930,40),(5455,8790,34)]
@@ -122,6 +129,7 @@ def _shape():
         open_ = np.maximum(open_,half-to_line(bx,bn,points))
     notch = [p for p in wound(CARRY) if 7300<p[1]<7800]
     open_ = np.maximum(open_,46-to_line(bx,bn,notch))
+    open_ = np.maximum(open_,30-to_line(bx,bn,UNWORN))
     for a,b,r in CLEARINGS:
         open_ = np.maximum(open_,r-np.hypot(bx-a,bn-b))
     # No pocket in the rock that nobody can get into.
@@ -136,7 +144,7 @@ def _shape():
     far[box] = np.maximum(zone[box],np.minimum(open_,40))
     # What was open country before stays as it was, but for a strip along the join.
     old = frontier.before_the_lakes()
-    _kept.update(open=whole,zone=far,new=1-ease(-24,56,old))
+    _kept.update(open=whole,zone=far,new=1-ease(-24,56,old),past=1-ease(-80,-8,old))
     return whole,far
 
 
@@ -247,7 +255,8 @@ def hills(out,distance=None):
             moved[:x.shape[0]-m,e:] = high[m:,:x.shape[1]-e]
             cap = np.minimum(cap,moved)
     near = (zone>-150)&(new>.5)
-    land = np.where(near & ~walk,np.minimum(land,np.maximum(cap,3.)),land)
+    # Not where one could walk before: it was seen to there.
+    land = np.where(near & ~walk,land-np.maximum(land-np.maximum(cap,3.),0)*_kept["past"][box],land)
     land = np.where(near,gaussian_filter(land,.8),land)
     out = out.copy()
     out[box] = land
@@ -317,6 +326,8 @@ def mine(gx,gy):
     """Whether a tile is one of these: any that holds or looks out on the new land."""
     import frontier
     _shape()
+    if (gx,gy) in OVER_WATER:
+        return True
     k = frontier.TILE//8
     s = (slice(max(gy*k-7,0),(gy+1)*k+7),slice(max(gx*k-7,0),(gx+1)*k+7))
     return bool(((_kept["open"][s]>0)&(_kept["new"][s]>.02)).any())

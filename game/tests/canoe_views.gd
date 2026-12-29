@@ -2,7 +2,7 @@
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --fixed-fps 60 --rendering-driver opengl3 --audio-driver Dummy -s tests/canoe_views.gd -- out=/tmp/canoe size=1280x720 \
 #   hour=15 body=human_f zoom=14 gear=dusk torch=1 film=2 0:shore 1:n:4 2:e:2
-# place=river begins by the log bridge, place=narrows by the way to Keg Lake. at=4712,3890 sets the canoe down there once they sit in it.
+# place=river begins by the log bridge, place=narrows by the way to Keg Lake, place=crosswind and place=refuge up the lakes. at=4712,3890 sets the canoe down there once they sit in it.
 # After the settings come stretches of paddling: seconds, then where to (n, ne, e ...,
 # "-" to let go, "." the cursor on the boat), each saved as a picture at its end.
 # film=N saves every Nth step instead, and dry=1 leaves the wake out of it, which is much quicker. "shore" is before getting in.
@@ -47,7 +47,7 @@ func run():
 		scene.book.worn.Mantle = o.gear
 		scene.refresh()
 	RenderingServer.render_loop_enabled = false
-	scene.go_see("A canoe",{"canoe":Vector2(5665.2,5937.4),"river":Vector2(5005.7,5464.8),"narrows":Vector2(5671,6526.4)}[o.place],o.place)
+	scene.go_see("A canoe",{"canoe":Vector2(5665.2,5937.4),"river":Vector2(5005.7,5464.8),"narrows":Vector2(5671,6526.4),"crosswind":Vector2(4742.2,8312.4),"refuge":Vector2(6038.4,9490.4)}[o.place],o.place)
 	if o.has("torch"):
 		scene.book.hold(scene.book.TORCH,"Right")
 		scene.refresh()
