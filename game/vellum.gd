@@ -73,7 +73,7 @@ const PICTURES := {
 	"venison":"food/meat","antler":"creatures/deer","fox_pelt":"creatures/fox","feather":"materials/feather","tusk":"creatures/bristleback",
 	"bear_hide":"materials/hide","wolf_pelt":"creatures/wolf","seal_oil":"tools/remedy","toad_gland":"creatures/frog",
 	"lynx_pelt":"materials/hide","gulon_pelt":"materials/hide","beetle_horn":"materials/shell","newt_skin":"creatures/eel",
-	"wisplight":"materials/pearl","old_claw":"own/claw","marrows_claw":"own/claw-cord","bandage":"care/bandage",
+	"wisplight":"materials/pearl","old_claw":"own/claw","marrows_claw":"own/claw-cord","first_crossing":"own/tag","bandage":"care/bandage",
 	"glints":"goods/glints","stone":"own/ember","still":"own/crescent","kindle":"own/kindle","flourish":"own/flourish","sword":"goods/sword","knife":"tools/knife","maul":"tools/hammer","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow","Kindling":"skills/flow",

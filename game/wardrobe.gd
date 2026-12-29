@@ -11,6 +11,7 @@ const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
+const Tag = preload("res://tag.gd")
 const Weapons = preload("res://weapons.gd")
 const Torch = preload("res://torch.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
@@ -544,9 +545,9 @@ func gather(items: Array) -> Dictionary:
 	return {"taken":taken,"left":left}
 
 # Goods to leave on the ground: one, or all of a kind. Clothing stays, and a
-# necklace may go to somebody else (named.gd).
+# necklace may go to somebody else (named.gd), but a luggage tag is nobody else's.
 func set_down(id: String,every: bool) -> Array:
-	if not ITEMS.has(id) or ITEMS[id].slot not in ["",Named.NECK] or bag.get(id,0)<=0:
+	if not ITEMS.has(id) or ITEMS[id].slot not in ["",Named.NECK] or id==Tag.ITEM or bag.get(id,0)<=0:
 		return []
 	var items := []
 	items.resize(bag[id] if every else 1)
@@ -732,6 +733,9 @@ var materials := {}
 var starts := {}
 var reserve := 0
 var exhausted := ""
+# How many times over everything teaches whoever wears the luggage tag (tag.gd). The
+# server says so as they come in. Never saved, sent or shown.
+var early := 1
 # Hidden experience owed after choosing to go to ground instead of waiting for a
 # Healer. Paid from later gains before any lesson or saved practice. Kept in
 # the save and on the server only: never in public_record, never shown.
@@ -997,7 +1001,9 @@ func manage(skill: String,action: String) -> bool:
 		if focus==skill:
 			focus = ""
 		return true
-	if action!="train" or not Training.eligible(profession,skill,lessons) or lesson_end(skill)<=level(skill):
+	if action!="train" or not Training.eligible(profession,skill,lessons):
+		return false
+	if lesson_end(skill)<=level(skill) and not (Tag.helps(self) and fresh_set(skill)):
 		return false
 	focus = skill
 	exhausted = ""
@@ -1043,6 +1049,33 @@ func unlearn() -> String:
 		p.spirit = minf(p.spirit,p.spirit_max)
 		p.balance = minf(p.balance,p.capacity)
 	return u.done
+
+# Every rank goes, and what hangs on them: a server's own word for all or one of its
+# travellers, between two rounds of a closed beta (server/admin.gd reset-ranks). They
+# stay who they are, with all they own, know of the land and have done for people, and
+# go on being a Fighter or a Healer. Whoever had learned to borrow has still done what
+# it asks for, and can learn it again once they have come as far. True if there was
+# anything to take.
+func forget_ranks() -> bool:
+	var had := practice>0 or debt>0 or unlearned>0 or seasoned>0 or former_ranks>0 or melted>0 or not materials.is_empty()
+	practice = 0
+	reserve = 0
+	debt = 0
+	unlearned = 0
+	seasoned = 0.0
+	former_ranks = 0
+	melted = 0
+	lessons = {"Endurance":0,"Poise":0}
+	materials.clear()
+	starts.clear()
+	focus = ""
+	exhausted = ""
+	visits = visits.filter(func(id): return not id.begins_with(Loan.MARK))
+	loan = Loan.blank()
+	if checkpoint.has("spirit"):
+		checkpoint.spirit = minf(checkpoint.spirit,Training.spirit_max(lessons))
+	apply_training()
+	return had
 
 # The share lost the next time this traveller is unpicked.
 func lost_share() -> float:
@@ -1146,7 +1179,23 @@ func absorb(gain: int) -> int:
 			fight.log_event(Earth.WORDS.paid)
 		if gain==0:
 			return 0
+	if not Tag.helps(self):
+		return study(gain)
+	# With the luggage tag on (tag.gd), after what was owed: many times as much, and
+	# after one set the next, without a walk to its teacher.
+	if gain>0 and exhausted:
+		go_on()
+	return study(gain*early,true)
+
+# steady: nothing is lost, and when a set runs out the next is begun.
+func study(gain: int,steady:=false) -> int:
 	if exhausted:
+		if gain>0 and steady:
+			practice += gain
+			reserve += gain
+			if fight:
+				fight.log_event(Content.hint("tag_saved"))
+			return gain
 		if gain>0:
 			warn_exhausted()
 		return 0
@@ -1167,7 +1216,10 @@ func absorb(gain: int) -> int:
 	var studied := focus
 	if prior<level(focus):
 		apply_training()
-		if level(focus)==end:
+		if level(focus)==end and steady and go_on():
+			if fight:
+				fight.log_event("%s lesson completed. Next: %s." % [Training.title(studied),Training.title(focus)] if focus!=studied else Training.title(studied)+" lesson completed.")
+		elif level(focus)==end:
 			exhausted = focus
 			focus = ""
 			warn_exhausted()
@@ -1177,7 +1229,35 @@ func absorb(gain: int) -> int:
 			fight.log_event(Training.title(focus)+" lesson completed.")
 		if studied in Training.BLENDS:
 			reconcile_lessons()
+	if steady and (earned<gain or focus and reserve>0):
+		return earned+study(gain-earned,true)
 	return earned
+
+# On with whatever in their ledger they know least, and a set that has run out is fresh
+# again. Always the same one would soon teach next to nothing, since every lesson in a
+# skill takes more than the last. False when there is nothing left to learn in there.
+func go_on() -> bool:
+	var next := ""
+	for skill in materials:
+		if Training.remaining(skill,lessons)!=0 and Training.eligible(profession,skill,lessons) and (not next or level(skill)<level(next)):
+			next = skill
+	if not next or (lesson_end(next)<=level(next) and not fresh_set(next)):
+		return false
+	focus = next
+	exhausted = ""
+	return true
+
+# A set as the teacher gives it, from where they are now. False when there is nothing
+# more to learn in it, or it isn't in their ledger.
+func fresh_set(skill: String) -> bool:
+	var left := Training.remaining(skill,lessons)
+	if skill not in materials or left==0 or not Training.eligible(profession,skill,lessons):
+		return false
+	starts[skill] = level(skill)
+	materials[skill] = Training.limit(profession,skill,level(skill))
+	if left>0:
+		materials[skill] = mini(materials[skill],level(skill)+left)
+	return true
 
 # Development, solo only (coast.gd cram): so many more lessons at once in the
 # skill in training. A set that runs out is made fresh, so nobody has to go back
@@ -1194,12 +1274,9 @@ func cram(count: int) -> String:
 	var goal := level(skill)+(count if left<0 else mini(count,left))
 	practice += Training.threshold(goal)-lessons[skill]
 	lessons[skill] = Training.threshold(goal)
-	if goal>=materials[skill]:
-		left = Training.remaining(skill,lessons)
-		starts[skill] = goal if left else goal-1
-		materials[skill] = Training.limit(profession,skill,goal)
-		if left>=0:
-			materials[skill] = mini(materials[skill],goal+left)
+	if goal>=materials[skill] and not fresh_set(skill):
+		starts[skill] = goal-1
+		materials[skill] = goal
 	focus = skill
 	exhausted = ""
 	reconcile_lessons()
@@ -1378,6 +1455,8 @@ func view() -> Dictionary:
 		out["light"] = [moon.on,moon.cold>0]
 	if Sunfire.hers(self):
 		out["hers"] = true
+	if Tag.works(self):
+		out["early"] = true
 	var owed := Loan.ALL.keys().filter(func(id): return Loan.learned(self,id) and Loan.owes(self,id))
 	if loan.on or owed:
 		out["loan"] = [loan.on,owed]

@@ -33,6 +33,7 @@ run reach 50
 run relief 20
 run respawn 235
 run shun_fights 400
+run tag 45
 run teachers 145
 run tibb 60
 run workshop 100
@@ -59,6 +60,7 @@ together shun 78
 together snow 33
 together strays 35
 together sunfire 45
+together tag 40
 together upper 40
 together tibb 24
 together torches 30

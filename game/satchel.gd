@@ -28,6 +28,7 @@ signal changed
 signal dismissed
 signal turned                # another page is showing
 const Content = preload("res://content.gd")
+const Tag = preload("res://tag.gd")
 const Lean = preload("res://lean.gd")
 const WIDE := 372.0
 const HIGH := 612.0
@@ -739,6 +740,15 @@ func tally(count: int,rect: Rect2,full:=Wardrobe.STACK):
 	draw_rect(Rect2(rect.end-Vector2(wide+2,17),Vector2(wide,15)),Color("0b1414e0"))
 	words(str(count),Vector2(rect.end.x-wide-2,rect.end.y-5),wide,12,GOLD if count==full else PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 
+# After the slot in its card: garments are only for looks, and so is a luggage tag that
+# has stopped working (tag.gd).
+func neck_note(id: String) -> String:
+	if Wardrobe.ITEMS[id].slot!="Neck":
+		return "  ·  Looks only"
+	if id!=Tag.ITEM:
+		return ""
+	return "  ·  Teaches you far more" if Tag.works(book) else "  ·  A keepsake"
+
 # How far the begun one has burned, in words, and how many are left besides.
 func torch_note() -> String:
 	var spare: int = book.torches()-1
@@ -773,12 +783,12 @@ func draw_card(rect: Rect2):
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])
 		return
-	words((("Worn  ·  " if worn else "")+item.slot+("" if item.slot=="Neck" else "  ·  Looks only")) if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "For the hook  ·  %d carried" if item.get("hook",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	words((("Worn  ·  " if worn else "")+item.slot+neck_note(selected)) if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "For the hook  ·  %d carried" if item.get("hook",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 	var half := (ACTION.size.x-8)*.5
 	if by_chest and not worn:
 		# Beside the chest, that is what somebody is there for.
 		pair_of(ACTION,selected,book.bag.get(selected,0),["stow","Put one in the chest"],["stow_all","Put in all %d"])
-	elif item.slot=="Neck" and not worn:
+	elif item.slot=="Neck" and selected!=Tag.ITEM and not worn:
 		# It may go to somebody else.
 		button(Rect2(ACTION.position,Vector2(half,ACTION.size.y)),selected,"wear","Wear")
 		button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"one","Set it down")
@@ -966,14 +976,14 @@ func draw_ledger():
 		elif band==5:
 			note = "Mastered"
 		elif band==4:
-			note = "Spent · see "+name_tag
+			note = "Spent · Train renews it" if Tag.helps(book) else "Spent · see "+name_tag
 		words(note+("" if band>=4 else "  ·  "+name_tag),Vector2(LEFT+52,y+54),162,13,MUTED)
 		var right := LEFT+ACROSS-118
 		if confirm==skill:
 			button(Rect2(right,y+6,110,30),skill,"cancel","Keep")
 			button(Rect2(right,y+40,110,30),skill,"remove","Remove set")
 		else:
-			if band<4 and teacher and not active:
+			if (band<4 or band==4 and Tag.helps(book)) and teacher and not active:
 				button(Rect2(right,y+6,110,30),skill,"train","Train")
 			elif active:
 				words("In training",Vector2(right,y+26),110,14,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
@@ -990,7 +1000,7 @@ func draw_ledger():
 		lines = ["Remove "+book.Training.title(confirm)+" materials?","Only unfinished progress will be lost."]
 		tint = GOLD
 	elif book.exhausted:
-		lines = [book.Training.title(book.exhausted)+" materials exhausted","Choose training or experience will be lost."]
+		lines = [book.Training.title(book.exhausted)+" materials exhausted","What you learn is saved for your next lesson." if Tag.helps(book) else "Choose training or experience will be lost."]
 		tint = GOLD
 	title(lines[0],540,15,tint,0,int(WIDE))
 	title(lines[1],562,14,PAPER if tint==GOLD else MUTED,0,int(WIDE))

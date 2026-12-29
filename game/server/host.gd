@@ -166,6 +166,9 @@ func start(args):
 	world.weather.new_stars.restore(vault.sky())
 	world.coach.short = World.Coach.Haul.read(vault.coach())
 	world.named.falls = World.Named.read(vault.named())
+	world.early = settings.values.beta_bonus
+	if world.early>1:
+		log_line("Closed beta · the luggage tag teaches %d times as much (beta_bonus)" % world.early)
 	log_line("Weather · "+world.weather.describe())
 	var native: Array = [null,""] if "native=off" in args else Melee.find()
 	if native[0]:

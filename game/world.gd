@@ -14,6 +14,7 @@ const Folk = preload("res://folk.gd")
 const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
 const Named = preload("res://named.gd")
+const Tag = preload("res://tag.gd")
 const Content = preload("res://content.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
@@ -83,6 +84,7 @@ var clock := Clock.new()
 var weather := Weather.new()
 var folk
 var named := Named.new()     # how often those with names have fallen for nothing
+var early := 1               # what the luggage tag does, during a closed beta (tag.gd, server.cfg beta_bonus)
 var coach                    # Barrow, who is no traveller but may be bitten and raised like one
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
@@ -488,6 +490,8 @@ func join(who: String,peer: int,owner:="") -> String:
 		people[who] = g
 		g.number = counted()
 		Services.hail(g.book,births())
+		g.book.early = early
+		Tag.greet(g.book)
 	g.who = who
 	g.peer = peer
 	g.reader = Picture.Reader.new()
@@ -821,6 +825,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 				folk.sit(id,result.sits)
 				result.erase("sits")
 			if g.book.profession!=path:
+				Tag.give(g.book)
 				# Fighters are Varn’s news, Healers everybody’s.
 				if g.book.profession=="Fighter":
 					remember("joined",{"who":g.who})
@@ -1203,7 +1208,7 @@ func award(s,finisher):
 	var helpers := lend_hand(s,gains)
 	for who in gains:
 		var g: Guest = people[who]
-		var first: bool = g.book.practice==0
+		var first: bool = g.book.practice==0 and g.book.profession=="Traveller"
 		var kept: int = sharing.divert(who,s.definition,gains[who],helpers)
 		if g.book.learn(s.definition,kept)>0 and not g.book.exhausted:
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")

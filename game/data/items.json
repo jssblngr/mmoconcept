@@ -52,6 +52,7 @@
 		"beetle_horn": {"title": "Beetle horn", "slot": "", "note": "As long as an arm, and forked. It rings when it is struck.", "color": "c9a868"},
 		"newt_skin": {"title": "Newt skin", "slot": "", "note": "Brighter than you would think, and never quite dry.", "color": "d9a02e"},
 		"old_claw": {"title": "Old Marrow’s claw", "slot": "", "note": "Longer than your hand. Somebody ought to see this.", "color": "e8dcc0", "rare": true},
+		"first_crossing": {"title": "Luggage tag", "slot": "Neck", "note": "From the first crossing. You had to be there.", "color": "d8a84a"},
 		"marrows_claw": {"title": "Marrow’s claw", "slot": "Neck", "note": "On a cord of his own hide. It likes a heavy blow.", "color": "e8dcc0"},
 		"leather_chest": {"title": "Leather jerkin", "slot": "Shirt", "note": "Somebody has been bitten through every other kind.", "color": "7a4a2c", "cut": "leather_chest", "soon": true},
 		"leather_legs": {"title": "Leather leggings", "slot": "Pants", "note": "Padded at the knee, for those who mean to kneel.", "color": "6a5040", "cut": "leather_legs", "soon": true},

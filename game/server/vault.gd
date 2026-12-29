@@ -210,7 +210,7 @@ static func reserved(who: String) -> bool:
 		var title: String = preload("res://residents.gd").PEOPLE[id].title
 		if title.split(" ")[0].to_lower()==who.to_lower():
 			return true
-	return who.to_lower() in ["admin","server","host","system","moderator","kettlewick","gullcross","tallowquay"]
+	return who.to_lower() in ["admin","server","host","system","moderator","everyone","kettlewick","gullcross","tallowquay"]
 
 func name_taken(who: String) -> bool:
 	for existing in owners:
