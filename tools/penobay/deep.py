@@ -17,6 +17,7 @@ import math
 import numpy as np
 
 GATE = (5566.,4197.)          # just outside the fort's east gate
+NECK = 5700                   # east of here the land is this file's. The meadow before it one gets to round the fort as well
 # Where the forest may be. Outside it the old mountains stay.
 ZONE = [(5590,4150),(5590,4250),(5690,4262),(5770,4330),(5820,4500),(5900,4760),(6020,4930),(6250,5020),(6600,5040),
         (6950,5010),(7250,5030),(7560,4990),(7560,3330),(7200,3300),(6900,3290),(6500,3310),(6200,3400),(6060,3540),
@@ -150,7 +151,16 @@ def signed(before):
     open_,zone = _shape()
     x,_ = frontier.grid()
     # In the way in, the slopes on both sides are no part of it.
-    return np.where((zone>-56)&(x>5700),open_,np.maximum(before,open_))
+    return np.where((zone>-56)&(x>NECK),open_,np.maximum(before,open_))
+
+
+def past_gate():
+    """The woods one gets to by the fort's east gate, over frontier.py's grid. For the maps
+    players see, which leave it in the fog (travel_map.py)."""
+    import frontier
+    open_,zone = _shape()
+    x,_ = frontier.grid()
+    return (x>NECK) & ((zone>-56)|(open_>0))
 
 
 def rock(before):
