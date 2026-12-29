@@ -217,6 +217,14 @@ One miss in six lands after all, **and never more than a tenth more blows than w
 
 The last is my favourite. The rescue is in the game today, and only the shore would be new.
 
+### The mist on Keg Lake
+
+*The channel from Talon Bend to Keg Lake is being built, at the creator's word. The built world ends in the middle of Keg Lake, so a bank of mist lies there and turns canoes round. Nobody explains it.*
+
+- **What it is** *(the lore session's proposal)*: nobody at Longreach wants visitors.
+- **Who gets through, when the land is there.** Its proposal is whoever has been told the name. *That bites its own tail:* the name is told only at the Refuge. *Mine:* **the mist has a gap by moonlight,** the sky's or your own. It's Pip's rocks once more, so whoever found those can work it out. Friends in the same boat come along.
+- *To be asked, once there's land behind it.*
+
 ## How it stays secret
 
 - **No name on any map,** in the painted fog or in the ledger. You get it from Neap or not at all.
