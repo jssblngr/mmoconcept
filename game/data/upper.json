@@ -1,0 +1,24 @@
+{
+	"about": "SPOILERS. The things round the Upper Lakes that answer (upper.gd, docs/upper-lakes.md). camp is the Open Camp's fire: how many seconds it burns, and what is said on lighting it and laying it again. stones are Say and Pardon: at is where each stands, stands within how many metres of one somebody has to be to be heard at the other, and hears how near the other somebody has to be to hear it; said is what one of them now and then says of itself, playing alone. island is what lies in Mudpool: at is what opens, west the two that breathe, near how close somebody has to be, waits for how many quiet seconds, looks for how many it looks. Nothing in the game says what it is, and nothing should.",
+	"camp": {
+		"at": [4560, 8637.4],
+		"burns": 600,
+		"light": "Light the fire",
+		"lay": "Lay it again for whoever is next",
+		"lit": ["It’s been laid by somebody who knew how.", "One spark. Somebody took trouble over this.", "It catches at once. They’d even put birch bark under it."],
+		"laid": ["There. As you’d have liked to find it.", "Laid, with the dry stuff at the bottom. They’ll never know it was you.", "Done. It looks like nobody was ever here. It looks like somebody was."]
+	},
+	"stones": {
+		"at": [[6262, 9990], [6862, 9888]],
+		"stands": 5,
+		"hears": 9,
+		"said": ["Is that you?", "Not today, thank you.", "You first.", "I’d have said the same.", "It’s raining over here.", "Say that again?", "Mind how you go.", "Oh. I thought you were somebody else.", "Still here.", "Go on. I’m listening."]
+	},
+	"island": {
+		"at": [5917.0, 9208.0],
+		"west": [[5902.6, 9209.4], [5899.0, 9206.0]],
+		"near": 46,
+		"waits": 14,
+		"looks": 75
+	}
+}

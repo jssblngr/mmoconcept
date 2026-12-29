@@ -63,6 +63,9 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Sunfire = preload("res://sunfire.gd")
+const Upper = preload("res://upper.gd")
+var upper := Upper.new()     # what answers round the Upper Lakes, playing alone
+var upper_view               # upper_view.gd, how it looks. Not on the server.
 var strays := Strays.new()   # solo play's (world.gd bring_home)
 var sunfire := Sunfire.new() # and the kneeling company's fire (world.gd rekindle)
 var hearth_view       # hearth_view.gd, that fire. Not on the server.
@@ -228,6 +231,10 @@ func _ready():
 		hearth_view.name = "Hearth"
 		add_child(hearth_view)
 		hearth_view.build(land)
+		upper_view = preload("res://upper_view.gd").new()
+		upper_view.name = "Upper"
+		add_child(upper_view)
+		upper_view.build(self)
 	if not net:
 		making = Hands.new(motion)
 		making.threat = func(_who): return threatened()
@@ -1523,6 +1530,7 @@ func work(key: String):
 func live(dt: float):
 	bring_home(dt)
 	rekindle(dt)
+	look_up(dt)
 	if not folk or not folk.active:
 		return
 	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
@@ -1545,6 +1553,26 @@ func rekindle(dt: float):
 		refresh()
 		persist()
 	hearth_view.high = sunfire.high
+
+# What answers round the Upper Lakes (upper.gd), playing alone.
+func look_up(dt: float):
+	var here := [[motion.point,motion.velocity.length()]] if fight.player.health>0 and motion.storey==0 else []
+	if upper.busy() or here and here[0][0].distance_to(Upper.island())<Upper.SEEN:
+		upper.step(dt,clock.hour,here)
+	upper_view.told(motion.point,upper.told(motion.point))
+
+# To the fire at the Open Camp: light it, or lay it for whoever is next.
+func tend_fire(what: String):
+	free_hands()
+	if net:
+		net.send(Upper.VERB,"",what)
+		return
+	var word := upper.tend(motion.point,motion.storey,what)
+	if word:
+		fight.log_event(word)
+
+func fire_here() -> String:
+	return upper_view.offer(motion) if upper_view and not threatened() else ""
 
 # The lost lights (strays.gd), playing alone. Drawn like anybody's (wisp_view.gd).
 func bring_home(dt: float):
@@ -2047,6 +2075,7 @@ func present(travel: Vector2, dt: float):
 	if pool_view:
 		pool_view.advance(motion.point,dt)
 		hearth_view.advance(motion.point,dt)
+		upper_view.advance(dt)
 		lagoon_view.visible = drift==null or not drift.out()     # nothing of it in the mist
 		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt,lights_of_their_own)
 	if dt>0:
@@ -2696,6 +2725,8 @@ func interact():
 		elif stage.offered():
 			stop()
 			work("begin")
+		elif fire_here():
+			tend_fire(fire_here())
 		elif safe() and fight.player.health<fight.player.vitality:
 			stop()
 			net.send("rest")
@@ -2723,6 +2754,8 @@ func interact():
 	elif stage.offered():
 		stop()
 		work("begin")
+	elif fire_here():
+		tend_fire(fire_here())
 	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
@@ -2791,6 +2824,8 @@ func update_actions(dt: float):
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
 		prompt = "E    "+stage.words
+	elif fire_here():
+		prompt = "E    "+Upper.DATA.camp[fire_here()]
 	elif down_here():
 		prompt = down_here()
 	elif bundles.any(loose):

@@ -7,7 +7,7 @@ extends "res://world/prop.gd"
 ## runs along the blue arrow (north-south before you turn it), width along
 ## the red arrow. Keep all of it inside one tile.
 
-@export_enum("bridge","pier","log","stones") var style := "bridge":
+@export_enum("bridge","pier","log","stones","jam","dam") var style := "bridge":
 	set(value):
 		style = value
 		rebuild()
@@ -51,6 +51,7 @@ extends "res://world/prop.gd"
 const Block = preload("res://world/pieces/block.gd")
 const Jetty = preload("res://world/pieces/jetty.gd")
 const Trestle = preload("res://world/pieces/trestle.gd")
+const Jam = preload("res://world/pieces/jam.gd")
 
 func _init():
 	walk_through = true
@@ -72,7 +73,7 @@ func deck() -> Vector2:
 func deck_top() -> float:
 	match style:
 		"bridge": return Jetty.TOP
-		"pier": return .3
+		"pier","jam","dam": return .3
 		"log": return .48
 		_: return .26
 
@@ -108,6 +109,8 @@ func build():
 		node.mesh = pier_mesh()
 	elif style=="bridge":
 		node.mesh = bridge_mesh()
+	elif style in ["jam","dam"]:
+		node.mesh = jam_mesh()
 	else:
 		node.mesh = mesh_for(style,width,length)
 		node.material_override = Block.material()
@@ -125,6 +128,13 @@ func pier_mesh() -> ArrayMesh:
 	var shared := Block.cache()
 	if not shared.has(key):
 		shared[key] = Jetty.build(width,length,above,gangway,posts,ropes,ladder)
+	return shared[key]
+
+func jam_mesh() -> ArrayMesh:
+	var key := "%s %.2f|%.2f" % [style,width,length]
+	var shared := Block.cache()
+	if not shared.has(key):
+		shared[key] = Jam.jam(width,length) if style=="jam" else Jam.dam(width,length)
 	return shared[key]
 
 static func mesh_for(kind: String,w: float,l: float) -> ArrayMesh:

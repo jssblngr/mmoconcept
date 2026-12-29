@@ -674,7 +674,7 @@ static func main_part(world,g,board: Board,beyond: Array) -> PackedByteArray:
 				b.append(giver.number>>8&255)
 				b[count_at] += 1
 	var extras := []
-	if board.shines or world.pool.eggs>0 or world.adrift or world.strays.out or world.sunfire.high>0 or world.drops and (beyond or board.piles.at(g.eye())):
+	if board.shines or world.pool.eggs>0 or world.adrift or world.strays.out or world.sunfire.high>0 or world.upper.told(g.eye())>0 or world.drops and (beyond or board.piles.at(g.eye())):
 		extras = world.extras(g,board.piles)
 	b.append_array(tail(world,board,extras) if extras else board.plain)
 	return b

@@ -498,6 +498,19 @@
 				"Does anybody come back?": "One did. He lay down the whole way. He was very tired. The others must be happy there. I would like one of them to say so.",
 				"Where’s your horse?": "I had one. It kept looking at them. They did not like it."
 			}
+		},
+		"drury": {
+			"title": "Drury  ·  Of the last drive",
+			"size": [1.02, 1.03, 1.02],
+			"look": {"body": "human_m", "face": 4, "tone": 5, "beard": 5, "mends": true, "cloth": {"outer": "7a3f2c", "under": "6b6a52", "third": "3a332a"}, "hat": ["felt", "5a4a35", "2f3a2c"]},
+			"hello": "You’ve not moved anything, have you? Good. Don’t. It might be that one.",
+			"topics": {
+				"What are you looking for?": "The key log. There’s always one. Every jam that ever was is sitting on one log, and it knows it. Get that out and the whole lot goes.",
+				"What if you find it?": "Then she goes, and I’ve no trade, and you’ve no bridge. So I’m being thorough.",
+				"How long have you been looking?": "I started at that end. There was no grass on it then.",
+				"Where’s the rest of the crew?": "Gone home. They said shout when it moves. There’s a camp of theirs on the dark side, down the shore. They left their boots, so they can’t have gone far.",
+				"Is it safe to walk on?": "It’s the safest bridge there is. The others were only built."
+			}
 		}
 	}
 }

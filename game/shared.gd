@@ -772,7 +772,10 @@ func snapshot(frame: Array):
 		coast.drift.receive(wisps.get("lights",[]).map(func(l): return [l[0],row[0]+l[1]]),frame[0])
 	# Whoever is a small light isn't told how that is.
 	if coast.hearth_view and not wisps.has("own"):
-		coast.hearth_view.high = wisps.get("hearth",0.0)
+		var burns: float = wisps.get("hearth",0.0)
+		var upper: bool = coast.Upper.about(f.motion.point)
+		coast.hearth_view.high = 0.0 if upper else burns
+		coast.upper_view.told(f.motion.point,burns if upper else 0.0)
 
 # In a crowd only the nearest are shown as well as can be, and whoever is selected
 # (companion.gd lively).

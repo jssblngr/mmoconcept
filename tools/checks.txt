@@ -58,6 +58,7 @@ together shun 78
 together snow 33
 together strays 35
 together sunfire 45
+together upper 40
 together tibb 24
 together torches 30
 together wisp 29

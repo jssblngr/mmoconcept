@@ -501,7 +501,8 @@ func land(line: Line):
 	if fish.kind=="old":
 		hand.say("%s. %s" % [fish.spec.title,weight(fish)])
 		hand.say(fish.spec.lands)
-		hand.tell("landed",{"who":hand.who,"fish":fish.spec.title})
+		if not fish.spec.get("quiet",false):      # Tarn only speaks of his own
+			hand.tell("landed",{"who":hand.who,"fish":fish.spec.title})
 	else:
 		hand.say("%s. %s" % [named(fish).left(1).to_upper()+named(fish).substr(1),weight(fish)])
 	teach(hand,fish.spec)

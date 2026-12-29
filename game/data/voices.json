@@ -1118,6 +1118,13 @@
 			"hurt": [
 				"Off the square, please. You’ll put the others off."
 			]
+		},
+		"drury": {
+			"any": ["Not that one either.", "You’re standing on a maybe. Don’t mind it.", "I had a good feeling about one yesterday. I’ve marked it. I shan’t touch it.", "If it goes, run for whichever side you’ve got your dinner on."],
+			"dawn": ["Up early. So are they. A log doesn’t sleep. It only lies there."],
+			"dusk": ["That’s me done. It’ll still be stuck in the morning. I’ve every confidence."],
+			"night": ["Listen. They creak at night, all along. It’s the one that doesn’t that you want."],
+			"hurt": ["Sit on that one. That one’s been tested."]
 		}
 	},
 	"topics": {
@@ -1390,6 +1397,11 @@
 			"What comes at the walls?": [
 				"Same lot. Last night it leaned twice."
 			]
+		},
+		"drury": {
+			"What are you looking for?": ["Same as yesterday. It’d be a poor sort of key log that came when you called."],
+			"What if you find it?": ["I’d put it back. Don’t tell the crew.", "I did find one, once. I was up all night. It was only a log."],
+			"Where’s the rest of the crew?": ["Home. I expect they’ve kept me some supper."]
 		}
 	},
 	"asides": {
@@ -1609,7 +1621,8 @@
 		"tollshield": ["Left foot’s gone to sleep.", "Hup."],
 		"tollbow": ["Otter.", "Two carts. One’s ours."],
 		"fortshield": ["Go on, then. Lean.", "Hup. Hup. Good."],
-		"fortbow": ["Feet.", "Better. Awful, but better."]
+		"fortbow": ["Feet.", "Better. Awful, but better."],
+		"drury": ["No.", "Could be. … No.", "You’d like me to think so, wouldn’t you?", "Nearly had me there."]
 	},
 	"exchanges": [
 		{"lines": [["quay", "Caught anything?"], ["chum", "I’ve delegated it."]]},

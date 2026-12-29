@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","upper"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -205,6 +205,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"loans": return build_loans(c,source,raw("residents",sources))
 		"strays": return build_strays(c,source,raw("residents",sources))
 		"sunfire": return build_sunfire(c,source)
+		"upper": return build_upper(c,source)
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -1081,6 +1082,38 @@ static func build_sunfire(c: Checker,source: Dictionary) -> Dictionary:
 		out.words[key] = c.text(words,key,"words")
 	return out
 
+# What answers somebody round the Upper Lakes (upper.gd). Spoilers.
+static func build_upper(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","camp","stones","island"],"the file")
+	var camp: Dictionary = c.group(source,"camp","the file")
+	var stones: Dictionary = c.group(source,"stones","the file")
+	var island: Dictionary = c.group(source,"island","the file")
+	c.only(camp,["at","burns","light","lay","lit","laid"],"camp")
+	c.only(stones,["at","stands","hears","said"],"stones")
+	c.only(island,["at","west","near","waits","looks"],"island")
+	var at := func(value,where: String) -> Vector2:
+		if value is Array and value.size()==2 and value.all(func(v): return v is float or v is int):
+			return Vector2(value[0],value[1])
+		c.say('%s should be a place, [east, north].' % where)
+		return Vector2.ZERO
+	var pair := func(value,where: String) -> Array:
+		if value is Array and value.size()==2:
+			return value.map(func(v): return at.call(v,where))
+		c.say("%s should be two places." % where)
+		return [Vector2.ZERO,Vector2.ZERO]
+	var said := func(d: Dictionary,key: String,where: String) -> Array:
+		var list = d.get(key)
+		if list is Array and not list.is_empty() and list.all(func(l): return l is String and l and l.length()<=SPOKEN):
+			return list
+		c.say('%s "%s" should be a list of lines under %d letters.' % [where,key,SPOKEN])
+		return [""]
+	return {
+		"camp":{"at":at.call(camp.get("at"),"camp at"),"burns":c.number(camp,"burns","camp",10,3600),"light":c.text(camp,"light","camp"),"lay":c.text(camp,"lay","camp"),
+			"lit":said.call(camp,"lit","camp"),"laid":said.call(camp,"laid","camp")},
+		"stones":{"at":pair.call(stones.get("at"),"stones at"),"stands":c.number(stones,"stands","stones",1,12),"hears":c.number(stones,"hears","stones",1,16),"said":said.call(stones,"said","stones")},
+		"island":{"at":at.call(island.get("at"),"island at"),"west":pair.call(island.get("west"),"island west"),"near":c.number(island,"near","island",5,80),
+			"waits":c.number(island,"waits","island",0,600),"looks":c.number(island,"looks","island",1,600)}}
+
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.
 const THREE := ["earth","sun","moon"]
 static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
@@ -1157,6 +1190,14 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 # Where things are made, and each activity's numbers (making/hands.gd). An
 # activity checks its own tuning: static func problems(tuning) -> Array of
 # lines, in its script.
+# The kind's tuning with the place's own over it. What a place says of single fish, or
+# whatever else is under "kinds", goes over those alone (0.100, the lakes).
+static func tuned(kind: Dictionary,place: Dictionary) -> Dictionary:
+	var out: Dictionary = kind.tuning.merged(place.tuning,true)
+	if place.tuning.get("kinds") is Dictionary:
+		out.kinds = kind.tuning.kinds.merged(place.tuning.kinds,true)
+	return out
+
 static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	c.only(source,["about","kinds"],"the file")
 	var kinds: Dictionary = c.group(source,"kinds","the file")
@@ -1192,7 +1233,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 			if ResourceLoader.exists(script+".gd"):
 				var rules = load(script+".gd")
 				if rules.has_method("problems"):
-					for line in rules.problems(made.tuning.merged(place.tuning,true)):
+					for line in rules.problems(tuned(made,place)):
 						c.say('%s: %s' % [spot,line])
 		out.kinds[kind] = made
 	return out
