@@ -1,7 +1,8 @@
 # A friend who walks along in their sleep, in shared play (server/lucid.gd): a real server
 # and two real clients (tools/lucid.sh). They meet, Thorn signs out, Mara takes them along
-# to a hound, and Thorn comes back and has dreamt of it. Mara's client also asks for all
-# it has no right to. Each goes only by what their own client is told.
+# to a hound, and Thorn comes back and has dreamt of it. Mara is far away by then, and the
+# lucid stays with her until the two meet. Mara's client also asks for all it has no
+# right to. Each goes only by what their own client is told.
 extends SceneTree
 
 const Training = preload("res://training.gd")
@@ -11,6 +12,7 @@ var coast
 var net
 var root_path := ""
 var again := false
+var apart := false        # from here on nobody may see both Thorn and their lucid
 
 func _initialize():
 	root_path = OS.get_environment("XDG_DATA_HOME")
@@ -40,6 +42,9 @@ func until(test: Callable,label: String,most:=1800,heading:=Callable()):
 		if seen("failed"):
 			quit(1)
 			await process_frame
+			return
+		if apart and net.others.has("Thorn") and net.others.keys().any(func(n): return n.begins_with("Thorn~")):
+			check(false,"both of them in one place")
 			return
 		if test.call():
 			print("Pass ",label," (%.0f s)" % (i/60.0))
@@ -139,8 +144,22 @@ func mara():
 		var foes: Array = coast.fight.roster.list.filter(func(s): return s.health>0)
 		return coast.motion.point.direction_to(foes[0].point) if foes and coast.motion.point.distance_to(foes[0].point)>.3 else Vector2.ZERO)
 	coast.following = false
-	await until(func(): return seen("Thorn again"),"Thorn signs in again",3600)
-	await until(func(): return not net.dreams_of("Thorn") and net.others.has("Thorn"),"the lucid is gone, and there they are",600)
+	await until(func(): return seen("far"),"Mara is far away",600)
+	apart = true
+	await until(func(): return said(Lucid.line("stirs","Thorn")),"Thorn signs in again, and she is told",3600)
+	var row = coast.orders
+	await until(func(): return row.followers and row.followers[0][6]>0 and "Thorn" in net.shares.names,"and how long there is",300)
+	check(net.dreams_of("Thorn") and not net.others.has("Thorn"),"the lucid is still with her")
+	coast.net.set_process(true)
+	var pale: float = row.pale(row.followers[0])
+	for i in 120:
+		net.play(Vector2.ZERO,1./60)
+		await physics_frame
+	row._process(1./60)
+	check(row.pale(row.followers[0])>pale+.02 and net.others["Thorn~Mara"].veil[0].get_shader_parameter("faint")>pale,"and grows pale: %.2f" % row.pale(row.followers[0]))
+	mark("stirred")
+	await until(func(): return not net.dreams_of("Thorn") and net.others.has("Thorn"),"they meet: the lucid is gone, and there they are",900)
+	await until(func(): return said(Lucid.line("near","Thorn")) and row.followers.is_empty(),"and she is told",300)
 
 func key(code: int):
 	var event := InputEventKey.new()
@@ -206,8 +225,11 @@ func orders():
 
 func back():
 	coast.following = false
-	await until(func(): return said("You dreamt of a hunt with Mara. The last thing you remember is a holt hound."),"they remember",300)
-	await until(func(): return net.others.has("Mara") and not net.others.has("Thorn~Mara"),"and see Mara alone",300)
+	apart = true
+	await until(func(): return said(Lucid.line("dreamt","",{"with":"Mara"})) and said(Lucid.line("learned")),"they remember a face, and know a little more",300)
+	check(not net.others.has("Mara") and net.others.is_empty(),"and nobody is there")
+	await until(func(): return net.others.has("Mara"),"then Mara is",1800)
+	check(not net.others.has("Thorn~Mara"),"alone")
 
 func serve():
 	var w = net.world
@@ -240,14 +262,23 @@ func serve():
 	var gain: int = w.lucids.asleep.Thorn.gain
 	check(gain>0,"Thorn has learned something in their sleep: %d" % gain)
 	check(FileAccess.get_file_as_string(path)==was,"and their save is as they left it")
+	var there: Vector2 = m.fight.motion.point
+	put(m,further(w,there))
+	await until(func(): return w.people["Thorn~Mara"].fight.motion.point.distance_to(m.fight.motion.point)<4,"Mara is elsewhere, and Thorn comes after her",900)
+	mark("far")
 	await until(func(): return seen("Thorn again"),"Thorn is back",7200)
-	check(not w.people.has("Thorn~Mara"),"one of them")
+	check(w.people.has("Thorn~Mara") and w.people["Thorn~Mara"].dream.up==["Thorn"],"two of them")
+	var between: float = w.people["Thorn~Mara"].fight.motion.point.distance_to(w.people.Thorn.fight.motion.point)
+	check(between>=Lucid.DATA.both,"%.0f m from each other" % between)
 	var due := int(JSON.parse_string(was).practice)+gain
 	check(w.people.Thorn.book.practice==due,"with what they dreamt: %d" % due)
 	await until(func():
 		var now = JSON.parse_string(FileAccess.get_file_as_string(path))
 		return now and int(now.practice)==due,"which is saved",600)
 	check(FileAccess.file_exists(w.storage.path_join("../lucid.json")),"and so is who knows whom")
+	await until(func(): return seen("stirred"),"Mara has seen how it is",900)
+	put(m,w.people.Thorn.fight.motion.point+Vector2(3,0))
+	await until(func(): return not w.people.has("Thorn~Mara"),"side by side there is one of them",10)
 	await until(func(): return seen("Mara done") and seen("Thorn back"),"both have seen it",3600)
 
 # Somewhere with room to walk to and fro.
@@ -257,6 +288,16 @@ func open_ground(w) -> Vector2:
 			w.habitat.motion.ensure_at(d.at)
 			return w.habitat.motion.resume(d.at)
 	return Vector2.ZERO
+
+# And as far away as they have to be from each other.
+func further(w,from: Vector2) -> Vector2:
+	var m = w.habitat.motion
+	for i in 32:
+		var to: Vector2 = from+Vector2.from_angle(i*TAU/32)*(Lucid.DATA.both+80)
+		m.ensure_at(to)
+		if range(8).all(func(k): return m.clear_spot(to+Vector2.from_angle(k*TAU/8)*2)):
+			return to
+	return from
 
 func be(g,role: String):
 	var book = g.book

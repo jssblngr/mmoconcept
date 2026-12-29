@@ -162,7 +162,8 @@ func refresh():
 	share_button.disabled = not present and who not in net.shares.out
 	sense_button.disabled = who not in net.shares.out
 	var walks: bool = net.dreams_of(who)
-	dream_button.visible = walks or who in known and not present
+	# Whoever has woken up is to be found themselves, though their lucid is still there.
+	dream_button.visible = not present and (walks or who in known)
 	dream_button.text = "Let go" if walks else "Bring along"
 	sense_button.visible = not dream_button.visible
 	friend_button.text = "Unfriend" if who in known else "Befriend"

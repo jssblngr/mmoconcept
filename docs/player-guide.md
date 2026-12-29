@@ -171,7 +171,9 @@ A friend who is signed out can walk with you in their sleep. Press O, choose the
 
 You can bring one at a time. You have to have travelled together for a while first, and none of your own travelers can come. A lucid is as strong as you are, however far your friend has come, because you can't dream anybody stronger than yourself. So bring whom you like.
 
-Your friend learns a little from it, out of what you learn, as if you shared with them. They hear about it when they sign in, and that is also when their lucid leaves you. Nothing they own comes along, and nothing can happen to it.
+Your friend learns a little from it, out of what you learn, as if you shared with them. When they sign in, all they remember is your face, and that they know a little more than before. Nothing they own comes along, and nothing can happen to it.
+
+Once your friend has signed in, their lucid grows paler and leaves you after a few minutes. You are told when it begins and shortly before the end, and they see a fight through if it doesn't take too long. If your friend signs out again before that, the lucid stays. The two are never in one place: if your friend comes near, or signs in near you, the lucid is gone at once.
 
 ### Telling them what to do
 

@@ -26,8 +26,8 @@ status=0
 godot --headless -s tests/lucid_peers.gd -- "port=$client_port" client name=Mara >"$XDG_DATA_HOME/mara.log" 2>&1 &
 first=$!
 godot --headless -s tests/lucid_peers.gd -- "port=$client_port" client name=Thorn >"$XDG_DATA_HOME/thorn.log" 2>&1 || status=1
-# They come back once the hound has fallen, while Mara is still there.
-while kill -0 "$first" 2>/dev/null && [ ! -e "$XDG_DATA_HOME/dead" ] && [ ! -e "$XDG_DATA_HOME/failed" ]; do sleep 1; done
+# They come back once the hound has fallen, and Mara is far from where they signed out.
+while kill -0 "$first" 2>/dev/null && [ ! -e "$XDG_DATA_HOME/far" ] && [ ! -e "$XDG_DATA_HOME/failed" ]; do sleep 1; done
 godot --headless -s tests/lucid_peers.gd -- "port=$client_port" client name=Thorn again >"$XDG_DATA_HOME/again.log" 2>&1 || status=1
 wait "$first" || status=1
 touch "$XDG_DATA_HOME/stop"

@@ -73,6 +73,10 @@ func hand_in_hand() -> Array:
 			return one
 	return []
 
+# How pale one of them has become, 0 to 1: their friend is awake, and they will go.
+func pale(one: Array) -> float:
+	return clampf(1-(one[6]-since())/maxf(1,one[7]),0,1) if one[6]>=0 else 0.0
+
 func leading() -> bool:
 	return not hand_in_hand().is_empty()
 
@@ -120,6 +124,9 @@ func view(own: Vector3) -> Vector3:
 	return own if lean<=0 else own.lerp(there,smoothstep(0,1,lean))
 
 func _process(dt):
+	for one in followers:
+		if coast.net.others.has(one[0]):
+			coast.net.others[one[0]].fade(pale(one))
 	var one := hand_in_hand()
 	if one and coast.net.others.has(one[0]):
 		there = coast.net.others[one[0]].get_global_transform_interpolated().origin

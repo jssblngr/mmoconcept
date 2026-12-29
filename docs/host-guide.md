@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.103.0. The server uses protocol 94 and should report tile check `79607d6d04d4`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.104.0. The server uses protocol 95 and should report tile check `79607d6d04d4`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -328,6 +328,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.104.0 build uses protocol 95, so the server and every player must update together. A friend's lucid stays a few minutes after the friend has signed in. Travelers, land and world-data are as in 0.103, and nothing needs setting up.
 
 The 0.103.0 build uses protocol 94, so the server and every player must update together. What changed is for solo play. Travelers and land are as in 0.102, and nothing needs setting up.
 

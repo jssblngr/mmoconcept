@@ -1359,6 +1359,37 @@ func dreamt():
 	for i in 2:
 		veil.append(ShaderMaterial.new())
 		veil[i].shader = preload("res://art/lucid.gdshader")
+# The dream they are in comes to its end: 1 is quite pale. Hair is cut out of its
+# picture, where nothing can be laid over it, so its own colour goes.
+const ASH := Color("cfdcf2")
+var faded := 0.0
+func fade(faint: float):
+	if absf(faint-faded)<.004 and (faint>0 or faded==0):
+		return
+	faded = faint
+	for look in veil:
+		look.set_shader_parameter("faint",faint)
+	for part in ["Hair","Beard"]:
+		var piece: MeshInstance3D = skeleton.get_node_or_null(part)
+		var paint = piece.get_surface_override_material(0) if piece else null
+		if paint is ShaderMaterial and paint.get_shader_parameter("tint")!=null:
+			if not piece.has_meta("own_tint"):
+				piece.set_meta("own_tint",paint.get_shader_parameter("tint"))
+			var own = piece.get_meta("own_tint")
+			var ash = preload("res://tone.gd").ink(ASH)
+			paint.set_shader_parameter("tint",own.lerp(ash,faint*.9) if typeof(own)==typeof(ash) else own)
+	# The hair that three of the faces come with shares its paint with everybody's.
+	var locks: MeshInstance3D = skeleton.get_node_or_null("FaceHair")
+	if locks and locks.material_override is ShaderMaterial:
+		if not locks.has_meta("shared") or locks.material_override!=locks.get_meta("mine"):
+			locks.set_meta("shared",locks.material_override)
+			locks.set_meta("mine",locks.material_override.duplicate())
+		var all: ShaderMaterial = locks.get_meta("shared")
+		var mine: ShaderMaterial = locks.get_meta("mine")
+		var own = all.get_shader_parameter("hair" if all.get_shader_parameter("own_hair") else "hair_was")
+		mine.set_shader_parameter("own_hair",true)
+		mine.set_shader_parameter("hair",own.lerp(preload("res://tone.gd").ink(ASH),faint*.9))
+		locks.material_override = mine
 func overlay():
 	var light: Material = rim if halo and halo.visible else null
 	var over := [light,light]          # what they wear, and the face

@@ -1907,3 +1907,27 @@ They are gone from today's files. The Git history still has them.
 - **All clothes** used to leave a traveler in their own clothes for good, and to save it. Now they are seen afterwards as they were before.
 
 **Not decided.** Whether there is ever a GM's list, and everything about it. [The proposal](dev-panel.md#the-part-that-needs-a-decision-first) stands as it was.
+
+## 29 December · Waking up
+
+*Version 0.104.0.*
+
+**Creator direction.** "Your friend gets a message that they feel as though they've suddenly woken up from a deep dream but can't remember it." And one about the experience. "The player using the lucid gets a message that they're losing connection with the dream and it will depart soon (5min), unless the lucid is within a close distance (a couple screens) of the corresponding player. Both can never exist in the same place at the same time."
+
+**Proposed on top of it, and accepted by the creator.**
+- **They forget everything but whose face it was.** Then they have a reason to go and find that one, and nobody is dreamt of without hearing by whom.
+- **A couple of screens is 100 metres.** Others are shown up to 50 metres off, so somebody halfway between the two can't see both.
+- **Learning ends when they wake up.** Nobody learns in two places at once.
+- **Not in the middle of a fight.** When the time is up they stay until it is over, a minute at most.
+- **If the friend leaves again within the five minutes, the dream holds.** That is kind to whoever has a bad connection.
+- **Two lucids of one friend don't meet either.** Whoever was called later goes. Until now two people could each bring the same friend and stand side by side.
+- **They grow paler,** so that there is no clock to watch.
+
+**Chosen for the prototype, not yet by the creator.**
+- **A minute on a development server** instead of five, so that it can be tried.
+- **Another traveler of the friend's account** counts as the friend, for the time and for the distance.
+- **Only whoever dreams them sees them grow paler.** For everybody to see it, it would have to be sent to everybody.
+- **They also stay up to a minute if you have fallen** when the time is up.
+- **Travelers page:** a friend who is awake can be shared with and sensed again at once. `/unlucid` still sends their lucid away.
+
+**Not decided.** Two people who dream of the same friend can take each other's lucid away by walking up: whoever was called later is gone, without a warning. That follows from the rule. If it is ever used to annoy, the later one could get the few minutes too, as long as nobody sees both.

@@ -12,6 +12,10 @@ extends RefCounted
 # (measured). So nobody gains by having strong friends. What the friend learns comes
 # out of the dreamer's own gains, exactly as with a share (sharing.gd), and is kept
 # here until they sign in. No lucid ever touches anybody's save.
+#
+# When the friend signs in the dream goes on for a while (0.104), so that nobody loses
+# a companion in the middle of something. But they are never both in one place, nor are
+# two lucids of one friend, and by then nothing is learned asleep any more.
 
 const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
@@ -34,6 +38,8 @@ class Dream:
 	var carry := 0.0
 	var lying := 0.0         # seconds in which nobody near could raise them
 	var again := 0           # the tick from which they can be led again
+	var up := []             # who of that account is in the world by now: the friend, as a rule
+	var left := 0.0          # and seconds until the dream is over because of it
 	var mind = Mind.new()
 
 # Weak, because the world owns this object; a strong pair would never free.
@@ -144,6 +150,8 @@ func call_for(g,who: String,owner:="") -> String:
 		return line("awake",who)
 	if not acquainted(g.who,who):
 		return line("new",who)
+	if out.values().any(func(l): return l.dream.who==who and too_near(l,g)):
+		return line("taken",who)
 	if with(g.who).size()>=places(g.book):
 		return line("full",who)
 	if g.threatened():
@@ -272,7 +280,7 @@ func appear(l,g):
 	l.at = spot
 	l.dream.mind.forget()
 
-func part(l,said:=""):
+func part(l,said:="",urgent:=false):
 	out.erase(l.who)
 	stirred[l.dream.of] = true
 	world.untended(l)
@@ -281,7 +289,7 @@ func part(l,said:=""):
 	world.gone(l)
 	world.weather.trails.forget(l.who)
 	if said:
-		world.tell(l.dream.of,world.Sharing.MARK+line(said,l.dream.who))
+		world.tell(l.dream.of,world.Sharing.MARK+line(said,l.dream.who),urgent)
 
 # Whoever dreams lets one go, or everybody.
 func let_go(of: String,who:="") -> String:
@@ -295,25 +303,100 @@ func leave(who: String):
 	for l in with(who):
 		part(l)
 
-# Somebody is about to come into the world: nobody dreams of them any longer.
-func wake(who: String,owner: String):
-	for l in out.values():
-		if l.dream.who==who or owner and l.dream.owner==owner:
-			part(l,"woke")
+# ------------------------------------------------------------ waking up
 
-# And once they are here: what they dreamt of, and what they learned by it.
+func lasts() -> float:
+	return DATA.wakes_dev if world.dev else DATA.wakes
+
+# Somebody has come into the world: whoever dreams of them, or of another of their
+# account, won't for much longer. Not from anew if they had only lost their connection.
+func wake(g):
+	for l in out.values():
+		var d: Dream = l.dream
+		if g.who in d.up or d.who!=g.who and (not g.book.owner or d.owner!=g.book.owner):
+			continue
+		var already := not d.up.is_empty()
+		d.up.append(g.who)
+		if not apart_from(l,g) and not already:
+			d.left = lasts()
+			d.carry = 0.0
+			stirred[d.of] = true
+			world.tell(d.of,world.Sharing.MARK+line("stirs",d.who),true)
+
+# And has left it again (world.gd gone): the dream holds, and goes by them as they are now.
+func settle(g):
+	var real
+	for l in out.values():
+		var d: Dream = l.dream
+		if g.who not in d.up:
+			continue
+		if d.who==g.who:
+			if real==null:
+				# Their save may still be on its way to the disk, and from the same record.
+				real = Wardrobe.new()
+				real.restore_record(g.book.as_they_stand().duplicate(true))
+				real.file = ""
+			d.real = real
+		d.up.erase(g.who)
+		if d.up.is_empty():
+			stirred[d.of] = true
+			world.tell(d.of,world.Sharing.MARK+line("settles",d.who))
+
+func too_near(a,b) -> bool:
+	return a.fight.motion.point.distance_to(b.fight.motion.point)<DATA.both
+
+# Too near to whoever has woken up: the lucid goes. Returns whether it has.
+func apart_from(l,g) -> bool:
+	if not too_near(l,g):
+		return false
+	part(l,"near" if g.who==l.dream.who else "woke",true)
+	return true
+
+# Once a tick, after everybody has moved and before anybody is told: nobody is ever in
+# one place with their own lucid, nor with a second of the same friend. That one goes
+# who was called later. DATA.both is more than twice as far as anybody is shown
+# (World.INTEREST), so nobody between them sees the two either.
+func keep_apart():
+	var first := {}
+	for l in out.values():
+		var d: Dream = l.dream
+		if d.up.any(func(who): return world.people.has(who) and apart_from(l,world.people[who])):
+			continue
+		var others: Array = first.get_or_add(d.who,[])
+		if others.any(func(one): return too_near(one,l)):
+			part(l,"twice",true)
+		else:
+			others.append(l)
+
+# The friend is up. When the time is over they go, but not in the middle of a fight or
+# from beside somebody who has fallen, unless that takes very long. Returns whether they
+# have gone.
+func fades(l,g) -> bool:
+	var d: Dream = l.dream
+	var before := d.left
+	d.left -= DT
+	var last: float = lasts()*DATA.almost
+	if before>last and d.left<=last:
+		world.tell(d.of,world.Sharing.MARK+line("almost",d.who),true)
+	if d.left>0 or d.left>-DATA.over and (d.mind.target or g.fight.player.health<=0 or g.threatened() or l.threatened()):
+		return false
+	part(l,"woke",true)
+	return true
+
+# What the friend knows of it, once they are here: whose face it was, and that they have
+# learned something, if they have.
 func remember(g):
 	var note: Dictionary = asleep.get(g.who,{})
 	if not note.get("with",""):
 		return
-	var beast: String = ("an " if note.beast.left(1) in "aeiou" else "a ")+note.beast if note.beast else ""
-	world.tell(g.who,world.Sharing.MARK+line("hunted" if beast else "dreamt",g.who,{"with":note["with"],"beast":beast}))
+	world.tell(g.who,world.Sharing.MARK+line("dreamt",g.who,{"with":note["with"]}))
 	if note.gain>0:
 		g.book.absorb(note.gain)
 		g.changed = true
 		g.dirty = true
 		world.checkpoint(g)
-	note.merge({"gain":0,"with":"","beast":""},true)
+		world.tell(g.who,world.Sharing.MARK+line("learned",g.who))
+	note.merge({"gain":0,"with":""},true)
 	changed = true
 
 # ------------------------------------------------------------ a tick
@@ -324,6 +407,8 @@ func advance():
 		var g = world.people.get(d.of)
 		if g==null or not g.peer:
 			part(l)
+			continue
+		if d.up and fades(l,g):
 			continue
 		var p = l.fight.player
 		if p.health<=0:
@@ -388,12 +473,13 @@ func look_up(g):
 
 # What their client shows (protocol.gd S_ORDERS).
 func told(who: String) -> Array:
-	return with(who).map(func(l): return [l.who,l.dream.who,l.dream.mind.order,snappedf(l.dream.mind.led,.1),snappedf(maxf(0,(l.dream.again-world.tick)/60.0),.1),ORDERS])
+	return with(who).map(func(l): return [l.who,l.dream.who,l.dream.mind.order,snappedf(l.dream.mind.led,.1),snappedf(maxf(0,(l.dream.again-world.tick)/60.0),.1),ORDERS,
+		snappedf(maxf(0,l.dream.left),.1) if l.dream.up else -1.0,lasts()])
 
 # ------------------------------------------------------------ what they learn
 
 func dreamt(who: String) -> Dictionary:
-	return asleep.get_or_add(who,{"gain":0,"day":0,"today":0,"with":"","beast":""})
+	return asleep.get_or_add(who,{"gain":0,"day":0,"today":0,"with":""})
 
 # Their part of a gain, exactly as with a share, up to a measure for the day. What
 # doesn't reach them stays with whoever dreams them. Returns what that one keeps.
@@ -402,9 +488,10 @@ func share(earner: String,kind: Dictionary,gain: int,kept: int) -> int:
 		return kept
 	for l in with(earner):
 		var d: Dream = l.dream
+		if d.up:
+			continue             # they are awake, and learn by what they do themselves
 		var note := dreamt(d.who)
 		note["with"] = earner
-		note.beast = kind.name
 		changed = true
 		if note.day!=today():
 			note.day = today()
@@ -447,8 +534,8 @@ func restore(saved):
 	var notes = saved.get("asleep")
 	for who in notes if notes is Dictionary else {}:
 		var one = notes[who]
-		if one is Dictionary and ["gain","day","today"].all(func(k): return number(one.get(k))) and one.get("with") is String and one.get("beast") is String:
-			asleep[who] = {"gain":int(one.gain),"day":int(one.day),"today":int(one.today),"with":one["with"],"beast":one.beast}
+		if one is Dictionary and ["gain","day","today"].all(func(k): return number(one.get(k))) and one.get("with") is String:
+			asleep[who] = {"gain":int(one.gain),"day":int(one.day),"today":int(one.today),"with":one["with"]}
 
 static func number(n) -> bool:
 	return (n is float or n is int) and is_finite(n) and n>=0 and n<1e9

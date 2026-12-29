@@ -3546,6 +3546,25 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.104 · Waking up
+
+Version 0.104.0, protocol 95, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--waking-up) · [How it works](technical-architecture.md#0104--waking-up)
+
+**Mac route, ten minutes, `Kettlewick.command`.** There a lucid stays one minute instead of five. Bring Thorn along as in [0.101](#0101--fast-asleep), steps 1 to 3. Then in Mara's window:
+1. **Hunt something together,** so that Thorn has learned something.
+2. **Run for about half a minute** in one direction, away from where Thorn signed out.
+3. **Type 2 in the Terminal window** and press Return. Thorn's window opens. What do they read? Is it plain that they learned something?
+4. **Back to Mara's window.** She is told that Thorn is stirring. Watch the lucid for the minute. Do you see it grow pale? Is it plain that it will go?
+5. **Once more, but have Thorn run to Mara** before the minute is over. The lucid is gone before the two can see each other.
+6. **Once more, and close Thorn's window** within the minute. The lucid stays, with its colours back.
+- *To judge:* are five minutes right? Is it a pity that the lucid goes when the friend is still 100 metres off?
+
+- **`tests/lucid.gd`,** `waking` and `company`, four seconds: what either is told and when, to the second; that nothing is learned any more, and Mara keeps it; a lost connection; signing out again, with the save unchanged; a fight and somebody lying there when the time is up; whoever is turned away at the door. Then Thorn runs at Mara and the two are never nearer than 100 metres, is suddenly beside her, signs in beside her, comes as another traveler of the same account, and two people dream of one friend and meet.
+- **`sh tools/lucid.sh`,** a real server and two clients: Thorn signs in again far from Mara, and from then on both clients fail the run if either ever has Thorn and the lucid in the world together. They don't, also when the server puts the two side by side.
+- **Linux, Godot 4.7.2: 0 failures** in route, combat, traveler, replay, hunt, lucid, accounts, sharing, select, content, chunking, picture, leaks, draw, company, archery, bar, system, chat, dev_panel, landmarks, guise, worn, `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `upper.sh`.
+- **Pictures** by day and by night, fast asleep, half way and all but gone (`tests/lucid_views.gd`, with `waking`). They showed that hair kept its colour on a figure that was nearly white.
+- **Not tried on a Mac,** and nobody has been woken up by hand.
+
 ## 0.103 · One key for all of it
 
 Version 0.103.0, protocol 94, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel)

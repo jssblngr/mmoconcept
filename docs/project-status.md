@@ -1,6 +1,19 @@
-# Thrice Owed · POC 0.103.0
+# Thrice Owed · POC 0.104.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.104 · Waking up · 29 December
+
+**Creator direction.** "What happens when your friend logs back in?" They feel "as though they've suddenly woken up from a deep dream but can't remember it", and hear what they earned. Whoever has the lucid is told that "it will depart soon (5min), unless the lucid is within a close distance (a couple screens) of the corresponding player. Both can never exist in the same place at the same time."
+
+**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.104.0`, protocol 95, archive 34, tile check still `79607d6d04d4`, on top of 0.103. Shared play only.
+
+- **Five minutes,** one on a development server, in which the lucid grows paler for whoever dreams them. Until now they were gone the moment the friend signed in, even out of a fight.
+- **A minute more at most** if there is a fight, or somebody lies there, when the time is up.
+- **Never nearer than 100 metres** to their friend, nor to another lucid of the same friend. Nobody is shown others further off than 50, so nobody can see both.
+- **The friend remembers a face,** and is told if they learned anything. That second line was missing until now.
+- **They learn nothing asleep any more** once they are awake.
+- [Choices, and what is still open](decisions.md#29-december--waking-up) · [How it works](technical-architecture.md#0104--waking-up) · [Tests](playtesting.md#0104--waking-up)
 
 ## 0.103 · One key for all of it · 29 December
 

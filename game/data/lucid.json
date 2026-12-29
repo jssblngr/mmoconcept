@@ -1,5 +1,5 @@
 {
-	"about": "A lucid is a friend's traveller who walks with you while the friend is signed out (server/lucid.gd). Online only. most: how many anybody may ever have with them. It is 1 for now, and while it is, no milestone opens a place, though they are remembered already. places: how many without any milestone. milestones: falls is the id of a creature or variant from creatures.json, and people is how many real travellers have to have had a part in it, lucids not counted. Each of them has a place more from then on. together: seconds two travellers must have been near each other before one can come as the other's lucid, and near is how near, in metres. together_dev is the same on a development server. whole: skills that come along as they are, before the rest is brought to your measure. whole_most: the most of the measure they may take, 0.5 being half. a_day: how much a friend may learn in a day from walking with others while asleep, 1 being what their next lesson takes. rest: seconds before one who has fallen can come again. stays: seconds one lies there when nobody near could raise them. waits: how far off, in metres, you may go before one who was told to wait comes after you. lead: seconds you can steer one yourself, lead_rest: seconds until you can again, and reach: how far from you they can go meanwhile, in metres. lines: what is said. {who} is the friend, {with} whoever they walked with and {beast} the last creature, with a or an before it. Never a number in any of them.",
+	"about": "A lucid is a friend's traveller who walks with you while the friend is signed out (server/lucid.gd). Online only. most: how many anybody may ever have with them. It is 1 for now, and while it is, no milestone opens a place, though they are remembered already. places: how many without any milestone. milestones: falls is the id of a creature or variant from creatures.json, and people is how many real travellers have to have had a part in it, lucids not counted. Each of them has a place more from then on. together: seconds two travellers must have been near each other before one can come as the other's lucid, and near is how near, in metres. together_dev is the same on a development server. whole: skills that come along as they are, before the rest is brought to your measure. whole_most: the most of the measure they may take, 0.5 being half. a_day: how much a friend may learn in a day from walking with others while asleep, 1 being what their next lesson takes. rest: seconds before one who has fallen can come again. stays: seconds one lies there when nobody near could raise them. waits: how far off, in metres, you may go before one who was told to wait comes after you. lead: seconds you can steer one yourself, lead_rest: seconds until you can again, and reach: how far from you they can go meanwhile, in metres. wakes: seconds a lucid still stays once the friend has signed in. wakes_dev is the same on a development server. almost: the part of it that is left when you are told again, 0.2 being the last fifth. over: seconds more they stay at most, if there is a fight when the time is up. both: how near a friend may come to their own lucid, and two lucids of one friend to each other, in metres. Below 100, somebody between them could see both. lines: what is said. {who} is the friend and {with} whoever they walked with. Never a number in any of them.",
 	"most": 1,
 	"places": 1,
 	"milestones": [
@@ -18,6 +18,11 @@
 	"lead": 20,
 	"lead_rest": 30,
 	"reach": 18,
+	"wakes": 300,
+	"wakes_dev": 60,
+	"almost": 0.2,
+	"over": 60,
+	"both": 100,
 	"lines": {
 		"comes": "{who} walks beside you, fast asleep.",
 		"goes": "{who} turns over, and is gone.",
@@ -41,7 +46,13 @@
 		"sleepy": "{who} sleeps on. Try again in a moment.",
 		"hands": "Not while your hands are busy.",
 		"apart": "{who} is too far away from you.",
-		"dreamt": "You dreamt of walking with {with}.",
-		"hunted": "You dreamt of a hunt with {with}. The last thing you remember is {beast}."
+		"taken": "Somebody near you dreams of {who} already.",
+		"stirs": "{who} is stirring. The dream won’t hold much longer.",
+		"almost": "{who} is almost awake.",
+		"near": "{who} is near. The dream lets go.",
+		"twice": "Somebody here has dreamt of {who} for longer. Your dream lets go.",
+		"settles": "{who} has fallen asleep again. The dream holds.",
+		"dreamt": "You wake with a start from a deep dream. It’s already gone, all but {with}’s face.",
+		"learned": "You know a little more than when you fell asleep."
 	}
 }

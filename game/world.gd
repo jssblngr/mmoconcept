@@ -486,7 +486,6 @@ func join(who: String,peer: int,owner:="") -> String:
 		return "Already traveling. Choose another name or retry shortly."
 	if g and owner and g.book.owner!=owner:
 		return "That traveler belongs to another account."
-	lucids.wake(who,owner)
 	if not g:
 		g = guest()
 		var f = g.fight
@@ -519,6 +518,7 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.last_health = g.fight.player.health
 	g.halt()
 	wake_around(g.fight.motion.point)
+	lucids.wake(g)
 	lucids.remember(g)
 	return ""
 
@@ -623,6 +623,8 @@ var vanished := {}           # their number -> in which round
 func gone(g: Guest):
 	people.erase(g.who)
 	vanished[g.number] = tick/Picture.ROUND
+	if lucids.out and not g.dream:
+		lucids.settle(g)
 
 # aim: [aiming, pull, times let go] (protocol.gd steer_bytes), or nothing.
 func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[],leads:=false):
@@ -1530,6 +1532,8 @@ func step():
 		sharing.advance(1.0)
 	elif sharing.pending:
 		sharing.advance(0.0)
+	if lucids.out:
+		lucids.keep_apart()
 	# Four times a second each, but not all on the same tick: writing a
 	# hundred files at once held up everybody's next step.
 	var turn := tick%15

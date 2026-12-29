@@ -2,7 +2,9 @@
 # day and by night, and of the Travelers page. Server replies are injected.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1280x720x24" \
 #     godot --fixed-fps 60 --resolution 1280x720 -s tests/lucid_views.gd -- client
-# With "near" only the first, with "orders" only the row above the bar (orders.gd).
+# With "near" only the first, with "orders" only the row above the bar (orders.gd), with
+# "waking" how they grow pale once their friend has signed in, and with "locks" as well one
+# whose hair belongs to the face, all but gone.
 # Images go to user://views/.
 extends SceneTree
 
@@ -39,7 +41,7 @@ func show_world():
 func orders():
 	var row = scene.orders
 	var tell := func(order: String,led: float,rest: float):
-		net.on_packet(1,net.Protocol.message(net.Protocol.S_ORDERS,[["Thorn~Mara","Thorn",order,led,rest,world.lucids.ORDERS]]))
+		net.on_packet(1,net.Protocol.message(net.Protocol.S_ORDERS,[["Thorn~Mara","Thorn",order,led,rest,world.lucids.ORDERS,-1.0,300.0]]))
 	scene.zoom = 14
 	tell.call("free",0.0,0.0)
 	await show_world()
@@ -63,6 +65,22 @@ func orders():
 	scene.system.open("keys")
 	await shot("keys")
 	scene.system.hide()
+
+# Fast asleep, half of the time gone, and all but gone, by day and by night.
+func waking():
+	scene.zoom = 7
+	var locks: bool = "locks" in OS.get_cmdline_user_args()
+	if locks:
+		world.people["Thorn~Mara"].book.guise[0] = 1
+	for hour in ([12.0] if locks else [12.0,0.5]):
+		world.clock.hour = hour
+		scene.clock.hour = hour
+		for left in ([5.0] if locks or hour<1 else [-1.0,150.0,5.0]):
+			net.on_packet(1,net.Protocol.message(net.Protocol.S_ORDERS,[["Thorn~Mara","Thorn","free",0.0,0.0,world.lucids.ORDERS,left,300.0]]))
+			for i in (12 if left<0 or hour<1 else 2):
+				await show_world()
+			scene.orders._process(0)
+			await shot("waking-%s-%d" % ["locks" if locks else "day" if hour>1 else "night",maxi(0,int(left))])
 
 func run():
 	RenderingServer.render_loop_enabled = false
@@ -96,6 +114,10 @@ func run():
 	world.people.Wren.fight.motion.point = at+Vector2(-1.3,0)
 	for g in world.people.values():
 		g.fight.player.facing = Vector2(0,-1)
+	if "waking" in OS.get_cmdline_user_args():
+		await waking()
+		quit()
+		return
 	if "orders" in OS.get_cmdline_user_args():
 		await orders()
 		quit()

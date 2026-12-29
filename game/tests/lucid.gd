@@ -29,7 +29,7 @@ func _initialize():
 	run.call_deferred()
 
 func run():
-	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","waiting","close","leading","astray","milestones","kept"]:
+	for part in ["measure","manners","sleep","nobody","learning","walking","below","mending","fighting","waiting","close","leading","astray","waking","company","milestones","kept"]:
 		var began := Time.get_ticks_msec()
 		w = fresh()
 		call(part)
@@ -94,6 +94,9 @@ func know(a: String,b: String):
 
 func heard(who: String) -> Array:
 	return w.notices.filter(func(n): return n[0]==who).map(func(n): return n[1])
+
+func said(key: String,more:={}) -> String:
+	return w.Sharing.MARK+Lucid.line(key,"Thorn",more)
 
 # Mara awake and Thorn signed out, who know each other.
 func two(mine:=60,theirs:=60,me:="Fighter",them:="Healer") -> Array:
@@ -180,13 +183,14 @@ func manners():
 	hale(mara)
 	# Somebody else can dream of the same friend, at their own measure.
 	var pell = come("Pell","Fighter",Balance.spread("Fighter","even",10),Vector2(3,0))
+	pell.fight.motion.point = pell.fight.motion.resume(field-Vector2(0,Lucid.DATA.both+20))
 	know("Pell","Oak")
 	check(w.lucids.call_for(pell,"Oak","account of Oak")==Lucid.line("comes","Oak"),"two can dream of the same friend")
 	check(Lucid.worth(w.people["Oak~Pell"].book.lessons)<Lucid.worth(w.people["Oak~Mara"].book.lessons),"each at their own measure")
 	away("Pell")
 	check(not w.people.has("Oak~Pell") and w.people.has("Oak~Mara"),"they go with whoever dreams them")
 	check(w.join("Oak",9)=="" and not w.people.has("Oak~Mara"),"and when they wake")
-	check(Lucid.line("woke","Oak") in heard("Mara").map(func(l_): return l_.trim_prefix("✦ ")),"she is told")
+	check(Lucid.line("near","Oak") in heard("Mara").map(func(l_): return l_.trim_prefix("✦ ")),"she is told")
 	w.people.Oak.peer = 0
 	w.people.Oak.expires = w.tick+480
 	check(ask.call("Oak")==Lucid.line("awake","Oak"),"and they don't come while they are still leaving")
@@ -310,7 +314,7 @@ func learning():
 	check(w.join("Thorn",20)=="","Thorn wakes")
 	check(w.people.Thorn.book.practice==was+due,"what they dreamt is theirs: %d and %d" % [was,due])
 	check(int(JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn"))).practice)==was+due,"and saved")
-	check(heard("Thorn").any(func(line): return "Mara" in line and "a holt hound" in line),"they remember: "+str(heard("Thorn")))
+	check(heard("Thorn")==[said("dreamt",{"with":"Mara"}),said("learned")],"they remember a face, and that they learned: "+str(heard("Thorn")))
 	check(heard("Thorn").all(func(line): return RegEx.create_from_string("[0-9]").search(line)==null),"without a number")
 	check(note.gain==0 and note.today>0,"it is given once, and the day goes on")
 	away("Thorn")
@@ -541,7 +545,7 @@ func fighting():
 		bit = bit or s.efforts.has(l.who)
 	check(s.health<=0 and bit,"they fight beside her")
 	check(mara.book.practice>Lucid.worth(mara.book.lessons)-1 and mara.book.reserve>0,"and she learns from it")
-	check(w.lucids.asleep.Thorn.gain>0 and w.lucids.asleep.Thorn.beast==s.definition.name,"and so do they")
+	check(w.lucids.asleep.Thorn.gain>0 and w.lucids.asleep.Thorn["with"]=="Mara","and so do they")
 
 # ------------------------------------------------------------ doing as they are told
 
@@ -850,6 +854,201 @@ func astray():
 
 # ------------------------------------------------------------ more than one
 
+# Their friend signs in while they walk with somebody.
+func waking():
+	var kind: Dictionary = Encounter.FORMS.holt_hound
+	var never: float = Lucid.DATA.both
+	check(never>=2*World.INTEREST,"nobody is shown two who are that far apart")
+	var both := two(60,60)
+	var mara = both[0]
+	var l = both[1]
+	var d = l.dream
+	var there: Vector2 = mara.fight.motion.point
+	var off := func(metres: float):
+		mara.fight.motion.point = mara.fight.motion.resume(there-Vector2(0,metres))
+		w.lucids.appear(l,mara)
+	w.sharing.divert("Mara",kind,100)
+	off.call(never+60)
+	steps(5)
+	# On no account by anybody who may not come in.
+	w.notices.clear()
+	w.people.Mara.book.owner = "account of Mara"
+	check(w.join("Thorn",20,"somebody else")!="" and d.up.is_empty() and heard("Mara").is_empty(),"whoever is turned away at the door wakes nobody")
+	# Far off: they stay a while.
+	check(w.join("Thorn",20,"account of Thorn")=="","Thorn signs in")
+	check(w.people.has("Thorn~Mara") and heard("Mara")==[said("stirs")],"and their lucid is still there: "+str(heard("Mara")))
+	check(heard("Thorn")==[said("dreamt",{"with":"Mara"}),said("learned")],"Thorn knows whose face it was")
+	var row: Array = w.lucids.told("Mara")[0]
+	check(row[6]==Lucid.DATA.wakes_dev and row[7]==row[6] and "Mara" in w.lucids.stirred,"Mara's client is told how long")
+	check(w.lucids.call_for(mara,"Thorn","account of Thorn")==Lucid.line("already","Thorn"),"nobody comes twice")
+	# Nobody learns in two places at once.
+	var note: Dictionary = w.lucids.asleep.Thorn
+	check(w.sharing.divert("Mara",kind,100)==100 and note.gain==0 and note["with"]=="","nothing is learned asleep any more, and Mara keeps it")
+	# A lost connection is no new beginning.
+	steps(600)
+	w.people.Thorn.peer = 0
+	w.people.Thorn.expires = w.tick+480
+	steps(60)
+	w.notices.clear()
+	check(w.join("Thorn",21,"account of Thorn")=="" and absf(d.left-(Lucid.DATA.wakes_dev-11))<.1 and heard("Mara").is_empty(),"back from a lost connection, it goes on as it was: %.1f s left" % d.left)
+	# Signed out again, the dream holds, by what they are now.
+	w.people.Thorn.book.lessons["Endurance"] += 5000
+	var ranks: int = w.people.Thorn.book.lessons["Endurance"]
+	w.leave("Thorn")
+	check(not w.people.has("Thorn") and d.up.is_empty() and heard("Mara")==[said("settles")] and w.lucids.told("Mara")[0][6]<0,"asleep again, and all is as it was")
+	check(d.real.lessons["Endurance"]==ranks and d.real.file=="","by what they know now")
+	w.sharing.divert("Mara",kind,100)
+	var saved = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn")))
+	check(note.gain>0 and int(saved.lessons["Endurance"])==ranks and int(saved.practice)+note.gain==d.real.practice,"they learn again, and their save knows nothing of it")
+	steps(int(Lucid.DATA.wakes_dev*60)+100)
+	check(w.people.has("Thorn~Mara"),"and nobody goes")
+	# The time runs out.
+	w.join("Thorn",22,"account of Thorn")
+	w.notices.clear()
+	var whole := int(Lucid.DATA.wakes_dev*60)
+	steps(int(whole*(1-Lucid.DATA.almost))-30)
+	check(heard("Mara").is_empty(),"not a word meanwhile")
+	steps(60)
+	check(heard("Mara")==[said("almost")],"then that it is nearly over")
+	steps(int(whole*Lucid.DATA.almost)-60)
+	check(w.people.has("Thorn~Mara"),"to the end")
+	steps(40)
+	check(not w.people.has("Thorn~Mara") and heard("Mara")==[said("almost"),said("woke")] and w.people.has("Thorn"),"and they are gone")
+	check(w.lucids.call_for(mara,"Thorn","account of Thorn")==Lucid.line("awake","Thorn"),"nobody dreams of somebody awake")
+	# Not from the middle of a fight, but not for ever either.
+	w.leave("Thorn")
+	w.lucids.call_for(mara,"Thorn","account of Thorn")
+	l = w.people["Thorn~Mara"]
+	w.join("Thorn",23,"account of Thorn")
+	var s = beast("holt_hound",mara.fight.motion.point-field+Vector2(-3,0))
+	var fight := func():
+		s.health = s.definition.health
+		s.alert = true
+		s.point = mara.fight.motion.point+Vector2(-2,0)
+		hale(mara)
+		hale(l)
+	l.dream.left = .2
+	steps(int(Lucid.DATA.over*30),fight)
+	check(w.people.has("Thorn~Mara") and l.dream.left<-1,"they see a fight through")
+	s.health = 0
+	s.alert = false
+	steps(20)
+	check(not w.people.has("Thorn~Mara"),"and go when it is won")
+	w.leave("Thorn")
+	w.lucids.call_for(mara,"Thorn","account of Thorn")
+	l = w.people.get("Thorn~Mara")
+	check(l!=null,"once more")
+	if l==null:
+		return
+	w.join("Thorn",24,"account of Thorn")
+	l.dream.left = .2
+	steps(int(Lucid.DATA.over*60)-30,fight)
+	check(w.people.has("Thorn~Mara"),"a long one for a while")
+	steps(60,fight)
+	check(not w.people.has("Thorn~Mara"),"and no longer")
+	s.health = 0
+	s.alert = false
+	# Somebody who lies there isn't left by whoever is raising them.
+	steps(10)
+	w.leave("Thorn")
+	w.lucids.call_for(mara,"Thorn","account of Thorn")
+	l = w.people["Thorn~Mara"]
+	w.join("Thorn",25,"account of Thorn")
+	l.dream.left = .2
+	steps(60,func(): mara.fight.player.health = 0)
+	check(w.people.has("Thorn~Mara"),"nor is Mara left where she lies")
+	hale(mara)
+	steps(20)
+	check(not w.people.has("Thorn~Mara"),"but once she stands")
+
+# Nobody is in one place with their own lucid, nor two lucids of one friend.
+func company():
+	var never: float = Lucid.DATA.both
+	var both := two(60,60)
+	var mara = both[0]
+	var there: Vector2 = mara.fight.motion.point
+	w.notices.clear()
+	# Where they signed out, and Mara is still about.
+	check(w.join("Thorn",20,"account of Thorn")=="" and not w.people.has("Thorn~Mara") and heard("Mara")==[said("near")],"near Mara they wake up, and the dream lets go at once: "+str(heard("Mara")))
+	check(w.lucids.told("Mara").is_empty() and "Mara" in w.lucids.stirred,"which her client hears")
+	# They meet later on: not for one tick are both to be seen by anybody.
+	var far := Vector2.INF
+	for i in 32:
+		var way := Vector2.from_angle(i*TAU/32)
+		mara.fight.motion.ensure_at(there+way*(never+40))
+		if range(0,int(never)+41).all(func(k): return mara.fight.motion.clear_spot(there+way*k)):
+			far = there+way*(never+40)
+			break
+	check(far.is_finite(),"there is a straight way")
+	var again := func():
+		if w.people.has("Thorn"):
+			w.leave("Thorn")
+		mara.fight.motion.point = there
+		w.lucids.call_for(mara,"Thorn","account of Thorn")
+		mara.fight.motion.point = far
+		w.lucids.appear(w.people["Thorn~Mara"],mara)
+		w.notices.clear()
+	again.call()
+	w.join("Thorn",21,"account of Thorn")
+	check(w.people.has("Thorn~Mara"),"far off they are both there")
+	var closest := INF
+	for i in 1500:
+		if not w.people.has("Thorn~Mara"):
+			break
+		# As fast as anybody runs, whatever stands in the way.
+		var tm = w.people.Thorn.fight.motion
+		tm.point = tm.point.move_toward(mara.fight.motion.point,tm.max_speed*DT)
+		w.step()
+		if w.people.has("Thorn~Mara"):
+			closest = minf(closest,apart(w.people["Thorn~Mara"],w.people.Thorn))
+	check(not w.people.has("Thorn~Mara") and closest>=never and heard("Mara")==[said("stirs"),said("near")],"Thorn comes, and they are gone in time: never nearer than %.1f m" % closest)
+	# Simply there from one tick to the next, as from a font.
+	again.call()
+	w.join("Thorn",22,"account of Thorn")
+	w.people.Thorn.fight.motion.point = mara.fight.motion.point+Vector2(3,0)
+	w.step()
+	check(not w.people.has("Thorn~Mara"),"nor when they are suddenly there")
+	# Another traveller of the same account.
+	again.call()
+	var rue = come("Rue","Fighter",Balance.spread("Fighter","even",60))
+	w.leave("Rue")
+	w.people.erase("Rue")
+	rue.book.owner = "account of Thorn"
+	rue.book.save()
+	w.notices.clear()
+	check(w.join("Rue",23,"account of Thorn")=="" and w.people["Thorn~Mara"].dream.up==["Rue"] and heard("Mara")==[said("stirs")],"nobody plays one and dreams as another for long")
+	check(heard("Rue").is_empty(),"and it isn't Rue who dreamt")
+	w.leave("Rue")
+	check(w.people["Thorn~Mara"].dream.up.is_empty(),"until they have left")
+	w.join("Rue",24,"account of Thorn")
+	w.people.Rue.fight.motion.point = mara.fight.motion.point+Vector2(3,0)
+	w.notices.clear()
+	w.step()
+	check(not w.people.has("Thorn~Mara") and heard("Mara")==[said("woke")],"nor near them")
+	w.leave("Rue")
+	# Two who dream of one friend.
+	again.call()
+	var ash = come("Ash","Fighter",Balance.spread("Fighter","even",60))
+	know("Ash","Thorn")
+	ash.fight.motion.point = mara.fight.motion.point+Vector2(4,0)
+	check(w.lucids.call_for(ash,"Thorn","account of Thorn")==Lucid.line("taken","Thorn") and not w.people.has("Thorn~Ash"),"nobody calls a second one beside the first")
+	ash.fight.motion.point = there
+	check(w.lucids.call_for(ash,"Thorn","account of Thorn")==Lucid.line("comes","Thorn"),"but far away")
+	steps(5)
+	check(w.people.has("Thorn~Ash") and w.people.has("Thorn~Mara"),"and both are there")
+	w.notices.clear()
+	ash.fight.motion.point = mara.fight.motion.point+Vector2(4,0)
+	w.people["Thorn~Ash"].fight.motion.point = ash.fight.motion.point+Vector2(1,0)
+	w.step()
+	check(w.people.has("Thorn~Mara") and not w.people.has("Thorn~Ash") and heard("Ash")==[said("twice")] and heard("Mara").is_empty(),"when they meet, whoever was called later goes")
+	# And one of somebody else is nobody's business.
+	come("Pell","Healer",Balance.spread("Healer","even",60),there-field+Vector2(3,0))
+	know("Ash","Pell")
+	away("Pell")
+	w.lucids.call_for(ash,"Pell","account of Pell")
+	steps(5)
+	check(w.people.has("Pell~Ash") and w.people.has("Thorn~Mara"),"two of two friends walk side by side")
+
 func milestones():
 	var both := two(60,60)
 	var mara = both[0]
@@ -905,10 +1104,12 @@ func kept():
 	check(again.lucids.acquainted("Mara","Thorn") and again.lucids.asleep.Thorn.gain==w.lucids.asleep.Thorn.gain and again.lucids.asleep.Thorn.gain>0,"what they know and dreamt outlasts the server")
 	again.lucids.restore({"met":{"A B":"x","C D":-4,"E F":INF},"asleep":{"Oak":{"gain":-5},"Pell":7,"Ivy":{"gain":3,"day":1,"today":1,"with":4,"beast":""}}})
 	check(not again.lucids.met.has("A B") and not again.lucids.met.has("C D") and not again.lucids.asleep.has("Oak") and not again.lucids.asleep.has("Pell") and not again.lucids.asleep.has("Ivy"),"nothing spoilt is believed")
+	again.lucids.restore({"asleep":{"Una":{"gain":3,"day":1,"today":1,"with":"Mara","beast":"holt hound"}}})
+	check(again.lucids.asleep.Una.gain==3,"what was written before 0.104 is still theirs")
 	again.lucids.restore(null)
 	again.lucids.restore([])
 	again.lucids.date = 105
-	again.lucids.asleep["Rue"] = {"gain":0,"day":100,"today":9,"with":"","beast":""}
+	again.lucids.asleep["Rue"] = {"gain":0,"day":100,"today":9,"with":""}
 	check(not again.lucids.record().asleep.has("Rue"),"what is over is forgotten")
 	again.lucids.forget("Thorn")
 	check(not again.lucids.asleep.has("Thorn") and not again.lucids.acquainted("Mara","Thorn"),"and somebody new with an old name begins with nothing")

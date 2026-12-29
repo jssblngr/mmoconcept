@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.104 · Waking up · 29 December 2026
+
+![A lucid fast asleep, with half of the time gone, and all but gone](art/lucid/waking.jpg)
+
+- **When your friend signs in, their lucid stays with you for a few minutes more,** and grows paler. You are told when it begins and when it is nearly over. They won't leave you in the middle of a fight.
+- **They are never both in one place.** If your friend comes near, the lucid is gone, and you have the real one.
+- **Whoever was dreamt of remembers one thing:** whose face it was. And they are told if they learned anything by it.
+- **Two lucids of one friend** can't stand side by side either. Whoever was called first stays.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.103 · One key for all of it · 29 December 2026
 
 ![The development panel, beside the bar](art/interface/development.jpg)
