@@ -176,7 +176,10 @@ func serve():
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn")))
 	check(saved.get("sun",0.0)==Loan.DATA.owes and not saved.has("loan"),"with all of it owed (%s s)" % saved.get("sun"))
 	await until(func(): return seen("Thorn back"),"and back again",7200)
-	var left: float = w.people.Thorn.book.loan.sun if w.people.has("Thorn") else JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn"))).sun
+	# Seen the moment they are back, nothing may be paid yet.
+	var owed := func() -> float: return w.people.Thorn.book.loan.sun if w.people.has("Thorn") else JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Thorn"))).sun
+	await until(func(): return owed.call()<Loan.DATA.owes,"paying again",1200)
+	var left: float = owed.call()
 	check(left>90 and left<Loan.DATA.owes,"it was paid only while they were here (%.0f s left)" % left)
 	await until(func(): return seen("Mara done"),"both are done",3600)
 
