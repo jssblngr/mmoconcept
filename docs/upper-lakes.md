@@ -1,0 +1,140 @@
+# The Upper Lakes and Sinners Refuge
+
+**Spoilers. For design only.** No page a player reads says more than that the road goes on past the north wood.
+
+**Creator direction, 29 December.** "Lets expand our playable area all the way up to Longreach and Sinners Refuge. [...] This area should include new fauna and challenges, and interesting landmarks, etc. Build a world that you would want to live in and explore." With "some creative freedom".
+
+**What is the creator's:** the lakes, their names and outlines ([settled on 22 December](decisions.md#048--the-open-frontier)), and the name *Sinners Refuge*. **Everything else on this page is a proposal,** built so that it can be walked through and changed.
+
+**Where the name was taken to belong.** The five lakes follow the Fish River chain. There, a village called Sinclair stands where Long Lake runs into Mud Lake. So Sinners Refuge stands where Longreach runs into Mudpool. *A guess. It is one pair of numbers, if it should be somewhere else.*
+
+## The idea
+
+Everyone is born owing. The Requited want to pay it all back at once, and smile, and lie down in the snow. **Sinners Refuge is everybody else.** It is where you go when you owe something you can't pay, or won't, or have left it too long to bring up. A ladder. An apology. A watch you slept through. The Requited gave the place its name, out of pity. The people who live there thought it was funny and put it on a sign.
+
+**So it is the warmest place on the island.** Nobody there asks what you owe. They ask "What did you do?" the way others ask how you are, and they aren't shocked, and there's soup.
+
+**What nobody says.** The ground is warm. Snow doesn't lie there, and the pools behind the houses steam. Under it a seam of coal has been burning since before there was anybody: old sunlight, which the Earth took in long ago, sat on, and never gave back ([lore](lore.md#proposals-1)). The oldest unpaid debt there is, and it's hers. She said she'd wait. It's the only place where she's the one who is overdue.
+
+**And the loggers were telling the truth.** Down in Cedarhearth they tell tall tales about what lives further up. Every one of them turns out to be so. The idea comes from the lumberjacks' own tales of the northern woods, told in camps for as long as there have been camps. The animals, names and rules here are ours.
+
+## The land
+
+*East and north in metres, as everywhere. [upper.py](../tools/penobay/upper.py) has the exact lines.*
+
+- **One road in.** The Long Carry leaves the north wood by a gap in the ridge, the Notch, and runs up the west side of Crosswind and Mudpool. Cedarhearth to Sinners Refuge is about twelve minutes at a run, as far as any two settlements are apart.
+- **One dark way back.** The Dark Shore runs down the other side, under the Blackspruce, past Keg Lake to the old path on the east of Talon Bend. It's longer, it's worse, and it makes a round of the whole thing.
+- **Two ways across:** the bridge at Sinners Refuge, and the Jam, halfway.
+- **Open hills in the west,** the Bald Downs, with nothing on them but grass, wind and whatever goes round and round.
+- **The edge is always rock, threads of trees too thick to walk, or water.** North of it all lies Longreach itself, with land on the far side that nobody has been to.
+
+## The places
+
+One every minute and a half or so along the ways. Coordinates are where the thing itself stands.
+
+| | Where | What it is |
+| --- | --- | --- |
+| 1 | 4690, 7545 | **The Put-Down.** The top of the Notch. The Carry is long, and everybody puts something down here. An anvil. A bath. Half a piano, or whatever this island has for one. A very good door. Nobody takes any of it, since then they'd have to carry it |
+| 2 | 4640, 8330 | **The Argument.** Seven pines on the ledge over Crosswind, each bent flat by a different wind. The lake where the wind can't make up its mind. Somebody has strung cords between them, and they hum, lower before rain |
+| 3 | 4560, 8640 | **The Open Camp.** A log lean-to with a fire laid and nobody there. The rule is cut in the beam: *Leave it as you'd have liked to find it.* Light it, sit, and lay it again for whoever is next |
+| 4 | 3900, 8650 | **The Three Rounds.** Three round hills on the Bald Downs with a path worn about each, and always the same way round |
+| 5 | 5130, 9250 | **Lodge Flats.** A drowned wood, silver and standing, with dams one can walk along. The beavers are never finished |
+| 6 | 5378, 8800 | **The Jam.** The last log drive came down from Longreach and stopped here. That was a long time ago. It has grass on it now, and one walks across. Drury is looking for the key log. He has been for years. If he finds it, he's out of work, and so is the bridge |
+| 7 | 5960, 9190 | **The island in Mudpool.** See [below](#the-island) |
+| 8 | 6110, 9640 | **Sinners Refuge** |
+| 9 | 5870, 9780 | **The Kettles.** Five steaming pools in the trees behind the houses. One sits in them. It's the only place in the north where nobody is in a hurry |
+| 10 | 6400, 9510 | **The blanket fence.** Over the bridge, on the side of the Blackspruce. See [below](#what-leans-on-the-fence) |
+| 11 | 6262, 9990 and 6850, 9890 | **Say and Pardon.** Two great stones, one on either side of Longreach, six hundred metres apart. What is said on one is heard on the other. So everyone who has something to say sends somebody to go and stand on Pardon |
+| 12 | 5560, 10290 | **The Last Bench.** The end of the way north, looking over the water at country without a name. A fingerpost with one arm, and nothing on it |
+| 13 | 6050, 8690 | **The drive camp.** On the Dark Shore. Bunks, a cold stove, a wall of boots. The crew went home. One hopes |
+
+### The island
+
+Mudpool has one island, with pines on it. Off its near end two round stones stand just out of the water, side by side, and now and then a mist comes off them, on a still day, slowly, and stops, and comes again.
+
+**It's a mossback.** It lay down in the shallows before there were trees, and there have been trees on it since. Nobody says so. In the Refuge they say that the island used to be further left.
+
+*What can be seen, by whoever stops:* the breath, about four to the minute. Rings going out from the stones. In winter there's no ice on that side. Around midnight, if nobody near is running about, a third stone opens, and it's an eye, and it looks at whoever is there for a while, without any particular opinion.
+
+### What leans on the fence
+
+East of the bridge a long fence of rails stands between the settlement and the Blackspruce, and every evening somebody hangs blankets on it. On the outside. In the morning a few are gone, and the rest have been folded.
+
+Nobody explains it. Ask, and they say: "Well. It's cold out there." It's [them](lore.md#them), and this is the only place on the island where anybody thought to ask what they wanted. That is also why nothing has ever leaned on a wall here.
+
+*Never seen, never named, no picture, no entry. The fence creaks at night, all along, as if a good many people had sat down against it.*
+
+## Who lives in Sinners Refuge
+
+Nine or so, of all peoples. Each has done one thing. They tell it differently every time, and it's never quite as bad as they think.
+
+- **Nance** keeps **the Overdue,** the long house where everybody eats. Broad, loud, kind. "What did you do? No, eat first." Her own: "I gave short measure. Once. I've been giving long measure ever since, and I still can't get it to come out."
+- **Anders** sits at the end of the bench nearest the door. A logger. He has no coat, in any weather, and won't be given one. He always lays one bowl too many. "I got up to see to the horse." Later: "We hadn't got a horse." *(In the deep Blackspruce a table is laid for [eleven](deep-forest.md#the-places), with eleven coats on eleven hooks, and one bench pushed back. Nobody connects the two for you.)*
+- **Bartle** borrowed a ladder in Cedarhearth, nineteen winters ago. He lives on the roof. "I'm bringing it back. I'm only using it to get down." *(Hob, the sawyer, is short of a ladder.)*
+- **Una** kept the tax book for a town on the mainland, and lost it. "In a lake. It took three goes." Now she keeps **the Slate,** a wall of it by the green, where people chalk up what they did. She doesn't add it up.
+- **Fenn** builds canoes, and sold the same one to two people. **Both of them** live here now, and share it, and don't speak. Each asks you to tell the other something.
+- **The Late Risers,** two who quit the Requits together. They sleep until noon, under everything they own. "We missed the dawn." "On purpose." "Twice, today."
+- **Sergeant Lull** fell asleep on watch at Fort Rostock. Nothing happened, and that's what he can't get over. He keeps the gate here, asleep. It's the safest gate on the island, since nobody wants to be the one who wakes him.
+- **Old Josune** is older than the houses. She came for something so small she's forgotten it, and is worried that it was important. She says things about the island.
+
+**The Slate.** Una asks you what you did. You choose from a handful of small, silly, human things, and she chalks it up. From then on people here know you by it. "Oh, you're the one with the goose." One can change one's mind. *It never touches anything that counts.*
+
+**The Earth's statue** stands on the green in a knitted shawl, and somebody changes it with the season. Who has touched it comes up here after going to ground. It is the only one that anybody dresses.
+
+**Everything of the Sun's followers stops at the Notch.** They have been up once, very cheerful, to offer a free light. "We said we'd have to think about it. That was nine years ago. We're still thinking."
+
+## What lives up here
+
+**From the woods and lakes as they are**
+
+| | What it does |
+| --- | --- |
+| **Caribou** | One great herd on the Bald Downs, forty head and more, always going somewhere. Once a day it comes down to Crosswind to drink, across the road, and one waits. That's the spectacle, and there's nothing to be done about it |
+| **Beaver** | Works at dusk, at night and at dawn. Slaps the water when somebody comes near, and then every other animal along that shore knows too |
+| **Loon** | Sits on the water where nobody can get at it, dives, and comes up where one didn't expect. At night it calls, and another answers from the next lake. It should be the sound of the whole country |
+| **Otter** | Three or four together, never still. They come to look at people, and they take fish |
+| **Camp jay** | A small grey bird that turns up wherever somebody sits down. It takes food out of your pack if you let it. The loggers say they're loggers. **What you do to one, happens to you** |
+
+**From the loggers' tales**
+
+| | What it does |
+| --- | --- |
+| **Slantback** | A great shaggy goat whose legs are longer on one side, from always going round the same hill the same way. Uphill and head-on it's as bad as a bear. **It can't turn round.** Whoever gets past it on the downhill side and makes it try sees it fall over, and it lies there with its feet in the air, furious |
+| **Candle moth** | As big as two hands, pale, asleep by day on trunks like lichen. At night they come to a torch and **drink it.** They hurt nobody. The torch burns down while one watches, and on the Dark Shore that's worse |
+| **The sorry** | A small, baggy, warty thing that is ashamed of how it looks, and weeps about it at night among the hemlocks. Chase it and it goes to pieces: there's a puddle, and it's quiet, and you've done that. **Turn your back, stand still and leave it be,** and after a while it comes and sits down behind you, and stops. *One says "a sorry", and "two sorries". They leave a towel out for it at the Refuge* |
+| **The Bailiff** | The one with a name. Front of a bear, back of a moose, a rack of antlers hung with other people's washing. It walks the Long Carry, all of it, all day, and it takes coats. Its tracks go up the road as a bear and come back as a moose, so nobody ever finds it by following them. In the Refuge, when they say "the Bailiff's been", they mean the clothes line. **For a company,** three to five who know what they're doing |
+
+**In the water:** togue, landlocked salmon, cusk, and **Old Interest,** who lives in Longreach and has been getting bigger. Everybody has had him on the line.
+
+**Already in the game, at home here as well:** moose, bears, wolves and white wolves, lynx, gulons, herons, deer, hares, newts, the hounds on the Dark Shore.
+
+## How hard it is
+
+| Where | For whom, by day | By night |
+| --- | --- | --- |
+| The Long Carry | whoever gets to Cedarhearth alone gets up here, if they keep to the road and don't stand still | a torch, or company |
+| Mudpool's west side, Lodge Flats, the shore of Longreach | gentle. It's where one lives | quiet, and beautiful |
+| The Bald Downs | somebody of about 300 ranks, who can learn a trick | the same |
+| The Dark Shore | about 500 ranks, as past Chum's Toll | a company, spare torches |
+| The Bailiff | three to five of 500 and up | |
+
+## Finding out together
+
+What [The Tidal Gate](art/concepts/README.md) asks for: somebody understands something, tells a companion, and both see it happen.
+
+- **Say and Pardon** needs two, and does nothing for one. It's also simply useful, and a place to propose.
+- **The slantback:** one draws it, the other stands downhill.
+- **The candle moths:** one torch out in front, as bait, and the others dark behind it.
+- **The sorry:** both have to look away. The one who peeks spoils it.
+- **The island:** has to be pointed out by somebody. Nothing in the game does.
+
+## How it is said
+
+Short, dry, kind. Nobody explains a joke, a fear or a secret. No numbers, no clocks, no days of the week that we'd know. Nobody is mocked, the sorry least of all. People here have been forgiven by each other so long that they've stopped noticing, and it should feel like that to come in at the gate.
+
+## Left for the creator
+
+- **Whether it stands in the right place,** and whether the name means what it's taken to mean here.
+- **Teachers.** None are here. The [class web](penobay-reach.md#outlying-frontier-settlements) gives every settlement its own, and that is the creator's to place. The Wayfarer would feel at home.
+- **The blanket fence** touches [them](lore.md#them), which are the creator's. It's one row of rails and four lines of talk, and easily taken out.
+- **What lies past Longreach,** under the arm with nothing on it.
