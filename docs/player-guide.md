@@ -66,6 +66,7 @@ Playing together
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
+| 7, 8, 9, 0 | While a [friend’s lucid](#telling-them-what-to-do) walks with you: as they see fit, stay close, wait here, lead them |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
@@ -96,7 +97,7 @@ Playing together
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
 
-You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
+You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name`, `/lucid Name`, `/unlucid` or `/who` into speech.
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
 
@@ -171,6 +172,28 @@ Friends
 Press O, choose a traveler and choose Befriend. You can also type a name into the box at the top and press Enter, even when they are away. Your friends stay on the list with a mark for here or away, and you are told when one arrives.
 
 The list belongs to your account, so all your travelers share it. Nobody is told that you added or removed them. Neither list shows where anyone is. To find someone who shares with you, use Sense.
+
+Friends who are asleep
+----------------------
+
+A friend who is signed out can walk with you in their sleep. Press O, choose them and choose Bring along. You will know their *lucid* by how pale they are. They follow you, fight what is after you and mend you if they are a Healer. If they fall, raise them as you would anybody. Let go sends them back to sleep.
+
+You can bring one at a time. You have to have travelled together for a while first, and none of your own travelers can come. A lucid is as strong as you are, however far your friend has come, because you can't dream anybody stronger than yourself. So bring whom you like.
+
+Your friend learns a little from it, out of what you learn, as if you shared with them. They hear about it when they sign in, and that is also when their lucid leaves you. Nothing they own comes along, and nothing can happen to it.
+
+### Telling them what to do
+
+While somebody walks with you there is a small row above your bar. Click there, or press the number.
+
+- **7 · As they see fit.** What they do by themselves.
+- **8 · Stay close.** Right behind you, and they strike nobody, even if something is at them. A Healer still mends.
+- **9 · Wait here.** They stand where they are and see only to what comes to them. If you go so far that you lose sight of them, they stop waiting and come after you.
+- **0 · Lead them.** You close your eyes and steer them for a short while. The same key again or Esc brings you back. So does a blow, or anything you do yourself. Then they need a moment before you can do it again. To leave them somewhere, lead them there and press 9.
+
+When you call them back they walk, and if there is no way they are simply with you again after a while. You can walk through any lucid, whoever dreams them.
+
+A lucid is no substitute for company. Teachers don't count them, they win nothing, and Barrow wants to be raised by real hands.
 
 The hour
 --------
@@ -293,6 +316,8 @@ These six are not the only teachers. Others teach elsewhere in town, and some li
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
 It is said that somewhere off the paths someone can take out everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
+
+**During a closed beta** you are given a luggage tag when you become a Fighter or a Healer. Wear it (**I**, then **Wear**), and everything teaches you far more. Nothing you learn is lost, and when a set of lessons runs out you go on with whatever in your ledger you know least. Take out what you don't want taught. Your ranks are only lent: your host can take them back during the beta, and does when it ends. Everything else is yours, the tag too, but then it is only a keepsake. You can't give it away.
 
 Fishing and making
 ------------------

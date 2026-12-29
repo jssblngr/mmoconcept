@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.100.0. The server uses protocol 91 and should report tile check `79607d6d04d4`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.103.0. The server uses protocol 94 and should report tile check `79607d6d04d4`. Existing saves still work and are kept as archive 35, so **back up world-data first**: 0.102 and earlier cannot read a traveler saved by 0.103. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -238,6 +238,8 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `say MESSAGE` | A notice to everyone online |
 | `weather` | The month, the sky, how cold it is and how much snow lies. It only tells; nothing changes the weather of a real world. |
 | `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are, and to be born to those people (0.91). Signs them out first. They keep everything and are not paid twice. |
+| `reset-ranks NAME` | Takes back every rank of one traveler. Signs them out first. The rest stays theirs. See [a closed beta](#a-closed-beta). |
+| `reset-ranks everyone` | The same for all of them. Server stopped. Writes a backup first. |
 | `cloak NAME` | Gives a game master the hooded figure, or takes it off again. Only a look: it gives no powers. |
 | `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
@@ -328,6 +330,10 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.103.0 build uses protocol 94 and traveler archive 35, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Once 0.103 has saved a traveler, older versions can't open them. The land is as in 0.100. Nothing needs setting up, unless you want to run [a closed beta](#a-closed-beta).
+
+The 0.102.0 build uses protocol 93, so the server and every player must update together. Travelers and land are as in 0.100. Friends who are signed out can walk along in their sleep now. World-data gets one more small file for it, `lucid.json`: who has travelled with whom, and what sleepers have learned. Backups include it. Without it nobody loses more than that. Nothing needs setting up.
 
 The 0.100.0 build uses protocol 91 and much new land north of Cedarhearth, so the server and every player must update together. Saves are archive 34 as before, but 0.99 and earlier cannot read a traveler who carries something from up there, so **back up world-data first** (type `backup` or copy the folder). Travelers wake where they were. Nothing needs setting up.
 
@@ -503,7 +509,41 @@ Stop the server before editing world-data/server.cfg.
 | backup_keep | 30 | Automatic backups kept |
 | auth_per_minute | 8 | Sign-in attempts per address each minute |
 | password_iterations | 600000 | Password hashing strength |
+| beta_bonus | 1 | For [a closed beta](#a-closed-beta): how many times over everything teaches whoever wears the luggage tag, up to 100. 1 is off. |
 | motd | (empty) | A short line at the gate |
+
+### A closed beta
+
+Testers are given a luggage tag, and with it on they learn many times as fast. Ranks are only lent: you take them back whenever you like. **Tell your testers both before they begin.** The game tells them only that the tag works while the test lasts.
+
+**To begin**
+1. Stop the server.
+2. Open `world-data/server.cfg` and put `beta_bonus=25` under `[server]`. A file from before 0.103 has no such line, so add it.
+3. Start the server. It says "Closed beta · the luggage tag teaches 25 times as much".
+
+Travelers who are a Fighter or a Healer find the tag round their neck the next time they come in. Everybody else gets it when they choose. With 25, about 500 ranks take 9 to 11 hours of play and 1,000 take 27 to 37 ([measured with bots](review-0.99-beta.md#how-long-it-takes)). Is it too slow or too fast? Change the number the same way. Nobody needs a new version.
+
+**To take the ranks back**, as often as you like
+1. Stop the server.
+2. In the admin tool: `reset-ranks everyone`. It writes a backup first and says where.
+3. Start the server.
+
+`reset-ranks NAME` does it for one traveler, also while the server runs.
+
+| They lose | They keep |
+| --- | --- |
+| Every rank, lessons begun, experience saved or owed, and what they learned as somebody's lucid | Name, looks, people, and being a Fighter or a Healer |
+| Their sets of lessons | Belongings, glints, sea chest, maps, what they know of the land |
+| Borrowing from the Sun or the Moon, until they have the ranks for it again | What they have done for people, and their skill at crafts |
+| | The luggage tag |
+
+Somebody who wants to begin as a newcomer makes a new traveler. To see everybody start from nothing, tag and all, keep the server's folder and begin with a new one.
+
+**To end it**
+1. Stop the server.
+2. `reset-ranks everyone`.
+3. Put `beta_bonus=1` in `server.cfg`.
+4. Start the server. Testers still have the tag. It says "A keepsake" and does nothing, and nobody new gets one.
 
 ### More than 100 people
 

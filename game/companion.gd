@@ -20,14 +20,19 @@ var shot := -1              # the last of their arrows seen to leave (archery.gd
 func setup(who,row):
 	point = row[0]
 	rotation.y = -atan2(row[2].x,row[2].y)
-	dye(who)
+	# Somebody's lucid is called "Thorn~Mara" (server/lucid.gd) and is shown as Thorn.
+	var real: String = who.get_slice("~",0)
+	dye(real)
 	add_child(tag)
-	name_tag = who
-	tag.text = who
+	name_tag = real
+	if real!=who:
+		name_tag = real+"’s lucid"
+		dreamt()
+	tag.text = name_tag
 	tag.position.y = 2.15
 	tag.font_size = 38
 	tag.pixel_size = .009
-	tag.modulate = Color("ffe5ac")
+	tag.modulate = Color("ffe5ac" if real==who else "c6d6f5")
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.hide()
 	tag.add_child(bar)
@@ -157,6 +162,9 @@ func take_shape(coast,view: Array,pointer: Vector2):
 	if row.size()>39:
 		mud = Mud.fade(mud,row[39],owed)
 		Mud.advance(self,mud)
+	# Again when they have changed their clothes, which here is only once.
+	if veil and Guise.Face.parts(skeleton).any(func(part): return part.material_overlay==null):
+		overlay()
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(walked,owed,state)

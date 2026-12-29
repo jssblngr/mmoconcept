@@ -1841,3 +1841,74 @@ They are gone from today's files. The Git history still has them.
 - **The size of the walking records.** The server keeps where everybody has walked at up to 9.5 letters a tile. It was 10,000 for the whole world, and the world has grown past that: 12,152 for somebody who has been everywhere.
 
 **Left for the creator:** whether it stands in the right place, whether there should be teachers, whether [the blanket fence](upper-lakes.md#what-leans-on-the-fence) may stay, and what lies past Longreach.
+
+## 29 December · Fast asleep
+
+*Version 0.101.0. It came to `main` with 0.102.*
+
+**Creator direction.** "You can only bring along lucidities [...] of characters who are not on your account." "The characters you bring along with you gain a small amount of experience, similar to a share." "They can retain their stat distribution, but the total averages to yours, since you're summoning them into your reality." Then: "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones you complete in the game."
+
+**Not settled, in the creator's words.** "Being able to summon players makes a huge change to a multiplayer game and allows way more solo play. The whole concept of this is to strongly promote and encourage group play. However, playing a lot of retail FFXI lately does make me appreciate having trusts and being able to make progress solo. So I'm a little torn on the best vision for this game."
+
+**Proposed for that:** a lucid gives you a chance alone, and real friends stay clearly better. And every further place is earned beside real people, so that summoning grows out of playing together and doesn't replace it.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Brought to your measure, not averaged with it.** An average with a veteran is still far stronger than you. In trials a friend of a thousand ranks won about nine fights in ten where one at your measure won two to four.
+- **Raising and Fitness come along whole,** up to half of the measure. A veteran whose Raising shrank could raise nobody.
+- **Only friends who are signed out,** with nobody of their account in the world. The real one comes first: when they sign in, the lucid is gone.
+- **Only somebody you have travelled with,** ten minutes near each other in all. This also makes a second account less handy, though it doesn't prevent one.
+- **They count for nobody.** No company for a teacher, no loot, no experience for the lucid itself, no part in a milestone. Barrow wants real hands.
+- **What they strike down is yours,** and you learn as far as your own part went, as with anybody.
+- **They never begin a fight.**
+- **Milestones ask who stood there, and not who holds the prize.** A claw can be handed round, and only one of a group wins it. Old Marrow with two real travelers, the hive's Queen with three.
+- **Their name,** lucid, and how pale they are.
+
+**What two would do.** Of 30 fights that nobody wins alone, one lucid at your measure won between a quarter and two thirds, and two won nine in ten or all. So a second place changes far more than the first, and should come late. It could also come weaker.
+
+**Not decided.**
+- Whether there should ever be more than one, and what for. Clearing a part of the Delves is an idea, but nothing there counts as cleared yet.
+- Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in.
+- Whether a lucid may go wherever its friend has never been. Now it may.
+- Solo play has none.
+
+## 29 December · At your word
+
+*Version 0.102.0.*
+
+**Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally? any others?" The toolbar goes above the normal actions. "This could be used as a [pet] toolbar for wardens if they can later learn to befriend creatures." Then: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away. How far away can you be and still be attached to the lucid? Would his pathing work to return to you? Does the lucid teleport back to you and return to normal behavior after a set distance of separation?"
+
+**Chosen for the prototype, not yet by the creator.**
+- **7, 8, 9 and 0,** right after the bar's 1 to 6, and only while somebody walks with you. The creator finds that there are too many odd keys already, so there is no other, and no new word to type.
+- **Stay close:** no blow of theirs falls, not even when something is at them. A Healer goes on mending, near you.
+- **Wait here:** they keep their place, and see only to what reaches them there.
+- **Leading is short and costs something.** 20 seconds, no more than 18 metres from you, then 30 of rest. You stand still meanwhile, and a blow brings you back. So nobody plays two travelers at once, and nobody hides behind a wall while a lucid fights.
+- **35 metres** is as far as you may leave one who waits. That is about where you lose sight of them. Then they stop waiting and come, on foot for a few seconds, and then they are simply there.
+- **Called from nearer, they walk back the way they went.** Only if they get no further for five seconds, or need more than about 15, are they simply there.
+- **One who fell and was left behind fades,** as one nobody can raise does, and their place is free again.
+- **Everybody walks through lucids now,** and not only whoever dreams them. Since they can be told to stand somewhere, one could have shut a door for others.
+
+**Where leading falls short.** Your own traveler moves the moment you steer. A lucid moves once the server has heard of it and told you, which is the way there and back and about a tenth of a second more. That is no worse than how everybody else is seen, but it is not how your own traveler feels. If it bothers anybody, the next thing to try is a click on a place for them to go to.
+
+**Other orders that were thought of.** "That one", to send them at one creature, is worth having once there are two of them, or a creature of a Warden's. "Go there" can be had now by leading them and then telling them to wait. Fighting whatever comes near is left out on purpose: a lucid never begins a fight.
+
+**A Warden's creatures** are an idea and nothing more. The row shows whatever orders the server says a follower knows, so it would need no second one.
+
+## 29 December · A luggage tag for the closed beta
+
+*Version 0.103.0.*
+
+**Creator direction.** "I'd like to be able to progress to high end within a few days or a week during the closed beta phase." By "a special closed beta piece of equipment", "jewelry or something that gives huge exp bonuses". To [the review](review-0.99-beta.md): "testers do not keep their ranks when the beta ends, and ranks may reset several times throughout the closed beta also in order to test things. After closed beta, they retain their necklace but it no longer gives a bonus."
+
+**So growth over years stays as it is.** Only the beta is quick, and nobody begins the real game ahead of anybody else.
+
+**Chosen for the prototype, not yet by the creator.**
+- **25 times.** It is one line in the host's settings.
+- **What it is:** a brass luggage tag from the Marigold's first crossing. The words on it are true during the beta and after.
+- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be.
+- **It goes on to the skill they know least** when a set runs out. Without that somebody who never opens the ledger would need five times as long. Taking a set out of the ledger is how one says no.
+- **Going to ground costs what it always did,** and sharing passes on the usual amount.
+- **A reset takes ranks and nothing else.** They stay a Fighter or a Healer. The errand for borrowing stays done, but borrowing has to be learned again at 500 ranks.
+- **Crafts are left alone,** by the tag and by a reset.
+- **Nobody can give it away,** or late arrivals would be handed one that says they were there.
+
+**Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.

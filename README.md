@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.100.0, 29 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.103.0, 29 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,12 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.103 · You had to be there.** For a closed beta: a luggage tag with which everything teaches you far more, for as long as the test lasts.
+
+**0.102 · At your word.** Tell a friend who walks in their sleep to stay close or to wait, or steer them yourself for a while.
+
+**0.101 · Fast asleep.** A friend who is signed out can walk with you in their sleep, as strong as you are, and learns a little by it.
 
 **0.100 · Further north.** The road goes on past Cedarhearth, to three more lakes, open hills, new animals, and people.
 

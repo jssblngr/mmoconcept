@@ -4,6 +4,33 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.103 · You had to be there · 29 December 2026
+
+- **A closed beta can begin.** While it lasts, everybody who becomes a Fighter or a Healer is given a luggage tag. Wear it, and everything teaches you far more.
+- **Nothing you learn is lost while you have it on.** When a set of lessons runs out, you go on with whatever in your ledger you know least. Take out what you don't want taught.
+- **Ranks are only lent during a beta.** Your host may take them back at any time, and does at the end. You keep your traveler, everything you own, and the tag. After that it is a keepsake.
+- **It is for shared worlds,** and only where the host has turned it on.
+- **Host and players update together.** Copy your saves first: older versions can’t open a traveler saved by this one.
+
+## 0.102 · At your word · 29 December 2026
+
+![The orders for a lucid, above the bar](art/lucid/orders.jpg)
+
+- **You can tell a lucid what to do.** A small row above your bar, on 7, 8, 9 and 0: as they see fit, stay close, wait here, and lead them.
+- **Lead them, and you steer them yourself** for a short while, with your own eyes closed. A blow wakes you.
+- **Everybody can walk through a lucid now.**
+- **Host and players update together.** Travelers keep everything.
+
+## 0.101 · Fast asleep · 29 December 2026
+
+![A friend's lucid beside the traveler who dreams them](art/lucid/beside.jpg)
+
+- **A friend who is signed out can walk with you in their sleep.** Press O, choose them and choose **Bring along**. Shared worlds only, and one at a time.
+- **They are as strong as you are,** whoever they are, and follow, fight, mend and raise.
+- **They learn a little by it,** out of what you learn, and hear of it when they sign in.
+- **You have to have travelled together for a while first,** and it can't be one of your own.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.100 · Further north · 29 December 2026
 
 ![Loons, a beaver, otters, caribou and a small grey bird](art/upper/lake-animals.jpg)

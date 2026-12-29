@@ -8,6 +8,7 @@ const Vault = preload("res://server/vault.gd")
 const Protocol = preload("res://protocol.gd")
 # Not an answer: there will be one when it is done (host.gd answer).
 const WHEN_DONE := "(when it is done)"
+const Lucid = preload("res://server/lucid.gd")
 const EVERYONE := "Everyone"
 const HELP := """Commands
   status                       Who is online and server details
@@ -76,20 +77,34 @@ static func forget_all(vault) -> String:
 	var done := 0
 	var none := 0
 	var closed := []
+	var reached := []
 	for who in vault.owners:
 		var book = opened(vault,who)
 		if not book:
 			closed.append(who)
-		elif not book.forget_ranks():
-			none += 1
-		elif book.save():
-			done += 1
-		else:
+			continue
+		var some: bool = book.forget_ranks()
+		if some and not book.save():
 			closed.append(who)
+			continue
+		reached.append(who)
+		done += int(some)
+		none += int(not some)
+	if not wake_empty(vault,reached):
+		return "What they learned asleep could not be taken back. Try again. Everything as it was: "+vault.path(kept)
 	var lines := ["Without ranks again: %d. Had none: %d." % [done,none],"Everything as it was: "+vault.path(kept)]
 	if closed:
 		lines.append("Could not be read or saved, and keep theirs: "+", ".join(closed))
 	return "\n".join(lines)
+
+# What they learned while a friend dreamt of them waits in a file of its own
+# (server/lucid.gd), and would come back with them.
+static func wake_empty(vault,names: Array) -> bool:
+	var kept = vault.lucids()
+	var some := false
+	for who in names:
+		some = kept is Dictionary and Lucid.emptied(kept.get("asleep"),who) or some
+	return not some or vault.keep_lucids(kept)
 
 # A traveller's own record, while nobody is playing them.
 static func opened(vault,who: String):
@@ -220,9 +235,15 @@ static func run(host,vault,line: String) -> String:
 			var book = opened(vault,who)
 			if not book:
 				return "Could not read "+who+"."
-			if not book.forget_ranks():
-				return who+" had no ranks."
-			return who+" begins again without ranks." if book.save() else "Could not save "+who+"."
+			var some: bool = book.forget_ranks()
+			if some and not book.save():
+				return "Could not save "+who+"."
+			if live:
+				host.world.lucids.unlearn(who)
+				host.keep_sky(true)
+			elif not wake_empty(vault,[who]):
+				return "What "+who+" learned asleep could not be taken back. Try again."
+			return who+(" begins again without ranks." if some else " had no ranks.")
 		"cloak":
 			var who := rest[0].capitalize() if rest else ""
 			if not vault.owners.has(who):

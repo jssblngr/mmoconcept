@@ -58,7 +58,10 @@ static func beat(tick: int) -> int:
 # Somebody did something that counts, here. It counts toward every such
 # creature roused within call of the spot, so whoever keeps a Queen's brood
 # off the others has fought her as much as they have.
+# A lucid has no part in anything.
 func note(who: String,at: Vector2):
+	if world.people.has(who) and world.people[who].dream:
+		return
 	for s in keepers:
 		if s.alert and s.point.distance_to(at)<=maxf(24.0,s.definition.get("scream_radius",0.0)):
 			mark(s,who)

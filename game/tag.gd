@@ -1,6 +1,6 @@
 extends RefCounted
 
-# The luggage tag from the Marigold's first crossing (0.101). During a closed beta
+# The luggage tag from the Marigold's first crossing (0.103). During a closed beta
 # everybody with a path has one, and while it hangs round their neck everything teaches
 # them many times over. How many is the host's to say (server.cfg beta_bonus), 1 being
 # not at all: then nobody new is given one, and whoever has it keeps it for its looks.

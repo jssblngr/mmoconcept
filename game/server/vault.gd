@@ -7,6 +7,7 @@ extends RefCounted
 #   characters/       one archive per traveler, keyed by display name
 #   invites.json      outstanding invitation codes
 #   sessions.json     who may come straight back in, for half a day. Not in backups
+#   lucid.json        who has travelled with whom, and what sleepers have dreamt
 #   backups/          automatic ZIP snapshots, newest kept
 #   admin/inbox       commands from the admin tool while the server runs
 #   connect.cfg       public address and certificate for client packages
@@ -450,6 +451,13 @@ func named():
 func keep_named(data: Dictionary) -> bool:
 	return write_json(path("named.json"),data)
 
+# Who has travelled with whom, and what sleepers have dreamt (server/lucid.gd).
+func lucids():
+	return read_json(path("lucid.json"))
+
+func keep_lucids(data: Dictionary) -> bool:
+	return write_json(path("lucid.json"),data)
+
 func save_invites() -> bool:
 	return write_json(path("invites.json"),invites)
 
@@ -502,7 +510,7 @@ static func stamp() -> String:
 	return Time.get_datetime_string_from_system(true).replace(":","").replace("-","").replace("T","-")
 
 # What a backup holds, and nothing else is put back from one.
-const KEPT_FILES := ["server.cfg","invites.json","weather.json","sky.json","coach.json","named.json"]
+const KEPT_FILES := ["server.cfg","invites.json","weather.json","sky.json","coach.json","named.json","lucid.json"]
 const KEPT_FOLDERS := ["accounts","characters","identity"]
 
 static func backed_up(file: String) -> bool:

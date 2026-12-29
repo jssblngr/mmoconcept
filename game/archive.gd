@@ -4,7 +4,7 @@ const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-# 35 since the luggage tag (0.101, tag.gd). An older game would take whoever has one for spoilt.
+# 35 since the luggage tag (0.103, tag.gd). An older game would take whoever has one for spoilt.
 # 34 since somebody can carry the Sun's fire (0.97, sunfire.gd).
 # 33 since somebody can be on an errand for the Moon (0.96, strays.gd).
 # 32 since somebody can owe the Sun, or be cold without having been in the pool (0.95, loan.gd).

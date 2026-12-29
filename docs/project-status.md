@@ -1,6 +1,49 @@
-# Thrice Owed · POC 0.100.0
+# Thrice Owed · POC 0.103.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.103 · You had to be there · 29 December
+
+**Creator direction.** For the closed beta: "I'd like to be able to progress to high end within a few days or a week", by a piece of jewellery with "huge exp bonuses". And: "testers do not keep their ranks when the beta ends, and ranks may reset several times throughout the closed beta also in order to test things. After closed beta, they retain their necklace but it no longer gives a bonus."
+
+**On the branch `claude/bold-cannon-l85eyg`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.103.0`, protocol 94, archive 35, on top of 0.102, the land as in 0.100. **Once 0.103 has saved a traveller, older versions can't open them.**
+
+- **A luggage tag from the first crossing,** worn at the neck. Everybody with a path gets one, once, while the beta lasts. With it on everything teaches many times over, nothing learned is lost, and when a set of lessons runs out it goes on to whatever in the ledger they know least.
+- **Off until a host turns it on:** `beta_bonus=25` in `server.cfg`. Back at 1 the tag is a keepsake and nobody new gets one. It does nothing in solo play.
+- **`reset-ranks NAME` or `reset-ranks everyone`,** for the host alone. Ranks go, everything else stays, and a backup is made before the second.
+- **How fast that is:** bots in mixed company reach 500 ranks in 9 to 11 hours of play and 1,000 in 27 to 37. [The review](review-0.99-beta.md) has the rest, and what it means for groups and for people alone.
+- [Choices](decisions.md#29-december--a-luggage-tag-for-the-closed-beta) · [How it works](technical-architecture.md#0103--the-luggage-tag) · [Tests](playtesting.md#0103--you-had-to-be-there) · [How to run a beta](host-guide.md#a-closed-beta)
+
+**Mac route, ten minutes, with a server.** In [playtesting](playtesting.md#0103--you-had-to-be-there).
+
+## 0.102 · At your word · 29 December
+
+**Creator direction.** "the ability to control a lucid for a short time, as well as some basic controls that appear in a small toolbar: stand still, follow closely and don't attack, act normally", above the normal actions. And: "consider ways this breaks: you steer a lucid into a difficult spot and tell them to stand still and then walk away."
+
+**On `main` since 29 December,** together with 0.101. The creator put it there before playing it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.102.0`, protocol 93, archive 34, tile check still `79607d6d04d4`, on top of 0.100. Shared play only.
+
+- **A small row above the bar while a lucid walks with you,** on the keys after the bar's own: 7 as they see fit, 8 stay close, 9 wait here, 0 lead them. No other key is new.
+- **Leading:** for 20 seconds you steer them, the view goes with them, and you stand still with your eyes closed. A blow opens them, and so do Esc and anything you do yourself. Then 30 seconds of rest.
+- **Left somewhere and called,** they walk back the way they went. If they get no further they are simply there, after 20 seconds at most. Go further than 35 metres, about as far as you can see them, and they come by themselves.
+- **Nobody is blocked by a lucid any more.** Everybody walks through them.
+- [Choices, and what is still open](decisions.md#29-december--at-your-word) · [How it works](technical-architecture.md#0102--orders-for-whoever-walks-with-you) · [Tests](playtesting.md#0102--at-your-word)
+
+**Next, for a session of its own:** all the development keys in one panel on Shift+F12, which can become a GM's. [The brief](dev-panel.md) has the list, and one decision that has to come first.
+
+## 0.101 · Fast asleep · 29 December
+
+**Creator direction.** "let's build it with one friend to start", and "a system that allows you to summon more than one person based on some major milestones". Only travelers of other accounts, in the shape of their own training but at your measure, and they learn a little by it, as from a share.
+
+**On `main` since 29 December, with 0.102.** It never was there by itself. Built and tested on Linux, not tried on a Mac, and no person has played with one. **Host and players update together.** Shared play only.
+
+- **A friend who is signed out can walk with you in their sleep,** as their *lucid*. Travelers page (O), choose the friend, **Bring along**. Or `/lucid Name` and `/unlucid`.
+- **As strong as you are,** whoever it is. A newcomer and a veteran of a thousand ranks do about equally well beside you.
+- **They follow, fight what is after you, mend and raise.** They start nothing, win nothing, and are no company for a teacher.
+- **They learn a tenth,** out of what you learn, up to about a lesson a day, and hear of it when they sign in.
+- **One at a time.** Whoever stands at the fall of Old Marrow with one more real traveler, or of the hive's Queen with two more, has that kept in their save from now on. It opens a second and a third place once `most` in [lucid.json](../game/data/lucid.json) is raised.
+- [Choices, and what is still open](decisions.md#29-december--fast-asleep) · [How it works](technical-architecture.md#0101--friends-who-walk-in-their-sleep) · [Tests](playtesting.md#0101--fast-asleep)
+
+**Mac route, ten minutes, `Kettlewick.command`.** In [playtesting](playtesting.md#0101--fast-asleep).
 
 ## 0.100 · Further north · 29 December
 
@@ -19,12 +62,6 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - [Choices](decisions.md#29-december--further-north) · [How it works](technical-architecture.md#0100--the-upper-lakes) · [Tests](playtesting.md#0100--further-north) · [Creatures](bestiary.md)
 
 **Mac route, ten minutes, solo.** In [playtesting](playtesting.md#0100--further-north).
-
-## Review · How fast should the closed beta be? · 29 December
-
-**Creator direction.** "I'd like to be able to progress to high end within a few days or a week during the closed beta phase", perhaps by a piece of jewellery that testers keep afterwards, "but it does nothing".
-
-**Written, nothing built.** [The review](review-0.99-beta.md) proposes a necklace of about 25 times the experience and says what has to come with it. Two answers are open: whether to build it so, and whether testers keep their ranks when the beta ends.
 
 ## 0.99 · The way to Keg Lake · 29 December
 

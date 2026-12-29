@@ -534,8 +534,9 @@ func told(server,viewer) -> Dictionary:
 func unfair():
 	check(Protocol.read_steer(PackedByteArray([1,0,0,0,0,0,0,0,0,0,0,0,0,1])).is_empty(),"the old steering packet is refused")
 	var odd := Protocol.steer_bytes(1,Vector2.ZERO,false)
-	odd[13] = 4
-	check(Protocol.read_steer(odd).is_empty(),"unknown flags are refused")
+	for flags in [6,7,8,255]:
+		odd[13] = flags
+		check(Protocol.read_steer(odd).is_empty(),"unknown flags are refused, and aiming while leading: %d" % flags)
 	var server = party(["Mara","Oren"])
 	var g = server.people.Mara
 	var o = server.people.Oren

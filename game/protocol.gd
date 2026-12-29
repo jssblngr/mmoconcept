@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 92
+const PROTOCOL := 94
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -60,6 +60,11 @@ const S_SHARES := 118
 # Where somebody was dragged, as far as it shows from here: the bytes of furrows.gd
 # pack(), all of them, twice a second while there are any, and once with none.
 const S_FURROWS := 119
+# Whoever walks with this traveller and does as they are told, whenever anything about
+# it changes (0.102, server/lucid.gd told, client orders.gd): for each [the name they go
+# by here, what they are called, their order, seconds they are still led, seconds until
+# they can be led again, the orders they know].
+const S_ORDERS := 120
 
 const CH_RELIABLE := 0
 const CH_STEER := 1
@@ -102,27 +107,29 @@ const CODES := ["","flax","white","rust","slate","oat","hide","surf","ember","fe
 # While the right button or Space is held (archery.gd) the heading is where the
 # cursor is, and pull how far off, 0 to 1. let_go counts the times the string
 # was let go, so that a shot is never lost with the one packet that told of it.
-static func steer_bytes(seq: int,heading: Vector2,active: bool,aiming:=false,pull:=0.0,let_go:=0) -> PackedByteArray:
+# leads: it is not they who go there but the lucid they lead (server/lucid.gd). They
+# stand still themselves, and nobody aims meanwhile.
+static func steer_bytes(seq: int,heading: Vector2,active: bool,aiming:=false,pull:=0.0,let_go:=0,leads:=false) -> PackedByteArray:
 	var b := PackedByteArray()
 	b.resize(16)
 	b.encode_u8(0,C_STEER)
 	b.encode_u32(1,seq)
 	b.encode_float(5,heading.x)
 	b.encode_float(9,heading.y)
-	b.encode_u8(13,int(active)|int(aiming)<<1)
+	b.encode_u8(13,int(active)|(4 if leads else int(aiming)<<1))
 	b.encode_u8(14,roundi(clampf(pull,0,1)*255))
 	b.encode_u8(15,let_go&255)
 	return b
 
-# Returns [seq, heading, active, [aiming, pull, times let go]] or [] when
+# Returns [seq, heading, active, [aiming, pull, times let go], leads] or [] when
 # malformed.
 static func read_steer(b: PackedByteArray) -> Array:
 	if b.size()!=16:
 		return []
 	var heading := Vector2(b.decode_float(5),b.decode_float(9))
-	if not heading.is_finite() or heading.length_squared()>1.001 or b[13]>3:
+	if not heading.is_finite() or heading.length_squared()>1.001 or b[13]>5:
 		return []
-	return [b.decode_u32(1),heading,b[13]&1!=0,[b[13]&2!=0,b[14]/255.0,int(b[15])]]
+	return [b.decode_u32(1),heading,b[13]&1!=0,[b[13]&2!=0,b[14]/255.0,int(b[15])],b[13]&4!=0]
 
 static func json_bytes(message: Array) -> PackedByteArray:
 	var b := PackedByteArray([C_JSON])

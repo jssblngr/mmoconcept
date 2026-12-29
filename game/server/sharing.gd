@@ -174,7 +174,7 @@ func divert(earner: String,kind: Dictionary,gain: int,helpers:={}) -> int:
 			g.book.absorb(units)
 			g.changed = true
 			g.dirty = true
-	return kept
+	return world.lucids.share(earner,kind,gain,kept)
 
 # Broad regions only. A future profession could offer something finer.
 # The words come from data/names.json, the areas from the region markers on

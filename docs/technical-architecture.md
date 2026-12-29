@@ -1108,3 +1108,37 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 **Measured:** 73 places in 100 are open, 63 in the closest kilometre, and both banks are shut for at most 100 m on end. Whoever signed off where something stands now wakes at most 3.5 m from there. On the widest view the thickest woods draw 476,000 triangles in 170 draws where it was 211,000 in 105. The first sample, with more crowns, took 642,000. High banks and landings cost what the open bank did.
 
 **After a change:** `python3 tools/penobay/banks.py` writes down the stretches for `tests/banks.gd`. Then `python3 tools/penobay/build_world.py --force`, import and `rebake.gd`. A build also rewrites tiles that only differ by the last decimal of a tree's height, or that other tools have since had a hand in. Build once without the change and once with it, and take only the tiles that differ between the two.
+
+## 0.101 · Friends who walk in their sleep
+
+- **[lucid.gd](../game/server/lucid.gd) has all of it but the thinking,** and [lucid.json](../game/data/lucid.json) the numbers and words. The world owns it (`world.lucids`). Shared play only.
+- **A lucid is a Guest in `world.people` with nobody at the other end:** `peer` 0 and a `dream`. Whatever asks for a peer leaves them out by itself. The few places where they do count ask for `peer or dream`: who can be mended and raised, and whose hands heal. A new rule about people should ask for `peer`, unless lucids are meant.
+- **Their name** is the friend, `~` and whoever dreams them: `Thorn~Mara`. No traveler can have such a name. Two people can dream of the same friend. The client shows "Thorn’s lucid" ([companion.gd](../game/companion.gd)) with [lucid.gdshader](../game/art/lucid.gdshader) over them.
+- **Nothing of theirs is saved.** Their record has no file, and `checkpoint` leaves a dream alone. They are made from a few things of the friend's record (`likeness`): profession, body, looks, clothes and weapon. Never what somebody carries or owns.
+- **How strong:** `measured` seeks one factor for all the friend's ranks, so that what they took comes to no more than the dreamer's own.
+- **What they do** is in [lucid_mind.gd](../game/server/lucid_mind.gd): every tick a way and a press, as a client would send them. They follow in their friend's footsteps, a place every metre, through doors, up stairs and through the doorways of the hive. If they fall behind for five seconds, are on another floor for two and a half, or their friend is suddenly somewhere else, they are simply there.
+- **People walk through lucids,** on the server (`bodies`) and in [prediction.gd](../game/prediction.gd), or one could stand in a doorway for good. Until 0.102 only their own. Only a healer who could mend them is held up, because mending is leaning.
+- **What they learn** comes out of `divert` in [sharing.gd](../game/server/sharing.gd), after real shares. It is kept in `lucid.json` in world-data until the friend signs in, and only then goes into their record. The same file has who has travelled with whom.
+- **Milestones** are `stood_` and the creature's id among somebody's visits. `witness` gives them to every real traveler who had a part in the fall ([draw.gd](../game/server/draw.gd) `took_part`, so only creatures with a draw can be one).
+- **What it costs:** thinking is about 15 millionths of a second a tick. Otherwise one lucid costs the server what one more player does.
+- **Two messages from the client,** `lucid` and `unlucid` with a name. [host.gd](../game/server/host.gd) `lucid` sees to it that they are friends, of another account, and that nobody of that account is signed in or aboard.
+
+## 0.102 · Orders for whoever walks with you
+
+- **[orders.gd](../game/orders.gd) is the row above the bar.** It knows nothing of lucids. `S_ORDERS` tells it, for each follower, the name they go by, what they are called, their order, how long they are still led, when they can be led again and which orders they know. It is sent whenever one of these changes (`lucids.stirred`). A follower of another kind needs an answer to `order` and `told` on the server and a line in `KNOWN` for every order that isn't there yet.
+- **One message from the client,** `order` with a word out of `ORDERS` in [lucid.gd](../game/server/lucid.gd). It goes to everybody who walks with that traveler. Only the nearest is led.
+- **What an order changes** is in [lucid_mind.gd](../game/server/lucid_mind.gd): whom `look` sees, how near `follow` keeps, and whether they follow at all (`idle`). `holds_back` keeps `strike` in world.gd from falling.
+- **Leading needs no message of its own.** The steering message has a third flag. With it, the way isn't the traveler's but the lucid's (`Guest.leads`). Both sides know tick by tick that the traveler stands still, so nothing has to be put right. The flag is worth nothing unless the server has begun it: then they only stand there.
+- **The view** goes over to the lucid and back (`orders.view`, in `centre_stage` and `sync_view` of coast.gd). The sound goes with it. What is loaded, lit and drawn still goes by the traveler, which is one reason for the 18 metres.
+- **The way back:** while led, a lucid lays its own trail backwards to its friend's footsteps, without the loops (`retrace`). The trail may have 120 places then, and 40 otherwise. `strayed` gives them 15 seconds as long as they pass places or get nearer, and five without.
+- **What ends it:** the time, another order, a blow, a fall on either side, any `action`, a work begun, another floor, or being too far apart.
+
+## 0.103 · The luggage tag
+
+[tag.gd](../game/tag.gd) says who gets it and whether it helps. The number is `beta_bonus` in the server's settings, which the host hands to the world and the world to each traveller's record as they come in (`book.early`). It is never saved. A client is told `early: true` in its view if it works at all, and never how much. Solo play never sets it.
+
+- **All that is learned comes through `absorb`** in [wardrobe.gd](../game/wardrobe.gd). A debt is paid first, at the usual rate. With the tag on the rest is multiplied and goes to `study(…, true)`, which begins the next set when one is done (`go_on`) and saves what has nowhere to go. A share is worked out before that, by the one who gives it, so it is multiplied once at most, for whoever gets it.
+- **Sets keep their usual size.** Larger ones would have to stay for ever, because the archive refuses a set that is larger than its teacher gives.
+- **`forget_ranks`** takes everything that is or came from ranks. The host's `reset-ranks` calls it on the file of somebody nobody is playing: one is signed out first, and for everyone the server has to be stopped.
+- **Archive 35** has nothing new in it. An older game would take a traveller with an item it doesn't know for spoilt, and reach for the copy before.
+- **What a lucid's friend learns** waits in `lucid.json`, at the usual rate, and goes through `absorb` when they come in. So it is multiplied then, if they have the tag on. `reset-ranks` empties it too (`emptied`), and whoever was dreaming of them stops.

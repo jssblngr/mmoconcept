@@ -3546,6 +3546,74 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.103 · You had to be there
+
+Version 0.103.0, protocol 94, archive 35, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--a-luggage-tag-for-the-closed-beta) · [How it works](technical-architecture.md#0103--the-luggage-tag) · [How to run a beta](host-guide.md#a-closed-beta)
+
+**Mac route, ten minutes, with a server.** Try it on a copy of world-data, or a new one.
+1. **Put `beta_bonus=25`** under `[server]` in `server.cfg`, start the server, and come in with a new traveler.
+2. **Train with Bram,** then see Varn at the yard gate and become a Fighter. The tag is round your neck. Is what it says clear?
+3. **I, then the tag.** Read its card. Take it off and put it on.
+4. **Get lessons from Kest and Orla,** press L and train one. Hunt for five minutes. Do the lessons come at a pace that is fun, or do they rush past you?
+5. **Watch the ledger** go on to another skill by itself. Do you mind?
+6. **Stop the server, `reset-ranks everyone`, start it again.** You are still a Fighter, with your things, and without a rank.
+
+**Only people can judge:** whether a week of this feels like a game or like a rush, and whether the numbers hold. After two and a half hours in a group of three with the tag on, everybody should have about 200 to 250 ranks.
+
+**Linux, Godot 4.7.2.** RESULTS
+
+- **New suite,** `tests/tag.gd`: who gets one and when, that it is multiplied once, after a debt and only while worn, twelve lives of random hunting with nothing lost and every save opening again, that nobody can pass it on, what a client is told, both ways of `reset-ranks`, among them a file that can't be read, which is left as it was, and somebody who learns asleep. Five faults put in on purpose were each found.
+- **New with a real server and client,** `tools/tag.sh`: a pledge to Varn, the satchel and the ledger by their own buttons, the host taking ranks back while they play and after the server has stopped, and the same world once the beta is over.
+- **Seen in pictures:** the tag's card in all three states, the ledger, and the character page. `tests/tag_views.gd` makes them.
+- **Found by measuring:** the first build renewed the set in training for ever. A bot that never opened its ledger needed 45 hours to 500 ranks, not 9. That is why it goes on to another skill now.
+- **Not tried on a Mac,** and nobody has played with it.
+
+## 0.102 · At your word
+
+Version 0.102.0, protocol 93, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--at-your-word) · [How it works](technical-architecture.md#0102--orders-for-whoever-walks-with-you)
+
+**Mac route, ten minutes, `Kettlewick.command`.** Bring Thorn along as in [0.101](#0101--fast-asleep), steps 1 to 3. Then in Mara's window:
+1. **Look at the small row above your bar.** Is it plain what each of the four is for, without pointing at them?
+2. **9, and walk off.** Thorn waits. Keep going: at about the edge of what you can see they give up and come after you.
+3. **8, and walk into a creature.** Thorn keeps right behind you and strikes nobody. **7,** and they join in.
+4. **0, and steer.** You are Thorn for 20 seconds. Does it feel sluggish next to steering yourself? Is it plain that Mara is standing there with nobody at home?
+5. **Lead them round behind a house and press 9.** Walk to the other side and press 7. Do they find their way?
+6. **Lead them while a creature is at Mara.** The first blow should bring you back.
+
+- **`tests/lucid.gd`,** about 25 seconds: every order, by itself and in a fight, who may give one, the edge of how far one can be led, and everything that ends it.
+- **Sent somewhere awkward and called from far off,** in the same suite. 54 times: led about at random from the font, inside houses, upstairs and at the doorways of the hive, told to wait, and left as far as Mara got, up to 35 metres. All 54 were with her again within 20 seconds. From the font, houses and upstairs, 27 of 30 came on foot. In the hive she was mostly through a doorway and too far off already before she called, and there they are simply with her.
+- **`sh tools/lucid.sh`,** a minute and a half, a real server and two clients: by the keys, by a click and by Esc. While Thorn was led 13 metres, Mara didn't move and nothing had to be put right. This run found that a client could think the rest was over a moment before the server did.
+- **Linux, Godot 4.7.2: 0 failures** in route, combat, traveler, replay, hunt, lucid, accounts, sharing, select, content, chunking, picture, leaks, draw, company, barrow, group, hands, teachers, coach, archery, bar, system, chat, wisp, canoe, `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`.
+- **Pictures** of the row, while they wait, while they are led and beside an open page, and of the Keys page (`tests/lucid_views.gd`, with `orders`).
+- **Not tried on a Mac,** and nobody has led one by hand. How it feels over a slow connection is unknown.
+
+## 0.101 · Fast asleep
+
+It comes with 0.102. [What was decided](decisions.md#29-december--fast-asleep) · [How it works](technical-architecture.md#0101--friends-who-walk-in-their-sleep)
+
+**Mac route, ten minutes, `Kettlewick.command`.** A development server and two windows, Mara and Thorn. Nothing touches your own world.
+1. **Stand the two together** for about ten seconds. On a real server it takes ten minutes.
+2. **In Mara's window:** O, choose Thorn, **Befriend**. Then close Thorn's window and wait about ten seconds.
+3. **O, choose Thorn, Bring along.** Is it plain at a glance that this isn't really Thorn? Too pale, or not enough?
+4. **Run about with them,** through a door, around the houses, and stop suddenly. Do they get in your way?
+5. **Go hunting.** Does it feel like company, or like a tool? Do they do anything foolish?
+6. **Bring Thorn back:** type 2 in the Terminal window and press Return. The lucid leaves, and Thorn hears what they dreamt.
+
+- **`tests/lucid.gd`,** a few seconds: who may come and who not, how strong they are, that no save is touched, that they count for nobody, what they learn and its measure for a day, following across country, through houses, over six flights of stairs, through all twenty doorways of the hive and after a leap, mending, raising, fighting, the milestones, and what outlasts a restart.
+- **`sh tools/lucid.sh`,** a minute, a real server and two clients: they meet, one signs out and comes along by the button on the page, both hunt, and the friend comes back and has learned it. The client also asks for five it may not have, and gets none. Mara walked straight through her lucid and was never put right.
+- **Bots, 30 to 40 fights each.** How often a bot won with one lucid, a Healer beside a Fighter or the other way round. About 15 points either way are chance.
+
+| You | Against | A lucid like you | Of a veteran, 1,000 ranks | Of a newcomer, 20 ranks | Two like you |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fighter, 60 ranks | 3 holt hounds | 38% | 35% | 25% | 97% |
+| Fighter, 150 ranks | 2 gloam hounds | 27% | 18% | 15% | 90% |
+| Healer, 60 ranks | 3 holt hounds | 68% | 65% | 63% | not tried |
+| Healer, 150 ranks | 2 gloam hounds | 43% | not tried | not tried | 100% |
+
+- **Linux, Godot 4.7.2: 0 failures** in route, combat, traveler, replay, hunt, lucid, accounts, sharing, select, content, chunking, picture, leaks, draw, company, barrow, group, hands, teachers, coach, `life.sh`, `shared.sh`, `online.sh` and `lucid.sh`. After those only how a lucid follows through the hive and a reused name were changed, and the lucid suite was run again.
+- **Pictures** of a lucid by day and by night and of the page (`tests/lucid_views.gd`).
+- **Not tried on a Mac,** and no person has played with one. In the hive they have only followed there, and never fought.
+
 ## 0.100 · Further north
 
 **Spoilers.** Version 0.100.0, protocol 91, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--further-north) · [The design, with spoilers](upper-lakes.md) · [How it works](technical-architecture.md#0100--the-upper-lakes)

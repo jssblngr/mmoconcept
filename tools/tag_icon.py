@@ -1,5 +1,5 @@
 """Draw game/icons/own/tag.svg, the luggage tag from the Marigold's first crossing
-(0.101). Ours, CC0.
+(0.103). Ours, CC0.
 
     python3 tools/tag_icon.py
 

@@ -166,6 +166,7 @@ func start(args):
 	world.weather.new_stars.restore(vault.sky())
 	world.coach.short = World.Coach.Haul.read(vault.coach())
 	world.named.falls = World.Named.read(vault.named())
+	world.lucids.restore(vault.lucids())
 	world.early = settings.values.beta_bonus
 	if world.early>1:
 		log_line("Closed beta · the luggage tag teaches %d times as much (beta_bonus)" % world.early)
@@ -676,6 +677,7 @@ func handle(s: Session,msg: Array):
 				send(s.peer,Protocol.S_NOTICE,["create",problem])
 				return
 			vault.owners[who] = s.account.id
+			world.lucids.forget(who)
 			log_line("New traveler %s for %s" % [who,s.account.name])
 			send_characters(s)
 		"enter":
@@ -719,8 +721,40 @@ func handle(s: Session,msg: Array):
 		"roster":
 			if g:
 				send_roster(s)
+		"lucid","unlucid":
+			if not g or world.tick-s.befriended<FRIEND_GAP:
+				return
+			s.befriended = world.tick
+			var other := text_arg(msg,1).strip_edges().capitalize()
+			var line: String = lucid(s,g,other) if op=="lucid" else world.lucids.let_go(s.who,other)
+			if line:
+				world.tell(s.who,World.Sharing.MARK+line)
+		"order":
+			# What those who walk with them are to do (server/lucid.gd).
+			if not g or not world.lucids.ORDERS.has(text_arg(msg,1)):
+				return
+			g.idle_tick = world.tick
+			var line: String = world.lucids.order(g,text_arg(msg,1))
+			if line:
+				g.fight.log_event(line)
 		_:
 			strike(s)
+
+# A friend is to walk along in their sleep. That nobody of that account is up and
+# about only the host knows for certain: they may still be aboard ship.
+func lucid(s: Session,g,who: String) -> String:
+	var Lucid := World.Lucid
+	if g.light or g.fight.player.health<=0:
+		return Lucid.line("down",who)
+	var owner: String = vault.owners.get(who,"")
+	if owner==s.account.id:
+		return Lucid.line("own",who)
+	if not owner or who not in vault.friends_of(s.account):
+		return Lucid.line("stranger",who)
+	for other in sessions.values():
+		if other.account.id==owner and (other.who or other.passenger):
+			return Lucid.line("awake",who)
+	return world.lucids.call_for(g,who,owner)
 
 func enter(s: Session,who: String):
 	if s.who or s.passenger:
@@ -837,7 +871,7 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		g.idle_tick = world.tick
 		var question := Muse.tidy(key)
 		if question and muse.enabled and g.speaker==id and World.Residents.within(g.fight.motion.point,id) and g.fight.player.health>0:
-			muse.ask(s.who,id,question,world.clock.hour,world.people.keys(),answered.bind(s.who,id))
+			muse.ask(s.who,id,question,world.clock.hour,world.people.keys().filter(func(who): return world.people[who].peer),answered.bind(s.who,id))
 		return
 	var result: Dictionary = world.action(g,number,verb,id,key)
 	if result.erase("sails"):
@@ -909,13 +943,18 @@ func herald(who: String):
 		if s.who and s.who!=who and s.account.get("friends") is Array and who in s.account.friends:
 			world.tell(s.who,World.Sharing.MARK+who+" has arrived.")
 
-func keep_sky():
+const LUCIDS_EVERY := 600        # ticks between two writes of what lucids have learned
+var lucids_kept := 0
+func keep_sky(whatever:=false):
 	if world.weather.new_stars.changed:
 		world.weather.new_stars.changed = not vault.keep_sky(world.weather.new_stars.record())
 	if world.coach.changed:
 		world.coach.changed = not vault.keep_coach(world.coach.short)
 	if world.named.changed:
 		world.named.changed = not vault.keep_named(world.named.falls)
+	if world.lucids.changed and (whatever or world.tick-lucids_kept>=LUCIDS_EVERY):
+		lucids_kept = world.tick
+		world.lucids.changed = not vault.keep_lucids(world.lucids.record())
 
 # ---------------------------------------------------------------- loop
 
@@ -1025,6 +1064,10 @@ func run_tick():
 			if sessions.has(peer):
 				tell_shares(sessions[peer])
 	world.notices.clear()
+	for who in world.lucids.stirred:
+		if by_character.has(who):
+			send(by_character[who],Protocol.S_ORDERS,world.lucids.told(who))
+	world.lucids.stirred.clear()
 	if world.tick%ROSTER_EVERY==0:
 		tell_who()
 	for peer in drops.keys():
@@ -1125,7 +1168,8 @@ func housekeeping():
 		begin_backup("auto")
 
 func save_all():
-	keep_sky()
+	world.lucids.changed = true      # and who has begun to know whom
+	keep_sky(true)
 	vault.keep_tokens()
 	for g in world.people.values():
 		g.dirty = true
@@ -1134,7 +1178,7 @@ func save_all():
 # The world as it is at this moment, on a thread of its own, and nobody waits for it
 # (server/bundle.gd). Everything that has changed is handed over first.
 func begin_backup(label: String):
-	keep_sky()
+	keep_sky(true)
 	for g in world.people.values():
 		if g.dirty:
 			world.checkpoint(g)

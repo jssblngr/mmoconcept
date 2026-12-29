@@ -83,7 +83,7 @@ func listed():
 		for hit in pattern.search_all(FileAccess.get_file_as_string(path)):
 			var name_: String = hit.get_string(1)
 			if name_ in ["0","2","3","4","5","7","8"]:
-				continue          # 1 – 6 and 1 – 9
+				continue          # 1 – 6, 1 – 9 and 7 – 0
 			found += 1
 			check(spelled.get(name_,name_) in shown,"%s in %s is on the Keys page" % [name_,path])
 	check(found>40,"the keys were found (%d)" % found)

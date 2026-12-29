@@ -1,4 +1,4 @@
-# 0.101 The luggage tag of a closed beta: who is given one, what it does and to whom, that
+# 0.103 The luggage tag of a closed beta: who is given one, what it does and to whom, that
 # nothing learned with it on is lost, that nobody can pass it on, what it is when the beta
 # is over, and the host's reset-ranks.
 #
@@ -307,6 +307,36 @@ func two_of_them():
 	b.book.lessons.Poise = 0
 	w.sharing.divert("Mara",rat,1000)
 	check(b.book.practice==share*TIMES,"it is multiplied once, by whoever gets it")
+	asleep(rat,share)
+
+# A friend who walks along in their sleep (server/lucid.gd) learns as from a share: the
+# usual amount for as long as they sleep, and many times as much once they are here.
+func asleep(rat: Dictionary,share: int):
+	world(TIMES)
+	var file := FileAccess.open(w.path_for("Thorn"),FileAccess.WRITE)
+	var b := pupil()
+	take(b,"Poise")
+	file.store_string(JSON.stringify(b.as_they_stand()))
+	file.close()
+	var a = enter("Mara")
+	w.lucids.met[w.lucids.pair("Mara","Thorn")] = w.lucids.enough()
+	check("fast asleep" in w.lucids.call_for(a,"Thorn"),"a friend walks along")
+	var l = w.lucids.with("Mara")[0]
+	check(l.book.worn.Neck=="" and l.book.early==1,"without the tag")
+	w.sharing.divert("Mara",rat,1000)
+	var gain: int = w.lucids.asleep.Thorn.gain
+	check(gain>0 and gain<=share,"what they learn is no more than a share: %d" % gain)
+	var g = enter("Thorn")
+	check(g.book.practice==gain*TIMES and w.lucids.asleep.Thorn.gain==0,"and many times that when they wake with the tag on: %d" % g.book.practice)
+	# Unless their host has taken it back before.
+	w.leave("Thorn")
+	w.people.erase("Thorn")
+	check("fast asleep" in w.lucids.call_for(a,"Thorn"),"once more")
+	w.lucids.asleep.Thorn.merge({"gain":0,"today":0},true)
+	w.sharing.divert("Mara",rat,1000)
+	check(w.lucids.asleep.Thorn.gain>0,"they learn again")
+	w.lucids.unlearn("Thorn")
+	check(w.lucids.out.is_empty() and w.lucids.asleep.Thorn.gain==0 and w.lucids.changed,"with their ranks gone nobody dreams of them, and that is gone too")
 
 # ---------------------------------------------------------------- theirs alone
 
@@ -410,14 +440,20 @@ func by_the_host():
 	var spoilt := FileAccess.open(vault.characters_dir()+"Bad.json",FileAccess.WRITE)
 	spoilt.store_string("{ not a traveller")
 	spoilt.close()
+	var dreamt := {"gain":70,"day":20000,"today":70,"with":"Oak","beast":"rat"}
+	var sleepers := {"met":{"Mara Oak":600},"asleep":{"Mara":dreamt,"Thorn":dreamt.duplicate(),"Wren":dreamt.duplicate(),"Bad":dreamt.duplicate()}}
+	check(vault.keep_lucids(sleepers),"what they learned asleep")
 	check(Admin.run(null,vault,"reset-ranks").begins_with("No such traveler") and Admin.run(null,vault,"reset-ranks Nobody").begins_with("No such traveler"),"it wants a name")
 	check(ranks_of(vault,"Mara")>500,"and touches nobody without one")
 	check(Admin.run(null,vault,"reset-ranks mara")=="Mara begins again without ranks." and ranks_of(vault,"Mara")==0 and ranks_of(vault,"Wren")>500,"one of them")
+	check(gains(vault)==[0,70,70,70],"and what they learned asleep, but nobody else's: %s" % [gains(vault)])
 	check(Admin.run(null,vault,"reset-ranks Thorn")=="Thorn had no ranks.","somebody without any")
+	check(gains(vault)==[0,0,70,70],"who may still have learned something asleep")
 	check(Admin.run(null,vault,"reset-ranks Bad").begins_with("Could not read"),"and somebody who can't be read")
 	var answer: String = Admin.run(null,vault,"reset-ranks everyone")
 	check(answer.begins_with("Without ranks again: 1. Had none: 2.") and "keep theirs: Bad" in answer,"everybody else: "+answer)
 	check(ranks_of(vault,"Wren")==0,"Wren too")
+	check(gains(vault)==[0,0,0,70] and vault.lucids().met=={"Mara Oak":600.0},"asleep or awake, and they still know each other")
 	check(FileAccess.get_file_as_string(vault.characters_dir()+"Bad.json")=="{ not a traveller","and what can't be read is left as it was")
 	# What was before can be had back.
 	var zips := Array(DirAccess.get_files_at(vault.path("backups"))).filter(func(f): return "ranks" in f)
@@ -429,6 +465,9 @@ func by_the_host():
 	check(old is Dictionary and old.practice>1000,"with everybody's ranks in it")
 	check(Vault.reserved("Everyone"),"nobody can be called Everyone")
 	vault.release()
+
+func gains(vault) -> Array:
+	return ["Mara","Thorn","Wren","Bad"].map(func(who): return int(vault.lucids().asleep[who].gain))
 
 func ranks_of(vault,who: String) -> int:
 	var b = Admin.opened(vault,who)
