@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "So many random keybinds and buttons presses, especially for our solo dev mode. Can we please move all of the dev actions into a single organized panel under one button". Then: "how about shift f12 instead."
 
-**On `claude/dev-panel`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.103.0`, protocol 94, archive 34, tile check still `79607d6d04d4`, on top of 0.102. Solo play only, but for one button on a private development server.
+**On `main` since 29 December.** The creator saw a picture of it and put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.103.0`, protocol 94, archive 34, tile check still `79607d6d04d4`, on top of 0.102. Solo play only, but for one button on a private development server.
 
 - **Shift+F12 opens one panel** at the right, with all that had a key, in six groups. Point at a button to read what it does. What is switched on is gold, and what can't be done now is grey and says why.
 - **An orange mark** is on whatever the save keeps. **Erase everything** asks, with its answer in another place than the button.
