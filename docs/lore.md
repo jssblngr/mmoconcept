@@ -2,7 +2,7 @@
 
 **Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
 
-[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Trainers that pull](#trainers-that-pull) · [Still to talk about](#still-to-talk-about)
+[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Trainers that pull](#trainers-that-pull) · [The Fallow](#the-fallow) · [Still to talk about](#still-to-talk-about)
 
 ## Decided
 
@@ -586,6 +586,89 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 **Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
+## The Fallow
+
+*Where nobody can dream of you. Begun with the creator on 30 December 2026. Nothing here is built.*
+
+### The creator's direction
+
+1. **An underground place of the Earth's,** built "with the purpose to protect people from the moon's influence on their dreams".
+2. **Whoever signs out there still learns a little,** "not as much as they could potentially get being a lucid, but not nothing, either. Just a small amount."
+3. **It "blocks your mind from the moon's influence, and you cannot be summoned".** This takes the place of a switch for people who don't want to be dreamt of.
+4. **It isn't called a library.** That is Clan Lord's place for the same thing.
+
+### Proposals
+
+**The name.** Fallow ground is a field left unsown for a year so that it can bear again. Nothing seems to happen, and that is how it gets better. Signing out there is *lying fallow*. *Going to ground* is taken: that is what the fallen do. A quick search found no place of this name in a game, only a [game called Fallow](https://gist.github.com/vmedea/c7ac88e7e2e5041c36b439404cfdadcb) from 2021 about something else. It wasn't a thorough one.
+
+**The story.** *First draft. South Farms would tell you this, if you asked about the field.*
+
+> There was a woman in South Farms who woke up every morning more tired than she'd gone to bed, with wet boots, from somewhere she'd never been.
+>
+> She took it up with the Moon. “You borrow a dream from me every night,” he said. “Some nights somebody borrows you.”
+>
+> “I never said they could.”
+>
+> “No,” said the Moon. “You never asked what it cost.”
+>
+> So she took it up with the Earth. He didn't say anything. He moved over. She dug until the light gave out, and lay down, and the Moon went round and round that field all night with his lantern and his book, and couldn't find her.
+>
+> In the morning everything she'd done the day before was still there, right where she'd put it. He never throws anything away.
+>
+> They've not sown that field since. You don't plough over somebody who's asleep.
+
+**What it explains**
+
+| In play | In the story |
+| --- | --- |
+| A friend can bring your lucid along | You borrow a dream every night, and some nights the Moon lends *you* out. That is what he takes for it, and he never mentions it |
+| You wake and have forgotten all but a face | "Back by morning." He has his dreams in before breakfast |
+| You learn a little in the Fallow | A dream that goes back takes a bit of the day along with it. Down there nothing is taken, so what you did has time to settle |
+| A lucid can learn more | You went somewhere. Nobody learns anything new lying down |
+| It comes to an end if you stay away | There is only so much of a day to settle |
+
+**How it looks.** Every field in South Farms is sown but one. In the middle of the long grass is a low hump with a door in it. The steps go down until the light gives out. Below are roots for rafters, and beds cut into the clay like shelves in a larder. Whoever is asleep there is a hump under a brown blanket. Nobody reads out who it is. That would be rude.
+- *No light goes further than the last step.* Torches are put out, and embers are kept in the pocket. The blue glow goes out by itself: it was the Moon's anyway.
+- *No creature comes in.* You can hear digging, a long way off. That is the hive. "They're only next door. Very regular hours."
+
+**Moll, who keeps it,** small, old and very content. She hasn't slept above ground in thirty years.
+- "Boots there. Light out. Mind your head. Mind the other heads."
+- "He'll be up there now, going round and round with his little lamp. Let him."
+- "You'll not dream. People ask what it's like. It's like being a turnip. I mean that kindly."
+- "There was a bear in here first. She got up. Nobody said anything, but it was awkward."
+- "The cheerful people offered us a lamp, so it wouldn't be dark. I said it's supposed to be dark. They've offered eleven times."
+- "I was going to do something, once. I forget what. It can't have been important."
+- "I haven't wanted a thing in thirty years. It's ever so restful."
+
+**What nobody says about Moll.** In the story that every child knows, the Nobody had a body and it was warm, "and I can't think what to do with it". So the Moon lent it a dream. Somebody who never has one again is content, kind, and has no idea what they'd like. She's a little of the way back to being nobody.
+- **It never happens to a player,** and nobody loses anything by sleeping there. To say no to being dreamt of must not feel like a punishment.
+- **It gives the Earth his own kind of too much.** The Requited give the Sun everything back. Moll gives the Moon nothing any more. Whoever would rather not wake up at all is still missing, and belongs to the Moon.
+- **It pairs with Cobb.** He hasn't had a dream since they put the lamp in. She hasn't had one since she went below. One has too much light for the Moon to come in, the other too much dark. If those two ever met, they'd find out something.
+- **The Bear** lay down all winter to pay the Earth back, and it doesn't count if you get up. So nobody pays off what they owe by a nap.
+
+**How people find it.** Somebody who has been dreamt of for the first time gets a remark in Pebblewick, once.
+- Ena: "You look as though somebody's been wearing you. There's a field in South Farms, if you mind. Some don't."
+- Orris: "I slept down there once. Best night of my life. I've nothing to say about it. That's what was good about it."
+- In South Farms: "That one's resting." *The field?* "Also the field."
+- Seren: "You've been under. He came looking for you."
+- Pip: "You smell of potatoes. Did nobody turn you?"
+
+**What it says**
+- Lying down: "You lie down in the dark. The Moon won't find you here."
+- Waking: "You slept like a stone." And if there was something: "What you did before you slept has settled."
+- To whoever tries to bring you: "You look for Thorn, and find only earth."
+
+**How much.** *Not tried.* A third of what a lucid can learn in a day, so 300 at most: about three minutes of a Fighter's hunting. And in all no more than a tenth of what you learned by playing since you last lay there. So whoever plays a little has it all after a day or two, whoever stays away for a month gets no more than that, and somebody who never plays gets nothing. That follows from the story, since only what you did can settle, and it keeps to the direction that [nobody gains by being away](decisions.md#29-december--waking-up).
+
+**The risk: that everybody sleeps there** and nobody is left to bring along. Then the Fallow has ended lucids. Three things speak against it.
+- *It pays less.* A friend who hunts with your lucid for about half an hour has already taught you more than a day in the Fallow. *Reckoned from what the bots learn in an hour, not measured.*
+- *It's a walk,* one or two minutes from Pebblewick, and has to be chosen every time.
+- *Friends can see it.* The Travelers page would say that Thorn is lying fallow, so somebody can ask them to sleep outside tomorrow.
+
+It also gives something to people nobody brings along. Until now only somebody with friends could learn while away.
+
+**Later, perhaps:** a second one further inland, so that nobody has to run home to be left alone.
+
 ## Who notices how you lean
 
 *The creator's direction, 24 December: training more fully towards one side changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." The lines below are drafts. Nothing is built.*
@@ -614,4 +697,5 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
 5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
-6. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
+6. **[The Fallow](#the-fallow):** the name, whether what settles depends on what you played, and Moll.
+7. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

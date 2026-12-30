@@ -1867,7 +1867,7 @@ They are gone from today's files. The Git history still has them.
 
 **Not decided.**
 - Whether there should ever be more than one, and what for. Clearing a part of the Delves is an idea, but nothing there counts as cleared yet.
-- Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in.
+- Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in. *Creator direction, 30 December: not by a switch but by a place, underground, where one can sign out and be left alone. Not built. [The idea so far](lore.md#the-fallow), with spoilers.*
 - Whether a lucid may go wherever its friend has never been. Now it may.
 - Solo play has none.
 
