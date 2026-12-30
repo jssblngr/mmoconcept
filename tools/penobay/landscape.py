@@ -57,6 +57,12 @@ RAPIDS = [
     (2053,3647,2.0,"pitted_boulder"),(2070,3553,2.1,"mossy_rock_b"),(2082,3546,1.7,"pitted_boulder"),
     (2073,3537,2.5,"mossy_rock_b"),(2091,3539,1.8,"mossy_rock_e"),
 ]
+# Every field in South Farms is sown but one (0.105): somebody lies asleep under it. It
+# is one of FIELDS all the same, so that the hedges stand round it and no tree in it.
+# FALLOW is where the hump in it stands (game/data/fallow.json has it too).
+FALLOW_FIELD = [(1597,3450),(1703,3422),(1742,3314),(1648,3292)]
+FALLOW = (1668,3378)
+LONG_GRASS = 4               # in crops.png (game/world/harvest.gd LONG)
 # Field corners follow the farm lanes. Opposite sides need not be parallel.
 # The first edge sets the plough direction.
 FIELDS = [
@@ -308,6 +314,10 @@ class Landscape:
         sand = Image.fromarray(np.uint8(distance<beach)*255).resize((WIDTH,HEIGHT),0)
         self.ground.paste(SAND, mask=sand)
         for j,pts in enumerate(FIELDS):
+            if pts==FALLOW_FIELD:
+                crops.polygon(pts,fill=LONG_GRASS)
+                crops.line(pts+pts[:1],fill=0,width=5)
+                continue
             draw.polygon(pts,fill=EARTH)
             crops.polygon(pts,fill=1+j%3)
             a,b = pts[:2]
@@ -344,6 +354,10 @@ class Landscape:
         # Bare earth under the cave, a little inside its knoll's outline.
         for x,y,r in [(1400,4112,14.5),(1390,4111,7),(1410,4112,7),(1410,4118,6.5),(1405,4101,4)]:
             oval(draw,x,y,r,EARTH)
+        # And under the hump in the field nobody ploughs.
+        for x,y,r in [(0,0,14.5),(-10,-1,7),(10,0,7),(10,6,6.5),(5,-11,4)]:
+            oval(draw,FALLOW[0]+x,FALLOW[1]+y,r,EARTH)
+            oval(crops,FALLOW[0]+x,FALLOW[1]+y,r+3,0)
         # Trodden clay in and before the mouth of the hive (0.49).
         for x,y,r in [(1752,4968,14.5),(1744,4967,8),(1761,4968,7.5),(1758,4957,5),(1760,4949,5)]:
             oval(draw,x,y,r,EARTH)

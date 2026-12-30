@@ -14,6 +14,7 @@ const Profile = preload("res://client/profile.gd")
 const Protocol = preload("res://protocol.gd")
 const Album = preload("res://album.gd")
 const Furrows = preload("res://furrows.gd")
+const Cave = preload("res://world/pieces/cave.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
 const FINAL := ["elsewhere","idle","kicked","disabled","logout","flood","protocol"]
@@ -45,6 +46,7 @@ var quick := ""
 var quick_step := ""
 var selected := ""
 var shares := {"names":[],"out":[],"in":[],"friends":[]}
+var fallow := []             # which friends lie fallow (fallow.gd)
 var characters := {}
 var resolving := -1
 var resolve_left := 0.0
@@ -463,6 +465,10 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			closed = data
 		Protocol.S_ORDERS:
 			coast.orders.hear(data)
+		Protocol.S_FALLOW:
+			fallow = data[0]
+			Cave.asleep = Cave.LOCALS+data[1]
+			roster.refresh()
 		Protocol.S_ROSTER, Protocol.S_CAME, Protocol.S_SHARES:
 			if bytes[0]==Protocol.S_ROSTER:
 				shares = data

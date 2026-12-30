@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","upper","refuge"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -219,6 +219,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"loans": return build_loans(c,source,raw("residents",sources))
 		"strays": return build_strays(c,source,raw("residents",sources))
 		"lucid": return build_lucid(c,source,raw("creatures",sources))
+		"fallow": return build_fallow(c,source,raw("residents",sources))
 		"sunfire": return build_sunfire(c,source)
 		"upper": return build_upper(c,source)
 		"refuge": return build_refuge(c,source,raw("residents",sources))
@@ -1040,7 +1041,7 @@ static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
 
 # Friends who walk along in their sleep (server/lucid.gd).
 const LUCID := ["together","together_dev","near","a_day","day_most","rest","stays","waits","lead","lead_rest","reach","wakes","wakes_dev","almost","over","both"]
-const LUCID_LINES := ["comes","goes","none","already","stranger","new","own","awake","woke","full","danger","down","tired","fallen","lost","behind","leads","opens","start","sleepy","hands","apart","stirs","almost","near","settles","dreamt","crowd","learned"]
+const LUCID_LINES := ["comes","goes","none","already","stranger","new","own","awake","woke","full","danger","down","tired","fallen","lost","behind","leads","opens","start","sleepy","hands","apart","stirs","almost","near","door","under","earth","settles","dreamt","crowd","learned"]
 static func build_lucid(c: Checker,source: Dictionary,creatures) -> Dictionary:
 	c.only(source,["about","most","places","milestones","whole","whole_most","lines"]+LUCID,"the file")
 	var out := {"most":c.whole(source,"most","the file",0),"places":c.whole(source,"places","the file",0),"milestones":[],"whole":[],"whole_most":c.number(source,"whole_most","the file",0,1),"lines":{}}
@@ -1068,6 +1069,33 @@ static func build_lucid(c: Checker,source: Dictionary,creatures) -> Dictionary:
 	c.only(lines,LUCID_LINES,"lines")
 	for key in LUCID_LINES:
 		out.lines[key] = c.text(lines,key,"lines")
+	return out
+
+# Where nobody can be dreamt of (fallow.gd).
+static func build_fallow(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","at","part","a_day","keeps","day_dev","lines","remarks"],"the file")
+	var out := {"at":c.point(source,"at","the file"),"part":c.number(source,"part","the file",0,1),"a_day":c.number(source,"a_day","the file",0,1),
+		"keeps":c.number(source,"keeps","the file",0,365),"day_dev":c.number(source,"day_dev","the file",1,86400),"lines":{},"remarks":[]}
+	var lines: Dictionary = c.group(source,"lines","the file")
+	var said := ["in","torch","ember","glow","woke","settled","quit"]
+	c.only(lines,said,"lines")
+	for key in said:
+		out.lines[key] = c.text(lines,key,"lines")
+	for r in source.get("remarks") if source.get("remarks") is Array else []:
+		if not r is Dictionary:
+			c.say("each of the remarks should be a group in { }.")
+			continue
+		c.only(r,["who","after","line"],"remarks")
+		var one := {"who":c.text(r,"who","remarks"),"after":c.text(r,"after","remarks"),"line":c.text(r,"line","remarks")}
+		if residents is Dictionary and not section(residents,"residents").has(one.who):
+			c.say('remarks: there is no resident "%s" in residents.json.%s' % [one.who,c.guess(one.who,section(residents,"residents").keys())])
+		if one.after not in ["dreamt","lain"]:
+			c.say('remarks: "after" should be dreamt or lain, not "%s".' % one.after)
+		if out.remarks.any(func(other): return other.who==one.who):
+			c.say('remarks: "%s" is there twice. Each of them says one thing.' % one.who)
+		if digits.search(one.line):
+			c.say('remarks: "%s" should not show numbers.' % one.line)
+		out.remarks.append(one)
 	return out
 
 # The lost lights a healer brings home (strays.gd). Spoilers.

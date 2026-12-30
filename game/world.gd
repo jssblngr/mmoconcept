@@ -42,6 +42,7 @@ const FRIENDS := "user://friends-v1/"
 const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const Lucid = preload("res://server/lucid.gd")
+const Fallows = preload("res://server/fallow.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Wisp = preload("res://wisp.gd")
@@ -61,6 +62,7 @@ const GUESS_TICKS := 6    # repeat the last direction this long while inputs are
 var storage: String
 var sharing = Sharing.new(self)
 var lucids = Lucid.new(self)     # friends who walk along in their sleep
+var fallow = Fallows.new(self)   # and those nobody can dream of (fallow.gd)
 var draw
 # [character name, line] for the host to deliver to that character only.
 var notices := []
@@ -114,6 +116,7 @@ class Guest:
 	var active := false
 	var let_go := 0       # times they have let a string go, as they count it
 	var leads := []       # where they send the lucid they lead (server/lucid.gd): [way, pressing]
+	var below := false    # whether they are in the Fallow (server/fallow.gd)
 	var tending := false
 	var step_origin := Vector2.ZERO
 	var moved_tick := -1
@@ -520,6 +523,7 @@ func join(who: String,peer: int,owner:="") -> String:
 	wake_around(g.fight.motion.point)
 	lucids.wake(g)
 	lucids.remember(g)
+	fallow.wake(g)
 	return ""
 
 var arrivals := 0
@@ -615,6 +619,7 @@ func leave(who: String):
 		Loan.end(g.book)
 		g.dirty = true
 	checkpoint(g)
+	fallow.leave(g)
 	if not g.threatened():
 		gone(g)
 
@@ -993,6 +998,7 @@ func live():
 			repaid(g)
 			if g.peer:
 				lucids.meet(g)
+				fallow.pass_by(g)
 		var f = g.fight
 		var m = f.motion
 		var p: Vector2 = m.point

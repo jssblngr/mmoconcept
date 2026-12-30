@@ -42,6 +42,16 @@ const BURROW := {"id":"burrow","clay":true,
 	"passages":[[3.5,4.6,9.0,20.1,1.8],[1.2,3.4,-5.4,-1.2,1.6],[-5.4,-1.2,-4.0,-4.4,1.7],[-4.0,-4.4,-4.0,-14.2,1.9],[4.6,2.4,10.6,-5.4,1.4]],
 	"pillars":[[1.2,6.4,.36,1.4],[12.0,-6.8,.42,1.6]],
 	"caps":[[-7.7,-2.4,.7],[11.9,-3.6,.6],[-6.6,-3.6,.5]]}
+# The Fallow (0.105, fallow.gd): dug by hand under a field nobody sows. A low green hump
+# with a door from outside, and within a hall and two rooms with beds cut in their walls.
+# beds: x, z, and which way the foot of it looks, in degrees (0 is south). roots: where
+# one hangs across a room, from, to.
+const FALLOW := {"id":"fallow","clay":true,"green":true,"caps":[],
+	"rooms":[[2.6,3.2,4.4],[-8.8,.8,4.3],[8.8,-6.6,4.2]],
+	"passages":[[3.5,4.6,9.0,20.1,1.45],[-1.0,2.4,-6.4,1.2,1.35],[4.4,.4,7.6,-4.0,1.35]],
+	"pillars":[],
+	"beds":[[-.2,-.35,0.0],[2.9,-.55,0.0],[-12.3,-1.2,35.0],[-9.9,-2.75,0.0],[-7.3,-2.6,-20.0],[-12.4,2.6,90.0],[6.0,-9.2,40.0],[8.6,-10.0,0.0],[11.3,-9.0,-35.0],[12.4,-6.2,-90.0]],
+	"roots":[[-1.6,1.0,6.6,2.2],[-.6,5.4,5.8,.2],[-12.6,1.6,-5.4,-.8],[-10.6,-3.0,-7.4,4.4],[5.2,-7.6,12.4,-5.4],[8.0,-10.4,10.6,-3.0]]}
 const CELL := .8
 const COLS := 53
 const ROWS := 48
@@ -58,11 +68,14 @@ static var _rocks := {}
 static var _glow: StandardMaterial3D
 static var _outlines := {}
 const SPAN := 44.0                      # metres the curtain's outline covers
-@export_enum("wickless","burrow") var dug := "wickless"
+@export_enum("wickless","burrow","fallow") var dug := "wickless"
 var stream: Node
 var shell: MeshInstance3D
 var room: MeshInstance3D
 var curtain: MeshInstance3D
+var grass: MultiMeshInstance3D      # on the Fallow's hump only,
+var eyes: OmniLight3D               # and in it
+const EYES := 4.4
 var reveal := 0.0
 var opened := false
 var door = null             # seen through a doorway of the hive (doorway.gd)
@@ -83,7 +96,7 @@ static func rough(p: Vector2,wide: float) -> float:
 	return lerpf(lerpf(hashed(x,y),hashed(x+1,y),f.x),lerpf(hashed(x,y+1),hashed(x+1,y+1),f.x),f.y)*2.0-1.0
 
 func plan() -> Dictionary:
-	return BURROW if dug=="burrow" else WICKLESS
+	return FALLOW if dug=="fallow" else BURROW if dug=="burrow" else WICKLESS
 
 # Dry all through (roofs.gd): a square about each room, and a strip along each
 # passage. The way in only from under the arch.
@@ -224,7 +237,15 @@ static func ring_circles(plan_:=WICKLESS) -> Array:
 				_circles.append(Vector3(p.x,p.y,R))
 	for c in plan_.pillars:
 		_circles.append(Vector3(c[0],c[1],c[2]))
+	for bed in plan_.get("beds",[]):
+		for k in [-.72,-.24,.24,.72]:
+			var p := lying(bed)*Vector3(k,0,.05)
+			_circles.append(Vector3(p.x,p.z,.46))
 	return _circles
+
+# Where a bed stands: x along it, z out into the room.
+static func lying(bed: Array) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP,deg_to_rad(bed[2])),Vector3(bed[0],0,bed[1]))
 
 static func loops(plan_:=WICKLESS) -> Array:
 	var next := {}
@@ -263,6 +284,15 @@ func _ready():
 	room.name = "_Room"
 	room.visible = false
 	add_child(room)
+	if plan().get("green",false):
+		# No flame burns down here, but eyes get used to the dark.
+		eyes = OmniLight3D.new()
+		eyes.light_color = Color(.86,.74,.60)
+		eyes.light_energy = EYES
+		eyes.omni_range = 10.5
+		eyes.omni_attenuation = .7
+		eyes.light_specular = 0.0
+		room.add_child(eyes)
 	curtain = MeshInstance3D.new()
 	curtain.name = "_Curtain"
 	curtain.visible = false
@@ -303,12 +333,26 @@ func show_hill(ground: Callable):
 	shell.name = "_Hill"
 	shell.mesh = cut.hill if cut else hill_mesh(ground,hill_look(plan()),plan())
 	add_child(shell)
+	if plan().get("green",false):
+		grass = MultiMeshInstance3D.new()
+		grass.name = "_Grass"
+		grass.multimesh = cut.grass if cut else hill_grass(ground,plan())
+		grass.material_override = ShaderMaterial.new()
+		grass.material_override.shader = preload("res://art/turf.gdshader")
+		grass.material_override.set_shader_parameter("atlas",preload("res://art/flora/undergrowth.png"))
+		grass.material_override.set_shader_parameter("mound",Vector4(global_position.x,global_position.z,HALF.x,HALF.y))
+		grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		grass.visibility_range_end = 105.0
+		add_child(grass)
 
 static func hill_look(plan_: Dictionary) -> ShaderMaterial:
 	var skin := ShaderMaterial.new()
 	skin.shader = preload("res://art/cave_hill.gdshader")
 	skin.set_shader_parameter("grain",GRAIN)
-	if plan_.clay:
+	if plan_.get("green",false):
+		skin.set_shader_parameter("green",1.0)
+		skin.set_shader_parameter("sward",preload("res://art/textures/meadow-grass/color.jpg"))
+	elif plan_.clay:
 		skin.set_shader_parameter("clay",1.0)
 	return skin
 
@@ -336,7 +380,10 @@ static func quarry(job: Dictionary) -> Dictionary:
 	var ground := func(p: Vector2) -> float:
 		var there := here*Vector3(p.x,0,p.y)
 		return Ground.height(posts,there.x,-there.z)-here.origin.y
-	return {"hill":hill_mesh(ground,job.skin,job.plan),"room":inside_mesh(ground,job.plan)}
+	var out := {"hill":hill_mesh(ground,job.skin,job.plan),"room":inside_mesh(ground,job.plan)}
+	if job.plan.get("green",false):
+		out["grass"] = hill_grass(ground,job.plan)
+	return out
 
 # The tile's ground under a point of ours, against our own foot.
 func lay_of_the_land(p: Vector2) -> float:
@@ -372,7 +419,13 @@ func _process(dt: float):
 	stream.roofs[get_instance_id()] = smoothstep(DUSK[0],DUSK[1],local.distance_to(MOUTH)) if opened else 0.0
 	if within or reveal>0:
 		shell.mesh.surface_get_material(0).set_shader_parameter("feet",Vector3(p.x,stream.map.height(p),-p.y))
+		if grass:
+			grass.material_override.set_shader_parameter("feet",Vector3(p.x,stream.map.height(p),-p.y))
 	curtain.material_override.set_shader_parameter("feet",local)
+	if opened and shown!=asleep and room.mesh:
+		lay_down()
+	if eyes and opened:
+		eyes.position = Vector3(local.x,lay_of_the_land(local)+3.4,local.y+.6)
 	var next := move_toward(reveal,1.0 if opened else 0.0,dt*4.0)
 	if next==reveal:
 		return
@@ -385,6 +438,9 @@ func _process(dt: float):
 		_rock.set_shader_parameter("way_out",Vector2(out.x,out.z).normalized())
 	room.visible = reveal>0
 	shell.visible = reveal<1
+	if grass:
+		grass.visible = reveal<1
+		grass.material_override.set_shader_parameter("reveal",reveal)
 	# From the first step under the arch there is nothing to see outside.
 	curtain.visible = reveal>0
 	curtain.material_override.set_shader_parameter("amount",smoothstep(0,1,reveal))
@@ -392,7 +448,10 @@ func _process(dt: float):
 
 # ------------------------------------------------------------ the hill
 
-static func hill_height(p: Vector2,e: float) -> float:
+static func hill_height(p: Vector2,e: float,plan_:=WICKLESS) -> float:
+	if plan_.get("green",false):
+		# A barrow: smooth, steep at the foot and nearly level on top.
+		return .02+3.25*smoothstep(0.0,4.3,-e)+.95*smoothstep(3.0,13.0,-e)+.22*rough(p,4.3)*smoothstep(0.0,3.0,-e)
 	var h := 1.5+2.5*smoothstep(0.0,1.7,-e)+2.5*smoothstep(2.4,10.0,-e)+.8*rough(p,3.1)*smoothstep(0.0,3.0,-e)
 	# Ledges, as weather leaves them.
 	return lerpf(h,roundf(h/1.15)*1.15,.62)
@@ -401,7 +460,7 @@ static func hill_mesh(ground: Callable,skin: Material,plan_:=WICKLESS) -> ArrayM
 	var s := shape(plan_)
 	var forge = Forge.new(23)
 	var cut := carve(s.hill)
-	var top := func(p: Vector2) -> Vector3: return Vector3(p.x,ground.call(p)+hill_height(p,outline_at(p)),p.y)
+	var top := func(p: Vector2) -> Vector3: return Vector3(p.x,ground.call(p)+hill_height(p,outline_at(p),plan_),p.y)
 	for face in cut.faces:
 		cover(forge,face,top,Color.WHITE)
 	for e in cut.edges:
@@ -414,14 +473,16 @@ static func hill_mesh(ground: Callable,skin: Material,plan_:=WICKLESS) -> ArrayM
 			[Vector2(15.4,1.4),1.6,2.2,3.7,15.0],[Vector2(-4.0,13.2),2.1,1.4,3.4,5.0],[Vector2(-2.0,-3.0),2.6,2.2,7.6,35.0],[Vector2(6.0,-1.0),2.0,2.3,7.2,80.0]]:
 		var foot: Vector2 = c[0]
 		Crags.crag(forge,Vector3(foot.x,ground.call(foot)-.6,foot.y),Vector3(c[1],c[3]+.6,c[2]),deg_to_rad(c[4]))
-	for c in CHIMNEYS if plan_.clay else []:
+	for c in CHIMNEYS if plan_.clay and not plan_.get("green",false) else []:
 		var foot: Vector2 = Vector2(c[0],c[1])
 		chimney(forge,Vector3(foot.x,ground.call(foot)+(hill_height(foot,outline_at(foot))-.6 if outline_at(foot)<-.8 else -.3),foot.y),c[2],c[3])
 	# The arch: a long slab over two posts, and the dark behind it.
 	var foot_: float = ground.call(MOUTH)
 	var turn := Basis(Vector3.UP,atan2(OUT.x,OUT.y))
 	var at := func(x: float,y: float,z: float) -> Vector3: return Vector3(MOUTH.x,foot_,MOUTH.y)+turn*Vector3(x,y,z)
-	if plan_.clay:
+	if plan_.get("green",false):
+		doorway(forge,at,turn)
+	elif plan_.clay:
 		# A lip of trodden clay instead, thick at the foot.
 		var last := []
 		for i in 13:
@@ -436,6 +497,9 @@ static func hill_mesh(ground: Callable,skin: Material,plan_:=WICKLESS) -> ArrayM
 	else:
 		slabs(forge,at,turn)
 	var dark := Color(0,0,0,0)
+	if plan_.get("green",false):
+		forge.plate(at.call(-1.5,-.7,.1),at.call(1.5,-.7,.1),at.call(1.5,DOOR,.1),at.call(-1.5,DOOR,.1),Vector3(OUT.x,0,OUT.y),dark)
+		return forge.finish(skin)
 	var steps := 7
 	for i in steps:
 		var a := i*PI/steps
@@ -444,6 +508,37 @@ static func hill_mesh(ground: Callable,skin: Material,plan_:=WICKLESS) -> ArrayM
 		var low := func(t: float) -> Vector3: return at.call(-cos(t)*1.95,-.7,.12)
 		forge.plate(low.call(a),low.call(b),rise.call(b),rise.call(a),Vector3(OUT.x,0,OUT.y),dark)
 	return forge.finish(skin)
+
+# Old timbers let into the bank, a lintel, and the door, which stands open. The steps are
+# logs, trodden round. An alpha of .75 is wood to the shader (cave_hill.gdshader).
+const DOOR := 2.3
+const OAK := Color(.40,.29,.19)
+static func doorway(forge,at: Callable,turn: Basis):
+	for way in [-1.0,1.0]:
+		timber(forge,at.call(way*1.42,-.6,.42),at.call(way*1.36,DOOR+.12,.36),.17,.15)
+		# Short posts hold the bank up on the way in.
+		for k in 4:
+			var tall: float = [1.95,1.45,.95,.55][k]
+			timber(forge,at.call(way*(1.62+.10*k),-.6,1.15+k*1.0),at.call(way*(1.66+.13*k),tall,1.12+k*1.0),.13,.11)
+	timber(forge,at.call(-1.95,DOOR+.16,.36),at.call(1.98,DOOR+.27,.40),.19,.17)
+	timber(forge,at.call(-1.7,DOOR+.50,.22),at.call(1.62,DOOR+.54,.20),.14,.15)
+	# Five boards, hung on the left and pushed back against the posts.
+	var hinge: Vector3 = at.call(-1.26,0,.50)
+	var leaf := turn*Basis(Vector3.UP,deg_to_rad(-74.0))
+	for i in 5:
+		forge.box(hinge+leaf*Vector3(.13+i*.245,.06+DOOR*.48,0),Vector3(.23,DOOR*.93-.05*(i%2),.06),wood(forge,OAK.lightened(.10)),leaf)
+	for y in [.45,1.75]:
+		forge.box(hinge+leaf*Vector3(.62,y,.05),Vector3(1.2,.13,.05),wood(forge,OAK.darkened(.15)),leaf)
+	for k in 3:
+		timber(forge,at.call(-1.3,.03,.75+k*.95),at.call(1.3,.03,.72+k*.95),.10,.11)
+
+static func timber(forge,a: Vector3,b: Vector3,ra: float,rb: float):
+	forge.stick(a,b,ra,rb,wood(forge,OAK),8)
+
+static func wood(forge,tone: Color) -> Color:
+	var c: Color = tone.darkened(forge.rng.randf()*.22)
+	c.a = .75              # wood (cave_hill.gdshader)
+	return c
 
 static func slabs(forge,at: Callable,turn: Basis):
 	forge.box(at.call(.1,ARCH+.55,.55),Vector3(5.6,.95,1.9),Color("e8e2d8"),turn*Basis(Vector3.FORWARD,.05))
@@ -479,7 +574,7 @@ static func along(into: Vector2,away: Vector2) -> float:
 # from any of the three ways the camera can be turned.
 static func inner_height(p: Vector2,plan_:=WICKLESS) -> float:
 	var s := shape(plan_)
-	var most := 4.0+.7*rough(p,2.4)
+	var most := 3.0+.35*rough(p,2.4) if plan_.get("green",false) else 4.0+.7*rough(p,2.4)
 	var into := inward(p,plan_) if plan_.clay else Vector2.ZERO
 	for v in VIEWS:
 		var away := Vector2(-sin(deg_to_rad(v)),-cos(deg_to_rad(v)))
@@ -500,6 +595,7 @@ static func rock_look(plan_: Dictionary) -> ShaderMaterial:
 		look.shader = preload("res://art/cave.gdshader")
 		look.set_shader_parameter("grain",GRAIN)
 		look.set_shader_parameter("clay",1.0 if plan_.clay else 0.0)
+		look.set_shader_parameter("loam",1.0 if plan_.get("green",false) else 0.0)
 		if plan_.clay:
 			look.set_shader_parameter("trodden",preload("res://art/hive/floor.png"))
 			look.set_shader_parameter("chewed",preload("res://art/hive/wall.png"))
@@ -545,7 +641,25 @@ static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
 			var p: Vector2 = e[0]-Vector2(-along.y,along.x)*rng.randf_range(.0,.16)
 			var size := rng.randf_range(.12,.34)
 			forge.box(Vector3(p.x,ground.call(p)+size*.2,p.y),Vector3(size*1.5,size,size*1.2),Color(.9,.88,.86),Basis.from_euler(Vector3(rng.randf(),rng.randf()*6.0,rng.randf())))
+	for bed in plan_.get("beds",[]):
+		made_bed(forge,bed,ground)
+	for r in plan_.get("roots",[]):
+		root(forge,Vector2(r[0],r[1]),Vector2(r[2],r[3]),ground)
+	if plan_.get("roots"):
+		# And the ends of others, down the walls one sees the face of.
+		for e in cut.edges:
+			var into := inward(e[0],plan_)
+			if rng.randf()<.34 and into.y<-.3 and outline_at(e[0])<-1.5:
+				var head: Vector3 = top.call(e[0])
+				var hangs := rng.randf_range(.5,1.5)
+				var last := head+Vector3(0,.05,0)
+				for k in 3:
+					var next := last+Vector3(rng.randf_range(-.14,.14),-hangs/3,-into.y*.05)
+					forge.stick(last,next,.055-.014*k,.045-.014*k,rooty(rng),5)
+					last = next
 	var mesh: ArrayMesh = forge.finish(_rock)
+	if not plan_.caps:
+		return mesh
 	var shine = Forge.new(41)
 	for c in plan_.caps:
 		for i in 7:
@@ -557,6 +671,144 @@ static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
 			shine.stick(low,head,.016*c[2],.012*c[2],Color("2d5f63"),5)
 			shine.stick(head-Vector3(0,.015,0),head+Vector3(0,.055*c[2],0),.085*c[2]*(1.0-.07*i),.02*c[2],Color("63cfc6") if i%3 else Color("8fe8d8"),7)
 	return shine.finish(glow(),mesh)
+
+# ------------------------------------------------------------ the Fallow's own
+
+# An alpha of .75 is something that has its own colour, and .6 a blanket that rises and
+# falls (cave.gdshader).
+static func plain(tone: Color,alpha:=.75) -> Color:
+	return Color(tone.r,tone.g,tone.b,alpha)
+
+static func rooty(rng: RandomNumberGenerator) -> Color:
+	return plain(Color(.47,.37,.25).darkened(rng.randf()*.3))
+
+# A shelf cut in the wall under an arch of clay, with straw on it, a sack for the head
+# and a blanket folded at the foot.
+static func made_bed(forge,bed: Array,ground: Callable):
+	var on := lying(bed)
+	on.origin.y = ground.call(Vector2(bed[0],bed[1]))
+	forge.place = on
+	var clay := Color(.98,.95,.92)
+	forge.box(Vector3(0,.10,.02),Vector3(2.30,.74,1.02),clay)
+	# One seen from the side has no arch: the wall there is cut low, and it would stand alone.
+	var arched := absf(bed[2])<80
+	for i in 9 if arched else 0:
+		var a := i*PI/9
+		var b := (i+1)*PI/9
+		var p := Vector3(-cos(a)*1.22,.55+sin(a)*1.02,-.26)
+		var q := Vector3(-cos(b)*1.22,.55+sin(b)*1.02,-.26)
+		forge.stick(p,q,.17,.17,clay.darkened(.04*(i%2)),7)
+		forge.plate(Vector3(p.x,.4,-.34),Vector3(q.x,.4,-.34),q+Vector3(0,0,-.08),p+Vector3(0,0,-.08),Vector3.BACK,clay.darkened(.5))
+	for way in [-1.0,1.0] if arched else []:
+		forge.stick(Vector3(way*1.22,-.4,-.24),Vector3(way*1.22,.58,-.26),.21,.17,clay,7)
+	forge.box(Vector3(0,.50,.04),Vector3(2.12,.11,.88),plain(Color(.66,.55,.31)))
+	for i in 16:
+		var x: float = forge.rng.randf_range(-1.0,1.0)
+		var z: float = forge.rng.randf_range(.30,.52)
+		forge.stick(Vector3(x,.55,z),Vector3(x+forge.rng.randf_range(-.16,.16),.50-forge.rng.randf()*.14,z+.10),.012,.008,plain(Color(.76,.65,.38)),3)
+	forge.box(Vector3(-.80,.63,0),Vector3(.38,.15,.56),plain(Color(.70,.64,.52)),Basis.from_euler(Vector3(0,.12,.10)))
+	forge.box(Vector3(.74,.62,.02),Vector3(.44,.13,.70),plain(Color(.36,.25,.17)),Basis(Vector3.UP,.08))
+	forge.box(Vector3(.75,.72,.03),Vector3(.41,.08,.66),plain(Color(.40,.28,.19)),Basis(Vector3.UP,-.05))
+	forge.place = Transform3D.IDENTITY
+
+# Somebody asleep, all of them under it. Nobody reads out who.
+static func sleeper_mesh(bed: Array,skin: Material) -> ArrayMesh:
+	var forge = Forge.new(int(bed[0]*7+bed[1]*13)+400)
+	const LONG := 14
+	const WIDE := 9
+	var big: float = forge.rng.randf_range(.86,1.08)
+	var tone := Color(.38,.26,.17).lerp(Color(.44,.31,.19),forge.rng.randf())
+	var at := func(i: int,j: int) -> Vector3:
+		var u := float(i)/LONG             # from the head to the feet
+		var v := float(j)/WIDE*2-1
+		var x := lerpf(-1.04,1.05,u)
+		# Head, a dip, shoulders, hips with the knees drawn up, feet.
+		var high := .25*exp(-pow((u-.10)/.075,2))+.36*exp(-pow((u-.32)/.13,2))+.33*exp(-pow((u-.60)/.15,2))+.17*exp(-pow((u-.90)/.10,2))
+		var knees := .16*exp(-pow((u-.62)/.12,2))
+		var round_ := pow(maxf(0,1-v*v),.55)
+		var y := .56+high*big*round_+.05*round_+.014*sin(u*31+v*5)
+		if absf(v)>.99 or i==0 or i==LONG:
+			y = .50 if v<.9 else .30+.05*sin(u*17)       # over the edge of the shelf
+		return Vector3(x,y,v*(.43+knees*.4)+.05+knees*round_*.4)
+	for i in LONG:
+		for j in WIDE:
+			var shade_: Color = tone.darkened(forge.rng.randf()*.10+(.10 if (i+j)%5==0 else 0.0))
+			forge.quad(at.call(i,j),at.call(i,j+1),at.call(i+1,j+1),at.call(i+1,j),plain(shade_,.6))
+	return forge.finish(skin)
+
+# A root across the room, as thick as a wrist, with what hangs from it.
+static func root(forge,a: Vector2,b: Vector2,ground: Callable):
+	var rng: RandomNumberGenerator = forge.rng
+	var foot: float = ground.call((a+b)*.5)
+	var last := Vector3.INF
+	var parts := 9
+	var bend := rng.randf_range(-.5,.5)
+	var side := (b-a).orthogonal().normalized()
+	for i in parts+1:
+		var t := float(i)/parts
+		var p := a.lerp(b,t)+side*sin(t*PI*1.6)*bend
+		var here := Vector3(p.x,foot+3.05-.42*sin(t*PI)+rng.randf_range(-.05,.05),p.y)
+		if last.is_finite():
+			var thick := lerpf(.12,.055,t)
+			forge.stick(last,here,thick*1.05,thick,rooty(rng),7)
+			if rng.randf()<.55:
+				var end := here+Vector3(rng.randf_range(-.16,.16),-rng.randf_range(.25,.8),rng.randf_range(-.1,.1))
+				forge.stick(here,end,.026,.008,rooty(rng),4)
+		last = here
+
+# How many lie there now. The beds fill in this order. Two are always taken, by people
+# from the farms (fallow.gd tells how many others).
+const FILLS := [3,7,0,5,9,2,8,4,1,6]
+const LOCALS := 2
+static var asleep := LOCALS
+var beds := []
+var shown := -1
+func lay_down():
+	if not plan().has("beds"):
+		return
+	if not beds:
+		for bed in plan().beds:
+			var one := MeshInstance3D.new()
+			one.mesh = sleeper_mesh(bed,_rocks[plan().id])
+			one.transform = lying(bed)
+			one.position.y = lay_of_the_land(Vector2(bed[0],bed[1]))
+			room.add_child(one)
+			beds.append(one)
+	shown = asleep
+	for i in beds.size():
+		beds[i].visible = FILLS.find(i)<asleep
+
+# The grass on it, which rabbits keep shorter than in the field round it, so that the
+# shape of it is to be seen.
+static func hill_grass(ground: Callable,plan_: Dictionary) -> MultiMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 105
+	var spots := []
+	var s := shape(plan_)
+	for i in 7600:
+		var p := Vector2(rng.randf_range(-HALF.x,HALF.x),rng.randf_range(-HALF.y,HALF.y))
+		var e := outline_at(p)
+		if e>.6 or sampled(s.hill,p)>-.35 and e<-.5:
+			continue
+		spots.append(Vector3(p.x,ground.call(p)+(hill_height(p,e,plan_) if e<0 else 0.0)-.06,p.y))
+	var field := MultiMesh.new()
+	field.transform_format = MultiMesh.TRANSFORM_3D
+	field.use_colors = true
+	field.use_custom_data = true
+	field.mesh = load("res://meadow.gd").tuft()
+	field.instance_count = spots.size()
+	for i in spots.size():
+		var kind := Vector2([0,1,1,0,1][i%5],0)
+		var high := rng.randf_range(.24,.44)
+		var dice := rng.randf()
+		if dice<.07:
+			kind = [Vector2(4,0),Vector2(7,0),Vector2(2,1)][rng.randi()%3]
+		elif dice<.24:
+			kind = Vector2(2,0)
+		field.set_instance_transform(i,Transform3D(Basis.from_scale(Vector3(high*1.25,high,1)),spots[i]))
+		field.set_instance_color(i,Color.WHITE.darkened(rng.randf()*.14))
+		field.set_instance_custom_data(i,Color(kind.x,kind.y,1,.16))
+	return field
 
 static func cover(forge,face: Array,top: Callable,tone: Color):
 	var a: Vector3 = top.call(face[0])

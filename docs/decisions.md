@@ -1867,7 +1867,7 @@ They are gone from today's files. The Git history still has them.
 
 **Not decided.**
 - Whether there should ever be more than one, and what for. Clearing a part of the Delves is an idea, but nothing there counts as cleared yet.
-- Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in. *Creator direction, 30 December: not by a switch but by a place, underground, where one can sign out and be left alone. Not built. [The idea so far](lore.md#the-fallow), with spoilers.*
+- Whether somebody may say that nobody is to dream of them. Now nobody is asked: they are told when they sign in. *Creator direction, 30 December: not by a switch but by [a place](#30-december--lying-fallow), underground, where one can sign out and be left alone.*
 - Whether a lucid may go wherever its friend has never been. Now it may.
 - Solo play has none.
 
@@ -1938,3 +1938,31 @@ They are gone from today's files. The Git history still has them.
 - **Travelers page:** a friend who is awake can be shared with and sensed again at once. `/unlucid` still sends their lucid away.
 
 **Not decided.** Every traveler has a day of their own, so somebody with several on one account could have each of them dreamt of. If that ever matters, the measure can belong to the account.
+
+## 30 December · Lying fallow
+
+*Version 0.105.0. [The story behind it](lore.md#the-fallow), with spoilers.*
+
+**Creator direction.** "An earth temple, or a library, built underground with the purpose to protect people from the moon's influence on their dreams. If a player logs off there, they still gain slow experience when logged off, not as much as they could potentially get being a lucid, but not nothing, either. Just a small amount. But being in this underground place blocks your mind from the moon's influence, and you cannot be summoned." And: "I'd prefer not to call it a library (that's clan lord's system for where you log off to get exp when you're not playing)".
+
+This takes the place of a switch for whoever doesn't want to be dreamt of. Saying no is a place one goes to.
+
+**Proposed on top of it, and accepted by the creator.**
+- **The Fallow,** under the one field in South Farms that nobody sows, and Moll, who keeps it.
+- **At most a third of what a lucid may learn in a day,** and so never more than 300. For a Fighter that is about three minutes of hunting alone.
+- **Never more in all than a tenth of what somebody learned by playing** since they last lay there. So nobody gains by staying away, and a second account that never plays gains nothing.
+- **Friends see who lies fallow,** so that they can ask them to sleep outside for once.
+
+**Chosen for the prototype, not yet by the creator.**
+- **It goes by how long they lay there,** to the minute, and signing in and out makes no difference.
+- **A week's worth can wait to settle,** for whoever plays a lot and sleeps there seldom. Slept elsewhere, it keeps.
+- **Nothing settles for somebody who owes the Earth** ([a departure](economy.md#038a--departure)). What they did waits until they are square.
+- **A lucid goes no further than the last step,** and nobody can be called from below. If a friend whose lucid is out comes home and lies down there, the lucid is gone at once, without the five minutes.
+- **Torch, ember and the Moon's glow** go out. A torch that burns with the Sun's own fire doesn't, as in the rain.
+- **No creature comes in.** Whoever is chased is safe behind the door.
+- **Two beds are always taken,** by people from the farms. Each traveler who lies fallow fills one more, up to ten. Nobody is told who it is.
+- **Solo play has the place and Moll,** but nothing settles there: nobody is ever brought along either.
+
+**The risk.** If everybody sleeps there, nobody is left to bring along. It pays less, it is a walk of a minute or two from Pebblewick, and friends can see it. Whether that is enough shows only in play. The first things to change would be `a_day` and `part` in [fallow.json](../game/data/fallow.json).
+
+**Not decided.** Whether there should ever be another such place, further out.

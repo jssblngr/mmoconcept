@@ -46,6 +46,7 @@ class Session:
 	var shared := []                 # whom they share with and who with them, as they were last told
 	var sky := PackedByteArray()     # the last S_SKY they were sent
 	var befriended := -FRIEND_GAP
+	var fallow := []             # what they were last told of the Fallow
 	# Their traveller who has not landed yet (world.gd passenger), and when the
 	# passage was last written down.
 	var passenger
@@ -912,8 +913,22 @@ func send_roster(s: Session):
 	names.sort()
 	s.shared = [world.sharing.outgoing(s.who),world.sharing.incoming(s.who)]
 	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":s.shared[0],"in":s.shared[1],"friends":vault.friends_of(s.account)})
+	tell_fallow(s,true)
+
+# Which friends lie fallow (fallow.gd), so that nobody looks for them in vain, and how many
+# there are down there, so that so many beds are taken. Nobody is told who the others are.
+func tell_fallow(s: Session,always:=false):
+	var now := [vault.friends_of(s.account).filter(world.fallow.lies),world.fallow.count()]
+	if always or now!=s.fallow:
+		s.fallow = now
+		send(s.peer,Protocol.S_FALLOW,now)
 
 func tell_who():
+	if world.fallow.moved:
+		world.fallow.moved = false
+		for s in sessions.values():
+			if s.who:
+				tell_fallow(s)
 	if not came and not went:
 		return
 	var news := Protocol.message(Protocol.S_CAME,[came.keys(),went.keys()])
@@ -1165,6 +1180,8 @@ func housekeeping():
 		begin_backup("auto")
 
 func save_all():
+	for g in world.people.values():
+		world.fallow.leave(g)
 	world.lucids.changed = true      # and who has begun to know whom
 	keep_sky(true)
 	vault.keep_tokens()

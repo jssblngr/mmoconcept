@@ -38,7 +38,7 @@ Condensed at the creator's request. Each milestone has checkpoints. A checkpoint
 | Modelled creatures | After 0.39 settles which creatures stay. |
 | Advanced classes, sub-jobs, Scholar | Designed in [The Penobay Reach Class Web](class-web-progression.md); stage after 0.40/Makers and the surface redesign. |
 | Music system (instruments & melodies) | Creator to provide specifications; start small (few CC0 instruments + simple melody playback) for tavern roleplay and the hidden Herald path. |
-| Library study (rest offline, learn slowly) | After the private alpha shows how often people return. A [suggested budget](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) keeps disciplines about a year away. |
+| Study (rest offline, learn slowly) | A small part is built since 0.105, as [the Fallow](decisions.md#30-december--lying-fallow). More, if any, after the private alpha shows how often people return. A [suggested budget](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) keeps disciplines about a year away. |
 | The marsh, northern forests, passes | One region at a time after 0.40. |
 
 ## Workshop notes for 0.38b

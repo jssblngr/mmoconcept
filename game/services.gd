@@ -10,6 +10,7 @@ const Needs = preload("res://needs.gd")
 const Lean = preload("res://lean.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
+const Fallow = preload("res://fallow.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
@@ -192,6 +193,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		var remark := Earth.remark(book,id,known)
 		if not remark and known:
 			remark = Named.remark(book,id)
+		if not remark and known:
+			remark = Fallow.remark(book,id)
 		if remark:
 			message = remark
 	if scolding:

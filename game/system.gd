@@ -7,6 +7,7 @@ extends "res://vellum.gd"
 # reaches the server but leaving it.
 
 signal turned                # another page is showing, or none
+const Fallow = preload("res://fallow.gd")
 const WIDE := 600.0
 const HIGH := 592.0          # clear of the prompt at the bottom of the screen
 const LEFT := 18.0
@@ -231,7 +232,7 @@ func draw_settings():
 		where.position.y = y+5
 		button(where,"travelers",null,"Back to your travelers")
 		y += 46
-	row(y,"Quit","Your traveler leaves the world" if coast.net else "Your journey is saved")
+	row(y,"Quit",(Fallow.line("quit") if Fallow.holds(coast.motion) else "Your traveler leaves the world") if coast.net else "Your journey is saved")
 	where.position.y = y+5
 	if asked:
 		where.size.x = PICK*.5-6

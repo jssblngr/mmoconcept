@@ -3546,6 +3546,31 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.105 · Lying fallow
+
+Version 0.105.0, protocol 96, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#30-december--lying-fallow) · [How it works](technical-architecture.md#0105--lying-fallow)
+
+**Mac route, five minutes, solo.**
+1. **Shift+F12, Go to a place…, "the Fallow, the door"** in the column of Pebblewick and the coast. Look round first. Does the field look different from the ones beside it? Would you notice the hump by yourself?
+2. **Go in.** Is it dark enough to feel like under the ground, and light enough to find Moll and the beds?
+3. **Talk to Moll.** Is it plain how one stays there, and what for?
+4. **Light a torch outside and carry it in.** It goes out on the last step.
+5. **Come again at night.**
+
+**Mac route, ten minutes, `Kettlewick.command`.** A day lasts five minutes there. Have Mara and Thorn walk together until Thorn can be brought along, as in [0.101](#0101--fast-asleep), steps 1 to 3.
+1. **Hunt something with Thorn,** so that there is something to settle.
+2. **Walk Thorn to the Fallow and close Thorn's window** down there.
+3. **In Mara's window press O.** Thorn "lies fallow". Choose **Bring along**. What do you read?
+4. **Go down as Mara.** One more bed is taken.
+5. **After two or three minutes type 2 in the Terminal window** and press Return. What does Thorn read?
+- *To judge:* is the walk from Pebblewick right, or a nuisance if somebody does it every evening? Is "lies fallow" plain to somebody who has never been there?
+
+- **`tests/fallow.gd`,** six seconds: that the hump stands where the rules say and its inside is what is drawn as inside; on foot from the lane to a bed at the back and out again; that no creature goes in; torch, ember and glow; whom one can bring along and what one is told; a dream that ends as the friend lies down there, and at the door; what settles, for Fighters and Healers of 5 to 1,000 ranks who hunt a lot every day for twenty days, never over 300 in a day nor over a tenth in all; that signing in and out all day brings no more, nor a month away, nor a clock set back; somebody who owes the Earth; a lost connection; the server closing; a spoilt file; and that each remark is made once.
+- **`sh tools/fallow.sh`,** a real server and two clients, half a minute: Thorn signs out down there, Mara's own client is told, looks for them, finds only earth and sees one more bed taken. Then Thorn is back with a little more, and the bed is free.
+- **Linux, Godot 4.7.2: 0 failures** in fallow, lucid, content, chunking, tiles, walls, landmarks, replay and `fallow.sh`.
+- **Pictures** by day and night, outside and in (`tests/fallow_views.gd`). They showed that the rooms were too dark to find anybody in, that the grass hid the shape of the hump, and that weeds grew on the floor.
+- **Not tried on a Mac,** and nobody has gone looking for it by themselves.
+
 ## 0.104 · Waking up
 
 Version 0.104.0, protocol 95, archive 34, tile check `79607d6d04d4`. [What was decided](decisions.md#29-december--waking-up) · [How it works](technical-architecture.md#0104--waking-up)

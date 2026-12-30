@@ -58868,7 +58868,7 @@
 			"variant": "grey_heron: 3, night_heron: 1"
 		}
 	],
-	"digest": "79607d6d04d4b3af6605e0b7fdbb3dbb04d35deef9f9e619028c2806e34b1904",
+	"digest": "e8e5334dd43e60b50c5ed2e0f994bc357701f0548cc313fc6fb1af14eb651475",
 	"extent": [
 		384.0,
 		960.0,
@@ -59335,6 +59335,18 @@
 			"tile": [
 				28,
 				16
+			]
+		},
+		{
+			"at": [
+				1668.0,
+				3378.0
+			],
+			"name": "RegFallow",
+			"region": "fallow",
+			"tile": [
+				8,
+				17
 			]
 		},
 		{
@@ -61401,6 +61413,18 @@
 			"tile": [
 				10,
 				14
+			]
+		},
+		{
+			"at": [
+				1669.3,
+				3376.9
+			],
+			"name": "Moll",
+			"resident": "fallow",
+			"tile": [
+				8,
+				17
 			]
 		},
 		{

@@ -185,7 +185,7 @@ func entry(who: String,present: bool):
 	var marks := ""
 	if who in net.shares.out: marks += "  →"
 	if who in net.shares.get("in",[]): marks += "  ←"
-	b.text = who+("  (you)" if who==net.who else "")+marks+("   walks with you" if net.dreams_of(who) else "" if present else "   away")
+	b.text = who+("  (you)" if who==net.who else "")+marks+("   walks with you" if net.dreams_of(who) else "" if present else "   lies fallow" if who in net.fallow else "   away")
 	b.add_theme_font_size_override("font_size",15)
 	b.add_theme_color_override("font_color",BRIGHT if on else PAPER if present else Color("928c77"))
 	b.add_theme_color_override("font_hover_color",BRIGHT)

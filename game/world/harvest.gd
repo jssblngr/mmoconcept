@@ -7,6 +7,8 @@ const Ground = preload("res://world/ground.gd")
 const ORIGIN := Vector2i(6,14)
 const PATCH := 48
 const COLORS := [Color("f0cf86"), Color("aebb6c"), Color("e2a860")]
+# Not sown, and not mown either: the field over the Fallow (0.105). meadow.gd lets it grow.
+const LONG := 4
 static var mask: Image
 # Standing corn is drawn like the meadow's plants (art/meadow.gdshader): it
 # faces the camera, stirs in the wind and parts for whoever walks through.

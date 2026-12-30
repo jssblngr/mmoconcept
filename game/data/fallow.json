@@ -1,0 +1,23 @@
+{
+	"about": "The Fallow, under the field in {sorrelmead} that nobody sows (fallow.gd, server/fallow.gd). Whoever signs out down there can't be dreamt of by a friend, and a little of what they did beforehand settles while they are away. Online only, though the place is there in solo play too. at: where the hump stands, [east, north]. It has to be the same as FALLOW in tools/penobay/landscape.py. part: how much of what they learned by playing can settle, 0.1 being a tenth. a_day: how fast, as a part of what a lucid may learn in a day (lucid.json), 0.334 being a third. keeps: and no more waits to settle than this many days of it. day_dev: how many seconds a day takes on a development server, to try it out. lines: what is said. {who} is a friend. remarks: what somebody says of it, once, to a traveller they know: after a friend has first dreamt of them (dreamt), or after they have first slept here (lain). Never a number in any of them.",
+	"at": [1668, 3378],
+	"part": 0.1,
+	"a_day": 0.334,
+	"keeps": 7,
+	"day_dev": 300,
+	"lines": {
+		"in": "It’s dark down here, and warm. The Moon won’t find whoever sleeps in this place.",
+		"torch": "Your torch goes out on the last step.",
+		"ember": "Your ember won’t glow down here. You put it in your pocket.",
+		"glow": "The light on you goes out. It was the Moon’s anyway.",
+		"woke": "You slept like a stone.",
+		"settled": "What you did before you slept has settled.",
+		"quit": "Nobody can dream of you here"
+	},
+	"remarks": [
+		{"who": "spring", "after": "dreamt", "line": "You look as though somebody’s been wearing you. There’s a field in {sorrelmead}, if you mind. Nobody sows it. Some don’t mind."},
+		{"who": "host", "after": "lain", "line": "You’ve been down the Fallow. I slept there once. Best night of my life. I’ve nothing to say about it. That’s what was good about it."},
+		{"who": "tidekeeper", "after": "lain", "line": "You’ve been under. He came looking for you, all night. I didn’t say anything."},
+		{"who": "moonwright", "after": "lain", "line": "You smell of potatoes. Did nobody turn you?"}
+	]
+}

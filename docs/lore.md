@@ -588,7 +588,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 ## The Fallow
 
-*Where nobody can dream of you. Begun with the creator on 30 December 2026. Nothing here is built.*
+*Where nobody can dream of you. Begun with the creator on 30 December 2026. The place, Moll, the sleeping and the remarks in Pebblewick are [built](decisions.md#30-december--lying-fallow) since 0.105. The story below, Cobb and the rest are not.*
 
 ### The creator's direction
 
@@ -649,7 +649,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 **How people find it.** Somebody who has been dreamt of for the first time gets a remark in Pebblewick, once.
 - Ena: "You look as though somebody's been wearing you. There's a field in South Farms, if you mind. Some don't."
 - Orris: "I slept down there once. Best night of my life. I've nothing to say about it. That's what was good about it."
-- In South Farms: "That one's resting." *The field?* "Also the field."
+- In South Farms: "That one's resting." *The field?* "Also the field." *(Nobody lives there yet who could say it. Nib in Pebblewick mutters that there is one field they never sow.)*
 - Seren: "You've been under. He came looking for you."
 - Pip: "You smell of potatoes. Did nobody turn you?"
 

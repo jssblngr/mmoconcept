@@ -15,6 +15,7 @@ extends Node3D
 const Ground = preload("res://world/ground.gd")
 const Harvest = preload("res://world/harvest.gd")
 const Deep = preload("res://deep.gd")
+const Fallow = preload("res://fallow.gd")
 const CELL := 16.0           # a twelfth of a tile, so a cell lies in one tile
 const REACH := 60.0
 const PER_CELL := 900        # places tried in each cell
@@ -346,6 +347,9 @@ func lay(count: int) -> bool:
 		var kind: int = kinds[row*wide+col]
 		if kind!=Ground.GRASS and kind!=Ground.SAND and kind!=Ground.CLIFF and kind!=Ground.EARTH:
 			continue
+		# Nothing grows in the dark under the field.
+		if kind==Ground.EARTH and Fallow.inside(p):
+			continue
 		# Nothing roots where the tide comes in.
 		if tidal and kind!=Ground.CLIFF and coast.sea.floods(p):
 			continue
@@ -371,8 +375,10 @@ func lay(count: int) -> bool:
 		elif kind==Ground.GRASS:
 			var b := region(p,rng) if wild else Color(0,0,0,0)
 			var side := rng.randf()
-			# A sown strip keeps only a few weeds and poppies.
-			if Harvest.mask and dice>.10 and Harvest.crop_at(p)>0:
+			# A sown strip keeps only a few weeds and poppies, and one that nobody has sown
+			# for years stands as high as it likes.
+			var sown := Harvest.crop_at(p) if Harvest.mask else 0
+			if sown>0 and sown!=Harvest.LONG and dice>.10:
 				continue
 			# Thicker along a path or a wall, where feet and scythes miss.
 			var verge := beside(kinds,col,row)
@@ -395,7 +401,7 @@ func lay(count: int) -> bool:
 					continue
 				plant = pick(HEATH,roll)
 			else:
-				if dice>clampf(.66+close*.8+(.3 if verge else 0.0),.10,1.0):
+				if sown!=Harvest.LONG and dice>clampf(.66+close*.8+(.3 if verge else 0.0),.10,1.0):
 					continue
 				# Flowers come in drifts of one or two kinds, hay in swathes.
 				var bloom := drift.get_noise_2d(p.x*1.7+900,p.y*1.7)
@@ -410,6 +416,10 @@ func lay(count: int) -> bool:
 				else:
 					plant = pick(TURF,rng.randf())
 					grown = 1.0+clampf(close,-.35,.45)+(.18 if verge else 0.0)
+				if sown==Harvest.LONG:
+					if roll>.72:
+						plant = HAY[0]
+					grown *= 1.45
 				tint = Color(light*lerpf(.94,1.12,clampf(.5-broad,0,1)),light,light*.95)
 		elif kind==Ground.SAND:
 			# Dune grass where sand meets turf.

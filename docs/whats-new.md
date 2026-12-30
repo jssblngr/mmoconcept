@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.105 · Lying fallow · 30 December 2026
+
+![A door in a green hump, in the long grass](art/fallow/door.jpg)
+
+- **There is one field in South Farms that nobody sows.** In the middle of it is a low hump with a door.
+- **Whoever signs out down there can't be brought along by a friend.** Their friends see on the Travelers page that they *lie fallow*.
+- **And what you did before you slept settles a little.** It is less than somebody learns whose lucid is taken along, and there is only something to settle if you have been playing.
+- **Mind the dark.** Torches go out on the last step.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.104 · Waking up · 29 December 2026
 
 ![A lucid fast asleep, with half of the time gone, and all but gone](art/lucid/waking.jpg)

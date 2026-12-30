@@ -13,6 +13,7 @@ uniform vec2 way_out = vec2(0., 1.);
 uniform float gain = 8.5;
 uniform float clay = 0.; // the hive's mouth (0.49) is dug in red earth
 uniform vec3 hint = vec3(.42, .49, .62);
+uniform float loam = 0.; // the Fallow (0.105) is dug in brown field soil
 uniform sampler2D trodden : repeat_enable, filter_linear_mipmap; // the hive's own (art/hive.gdshader)
 uniform sampler2D chewed : repeat_enable, filter_linear_mipmap;
 global uniform vec3 air_fill;
@@ -27,6 +28,10 @@ varying float day;
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz;
+	if (COLOR.a > .55 && COLOR.a < .65) {
+		// Under a blanket somebody breathes, in their own time.
+		VERTEX.y += max(VERTEX.y - .5, 0.) * .07 * sin(TIME * 1.15 + floor(MODEL_MATRIX[3].x * 2.) * 1.7);
+	}
 	drawn = world;
 #ifdef DOORWAY
 	world += moved;
@@ -70,7 +75,10 @@ void fragment() {
 		// Red earth, and worked as it is further down.
 		vec3 bent = facing;
 		float beds = texture(grain, vec2((world.y + texture(grain, world.xz * .035).r * 2.2) * .43, .37)).r;
-		if (COLOR.a < .5) {
+		if (COLOR.a < .5 && loam > .5) {
+			// The floor of a field: the damp earth above, trodden smooth.
+			tone = mix(vec3(.27, .18, .12) * (.62 + .76 * texture(grain, world.xz * .045).r), tone * vec3(1.02, .90, .76), .30);
+		} else if (COLOR.a < .5) {
 			vec4 mud = texture(trodden, world.xz * .135);
 			float broad = texture(grain, world.xz * .023).r;
 			tone = mix(vec3(.17, .085, .052), vec3(.46, .27, .16), .25 + .7 * broad) * (.50 + mud.b);
@@ -94,6 +102,15 @@ void fragment() {
 		tone = mix(tone, meets_clay * (.30 + .75 * dot(tone, vec3(1.1))), share);
 		hang = mix(hang, meets_about * (.30 + .70 * max(bent.y, 0.)), share);
 #endif
+	}
+	if (loam > .5) {
+		tone = mix(vec3(dot(tone, vec3(.34))), tone, .45) * vec3(1.05, .98, .86);
+		if (COLOR.a > .55 && COLOR.a < .9) {
+			// Straw, wood and wool have a colour of their own.
+			tone = vec3(.78 + .44 * texture(grain, (world.xz + world.y) * .9).r);
+			NORMAL = normalize((VIEW_MATRIX * vec4(facing, 0.)).xyz);
+			hang = vec3(.16, .15, .12) * (.5 + .5 * clamp(facing.y, 0., 1.));
+		}
 	}
 	ALBEDO = tone * COLOR.rgb * there;
 	vec2 from = world.xz - mouth.xz;

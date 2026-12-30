@@ -4,7 +4,13 @@ render_mode cull_disabled, skip_vertex_transform;
 // Grass on a turf roof (world/pieces/turf_house.gd): the meadow's own cards
 // (meadow.gdshader), standing on a roof, where nobody walks through them.
 uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
+// The Fallow's hump (world/pieces/cave.gd): open where somebody stands behind it, and gone
+// for whoever is under it. On a roof neither ever happens.
+uniform vec3 feet = vec3(0., -1000., 0.);
+uniform float reveal = 0.;
+uniform vec4 mound = vec4(0.); // where its middle is and how far it reaches, so that light falls on its sides
 varying vec2 world_xz;
+varying vec3 focus;
 varying float height;
 varying float light;
 varying float lying;
@@ -34,10 +40,26 @@ void vertex() {
 	if (own < .5) UV.x = 1. - UV.x;
 	UV = (UV * .97 + .015 + INSTANCE_CUSTOM.xy) / vec2(8., 4.);
 	VERTEX = (VIEW_MATRIX * vec4(p, 1.)).xyz;
-	NORMAL = normalize((VIEW_MATRIX * vec4(0., 1., 0., 0.)).xyz);
+	vec3 stands = vec3(0., 1., 0.);
+	if (mound.z > 0.) {
+		vec2 q = (root.xz - mound.xy) / mound.zw;
+		float side = length(q);
+		stands.xz = q / max(side, .01) * smoothstep(.40, .76, side) * (1. - smoothstep(.98, 1.04, side)) * 1.15;
+	}
+	NORMAL = normalize((VIEW_MATRIX * vec4(stands, 0.)).xyz);
+	if (mound.z > 0.) light *= 1.16 - .30 * length(stands.xz) + .16 * stands.z;
+	focus = (VIEW_MATRIX * vec4(feet + vec3(0., .9, 0.), 1.)).xyz;
 }
 
 void fragment() {
+	if (feet.y > -900.) {
+		float noise = fract(52.982 * fract(dot(FRAGCOORD.xy, vec2(.06711, .00584))));
+		if (reveal > noise) discard;
+		if (VERTEX.z > focus.z + .4) {
+			vec2 delta = VERTEX.xy * (focus.z / VERTEX.z) - focus.xy;
+			if (smoothstep(.97, 1.4, length(delta)) <= noise) discard;
+		}
+	}
 	vec4 ink = texture(atlas, UV, -.2);
 	vec2 px = UV * vec2(2048., 1024.);
 	float level = max(0., .5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))));

@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw
 
 if __package__:
     from . import deep, deep_places, frontier, places, prowl, stones, upper, upper_places, wilds
-    from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
+    from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, FALLOW, CLIFFS, RAPIDS
 else:
     import deep
     import deep_places
@@ -38,7 +38,7 @@ else:
     import prowl
     import stones
     import wilds
-    from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
+    from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, FALLOW, CLIFFS, RAPIDS
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -114,6 +114,9 @@ VILLAGE_LANES = [
 TRAIL_BLUFF = [(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)]
 # A path off the North Road to a dark mouth in a knoll (0.46).
 CAVE = (1400, 4112)
+# From the lane through South Farms round to the door of the Fallow (0.105), which looks
+# south as every way in does.
+FALLOW_PATH = [(1704,3447),(1702,3424),(1699,3398),(1692,3374),(1685,3360),(1679,3355),(1675.5,3363)]
 # The mouth of the Redjaw Hive (0.49), and the crack behind South Farms. What
 # lies under them is build_hive.py's.
 HIVE = (1752, 4968)
@@ -140,6 +143,7 @@ ALL_ROADS = [
     (TRAIL_RIVER,2.1),
     (CAVE_PATH,1.5),
     (HIVE_PATH,1.7),
+    (FALLOW_PATH,1.2),
     (LIGHT_PATH,1.6),
     (ROAD_NORTH, 4.5),
     # Everything the fort eats comes ashore at Pebblewick and goes up this one
@@ -785,6 +789,9 @@ def populate_world(builders, land, planted=None):
     # its walls are cut to suit the fixed camera.
     # ------------------------------------------------------------------
     prop("res://props/caves/wickless.tscn", *CAVE, name="TheWickless")
+    # The Fallow (0.105), where nobody can dream of whoever lies down. Unturned as well.
+    prop("res://props/caves/fallow.tscn", *FALLOW, name="TheFallow")
+    marker("resident", FALLOW[0]+1.3, FALLOW[1]-1.1, "Moll", 0, {"resident": "fallow"})
 
     # ------------------------------------------------------------------
     # 7. REGION MARKERS (for rescue/fall bearings, F9 jump & soundscape)
@@ -798,6 +805,7 @@ def populate_world(builders, land, planted=None):
         ("hive_mouth",  1757, 4953, "RegHiveMouth"),
         ("south_farms", 1680, 3260, "RegSouthFarms"),
         ("south_farms", 1840, 2950, "RegSouthFarmsCrack"),
+        ("fallow",      *FALLOW,    "RegFallow"),
         ("north_shore", 1180, 4580, "RegNorthBeachS"),
         ("north_shore", 1150, 5350, "RegNorthBeachN"),
         ("moonpool",    1440, 5992, "RegMoonpoolBasin"),
@@ -1147,9 +1155,13 @@ def overview(land, keys):
 def main():
     # --upper: only the tiles round the Upper Lakes (upper.py), for whoever changes what stands
     # there. The land itself, its pictures and every other tile stay as they are.
-    part = "--upper" in sys.argv
+    # --only 8_17,9_17: the same for these.
+    only = set()
+    if "--only" in sys.argv:
+        only = {tuple(map(int,k.split("_"))) for k in sys.argv[sys.argv.index("--only")+1].split(",")}
+    part = "--upper" in sys.argv or bool(only)
     if "--force" not in sys.argv and not part:
-        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits, or --upper for those of the Upper Lakes.")
+        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits, --upper for those of the Upper Lakes, or --only 8_17,9_17 for these.")
     print(f"Building The Penobay Reach Stage 1 ({GRID_W}x{GRID_H} grid @ {TILE}m = {WORLD_W}x{WORLD_H}m)...", flush=True)
 
     TILES.mkdir(parents=True, exist_ok=True)
@@ -1169,7 +1181,7 @@ def main():
     # Authored tiles (192x192 ground/height PNG + .tscn)
     print(f"Authoring {len(keys)} tiles (192m each)...", flush=True)
     builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
-    mine = [k for k in keys if not part or upper.mine(*k)]
+    mine = [k for k in keys if (k in only if only else not part or upper.mine(*k))]
     populate_world(builders, land, mine)
 
     for (gx, gy) in mine:
@@ -1186,7 +1198,7 @@ def main():
     # Signposts (0.55): the plain ones placed above only keep their spots
     # clear of trees. These know where the roads go.
     import signs
-    signs.write(signs.plan(), {*mine,(22,37)} if part else None)       # the Carry begins there
+    signs.write(signs.plan(), {*mine,*([] if only else [(22,37)])} if part else None)       # the Carry begins there
 
     if part:
         print(f"{len(mine)} tiles written. Next run: godot --headless --path game -s world/rebake.gd", flush=True)

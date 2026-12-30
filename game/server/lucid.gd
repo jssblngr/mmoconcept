@@ -24,6 +24,7 @@ const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Mind = preload("res://server/lucid_mind.gd")
+const Fallow = preload("res://fallow.gd")
 static var DATA: Dictionary = Content.data("lucid")
 # Between the friend and whoever dreams them, in the name a lucid goes by in the
 # world. No traveller can have it in theirs (World.valid_name).
@@ -129,6 +130,7 @@ func meet(g):
 # Somebody new has this name, and nothing that whoever had it before left behind.
 func forget(who: String):
 	asleep.erase(who)
+	world.fallow.forget(who)
 	for both in met.keys():
 		if who in both.split(" "):
 			met.erase(both)
@@ -153,6 +155,10 @@ func call_for(g,who: String,owner:="") -> String:
 		return line("awake",who)
 	if not acquainted(g.who,who):
 		return line("new",who)
+	if Fallow.holds(g.fight.motion):
+		return line("under",who)
+	if world.fallow.lies(who):
+		return line("earth",who)
 	if with(g.who).size()>=places(g.book):
 		return line("full",who)
 	if g.threatened():
@@ -330,6 +336,9 @@ func settle(g):
 		var d: Dream = l.dream
 		if g.who not in d.up:
 			continue
+		if d.who==g.who and world.fallow.lies(g.who):
+			part(l,"earth")
+			continue
 		if d.who==g.who:
 			if real==null:
 				# Their save may still be on its way to the disk, and from the same record.
@@ -383,6 +392,7 @@ func remember(g):
 	if not note.get("with",""):
 		return
 	world.tell(g.who,world.Sharing.MARK+line("crowd" if note.get("more",false) else "dreamt",g.who,{"with":note["with"]}))
+	g.dirty = Fallow.mark(g.book,Fallow.DREAMT) or g.dirty
 	if note.gain>0:
 		g.book.absorb(note.gain)
 		g.changed = true
@@ -402,6 +412,10 @@ func advance():
 			part(l)
 			continue
 		if d.up and fades(l,g):
+			continue
+		# The Moon doesn't see into the Fallow, and he is who sends them.
+		if Fallow.holds(g.fight.motion) or Fallow.holds(l.fight.motion):
+			part(l,"door")
 			continue
 		var p = l.fight.player
 		if p.health<=0:
@@ -525,12 +539,13 @@ func record() -> Dictionary:
 	for who in asleep.keys():
 		if not asleep[who]["with"] and asleep[who].day!=today():
 			asleep.erase(who)
-	return {"met":met,"asleep":asleep}
+	return {"met":met,"asleep":asleep,"fallow":world.fallow.record()}
 
 # With care: whatever is spoilt is as if it had never been.
 func restore(saved):
 	if not saved is Dictionary:
 		return
+	world.fallow.restore(saved.get("fallow"))
 	var known = saved.get("met")
 	for both in known if known is Dictionary else {}:
 		if number(known[both]):

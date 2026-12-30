@@ -216,6 +216,7 @@
 				"You’re running on the bottom of the jug. Mend first. Learn after."
 			]
 		},
+		"fallow": {"any": ["Shh. That one’s only just gone off.", "Mind the step. There isn’t one. People always mind it anyway.", "Back again. You’ve got moon all over you. Never mind, it brushes off.", "I had a thought this morning. I let it go. It’ll find somebody."], "day": ["Is it day? Well. It does no harm down here."], "night": ["He’ll be right over us about now. Don’t look up. There’s only clay."], "dusk": ["They start coming down about now. I just count the boots."], "hurt": ["You’re leaking. Sella’s the one for that. Lying down only helps if you’re tired."]},
 		"keeper": {
 			"any": [
 				"I’ve done the wood. It’s by the door. It’s also behind the door, and round the side.",
@@ -1451,10 +1452,11 @@
 		"guard": ["Lamp. Gate. Lane.", "Who left that open?", "Heel, then toe."],
 		"captain": ["Crooked rail. Again.", "I could hear that stance from here."],
 		"spring": ["Out, then in. Out, then in.", "Deeper than yesterday."],
+		"fallow": ["Round he goes.", "Somebody’s rolled over. Good for them.", "Seven boots. Somebody hopped.", "It can’t have been important."],
 		"keeper": ["It’s too easy. That’s what’s wrong with it.", "Up. Down. Up. Forty years.", "I’ll just do a few more logs.", "Somebody’s paying."],
 		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
 		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
-		"factor": ["Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],
+		"factor": ["There’s one field in {sorrelmead} they never sow. I’ve stopped asking.", "Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],
 		"loom": ["Beetles. It has to be beetles.", "Who hemmed this? Oh. I did."],
 		"reed": ["Not yet. A little longer in the salt.", "There it goes again."],
 		"warden": ["You weren’t there yesterday.", "Move if you like. I’ve written it down."],

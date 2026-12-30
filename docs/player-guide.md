@@ -177,6 +177,10 @@ Several of you can bring the same friend at once. Your friend learns no more by 
 
 Once your friend has signed in, their lucid grows paler and leaves you after a few minutes. You are told when it begins and shortly before the end, and they see a fight through if it doesn't take too long. If your friend signs out again before that, the lucid stays. The two are never in one place: if your friend comes near, or signs in near you, the lucid is gone at once.
 
+### If you would rather not be brought along
+
+Go to the field in South Farms that nobody sows, find the door, and sign out down there. While you *lie fallow* no friend can bring you along. Whoever has you on their list of friends sees it on the Travelers page. A little of what you did beforehand settles while you are away. That is less than you'd learn walking with a friend, and nothing if you haven't done anything since the last time.
+
 ### Telling them what to do
 
 While somebody walks with you there is a small row above your bar. Click there, or press the number.

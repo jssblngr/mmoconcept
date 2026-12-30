@@ -1,6 +1,20 @@
-# Thrice Owed · POC 0.104.0
+# Thrice Owed · POC 0.105.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.105 · Lying fallow · 30 December
+
+**Creator direction.** An underground place, "built with the purpose to protect people from the moon's influence on their dreams". Whoever signs out there gains a little experience, "not as much as they could potentially get being a lucid, but not nothing, either", and "you cannot be summoned". It takes the place of a switch for refusing to be brought along.
+
+**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.105.0`, protocol 96, archive 34, tile check `e8e5334dd43e`, on top of 0.104.
+
+- **[The Fallow](art/fallow/door.jpg)** is a low hump with a door in the one field of South Farms that nobody sows. [Below](art/fallow/hall.jpg) are a hall and two rooms, with ten beds cut in the clay. **Moll** keeps it.
+- **Whoever signs out down there can't be brought along.** Friends read "lies fallow" beside their name, and find only earth.
+- **A little of what they did settles meanwhile:** at most 300 in a day, and never more in all than a tenth of what they learned by playing.
+- **No light goes further than the last step,** no creature comes in, and a lucid is gone at the door.
+- **Ena says something** to whoever has been dreamt of for the first time, which is how most people will hear of it. Three others say something to whoever has slept there.
+- **Solo play has the place,** but nothing settles there.
+- [Choices, and what is still open](decisions.md#30-december--lying-fallow) · [How it works](technical-architecture.md#0105--lying-fallow) · [Tests](playtesting.md#0105--lying-fallow)
 
 ## 0.104 · Waking up · 29 December
 

@@ -4,6 +4,7 @@ extends RefCounted
 const Weather = preload("res://weather.gd")
 const Ground = preload("res://world/ground.gd")
 const Trails = preload("res://trails.gd")
+const Fallow = preload("res://fallow.gd")
 const PITCH := 34.0
 # Where a fresh or departing traveller appears: the arrival marker beside the
 # font (world/map.gd).
@@ -641,6 +642,9 @@ const BAR := .45
 # walker is false for creatures: they never take a concealed way, and nobody
 # asks them for a toll.
 func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
+	# No creature goes down into the Fallow.
+	if not walker and Fallow.inside(next) and not Fallow.inside(origin):
+		return origin
 	var marks := marks_at(next)
 	if marks==SEEN and absf(next.x-origin.x)<STRIDE and absf(next.y-origin.y)<STRIDE and (storey==0 or not walker):
 		# Nothing here but residents, and what a work put down.

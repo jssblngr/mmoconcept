@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 95
+const PROTOCOL := 96
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -66,6 +66,9 @@ const S_FURROWS := 119
 # they can be led again, the orders they know, seconds until they go because the friend is
 # awake or -1, and how many there were of those to begin with (0.104)].
 const S_ORDERS := 120
+# Which of their friends lie fallow (fallow.gd), and how many travellers in all: as somebody
+# comes in, and as it changes (0.105).
+const S_FALLOW := 121
 
 const CH_RELIABLE := 0
 const CH_STEER := 1

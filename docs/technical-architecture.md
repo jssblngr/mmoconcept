@@ -1132,6 +1132,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## 0.105 · Lying fallow
+
+- **[fallow.gd](../game/fallow.gd) knows where it is and what it does to a light,** for server, solo play and client alike. `inside` is a sum over a point, with the door as a line, because it is asked for every step of every creature ([motion.gd](../game/motion.gd) `constrain`). `tests/fallow.gd` compares it with what [cave.gd](../game/world/pieces/cave.gd) digs and where the tile puts it.
+- **[server/fallow.gd](../game/server/fallow.gd) keeps two numbers for each name:** `rest`, how much of what they did has yet to settle, and `lies`, since when they have lain there. `World.leave` writes them and `World.join` settles up. What was learned by playing is how far `practice` has come since they joined, after anything given for sleeping.
+- **They are in `lucid.json` in world-data,** beside what lucids have learned. `save_all` in [host.gd](../game/server/host.gd) writes them for whoever is still there when the server closes. `room_for` and `allowance` in [lucid.gd](../game/server/lucid.gd) are the measure for both.
+- **`S_FALLOW`** tells a client which of their friends lie fallow, and how many travelers do in all. The second is for the beds (`Cave.asleep`). A friend is refused as "earth" only to somebody who could have brought them, so that nobody else learns where they sleep.
+- **The place is a third plan in cave.gd,** `FALLOW`: a hump of grass with a timber door, no arch and no toadstools, and `beds` and `roots` inside. An alpha of .75 in its colours means wood, straw or wool to the shaders, and .6 a blanket that rises and falls. The grass on the hump is a MultiMesh of its own that opens up with the hill (`feet` and `reveal` in [turf.gdshader](../game/art/turf.gdshader)).
+- **No flame burns there, so there is a dim light over whoever looks** (`eyes`), as eyes get used to the dark. It is not in anybody else's picture.
+- **The field:** crop 4 in `crops.png` is long grass (`LONG` in [harvest.gd](../game/world/harvest.gd)). `build_world.py --only 8_17,9_17` writes just those tiles, and leaves what has been done by hand elsewhere.
+
 ## 0.104 · Waking up
 
 - **`wake` in [lucid.gd](../game/server/lucid.gd) is told of everybody who has come into the world,** once they stand somewhere (`World.join`). Whoever is turned away at the door wakes nobody. A dream keeps who of that account is up (`up`) and the seconds it has `left`. `World.gone` tells `settle` when they have really left, which after a lost connection can be eight seconds later, so that somebody who comes straight back finds the time running on.

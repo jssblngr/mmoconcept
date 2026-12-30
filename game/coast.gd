@@ -1,6 +1,7 @@
 extends Node3D
 
 const Soak = preload("res://soak.gd")
+const Fallow = preload("res://fallow.gd")
 const Reading = preload("res://reading.gd")
 const Tone = preload("res://tone.gd")
 const Character = preload("res://character.gd")
@@ -1338,6 +1339,7 @@ func _physics_process(dt: float):
 		weathered()
 	present(motion.point-before,dt)
 
+var below_field := false     # solo: whether they are in the Fallow (fallow.gd)
 # Solo: once a second, what the weather does to a traveller (world.gd rained_on
 # and thawed do the same on the server).
 func weathered():
@@ -1359,6 +1361,16 @@ func weathered():
 			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if Loan.pay(book,World.WEATHER_TICKS*World.DT):
 		persist()
+	var was_below := below_field
+	below_field = Fallow.holds(motion)
+	if below_field:
+		if not was_below:
+			fight.log_event(Fallow.line("in"))
+		var out := Fallow.dims(book)
+		if out:
+			fight.log_event(out)
+			refresh()
+			persist()
 	Sunfire.rained_on(book,motion.rain())
 	if Sunfire.tend(book):
 		refresh()

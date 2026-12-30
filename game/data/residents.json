@@ -67,6 +67,22 @@
 			"hello": "Vanguard trains Balance, recovery, aim, damage, dodge and Health together. Finish Bram’s Fitness first. Press L to train.",
 			"topics": {}
 		},
+		"fallow": {
+			"title": "Moll  ·  Keeps the Fallow",
+			"size": [0.95, 0.93, 0.97],
+			"look": {"body": "halfling_f", "face": 4, "cloth": {"outer": "5b4632", "under": "7d6a4c", "third": "3b2e22"}, "hat": ["cap", "6b5337"]},
+			"hello": "Boots there. Light out. Mind your head. Mind the other heads.",
+			"topics": {
+				"What is this place?": "It’s a field having a rest, and we’re what’s resting. The Moon can’t see through that much turnip. He’ll be up there now, going round and round with his little lamp. Let him.",
+				"Why would he look for me?": "You borrow a dream off him every night. Some nights somebody borrows you. You’ll have walked about with a friend, fast asleep. No harm in it. You’d learn more that way, I’m told. But some like to know where their feet have been.",
+				"How do I stay the night?": "You just go off. Leave the world from down here instead of from up there, that’s all it is. A bed’s nice, but the floor’s the same clay. What you’ve been doing lately will have settled by the time you’re back. Not more than you did. It doesn’t grow.",
+				"Will I dream?": "You’ll not dream. People ask what it’s like. It’s like being a turnip. I mean that kindly.",
+				"Who’s in the beds?": "I don’t read out who. That would be rude. There was a bear in here first. She got up. Nobody said anything, but it was awkward.",
+				"Why is it so dark?": "The cheerful people offered us a lamp, so it wouldn’t be. I said it’s supposed to be. They’ve offered eleven times.",
+				"Who else is down here?": "Only next door. Big family, always digging. Very regular hours.",
+				"Do you like it down here?": "I haven’t wanted a thing in thirty years. It’s ever so restful. I was going to do something, once. I forget what. It can’t have been important."
+			}
+		},
 		"keeper": {
 			"title": "Cobb  ·  Lighthouse keeper",
 			"size": [0.98, 0.97, 0.98],
