@@ -73,9 +73,10 @@ func wake(g):
 		if slept>=BRIEF or gain>0:
 			world.tell(g.who,world.Sharing.MARK+Fallow.line("woke"))
 			g.dirty = Fallow.mark(g.book,Fallow.LAIN) or g.dirty
-		if gain>0:
-			note.rest -= gain
-			g.book.absorb(gain)
+		# With nothing in training there is nothing for it to go into, and it waits.
+		var kept: int = g.book.absorb(gain) if gain>0 else 0
+		if kept>0:
+			note.rest -= kept
 			g.changed = true
 			g.dirty = true
 			world.checkpoint(g)

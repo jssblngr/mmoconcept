@@ -640,8 +640,10 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 		life.waiting += dt
 		if life.waiting>PATIENCE+2.0:
 			life.waiting = 0.0
-	elif life.off and not motion.clear_spot(next,0) and motion.clear_spot(person.place,0):
-		# Back from a step aside, with a corner between here and the way.
+	# Back from a step aside, with a corner between here and the way. Through people if
+	# need be, but not through that.
+	var corner: bool = life.off and next!=person.place and not motion.clear_spot(next,0) and motion.clear_spot(person.place,0)
+	if corner:
 		life.baffled = BAFFLED
 		next = person.place
 	var off := next.distance_to(target)
@@ -650,7 +652,7 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 		life.baffled = 0.0
 	else:
 		life.baffled += dt
-	if life.baffled>=BAFFLED and next!=target and beside:
+	if life.baffled>=BAFFLED and next!=target and beside and not corner:
 		# To and fro before a crowd: through it, then.
 		life.waiting = PATIENCE
 		life.baffled = 0.0

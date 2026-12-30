@@ -46,7 +46,7 @@ What each one says came first. Many had already said what they are. Nobody's voi
 | --- | --- | --- |
 | **Iri**, drying frames | Knott, a grandmother of 70. Two white plaits, madder red, **red hands** | "I can't set bones, but I can tie a very good knot" |
 | **Wenna**, field warden | Halfling, about 35. Dark coils and a woven headband, field green | A level, amused look for somebody whose rocks move overnight |
-| **Moll**, keeper of the Fallow (0.105) | Halfling, past 60, a little smaller than most. A brown cap, everything the colour of clay | "It's like being a turnip. I mean that kindly." She lives in the dark, so nothing on her catches the light |
+| **Moll**, keeper of the Fallow (0.105) | Dwarf, past 60, braids, a little smaller than most. A brown cap, everything the colour of clay | "It's like being a turnip. I mean that kindly." She lives in the dark, so nothing on her catches the light |
 | **Wick**, cove walker | Halfling, about 45. Lean, freckled by weather, dark curls in a red kerchief, sea green | "If your feet know how to ask." Hers are bare |
 | **Hesk**, under the arch | Minou, past 70. A great snow leopard with a broken nose and one ear hanging | He was a mountain guide. "Someone who has fallen a long way needs a thing to climb toward" |
 | **Oda**, keeper of the ring | Knott, about 45. Cornrows, a circlet, violet | As still and as tall as the stones, and used to being listened to |

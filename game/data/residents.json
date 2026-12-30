@@ -69,8 +69,8 @@
 		},
 		"fallow": {
 			"title": "Moll  ·  Keeps the Fallow",
-			"size": [0.95, 0.93, 0.97],
-			"look": {"body": "halfling_f", "face": 4, "cloth": {"outer": "5b4632", "under": "7d6a4c", "third": "3b2e22"}, "hat": ["cap", "6b5337"]},
+			"size": [0.96, 0.95, 0.97],
+			"look": {"body": "dwarf_f", "face": 4, "cloth": {"outer": "5b4632", "under": "7d6a4c", "third": "3b2e22"}, "hat": ["cap", "6b5337"]},
 			"hello": "Boots there. Light out. Mind your head. Mind the other heads.",
 			"topics": {
 				"What is this place?": "It’s a field having a rest, and we’re what’s resting. The Moon can’t see through that much turnip. He’ll be up there now, going round and round with his little lamp. Let him.",

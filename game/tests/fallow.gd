@@ -36,7 +36,7 @@ func _initialize():
 	run.call_deferred()
 
 func run():
-	for part in ["place","walk","creatures","lights","refused","asleep","signing_out","door","settling","little","slowly","owing","dropped","closing","spoilt","remarks"]:
+	for part in ["place","walk","creatures","lights","refused","asleep","signing_out","door","settling","little","slowly","owing","idle","dropped","closing","spoilt","remarks"]:
 		var began := Time.get_ticks_msec()
 		w = fresh()
 		call(part)
@@ -349,6 +349,20 @@ func owing():
 	g = back("Thorn")
 	check(g.book.debt==500 and g.book.practice==before and w.fallow.notes.Thorn.rest>90,"nobody pays the Earth by lying down")
 	check(heard("Thorn")==[said("woke")],"though they slept: "+str(heard("Thorn")))
+
+# With no lesson left to go into, it waits until there is one.
+func idle():
+	var g = come("Thorn","Fighter",60)
+	stand(g,BED)
+	g.book.absorb(1000)
+	g.book.exhausted = "Endurance"
+	g.dirty = true
+	var before: int = g.book.practice
+	away("Thorn")
+	w.fallow.time += DAY
+	g = back("Thorn")
+	check(g.book.exhausted!="" and g.book.practice==before and is_equal_approx(w.fallow.notes.Thorn.rest,100),"nothing is lost on somebody with nothing in training: %s" % w.fallow.notes.Thorn.rest)
+	check(heard("Thorn")==[said("woke")],"and nobody says it has settled: "+str(heard("Thorn")))
 
 # A lost connection is no night's sleep.
 func dropped():
