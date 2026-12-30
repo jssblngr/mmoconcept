@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** An underground place, "built with the purpose to protect people from the moon's influence on their dreams". Whoever signs out there gains a little experience, "not as much as they could potentially get being a lucid, but not nothing, either", and "you cannot be summoned". It takes the place of a switch for refusing to be brought along.
 
-**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.105.0`, protocol 96, archive 34, tile check `e8e5334dd43e`, on top of 0.104.
+**On `main` since 30 December.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.105.0`, protocol 96, archive 34, tile check `e8e5334dd43e`, on top of 0.104.
 
 - **[The Fallow](art/fallow/door.jpg)** is a low hump with a door in the one field of South Farms that nobody sows. [Below](art/fallow/hall.jpg) are a hall and two rooms, with ten beds cut in the clay. **Moll** keeps it.
 - **Whoever signs out down there can't be brought along.** Friends read "lies fallow" beside their name, and find only earth.
