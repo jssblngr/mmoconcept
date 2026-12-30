@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "What happens when your friend logs back in?" They feel "as though they've suddenly woken up from a deep dream but can't remember it", and hear what they earned. Whoever has the lucid is told that "it will depart soon (5min), unless the lucid is within a close distance (a couple screens) of the corresponding player. Both can never exist in the same place at the same time."
 
-**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.104.0`, protocol 95, archive 34, tile check still `79607d6d04d4`, on top of 0.103. Shared play only.
+**On `main` since 30 December.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.104.0`, protocol 95, archive 34, tile check still `79607d6d04d4`, on top of 0.103. Shared play only.
 
 - **Five minutes,** one on a development server, in which the lucid grows paler for whoever dreams them. Until now they were gone the moment the friend signed in, even out of a fight.
 - **A minute more at most** if there is a fight, or somebody lies there, when the time is up.
