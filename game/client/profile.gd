@@ -32,7 +32,15 @@ static func bundle_paths() -> Array:
 	return paths
 
 func save():
-	cfg.save(FILE)
+	put_down(cfg)
+
+# Whole or not at all: another window of the game may be reading the file just then, and
+# would take half of it for all there is.
+static func put_down(file: ConfigFile):
+	var aside := "%s.%d.new" % [FILE,OS.get_process_id()]
+	if file.save(aside)!=OK or DirAccess.rename_absolute(ProjectSettings.globalize_path(aside),ProjectSettings.globalize_path(FILE))!=OK:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(aside))
+		file.save(FILE)
 
 # Settings that belong to the whole game, solo too (sound, picture). An online
 # session has its own copy of the file, here, and saves it later: give that the
@@ -46,7 +54,7 @@ static func keep(net,section: String,values: Dictionary):
 	for copy in copies:
 		for key_ in values:
 			copy.set_value(section,key_,values[key_])
-	file.save(FILE)
+	put_down(file)
 
 func server() -> Dictionary:
 	var address := str(cfg.get_value("server","address",""))

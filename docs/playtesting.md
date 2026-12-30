@@ -3570,6 +3570,7 @@ Version 0.105.0, protocol 96, archive 34, tile check `e8e5334dd43e`. [What was d
 - **Linux, Godot 4.7.2: 0 failures** in fallow, lucid, content, chunking, tiles, walls, landmarks, replay and `fallow.sh`.
 - **Pictures** by day and night, outside and in (`tests/fallow_views.gd`). They showed that the rooms were too dark to find anybody in, that the grass hid the shape of the hump, and that weeds grew on the floor. Later, that a root across the hall hid Moll's face.
 - **An old fault of Tibb's,** which turned the tests red once: back from a step aside, tired of waiting for somebody, he could cut three centimetres through the corner of a wall. `tests/tibb.gd` now sets that up on purpose, and he looks for another way round.
+- **An old fault of the settings file,** `client.cfg`, which turned them red once more: a second window of the game that opened while the first was writing it could read half of it, and keep only that. It is now written aside and swapped in whole. `tests/system.gd` reads it all the while it is written.
 - **The travel map is redrawn.** The way to each place takes as long as before.
 - **Not tried on a Mac,** and nobody has gone looking for it by themselves.
 

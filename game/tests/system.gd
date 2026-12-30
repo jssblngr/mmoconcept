@@ -51,6 +51,7 @@ func choose(verb: String,value=null):
 func run():
 	listed()
 	kept()
+	two_windows()
 	Soundscape.force = true
 	scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
@@ -108,6 +109,32 @@ func kept():
 	var file := ConfigFile.new()
 	file.load(Profile.FILE)
 	check(file.get_value("picture","view",0)==45 and file.get_value("sound","muted",false) and file.get_value("account","name","")=="mara","settings outlast the profile's own save")
+	DirAccess.remove_absolute(Profile.FILE)
+
+# Another window of the game reads the file whenever it likes, also while this one is
+# writing it. It never finds half of it, or none.
+func two_windows():
+	var file := ConfigFile.new()
+	for i in 300:
+		file.set_value("bar","traveller %d" % i,"a row of keys as long as they come ".repeat(3))
+	file.set_value("last","one","whole")
+	Profile.put_down(file)
+	var over := [false]
+	var reader := Thread.new()
+	reader.start(func():
+		var seen := [0,0]
+		while not over[0]:
+			var text := FileAccess.get_file_as_string(Profile.FILE)
+			seen[0] += 1
+			if not text.contains('one="whole"'):
+				seen[1] += 1
+		return seen)
+	for i in 400:
+		Profile.put_down(file)
+	over[0] = true
+	var seen: Array = reader.wait_to_finish()
+	check(seen[0]>50 and seen[1]==0,"%d of %d looks at the settings found only part of them" % [seen[1],seen[0]])
+	check(not Array(DirAccess.get_files_at("user://")).any(func(f): return f.ends_with(".new")),"and nothing is left lying about")
 	DirAccess.remove_absolute(Profile.FILE)
 
 func escape():
