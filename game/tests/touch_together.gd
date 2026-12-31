@@ -24,6 +24,11 @@ func frames(n:=2):
 	for i in n:
 		await process_frame
 
+func clock(ms: int):
+	var until := Time.get_ticks_msec()+ms
+	while Time.get_ticks_msec()<until:
+		await process_frame
+
 func tap(at: Vector2):
 	for on in [true,false]:
 		var event := InputEventScreenTouch.new()
@@ -81,9 +86,6 @@ func choosing():
 	check(net.who_at(there)=="Thorn","he is there")
 	tap(there)
 	check(net.selected=="Thorn" and not scene.following,"a tap on him chooses him, without a step")
-	scene.steer(true)
-	tap(there)
-	check(not scene.following and net.selected=="Thorn","on the run it stops, like any other")
 	scene.stop()
 
 # The same in shared play, where the server hears of it (shared.gd play).
@@ -98,7 +100,7 @@ func shooting():
 		down.position = event[1]
 		down.pressed = true
 		root.push_input(down,true)
-		await create_timer(.2).timeout
+		await clock(200)
 	check(bow.aiming,"a second finger aims here too")
 	scene._physics_process(1./60)
 	var facing: Vector2 = scene.fight.player.facing.rotated(-deg_to_rad(scene.turn()))

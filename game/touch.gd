@@ -5,21 +5,21 @@ extends Node
 #
 # The game is told nothing new: a tap is a click wherever it falls, and goes the same way
 # as one (coast.gd _unhandled_input). What is added is what a mouse does without a press.
-#   hold, or drag, on the ground   run toward the finger while it is down. Lifted, they are
-#                                  as they were before: standing, or running on that way
-#   a second finger on the ground  the right button: stop, and aim at that finger. Lifted, it is
-#                                  let go, and whoever still holds the first one runs on
-#                                  (creator, 31 December)
+#   a thumb anywhere on the ground a stick appears under it, and which way it goes is where they
+#                                  run, the farther the faster. Back in the middle they stop short,
+#                                  lifted they coast, as they do on a Mac (docs/movement.md)
+#   a second finger on the ground  with a bow, the right button: stop, and aim at that finger.
+#                                  Lifted, it is let go, and whoever still pushes the stick
+#                                  runs on
 #   two fingers put down together  nearer and farther, over the map too
-# A second finger may also press anything while the first one steers. A first finger on the
-# traveller stands still, until it goes somewhere.
+# Both by the creator, 31 December, the stick once it had been tried on a phone. A second finger may
+# also press anything, or tap somebody, while the first one steers.
 #
 # On a phone everything is also drawn larger and clear of the camera and the corners. On
 # an iPad it is about as large as on a Mac, and stays where it is.
 
 const Earth = preload("res://earth.gd")
 const Archery = preload("res://archery.gd")
-const Profile = preload("res://client/profile.gd")
 const PAPER := Color("fff1cc")
 const CHANGE := "        Q    "   # how a work says that there is something to change (making/fishing.gd)
 const TAP := 220             # milliseconds; longer than that is no tap any more,
@@ -28,9 +28,12 @@ const TOGETHER := 120        # two fingers put down within this are a pair
 const SELF := 58.0           # how near the traveller a finger is on them
 const FINGER := 42.0         # how large a button should be, in Apple's points
 const PHONE := 393.0         # how high a phone is, in Apple's points, where nobody can say
-# With a thumb anywhere (thumb): how far it goes for the fastest run, in points.
-const THROW := 58.0
-const FULL := .24            # and what that is on the screen, in heights of it (motion.gd steer)
+# The stick. Prototype tuning.
+const THROW := 48.0          # from its middle to its edge, in points. Farther out it comes along
+const REST := .14            # within so much of that they stand,
+const RUN := .8              # and from here on they run as fast as they can
+const FAR := 90.0            # how far off the ground is looked at, to tell which way that is
+const HANDS := .4            # farther apart than this, in widths of the screen, are two hands
 const NOWHERE := Vector2(-9999,-9999)
 const OURS := 77             # marks the clicks made here, from those of a real mouse
 
@@ -39,10 +42,9 @@ static var alone := false
 static var high := 0.0       # how high the screen is said to be, where it can't be asked (points)
 
 var coast
-var point := NOWHERE         # where the finger that steers is, or was last,
+var point := NOWHERE         # where the finger that points at a work is, or was last,
 var mark := NOWHERE          # the one that aims,
 var pressed := NOWHERE       # and the one that presses buttons
-var thumb := false           # steer by which way a thumb goes, not by where it is
 var fingers := {}            # index -> what it does (down)
 var large := 1.0             # how much larger things in the hand are drawn,
 var wide := 1.0              # and windows
@@ -63,9 +65,6 @@ func build(owner_coast):
 	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(ring)
-	var file := ConfigFile.new()
-	file.load(Profile.FILE)
-	thumb = str(file.get_value("picture","thumb",false))=="true"
 	for i in asides.size():
 		var aside: Button = asides[i]
 		aside.focus_mode = Control.FOCUS_NONE
@@ -79,10 +78,6 @@ func build(owner_coast):
 	get_window().size_changed.connect(arrange)
 	arrange()
 
-func set_thumb(on: bool):
-	thumb = on
-	coast.keep_setting("thumb",on)
-
 # Fingers are not told of being lifted while another app is in front.
 func _notification(what):
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -94,11 +89,11 @@ func _exit_tree():
 
 # ---------------------------------------------------------------- fingers
 
-# The cursor, for whoever steers or aims by it (coast.gd).
+# The cursor, for whoever aims or works by it (coast.gd). Nobody steers by it here.
 func cursor() -> Vector2:
 	if aims():
 		return mark
-	return point if point!=NOWHERE else get_viewport().get_visible_rect().size*.5
+	return point if at_work() and point!=NOWHERE else get_viewport().get_visible_rect().size*.5
 
 func _input(event):
 	if event is InputEventMouse and event.device!=OURS and Input.emulate_touch_from_mouse \
@@ -121,34 +116,27 @@ func _input(event):
 func down(i: int,at: Vector2,twice:=false):
 	var now := Time.get_ticks_msec()
 	var first := busy(["ground","press","point"])
-	if first>=0 and now-fingers[first].since<TOGETHER:
+	if first>=0 and now-fingers[first].since<TOGETHER and not two_hands(fingers[first].at,at):
 		pair(first,i,at)
 		return
-	var finger := {"does":"none","from":at,"at":at,"since":now,"was":coast.following,"ran":false}
+	var finger := {"does":"none","from":at,"at":at,"since":now,"ran":false}
 	fingers[i] = finger
 	if covered(at):
 		if busy(["press"])<0:
 			finger.does = "press"
 			press(at,true,twice)
-		return
-	var old := busy(["ground","point"])
-	if old>=0 and busy(["aim"])<0 and take_aim(at):
-		finger.does = "aim"
-		return
-	if busy(["aim"])>=0 and old>=0:
-		return
-	if old>=0:
-		# The other thumb takes over, without a step lost between them.
-		finger.was = fingers[old].was
-		finger.ran = fingers[old].ran
-		fingers[old].does = "none"
-	if at_work():
+	elif busy(["ground","point"])>=0:
+		if busy(["aim"])<0:
+			finger.does = "aim" if take_aim(at) else "tap"
+	elif at_work():
 		finger.does = "point"
 		point = at
 	else:
 		finger.does = "ground"
-		if not thumb and (finger.ran or open(at)):
-			run(finger)
+
+# With a bow in hand a thumb and a finger of the other hand may come down as one.
+func two_hands(one: Vector2,other: Vector2) -> bool:
+	return coast.fight.archery!=null and coast.fight.archery.bow and one.distance_to(other)>get_viewport().get_visible_rect().size.x*HANDS
 
 func moved(i: int,at: Vector2,by: Vector2):
 	if not fingers.has(i):
@@ -168,10 +156,13 @@ func moved(i: int,at: Vector2,by: Vector2):
 			get_viewport().push_input(drag,true)
 		"point": point = at
 		"ground":
+			if not finger.ran and at.distance_to(finger.from)>SLIP and may_run():
+				finger.ran = true
+				coast.steer(true)
 			if finger.ran:
-				point = aim(finger)
-			elif at.distance_to(finger.from)>SLIP and (thumb or not on_self(at)):
-				run(finger)
+				# Its middle follows a thumb that goes too far, so that turning back is
+				# never a long way.
+				finger.from = at-(at-finger.from).limit_length(throw_())
 		"aim": mark = at
 		"pair":
 			var other: Dictionary = fingers.get(finger.other,{})
@@ -192,26 +183,40 @@ func up(i: int,at: Vector2,lost:=false):
 			press(at,false)
 			leave()
 		"ground":
-			# Whoever was stopped meanwhile, by a blow or a window, stays so.
 			if finger.ran:
-				coast.steer(coast.following and finger.was!=tapped)
+				coast.steer(false)
 			elif tapped:
 				tap(at)
+		"tap":
+			if tapped:
+				tap(at)
 		"aim":
-			# One that is taken away, by a call or a swipe, shoots at nobody.
-			if lost:
+			# One that is taken away, by a call or a swipe, shoots at nobody. Neither does
+			# a tap, which is for whoever stands there.
+			if lost or tapped:
 				coast.fight.archery.lower()
+				if tapped:
+					tap(at)
 			else:
 				coast.let_go()
 
 func _process(_dt):
-	for finger in fingers.values():
-		if finger.does=="ground" and not finger.ran and not thumb and not on_self(finger.at) and Time.get_ticks_msec()-finger.since>=TAP:
-			run(finger)
+	hold_stick()
 	tell_asides()
 	clear_keyboard()
 	hold_low()
 	ring.queue_redraw()
+
+# They run while a thumb says so, and no longer. Whoever was stopped meanwhile, by a door
+# or somebody to talk to, stays so until it goes somewhere again from where it is.
+func hold_stick():
+	var i := busy(["ground"])
+	if i>=0 and fingers[i].ran:
+		if not coast.following:
+			fingers[i].ran = false
+			fingers[i].from = fingers[i].at
+	elif coast.following:
+		coast.steer(false)
 
 # The first finger that does one of these, or -1.
 func busy(doing: Array) -> int:
@@ -226,34 +231,20 @@ func pair(first: int,second: int,at: Vector2):
 		press(one.at,false)
 		leave()
 	elif one.ran:
-		coast.steer(coast.following and one.was)
+		coast.steer(false)
 	one.does = "pair"
 	one.other = second
-	fingers[second] = {"does":"pair","other":first,"from":at,"at":at,"since":Time.get_ticks_msec(),"was":false,"ran":false}
+	fingers[second] = {"does":"pair","other":first,"from":at,"at":at,"since":Time.get_ticks_msec(),"ran":false}
 
 # ---------------------------------------------------------------- the ground
-
-# Whether a finger there sets them off at once. Where a click would do something else
-# first, it has to be held.
-func open(at: Vector2) -> bool:
-	if not may_run() or coast.talk.visible or covers() or coast.surveying or writing() or on_self(at):
-		return false
-	if coast.voyage:
-		return not coast.voyage.parley.visible and coast.voyage.clicked(at)==""
-	var id: String = "" if coast.orders.leading() else coast.nearby_resident()
-	if somebody(at):
-		return false
-	if not id:
-		return true
-	return coast.camera.unproject_position(coast.neighbors.somebody(id).position+Vector3.UP).distance_to(at)>=get_viewport().get_visible_rect().size.y*.85/coast.zoom
 
 # The line to speak aloud on is open.
 func writing() -> bool:
 	return coast.net!=null and coast.net.lobby.input.visible
 
-# Another traveller there, to be chosen. On the run a tap only ever stops.
+# Another traveller there, to be chosen.
 func somebody(at: Vector2) -> bool:
-	return coast.net!=null and not coast.following and coast.net.who_at(at)!=""
+	return coast.net!=null and coast.net.who_at(at)!=""
 
 func may_run() -> bool:
 	if coast.net and not coast.net.online:
@@ -264,20 +255,21 @@ func may_run() -> bool:
 		return false
 	return coast.fight.player.health>0 or coast.drift.out()
 
-func run(finger: Dictionary):
-	if not may_run():
-		return
-	finger.ran = true
-	point = aim(finger)
-	coast.steer(true)
-
-# Where a finger points. A thumb anywhere counts from where it was put down, as though
-# that were the traveller.
-func aim(finger: Dictionary) -> Vector2:
-	if not thumb:
-		return finger.at
-	var size := get_viewport().get_visible_rect().size
-	return size*.5+(finger.at-finger.from)*(size.y*FULL/throw_())
+# Which way the stick is pushed, over the ground, and how fast that is (coast.gd wanted). On
+# the screen they go the way the thumb went, however the land is seen.
+func heading() -> Vector2:
+	var i := busy(["ground"])
+	if i<0 or not fingers[i].ran:
+		return Vector2.ZERO
+	var push: Vector2 = fingers[i].at-fingers[i].from
+	var strong := clampf(inverse_lerp(REST,RUN,push.length()/throw_()),0,1)
+	if strong==0:
+		return Vector2.ZERO
+	var way := Vector2(push.x,-push.y/sin(deg_to_rad(coast.motion.PITCH))).rotated(deg_to_rad(coast.turn()))
+	if coast.vista and coast.vista.lift>0:
+		# From high up the ground is seen at a flatter angle (vista.gd).
+		way = ground(coast.camera.unproject_position(coast.hero.position)+push.normalized()*FAR)
+	return way.normalized()*strong
 
 func throw_() -> float:
 	return THROW*get_viewport().get_visible_rect().size.y/points()
@@ -299,20 +291,21 @@ func tap(at: Vector2):
 	if not coast.voyage and not coast.talk.visible and somebody(at):
 		coast.net.select_at(at)
 		return
-	point = at
-	press_ground(at)
-
-func press_ground(at: Vector2):
+	# A click would also set them off, or stop them. That is for the stick alone.
+	var running: bool = coast.following
+	coast.steer(false)
 	coast._unhandled_input(button(at,true))
+	coast.steer(running and not coast.talk.visible and not (coast.voyage and coast.voyage.parley.visible))
 
 # ---------------------------------------------------------------- the traveller
 
 func on_self(at: Vector2) -> bool:
 	return not coast.voyage and coast.camera.unproject_position(coast.hero.position+Vector3.UP*.85).distance_to(at)<SELF
 
-# Whether they do aim. In a canoe, on a ship or at a work nobody can.
+# Whether they do aim. In a canoe, on a ship or at a work nobody can. Without a bow the right
+# button only turns them on the spot (archery.gd), which here is a small push of the stick.
 func take_aim(at: Vector2) -> bool:
-	if coast.voyage or not coast.fight.archery:
+	if coast.voyage or not coast.fight.archery or not coast.fight.archery.bow:
 		return false
 	mark = at
 	coast.take_aim()
@@ -325,8 +318,11 @@ func aims() -> bool:
 
 # From the traveller to the ground under that finger, in metres.
 func shot() -> Vector2:
-	var from: Vector3 = coast.camera.project_ray_origin(mark)
-	var way: Vector3 = coast.camera.project_ray_normal(mark)
+	return ground(mark)
+
+func ground(at: Vector2) -> Vector2:
+	var from: Vector3 = coast.camera.project_ray_origin(at)
+	var way: Vector3 = coast.camera.project_ray_normal(at)
 	var feet: Vector3 = coast.hero.position
 	var there: Vector3 = from+way*((feet.y-from.y)/minf(way.y,-.01))-feet
 	return Vector2(there.x,-there.z)
@@ -450,7 +446,7 @@ func leave_work():
 static func plain(words: String) -> String:
 	for key in ["E    ","Esc    ","Space    "]:
 		words = words.trim_prefix(key)
-	return words.get_slice(CHANGE,0).replace("Click to steer or coast","Hold to run, tap to run on").replace("Click to steer","Hold to run")
+	return words.get_slice(CHANGE,0).replace("Click to steer or coast","Drag to run").replace("Click to steer","Drag to run")
 
 # ---------------------------------------------------------------- how large, and where
 
@@ -564,15 +560,20 @@ func clear_keyboard():
 static func lift(foot: float,keys: float) -> float:
 	return maxf(0,foot+14-keys)
 
-# ---------------------------------------------------------------- where a thumb is
+# ---------------------------------------------------------------- the stick
 
 class Ring extends Control:
 	var touch
 	func _draw():
-		if not touch.thumb:
+		var i: int = touch.busy(["ground"])
+		if i<0:
 			return
-		for finger in touch.fingers.values():
-			if finger.does=="ground" and finger.ran:
-				var reach: float = touch.throw_()
-				draw_arc(finger.from,reach,0,TAU,48,Color(PAPER,.35),2,true)
-				draw_circle(finger.from+(finger.at-finger.from).limit_length(reach),reach*.32,Color(PAPER,.3))
+		var finger: Dictionary = touch.fingers[i]
+		var reach: float = touch.throw_()
+		# Hardly seen for a tap.
+		var seen := clampf((Time.get_ticks_msec()-finger.since)/150.0,0,1)
+		draw_circle(finger.from,reach,Color(0,0,0,.14*seen))
+		draw_arc(finger.from,reach,0,TAU,64,Color(PAPER,.5*seen),2.5,true)
+		var knob: Vector2 = finger.from+(finger.at-finger.from).limit_length(reach)
+		draw_circle(knob,reach*.42,Color(PAPER,.42*seen))
+		draw_arc(knob,reach*.42,0,TAU,40,Color(0,0,0,.3*seen),1.5,true)

@@ -1240,23 +1240,29 @@ func from_hero() -> float:
 		return touch.pull()*get_viewport().get_visible_rect().size.y
 	return cursor().distance_to(camera.unproject_position(hero.position+Vector3.UP*.85))
 
+# Which way whoever steers is to go: toward the cursor, or as a thumb says.
+func wanted() -> Vector2:
+	if touch and following:
+		return touch.heading()
+	var size := get_viewport().get_visible_rect().size
+	return screen_heading(pointer()-size*.5,size.y)
+
 func _physics_process(dt: float):
 	if voyage:
 		voyage.step(dt)
 		return
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
-	var offset := pointer()-size*.5
 	if drift and drift.own and fight.player.health>0:
 		drift.end()
 	if aboard() and fight.player.health<=0:
 		canoe.spill()
 	var before: Vector2 = motion.point
-	var heading := screen_heading(offset,size.y)
+	var heading := wanted()
 	if touch and touch.aims():
 		heading = -touch.shot().normalized()
 	if stage and not following:
-		heading = stage.steer(heading,offset)
+		heading = stage.steer(heading,cursor()-size*.5)
 	if net:
 		net.play(heading,dt)
 		return

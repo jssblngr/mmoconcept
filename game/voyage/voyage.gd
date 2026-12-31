@@ -549,8 +549,7 @@ func put_back():
 func step(dt: float):
 	if ended:
 		return
-	var size := get_viewport().get_visible_rect().size
-	advance(coast.screen_heading(coast.pointer()-size*.5,size.y),dt)
+	advance(coast.wanted(),dt)
 
 func advance(heading: Vector2,dt: float):
 	clock += dt

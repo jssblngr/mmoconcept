@@ -71,20 +71,20 @@ func run():
 	await shot("orders")
 	scene.orders.hide()
 	scene.orders.followers = []
-	scene.touch.thumb = true
 	var room := root.get_visible_rect().size
 	finger(room*Vector2(.24,.62),true)
 	var drag := InputEventScreenDrag.new()
 	drag.position = room*Vector2(.24,.62)+Vector2(70,-30)
 	root.push_input(drag,true)
+	await create_timer(.2).timeout
 	await shot("thumb")
 	finger(drag.position,false)
-	scene.touch.thumb = false
 	scene.stop()
 	scene.book.take_bow(true)
 	scene.refresh()
 	var her: Vector2 = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85)
-	finger(her,true)
+	finger(room*Vector2(.24,.62),true)
+	root.push_input(drag,true)
 	await create_timer(.2).timeout
 	var second := InputEventScreenTouch.new()
 	second.index = 1

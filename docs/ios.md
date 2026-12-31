@@ -32,22 +32,25 @@ It packs the game, builds it, installs it and opens it. The first time the phone
 
 | Do this | And |
 | --- | --- |
-| Hold or drag on the ground | They run toward your finger. Lift it, and they coast to a stop |
-| Tap the ground | They run on that way by themselves. Tap again to stop |
-| **Put a second finger down** | They stop and aim at it. Wait for the line to get there. Lift it to loose, and they run on after the first |
+| Put a thumb down anywhere on the ground | A stick appears under it. Push it, and they run that way on the screen, the farther the faster |
+| Ease back to the middle | They stop short |
+| Lift the thumb | They coast to a stop, as on a Mac |
+| **Put a second finger down, with a bow in hand** | They stop and aim at it. Wait for the line to get there. Lift it to loose, and they run on if the thumb still pushes |
 | Second finger back on the traveller, then lift | Nothing is shot |
-| First finger resting on the traveller | They stand, so that you can aim without a step |
+| Thumb resting, without a push | They stand, so that you can aim without a step |
 | Tap a resident | Speak to them |
 | Tap another traveller | Select them |
 | Two fingers put down together | Nearer and farther, over the map too |
 | Tap the button above the bar | What E does |
 | Tap beside a window | Close it |
 
-**Creator direction for the second finger, 31 December:** "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger". With a mouse a bow is drawn away from the cursor, like a string. Here it goes to the finger. How far it can go, how long the drawing takes and what it costs are the same, and so is what the server is told.
+**Creator direction, 31 December,** after trying it on an iPhone 16 Plus: "a typical mobile movement joystick that appears under your thumb anywhere on the screen for the movement", with "a second finger down and archery points that that second finger". The first try, where they ran toward the finger as they do toward a cursor, "didn't translate as well as I would have liked", and is gone.
+
+**A tap never moves or shoots.** It is for people, windows and buttons, with either hand and on the run.
+
+**The stick's middle comes along** when a thumb goes past its edge, so that turning round is always a short way. It is 48 points to the edge, and full speed comes at four fifths of that. Prototype tuning, in [touch.gd](../game/touch.gd).
 
 **The arrow lands under the finger,** if that is between 2.5 and 9 metres off, which is how far the bow goes. That is a choice made in building it. With the Mac's rule, where only the distance on the screen counts, it landed beyond the finger to the sides and short of it up and down, because the camera looks at the ground aslant.
-
-**To compare:** System, Settings, Steering has **Toward it**, as above, and **Thumb stick**, where a thumb anywhere on the screen counts from where it was put down. The first is what the Mac does. The second keeps a hand out of the picture. Only a phone can say which is better. Then one of them can go.
 
 ## What is different on a small screen
 
@@ -76,7 +79,7 @@ All three are in System, Graphics, on the phone as well.
 1. **Does it start at all?** iOS closes an app that takes too much memory. That is the likeliest thing to go wrong, above all on a phone with 4 GB.
 2. **How long the first start takes,** while the shaders are made.
 3. **How fast it is** in the square, in rain and in the hive, and after fifteen minutes, when the phone is warm. System, Settings, *Frame rate and position* shows it.
-4. **Whether a finger is in the way,** and which steering is better.
+4. **How the stick feels:** its size, how soon it is a run, and whether lifting the thumb should stop them sooner.
 
 **Smallest experiment:** one evening, one phone, playing alone. Run about Pebblewick, speak to Linnet and borrow her bow, shoot the straw, kill a rat at the malt yard, open the map, fish from the pier. If that is fun, windows made for fingers are next. If it isn't, little is lost.
 
@@ -85,6 +88,8 @@ All three are in System, Graphics, on the phone as well.
 - **Some people still name keys** when they talk: "Press L to train", "Press M to look at it". On a phone that is the button at the top right.
 - **There are no notes for whatever you point at,** since a finger can't point without pressing.
 - **The game stops when you leave the app.** Alone it is saved. In a shared world you drop out, and should come back in by yourself if it wasn’t long.
+- **Nobody runs on by themselves.** On a Mac one click does that for a long road. Here a thumb has to stay down.
+- **Turning on the spot without a bow** (the right button) is a small push of the stick.
 - **Putting a torch in the other hand** (Shift) is only on the Abilities page.
 
 ## How it is made

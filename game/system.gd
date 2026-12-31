@@ -69,10 +69,10 @@ const COLUMNS := [
 ]
 # In place of the keys, where there are none (touch.gd).
 const FINGERS := [
-	["Hold the ground","Run toward your finger. Lift it, and you coast to a stop"],
-	["Tap the ground","Run on that way by yourself. Tap again to stop"],
+	["A thumb anywhere","Push to run that way. A small push is a walk"],
+	["Lift your thumb","Coast to a stop. Back in the middle, you stop short"],
 	["Tap someone","Speak to them"],
-	["A second finger","Stop, and aim at it. Wait for the line, and lift to loose"],
+	["A second finger","With a bow, stop and aim at it. Lift it to loose"],
 	["Two together","Nearer and farther, over the map too"],
 	["Your bar","Tap to use. With Abilities open, drag to change it"],
 	["Tap twice","Put on or take off, in your satchel"],
@@ -167,7 +167,6 @@ func act(pair: Array):
 		"level": coast.display.set_level(pair[1])
 		"view": coast.set_view(pair[1])
 		"readout": coast.set_readout(pair[1])
-		"thumb": coast.touch.set_thumb(pair[1])
 		"develop": coast.dev.toggle()
 		"lightning": coast.set_lightning(pair[1])
 		"travelers": coast.net.return_to_select()
@@ -265,12 +264,9 @@ func draw_settings():
 	draw_foot()
 
 func draw_touch(y: float):
-	caption("Fingers",LEFT,y-8,ACROSS)
-	row(y,"Steering","By where a finger is, or which way it goes")
-	choice(y,"thumb",[[false,"Toward it"],[true,"Thumb stick"]],coast.touch.thumb)
 	if not coast.dev.List.of(coast).is_empty():
-		row(y+46,"Development","Places, hours and weather to try")
-		button(Rect2(WIDE-LEFT-PICK,y+51,PICK-6,30),"develop",null,"Open the panel")
+		row(y,"Development","Places, hours and weather to try")
+		button(Rect2(WIDE-LEFT-PICK,y+5,PICK-6,30),"develop",null,"Open the panel")
 
 func draw_fingers():
 	var y := 84.0

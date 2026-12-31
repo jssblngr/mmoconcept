@@ -1946,7 +1946,7 @@ They are gone from today's files. The Git history still has them.
 **Creator direction.**
 
 - A proof of concept for iOS. "may need to make some small sacrifices on resolution or lighting, but probably not much."
-- "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger".
+- "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger". The first half was tried on an iPhone 16 Plus the same day and given up: "my movement/control didn't translate as well as I would have liked". In its place "a typical mobile movement joystick that appears under your thumb anywhere on the screen". The second finger stays.
 - Health and Balance go "further into the top left corner to get out of the view area".
 - In place of "arrows", an arrow and the number, "just below the inventory icon on mobile, and just above the inventory icon on desktop". The arrow "can be replaced with whatever ranged/throwable item is equipped in the future".
 
@@ -1954,7 +1954,9 @@ They are gone from today's files. The Git history still has them.
 
 - **The arrow lands under the finger.** With a mouse the string is pulled away from the cursor, and only the distance on the screen counts. The bow's reach, time and price are the same for both.
 - **Aiming with one finger was built first and taken out:** a drag away from the traveller, as with the mouse. With the creator's second finger, a first one always means "follow me".
-- **A finger is the cursor.** A thumb stick is there to compare, under System, Settings. One of them should go once a phone has been tried.
+- **The stick keeps coast and brake apart,** as [the Mac does](movement.md): lifted, they coast. Back in the middle, they stop short.
+- **No running on without a thumb.** A click does that on a Mac. With a stick a tap would set people off by accident.
+- **The second finger aims only with a bow in hand,** and a tap never shoots, so that somebody can be spoken to on the run.
 - **The orders for a lucid move to the lower right on a phone,** where they push nothing up over the traveller.
 - **Detail is High, 1920 × 1080 and 60 frames** until chosen otherwise. The light, the shadows and the water stay.
 - **It asks "Play alone" or "Join a world"** as it opens. Playing alone exists elsewhere only in Godot, for development. Here it is the quickest way to find out whether a phone can do it.

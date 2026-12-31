@@ -32,8 +32,11 @@ func frames(n:=2):
 	for i in n:
 		await process_frame
 
+# By the clock that touch.gd goes by. A timer runs ahead of it on a slow machine.
 func wait(ms: int):
-	await create_timer(ms/1000.0).timeout
+	var until := Time.get_ticks_msec()+ms
+	while Time.get_ticks_msec()<until:
+		await process_frame
 	await frames()
 
 func finger(at: Vector2,on: bool,which:=0,twice:=false):
@@ -91,9 +94,9 @@ func run():
 	scene.motion.point = Vector2(1315,3944)
 	scene.sync_view()
 	await frames(4)
-	await the_ground()
+	await the_stick()
+	await from_above()
 	await alone()
-	await the_traveller()
 	await the_bow()
 	await both()
 	await buttons()
@@ -141,41 +144,86 @@ func asked():
 		way.free()
 	Touch.alone = false
 
-func the_ground():
+# A thumb put down there and pushed that far, in throws of the stick (creator, 31 December).
+func push(at: Vector2,way: Vector2,which:=0) -> Vector2:
+	var to: Vector2 = at+way*touch.throw_()
+	finger(at,true,which)
+	slide(at,to,which)
+	return to
+
+# Which way the stick sends them, as it looks on the screen.
+func seen_way() -> Vector2:
+	var way: Vector2 = scene.wanted().normalized()
+	var feet: Vector3 = scene.hero.position
+	return (scene.camera.unproject_position(feet+Vector3(way.x,0,-way.y))-scene.camera.unproject_position(feet)).normalized()
+
+func the_stick():
 	await still()
 	var at := ground()
 	tap(at)
-	check(scene.following,"a tap sets off")
-	check(touch.cursor()==at,"that way")
-	tap(at+Vector2(40,0))
-	check(not scene.following,"and another stops")
+	check(not scene.following,"a tap on the ground is no step")
 	finger(at,true)
-	check(scene.following,"a finger held runs from the first moment")
-	slide(at,at+Vector2(60,20))
-	check(touch.cursor()==at+Vector2(60,20),"toward wherever it is")
-	await wait(Touch.TAP+40)
-	finger(at+Vector2(60,20),false)
-	check(not scene.following,"lifted, they stand again")
-	scene.steer(true)
-	finger(at,true)
-	await wait(Touch.TAP+40)
-	finger(at,false)
-	check(scene.following,"whoever ran on goes on running")
+	await wait(Touch.TAP+60)
+	check(not scene.following and scene.wanted()==Vector2.ZERO,"neither is a thumb that only rests there")
+	slide(at,at+Vector2(Touch.SLIP-4,0))
+	check(not scene.following,"or trembles")
+	for i in 8:
+		var way := Vector2.from_angle(i*TAU/8)
+		slide(at,at+way*touch.throw_())
+		check(scene.following and is_equal_approx(scene.wanted().length(),1),"pushed to its edge, they run as fast as they can: %.2f" % scene.wanted().length())
+		check(seen_way().dot(way)>.995,"%s on the screen is that way for them: %s" % [way,seen_way()])
+	var slow := -1.0
+	for far in [.05,.3,.5,.7,.9]:
+		slide(at,at+Vector2(touch.throw_()*far,0))
+		check(scene.wanted().length()>slow or far==.05,"the farther the faster: %.2f at %.2f" % [scene.wanted().length(),far])
+		slow = scene.wanted().length()
+	slide(at,at)
+	check(scene.following and scene.wanted()==Vector2.ZERO,"back in the middle they stop short")
+	# Too far, and its middle comes along.
+	var far := at+Vector2(touch.throw_()*2.5,0)
+	slide(at,far)
+	check(is_equal_approx(far.x-touch.fingers[0].from.x,touch.throw_()),"a thumb that goes too far takes it along")
+	slide(far,far-Vector2(touch.throw_()*1.5,0))
+	check(scene.wanted().x<0 and seen_way().x<-.99,"so that a small push back turns them round: %s" % scene.wanted())
+	finger(far,false)
+	check(not scene.following,"lifted, they coast")
 	await still()
-	finger(at,true)
+	# Anywhere else it is the same stick.
+	var there := push(at+Vector2(-60,30),Vector2(0,-1))
+	check(seen_way().y<-.99,"wherever it is put down")
+	# Stopped by something else, they stay so until the thumb goes on.
 	scene.stop()
-	await wait(Touch.TAP+40)
-	finger(at,false)
+	await frames(3)
 	check(not scene.following,"stopped meanwhile, nobody sets off again")
-	# Which way a thumb goes, wherever it is.
-	touch.thumb = true
-	finger(at,true)
-	check(not scene.following,"a thumb has to go somewhere first")
-	slide(at,at+Vector2(-40,0))
-	var room := root.get_visible_rect().size
-	check(scene.following and touch.cursor().x<room.x*.5 and is_equal_approx(touch.cursor().y,room.y*.5),"to the left is to the left")
-	finger(at+Vector2(-40,0),false)
-	touch.thumb = false
+	slide(there,there+Vector2(-40,0))
+	check(scene.following and seen_way().x<-.99,"until the thumb goes somewhere, from where it is")
+	finger(there,false)
+	check(not scene.following,"and lifted they stand")
+	# A phone call takes the finger away without a word.
+	push(at,Vector2(1,0))
+	touch.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await frames(3)
+	check(not scene.following,"nobody runs on without a thumb")
+	await still()
+
+# Seen from high up, along flatter ground and from another side (vista.gd).
+func from_above():
+	var before: Vector2 = scene.motion.point
+	var at := ground()
+	for view in [0,1]:
+		scene.set_view(view)
+		for lift in [0.0,1.0]:
+			scene.vista.lift = lift
+			scene.camera.rotation_degrees.x = -scene.motion.PITCH*(1-lift*.45)
+			for i in 8:
+				var way := Vector2.from_angle(i*TAU/8+.2)
+				push(at,way)
+				check(seen_way().dot(way)>.99,"view %d, lifted %.0f: %s is %s" % [view,lift,way,seen_way()])
+				await still()
+	scene.vista.lift = 0
+	scene.set_view(0)
+	scene.motion.point = before
+	scene.sync_view()
 	await still()
 
 # With everything hidden there is no key to bring it back (coast.gd survey).
@@ -184,18 +232,6 @@ func alone():
 	await frames()
 	tap(ground())
 	check(not scene.surveying and scene.dock.visible and not scene.following,"a tap brings everything back, and does no more")
-	await still()
-
-func the_traveller():
-	var her: Vector2 = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85)
-	check(touch.on_self(her),"she is where she seems to be")
-	finger(her,true)
-	await wait(Touch.TAP+60)
-	check(not scene.following,"a finger resting on her is no way to run")
-	slide(her,her+Vector2(-160,0))
-	check(scene.following,"until it goes somewhere")
-	finger(her+Vector2(-160,0),false)
-	check(not scene.following,"and lifted she stands")
 	await still()
 
 # One finger to run, a second to shoot (creator, 31 December).
@@ -207,15 +243,16 @@ func the_bow():
 	var her: Vector2 = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85)
 	var ways := 0
 	for way in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(.7,-.7)]:
-		var run_to: Vector2 = her-way*190
+		var thumb: Vector2 = root.get_visible_rect().size*Vector2(.2,.6)
 		var mark: Vector2 = her+way*Vector2(170,110)
-		if touch.covered(run_to) or touch.covered(mark):
+		if touch.covered(thumb) or touch.covered(mark):
 			continue
 		ways += 1
 		var arrows: int = bow.arrows
-		finger(run_to,true)
+		var to := push(thumb,-way)
 		await wait(Touch.TOGETHER+60)
-		check(scene.following and touch.cursor()==run_to,"the first finger runs")
+		var going: Vector2 = scene.wanted()
+		check(scene.following and is_equal_approx(going.length(),1),"the thumb runs")
 		finger(mark,true,1)
 		check(bow.aiming and touch.cursor()==mark,"the second one aims, in place of the first")
 		scene.motion.velocity = Vector2.ZERO
@@ -233,14 +270,16 @@ func the_bow():
 		check(bow.reach()<far,"nearer to her is a shorter shot")
 		slide(her+way*Vector2(110,75),mark,1)
 		scene._physics_process(1./60)
+		await wait(Touch.TAP)    # what was drawn here in no time takes longer than a tap
 		finger(mark,false,1)
 		check(not bow.aiming and bow.arrows==arrows-1,"lifted, it is loosed")
-		check(scene.following and touch.cursor()==run_to,"and she runs on after the first")
-		finger(run_to,false)
+		check(scene.following and scene.wanted().is_equal_approx(going),"and she runs on as the thumb says")
+		finger(to,false)
 		await still()
 	check(ways>=3,"tried %d ways" % ways)
-	# Nobody shoots farther for having a finger.
-	finger(her,true)
+	# Nobody shoots farther for having a finger. The thumb only rests.
+	var rest: Vector2 = root.get_visible_rect().size*Vector2(.25,.75)
+	finger(rest,true)
 	await wait(Touch.TOGETHER+60)
 	finger(Vector2(root.get_visible_rect().size.x*.03,her.y),true,1)
 	for i in 200:
@@ -248,7 +287,17 @@ func the_bow():
 	check(bow.aiming and absf(bow.reach()-Bow.FARTHEST)<.05,"at the edge of the screen it goes as far as it goes: %.2f m" % bow.reach())
 	bow.lower()
 	finger(her,false,1)
-	finger(her,false)
+	finger(rest,false)
+	await still()
+	# Both hands at once, far apart, are no zoom while there is a bow.
+	var zoom: float = scene.zoom
+	finger(rest,true)
+	finger(root.get_visible_rect().size*Vector2(.7,.5),true,1)
+	check(bow.aiming and touch.busy(["pair"])<0,"a thumb and a finger put down as one still aim")
+	bow.lower()
+	finger(rest,false,1)
+	finger(rest,false)
+	check(scene.zoom==zoom,"and nothing comes nearer")
 	await still()
 	# How many are left, under the satchel.
 	await frames()
@@ -261,10 +310,10 @@ func the_bow():
 	for end in ["back","call"]:
 		var arrows: int = bow.arrows
 		var to := her+Vector2(-170,40)
-		finger(her,true)
+		finger(rest,true)
 		await wait(Touch.TOGETHER+60)
 		finger(to,true,1)
-		check(bow.aiming and not scene.following,"aimed standing still, with the first finger on her")
+		check(bow.aiming and not scene.following,"aimed standing still, with a thumb that only rests")
 		for i in 60:
 			scene._physics_process(1./60)
 		if end=="back":
@@ -279,7 +328,7 @@ func the_bow():
 			gone.canceled = true
 			root.push_input(gone,true)
 		check(not bow.aiming and bow.arrows==arrows,"%s: no arrow is spent" % end)
-		finger(her,false)
+		finger(rest,false)
 		await still()
 	scene.book.take_bow(false)
 	scene.refresh()
@@ -288,15 +337,18 @@ func the_bow():
 
 func both():
 	var at := ground()
-	finger(at,true)
+	var to := push(at,Vector2(1,0))
 	await wait(Touch.TOGETHER+60)
+	var going: Vector2 = scene.wanted()
 	var there: Vector2 = scene.bar.get_global_transform_with_canvas()*scene.bar.spot(1).get_center()
 	check(touch.covered(there),"the bar is there")
 	tap(there,1)
 	check(scene.book.worn.Left or scene.book.worn.Right,"the other hand takes out a torch")
-	check(scene.following and touch.cursor()==at,"while the first runs on, the same way")
+	check(scene.following and scene.wanted()==going,"while the thumb runs on, the same way")
 	tap(there,1)
-	finger(at,false)
+	tap(at+Vector2(0,90),1)
+	check(scene.following and scene.wanted()==going,"a tap on the ground changes nothing")
+	finger(to,false)
 	await still()
 	var zoom: float = scene.zoom
 	finger(at,true)
@@ -395,11 +447,30 @@ func people():
 	check(not touch.covered(clear),"there is ground beside it")
 	tap(clear)
 	check(not scene.talk.visible and not scene.following,"a tap beside it ends it")
-	# Held down, it is ground like any other.
-	finger(there,true)
-	await wait(Touch.TAP+60)
-	check(scene.following and not scene.talk.visible,"held, one runs past them")
+	# A thumb there is a stick like any other, and on the run another finger speaks.
+	push(there,Vector2(-1,0))
+	check(scene.following and not scene.talk.visible,"pushed, one runs past them")
+	await wait(Touch.TOGETHER+60)
+	tap(there,1)
+	await frames(3)
+	check(scene.talk.visible and not scene.following,"a tap with the other hand stops, and speaks to them")
 	finger(there,false)
+	scene.talk.hide()
+	# With a bow in hand as well, and no arrow flies at them.
+	scene.book.take_bow(true)
+	scene.refresh()
+	var bow = scene.fight.archery
+	var arrows: int = bow.arrows
+	push(there+Vector2(-200,60),Vector2(-1,0))
+	await wait(Touch.TOGETHER+60)
+	finger(there,true,1)
+	check(bow.aiming,"with a bow another finger aims")
+	finger(there,false,1)
+	check(scene.talk.visible and not bow.aiming and bow.arrows==arrows,"but a tap speaks to them, and shoots at nobody")
+	finger(there,false)
+	scene.talk.hide()
+	scene.book.take_bow(false)
+	scene.refresh()
 	scene.motion.point = before
 	scene.sync_view()
 	await still()
