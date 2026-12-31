@@ -1132,6 +1132,15 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## On an iPhone or iPad
+
+- **[touch.gd](../game/touch.gd) stands between the fingers and the game.** It is a node of [coast.gd](../game/coast.gd) that exists only where there are fingers (`Touch.here()`). A finger gets one thing to do as it is put down (`does`): `press` a button, steer on the `ground`, `aim`, `point` at a work, or half of a `pair` that zooms. Clicks are made by hand and go through the window like real ones, so nothing that is clicked had to change.
+- **Two things a mouse has and a finger hasn't:** a place while nothing is pressed (`coast.cursor()` asks touch.gd), and a second button. While somebody aims, the heading comes from the ground under the finger (`shot`), and how far a mouse would have pulled for that from `pull`. [archery.gd](../game/archery.gd), the server and the protocol know nothing of it: the server is sent a heading and a pull, as always, and holds them to the same limits.
+- **How large and where** is in `arrange`, once for a size of screen, and `hold_low`, every frame, because what is written on the button changes its width. `Touch.points()` is how high the screen is in Apple's points. Off a phone, `points=` says it.
+- **The counter by the satchel** ([dock.gd](../game/dock.gd)) asks the weapon in hand what it uses up (`spare` in archery.gd: a picture and a number). Something that is thrown one day answers for itself there.
+- **`low_priority_thread_ratio.ios`** is what the Mac has, for [the same reason](#063--tiles-made-on-another-core): the renderer is the same Metal one.
+- **The export** needs a team to be named and leaves an Xcode project (`export_project_only`). The preset names an impossible one, `0000000000`, and [ios.sh](../tools/ios.sh) tells xcodebuild the real one.
+
 ## 0.105 · Lying fallow
 
 - **[fallow.gd](../game/fallow.gd) knows where it is and what it does to a light,** for server, solo play and client alike. `inside` is a sum over a point, with the door as a line, because it is asked for every step of every creature ([motion.gd](../game/motion.gd) `constrain`). `tests/fallow.gd` compares it with what [cave.gd](../game/world/pieces/cave.gd) digs and where the tile puts it.

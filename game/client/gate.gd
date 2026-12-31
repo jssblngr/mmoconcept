@@ -13,6 +13,7 @@ const MUTED := Color("c9c0a4")
 const WARN := Color("f29a7a")
 const Wardrobe = preload("res://wardrobe.gd")
 const Splash = preload("res://splash.gd")
+const Touch = preload("res://touch.gd")
 const STANDS := .71                  # how far across the screen its middle is
 
 var net
@@ -79,7 +80,8 @@ func clear():
 
 # Deferred, so the screen may have changed again before it runs.
 func focus(control: Control):
-	if is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
+	# On a phone the keys would come up over half of it before anybody asked.
+	if not Touch.here() and is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
 		control.grab_focus()
 
 func heading(subtitle: String):

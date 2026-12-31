@@ -2,6 +2,18 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## On an iPhone, to try it · 31 December
+
+**Creator direction.** "want to build an ios client as a proof of concept?" And for the bow: "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger".
+
+**Only on `claude/kind-keller-t3zvda`.** Tested on Linux, where the Xcode project is made as well. **Not yet built with Xcode, and not yet run on a phone.** Version, protocol and archive are unchanged, so a phone could join a server of 0.105.
+
+- **[How to put it on a phone, what fingers do, and what is given up](ios.md).** One script does it: `sh tools/ios.sh`.
+- **Try it in a window first:** double-click **Phone Kettlewick.command**.
+- **For the Mac as well:** in place of "20 arrows" there is a small arrow and the number over the satchel, while the bow is in hand.
+- **What decides it** is whether iOS lets the game have the memory it takes, and whether an evening of it is fun.
+- [Choices, and what is still open](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad) · [Tests](playtesting.md#on-an-iphone-or-ipad)
+
 ## 0.105 · Lying fallow · 30 December
 
 **Creator direction.** An underground place, "built with the purpose to protect people from the moon's influence on their dreams". Whoever signs out there gains a little experience, "not as much as they could potentially get being a lucid, but not nothing, either", and "you cannot be summoned". It takes the place of a switch for refusing to be brought along.

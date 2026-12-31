@@ -3546,6 +3546,21 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## On an iPhone or iPad
+
+On `claude/kind-keller-t3zvda`, 31 December. [What was decided](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad)
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Real touches through the window, alone: running, stopping, a second finger that shoots in four directions and how near the finger the arrow lands, zoom, windows, speaking, a work, a fall, and whether everything fits on three phones and an iPad. With the direction of the shot turned round on purpose it fails |
+| `touch_together` | The same in shared play: the gate, speaking aloud, choosing somebody, shooting, a lost connection |
+| `touch_views` | Pictures of all that, looked at |
+| `sh tools/ios.sh project` | Makes the Xcode project, on Linux as well |
+
+**Before the change** GitHub had passed every test on the same commit of `main`.
+
+**Needs a Mac and a phone:** everything about Xcode, signing and installing; whether it starts, how much memory iOS lets it have, how fast and how warm; and how any of it feels. [A route for one evening](ios.md#what-only-a-phone-can-tell).
+
 ## 0.105 · Lying fallow
 
 Version 0.105.0, protocol 96, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#30-december--lying-fallow) · [How it works](technical-architecture.md#0105--lying-fallow)

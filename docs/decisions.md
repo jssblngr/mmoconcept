@@ -1939,6 +1939,29 @@ They are gone from today's files. The Git history still has them.
 
 **Not decided.** Every traveler has a day of their own, so somebody with several on one account could have each of them dreamt of. If that ever matters, the measure can belong to the account.
 
+## 31 December · On a phone
+
+*Not on `main`. [What it is, and how to put it on a phone](ios.md).*
+
+**Creator direction.**
+
+- A proof of concept for iOS. "may need to make some small sacrifices on resolution or lighting, but probably not much."
+- "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger".
+- Health and Balance go "further into the top left corner to get out of the view area".
+- In place of "arrows", an arrow and the number, "just below the inventory icon on mobile, and just above the inventory icon on desktop". The arrow "can be replaced with whatever ranged/throwable item is equipped in the future".
+
+**Choices made in building it,** open to change.
+
+- **The arrow lands under the finger.** With a mouse the string is pulled away from the cursor, and only the distance on the screen counts. The bow's reach, time and price are the same for both.
+- **Aiming with one finger was built first and taken out:** a drag away from the traveller, as with the mouse. With the creator's second finger, a first one always means "follow me".
+- **A finger is the cursor.** A thumb stick is there to compare, under System, Settings. One of them should go once a phone has been tried.
+- **The orders for a lucid move to the lower right on a phone,** where they push nothing up over the traveller.
+- **Detail is High, 1920 × 1080 and 60 frames** until chosen otherwise. The light, the shadows and the water stay.
+- **It asks "Play alone" or "Join a world"** as it opens. Playing alone exists elsewhere only in Godot, for development. Here it is the quickest way to find out whether a phone can do it.
+- **The counter isn't shown while a window is open,** because on a Mac the window stands there.
+
+**Not decided.** Whether there is to be an iOS version at all. If so: windows made for fingers, what people say in place of "Press L", and Apple's $99 a year, without which friends can't have it. **The smallest experiment** is [one evening on one phone](ios.md#what-only-a-phone-can-tell).
+
 ## 30 December · Lying fallow
 
 *Version 0.105.0. [The story behind it](lore.md#the-fallow), with spoilers.*

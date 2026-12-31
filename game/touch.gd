@@ -1,0 +1,578 @@
+extends Node
+
+# Fingers in place of a mouse and keys, for an iPhone or an iPad (docs/ios.md). It is
+# there only on such a screen, or with -- touch, where a mouse stands in for one finger.
+#
+# The game is told nothing new: a tap is a click wherever it falls, and goes the same way
+# as one (coast.gd _unhandled_input). What is added is what a mouse does without a press.
+#   hold, or drag, on the ground   run toward the finger while it is down. Lifted, they are
+#                                  as they were before: standing, or running on that way
+#   a second finger on the ground  the right button: stop, and aim at that finger. Lifted, it is
+#                                  let go, and whoever still holds the first one runs on
+#                                  (creator, 31 December)
+#   two fingers put down together  nearer and farther, over the map too
+# A second finger may also press anything while the first one steers. A first finger on the
+# traveller stands still, until it goes somewhere.
+#
+# On a phone everything is also drawn larger and clear of the camera and the corners. On
+# an iPad it is about as large as on a Mac, and stays where it is.
+
+const Earth = preload("res://earth.gd")
+const Archery = preload("res://archery.gd")
+const Profile = preload("res://client/profile.gd")
+const PAPER := Color("fff1cc")
+const CHANGE := "        Q    "   # how a work says that there is something to change (making/fishing.gd)
+const TAP := 220             # milliseconds; longer than that is no tap any more,
+const SLIP := 16.0           # nor is going further than this
+const TOGETHER := 120        # two fingers put down within this are a pair
+const SELF := 58.0           # how near the traveller a finger is on them
+const FINGER := 42.0         # how large a button should be, in Apple's points
+const PHONE := 393.0         # how high a phone is, in Apple's points, where nobody can say
+# With a thumb anywhere (thumb): how far it goes for the fastest run, in points.
+const THROW := 58.0
+const FULL := .24            # and what that is on the screen, in heights of it (motion.gd steer)
+const NOWHERE := Vector2(-9999,-9999)
+const OURS := 77             # marks the clicks made here, from those of a real mouse
+
+# Playing alone was chosen as the game was opened (client/way.gd).
+static var alone := false
+static var high := 0.0       # how high the screen is said to be, where it can't be asked (points)
+
+var coast
+var point := NOWHERE         # where the finger that steers is, or was last,
+var mark := NOWHERE          # the one that aims,
+var pressed := NOWHERE       # and the one that presses buttons
+var thumb := false           # steer by which way a thumb goes, not by where it is
+var fingers := {}            # index -> what it does (down)
+var large := 1.0             # how much larger things in the hand are drawn,
+var wide := 1.0              # and windows
+var ring := Ring.new()
+var asides := [Button.new(),Button.new()]    # what Esc, Q and Space do, when they do something
+var _shifted: CanvasLayer    # moved up, clear of the keyboard
+
+# Whether there are fingers and no keys.
+static func here() -> bool:
+	return OS.has_feature("mobile") or "touch" in OS.get_cmdline_user_args()
+
+func build(owner_coast):
+	coast = owner_coast
+	name = "Touch"
+	Input.emulate_mouse_from_touch = false
+	Input.emulate_touch_from_mouse = not OS.has_feature("mobile")
+	ring.touch = self
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(ring)
+	var file := ConfigFile.new()
+	file.load(Profile.FILE)
+	thumb = str(file.get_value("picture","thumb",false))=="true"
+	for i in asides.size():
+		var aside: Button = asides[i]
+		aside.focus_mode = Control.FOCUS_NONE
+		aside.custom_minimum_size.y = 36
+		aside.add_theme_color_override("font_color",PAPER)
+		for style in ["normal","hover","pressed"]:
+			aside.add_theme_stylebox_override(style,coast.action.get_theme_stylebox(style))
+		aside.pressed.connect(func(): do_aside(i))
+		aside.hide()
+		add_child(aside)
+	get_window().size_changed.connect(arrange)
+	arrange()
+
+func set_thumb(on: bool):
+	thumb = on
+	coast.keep_setting("thumb",on)
+
+# Fingers are not told of being lifted while another app is in front.
+func _notification(what):
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
+		fingers.clear()
+
+func _exit_tree():
+	Input.emulate_mouse_from_touch = true
+	Input.emulate_touch_from_mouse = false
+
+# ---------------------------------------------------------------- fingers
+
+# The cursor, for whoever steers or aims by it (coast.gd).
+func cursor() -> Vector2:
+	if aims():
+		return mark
+	return point if point!=NOWHERE else get_viewport().get_visible_rect().size*.5
+
+func _input(event):
+	if event is InputEventMouse and event.device!=OURS and Input.emulate_touch_from_mouse \
+			and not (event is InputEventMouseButton and event.button_index!=MOUSE_BUTTON_LEFT):
+		# It has come as a finger already.
+		get_viewport().set_input_as_handled()
+	if not (event is InputEventScreenTouch or event is InputEventScreenDrag):
+		return
+	# Nothing on the loading screen is meant for the world.
+	if get_tree().root.has_node("Splash") and not get_tree().root.get_node("Splash")._done:
+		return
+	if event is InputEventScreenDrag:
+		moved(event.index,event.position,event.relative)
+	elif event.pressed:
+		down(event.index,event.position,event.double_tap)
+	else:
+		up(event.index,event.position,event.canceled)
+	get_viewport().set_input_as_handled()
+
+func down(i: int,at: Vector2,twice:=false):
+	var now := Time.get_ticks_msec()
+	var first := busy(["ground","press","point"])
+	if first>=0 and now-fingers[first].since<TOGETHER:
+		pair(first,i,at)
+		return
+	var finger := {"does":"none","from":at,"at":at,"since":now,"was":coast.following,"ran":false}
+	fingers[i] = finger
+	if covered(at):
+		if busy(["press"])<0:
+			finger.does = "press"
+			press(at,true,twice)
+		return
+	var old := busy(["ground","point"])
+	if old>=0 and busy(["aim"])<0 and take_aim(at):
+		finger.does = "aim"
+		return
+	if busy(["aim"])>=0 and old>=0:
+		return
+	if old>=0:
+		# The other thumb takes over, without a step lost between them.
+		finger.was = fingers[old].was
+		finger.ran = fingers[old].ran
+		fingers[old].does = "none"
+	if at_work():
+		finger.does = "point"
+		point = at
+	else:
+		finger.does = "ground"
+		if not thumb and (finger.ran or open(at)):
+			run(finger)
+
+func moved(i: int,at: Vector2,by: Vector2):
+	if not fingers.has(i):
+		return
+	var finger: Dictionary = fingers[i]
+	var before: Vector2 = finger.at
+	finger.at = at
+	match finger.does:
+		"press":
+			var drag := InputEventMouseMotion.new()
+			pressed = at
+			drag.device = OURS
+			drag.position = at
+			drag.global_position = at
+			drag.relative = by
+			drag.button_mask = MOUSE_BUTTON_MASK_LEFT
+			get_viewport().push_input(drag,true)
+		"point": point = at
+		"ground":
+			if finger.ran:
+				point = aim(finger)
+			elif at.distance_to(finger.from)>SLIP and (thumb or not on_self(at)):
+				run(finger)
+		"aim": mark = at
+		"pair":
+			var other: Dictionary = fingers.get(finger.other,{})
+			if other and before.distance_to(other.at)>1:
+				var spread := InputEventMagnifyGesture.new()
+				spread.position = (at+other.at)*.5
+				spread.factor = at.distance_to(other.at)/before.distance_to(other.at)
+				get_viewport().push_input(spread,true)
+
+func up(i: int,at: Vector2,lost:=false):
+	if not fingers.has(i):
+		return
+	var finger: Dictionary = fingers[i]
+	fingers.erase(i)
+	var tapped: bool = not lost and Time.get_ticks_msec()-finger.since<TAP and at.distance_to(finger.from)<=SLIP
+	match finger.does:
+		"press":
+			press(at,false)
+			leave()
+		"ground":
+			# Whoever was stopped meanwhile, by a blow or a window, stays so.
+			if finger.ran:
+				coast.steer(coast.following and finger.was!=tapped)
+			elif tapped:
+				tap(at)
+		"aim":
+			# One that is taken away, by a call or a swipe, shoots at nobody.
+			if lost:
+				coast.fight.archery.lower()
+			else:
+				coast.let_go()
+
+func _process(_dt):
+	for finger in fingers.values():
+		if finger.does=="ground" and not finger.ran and not thumb and not on_self(finger.at) and Time.get_ticks_msec()-finger.since>=TAP:
+			run(finger)
+	tell_asides()
+	clear_keyboard()
+	hold_low()
+	ring.queue_redraw()
+
+# The first finger that does one of these, or -1.
+func busy(doing: Array) -> int:
+	for i in fingers:
+		if fingers[i].does in doing:
+			return i
+	return -1
+
+func pair(first: int,second: int,at: Vector2):
+	var one: Dictionary = fingers[first]
+	if one.does=="press":
+		press(one.at,false)
+		leave()
+	elif one.ran:
+		coast.steer(coast.following and one.was)
+	one.does = "pair"
+	one.other = second
+	fingers[second] = {"does":"pair","other":first,"from":at,"at":at,"since":Time.get_ticks_msec(),"was":false,"ran":false}
+
+# ---------------------------------------------------------------- the ground
+
+# Whether a finger there sets them off at once. Where a click would do something else
+# first, it has to be held.
+func open(at: Vector2) -> bool:
+	if not may_run() or coast.talk.visible or covers() or coast.surveying or writing() or on_self(at):
+		return false
+	if coast.voyage:
+		return not coast.voyage.parley.visible and coast.voyage.clicked(at)==""
+	var id: String = "" if coast.orders.leading() else coast.nearby_resident()
+	if somebody(at):
+		return false
+	if not id:
+		return true
+	return coast.camera.unproject_position(coast.neighbors.somebody(id).position+Vector3.UP).distance_to(at)>=get_viewport().get_visible_rect().size.y*.85/coast.zoom
+
+# The line to speak aloud on is open.
+func writing() -> bool:
+	return coast.net!=null and coast.net.lobby.input.visible
+
+# Another traveller there, to be chosen. On the run a tap only ever stops.
+func somebody(at: Vector2) -> bool:
+	return coast.net!=null and not coast.following and coast.net.who_at(at)!=""
+
+func may_run() -> bool:
+	if coast.net and not coast.net.online:
+		return false
+	if coast.voyage:
+		return not (coast.voyage.busy or coast.voyage.ended or coast.voyage.looking>=0 or coast.voyage.mirror.visible)
+	if coast.landmarks and (coast.landmarks.visible or coast.forecast.visible):
+		return false
+	return coast.fight.player.health>0 or coast.drift.out()
+
+func run(finger: Dictionary):
+	if not may_run():
+		return
+	finger.ran = true
+	point = aim(finger)
+	coast.steer(true)
+
+# Where a finger points. A thumb anywhere counts from where it was put down, as though
+# that were the traveller.
+func aim(finger: Dictionary) -> Vector2:
+	if not thumb:
+		return finger.at
+	var size := get_viewport().get_visible_rect().size
+	return size*.5+(finger.at-finger.from)*(size.y*FULL/throw_())
+
+func throw_() -> float:
+	return THROW*get_viewport().get_visible_rect().size.y/points()
+
+# As a click. On a phone one beside an open window closes that first.
+func tap(at: Vector2):
+	if coast.surveying:
+		coast.survey(false)
+		return
+	if covers():
+		if coast.panel.visible:
+			coast.panel.toggle()
+		coast.system.hide()
+		coast.dev.hide()
+		return
+	if writing():
+		coast.net.lobby.hush()
+		return
+	if not coast.voyage and not coast.talk.visible and somebody(at):
+		coast.net.select_at(at)
+		return
+	point = at
+	press_ground(at)
+
+func press_ground(at: Vector2):
+	coast._unhandled_input(button(at,true))
+
+# ---------------------------------------------------------------- the traveller
+
+func on_self(at: Vector2) -> bool:
+	return not coast.voyage and coast.camera.unproject_position(coast.hero.position+Vector3.UP*.85).distance_to(at)<SELF
+
+# Whether they do aim. In a canoe, on a ship or at a work nobody can.
+func take_aim(at: Vector2) -> bool:
+	if coast.voyage or not coast.fight.archery:
+		return false
+	mark = at
+	coast.take_aim()
+	return coast.fight.archery.aiming
+
+# A bow is drawn away from the cursor with a mouse, like a string. A finger is where the
+# arrow is to land, if it goes that far (coast.gd _physics_process, from_hero).
+func aims() -> bool:
+	return busy(["aim"])>=0 and coast.fight.archery.aiming
+
+# From the traveller to the ground under that finger, in metres.
+func shot() -> Vector2:
+	var from: Vector3 = coast.camera.project_ray_origin(mark)
+	var way: Vector3 = coast.camera.project_ray_normal(mark)
+	var feet: Vector3 = coast.hero.position
+	var there: Vector3 = from+way*((feet.y-from.y)/minf(way.y,-.01))-feet
+	return Vector2(there.x,-there.z)
+
+# How far a cursor would have to be pulled for that, in heights of the screen (archery.gd
+# point). On the traveller it is nothing, and nothing flies.
+func pull() -> float:
+	if on_self(mark):
+		return 0.0
+	return lerpf(Archery.SLACK,Archery.FULL,clampf(inverse_lerp(Archery.NEAREST,Archery.FARTHEST,shot().length()),.01,1))
+
+# With a rod or a hammer in hand a finger only points, and the button does the rest.
+func at_work() -> bool:
+	return not coast.voyage and coast.stage.at_it and coast.fight.player.health>0
+
+# ---------------------------------------------------------------- buttons and windows
+
+func button(at: Vector2,on: bool,twice:=false) -> InputEventMouseButton:
+	var click := InputEventMouseButton.new()
+	click.device = OURS
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.button_mask = MOUSE_BUTTON_MASK_LEFT if on else 0
+	click.position = at
+	click.global_position = at
+	click.pressed = on
+	click.double_click = twice and on
+	return click
+
+func hover(at: Vector2):
+	var there := InputEventMouseMotion.new()
+	there.device = OURS
+	there.position = at
+	there.global_position = at
+	get_viewport().push_input(there,true)
+
+func press(at: Vector2,on: bool,twice:=false):
+	pressed = at
+	if on:
+		hover(at)
+	get_viewport().push_input(button(at,on,twice),true)
+
+# A finger that is lifted points at nothing, or the last thing pressed stays lit.
+func leave():
+	hover(NOWHERE)
+
+# Whether something there wants to be pressed, and not the ground behind it.
+func covered(at: Vector2) -> bool:
+	return over(coast,at) or over(self,at)
+
+func over(node: Node,at: Vector2) -> bool:
+	for child in node.get_children():
+		if child is Control:
+			if child.visible and (child.mouse_filter!=Control.MOUSE_FILTER_IGNORE and has(child,at) or over(child,at)):
+				return true
+		elif child is CanvasLayer:
+			if child.visible and over(child,at):
+				return true
+		elif child==coast.net or child==coast.voyage:
+			if over(child,at):
+				return true
+	return false
+
+func has(control: Control,at: Vector2) -> bool:
+	var there: Vector2 = control.get_global_transform_with_canvas().affine_inverse()*at
+	if control.get_script() and control.has_method("_has_point"):
+		return control._has_point(there)
+	return Rect2(Vector2.ZERO,control.size).has_point(there)
+
+# A window is open that leaves no room for the rest, on a phone.
+func covers() -> bool:
+	return large>1 and (coast.panel.visible or coast.system.visible or coast.dev.visible)
+
+# ---------------------------------------------------------------- what keys do otherwise
+
+# Buttons beside the one for E, each [what it says, what it does], at most two.
+func others() -> Array:
+	if coast.net and not coast.net.online:
+		return [["Stop waiting",coast.net.give_up]] if coast.net.phase=="lost" else []
+	if coast.voyage or coast.surveying or covers():
+		return []
+	if coast.fight.player.health<=0:
+		if coast.drift.question:
+			return [[plain(Earth.WORDS.no),coast.drift.not_yet]]
+		return [[plain(coast.drift.other()),coast.drift.ask]] if coast.drift.other() else []
+	if coast.orders.leading():
+		return [["Let go",coast.orders.let_go]]
+	if at_work():
+		var stop := ["Stop",leave_work]
+		return [stop,["Change bait",coast.work.bind("swap")]] if CHANGE in coast.stage.words else [stop]
+	return []
+
+func tell_asides():
+	var now := others()
+	var room := get_viewport().get_visible_rect().size
+	var edge := insets()
+	var foot := room.y-edge.w-20
+	if coast.orders.visible and coast.orders.apart:
+		foot = coast.orders.position.y-12
+	for i in asides.size():
+		var aside: Button = asides[i]
+		aside.visible = i<now.size()
+		if not aside.visible:
+			continue
+		if aside.text!=now[i][0]:
+			aside.text = now[i][0]
+			aside.reset_size()
+		aside.scale = Vector2.ONE*large
+		aside.position = Vector2(room.x-edge.z-20,foot)-aside.size*large
+		foot -= aside.size.y*large+10
+
+func do_aside(i: int):
+	var now := others()
+	if i<now.size():
+		now[i][1].call()
+
+func leave_work():
+	coast.work("leave")
+	coast.stop()
+
+# Words written for keys, for whoever has none.
+static func plain(words: String) -> String:
+	for key in ["E    ","Esc    ","Space    "]:
+		words = words.trim_prefix(key)
+	return words.get_slice(CHANGE,0).replace("Click to steer or coast","Hold to run, tap to run on").replace("Click to steer","Hold to run")
+
+# ---------------------------------------------------------------- how large, and where
+
+# How high the screen is in points, of which a finger wants about 44.
+static func points() -> float:
+	if OS.has_feature("mobile"):
+		return DisplayServer.screen_get_size().y/maxf(1,DisplayServer.screen_get_scale())
+	if high<=0:
+		high = PHONE
+		for word in OS.get_cmdline_user_args():
+			if word.begins_with("points="):
+				high = maxf(200,float(word.trim_prefix("points=")))
+	return high
+
+# Left, top, right and bottom: what the camera, round corners and the bar to swipe take
+# up, in the measure everything is drawn in.
+func insets() -> Vector4:
+	var room := get_viewport().get_visible_rect().size
+	if not OS.has_feature("mobile"):
+		# As on a phone with its camera at the left.
+		return Vector4(59,0,59,21)*room.y/points() if points()<500 else Vector4.ZERO
+	var whole := Vector2(DisplayServer.screen_get_size())
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	if whole.x<=0 or whole.y<=0 or safe.size.x<=0:
+		return Vector4.ZERO
+	return Vector4(safe.position.x,safe.position.y,whole.x-safe.end.x,whole.y-safe.end.y)*room.y/whole.y
+
+func arrange():
+	var room := get_viewport().get_visible_rect().size
+	var edge := insets()
+	large = clampf(room.y/points(),1.0,1.8)
+	wide = 1.0
+	if large<=1:
+		return
+	wide = (room.y-20)/coast.panel.HIGH
+	for window in windows():
+		window.scale = Vector2.ONE*wide
+		window.position = Vector2(room.x-edge.z*.5-10-window.WIDE*wide,10)
+	# The bars and the log, in the corners the camera leaves free.
+	var few := minf(large,1.4)
+	coast.hud.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	coast.hud.scale = Vector2.ONE*few
+	coast.hud.position = Vector2(edge.x-10,0)
+	coast.hud.size = Vector2(room.x-edge.x-edge.z,room.y)/few
+	# The gauges go right into the corner (creator, 31 December). The camera is halfway up
+	# that side, so only the round of the screen itself is in their way.
+	var point_ := room.y/points()
+	coast.hud.corner = (Vector2(24 if edge.x>0 else 10,10)*point_-coast.hud.position)/few-Vector2(20,20)
+	coast.info.position.x = edge.x+10
+	# What a lucid is told to do has a corner of its own: above the bar it would push the
+	# button for E up over the traveller, and be too small for a finger.
+	coast.orders.apart = true
+	coast.orders.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	coast.orders.pivot_offset = Vector2.ZERO
+	coast.dock.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	coast.dock.scale = Vector2.ONE*minf(large,1.45)
+	coast.dock.above = true
+	coast.dock.aside = edge.z*.5
+	coast.dock.fit()
+	if coast.net and coast.net.get("lobby"):
+		coast.net.lobby.box.offset_left = edge.x+10
+		coast.net.lobby.box.offset_right = edge.x+400
+
+func windows() -> Array:
+	return [coast.panel,coast.system,coast.dev,coast.talk]+([coast.voyage.parley] if coast.voyage else [])
+
+# What stands above the bar grows from the middle of the bottom edge, whatever is
+# written on it.
+func hold_low():
+	if large<=1:
+		return
+	var room := get_viewport().get_visible_rect().size
+	var row: Rect2 = orders_at()
+	coast.orders.size = row.size/coast.orders.scale
+	coast.orders.position = row.position
+	for control in [coast.bar,coast.action,coast.hint]:
+		control.scale = Vector2.ONE*(large if control!=coast.hint else minf(large,1.3))
+		control.pivot_offset = Vector2(room.x*.5,room.y)-control.position
+
+# At the right of the bar, as large as there is room for. Sets its scale as well.
+func orders_at() -> Rect2:
+	var room := get_viewport().get_visible_rect().size
+	var edge := insets()
+	var own := Vector2(coast.orders.across(),coast.orders.EDGE*2+coast.orders.over_it()+coast.orders.ACROSS)
+	var from: float = room.x*.5+coast.bar.size.x*.5*large+12
+	var to: float = room.x-maxf(edge.z*.5,10)
+	var size := minf(FINGER*room.y/points()/coast.orders.ACROSS,(to-from)/own.x)
+	coast.orders.scale = Vector2.ONE*size
+	return Rect2(Vector2(to-own.x*size,room.y-20*large-own.y*size),own*size)
+
+# ---------------------------------------------------------------- the keyboard
+
+# Whatever is being written on moves up with everything on its layer, clear of the keys.
+func clear_keyboard():
+	var writing := get_viewport().gui_get_focus_owner()
+	var tall := DisplayServer.virtual_keyboard_get_height() if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD) else 0
+	var up_ := 0.0
+	var on: CanvasLayer
+	if tall>0 and writing is LineEdit:
+		on = writing.get_canvas_layer_node()
+		var room := get_viewport().get_visible_rect().size
+		var foot: float = (writing.get_global_transform()*Rect2(Vector2.ZERO,writing.size)).end.y
+		up_ = lift(foot,room.y-tall*room.y/maxf(1,DisplayServer.screen_get_size().y))
+	if is_instance_valid(_shifted) and _shifted!=on:
+		_shifted.offset.y = 0
+	_shifted = on
+	if on:
+		on.offset.y = -up_
+	get_viewport().canvas_transform.origin.y = -up_ if up_>0 and not on else 0.0
+
+static func lift(foot: float,keys: float) -> float:
+	return maxf(0,foot+14-keys)
+
+# ---------------------------------------------------------------- where a thumb is
+
+class Ring extends Control:
+	var touch
+	func _draw():
+		if not touch.thumb:
+			return
+		for finger in touch.fingers.values():
+			if finger.does=="ground" and finger.ran:
+				var reach: float = touch.throw_()
+				draw_arc(finger.from,reach,0,TAU,48,Color(PAPER,.35),2,true)
+				draw_circle(finger.from+(finger.at-finger.from).limit_length(reach),reach*.32,Color(PAPER,.3))

@@ -152,6 +152,6 @@ func _draw():
 	choices[bye] = "leave"
 	var over := bye.has_point(hover)
 	frame(bye,Color("2b3f35") if over else DARK,GOLD if over else Color("796844"))
-	words("E",Vector2(bye.position.x+4,bye.get_center().y+5),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
+	words("" if Touch.here() else "E",Vector2(bye.position.x+4,bye.get_center().y+5),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
 	glyph("leave",Vector2(LEFT+44,bye.get_center().y),18,MUTED)
 	words(page.leave,Vector2(LEFT+66,bye.get_center().y+6),ROW-80,15,PAPER)

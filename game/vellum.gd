@@ -1,5 +1,6 @@
 extends Control
 
+const Touch = preload("res://touch.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Deeds = preload("res://abilities.gd")
 const GOLD := Color("d6ae64")
@@ -161,6 +162,23 @@ func draw_bow(center: Vector2,across: float,tint: Color):
 		draw_line(tail,tip,ink,across*.06+more,true)
 		var barb := across*.17
 		draw_colored_polygon([tip+away*barb*.6,tip-away*barb*.7+away.orthogonal()*barb*.75,tip-away*barb*.7-away.orthogonal()*barb*.75],ink)
+
+# Nor has it an arrow.
+func draw_arrow(center: Vector2,across: float,tint: Color):
+	var away := Vector2(1,-1).normalized()
+	var side := away.orthogonal()
+	var tail := center-away*across*.5
+	var tip := center+away*across*.5
+	var barb := across*.2
+	for pass_ in 2:
+		var ink := Color(0,0,0,.55*tint.a) if pass_==0 else tint
+		var more := 2.0 if pass_==0 else 0.0
+		draw_line(tail,tip-away*barb*.5,ink,across*.07+more,true)
+		draw_colored_polygon([tip+away*barb*.4,tip-away*barb*.9+side*barb*.7,tip-away*barb*.9-side*barb*.7],ink)
+		for i in 3:
+			for half in [side,-side]:
+				var at := tail+away*across*(.03+i*.09)
+				draw_line(at,at+(half-away)*across*.13,ink,across*.05+more,true)
 
 const BAG_TINTS := ["c9a56b","ddd3b4","b07a4b"]
 const ROD_TINT := "e6cf9c"

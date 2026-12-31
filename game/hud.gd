@@ -8,6 +8,7 @@ const CHILLED := Color("a3b1bf")
 const BURNED := Color("b8aca0")
 var shared := false
 var adrift := false          # a small light, far from the body the words are about
+var corner := Vector2.ZERO   # how far the gauges are moved into it, on a phone (touch.gd)
 var fight
 const INK := Color("152724ef")
 const GOLD := Color("d5b476")
@@ -78,6 +79,7 @@ static func wrapped(font: Font,line: String,across: float) -> Array:
 func _draw():
 	if not fight:
 		return
+	draw_set_transform(corner)
 	gauge(20,"Invincible" if fight.invincible else "Health",fight.player.health,
 		fight.player.vitality,GOLD if fight.invincible else Color("c85342"))
 	var beat := throb()
@@ -92,13 +94,10 @@ func _draw():
 		gauge(88,"Spirit",fight.player.spirit,fight.player.spirit_max,CHILLED if fight.player.cold else SPIRIT)
 	if healer and raises:
 		draw_rect(Rect2(108+147*fight.care.RAISE_COST/fight.player.spirit_max,95,2,15),PAPER)
+	draw_set_transform(Vector2.ZERO)
 	if fight.player.exhausted:
 		panel(Rect2(20,174,204,30))
 		text_at(Vector2(32,194),"Recovering balance…",GOLD)
-	if fight.archery and fight.archery.bow:
-		var left: int = fight.archery.arrows
-		panel(Rect2(20,210,204,30))
-		text_at(Vector2(32,230),"%d arrow%s" % [left,"" if left==1 else "s"] if left else "No arrows left",PAPER if left else GOLD)
 	if fight.message_time>0:
 		log_box()
 	if fight.player.health<=0 and not adrift:

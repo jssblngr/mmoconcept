@@ -745,7 +745,7 @@ static func body(kind_: String) -> ArrayMesh:
 func draw_aim(n: int) -> int:
 	var view: Viewport = get_viewport()
 	var size := view.get_visible_rect().size
-	var heading: Vector2 = coast.screen_heading(view.get_mouse_position()-size*.5,size.y)
+	var heading: Vector2 = coast.screen_heading(coast.cursor()-size*.5,size.y)
 	return mark(n,AIM,Fishing.lands(coast.motion.point,heading,tuning,wet),Vector2.RIGHT,.72,0,0,Color(1,.86,.38,.95))
 
 # As the rules see it.

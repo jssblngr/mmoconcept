@@ -72,7 +72,7 @@ func arrive(who):
 	input.hide()
 	expanded = false
 	linger = 0
-	toggle.text = who+"    ·    Enter to speak    ·    Conversation  ▴"
+	toggle.text = who+("" if net.coast.touch else "    ·    Enter to speak")+"    ·    Conversation  ▴"
 	redraw()
 
 # Sharing, falls and host messages. Kept in the conversation so a distress
@@ -140,13 +140,20 @@ func _input(event):
 		var line := input.text.strip_edges()
 		if enter and line and not net.slash(line):
 			net.send("say","",line)
-		input.clear()
-		input.hide()
-		redraw()
+		hush()
 		get_viewport().set_input_as_handled()
 	elif enter:
-		net.coast.survey(false)
-		input.show()
-		input.grab_focus()
-		redraw()
+		speak()
 		get_viewport().set_input_as_handled()
+
+# Something to write on, and gone again.
+func speak():
+	net.coast.survey(false)
+	input.show()
+	input.grab_focus()
+	redraw()
+
+func hush():
+	input.clear()
+	input.hide()
+	redraw()

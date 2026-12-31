@@ -265,7 +265,7 @@ func on_lost():
 		return fail(text if text else "The connection to %s closed." % server_name(),code not in ["logout"])
 	lose()
 	if code=="shutdown":
-		lobby.status(text+"\nIf it opens again soon, you come straight back in. Esc to stop waiting.")
+		lobby.status(text+"\nIf it opens again soon, you come straight back in. "+("" if coast.touch else "Esc to stop waiting."))
 
 # Keep the world on screen and retry with the session token.
 func lose():
@@ -277,7 +277,7 @@ func lose():
 	coast.stop()
 	lost_until = Time.get_ticks_msec()/1000.0+PATIENCE
 	retry_in = randf_range(.3,1.5)
-	lobby.status("Connection lost. Reconnecting…   Esc to stop.")
+	lobby.status("Connection lost. Reconnecting…"+("" if coast.touch else "   Esc to stop."))
 
 # Tired of waiting for a server that may not come back.
 func give_up():
@@ -557,8 +557,8 @@ func select(name_tag: String):
 		others[tag].set_selected(tag.get_slice("~",0)==selected)
 	roster.refresh()
 
-# Command-click on Mac or Control-click elsewhere. Empty ground clears.
-func select_at(screen: Vector2):
+# Whoever is there on the screen, or "".
+func who_at(screen: Vector2) -> String:
 	var best := 48.0
 	var choice := ""
 	for tag in others:
@@ -569,6 +569,11 @@ func select_at(screen: Vector2):
 		if anchor.distance_to(screen)<best:
 			best = anchor.distance_to(screen)
 			choice = tag
+	return choice
+
+# Command-click on Mac or Control-click elsewhere, a tap with a finger. Empty ground clears.
+func select_at(screen: Vector2):
+	var choice := who_at(screen)
 	# Somebody's lucid stands for the friend it is of.
 	var asleep := "~" in choice
 	choice = choice.get_slice("~",0)

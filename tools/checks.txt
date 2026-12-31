@@ -10,6 +10,8 @@ run chat 5 -- client name=Mara
 run company 20 -- client name=Mara
 run draw 20 -- client name=Mara
 run select 5 -- client name=Mara
+run touch 20 -- touch
+run touch_together 10 -- touch client
 
 run balance 105
 run barrow 45

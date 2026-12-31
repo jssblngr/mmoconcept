@@ -46,7 +46,7 @@ func build(owner_coast):
 	hide()
 
 func showing() -> bool:
-	return not coast.voyage and not coast.surveying and not coast.talk.visible and (not coast.net or coast.net.online)
+	return not coast.voyage and not coast.surveying and not coast.talk.visible and (not coast.net or coast.net.online) and (not coast.crowded() or arranging())
 
 func _process(dt):
 	visible = showing()
@@ -132,7 +132,7 @@ func welcome():
 			if id in LATER:
 				coast.fight.log_event("%s is on %d." % [Deeds.title(coast,id),free+1])
 		elif id in LATER:
-			coast.fight.log_event("Press A, point at %s, then press the number you want it on." % Deeds.title(coast,id))
+			coast.fight.log_event(("Open Abilities and drag %s to where you want it." if coast.touch else "Press A, point at %s, then press the number you want it on.") % Deeds.title(coast,id))
 		keep()
 
 func clear(i: int):
@@ -269,7 +269,8 @@ func _draw():
 		if not shown(id):
 			var open := arranging()
 			frame(rect,Color("15272499") if open else Color("15272455"),(GOLD if i==hover else Color("a98d58")) if open else Color("a98d5855"))
-			words(str(i+1),rect.position+Vector2(5,13),20,11,Color(MUTED,1.0 if open else .5))
+			if not coast.touch:
+				words(str(i+1),rect.position+Vector2(5,13),20,11,Color(MUTED,1.0 if open else .5))
 			continue
 		var on := Deeds.lit(coast,id)
 		var able := up and Deeds.refusal(coast,id)==""
@@ -277,8 +278,9 @@ func _draw():
 		frame(rect,Color("4d6048") if now else Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or now or i==hover else Color("a98d58"))
 		if on:
 			draw_rect(Rect2(rect.position+Vector2(8,ACROSS-4),Vector2(ACROSS-16,2)),GOLD)
-		emblem(id,rect.get_center()+Vector2(1,1),28,1.0 if able else .35,Deeds.dull(coast,id),Deeds.picture(coast,id))
-		words(str(i+1),rect.position+Vector2(5,13),20,11,PAPER if on else MUTED)
+		emblem(id,rect.get_center()+(Vector2.ZERO if coast.touch else Vector2(1,1)),28,1.0 if able else .35,Deeds.dull(coast,id),Deeds.picture(coast,id))
+		if not coast.touch:
+			words(str(i+1),rect.position+Vector2(5,13),20,11,PAPER if on else MUTED)
 		var side := Deeds.hand(coast,id)
 		if side:
 			words(side,rect.position+Vector2(0,ACROSS-7),ACROSS-4,11,GOLD if on else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)

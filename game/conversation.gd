@@ -447,6 +447,8 @@ func speech():
 
 # The key that picks a row, small at its left.
 func hint(key: String,rect: Rect2):
+	if Touch.here():
+		return
 	words(key,Vector2(rect.position.x+4,rect.get_center().y+5),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
 
 func line(r: Dictionary,rect: Rect2):

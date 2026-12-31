@@ -4,6 +4,7 @@ const Soak = preload("res://soak.gd")
 const Fallow = preload("res://fallow.gd")
 const Reading = preload("res://reading.gd")
 const Tone = preload("res://tone.gd")
+const Touch = preload("res://touch.gd")
 const Character = preload("res://character.gd")
 const Encounter = preload("res://encounter.gd")
 var motion = preload("res://motion.gd").new()
@@ -53,6 +54,7 @@ var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
 var dev := preload("res://dev_panel.gd").new()   # Shift+F12: development, in one place (dev_list.gd)
 var splash       # splash.gd, while the world is being built behind it
+var touch        # touch.gd, fingers in place of a mouse and keys. Only where there are any.
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
@@ -156,7 +158,8 @@ func _ready():
 	# Exported games open the gate unless asked to serve. boot.gd sends
 	# "admin" to the admin tool before this scene is built.
 	# Server packages carry the server_package feature and serve by default.
-	if OS.has_feature("template") and not ("server" in args or "client" in args):
+	# On an iPhone or iPad they have been asked (client/way.gd).
+	if OS.has_feature("template") and not ("server" in args or "client" in args) and not Touch.alone:
 		args.append("server" if OS.has_feature("server_package") else "client")
 	if "server" in args:
 		net = preload("res://server/host.gd").new()
@@ -461,6 +464,10 @@ func _ready():
 		net.start(args)
 	elif book.voyage:
 		sail(book.voyage)
+	if Touch.here() and not serving:
+		touch = Touch.new()
+		add_child(touch)
+		touch.build(self)
 	told(1)
 	if splash:
 		splash.finish(self)
@@ -490,6 +497,8 @@ func sail(trip: Dictionary):
 	voyage = preload("res://voyage/voyage.gd").new()
 	add_child(voyage)
 	voyage.begin(self,trip)
+	if touch:
+		touch.arrange()
 
 # How far they have come has changed. Solo it is saved; online the server is
 # told, so they can come back to it.
@@ -1189,7 +1198,15 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 
 # A headless window has no cursor of its own, so tests answer for it.
 func cursor() -> Vector2:
-	return get_viewport().get_mouse_position()
+	return touch.cursor() if touch else get_viewport().get_mouse_position()
+
+# What the button for E says, or nothing. There is no E on a touch screen.
+func say(prompt: String):
+	action.text = Touch.plain(prompt) if touch else prompt
+
+# On a phone an open window takes up the room of everything else.
+func crowded() -> bool:
+	return touch!=null and touch.covers()
 
 # Where the cursor steers from. Over an open page or a conversation it is
 # picking something there, not pointing the way: whoever runs holds the course
@@ -1219,6 +1236,8 @@ func over_window(at: Vector2) -> bool:
 # How far the cursor is from the traveller on the screen. They stand at its
 # middle, except where the view is lifted (vista.gd).
 func from_hero() -> float:
+	if touch and touch.aims():
+		return touch.pull()*get_viewport().get_visible_rect().size.y
 	return cursor().distance_to(camera.unproject_position(hero.position+Vector3.UP*.85))
 
 func _physics_process(dt: float):
@@ -1234,6 +1253,8 @@ func _physics_process(dt: float):
 		canoe.spill()
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
+	if touch and touch.aims():
+		heading = -touch.shot().normalized()
 	if stage and not following:
 		heading = stage.steer(heading,offset)
 	if net:
@@ -1882,7 +1903,7 @@ func pose_everybody():
 		return
 	var view := camera.get_frustum()
 	if net and net.get("others"):
-		var pointer := get_viewport().get_mouse_position()
+		var pointer := cursor()
 		for other in net.others.values():
 			other.take_shape(self,view,pointer)
 	for model in creatures.values():
@@ -2024,6 +2045,8 @@ func present(travel: Vector2, dt: float):
 		hint.hide()
 	if book.profession=="Traveller":
 		hint.text = book.quest_hint() if book.quest_hint() else (Content.hint("choose_path") if book.learned() else Content.hint("first_steps"))
+	if touch:
+		hint.text = Touch.plain(hint.text)
 
 func sync_view():
 	if drift and drift.out():
@@ -2698,7 +2721,7 @@ func update_actions(dt: float):
 	hud.healer = book.has_ember()
 	hud.raises = fight.player.ember>=fight.care.EMBER.raises_from
 	hud.lender = book.own_light()
-	info.position.y = 146 if hud.healer or hud.lender else 112
+	info.position.y = (146 if hud.healer or hud.lender else 112)*hud.scale.y
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):
@@ -2717,7 +2740,7 @@ func update_actions(dt: float):
 	if fight.player.health<=0:
 		prompt = drift.prompt()
 	elif stage.at_it:
-		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
+		prompt = "E    "+stage.words if stage.words else "" if touch else "Esc    Stop"
 	elif canoe and (aboard() or canoe.prompt()):
 		prompt = canoe.prompt()
 	elif panel.by_chest:
@@ -2742,8 +2765,8 @@ func update_actions(dt: float):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
-	action.visible = prompt!="" and not talk.visible
-	action.text = prompt
+	say(prompt)
+	action.visible = action.text!="" and not talk.visible and not crowded()
 
 # Beside Barrow, when he can't go on by himself.
 func down_here() -> String:
