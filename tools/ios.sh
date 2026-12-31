@@ -56,7 +56,8 @@ if [ "$mode" = phone ]; then
     fi
     found=$(mktemp /tmp/ios-devices.XXXXXX)
     xcrun devicectl list devices --json-output "$found" >/dev/null 2>&1 || true
-    phone=${PHONE:-$(python3 -I - "$found" <<'PY'
+    # Into a file, because the sh of a Mac cannot read this inside $( ).
+    python3 -I - "$found" >"$found.id" <<'PY'
 import json, sys
 try:
     devices = json.load(open(sys.argv[1]))["result"]["devices"]
@@ -70,8 +71,8 @@ for d in devices:
         print(d["identifier"])
         break
 PY
-)}
-    rm -f "$found"
+    phone=${PHONE:-$(cat "$found.id")}
+    rm -f "$found" "$found.id"
     if [ -z "$phone" ]; then
         echo "No iPhone or iPad found. Plug it in, unlock it, and tap Trust. Developer Mode has to be on"
         echo "(Settings, Privacy & Security, Developer Mode). See: xcrun devicectl list devices"

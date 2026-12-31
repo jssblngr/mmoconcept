@@ -1960,7 +1960,7 @@ They are gone from today's files. The Git history still has them.
 - **It asks "Play alone" or "Join a world"** as it opens. Playing alone exists elsewhere only in Godot, for development. Here it is the quickest way to find out whether a phone can do it.
 - **The counter isn't shown while a window is open,** because on a Mac the window stands there.
 
-**Not decided.** Whether there is to be an iOS version at all. If so: windows made for fingers, what people say in place of "Press L", and Apple's $99 a year, without which friends can't have it. **The smallest experiment** is [one evening on one phone](ios.md#what-only-a-phone-can-tell).
+**Not decided.** Whether there is to be an iOS version at all. If so: windows made for fingers, what people say in place of "Press L". Friends could have it through TestFlight, since the creator already has Apple's paid membership. **The smallest experiment** is [one evening on one phone](ios.md#what-only-a-phone-can-tell).
 
 ## 30 December · Lying fallow
 

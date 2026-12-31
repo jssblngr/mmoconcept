@@ -24,7 +24,7 @@ sh tools/ios.sh
 
 It packs the game, builds it, installs it and opens it. The first time the phone asks you to trust yourself: Settings, General, VPN & Device Management. The game is about 1.2 GB, and building it needs about 5 GB free on the Mac for a while, in `dist/ios`, which can be deleted afterwards.
 
-**With a free Apple ID the app stops opening after seven days.** Run the script again, and the save is still there. Giving it to friends through TestFlight takes Apple's paid membership, $99 a year. That is outside the zero budget and not needed to find out whether this is any good.
+**With Apple's paid membership, which the creator has, the app opens for up to a year,** and friends could have it through TestFlight. With a free Apple ID it stops opening after seven days. Run the script again, and the save is still there.
 
 **As it opens it asks:** *Play alone*, a world of your own on the phone, or *Join a world*, where you type your server's address. The phone asks whether the game may find devices on your network. Without a yes it can't reach a server at home.
 
