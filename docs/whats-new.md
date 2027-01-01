@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## 0.107 · The game master's panel · 1 January 2027
+## 0.108 · The game master's panel · 1 January 2027
 
 - **Your host can make somebody a game master,** who can help from inside the game: get you unstuck, put you back on your feet, bring you to them, or send somebody away who spoils it for the others.
 - **You are always told who did it.** And everything they do is written in the server's log.

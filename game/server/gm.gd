@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What a game master may do from inside the game (0.107): the list behind Shift+F12 on a
+# What a game master may do from inside the game (0.108): the list behind Shift+F12 on a
 # server people play on (dev_list.gd). The one set of commands that comes over the network.
 #
 # Who is one stands in their account file ("gm"), and only the host writes it, in the

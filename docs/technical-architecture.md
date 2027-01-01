@@ -44,7 +44,7 @@ flowchart LR
 | Server | [host.gd](../game/server/host.gd) authentication and the loop, [doors](../game/server/doors.gd) the network on threads of its own, [picture](../game/picture.gd) what each is told, [scribe](../game/server/scribe.gd) saving on a thread, [sharing](../game/server/sharing.gd) | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
-| Game masters | [gm.gd](../game/server/gm.gd): the short list that whoever the host has chosen has in the game ([0.107](#0107--the-game-masters-panel)) | Over the network, checked and logged each time |
+| Game masters | [gm.gd](../game/server/gm.gd): the short list that whoever the host has chosen has in the game ([0.108](#0108--the-game-masters-panel)) | Over the network, checked and logged each time |
 
 The server still builds the scene headlessly to reuse deterministic collision placement, then disables presentation. Extracting collision generation would cut server memory, about 200 MB now, but it is not needed for a small playtest.
 
@@ -1128,12 +1128,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 - **[dev_panel.gd](../game/dev_panel.gd) is the window** and knows nothing of what stands on it. **[dev_list.gd](../game/dev_list.gd) is the list:** `of(coast)` gives columns of groups of rows. Each item has its `id`, its words, what `run`s, whether it is `on`, why it can't be done now (`no`), whether the save keeps it (`kept`) and what it `asks` first. The list is made anew for every picture, so the panel is never out of step with the game.
 - **To add something,** add an item there and its id to `ALL` in `tests/dev_panel.gd`. No key, and nothing in coast.gd.
-- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), `gm` where it has said that they are a game master ([0.107](#0107--the-game-masters-panel)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
+- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), `gm` where it has said that they are a game master ([0.108](#0108--the-game-masters-panel)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
 - **It gives no power over a server.** Of its requests `body` is as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
-## 0.107 · The game master's panel
+## 0.108 · The game master's panel
 
 - **Who is one** is `"gm": true` in their account file ([vault.gd](../game/server/vault.gd)). Only `gm` in [admin.gd](../game/server/admin.gd) writes it. `may` in [server/gm.gd](../game/server/gm.gd) reads it from there for every request, never from what a session or a client was told.
 - **The request is `["gm", what, to whom or what]`,** nothing else, and at most a line of text. From anybody who isn't one it counts as a strike, like any message that makes no sense, and is logged once a session.

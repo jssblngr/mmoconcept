@@ -3546,9 +3546,9 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
-## 0.107 · The game master's panel
+## 0.108 · The game master's panel
 
-Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0107--the-game-masters-panel)
+Version 0.108.0, protocol 99, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0108--the-game-masters-panel)
 
 **Mac route, ten minutes, `Kettlewick.command`.**
 1. **In the Terminal window type 4 and press Return.** Mara is told that she is a game master.

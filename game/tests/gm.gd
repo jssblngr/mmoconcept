@@ -1,4 +1,4 @@
-# What a game master may do from inside the game (server/gm.gd, 0.107): nobody who isn't
+# What a game master may do from inside the game (server/gm.gd, 0.108): nobody who isn't
 # one can do any of it, only the server's own console makes one, each thing does what it
 # says and is written down, and nobody learns or wins anything by it. On the authoritative
 # world with a real vault, and a host that only notes what it would send. tests/gm_peers.gd

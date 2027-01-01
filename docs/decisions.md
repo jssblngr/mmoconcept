@@ -1906,7 +1906,7 @@ They are gone from today's files. The Git history still has them.
 - **On a private development server** it holds one thing, the next body, as F7 did there, and aboard ship the next step, as N did. Anywhere else online it doesn't open.
 - **All clothes** used to leave a traveler in their own clothes for good, and to save it. Now they are seen afterwards as they were before.
 
-**Not decided.** Whether there is ever a GM's list, and everything about it. The proposal stood as it was, until [0.107](#1-january--the-game-masters-panel).
+**Not decided.** Whether there is ever a GM's list, and everything about it. The proposal stood as it was, until [0.108](#1-january--the-game-masters-panel).
 
 ## 29 December · Waking up
 
@@ -1985,7 +1985,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 ## 1 January · The game master's panel
 
-*Version 0.107.0.*
+*Version 0.108.0.*
 
 **Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", after reading that this would let admin commands travel over the network, which the project's rules forbade. Earlier: "that same dev menu will become a gm menu on the live server and allow gm powers :)"
 

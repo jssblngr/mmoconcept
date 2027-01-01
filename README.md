@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.107.0, 1 January 2027.** It is played from the `main` branch, alone or together. The latest [download](https://github.com/jssblngr/mmoconcept/releases/latest) is 0.106.0. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.108.0, 1 January 2027.** It is played from the `main` branch, alone or together. The latest [download](https://github.com/jssblngr/mmoconcept/releases/latest) is 0.106.0. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.107 · The game master's panel.** A host can make somebody a game master, who can help the others from inside the game.
+**0.108 · The game master's panel.** A host can make somebody a game master, who can help the others from inside the game.
 
 **0.106 · Anywhere at once.** For playtests, a host can let everybody go to any place on a list. And there are downloads again.
 
