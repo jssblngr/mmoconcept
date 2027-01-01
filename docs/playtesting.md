@@ -3609,6 +3609,47 @@ Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was 
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), 40 more around what changed, and `tools/life.sh`, `tools/shared.sh` and `tools/online.sh` with a server and two players. The rest runs on GitHub.
 - **Not tried on a Mac,** and nobody has played it.
 
+## After 0.107 · Steadier running
+
+**Creator, on the Mac, with a server of their own on it:** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels. I think we addressed this once before".
+
+It looks like [the one of 0.36](#036-follow-up--smooth-frames), and its cure still holds. Three other things do the same to the eye.
+
+**1. The engine's own smoothing of frame times,** on by default in Godot. It takes the display for a whole number of pictures a second and hands time out in whole pictures. Where that is not quite so, what is left over adds up, and then one picture moves on by two. Or the game runs ahead of the clock, and sends the server more steps than it may take. The engine's own code (`main_timer_sync.cpp`, 4.7.2), fed for five minutes with pictures as such displays show them:
+
+| Pictures a second | With the smoothing | Without |
+| --- | --- | --- |
+| 60.00 | none | none |
+| 59.94 | one jerk every 16 s | none |
+| 59.79 | every 4.7 s | none |
+| 60.20 | none, but 12 steps a minute too many | none |
+| 70 to 80, as many as can be drawn | every 1.5 s | none |
+| 74 to 76 | every 3 to 8 s | none |
+
+It is off now (`run/delta_smoothing` in project.godot).
+
+**2. A server never came back to a tick it had missed.** Two are taken in one frame at most, and the engine lets go of the rest. Each left one step waiting. Eight may wait, and from then on every further one put whoever was running back by 11 cm. Most of the eight were taken from the start: a game that is still loading sends several steps at once, and those waited ever after, which was also up to 0.13 s of delay on everything one did. Now a server takes the missed ticks a little later, one more at a time ([beat.gd](../game/server/beat.gd)), and what waits is taken up while somebody stands still.
+
+**3. `--max-fps 60` in Kettlewick.command and Join Kettlewick.command** held the picture back with a second clock beside the display's. [display.gd](../game/display.gd) says why that loses one every so often. It is gone. A limit can still be chosen on the Graphics page.
+
+**A real server and a real client** on the clock, encrypted, on Linux. The server was made to stand still for 130 ms every five seconds, and the client ran for 250 m:
+
+| | Before | After |
+| --- | --- | --- |
+| Put back | 8 times, by 43 to 65 cm | never |
+| Steps waiting | 4 to 7 | 1 |
+
+Left alone, the server took 1.1 ms a tick and nobody was put back, before or after.
+
+`tests/smooth.gd` has all three: the settings, a server that stands still, and a game that is still loading.
+
+**Not tried on a Mac.** Which of the three it was there is not known. The first fits best, by the 70 to 80 pictures a second the creator's Mac has shown.
+
+**Mac route, three minutes, the way you played when it jerked.** Start the server afresh as well.
+1. **Press F3 and run in a long line** for a minute or two. *To judge:* does it still jerk?
+2. **If it does, look at the last line of F3 as it happens.** "Put right … times in a minute" goes up with a jerk: it is the server. It doesn't, and "longest … ms" on the first line is well over 17: it is the drawing. Neither: say so, and it is something else.
+3. **Type `status` in the server's window** and send the Load line with it.
+
 ## After 0.107 · The Marigold by night
 
 Version, protocol, archive and tile check as in 0.107. [What was decided](decisions.md#1-january--the-marigold-by-night) · [How the picture was made](art/passage/landfall/README.md)

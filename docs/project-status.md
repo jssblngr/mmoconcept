@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"
 
-**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107. No save changes.
+**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107 and the steadier running. No save changes.
 
 - **[Key items](art/interface/key-items.jpg) (K)** is the third tab beside the satchel. In your pocket, still to find, and your tools. Whose a thing is stays open until its owner has said that they miss it.
 - **Who wants a thing is remembered as long as you have it.** Until now that was forgotten at midnight, while the thing stayed.
@@ -15,6 +15,18 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The log is with the chat** at the lower left, in solo play as well. Folded, both kinds show as they come. The tabs **Chat** and **Activity** each open the last 80 lines. Until now the log kept three.
 - **A friend’s fall** is told once on the screen, not twice.
 - [Choices, and what is still open](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log) · [Tests](playtesting.md#0109--who-wants-what)
+
+## After 0.107 · Steadier running · 1 January
+
+**Creator direction.** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels."
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. Version and protocol stay as they are, so clients and servers of 0.107.0 from before and after go together.
+
+- **The engine's own smoothing of frame times is off.** On most displays it made one picture every few seconds move on by two.
+- **The server comes back to ticks it has missed,** and what waits for it from the time of loading is gone as soon as somebody stands still.
+- **The launchers no longer hold the picture to 60** beside the display's own clock.
+- **F3 says how often the server put you right,** so that the next such fault can be told apart by looking.
+- [What was measured, and a Mac route](playtesting.md#after-0107--steadier-running)
 
 ## After 0.107 · How many can be drawn · 1 January
 
