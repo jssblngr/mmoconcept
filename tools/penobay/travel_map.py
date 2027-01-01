@@ -2,11 +2,15 @@
 """How far can a traveller go? Run by travel_map.sh, which says what it needs.
 
 routes: floods the land in half-metre steps from the arrival point, by the
-rule in motion.gd clear_spot, and finds the shortest ways to a few places.
+rule in motion.gd clear_spot, and finds the shortest ways to a few places and
+from town to town.
+record: keeps what the painted maps need (painted_maps.py), once the game has run
+those ways: walk.json, walk.png and walk_far.png.
 draw: lays that over the overhead pictures the game took.
 """
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -110,9 +114,10 @@ def reach(land, hive, ways, toll):
 MOVES = np.array([(1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1),
                   (2,1),(2,-1),(-2,1),(-2,-1),(1,2),(1,-2),(-1,2),(-1,-2)])
 COST = np.array([10]*4+[14]*4+[22]*8)
+SAVES = 300                 # metres the toll has to save between two towns to be worth naming
 
 
-@njit(cache=False)
+@njit(cache=False,nogil=True)
 def spread(cells, sj, si, moves, cost):
     """Shortest way from one cell to every other. Distances in twentieths of a metre."""
     h,w = cells.shape
@@ -171,6 +176,14 @@ def routes():
     ends = {"Cedarhearth":fonts["CedarhearthSpring"],"Tamarak":fonts["TamarakSpring"],"Fort Rostock":fonts["RostockWell"],"Sinners Refuge":fonts["SinnersRefugeFont"]}
     start = land.cell(TILES["start"])
     out = {}
+
+    def trace(name, far, came, start, goal, toll):
+        points = [goal]
+        while points[-1]!=start:
+            dj,di = MOVES[came[points[-1]]]
+            points.append((points[-1][0]-int(dj),points[-1][1]-int(di)))
+        out[name] = {"toll":toll,"metres":int(far[goal])/20,"points":[[land.east+(i+.5)*STEP,land.north+(j+.5)*STEP] for j,i in points[::-1]]}
+    towns = {}
     for name,toll in (("first",False),("paid",True)):
         far,came = spread(found[name],*start,MOVES,COST)
         reached = np.where(found[name]&(far<2**31-1),far,-1)
@@ -185,12 +198,28 @@ def routes():
                 near = far[j-8:j+9,i-8:i+9]
                 a,b = np.unravel_index(near.argmin(),near.shape)
                 goal = (j-8+int(a),i-8+int(b))
-            points = [goal]
-            while points[-1]!=start:
-                dj,di = MOVES[came[points[-1]]]
-                points.append((points[-1][0]-int(dj),points[-1][1]-int(di)))
-            out[place+(" by the toll" if toll else "")] = {"toll":toll,
-                "points":[[land.east+(i+.5)*STEP,land.north+(j+.5)*STEP] for j,i in points[::-1]]}
+                if place!="farthest":
+                    towns[place,toll] = goal
+            trace(place+(" by the toll" if toll else ""),far,came,start,goal,toll)
+    # How far everything is from Pebblewick by the shortest way, toll or not, every two metres.
+    np.save(WORK/"far.npy",np.where(reached<0,np.nan,reached/20)[::4,::4].astype(np.float32))
+    del far,came,reached
+
+    def between(job):
+        """From one town to each that comes after it, there and back."""
+        k,toll = job
+        names = [n for n in ends if n!="farthest"]
+        far,came = spread(found["paid" if toll else "first"],*towns[names[k],toll],MOVES,COST)
+        for other in names[k+1:]:
+            name = names[k]+" > "+other+(" by the toll" if toll else "")
+            trace(name,far,came,towns[names[k],toll],towns[other,toll],toll)
+            out[name+" and back"] = {**out[name],"points":out[name]["points"][::-1]}
+    # Each holds the whole land twice over, more than a gigabyte: three at a time.
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(between,[(k,toll) for k in range(len(towns)//2-1) for toll in (False,True)]))
+    for name in [n for n in out if " > " in n and "by the toll" in n]:
+        if out[name]["metres"]>out[name.replace(" by the toll","")]["metres"]-SAVES:
+            del out[name]
     (WORK/"routes.json").write_text(json.dumps(out))
     np.savez(WORK/"reach.npz",**found,kinds=land.kinds,at=[land.east,land.north],hive_at=[hive.east,hive.north])
 
@@ -209,24 +238,59 @@ def font(size, face="Sans-Bold"):
     return ImageFont.truetype(f"DejaVu{face}.ttf",size)
 
 
-def draw():
-    data = np.load(WORK/"reach.npz")
+def frame(a, per, data):
+    """Averages cells or ground pixels down to the picture's own, as far as it reaches."""
     east,north = data["at"]
+    a = a[:,:int(EAST-east)//METRES*per]
+    a = a.reshape(a.shape[0]//per,per,a.shape[1]//per,per).mean((1,3))[::-1]
+    out = np.zeros((H,W))
+    x,y = int(east-WEST)//METRES,H-int(north-SOUTH)//METRES-a.shape[0]
+    out[y:y+a.shape[0],x:x+a.shape[1]] = a
+    return out
+
+
+def filled(m, most):
+    marks,n = ndimage.label(ndimage.binary_fill_holes(m)&~m)
+    return m|np.isin(marks,1+np.flatnonzero(ndimage.sum(marks>0,marks,range(1,n+1))<most))
+
+
+def area(cells, data):
+    """Closed over trunks, houses and fences: the edge is the real limit."""
+    m = np.pad(frame(cells,4,data)>.3,12)
+    m = ndimage.binary_closing(m,iterations=5)[12:-12,12:-12]
+    return filled(m,150)
+
+
+def timed():
     walked = json.loads((WORK/"walked.json").read_text())
     lost = [k for k,v in walked.items() if not v["arrived"]]
     if lost:
         raise SystemExit("The game could not walk to "+", ".join(lost))
+    return walked
 
-    def frame(a, per):
-        """Averages cells or ground pixels down to the picture's own, as far as it reaches."""
-        a = a[:,:int(EAST-east)//METRES*per]
-        a = a.reshape(a.shape[0]//per,per,a.shape[1]//per,per).mean((1,3))[::-1]
-        out = np.zeros((H,W))
-        x,y = int(east-WEST)//METRES,H-int(north-SOUTH)//METRES-a.shape[0]
-        out[y:y+a.shape[0],x:x+a.shape[1]] = a
-        return out
 
-    built = frame(data["kinds"]!=NONE,2)>.5
+def record():
+    """For the painted maps (painted_maps.py): the same land, ways and minutes."""
+    data,walked = np.load(WORK/"reach.npz"),timed()
+    ways = json.loads((WORK/"routes.json").read_text())
+    Image.fromarray(np.uint8(area(data["first"],data))*255).resize((W//2,H//2)).convert("1").save(ROOT/"tools/penobay/walk.png",optimize=True)
+    # Metres from Pebblewick, eight to the pixel. Where nobody can walk it holds the nearest
+    # place where they can, so that no line bends at a trunk or a wall. walk.png says where that is.
+    far = frame(np.nan_to_num(np.load(WORK/"far.npy"),nan=-1),1,data)
+    far = far[tuple(ndimage.distance_transform_edt(far<=0,return_distances=False,return_indices=True))]
+    far = ndimage.gaussian_filter(far,1.5)[:H//4*4,:W//4*4].reshape(H//4,4,W//4,4).mean((1,3))
+    Image.fromarray(np.round(far).astype(np.uint16)).save(ROOT/"tools/penobay/walk_far.png",optimize=True)
+    alone = [k for k in ways if " > " not in k]
+    mean = lambda k:round((walked[k]["minutes"]+walked[k+" and back"]["minutes"])/2,2)
+    (ROOT/"tools/penobay/walk.json").write_text(json.dumps({"version":TILES["version"],"frame":[WEST,SOUTH,EAST,NORTH],"km2":round(data["first"].sum()*STEP*STEP/1e6),
+        "pace":round(sum(ways[k]["metres"] for k in alone)/sum(walked[k]["minutes"] for k in alone),1),
+        "towns":{k:mean(k) for k in sorted(ways) if " > " in k and not k.endswith("and back")},
+        "ways":{k:{"minutes":round(walked[k]["minutes"],1),"points":[[round(a) for a in p] for p in ways[k]["points"][::12]+ways[k]["points"][-1:]]} for k in alone}}))
+
+
+def draw():
+    data,walked = np.load(WORK/"reach.npz"),timed()
+    built = frame(data["kinds"]!=NONE,2,data)>.5
     picture = Image.open(WORK/"far.png").convert("RGB").resize((W,H),Image.Resampling.BICUBIC)
     near = picture.copy()
     blocks = sorted(WORK.glob("block_*.png"))
@@ -246,35 +310,20 @@ def draw():
     wet = np.abs(macro-(40,80,200)).sum(2)<30
     rows = ((wet.shape[0]*4-NORTH+(np.arange(H)+.5)*METRES)/4).astype(int)
     cols = ((WEST+(np.arange(W)+.5)*METRES)/4).astype(int)
-    water = np.where(built,frame(np.isin(data["kinds"],(WATER,DECK)),2),wet[rows][:,cols])
-
-    def area(cells):
-        """Closed over trunks, houses and fences: the edge is the real limit."""
-        m = np.pad(frame(cells,4)>.3,12)
-        m = ndimage.binary_closing(m,iterations=5)[12:-12,12:-12]
-        return filled(m,150)
-
-    def filled(m, most):
-        marks,n = ndimage.label(ndimage.binary_fill_holes(m)&~m)
-        return m|np.isin(marks,1+np.flatnonzero(ndimage.sum(marks>0,marks,range(1,n+1))<most))
+    water = np.where(built,frame(np.isin(data["kinds"],(WATER,DECK)),2,data),wet[rows][:,cols])
 
     def lasting(m):
         marks,n = ndimage.label(m)
         return np.isin(marks,1+np.flatnonzero(ndimage.sum(m,marks,range(1,n+1))>60))
 
-    first = area(data["first"])
+    first = area(data["first"],data)
     # Past the fort the picture shows bare mountains, as beyond the other cliffs, and nothing of the woods.
     fog = ndimage.distance_transform_edt(~fogged(middles(WEST,W,METRES),middles(SOUTH,H,METRES)[::-1]))
     bare = np.median(rgb[~built&(water<.5)&(fog>100)&(fog<300)],0)
     soft = ndimage.gaussian_filter(((fog<70)&~ndimage.binary_dilation(first,iterations=12)).astype(float),4)[...,None]
     rgb = rgb*(1-soft)+bare*soft
-    # For the painted map (painted_maps.py): the same land, ways and minutes.
-    Image.fromarray(np.uint8(first)*255).resize((W//2,H//2)).convert("1").save(ROOT/"tools/penobay/walk.png",optimize=True)
-    ways = json.loads((WORK/"routes.json").read_text())
-    (ROOT/"tools/penobay/walk.json").write_text(json.dumps({"version":TILES["version"],"frame":[WEST,SOUTH,EAST,NORTH],"km2":round(data["first"].sum()*STEP*STEP/1e6),
-        "ways":{k:{"minutes":round(walked[k]["minutes"],1),"points":[[round(a) for a in p] for p in v["points"][::12]+v["points"][-1:]]} for k,v in ways.items()}}))
-    taught = lasting(area(data["taught"]&~data["first"])&~first)
-    shared = lasting(area(data["all"]&~data["taught"])&~first&~taught)
+    taught = lasting(area(data["taught"]&~data["first"],data)&~first)
+    shared = lasting(area(data["all"]&~data["taught"],data)&~first&~taught)
     size = round(data["first"].sum()*STEP*STEP/1e6)
     for secrets in (False,True):
         zones = [(first,GOLD,3)]+([(taught,BLUE,4),(shared,PINK,4)] if secrets else [])
@@ -401,4 +450,4 @@ def floors(im, d, data):
 
 
 if __name__=="__main__":
-    {"routes":routes,"draw":draw}[sys.argv[1]]()
+    {"routes":routes,"record":record,"draw":draw}[sys.argv[1]]()
