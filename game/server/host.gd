@@ -176,6 +176,9 @@ func start(args):
 	log_line("Weather · "+world.weather.describe())
 	if settings.values.teleport:
 		log_line("Everybody may go anywhere at once (teleport in server.cfg).")
+	var masters: Array = vault.accounts.keys().filter(func(name): return gm.may(vault.accounts[name]))
+	if masters:
+		log_line("Game masters: "+", ".join(masters))
 	var native: Array = [null,""] if "native=off" in args else Melee.find()
 	if native[0]:
 		world.rely_on(native[0])

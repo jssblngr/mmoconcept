@@ -179,7 +179,12 @@ func sky(which: String) -> String:
 
 # Over the whole world, to everybody who is signed in, with their name to it.
 func say(s,g,text: String) -> String:
-	var line := text.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
+	# It is written in the log, which is the host's own terminal, so nothing but text.
+	var line := ""
+	for c in text:
+		var code := c.unicode_at(0)
+		line += " " if code<32 or code>=127 and code<160 else c
+	line = line.strip_edges()
 	if not line or host.world.tick-g.speech<SPEECH:
 		return ""
 	g.speech = host.world.tick
