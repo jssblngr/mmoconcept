@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.111).
+# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.112).
 #
 # Server only. The host puts people here in the server's console (admin.gd jail, free and
 # jailed), and a game master from the list they have in the game (gm.gd). Nothing any other

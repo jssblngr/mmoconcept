@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.111.0. The server uses protocol 102 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.112.0. The server uses protocol 103 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -290,7 +290,7 @@ journalctl -u clearing | grep "GM "
 
 ### Sending somebody to the gaol
 
-For a friend, or a friend of a friend, who spoils it for the others. Since 0.111 there are four cells at Fort Rostock that nobody can walk into or out of.
+For a friend, or a friend of a friend, who spoils it for the others. Since 0.112 there are four cells at Fort Rostock that nobody can walk into or out of.
 
 **A game master** has it on their panel, under the name they have chosen: 30 minutes, 2 hours or a day, and **Let them out**. Only for somebody who is in the game, and not for another game master.
 
@@ -377,7 +377,7 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.111.0 build uses protocol 102, so the server and every player must update together. The land has changed in one place, at Fort Rostock, and the tile check with it: it is `d86ef9b6f557` now. Saves are as in 0.110. Who is in the gaol is kept in a new file, `gaol.json` in world-data. It appears the first time you send somebody there, and is in the backups. Nothing needs setting up.
+The 0.112.0 build uses protocol 103, so the server and every player must update together. The land has changed in one place, at Fort Rostock, and the tile check with it: it is `d86ef9b6f557` now. Saves are as in 0.111. Who is in the gaol is kept in a new file, `gaol.json` in world-data. It appears the first time you send somebody there, and is in the backups. Nothing needs setting up.
 
 The 0.110.0 build uses protocol 101, so the server and every player must update together. Saves and land are as in 0.109. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.
 

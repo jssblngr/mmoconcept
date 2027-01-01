@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## 0.111 · The Long Think · 1 January 2027
+## 0.112 · The Long Think · 1 January 2027
 
 ![The gaol at Fort Rostock: four cells behind bars, four behind doors, and the guard room](art/frontier/gaol.jpg)
 

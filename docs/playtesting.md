@@ -3587,9 +3587,9 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
-## 0.111 · The Long Think
+## 0.112 · The Long Think
 
-Version 0.111.0, protocol 102, archive 34, tile check `d86ef9b6f557`. [What was decided](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0111--the-gaol)
+Version 0.112.0, protocol 103, archive 34, tile check `d86ef9b6f557`. [What was decided](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0112--the-gaol)
 
 **Mac route, three minutes, alone (F5).**
 1. **Shift+F12, Go to a place…, "Fort Rostock, the gaol".** You stand before the door. Does it look like a gaol from there?
@@ -3614,7 +3614,8 @@ Version 0.111.0, protocol 102, archive 34, tile check `d86ef9b6f557`. [What was 
 - **`tools/online.sh`** has the console's side over a real encrypted connection: a client that asks for `jail` and `free` gets nothing, and the host's command through the admin tool puts its traveler in and out while it stays connected.
 - **Looked at in renders on Linux:** the front by day and at dusk, the guard room, both kinds of cell.
 - **The [travel map](world-map.md) isn't drawn again.** A dot on it is 2.7 metres, the whole fort lies under its own marker, and the map leaves houses out of its outline. The ways and times are as they were.
-- **Linux, Godot 4.7.2, 0 failures on the finished change:** TESTED
+- **Found by GitHub and put right:** the gaol kept the world from ever being freed, which failed `hands`, the native part and a dozen scripts at their end, and two of the keepers stood where nobody could walk up to them (`settlement`).
+- **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), gaol, gm, dev_panel, teleport, roofs, landmarks, torches, signs, cast, content, tone, training, hands, chunking, accounts, sharing and select, with `tools/gm.sh`, `life.sh`, `shared.sh` and `online.sh`. GitHub runs the rest.
 - **Not tried on a Mac,** and nobody has played it.
 
 ## 0.110 · The game master's panel

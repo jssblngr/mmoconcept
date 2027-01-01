@@ -70,7 +70,7 @@ The creator decided on 1 January 2027 that some of this may go over the network.
 | Back on their feet | With all their health, where they lie |
 | Get them unstuck | To the nearest font, from below ground too |
 | Send them away… | Asks first. Signs them out, for ten minutes. |
-| The gaol: 30 minutes / 2 hours / A day | Asks first. Shuts them in a cell at Fort Rostock for so long, since 0.111. [What it means for them](host-guide.md#sending-somebody-to-the-gaol) |
+| The gaol: 30 minutes / 2 hours / A day | Asks first. Shuts them in a cell at Fort Rostock for so long, since 0.112. [What it means for them](host-guide.md#sending-somebody-to-the-gaol) |
 | Let them out | Out of the gaol, back to where they were |
 | Everybody near you: Send them all to a place… | The same for everybody within 15 metres, whose names it says |
 | Say something to all… | One line that everybody who is signed in reads |

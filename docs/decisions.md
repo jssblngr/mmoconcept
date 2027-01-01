@@ -2082,11 +2082,11 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - Whether players should be able to call for one.
 - Whether the cloak should go on by itself while somebody works.
 - Whether they should be able to set down creatures for an evening's event, or give things.
-- ~~How a game master sends somebody to a cell.~~ Built in 0.111: [The Long Think](#1-january--the-long-think).
+- ~~How a game master sends somebody to a cell.~~ Built in 0.112: [The Long Think](#1-january--the-long-think).
 
 ## 1 January · The Long Think
 
-*Version 0.111.0.*
+*Version 0.112.0.*
 
 **Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players."
 

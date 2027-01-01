@@ -260,7 +260,7 @@ def place(prop, marker, land, water):
     p("buildings/tavern", x-22, n+27, 8, 1.6, "RostockHall")
     for e,m,yaw in [(7,31.5,0),(-35,-13,70),(33,-16,-74),(25.2,-32.4,16),(16,-30,-10)]:
         p("buildings/cabin_log", x+e, n+m, yaw, 1.4)
-    # The gaol (0.111), in the quiet corner by the south gate. It stands square to the
+    # The gaol (0.112), in the quiet corner by the south gate. It stands square to the
     # world: server/gaol.gd and tests/gaol.gd count on the cells being where they are.
     p("buildings/gaol", x-30.2, n-28.6, 0, 1., "RostockGaol")
     p("village/archery_range", x+23, n-20, -90, .9)

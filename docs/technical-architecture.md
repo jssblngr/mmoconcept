@@ -1133,7 +1133,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
-## 0.111 · The gaol
+## 0.112 · The gaol
 
 - **[pieces/gaol.gd](../game/world/pieces/gaol.gd) is the house,** a [walk-in building](workshop.md#walk-in-buildings) like the tavern. `CELLS` are the open ones and `SHUT` the others. In the walking map the walls of a shut cell have no gap, so its door is only a picture.
 - **[server/gaol.gd](../game/server/gaol.gd) is who sits in it.** `held` is by account, with the time it ends, and `back` by traveler, with where they came from. `watch` runs once a second for everybody signed in: in if they belong in, out if they don't. So signing in, falling, a restart or whatever moves a traveler in future needs no case of its own.
