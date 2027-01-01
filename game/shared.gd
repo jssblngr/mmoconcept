@@ -519,7 +519,7 @@ func teardown_world():
 	coast.stop()
 	coast.fight.events.clear()
 	coast.talk.hide()
-	coast.windows.close()
+	coast.windows.clear()
 	coast.system.hide()
 	coast.dev.hide()
 	if coast.landmarks:
@@ -824,6 +824,7 @@ func snapshot(frame: Array):
 		coast.age = 0
 		coast.hud.show()
 		coast.dock.show()
+		coast.windows.back()
 		lobby.arrive(who)
 		get_window().title = who+"  ·  "+server_name()
 		send_json(["roster"])

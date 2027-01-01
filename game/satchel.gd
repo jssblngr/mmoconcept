@@ -11,7 +11,7 @@ extends "res://vellum.gd"
 # Since 0.109 the first three are one window, the next two another, and the map and
 # the travelers have one each (windows.gd). Without being told, this is the first.
 # Drawn here except for travelers, which is client/roster.gd placed inside,
-# and map, which is atlas.gd and wider than the rest.
+# and map, which is atlas.gd in a window that can be moved about (map_window.gd).
 # Beside their sea chest (0.73, sea_chest.gd) what lies in it is shown on the
 # other side of the screen, and each kind of thing can be moved across.
 # It only shows and asks. The server, or the solo game, decides.
@@ -49,6 +49,7 @@ const STEEL := Color("d8d4c4")
 const EMBER := Color("ffd98a")
 var own := TRAVELER          # its pages
 var breadth := WIDE
+var loose := false           # it stands by itself, out of the row (map_window.gd)
 var page := "character"
 var book
 var coast                    # for the Abilities page: what is in hand, and the bar
@@ -538,7 +539,7 @@ func _draw():
 		draw_chest()
 	frame(Rect2(0,0,breadth,HIGH),INK,GOLD)
 	if own.size()==1:
-		words("Penobay Reach" if page=="map" else TABS[page],Vector2(LEFT,31),breadth-70,20,GOLD)
+		words(TABS[page],Vector2(LEFT,31),breadth-70,20,GOLD)
 	else:
 		for i in own.size():
 			var rect := tab(i)

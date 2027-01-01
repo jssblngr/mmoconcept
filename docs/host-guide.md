@@ -20,12 +20,28 @@ The world only lives while the server runs. If you want your friend to keep play
 
 | Option | Cost | Good for | Problems |
 | --- | --- | --- | --- |
-| Linux VPS (recommended) | Roughly €6–7 a month for the smallest Hetzner plan with an IPv4 address, checked December 2026 [1]. Similar plans elsewhere cost $5–7. | An always-on world, a fixed address, nothing opened on your home network | A small monthly bill. You type a few commands over SSH. |
-| Oracle Cloud Always Free (ARM) | Free, but asks for a card at signup | The same as a VPS, at no cost | Free capacity is often unavailable in popular regions. Oracle may reclaim Always Free machines that look idle for a week, and a small game server looks idle. Upgrading to Pay As You Go keeps the free allowance and avoids reclaiming, but needs the card [2]. |
+| Linux VPS (recommended) | About $10 a month for a few friends, [more for a crowd](#which-one-to-rent) | An always-on world, a fixed address, nothing opened on your home network | A small monthly bill. You type a few commands over SSH. |
+| Oracle Cloud Always Free (ARM) | Free, but asks for a card at signup | The same as a VPS, at no cost | Free capacity is often unavailable in popular regions. Oracle may reclaim Always Free machines that look idle for a week, and a small game server looks idle. Upgrading to Pay As You Go keeps the free allowance and avoids reclaiming, but needs the card ([terms](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm)). The free allowance was halved in June 2026. |
 | Your MacBook Air at home | Free | An evening session while you play too | The world stops when the Mac sleeps or leaves home. Needs router port forwarding and fails behind carrier-grade NAT. Reveals your home address to players. |
 | A Windows PC left on at home | Electricity only | An always-on world if you already have such a PC | The same home-network problems as the Mac, plus Windows updates and sleep settings |
 
-My recommendation: develop and rehearse on your Mac with the two-window launcher. When you want the real friend test, rent the smallest Linux VPS for a month. It is the only option here that is always on, has a stable address and keeps your home network closed. Cancel it any time. Keep your backups copied to your Mac, and the world can move home or to another provider later.
+My recommendation: develop and rehearse on your Mac with the two-window launcher. When you want a world that stays, rent a Linux VPS by the month. It is the only option here that is always on, has a stable address and keeps your home network closed. Cancel it any time. [Copies of the world](#7-backups) come to your Mac every night, so it can move home or to another provider later.
+
+### Which one to rent
+
+Checked on 1 January 2027 for the east of the United States. Prices change, so look before you buy. **How many people each holds is an estimate** from published benchmarks of one core and our own measurements below. Nobody has run the server on any of them.
+
+| Plan | A month | People at once | |
+| --- | ---: | ---: | --- |
+| [OVH VPS-2](https://us.ovhcloud.com/vps/), Virginia | [$10](https://www.vpsbenchmarks.com/compare/ovhcloud_us) | about 40 | **Start here.** Protection against attacks and a daily backup are included. Its cores are slow and shared. |
+| [Hostinger KVM 2](https://www.hostinger.com/vps-hosting), Boston | $24.49, or $8.79 if you pay two years ahead | 85–140 | Faster, but shared, so it varies |
+| Vultr VX1 with 4 cores, New Jersey | [$58.40](https://api.vultr.com/v2/plans) and a small disk, about 8¢ an hour | 90–140 | Cores of your own. Rent it for an evening when you expect a hundred. [Protection against attacks costs $10 more](https://docs.vultr.com/support/platform/billing/how-much-does-ddos-protection-cost). |
+| Hetzner CCX13, Virginia | [about $51](https://webhosting.today/2026/06/18/hetzners-price-increases-reached-209-the-30-headline-applied-to-a-different-tier/) | about 75 | Poor value since its price rose in June 2026 |
+
+- **Avoid the very cheapest.** Hetzner's smallest plan, which this guide used to recommend, has a slow core that holds fewer than 30 by the same estimate. It is also in Europe.
+- **Buy a name, such as play.example.com,** for some $10 a year, and give players that and not the number. When the world moves to a faster computer you point the name there, and nobody needs a new address.
+
+### At home
 
 Home hosting is worth knowing about, but it is fragile:
 
@@ -34,21 +50,28 @@ Home hosting is worth knowing about, but it is fragile:
 - **Changing address.** Home addresses change from time to time. You can send friends the new one, or use a free dynamic-DNS name.
 - **Tunnels.** A tunnel service such as playit.gg can get around carrier-grade NAT. It adds another company in the middle, and every player then appears to come from one address, which weakens the server's per-address limits. Treat it as a last resort.
 
-[1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
-[2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
+### How big a computer
 
-**How big a computer.** One processor core does the world, and its speed decides how many people fit. Beside it the server uses about a third of a core for every hundred people (network, encryption, pictures of who is about) and very little for saving. So take two cores for up to 100 people and four for more, and rather faster ones than more of them.
+One processor core does the world, and its speed decides how many people fit. Beside it the server uses about a third of a core for every hundred people (network, encryption, pictures of who is about) and very little for saving. So take two cores for up to 100 people and four for more, and rather faster ones than more of them.
 
-On a slow 2.1 GHz cloud core ([measurements](playtesting.md#room-for-many-hundreds)):
+On a slow 2.1 GHz cloud core, 0.106.0 has 16.7 ms for each step of the world ([measurements](playtesting.md#a-hundred-people-in-0106)):
+
+| People at once | A step | How it ran |
+| ---: | ---: | --- |
+| 6 | 2.2 ms | Full speed |
+| 30 | 5.4 ms | Full speed |
+| 100 in one crowd | 11.0 ms | Full speed |
+| 100 spread about | 14.8 ms | 59.3 steps of 60 a second: as good as full speed, with little to spare |
+
+With more people, in [0.79](playtesting.md#room-for-many-hundreds). The world has grown since and a step takes longer, so expect somewhat less now:
 
 | People at once | How it ran |
 | ---: | --- |
-| 100, spread about or in one crowd | Full speed, with a third of the time to spare or more |
 | 140 to 150 spread about, or 200 in one crowd | 56 to 59 steps of 60 a second: as good as full speed |
 | 200 spread about | 47 of 60: everything a little slower |
 | 300 spread about | 28 of 60: half speed |
 
-It needs about 450 MB of memory with 100 people and 480 MB with 300. Each player receives about 5 kB a second when people are spread about, and 15 to 25 kB in a crowd of 100 to 200.
+It needs about 500 MB of memory with 100 people. Each player receives about 5 kB a second when people are spread about, and 15 to 25 kB in a crowd of 100 to 200.
 
 `status` shows how hard it is working, over the last ten seconds:
 
@@ -74,7 +97,7 @@ This is a good proof that everything works, and good for evenings at home. The w
 
 ### Set it up
 
-1. Get **ThriceOwedServer-0.111.0-Windows.zip** from the [GitHub release](https://github.com/jssblngr/mmoconcept/releases) once it is there (so far the newest is 0.106.0), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
+1. Get **ThriceOwedServer-0.111.0-Windows.zip** from the [GitHub release](https://github.com/jssblngr/mmoconcept/releases), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
 2. Before extracting, right-click the ZIP, choose Properties, tick **Unblock** and choose OK. This stops Windows warning about each file inside.
 3. Extract to a plain folder such as `C:\ClearingServer`.
    - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
@@ -147,55 +170,47 @@ sh tools/package.sh --only clients --connect ~/Desktop/connect.cfg
 
 ## 4. Bring a Linux VPS online
 
-These steps assume Ubuntu 24.04 and that you can open Terminal on your Mac. Replace `ADDRESS` with the VPS's IPv4 address.
+These steps assume Ubuntu 24.04 and that you can open Terminal on your Mac. Replace `ADDRESS` with the VPS's address. Some providers let you in as `ubuntu`, such as OVH, and others as `root`. For those, write `root@ADDRESS` wherever this guide has `ubuntu@ADDRESS`. Leave the `sudo` in either way.
 
-1. Create the smallest plan with Ubuntu 24.04. Add your SSH key if the provider offers it.
-2. Copy the server package up:
+1. Create a plan with Ubuntu 24.04 ([which one](#which-one-to-rent)). Add your SSH key if the provider offers it.
+2. Sign in to it:
 
 ```bash
-scp ~/path/to/dist/0.111.0/ThriceOwedServer-0.111.0-Linux-x86_64.zip root@ADDRESS:
+ssh ubuntu@ADDRESS
 ```
 
-3. Sign in to the VPS and install:
+3. Fetch the installer and run it:
 
 ```bash
-ssh root@ADDRESS
-```
-
-```bash
-apt update && apt install -y unzip
+curl -fsSLO https://raw.githubusercontent.com/jssblngr/mmoconcept/main/tools/packaging/server/update.sh
 ```
 
 ```bash
-unzip ThriceOwedServer-0.111.0-Linux-x86_64.zip
+sudo sh update.sh
 ```
 
-```bash
-cd "Thrice Owed Server 0.111.0 Linux x86_64" && sh install-linux.sh
-```
-
-The installer copies the server to /opt/clearing and creates a `clearing` user with no login. It starts the server as a service that restarts after crashes and reboots. It does not open any firewall port.
+It downloads the newest [published version](https://github.com/jssblngr/mmoconcept/releases), about 800 MB, checks it and puts it in /opt/clearing. It creates a user `clearing` nobody can sign in as, and starts the server as a service that comes back after crashes and reboots. It does not open any firewall port. The same program [updates the server](#10-update-to-a-new-version) later.
 
 4. Tell the server its public address, so its connect.cfg is ready to bundle:
 
 ```bash
-systemctl stop clearing
+sudo systemctl stop clearing
 ```
 
 ```bash
-nano /opt/clearing/world-data/server.cfg
+sudo nano /opt/clearing/world-data/server.cfg
 ```
 
-Set `public_address="ADDRESS"`. You can also change `name` and `motd`. Save with Ctrl+O and Enter, then leave with Ctrl+X.
+Set `public_address="ADDRESS"`, or the name you bought. You can also change `name` and `motd`. Save with Ctrl+O and Enter, then leave with Ctrl+X.
 
 ```bash
-systemctl start clearing
+sudo systemctl start clearing
 ```
 
 5. When you are ready to let friends in, allow the game port. In the provider's web console, add a firewall rule for inbound UDP 32732. If Ubuntu's own firewall is active, also run:
 
 ```bash
-ufw allow OpenSSH && ufw allow 32732/udp
+sudo ufw allow OpenSSH && sudo ufw allow 32732/udp
 ```
 
 This step makes the server reachable from the internet. Undo it by removing the rule.
@@ -203,10 +218,14 @@ This step makes the server reachable from the internet. Undo it by removing the 
 6. Bring connect.cfg back to your Mac. In a Mac Terminal:
 
 ```bash
-scp root@ADDRESS:/opt/clearing/world-data/connect.cfg ~/Desktop/
+ssh ubuntu@ADDRESS sudo cat /opt/clearing/world-data/connect.cfg > ~/Desktop/connect.cfg
 ```
 
 Then build the player downloads as in step 3.
+
+7. Have the world [copied to your Mac every night](#7-backups).
+
+To put in a package you built yourself, copy its ZIP to the server, unzip it there and run `sudo sh install-linux.sh` in its folder.
 
 ## 5. Invite a friend
 
@@ -251,8 +270,8 @@ On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window,
 
 | Task | Linux VPS | Windows | Mac |
 | --- | --- | --- | --- |
-| Start | `systemctl start clearing` | Start Server.bat | Start Server.command |
-| Stop safely | `systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
+| Start | `sudo systemctl start clearing` | Start Server.bat | Start Server.command |
+| Stop safely | `sudo systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
 | Logs | `journalctl -u clearing -f` | its window | its window |
 
 Stopping safely saves every traveler and writes a backup. If the server crashes instead, it will have saved within the last quarter second of play or a little more.
@@ -306,26 +325,52 @@ That is never more than 44. So a server that falls over and starts again all nig
 
 Backups are made while the world goes on, and nobody notices one. Each holds the world as it was at one moment. The one made at a start comes before anybody can join: it takes a third of a second with 1,000 accounts and two seconds with 5,000.
 
-A backup on the same machine does not protect you if that machine is lost. Copy the backups to your Mac at least weekly. From a Mac Terminal:
+### Copies on your Mac, every night
 
-```bash
-rsync -av root@ADDRESS:/opt/clearing/world-data/backups/ ~/ClearingBackups/
-```
+A backup on the same machine does not protect you if that machine is lost. So let your Mac fetch them:
+
+1. Double-click **Back Up Kettlewick.command** in the repository.
+2. Type how you sign in to the server, for example `ubuntu@ADDRESS`. It signs in once, as you, so that from then on this Mac may fetch backups there.
+
+It copies all of them to `KettlewickBackups` in your home folder at once, and again every night at 3:40. A Mac that sleeps then does it when it wakes. Double-click it again whenever you want one now: it says how many there are and from when the newest is.
+
+- **Nothing is ever deleted there,** not even what the server has thrown away. They are small: 19 KB each with twelve new travelers.
+- **Each copy is checked** against what the server says it holds. One that didn't arrive whole is fetched again.
+- **If it fails for three days,** your Mac says so.
+- **The server gets no way into your Mac,** and the key your Mac uses can only fetch backups. It can't change or delete one, or run anything. To take it away, on the server: `sudo /opt/clearing/copies.sh forget`
+- **To stop it:** `sh tools/backup.sh stop`. What you have stays.
+- **On another Linux computer** use `sh tools/backup.sh`, which says what to add to crontab.
+
+The server has to be newer than 0.106 for this.
 
 Keep backups private. They contain password hashes and the server's private identity key. Passwords themselves are never stored.
 
-Try a restore once, before you need it.
+Try [a restore](#8-restore-a-backup) once, before you need it.
 
 ## 8. Restore a backup
 
-1. Stop the server: `systemctl stop clearing`
+1. Stop the server: `sudo systemctl stop clearing`
 2. Restore, using the backup's full path:
 
 ```bash
 sudo -u clearing /opt/clearing/admin.sh restore /opt/clearing/world-data/backups/world-20261216-090000-auto.zip
 ```
 
-3. Start the server: `systemctl start clearing`
+3. Start the server: `sudo systemctl start clearing`
+
+**From a copy on your Mac,** for example because the server is lost and you have put a new one up as in step 4, carry it over first. In a Mac Terminal:
+
+```bash
+scp ~/KettlewickBackups/world-20261216-090000-auto.zip ubuntu@ADDRESS:
+```
+
+Then on the server, before the three steps above:
+
+```bash
+sudo install -o clearing -m 600 world-20261216-090000-auto.zip /opt/clearing/world-data/backups/
+```
+
+The server's identity is in the backup as well, so players' games still trust it at its new place. Everybody signs in once more after a restore.
 
 The data being replaced is moved into `world-data/replaced-DATE/`, never deleted. If you restored the wrong file, restore again or move those folders back.
 
@@ -345,7 +390,7 @@ The server never claims these by name. You choose which account receives each on
 2. On your Mac, copy the file to the server:
 
 ```bash
-scp ~/Library/Application\ Support/Godot/app_userdata/The\ Clearing/shared-v1/Mara.json root@ADDRESS:/tmp/
+scp ~/Library/Application\ Support/Godot/app_userdata/The\ Clearing/shared-v1/Mara.json ubuntu@ADDRESS:/tmp/
 ```
 
 3. On the server, import it onto the account:
@@ -360,6 +405,24 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 
 ## 10. Update to a new version
 
+On a Linux server:
+
+```bash
+sudo /opt/clearing/update.sh
+```
+
+It fetches the newest published version, checks the download and tries it out while the old one still runs. Whoever is playing is told and has a minute. Then the server closes, saves, backs up and comes back with the new version, usually within a minute.
+
+- **If the new version doesn't come up, or has fewer accounts or travelers than there were,** the old one and its world are put back by themselves. It says so.
+- **If your connection breaks meanwhile,** it goes on by itself. What it did is in `/opt/clearing/update.log`.
+- **To go back later:** `sudo /opt/clearing/update.sh undo`. That puts back the version before **and the world as it was then,** because older versions can't always read newer travelers. What was played since is set aside in `world-data/replaced-DATE`. It can go back one version.
+- **A server of 0.106 or older** hasn't got `update.sh` yet. Fetch and run it once as in [step 4](#4-bring-a-linux-vps-online): it sees that there is a server and updates it.
+- **It needs about 3 GB free** and keeps the version before, another 1.3 GB.
+
+**Update the live world about once a week, and only to published versions.** Every player has to download 800 MB again each time, and can't play until they have. Try daily changes on your own server at home. F5 from a newer `main` can't join the live one.
+
+On Windows or a Mac, stop the server, put the new program in place of the old and keep world-data.
+
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
@@ -367,6 +430,8 @@ To publish a version there: raise `config/version`, write its notes in `docs/rel
 The 0.111.0 build uses protocol 102, so the server and every player must update together. Saves, settings and land are as in 0.110. Whoever had the hooded figure from `cloak` has the new one. Nothing needs setting up.
 
 The 0.110.0 build uses protocol 101, so the server and every player must update together. Saves and land are as in 0.109. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.
+
+The 0.109.0 build uses protocol 100, so the server and every player must update together. Saves and land are as in 0.107, and nothing needs setting up.
 
 The 0.107.0 build uses protocol 98, so the server and every player must update together. Saves and land are as in 0.106, and nothing needs setting up.
 

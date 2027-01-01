@@ -7,6 +7,7 @@ const PAPER := Color("fff1cc")
 const INK := Color("10201efa")
 const DARK := Color("0b1414")
 const MUTED := Color("bcb599")
+var edging := 0.0               # a dark edge around words, where there is little behind them
 
 func frame(rect: Rect2,fill: Color,border: Color):
 	var box := StyleBoxFlat.new()
@@ -21,6 +22,8 @@ func title(value: String,y: int,font_size:=16,color:=PAPER,x:=0,width:=348):
 
 # Left-aligned by default; at is the start of the baseline.
 func words(value: String,at: Vector2,width: float,font_size:=15,color:=PAPER,align:=HORIZONTAL_ALIGNMENT_LEFT):
+	if edging>0:
+		draw_string_outline(ThemeDB.fallback_font,at,value,align,width,font_size,4,Color(DARK,minf(1,edging*1.6)))
 	draw_string(ThemeDB.fallback_font,at,value,align,width,font_size,color)
 
 func measure(value: String,font_size: int) -> float:

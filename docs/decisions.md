@@ -2105,3 +2105,39 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - Whether the cloak should go on by itself while somebody works.
 - Whether they should be able to set down creatures for an evening's event, or give things.
 - How a game master sends somebody to a cell. The creator wants a prison with ordinary cells, perhaps for a set time, and one for solitary. It is being built separately. Until then there is **Send them away…**
+
+## 1 January · A server that stays up
+
+**Creator direction.** "Want something scalable and usable for maybe 100 players? I'll realistically probably only get a few, but I feel like we may be at the point where having it persistent would help with testing and improving the game." Of what was offered: "Build update & backup".
+
+**Proposed, and the creator's to take:** a small rented server in Virginia to begin with, and a faster one by the hour if a hundred are expected. The world is one folder and can move. A name of one's own, so that its address never changes.
+
+**Why it is built so:**
+
+- **Going back puts the world back too.** An older version can't always read newer travelers, so the program alone would leave people outside. What was played since is set aside, never deleted.
+- **The new version is judged by what it does:** it listens, is still up eight seconds later, and has no fewer accounts and travelers. Otherwise nobody need be awake for the old one to return.
+- **Only published versions.** Players need exactly the server's version, and only those can be downloaded.
+- **The Mac fetches, the server doesn't send.** A server somebody has taken over then holds no key to the Mac, and can't delete the copies. It costs that the Mac has to be awake some time each day.
+- **No storage service.** That would be another account and another bill, and the copies hold password hashes.
+
+**Left for later:** small patches for players in place of 800 MB each time. Godot 4.7 can make them, and nobody has tried it with this game.
+
+**Before strangers are invited:** nobody can be silenced or reported, though a [game master](#1-january--the-game-masters-panel) can send somebody away for ten minutes. A lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.
+
+## 1 January · A map to keep in sight
+
+*After 0.111, without a new version.*
+
+**Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
+
+**Chosen for the prototype, not yet by the creator.**
+- **It is only loose once it has been moved.** Whoever just wants a look gets it beside the other windows, and Esc closes it, as before.
+- **Loose, Esc doesn’t close it.** Esc is how one stops here, so a map that went with it would be gone every few minutes.
+- **A click on a loose map goes to the world,** because it may cover the spot one wants to run to. Dragging moves the painting. Somebody who stands still and clicks on it starts running. If that is a nuisance, clicks could go through only once it is faint.
+- **Dragging doesn’t stop you any more.** Before, sliding the painting ended a run. Now it is like a satchel: you keep to your way while the pointer is busy.
+- **It lies under everything else,** so it can never cover an answer in a conversation.
+- **The traveler’s arrowhead doesn’t fade,** and the names fade less than the painting.
+- **Its three buttons come with the pointer** when it is loose.
+- **The painting is not to scale,** so it shows where one is and not how far it is. Small and close, that is more noticeable than on a large page.
+
+**Not decided.** Whether the other windows should be movable too. It is the same few lines for each, but every one that stands about covers a fight.

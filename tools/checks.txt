@@ -53,6 +53,7 @@ together gm 50
 together fishing 60
 together forge 24
 together hands 26
+together hosting 290
 together life 23
 together loan 60
 together lucid 100

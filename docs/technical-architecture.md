@@ -1135,6 +1135,15 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## After 0.111 · The loose map
+
+- **[map_window.gd](../game/map_window.gd) is a satchel.gd with a place, a size and a strength of its own.** As long as `loose` is false, [windows.gd](../game/windows.gd) stands it in the row. `settle_at` makes it loose, and it is then no longer one of `opened`. So `any`, `edge` and `close` don’t know of it, and `showing` does.
+- **`clear` and `back`** put a loose map away with everything else and bring it back: F4, the crossing, a lost connection.
+- **Where it stands is a part of the free room** (`lies`), from 0 to 1 each way. It can’t be off the screen, and a corner stays a corner when the window changes. It is kept under `map` in client.cfg, and `read` believes no number that makes no sense.
+- **[atlas.gd](../game/atlas.gd) has the painting only** (`VIEW`, which goes by its size now), and the window everything around it. Where they overlap, two half-clear layers would make one that isn’t, so the window draws a frame with nothing in it.
+- **`pass_on` gives a click to `coast._unhandled_input`** as if the map weren’t there. It happens when the button is let go, because only then is it known to be no drag.
+- **`windows.over` is true while the map is in somebody’s hand** (`busy`), and `pointer` in coast.gd then holds the course, as over the satchel.
+
 ## 0.111 · Who a game master is
 
 - **One more body,** `gamemaster`, at the end of `Wardrobe.BODIES`, so its place in the list goes on the wire like any other. `Wardrobe.MASTER` is who has it, `VEILED` is both who have no face, and `chosen` keeps both out of a player's hands. A save that has the plain hooded figure from `cloak` is read as the new one (`restore_record`).

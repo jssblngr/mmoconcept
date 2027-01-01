@@ -2,6 +2,31 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.111 · A map to keep in sight · 1 January
+
+**Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.111, and no save changes.
+
+- **[The map](art/map/loose.jpg) opens beside the others as before,** until somebody takes it by the top or pulls at an edge. Then it is loose: it keeps its place, and only M and its cross close it.
+- **Any size** from 250 × 230 up to the whole screen, and from solid down to 15%.
+- **For steering it isn’t there.** The pointer steers over it, and a click or the bow’s button goes through to the world. Dragging it no longer stops you, docked or loose: you keep to your way.
+- **Kept on the computer,** for all travelers, in a corner on any screen if it was put in a corner.
+- **A map bought while it is open** lifts its fog there and then.
+- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0111--the-loose-map) · [Tests](playtesting.md#after-0111--a-map-to-keep-in-sight)
+
+## After 0.111 · A server that stays up · 1 January
+
+**Creator direction.** "I feel like we may be at the point where having it persistent would help with testing and improving the game." Something "usable for maybe 100 players", though "I'll realistically probably only get a few". Then: "Build update & backup".
+
+**On `main` and in the [downloads of 0.111.0](releases/0.111.0.md) since 1 January,** at the creator's word. Built and tested on Linux, not tried on a Mac or on a rented server. Tools and the host guide only. Nothing in the game has changed, nor its version.
+
+- **`sudo /opt/clearing/update.sh`** puts the newest published version on a Linux server. If that doesn't come up or loses anybody, the old version and its world come back by themselves. `undo` goes back later. On a bare server it installs one.
+- **Back Up Kettlewick.command** has your Mac fetch the server's backups, at once and then every night. The key it uses can do nothing else on the server.
+- **The [host guide](host-guide.md#which-one-to-rent) has today's prices** and what each computer might hold. A hundred people [still fit](playtesting.md#a-hundred-people-in-0106), with less to spare than in 0.79.
+- **A server of 0.106.0 has to be updated first** before its backups can be fetched.
+- [What was tested, and a Mac route](playtesting.md#a-rented-server-kept-up-and-copied) · [Why it is so](decisions.md#1-january--a-server-that-stays-up)
+
 ## 0.111 · Who a game master is · 1 January
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
@@ -2367,7 +2392,7 @@ One character rebuilt with painted colour, bump and baked shadow maps, a painted
 
 ## Decisions waiting for you
 
-1. **Where the world lives.** I recommend the smallest Linux VPS, roughly €6–7 a month, so the world stays up while your Mac sleeps. A free Oracle machine and home hosting are the alternatives. The trade-offs are in [host guide section 1](host-guide.md#1-where-to-run-it). Nothing has been bought or exposed.
+1. **Where the world lives.** I recommend a Linux VPS in Virginia for about $10 a month, so the world stays up while your Mac sleeps, and a name of your own for its address. The others are in [the host guide](host-guide.md#which-one-to-rent). Nothing has been bought or exposed.
 2. **Opening the port.** Allowing UDP 32732 on the VPS or router is the step that puts the world online. It is yours to take.
 
 ## Mac walkthrough

@@ -251,7 +251,8 @@ func page():
 	move.relative = Vector2(-60,0)
 	var before: Vector2 = atlas.middle
 	atlas._gui_input(move)
-	check(atlas.middle.is_equal_approx(before+Vector2(30,0)) and not atlas.following and not scene.following,"dragging slides it, and stops you steering")
+	check(atlas.middle.is_equal_approx(before+Vector2(30,0)) and not atlas.following and scene.following,"dragging slides it, and you run on meanwhile")
+	atlas.dragging = false
 	atlas.press_button(2)
 	check(atlas.following,"and one button finds you again")
 	check(not atlas._has_point(Vector2(atlas.WIDE-60,20)) and atlas._has_point(Vector2(40,200)),"the top of the window stays in reach")
