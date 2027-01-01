@@ -2,6 +2,17 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.111 · Names that are spoken for · 1 January
+
+**Creator direction.** "should NPC names be restricted for players in character creation?" Then: "Close the name gaps".
+
+**On the branch `claude/zen-heisenberg-zp9kng`, not on `main` yet.** Written, and its tests have not been run yet. Only the server changes: no version, protocol, archive or tile check, and no save.
+
+- **Lull, Josune, the Marigold's people, the creatures with a name, Pebblewick, Gm and Gamemaster** can't be taken by a new traveler any more. The rest already couldn't.
+- **Read from the game's own files,** so new people are covered by themselves.
+- **Travelers who have such a name keep it.**
+- [Choices](decisions.md#1-january--names-that-are-spoken-for) · [Tests, and a Mac route](playtesting.md#after-0111--names-that-are-spoken-for)
+
 ## After 0.111 · A map to keep in sight · 1 January
 
 **Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."

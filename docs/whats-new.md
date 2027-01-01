@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.111.0](releases/0.111.0.md). Host and players need the same version.
 
+## After 0.111 · Names that are spoken for · 1 January 2027
+
+- **Nobody new can go by the name of somebody in the game.** That was so for most of the villagers. Now it is so for everybody, those aboard the Marigold as well, for the town, and for what a game master might be called.
+- **Whoever has such a name already keeps it.**
+- **Only the host has to update.**
+
 ## After 0.111 · A map to keep in sight · 1 January 2027
 
 ![The map, small and a little faint, in a corner while running](art/map/loose.jpg)
