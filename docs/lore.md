@@ -671,7 +671,7 @@ It also gives something to people nobody brings along. Until now only somebody w
 
 ## The Evenfolk
 
-*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.107. The name, the story, the rules and every line below are proposals.*
+*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.108. **The name is decided.** The story, the rules and every line below are proposals.*
 
 ![One of them in front and from behind: a hooded coat like an evening sky, with stars above and the last of the sun along the hem, one hand of gold light and one of blue, and three linked rings on the back](art/evenfolk/figure.jpg)
 
@@ -680,6 +680,8 @@ It also gives something to people nobody brings along. Until now only somebody w
 > "We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc."
 
 And for the figure: "spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity". And then: "want to get fancy?  Add a teleport in/out animation for when GMs arrive and depart".
+
+And of the name, when it had been proposed: "Call them the Evenfolk".
 
 ### Proposals
 
@@ -771,7 +773,7 @@ And for the figure: "spice it up some, maybe some with glow effects coming from 
 - *Asked who they are:* "Nobody. It's all right. I got used to it."
 - *Going:* "Mind how you go. I do."
 
-**Other names,** if Evenfolk isn't it
+**Other names** that were offered, and not taken. People may still have words of their own for them.
 
 | Name | For | Against |
 | --- | --- | --- |
@@ -819,5 +821,5 @@ A quick search found no game or book with a people called the Evenfolk. It wasn'
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
 5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 6. **[The Fallow](#the-fallow):** the name, whether what settles depends on what you played, and Moll.
-7. **[The Evenfolk](#the-evenfolk):** the name, and whether people in the game talk about them.
+7. **[The Evenfolk](#the-evenfolk):** the story and the rules, and whether people in the game talk about them.
 8. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

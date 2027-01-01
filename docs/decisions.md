@@ -707,6 +707,7 @@ Lost players need help that works. The creator chose "a world map with a fog of 
 - **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
 - **Signs give minutes, not metres,** at a steady run by road.
 - **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+- **More maps, and who sells them:** [built in 0.107](#1-january--the-rest-of-the-map).
 
 ## 0.54 · Clear water
 
@@ -1985,7 +1986,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 ## 1 January · Who a game master is
 
-*Version 0.107.0.*
+*Version 0.108.0.*
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak. After that's completed, make a clone of the cloaked figure and spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity. We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc." And: "want to get fancy? Add a teleport in/out animation for when GMs arrive and depart."
 
@@ -1999,6 +2000,50 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Whoever has just come somewhere themselves sees nobody else come,** or everybody who was standing there would seem to rise out of the ground.
 - **The sounds are one the game had,** the low ring of a lesson learned, played an octave deeper.
 
-**Proposed, in [the lore](lore.md#the-evenfolk):** they are the Evenfolk, who gave back more than they ever borrowed, so that Sun, Moon and Earth owe *them*. It turns the title of the game round. There are five other names beside it.
+**Decided by the creator, the same day:** "Call them the Evenfolk". That is what game masters are in the world. Five other names were offered with it, and [the lore](lore.md#the-evenfolk) keeps a list of them.
 
-**Not decided.** The name. Whether people in the game speak of them. Whether the look goes with real [powers](dev-panel.md#the-part-that-needs-a-decision-first) one day.
+**Proposed, in the same place:** why they are called so. They gave back more than they ever borrowed, so that Sun, Moon and Earth owe *them*. It turns the title of the game round.
+
+**Not decided.** The story, and the rules that hold them back. Whether people in the game speak of them. Whether the look goes with real [powers](dev-panel.md#the-part-that-needs-a-decision-first) one day.
+
+## 1 January · The rest of the map
+
+*Version 0.107.0.*
+
+**Creator direction.** "we discussed maps that could be purchased that remove the fog of war from the player's in game map. we should spec out where to buy these", and of the [six proposed](maps-for-sale.md): "Build all six".
+
+**Chosen for the prototype, not yet by the creator.**
+- **The last friendly face before new country sells the map of it,** and not Ula all of them. So every settlement has one thing nobody else has.
+- **Prices of 8 to 14 glints,** rising with the distance.
+- **The line under the map names only somebody near.** It doesn't tell anybody in Pebblewick who lives at the far end of the world.
+- **Left in fog on purpose:** the deep woods past Fort Rostock, Smuggler's Rest and Ebbrock.
+- **Aldous sells a "Map of Cedarhearth",** which the proposal called the Timber Road. In the game that is the road from the camp to Fort Rostock.
+
+## 1 January · The Marigold by night
+
+*After 0.107, without a new version.*
+
+**Creator direction.** "make a really nice introductory image to the game", with Nano Banana, in place of the picture shown while a new traveller sleeps. And nobody should ask "When do we land?" once they have landed.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Night, and still at sea.** The line over it says that she doesn't sleep. And nobody may promise an hour of landing, so a picture of the arrival itself would be wrong half of the time.
+- **Hesper is at the wheel,** small, because she said she would bring you in.
+- **The lighthouse gives away that there is one.** The lore already has it as the first thing seen from the Marigold, and anybody on the pier sees it. Nothing hidden is in the picture, and no figures in the stars.
+- **No title on it.** "Thrice Owed" could stand there, as a film shows its name after the first scene. The place where you land stands there now. *To decide.*
+- **In port the captain is asked something else,** not less: where she goes now. Her answer is new, and the creator hasn't read it.
+
+## 1 January · Only the nearest drawn
+
+**Creator direction.** "Beyond 100 players + 100 enemies when the game starts slowing markedly, can we implement a system that just causes excess players or creates to not render. That the game only renders the closer x amount of models closest to the player?" Then, offered a measurement first: "Add the Mac test".
+
+**Built:** [the measurement](playtesting.md#how-many-figures-a-computer-can-draw), and nothing in the game.
+
+**What speaks against leaving them out altogether,** tried in a copy of the game with 100 against 100:
+
+- **Enemies vanish in plain sight.** The whole fight fits on one screen, and the hounds go first because one's friends stand closer.
+- **They still bite and stand in the way.** What the graphics settings leave out must never change what anybody can see coming ([display.gd](../game/display.gd)).
+- **The nearest aren't always those who matter:** a giant, whatever is after you, whoever has fallen.
+- **Their torchlight, words and blows go with them,** and nobody can click on them.
+- **It doesn't help the server,** which has its own limit.
+
+**Proposed, not decided:** the nearest 40 to 60 as they are, and always giants, what is after you, friends, the fallen and whoever is selected. Everybody else as a simple figure with a few shared poses, all drawn in one go. Only while the computer falls behind. **What the Mac says decides** whether that is worth building, and how many stay as they are.

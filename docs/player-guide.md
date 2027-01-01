@@ -83,7 +83,7 @@ Playing together
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
 | F6 | Return to your traveler list |
-| F3, F4 | Frame rate and position. Hide the interface, and bring it back. |
+| F3, F4 | Frame rate and position, and with friends how often the server had to put you right. Hide the interface, and bring it back. |
 | F11 | Full screen, and back to what you had |
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
@@ -129,6 +129,7 @@ Finding your way
 
 - Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
 - You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.
+- Further out, each part has its own map, sold by somebody who lives at the edge of it. The line under the map says who, when you are near. They cost 8 to 14 glints. Some country has never been drawn.
 
 **Signposts** stand where roads part. Walk up to one and a card shows where each road goes, how many minutes it takes to run there, and which way to steer. A greyed arm is a road you can’t get through yet.
 

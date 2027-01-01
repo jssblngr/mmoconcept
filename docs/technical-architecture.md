@@ -585,7 +585,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.60, the [guise](#060--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
-**Bodies.** `Wardrobe.BODIES` lists the painted figures, `cloaked` and, since 0.107, `gamemaster`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps those two out of a player's hands; only [admin.gd](../game/server/admin.gd) gives the second. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
+**Bodies.** `Wardrobe.BODIES` lists the painted figures, `cloaked` and, since 0.108, `gamemaster`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps those two out of a player's hands; only [admin.gd](../game/server/admin.gd) gives the second. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
 **A fault this found.** The sea bed is lowered in its shader, so the engine still judged it by its undisplaced box and dropped patches near the top of the picture. `ground.gd` now allows for it.
 
@@ -1132,7 +1132,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
-## 0.107 · Who a game master is
+## 0.108 · Who a game master is
 
 - **One more body,** `gamemaster`, at the end of `Wardrobe.BODIES`, so its place in the list goes on the wire like any other. `Wardrobe.MASTER` is who has it, `VEILED` is both who have no face, and `chosen` keeps both out of a player's hands. A save that has the plain hooded figure from `cloak` is read as the new one (`restore_record`).
 - **Both figures are sewn by [tools/cloaked.py](../tools/cloaked.py):** `sew`, `bake`, `paint`, `rig`, and the word `gamemaster` after it for the second. That one has a picture more, `gamemaster_glow.jpg`, of what shines by itself.
@@ -1142,6 +1142,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **When all of it is news** nobody comes: for a second and a half after one signs in, goes somewhere at once, or wakes from being a small light (`settle`).
 - **`Traveler.sunk`** is how far under the ground a figure still is. Whoever puts it where it stands takes that off. The view doesn't go down with it.
 - **The ground that opens** is a [shader](../game/art/passing.gdshader) on a box, which finds out from the depth picture what it lies on, as the Moon's ripples do. On the Low setting it isn't drawn, and the figure and the motes do without. Both are drawn once behind the loading screen ([firsts.gd](../game/firsts.gd)), so that the first arrival doesn't make the game stand still.
+
+## 0.107 · The rest of the map
+
+- **Six more entries in [maps.json](../game/data/maps.json), and six more colours on `regions.png`.** Selling, paying, saving and the fog are as they were in [0.55](#055--the-map-and-the-signposts). [atlas.py](../tools/atlas.py) keeps the corners of each part (`FAR`), and lays the new ones only on what no map had.
+- **`fog_line` in [atlas.gd](../game/atlas.gd)** puts the words under the map together. `wanting` finds the map: that of the part you stand in, or else one whose seller stands in the same part. Each map says for itself who has it (`ask`).
+- **It is the client's own picture** of where residents stand and which maps are owned. The server is asked nothing new, and no message changed. The protocol went up only because both ends need the same maps.
 
 ## 0.106 · Anywhere at once
 

@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.107.0
+# Thrice Owed · POC 0.108.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.107 · Who a game master is · 1 January
+## 0.108 · Who a game master is · 1 January
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
 
-**On the branch `claude/festive-ramanujan-gq46y3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
+**On the branch `claude/festive-ramanujan-gq46y3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
 
 ![Under the hood before and now](art/evenfolk/hood.jpg)
 
@@ -14,8 +14,58 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **[A game master has a figure of their own.](art/evenfolk/figure.jpg)** A coat like the evening sky, a deeper hood with stars far back in it, three linked rings on the back, and light in both hands: the Sun's in the right, the Moon's in the left. Motes stay in the air where the hands have been. After dark it lights the ground a little.
 - **[They are seen to come and go.](art/evenfolk/passing.jpg)** It gets dark about one spot, the ground opens on stars, and they rise out of it or sink into it.
 - **`cloak NAME`** in the server window gives the new figure now. The plain hooded one is only for newcomers aboard ship. Neither gives any powers.
-- **What they are is written down as a proposal:** [the Evenfolk](lore.md#the-evenfolk), who gave back more than they ever borrowed. The name is open. Nobody in the game speaks of them yet.
-- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0107--who-a-game-master-is) · [Tests](playtesting.md#0107--who-a-game-master-is)
+- **They are [the Evenfolk](lore.md#the-evenfolk).** The name is the creator's choice. The story behind it, that they gave back more than they ever borrowed, is a proposal, and nobody in the game speaks of them yet.
+- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0108--who-a-game-master-is) · [Tests](playtesting.md#0108--who-a-game-master-is)
+
+## After 0.107 · Steadier running · 1 January
+
+**Creator direction.** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels."
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. Version and protocol stay as they are, so clients and servers of 0.107.0 from before and after go together.
+
+- **The engine's own smoothing of frame times is off.** On most displays it made one picture every few seconds move on by two.
+- **The server comes back to ticks it has missed,** and what waits for it from the time of loading is gone as soon as somebody stands still.
+- **The launchers no longer hold the picture to 60** beside the display's own clock.
+- **F3 says how often the server put you right,** so that the next such fault can be told apart by looking.
+- [What was measured, and a Mac route](playtesting.md#after-0107--steadier-running)
+
+## After 0.107 · How many can be drawn · 1 January
+
+**Creator direction.** To draw only the nearest so many once a fight grows too large. Measured first: "Add the Mac test".
+
+**On `main` since 1 January,** at the creator's word.
+
+- **Battle Kettlewick.command has a third choice, `n`.** It draws everybody, the nearest 100, 60 and 40, then nobody, and says where the time of each picture goes. **Nothing in the game has changed,** nor its version.
+- **Needs the Mac,** about three minutes: [the route](playtesting.md#how-many-figures-a-computer-can-draw).
+- **What it decides:** whether simple figures for the rest of a crowd are worth building. [Why not simply leave them out](decisions.md#1-january--only-the-nearest-drawn)
+
+## After 0.107 · The Marigold by night · 1 January
+
+**Creator direction.** "Please rebuild the Marigold splash screen after you go to your bunk in the opening/tutorial area. Looks a little poor artistically. Use Nano Banana to make a really nice introductory image to the game." And: "if you talk to the captain after landing, you can still ask 'when do we land?' and she states 'when we get there'. Should change that :)"
+
+**On `main` since 1 January.** The creator saw a picture of it and put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check are as in 0.107, so nobody has to update together.
+
+![As it is in the game](art/passage/asleep.jpg)
+
+- **A painting in place of a picture of the game.** She is under way by moonlight with only the captain awake, and the lighthouse and Pebblewick are ahead. [How it was made, and what is in it](art/passage/landfall/README.md).
+- **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view draws very slowly nearer to the land. The sleep takes a second and a half longer, so that there is time to look.
+- **It is in memory only while somebody is aboard.** The old one was there for everybody, always.
+- **The captain's questions** are in three lists: always, at sea, in port. In port she can be asked where she goes now. Nobody else aboard had the same trouble.
+- [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)
+
+**Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0107--the-marigold-by-night).
+
+## 0.107 · The rest of the map · 1 January
+
+**Creator direction.** Maps that lift the fog, for the rest of the world: "we should spec out where to buy these", then "Build all six".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together,** and the published downloads are still 0.106.0. Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
+
+- **Six more maps to buy,** from [Mab, Aldous, Dov, Wynn, Tam and Marl](maps-for-sale.md), for 8 to 14 glints. With those of Ula and Orris, the fog can lift from nearly all that can be walked.
+- **The line under the map says who has the one you need.** It used to send everybody to Ula.
+- **Ula and Oswin** each have one thing more to be asked.
+- **Left in fog on purpose:** the deep woods, Smuggler's Rest and Ebbrock.
+- [Choices, and what is still open](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map) · [Tests](playtesting.md#0107--the-rest-of-the-map)
 
 ## 0.106 · Anywhere at once · 1 January
 
@@ -26,6 +76,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **`teleport=true` in server.cfg** gives everybody who signs in the list of places, under Shift+F12. It is off unless the host turns it on. A development server always has it, so `Kettlewick.command` shows it.
 - **Nothing else of the panel** is there in shared play.
 - **The first packaged downloads since 0.36.3.** Each is about 800 MB, where 0.36.3 was 55 to 87. Nearly all of it is the painted people and their clothes. [Notes](releases/0.106.0.md).
+- **A map for the creator, after the release:** [landmarks and hunting rings round Pebblewick](hunting.md#where-around-pebblewick). It gives away where to hunt, so it stays out of the player guide.
 - **Each download has CREDITS.txt now,** because the icons ask for their makers to be named.
 - [Choices, and what is still open](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once) · [Tests](playtesting.md#0106--anywhere-at-once)
 

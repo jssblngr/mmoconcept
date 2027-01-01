@@ -1,0 +1,142 @@
+{
+ "base1": {
+  "made": "2027-01-01",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "4:5",
+  "image_size": "1K",
+  "references": [
+   {
+    "file": "guide.png",
+    "sha256": "f195f8616919ef12fd48bcd17d32e73575b9b17e0b4fb3f7dc33f11d1d03ccab"
+   },
+   {
+    "file": "style.jpg",
+    "sha256": "211e0ca83061638f18b3d92f4a728e654976c9b2930fd5905bd52c58399e638d"
+   }
+  ],
+  "prompt": "Repaint the FIRST picture as a hand-painted fantasy map. The first picture is an exact chart of a real place in a game, seen from straight above, north at the top. It is the truth. Trace it.\n\nKEEP EXACTLY, to the pixel: the whole west coast with every cove, point and bump; the small hooked cove of pale rock halfway up the coast; the one long thin curling lake southeast of the village, its width and every bend; the three round ponds at its southern end, each with its own outline. Do not move, straighten, widen, shrink, add or leave out any water. There is no river. Every building, mound and wood stays exactly where it stands in the chart, at about the same size as in the chart. Every footpath keeps its course.\n\nThe SECOND picture is the style to paint in, and only that: ink outlines and hatching with watercolour on warm paper, little trees drawn from the side, cottages drawn at an angle. Do NOT copy its layout, its coast, its river or where its things stand.\n\nWHAT THE CHART SHOWS:\n- Blue on the left: the open sea, in soft blue-green washes with a few wave marks.\n- Six red-roofed cottages close together on the coast, three pale tents and a wooden pier: a small fishing village. The round tan ring on its east side is a fenced fighters' practice yard of bare earth with a few straw dummies.\n- Two small dark sheds just northeast of the village: old abandoned wooden grain sheds.\n- White tower with a yellow light on the bluff: a lighthouse.\n- Grey oval with a dark hole, north of the village: a low rocky knoll with a cave mouth.\n- Olive oval with a dark hole, in the southern fields: a low round grassy hump with a small wooden door in it.\n- Dark red oval with a dark hole, in the far north: a big mound of red-brown earth like a giant anthill, with a dark tunnel mouth.\n- Four single brown-roofed houses in the fields: barns.\n- Tan and brown patches north and south of the village: ploughed farm fields.\n- Dark clumps: woods. Paint each as a cluster of little trees filling exactly the same outline.\n- The darker rough ground round the south end of the lake: reeds and marsh.\n- Thin brown lines: footpaths and roads.\n- Bright green: open meadow with few trees. Keep it light and plain, with little detail, because writing will be put over it later.\n\nThe painting fills the whole picture to all four edges. No border, no frame, no compass, no scroll, no torn paper edge. No people, no animals, no boats. No words, no letters, no numbers, no signs.",
+  "sha256": "d0d2b3cd14336931afa49ac07bf08e97b2c575736487bf4845203940691b6399",
+  "tokens": {
+   "input": 2823,
+   "output": 1120,
+   "thought": 939
+  }
+ },
+ "base2": {
+  "made": "2027-01-01",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "4:5",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "guide.png",
+    "sha256": "f195f8616919ef12fd48bcd17d32e73575b9b17e0b4fb3f7dc33f11d1d03ccab"
+   },
+   {
+    "file": "base1.jpg",
+    "sha256": "d0d2b3cd14336931afa49ac07bf08e97b2c575736487bf4845203940691b6399"
+   }
+  ],
+  "prompt": "Repaint the FIRST picture as a hand-painted fantasy map. The first picture is an exact chart of a real place in a game, seen from straight above, north at the top. It is the truth. Trace it.\n\nKEEP EXACTLY, to the pixel: the whole west coast with every cove, point and bump; the small hooked cove of pale rock halfway up the coast; the one long thin curling lake southeast of the village, its width and every bend; the three round ponds at its southern end, each with its own outline. Do not move, straighten, widen, shrink, add or leave out any water. There is no river. Every building, mound and wood stays exactly where it stands in the chart, at about the same size as in the chart. Every footpath keeps its course.\n\nThe SECOND picture is an earlier small study of this same painting, in the right style. Match its hand and its colours, and keep everything where it is there and in the chart. Better it in these ways:\n- It left the woods and the scattered bushes looking like a photograph. Paint every wood as a cluster of small inked and watercoloured trees, drawn from the side, filling the same outline.\n- Paint the meadow as a smooth pale green wash on paper, without the speckled pattern.\n- The brown-pink patch at the top edge is bare stumpy ground beside the wood. Keep it faint.\n\nWHAT THE CHART SHOWS:\n- Blue on the left: the open sea, in soft blue-green washes with a few wave marks.\n- Six red-roofed cottages close together on the coast, three pale tents and a wooden pier: a small fishing village. The round tan ring on its east side is a fenced fighters' practice yard of bare earth with a few straw dummies.\n- Two small dark sheds just northeast of the village: old abandoned wooden grain sheds.\n- White tower with a yellow light on the bluff: a lighthouse.\n- Grey oval with a dark hole, north of the village: a low rocky knoll with a cave mouth.\n- Olive oval with a dark hole, in the southern fields: a low round grassy hump with a small wooden door in it.\n- Dark red oval with a dark hole, in the far north: a big mound of red-brown earth like a giant anthill, with a dark tunnel mouth.\n- Four single brown-roofed houses in the fields: barns.\n- Tan and brown patches north and south of the village: ploughed farm fields.\n- Dark clumps: woods. Paint each as a cluster of little trees filling exactly the same outline.\n- The darker rough ground round the south end of the lake: reeds and marsh.\n- Thin brown lines: footpaths and roads.\n- Bright green: open meadow with few trees. Keep it light and plain, with little detail, because writing will be put over it later.\n\nThe painting fills the whole picture to all four edges. No border, no frame, no compass, no scroll, no torn paper edge. No people, no animals, no boats. No words, no letters, no numbers, no signs.",
+  "sha256": "6a0765c254fe9d8d8f7a1a2a3a26f9c9790a0a01af6dc718f5fac59e2e05bd52",
+  "tokens": {
+   "input": 2894,
+   "output": 1680,
+   "thought": 1007
+  }
+ },
+ "base3": {
+  "made": "2027-01-01",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "4:5",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "guide2.png",
+    "sha256": "a682b616464212991288aee6862d85f7e1f487eccdfb5c35dfa4bddd86e09845"
+   },
+   {
+    "file": "style.jpg",
+    "sha256": "211e0ca83061638f18b3d92f4a728e654976c9b2930fd5905bd52c58399e638d"
+   }
+  ],
+  "prompt": "Repaint the FIRST picture as a hand-painted fantasy map. The first picture is an exact chart of a real place in a game, seen from straight above, north at the top. It is the truth. Trace it.\n\nKEEP EXACTLY, to the pixel: the whole west coast with every cove, point and bump; the small hooked cove of pale rock halfway up the coast; the one long thin curling lake southeast of the village, its width and every bend; the three round ponds at its southern end, each with its own outline. Do not move, straighten, widen, shrink, add or leave out any water. There is no river. Every building, mound and wood stays exactly where it stands in the chart, at about the same size as in the chart. Every footpath keeps its course.\n\nThe SECOND picture is the style to paint in, and only that: ink outlines and hatching with watercolour on warm paper, little trees drawn from the side, cottages drawn at an angle. Do NOT copy its layout, its coast, its river or where its things stand.\n\nWHAT THE CHART SHOWS:\n- Blue on the left: the open sea, in soft blue-green washes with a few wave marks.\n- Six red-roofed cottages close together on the coast, three pale tents and a wooden pier: a small fishing village. The round tan ring on its east side is a fenced fighters' practice yard of bare earth with a few straw dummies.\n- Two small dark sheds just northeast of the village: old abandoned wooden grain sheds.\n- White tower with a yellow light on the bluff: a lighthouse.\n- Grey oval with a dark hole, north of the village: a low rocky knoll with a cave mouth.\n- Olive oval with a dark hole, in the southern fields: a low round grassy hump with a small wooden door in it.\n- Dark red oval with a dark hole, in the far north: a big mound of red-brown earth like a giant anthill, with a dark tunnel mouth.\n- Four single brown-roofed houses in the fields: barns.\n- Tan and brown patches north and south of the village: ploughed farm fields.\n- Little dark green trees: woods and single trees. Paint a small inked and watercoloured tree for each, drawn from the side, so that every wood fills exactly the same outline. Hand-drawn, never like a photograph.\n- The short olive strokes round the south end of the lake: reeds and marsh.\n- Thin brown lines: footpaths and roads. Draw them as unbroken lines.\n- The speckled brown patch at the top edge: bare ground with tree stumps. Keep it faint.\n- Flat green: open meadow. A smooth pale green wash on paper with hardly any detail, because writing will be put over it later.\n\nThe painting fills the whole picture to all four edges. No border, no frame, no compass, no scroll, no torn paper edge. No people, no animals, no boats. No words, no letters, no numbers, no signs.",
+  "sha256": "1a97bea3a4a1ede96879902b4be3b24ba4b838a292656dd5e3131348b19cb6a6",
+  "tokens": {
+   "input": 2875,
+   "output": 1680,
+   "thought": 3452
+  }
+ },
+ "base4": {
+  "made": "2027-01-01",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "4:5",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "base3.jpg",
+    "sha256": "1a97bea3a4a1ede96879902b4be3b24ba4b838a292656dd5e3131348b19cb6a6"
+   },
+   {
+    "file": "base2.jpg",
+    "sha256": "6a0765c254fe9d8d8f7a1a2a3a26f9c9790a0a01af6dc718f5fac59e2e05bd52"
+   }
+  ],
+  "prompt": "Correct a few mistakes in the FIRST picture, a hand-painted map. Change only what is listed. Everything else stays exactly as it is, to the pixel: the coast, the lake, the ponds, every road, field, wood, tree, house and colour, and the framing.\n\n1. At the very top, left of the middle, there is a black tunnel mouth in the patch of orange-brown ground. Remove the tunnel mouth, and make the whole patch faint, pale, grassy brown ground with a few tiny tree stumps.\n2. At the very top, right of the middle, there is a pale pink patch with tree stumps. Remove it. That is plain green meadow.\n3. Below those, where a path ends near the top middle, there is a small grey stone hut. Replace it with a big mound of red-brown earth like a giant anthill, about three times as wide as that hut, centred on the same spot, with a dark tunnel mouth at its foot. The SECOND picture shows how it should look and where it is.\n4. Southeast of the village there is a large fenced oval of bare earth with straw dummies. Remove it. That is plain green meadow. Keep the small brown ring beside the tents.\n\nNo words, no letters, no numbers. No border.",
+  "sha256": "9cb20361b0ffaf389b4f8c9136f4d4cc3135ad98d493b1abfbfbea9b84094689",
+  "tokens": {
+   "input": 2512,
+   "output": 1680,
+   "thought": 1707
+  }
+ },
+ "village1": {
+  "made": "2027-01-01",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "16:9",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "vguide.png",
+    "sha256": "367103bf4a056d92c9ac2d13a1c6b8f135cf0062dcd7980eff65cccc9f0731bb"
+   },
+   {
+    "file": "style.jpg",
+    "sha256": "211e0ca83061638f18b3d92f4a728e654976c9b2930fd5905bd52c58399e638d"
+   }
+  ],
+  "prompt": "Repaint the FIRST picture as a hand-painted fantasy map of a small fishing village. The first picture is an exact chart of a real place in a game, seen from straight above, north at the top. It is the truth. Trace it.\n\nKEEP EXACTLY, to the pixel: the shore on the left, the pier, every path with its width and its bends, the round path about the green, and the place of every building, tent and bush. Add no buildings and leave none out.\n\nThe SECOND picture is the style to paint in, and only that: ink outlines and hatching with watercolour on warm paper, buildings drawn at an angle from the front. Do NOT copy its layout.\n\nWHAT THE CHART SHOWS:\n- Dark blue on the left: the sea, in soft pale blue-green washes, and a narrow sandy beach. A wooden pier with two rowboats.\n- The round green in the middle: a stone fountain on round paving, its water glowing pale blue, and a small open gazebo on its northeast side.\n- The large building with a plain red-brown roof, north: the mayor's house. The one with the dark red roof and dormers, northeast: a two-storey tavern.\n- Two cottages with blue roofs, one in the west and one in the south. One cottage with a grey roof in the west. One thatched cottage in the south with a drying line beside it.\n- The round tan ring in the east: a fenced fighters' practice yard of bare earth with straw dummies, archery butts, an anvil and a grindstone.\n- Four small tents round a campfire in the southeast.\n- A small well on paving southwest of the green, and one market stall.\n- One broad old tree north of the green, with a small stone shrine under it.\n- Two small dark wooden sheds with striped awnings in the far northeast: old abandoned grain sheds, a little crooked.\n- Flat green: short grass. A smooth pale green wash on paper with hardly any detail, because writing will be put over it later.\n\nThe painting fills the whole picture to all four edges. No border, no frame, no compass, no scroll, no torn paper edge. No people, no animals. No words, no letters, no numbers, no signs.",
+  "sha256": "d68ea6707647f369031b55d76a95c1a69223c67f6279b9837e7b83f45d02b36f",
+  "tokens": {
+   "input": 2720,
+   "output": 1680,
+   "thought": 1096
+  }
+ },
+ "village2": {
+  "made": "2027-01-01",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "16:9",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "village1.jpg",
+    "sha256": "d68ea6707647f369031b55d76a95c1a69223c67f6279b9837e7b83f45d02b36f"
+   }
+  ],
+  "prompt": "Correct two mistakes in this hand-painted map of a village. Change only what is listed. Everything else stays exactly as it is, to the pixel: the shore, the pier, every path, building, tent, bush and colour, and the framing.\n\n1. West of the round green there is a cottage with a dark blue roof, and directly below it, just above the path to the pier, a cottage with a grey roof. Remove that grey-roofed cottage above the path and the paving at its door. It is plain green grass. Keep the other grey-roofed cottage, the one below the path to the pier.\n2. Just below the path to the pier, left of the round green, there is a round stone well on paving beside a market stall. Remove the well and all the grey paving round it, down to the grey-roofed cottage. It is plain green grass. Keep the market stall. At the end of the short path southwest of the round green, where there is a little paving with a small brown box on it, paint a small round stone well.\n\nNo words, no letters, no numbers. No border.",
+  "sha256": "1ef25c7f8a314f482135b94e53b3b3dc44ad938e61de959cf072a4bb21dd5737",
+  "tokens": {
+   "input": 1360,
+   "output": 1680,
+   "thought": 3531
+  }
+ }
+}

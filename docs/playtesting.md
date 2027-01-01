@@ -3136,7 +3136,7 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 ### The battle
 
-**Battle Kettlewick.command** asks how many people, how many hounds (1 is a giant) and whether to walk about in it or have it measured. It starts two programs, as in real play:
+**Battle Kettlewick.command** asks how many people, how many hounds (1 is a giant) and whether to walk about in it or have it measured. Since 1 January it can also measure [how many figures a computer can draw](#how-many-figures-a-computer-can-draw). It starts two programs, as in real play:
 
 - **A development server** in the visit's folder, with bots for people. They are dressed and practised as real ones are, and every fourth heals. Fallen hounds are followed by others from outside, so it never ends. It uses the native part if that is built.
 - **The game itself,** which signs in and is set down in the middle. It draws and works out all it would in play.
@@ -3364,7 +3364,7 @@ A new picture script should wait a few drawn frames before its first picture wit
 
 - **About three times as fast in the big fight.** 40 to 50 had been the guess, so the guess was too high.
 - **The small fight gained no frames.** It hardly ever had to catch up. Its slowest pictures are a little quicker: 95 in 100 within 17 ms on Max, 21 before.
-- **A picture of the big fight takes about 36 ms now:** some 10 for the steps that fell due meanwhile, 16 to pose and draw everybody, and 10 that these figures don't cover. On open ground 8 are not covered either. Waiting for the graphics chip is likely, but not shown: Metal gives no figure for it here.
+- **A picture of the big fight takes about 36 ms now:** some 10 for the steps that fell due meanwhile, 16 to pose and draw everybody, and 10 that these figures don't cover. On open ground 8 are not covered either. Waiting for the graphics chip is likely, but not shown: Metal gives no figure for it here. *Since 1 January the battle [tells them apart](#how-many-figures-a-computer-can-draw). On Linux, where nothing is drawn, much of it was joints.*
 - **The level of detail still makes no difference** in the big fight.
 - **Not quite alike:** this time the Mac ran on its battery, last time on mains. Open ground came out the same.
 - **The private server beside it ran at 46 to 50 of 60 steps** in the big fight, with a hundred bots on the same Mac and without the native part. So everybody moved in slight slow motion. Real players have their server elsewhere.
@@ -3388,6 +3388,47 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 - **`hive_fights` was stopped** after 200 seconds, with nothing failed until then.
 
 **Joined with 0.90.0, 27 December 2026,** and run again on Linux with 0 failures: the seven core suites, `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select`, `chat` and `company -- client`, poses, respawn, dragged, shun, grafted_start, content, fauna_art, creatures, blows, tone, wisp, daze, tempers, danger, wild, hive, care, clothes, stall, chunking, training, system, landmarks, facing, delivery, smooth, scribe, steady, wire, archery, lagoon, water, walks, haul, picture, moonlight, night, coach, splash, display, tiles, cabin, ember, voyage and folk. The Moon's blue light on what hunts in the Blackspruce is eased the same way as the flame's, and with a picture for every step it is exactly as in 0.90.0.
+
+## How many figures a computer can draw
+
+**A test only, 1 January 2027.** Nothing in the game has changed, nor its version. It is all in `tests/battlefield.gd`, and **Battle Kettlewick.command** offers it as `n`. [Why](decisions.md#1-january--only-the-nearest-drawn)
+
+It draws everybody, then only the nearest 100, 60 and 40, then nobody, then everybody again. Whoever is left out is neither posed nor drawn, but is still told of, moves, bites and stands in the way. So the numbers say what a cheaper figure in their place could save at most.
+
+**On the Mac, about three minutes.**
+1. Double-click **Battle Kettlewick.command**. Press Return twice, for 100 against 100.
+2. Type `n` and press Return. Touch nothing until the window closes. Hounds and people will vanish while it measures. That is the test.
+3. Copy everything that begins with "Battle" and send it. The table at the end is what counts.
+
+**Reading the table.** Milliseconds for one picture, where 16.7 is 60 a second:
+
+| It says | It is |
+| --- | --- |
+| steps | Moving everybody, for as many steps as fell due |
+| told | Taking in what the server says |
+| poses | Working out what everybody looks like |
+| joints | Godot moving every joint to fit, which it does after everything else |
+| drawing | Godot's drawing, with any waiting for the graphics chip |
+| rest | What none of these cover |
+
+If the first and the last line differ much, the Mac grew hot meanwhile, and the lines between are a little too slow.
+
+**Measured on Linux,** Godot 4.7.2, 100 against 100, zoom 22, four seconds a line where the Mac gets ten. No graphics chip, so nothing was drawn:
+
+| Drawn | People, hounds in view | Pictures a second | A picture | Steps | Told | Poses | Joints | Rest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Everybody | 100, 91 | 17 | 58.5 ms | 13.4 | 2.5 | 32.1 | 5.6 | 5.0 |
+| The nearest 100 | 83, 16 | 30 | 33.5 ms | 8.1 | 1.4 | 17.4 | 3.6 | 3.0 |
+| The nearest 60 | 55, 3 | 49 | 20.2 ms | 4.8 | 0.7 | 10.6 | 2.3 | 1.9 |
+| The nearest 40 | 39, 0 | 73 | 13.7 ms | 3.2 | 0.6 | 6.9 | 1.7 | 1.3 |
+| Nobody | 0, 0 | 204 | 4.9 ms | 1.2 | 0.2 | 2.0 | 0.7 | 0.8 |
+| Everybody again | 100, 94 | 18 | 54.6 ms | 12.3 | 2.3 | 29.9 | 5.3 | 4.8 |
+
+- **The hounds go first.** People stand closest to people, so of the nearest 60 only 3 were hounds.
+- **The whole fight is on one screen.** In an earlier run 197 of 200 were in view, and the hundredth nearest stood 7.3 m away.
+- **The server gains nothing.** It ran at 26 to 36 of 60 steps here whatever was drawn, beside the game on the same four cores and without the native part.
+
+**Tried:** the launcher from start to end with `n` and with `m`, with a stand-in that opens the window unseen. Pictures of 40 against 40 with everybody, the nearest 40 and nobody: whoever is left out leaves no name, bar or shadow behind. Drawn in software with 12 against 12, draw calls fell from about 600 to 255 with nobody, and the drawing was counted where it belongs. The game's own suites were not run, because no file of the game changed. **Not tried on a Mac,** which is the point of it.
 
 ## A canoe to try
 
@@ -3546,9 +3587,9 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
-## 0.107 · Who a game master is
+## 0.108 · Who a game master is
 
-Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0107--who-a-game-master-is)
+Version 0.108.0, protocol 99, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0108--who-a-game-master-is)
 
 **Mac route, three minutes, solo.**
 1. **Shift+F12** (perhaps fn+Shift+F12) **and Next body,** until the panel says you play as the game master. They are the last in the list. You come up out of the ground.
@@ -3570,6 +3611,81 @@ Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was d
 - **Linux, Godot 4.7.2: 0 failures** here in route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, hooded, passing, voyage, chat, crowd, smooth, tone and dev_panel, and in `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`. GitHub runs these and all the rest for the branch.
 - **Another old fault of Tibb's,** which turned GitHub's tests red once. When somebody stood on the bend he was making for, near it was near enough, and from there he could cut through the corner of a wall. He looks out for that on all of his way now. `tests/tibb.gd` sets it up on purpose: 33 steps inside the wall before, none since.
 - **Not tried on a Mac.** How smoothly it runs there while the ground is open, and how it sounds, nobody knows yet.
+
+## After 0.107 · Steadier running
+
+**Creator, on the Mac, with a server of their own on it:** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels. I think we addressed this once before".
+
+It looks like [the one of 0.36](#036-follow-up--smooth-frames), and its cure still holds. Three other things do the same to the eye.
+
+**1. The engine's own smoothing of frame times,** on by default in Godot. It takes the display for a whole number of pictures a second and hands time out in whole pictures. Where that is not quite so, what is left over adds up, and then one picture moves on by two. Or the game runs ahead of the clock, and sends the server more steps than it may take. The engine's own code (`main_timer_sync.cpp`, 4.7.2), fed for five minutes with pictures as such displays show them:
+
+| Pictures a second | With the smoothing | Without |
+| --- | --- | --- |
+| 60.00 | none | none |
+| 59.94 | one jerk every 16 s | none |
+| 59.79 | every 4.7 s | none |
+| 60.20 | none, but 12 steps a minute too many | none |
+| 70 to 80, as many as can be drawn | every 1.5 s | none |
+| 74 to 76 | every 3 to 8 s | none |
+
+It is off now (`run/delta_smoothing` in project.godot).
+
+**2. A server never came back to a tick it had missed.** Two are taken in one frame at most, and the engine lets go of the rest. Each left one step waiting. Eight may wait, and from then on every further one put whoever was running back by 11 cm. Most of the eight were taken from the start: a game that is still loading sends several steps at once, and those waited ever after, which was also up to 0.13 s of delay on everything one did. Now a server takes the missed ticks a little later, one more at a time ([beat.gd](../game/server/beat.gd)), and what waits is taken up while somebody stands still.
+
+**3. `--max-fps 60` in Kettlewick.command and Join Kettlewick.command** held the picture back with a second clock beside the display's. [display.gd](../game/display.gd) says why that loses one every so often. It is gone. A limit can still be chosen on the Graphics page.
+
+**A real server and a real client** on the clock, encrypted, on Linux. The server was made to stand still for 130 ms every five seconds, and the client ran for 250 m:
+
+| | Before | After |
+| --- | --- | --- |
+| Put back | 8 times, by 43 to 65 cm | never |
+| Steps waiting | 4 to 7 | 1 |
+
+Left alone, the server took 1.1 ms a tick and nobody was put back, before or after.
+
+`tests/smooth.gd` has all three: the settings, a server that stands still, and a game that is still loading.
+
+**Not tried on a Mac.** Which of the three it was there is not known. The first fits best, by the 70 to 80 pictures a second the creator's Mac has shown.
+
+**Mac route, three minutes, the way you played when it jerked.** Start the server afresh as well.
+1. **Press F3 and run in a long line** for a minute or two. *To judge:* does it still jerk?
+2. **If it does, look at the last line of F3 as it happens.** "Put right … times in a minute" goes up with a jerk: it is the server. It doesn't, and "longest … ms" on the first line is well over 17: it is the drawing. Neither: say so, and it is something else.
+3. **Type `status` in the server's window** and send the Load line with it.
+
+## After 0.107 · The Marigold by night
+
+Version, protocol, archive and tile check as in 0.107. [What was decided](decisions.md#1-january--the-marigold-by-night) · [How the picture was made](art/passage/landfall/README.md)
+
+**Mac route, two minutes, solo.**
+1. **Shift+F12, Sail in again.** You choose again who you are. What you have and know stays.
+2. **Skip a step,** in the same panel, seven times. The last one is the sleep.
+3. **Watch it to the end,** in the window and in full screen. *To judge:* is there time enough to look? Is the slow drift pleasant, or would you rather it stood still? Is the writing easy to read?
+4. **Up on deck, to the captain.** "When do we land?" is gone, and "Where does she go now?" is there.
+
+- **`tests/voyage.gd`** has the captain both ways: before bed she is asked when they land and not where she goes, and in port the other way round, with the answer.
+- **Looked at in renders on Linux,** at 1280 × 720, 1280 × 800 and 1720 × 720, with all three lines up. Nothing is cut off on the first two. On the wide one the top of the mainmast is.
+- **`tests/voyage_views.gd`** no longer ran, because its travellers lacked the colours chosen at the barber's mirror, and runs again. `asleep=3,8` takes the picture while they sleep.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
+- **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show.
+
+## 0.107 · The rest of the map
+
+Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map)
+
+**Mac route, five minutes, solo.** You need about 20 glints.
+1. **Shift+F12, Go to a place…, "The halfway fire".** Press **M**. The line under the map should name Mab.
+2. **Buy the map from Mab** and press **M**. Does the fog lifting feel like something you paid for?
+3. **Go to Chum's Toll and Fort Rostock.** Is the arrowhead about where you think you are?
+4. **Go to Cedarhearth and press M.** It should name Aldous. Would you have gone back to the bridge for it?
+
+*To judge:* are 8 to 14 glints too much or too little? Is it a pleasure that each map has its own seller, or a nuisance?
+
+- **`tests/atlas.gd`:** each of the six is sold by the right person only, for the right price, once. 30 known places lie on the map that should show them, or on none. The line under the map names the right person in 14 cases, and fits. Mab sells over the server's own rules, and not from across the country.
+- **Looked at in renders, Linux:** all six shop windows, all ten maps together, the marsh and the far north. `tests/atlas_views.gd` makes them again (`reach`, `east`, `marsh`, `north`, `far-shop`).
+- **Expectations changed on purpose:** that test said Fort Rostock, Cedarhearth and Tamarak had no map, and that the line for Tamarak was "nobody has drawn this far".
+- **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), atlas, content, chunking, select, accounts, sharing, halfway, landmarks, refuge, folk, satchel, delivery, wire, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/upper.sh`. Before the change, GitHub had passed every test on the same game code as 0.106.0.
+- **Not tried on a Mac,** and nobody has played it.
 
 ## 0.106 · Anywhere at once
 
@@ -3607,7 +3723,7 @@ Version 0.105.0, protocol 96, archive 34, tile check `e8e5334dd43e`. [What was d
 - *To judge:* is the walk from Pebblewick right, or a nuisance if somebody does it every evening? Is "lies fallow" plain to somebody who has never been there?
 
 - **`tests/fallow.gd`,** six seconds: that the hump stands where the rules say and its inside is what is drawn as inside; on foot from the lane to a bed at the back and out again; that no creature goes in; torch, ember and glow; whom one can bring along and what one is told; a dream that ends as the friend lies down there, and at the door; what settles, for Fighters and Healers of 5 to 1,000 ranks who hunt a lot every day for twenty days, never over 300 in a day nor over a tenth in all; that signing in and out all day brings no more, nor a month away, nor a clock set back; somebody who owes the Earth; a lost connection; the server closing; a spoilt file; and that each remark is made once.
-- **`sh tools/fallow.sh`,** a real server and two clients, half a minute: Thorn signs out down there, Mara's own client is told, looks for them, finds only earth and sees one more bed taken. Then Thorn is back with a little more, and the bed is free.
+- **`sh tools/fallow.sh`,** a real server and two clients, half a minute: Thorn signs out down there, Mara's own client is told, looks for them, finds only earth and sees one more bed taken. Then Thorn is back with a little more, and the bed is free. *On 1 January it failed once on GitHub: Thorn had left again before Mara was told they were there. Now Thorn stays until she has seen them.*
 - **Linux, Godot 4.7.2: 0 failures** in everything GitHub runs, the seven gameplay suites, accounts, sharing, select and `life.sh`, `shared.sh`, `online.sh`, `lucid.sh`, `fallow.sh` and `upper.sh` among them.
 - **Pictures** by day and night, outside and in (`tests/fallow_views.gd`). They showed that the rooms were too dark to find anybody in, that the grass hid the shape of the hump, and that weeds grew on the floor. Later, that a root across the hall hid Moll's face.
 - **An old fault of Tibb's,** which turned the tests red once: back from a step aside, tired of waiting for somebody, he could cut three centimetres through the corner of a wall. `tests/tibb.gd` now sets that up on purpose, and he looks for another way round.

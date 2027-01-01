@@ -1467,7 +1467,7 @@ func restore_record(data):
 	if data.get("version",1)<23:
 		blade = Weapons.PLAIN
 	arms = armoury(data.get("arms"),blade)
-	# Until 0.107 a game master had the newcomers' hood on, which no record says of anybody else.
+	# Until 0.108 a game master had the newcomers' hood on, which no record says of anybody else.
 	if body==HOODED:
 		body = MASTER
 	voyage = passage(data.get("voyage",{}))
