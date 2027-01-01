@@ -15,6 +15,7 @@ const Protocol = preload("res://protocol.gd")
 const Album = preload("res://album.gd")
 const Furrows = preload("res://furrows.gd")
 const Cave = preload("res://world/pieces/cave.gd")
+const Passing = preload("res://passing.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
 const FINAL := ["elsewhere","idle","kicked","disabled","logout","flood","protocol"]
@@ -47,6 +48,8 @@ var quick_step := ""
 var selected := ""
 var shares := {"names":[],"out":[],"in":[],"friends":[]}
 var fallow := []             # which friends lie fallow (fallow.gd)
+var gm := {}                 # what a game master has switched on, or nothing for anybody else
+var picking := false         # the Travelers page is open to choose somebody for them
 var characters := {}
 var resolving := -1
 var resolve_left := 0.0
@@ -466,6 +469,11 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			closed = data
 		Protocol.S_ORDERS:
 			coast.orders.hear(data)
+		Protocol.S_GM:
+			gm = data
+			coast.fight.invincible = gm.get("unhurt")==true      # which the health bar shows
+			coast.fight.unseen = gm.get("unseen")==true          # and that, and prediction.gd goes by it
+			coast.hero.seem(coast.fight.unseen)
 		Protocol.S_FALLOW:
 			fallow = data[0]
 			Cave.asleep = Cave.LOCALS+data[1]
@@ -495,6 +503,8 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				gate.show_characters(characters,data[1],true)
 			elif kind=="host":
 				lobby.note("Host · "+data[1],20)
+			elif kind=="gm":
+				lobby.note("%s, game master · %s" % [data[2],data[1]],20)
 			elif kind=="alert":
 				# The log shows it now. Both keep it.
 				lobby.note(data[1],0)
@@ -523,8 +533,15 @@ func teardown_world():
 	for other in others.values():
 		other.queue_free()
 	others.clear()
+	if coast.passing:
+		coast.passing.clear()
 	unmade.clear()
 	selected = ""
+	gm = {}
+	picking = false
+	coast.fight.invincible = false
+	coast.fight.unseen = false
+	coast.hero.seem(false)
 	if coast.murmurs:
 		coast.murmurs.clear()
 	coast.stage.clear()
@@ -558,6 +575,39 @@ func select(name_tag: String):
 	for tag in others:
 		others[tag].set_selected(tag.get_slice("~",0)==selected)
 	roster.refresh()
+	if picking and selected:
+		picking = false
+		if not coast.dev.visible:
+			coast.dev.toggle()
+
+# ---------------------------------------------------------------- a game master
+
+# One of the things on their list (dev_list.gd gm). The server decides (server/gm.gd).
+func master(verb: String,what:=""):
+	if online:
+		send_json(["gm",verb,what])
+
+# Who a game master sends off when they send everybody near them (server/gm.gd near).
+func near_me() -> Array:
+	var m = coast.motion
+	var out := []
+	for tag in about:
+		if tag!=who and not "~" in tag and about[tag][26]==m.storey and about[tag][0].distance_to(m.point)<=Protocol.NEAR:
+			out.append(tag)
+	out.sort()
+	return out
+
+# Whom it is for: chosen on the Travelers page, which then gives way to the list again.
+func pick():
+	if not coast.windows.showing("travelers"):
+		coast.open_page("travelers")
+	picking = true
+	roster.look()
+
+# A line for everybody, written where speech is.
+func call_out():
+	coast.make_way()
+	lobby.open(true)
 
 # Command-click on Mac or Control-click elsewhere. Empty ground clears.
 func select_at(screen: Vector2):
@@ -725,6 +775,8 @@ func make_others():
 		actor.turn = others.size()
 		others[name_tag] = actor
 		actor.receive(data,about_tick)
+		if coast.passing:
+			coast.passing.greet(actor,data,"~" in name_tag)
 		if name_tag.ends_with("~"+who):
 			roster.refresh()
 
@@ -749,10 +801,15 @@ func reading() -> String:
 
 func snapshot(frame: Array):
 	var f = coast.fight
+	var stood: Vector2 = f.motion.point
+	var a_light: bool = prediction.light!=null
 	if not prediction.accept(f,frame,who):
 		return
 	heed_correction(prediction.correction)
 	var row = frame[1][who]
+	# Seen from somewhere else, everybody is new, and nobody has come or gone.
+	if coast.passing and (not online or stood.distance_to(row[0])>Passing.LEAP or a_light or prediction.light):
+		coast.passing.settle()
 	timeout = 6
 	if coast.drift and row.size()>39:
 		coast.drift.earthy = row[39]
@@ -801,8 +858,9 @@ func snapshot(frame: Array):
 			coast.placed(coast.bundles.back())
 	coast.settle_finds(frame[10] if frame.size()>10 else {})
 	for name_tag in others.keys():
-		if not frame[1].has(name_tag):
-			others[name_tag].queue_free()
+		if not frame[1].has(name_tag) or Passing.elsewhere(others[name_tag].samples.back()[1],frame[1][name_tag],frame[0]-others[name_tag].samples.back()[0]):
+			if not (coast.passing and coast.passing.keep(others[name_tag],"~" in name_tag)):
+				others[name_tag].queue_free()
 			others.erase(name_tag)
 			if name_tag.ends_with("~"+who):
 				roster.refresh()

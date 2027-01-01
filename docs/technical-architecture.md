@@ -44,6 +44,7 @@ flowchart LR
 | Server | [host.gd](../game/server/host.gd) authentication and the loop, [doors](../game/server/doors.gd) the network on threads of its own, [picture](../game/picture.gd) what each is told, [scribe](../game/server/scribe.gd) saving on a thread, [sharing](../game/server/sharing.gd) | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
+| Game masters | [gm.gd](../game/server/gm.gd): the short list that whoever the host has chosen has in the game ([0.110](#0110--the-game-masters-panel)) | Over the network, checked and logged each time |
 
 The server still builds the scene headlessly to reuse deterministic collision placement, then disables presentation. Extracting collision generation would cut server memory, about 200 MB now, but it is not needed for a small playtest.
 
@@ -490,7 +491,7 @@ Protocol 53, archive 16. [Looks](looks.md) has the nine numbers, the pictures be
 
 **What others receive.** The byte that says which body also says, by its highest bit, whether nine more follow. A traveller as painted costs nothing extra.
 
-**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller shows none and keeps their own.
+**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller, or a game master, shows none and keeps their own.
 
 ## 0.59 · Seasons and weather
 
@@ -585,7 +586,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.60, the [guise](#060--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
-**Bodies.** `Wardrobe.BODIES` lists the painted figures and `cloaked`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps `cloaked` out of a player's hands; only [admin.gd](../game/server/admin.gd) gives it. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
+**Bodies.** `Wardrobe.BODIES` lists the painted figures, `cloaked` and, since 0.111, `gamemaster`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps those two out of a player's hands; only [admin.gd](../game/server/admin.gd) gives the second. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
 **A fault this found.** The sea bed is lowered in its shader, so the engine still judged it by its undisplaced box and dropped patches near the top of the picture. `ground.gd` now allows for it.
 
@@ -1127,10 +1128,39 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 - **[dev_panel.gd](../game/dev_panel.gd) is the window** and knows nothing of what stands on it. **[dev_list.gd](../game/dev_list.gd) is the list:** `of(coast)` gives columns of groups of rows. Each item has its `id`, its words, what `run`s, whether it is `on`, why it can't be done now (`no`), whether the save keeps it (`kept`) and what it `asks` first. The list is made anew for every picture, so the panel is never out of step with the game.
 - **To add something,** add an item there and its id to `ALL` in `tests/dev_panel.gd`. No key, and nothing in coast.gd.
-- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
+- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), `gm` where it has said that they are a game master ([0.110](#0110--the-game-masters-panel)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
 - **It gives no power over a server.** Of its requests `body` is as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
+
+## 0.111 · Who a game master is
+
+- **One more body,** `gamemaster`, at the end of `Wardrobe.BODIES`, so its place in the list goes on the wire like any other. `Wardrobe.MASTER` is who has it, `VEILED` is both who have no face, and `chosen` keeps both out of a player's hands. A save that has the plain hooded figure from `cloak` is read as the new one (`restore_record`).
+- **Both figures are sewn by [tools/cloaked.py](../tools/cloaked.py):** `sew`, `bake`, `paint`, `rig`, and the word `gamemaster` after it for the second. That one has a picture more, `gamemaster_glow.jpg`, of what shines by itself.
+- **Under the hood** is a mesh of its own, `Void`, that no light falls on and that throws no shadow (`hollow` in [painted.gd](../game/painted.gd)). The game master's has a [shader](../game/art/hood_night.gdshader) with stars that stand still while the hood turns. They are small and many, so that no two of them are eyes.
+- **[handlight.gd](../game/handlight.gd)** is the light at the hands, and the motes that stay where the hands were. The figure owns it (`Traveler.shining`). It is two draw calls and no particles. [lamps.gd](../game/lamps.gd) lights the ground about them after dark, as it does for a torch, with less than half the strength.
+- **[passing.gd](../game/passing.gd)** is how they come and go. **Nothing is sent for it.** Everybody within 50 m is always in what a client is told, and nobody walks the 10 m from there to where it shows between two words of it. So a game master who is suddenly there has come, and one who is suddenly not has gone. Somebody set down elsewhere, or given the look or freed of it, is both: shared.gd lets go of the old figure and makes a new one. The old one is kept until it has sunk. Going unseen is the same to everybody else, who are told that somebody has left. On their own screen a game master sees it just when the others do, so nothing plays there while they are unseen.
+- **When all of it is news** nobody comes: for a second and a half after one signs in, goes somewhere at once, or wakes from being a small light (`settle`).
+- **`Traveler.sunk`** is how far under the ground a figure still is. Whoever puts it where it stands takes that off. The view doesn't go down with it.
+- **The ground that opens** is a [shader](../game/art/passing.gdshader) on a box, which finds out from the depth picture what it lies on, as the Moon's ripples do. On the Low setting it isn't drawn, and the figure and the motes do without. Both are drawn once behind the loading screen ([firsts.gd](../game/firsts.gd)), so that the first arrival doesn't make the game stand still.
+
+## 0.110 · The game master's panel
+
+- **Who is one** is `"gm": true` in their account file ([vault.gd](../game/server/vault.gd)). Only `gm` in [admin.gd](../game/server/admin.gd) writes it. `may` in [server/gm.gd](../game/server/gm.gd) reads it from there for every request, never from what a session or a client was told.
+- **The request is `["gm", what, to whom or what]`,** nothing else, and at most a line of text. From anybody who isn't one it counts as a strike, like any message that makes no sense, and is logged once a session.
+- **`S_GM`** tells a game master's client, and nobody else's, that they are one and what is switched on. [dev_list.gd](../game/dev_list.gd) `gm` makes the list from it. So a button is lit when the server has done it, not when it was pressed. `{}` says that it is over.
+- **`spared`** on the book ([wardrobe.gd](../game/wardrobe.gd)) is what makes work no play: `absorb` is the one way in for experience of any kind. `award` in [world.gd](../game/world.gd) leaves them out before anything is shared, and ends there if they struck the last blow.
+- **`put_at`** in world.gd is what `go_at_once` was: what they were at ends, the land is made ready, room is found, whoever they dream of comes too. Three seconds between two for whoever is moved.
+- **Unstuck** looks for the font from above ground ([atlas.gd](../game/atlas.gd) `surface`), because what lies below is far off to the east on the map.
+- **The hour** is the development clock's `skip`, by whole hours, and gm.gd remembers how many, so it can be taken back. **The sky** is `weather.held`, as `weather=` on a development server.
+- **Sent away** is an account id and a time in memory. `accept` in [host.gd](../game/server/host.gd) asks for it after the password or the token, so nobody else learns of it. A restart or `enable ACCOUNT` lets them in.
+- **Unheeded.** `fight.unheeded` ([encounter.gd](../game/encounter.gd)) goes with `invincible` for a game master, not in solo play. `advance` and `taunting` in world.gd pass over them, and neither a blow nor an arrow of theirs turns a creature on them.
+- **Unseen.** `hide` in world.gd sets their `peer` to 0, which is what everything already takes for "nobody there", and keeps the real one in `unseen`. Whoever has to tell them something asks for `ear()`. `hidden` is the list of them. `board` in picture.gd leaves them out before anything is packed, so no other client is sent a byte about them. Their own row still goes to themselves (`freshen`). The server tells everybody `went` when it begins and `came` when it ends.
+- **What they may ask for meanwhile** is the four words in `UNSEEN_MAY`, and nothing else gets past the top of `action`. Both ends let them walk through people and creatures ([prediction.gd](../game/prediction.gd)), or they would be pulled back at every step.
+- **Coming back unseen** is an account id in memory (`lurking`), like being sent away. `join` takes it before anybody could hear of them.
+- **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
+- **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
+- **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
 ## 0.109 · Windows, key items and the log
 

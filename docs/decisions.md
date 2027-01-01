@@ -1907,7 +1907,7 @@ They are gone from today's files. The Git history still has them.
 - **On a private development server** it holds one thing, the next body, as F7 did there, and aboard ship the next step, as N did. Anywhere else online it doesn't open.
 - **All clothes** used to leave a traveler in their own clothes for good, and to save it. Now they are seen afterwards as they were before.
 
-**Not decided.** Whether there is ever a GM's list, and everything about it. [The proposal](dev-panel.md#the-part-that-needs-a-decision-first) stands as it was.
+**Not decided.** Whether there is ever a GM's list, and everything about it. The proposal stood as it was, until [0.110](#1-january--the-game-masters-panel).
 
 ## 29 December · Waking up
 
@@ -1982,7 +1982,29 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Three seconds between two of them,** because the server makes new land ready each time.
 - **A lucid comes along.**
 
-**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list was as open as it had been, until [later the same day](#1-january--the-game-masters-panel).
+
+## 1 January · Who a game master is
+
+*Version 0.111.0.*
+
+**Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak. After that's completed, make a clone of the cloaked figure and spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity. We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc." And: "want to get fancy? Add a teleport in/out animation for when GMs arrive and depart."
+
+**Chosen for the prototype, not yet by the creator.**
+- **Nothing at all under the hood,** and no darker face. A face, however dark, is a ball again as soon as a lamp comes near. So there is a curtain behind the opening that no light falls on.
+- **The coat is an evening,** because that is the one hour when Sun, Moon and Earth are all there. Each hand has the light of one of them.
+- **Never white, and never a cone.** The first try was a pale coat with a tall pointed hood. In a picture it looked like a Klan robe, and was thrown away the same hour. The hood slouches now and the coat is dark, and both have to stay so.
+- **A look and no powers.** What they can do is [decided separately](#1-january--the-game-masters-panel). A game master puts the coat on and off from their own list, and the host can give it to anybody. Nobody else can have it by asking the server.
+- **The plain hooded figure is for newcomers only,** so that nobody takes one for the other. A traveler who was given it before is a game master in the new coat now.
+- **Coming and going can be seen by everybody within 40 metres:** signing in or out, going to a place on the list, the coat itself, and going unseen in it. It is show only. The server has them there, or gone, at once, and they can be spoken to or hit from that moment.
+- **Whoever has just come somewhere themselves sees nobody else come,** or everybody who was standing there would seem to rise out of the ground.
+- **The sounds are one the game had,** the low ring of a lesson learned, played an octave deeper.
+
+**Decided by the creator, the same day:** "Call them the Evenfolk". That is what game masters are in the world. Five other names were offered with it, and [the lore](lore.md#the-evenfolk) keeps a list of them.
+
+**Proposed, in the same place:** why they are called so. They gave back more than they ever borrowed, so that Sun, Moon and Earth owe *them*. It turns the title of the game round.
+
+**Not decided.** The story, and the rules that hold them back. Whether people in the game speak of them. Whether the coat should go on by itself while somebody works.
 
 ## 1 January · The rest of the map
 
@@ -2047,6 +2069,43 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A thing is still fetched back after the second midnight,** as before. With a page for it, that may feel like losing something. It could stay until it is brought back, or the page could say when it is old.
 - **Should what is handed over leave a trace,** such as a list of whom one has helped? It would be pleasant to have, and it would show a number that is kept hidden on purpose.
 
+## 1 January · The game master's panel
+
+*Version 0.110.0.*
+
+**Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", after reading that this would let admin commands travel over the network, which the project's rules forbade. Earlier: "that same dev menu will become a gm menu on the live server and allow gm powers :)"
+
+**And once it was built,** the same day:
+- **A separate account for the work.** "maybe does make more sense to have it on a separate account. Then they can dual box if needed." It stays with the account, and the [host guide](host-guide.md#game-masters) recommends a second one.
+- **No creature minds a game master whom nothing can hurt.** Otherwise they could stand before a traveler of their own, in a second window, as a shield that never falls. Proposed with the answer about accounts, and agreed: "Do both".
+- **They can go unseen.** "we should also make it so GMs can be invisible, so they can spy on players :)"
+- **They can send people to the places on the list.** "GMs should be able to teleport people, even groups of people, to some of the locations we've setup as teleport spots already."
+
+**What that changes in the rule.** Admin commands stayed off the network altogether. Now one short list of them is on it, for whoever the host has made a game master. [AGENTS.md](../AGENTS.md) says so, and what never goes on that list: accounts, invitations, passwords, backups, restoring and stopping the server, and making somebody a game master.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The host makes one in the server's own console,** with `gm ACCOUNT`, and ends it with `gm ACCOUNT off`. It belongs to the account, so to every traveler on it. Nothing a player's game sends can make anybody one.
+- **What is on the list:** nothing hurts, get up, go to a place, the cloak; an hour on and the right time; the sky; go to somebody, bring them, put them on their feet, get them unstuck, send them away; say something to everybody.
+- **Work isn't play.** While nothing can hurt them, and for a minute after, they learn nothing, pass nothing on, and what they bring down leaves nothing. Whoever fights beside them learns as usual.
+- **Nobody can be given anything.** No experience and no things, because those stay in everybody's saves.
+- **Players are told who did it.** "Mara, a game master, has brought you here." Nobody should have to wonder what happened to them.
+- **The server's log has every use,** with who and to whom.
+- **The hour goes forward only,** less than a day, and back to where it was. A sky and an hour that somebody put on let go by themselves five minutes after the last game master has left, and with the server.
+- **Sent away means for ten minutes.** `kick` in the console lets somebody straight back in, which helps nobody against a nuisance. Keeping somebody out for good is still `disable`, in the console.
+- **One game master can't send another away.** That is the host's business.
+- **Unseen is as if signed out.** Nobody's game is told that they are there, so not even one that has been tampered with can show them. They are on no list, a share with them ends, nobody bumps into them, and they leave no footprints. They see, hear and go about. They can't speak, fight, trade or pick anything up, and nothing can hurt them meanwhile.
+- **It lasts** until they press it again, also when they sign out and in, so that nobody is announced by mistake. After a restart of the server they are seen like anybody.
+- **It isn't kept from players that it can happen.** The [player guide](player-guide.md#if-something-goes-wrong) says so, and the log has when it began and ended. Whoever is helped by somebody unseen is still told by whom.
+- **A group is everybody within 15 metres,** on the same floor. The button says who that is before it is pressed. Whoever is down stays, and so does the game master, who can follow by their own list. Lucids go along with their friend.
+
+**The risk.** A game master's password is worth more than another's. Whoever has it can move people about and change the sky, though not take, give or erase anything. `gm ACCOUNT off` ends it at once.
+
+**Not decided.**
+- Whether players should be able to call for one.
+- Whether the cloak should go on by itself while somebody works.
+- Whether they should be able to set down creatures for an evening's event, or give things.
+- How a game master sends somebody to a cell. The creator wants a prison with ordinary cells, perhaps for a set time, and one for solitary. It is being built separately. Until then there is **Send them away…**
+
 ## 1 January · A server that stays up
 
 **Creator direction.** "Want something scalable and usable for maybe 100 players? I'll realistically probably only get a few, but I feel like we may be at the point where having it persistent would help with testing and improving the game." Of what was offered: "Build update & backup".
@@ -2063,4 +2122,4 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Left for later:** small patches for players in place of 800 MB each time. Godot 4.7 can make them, and nobody has tried it with this game.
 
-**Before strangers are invited:** there is no way to silence or report anybody, a lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.
+**Before strangers are invited:** nobody can be silenced or reported, though a [game master](#1-january--the-game-masters-panel) can send somebody away for ten minutes. A lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.

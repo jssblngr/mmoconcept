@@ -401,6 +401,9 @@ var care = preload("res://care.gd").new()
 var player := Player.new()
 # Solo playtest switch. Lives only for this encounter, outside player saves.
 var invincible := false
+var unheeded := false        # no creature minds them, whatever they do: a game master whom
+                             # nothing can hurt (server/gm.gd), who would be somebody's shield
+var unseen := false          # on a game master's own client: nobody else is told of them
 # Turning on the spot, and a bow (archery.gd). Null for the habitat's own, and
 # in tests that do not ask for one.
 var archery
@@ -1312,6 +1315,8 @@ func rally(s: Creature):
 const VENGEFUL := 12.0       # metres past its usual limits
 const FRIGHT := 2.5
 func provoke(s: Creature,who:=""):
+	if unheeded:
+		return
 	# Never drawn off somebody it is already after: a few blunt arrows from
 	# across the field must not undo what Challenge is for (world.gd advance).
 	if s.alert and s.quarry and s.quarry!=who:
@@ -1769,7 +1774,7 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 		return
 	# What glances off does no harm, but it turns the creature on them. So
 	# anybody can step in for somebody.
-	if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+	if target.definition.bites and not unheeded and target.point.distance_to(motion.point)<=target.definition.reach:
 		target.quarry = who
 	if roll<miss_chance(target,true,tick):
 		log_event("Your blow glances off the %s." % target.definition.name)

@@ -135,15 +135,15 @@ func claims():
 			{"stage":4,"sex":"m","people":"elf","rats":1,"glints":900}]:
 		check(Wardrobe.passage(wrong)=={},"not a passage: %s" % [wrong])
 	for id in Wardrobe.BODIES:
-		check(Wardrobe.chosen(id)==(id!="cloaked"),"may be chosen: "+id)
-	for wrong in ["giant","","human",7,null,"cloaked"]:
+		check(Wardrobe.chosen(id)==(id not in ["cloaked","gamemaster"]),"may be chosen: "+id)
+	for wrong in ["giant","","human",7,null,"cloaked","gamemaster"]:
 		check(not Wardrobe.chosen(wrong),"may not be chosen: %s" % [wrong])
 	# The landing: once, the same for everybody, and never without a passage.
 	var b := Wardrobe.new()
 	check(not b.land("elf_f") and b.body==Wardrobe.PERSON,"no landing for those already ashore")
 	b.voyage = Wardrobe.embark()
 	var had: int = b.glints
-	check(not b.land("cloaked") and not b.land("giant") and b.voyage,"nobody lands as nobody")
+	check(not b.land("cloaked") and not b.land("gamemaster") and not b.land("giant") and b.voyage,"nobody lands as nobody")
 	check(b.land("elf_f") and b.body=="elf_f" and b.voyage.is_empty() and b.blade=="Dagger","ashore as an elf with a dagger")
 	check(b.glints==had+Wardrobe.CAPTAINS_PAY and b.sailed,"paid off")
 	check(b.geared,"a newcomer is seen in their own clothes")
@@ -169,8 +169,18 @@ func claims():
 	copy = Wardrobe.new()
 	copy.restore_record(older)
 	check(copy.voyage.is_empty() and copy.body=="human_m" and copy.blade=="Sword","an older traveller is ashore, whole, with their sword")
-	# A game master's cloak goes over who they are.
-	check(copy.cloak(true) and copy.body=="cloaked" and copy.under=="human_m" and not copy.cloak(true),"cloaked")
+	# A game master's look goes over who they are, and stays on when they come back.
+	check(copy.cloak(true) and copy.body=="gamemaster" and copy.under=="human_m" and not copy.cloak(true),"a game master")
+	check(copy.shown_guise()==Wardrobe.Guise.PLAIN,"and nobody can tell who")
+	var kept := Wardrobe.new()
+	kept.restore_record(bytes_to_var(var_to_bytes(copy.record())))
+	check(kept.body=="gamemaster" and kept.under=="human_m","the same after a night away")
+	# Before 0.111 they had the newcomers' hood on.
+	var hooded: Dictionary = copy.record().duplicate(true)
+	hooded.body = "cloaked"
+	kept = Wardrobe.new()
+	kept.restore_record(hooded)
+	check(kept.body=="gamemaster" and kept.cloak(false) and kept.body=="human_m","one from before is given the new look, and can take it off")
 	check(copy.cloak(false) and copy.body=="human_m" and copy.under=="","and themselves again")
 
 # The server's half without a socket: a newcomer is kept off the map until
@@ -187,7 +197,7 @@ func served():
 	check(not w.sail_on(g,Wardrobe.passage({"stage":7,"sex":"","people":"","rats":0})),"no bookmark without its choices")
 	check(w.sail_on(g,Wardrobe.passage({"stage":4,"sex":"m","people":"zo","rats":2})),"a bookmark")
 	check(w.passenger("Mara","acct").book.voyage.rats==2,"to come back to")
-	check(not w.land(g,"cloaked") and not w.land(g,"giant"),"only as somebody")
+	check(not w.land(g,"cloaked") and not w.land(g,"gamemaster") and not w.land(g,"giant"),"only as somebody")
 	check(w.land(g,"zo_m"),"landed")
 	check(w.passenger("Mara","acct")==null,"and no longer at sea")
 	# A second session of the same traveller, still at sea in its own memory,

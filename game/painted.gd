@@ -3,7 +3,8 @@
 # is the same person in shirt sleeves with dyes, a cloak and a circlet put on.
 # Since 0.58 these are the bodies travellers have (wardrobe.gd BODIES), saved and
 # shared. "cloaked" is the hooded traveller: who everyone is until they have
-# chosen (voyage/voyage.gd), and what the host may give a game master.
+# chosen (voyage/voyage.gd). "gamemaster" is who the host makes of a game master
+# (server/admin.gd cloak). Both are made by tools/cloaked.py.
 # Residents wear these figures in cloth of their own (garb.gd).
 # A figure and its two pictures load when it is chosen and are released after.
 extends RefCounted
@@ -33,6 +34,7 @@ const CAST := {
 	"fen_m": {"title": "Minou M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00, "head": 1.22},
 	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
+	"gamemaster": {"title": "Game Master", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00, "shines": true},
 }
 # How bright the painted shirt, trousers and boots are, so a dye keeps the folds.
 # Whoever is listed here has gear to wear.
@@ -188,6 +190,10 @@ static func let_hang(figure: Node3D,side: String,amount: float,run: float):
 static func clothes(id: String) -> String:
 	return of(id).get("clothes",id)
 
+# Whose cloth and hands shine (handlight.gd).
+static func shines(id: String) -> bool:
+	return of(id).get("shines",false)
+
 static func stature(id: String) -> float:
 	return of(id).height/1.8
 
@@ -207,10 +213,39 @@ static func figure(id: String,as_painted := true,geared := false) -> Node3D:
 		var neck := bones.find_bone("Head")
 		bones.set_bone_pose_position(neck,bones.get_bone_pose_position(neck)+Vector3.DOWN*low)
 	elif as_painted:
-		bones.get_node("Outfit").set_surface_override_material(0,cloth_paint(FOLDER+clothes(id),.85,.3))
+		var cloth := cloth_paint(FOLDER+clothes(id),.85,.3)
+		if shines(id):
+			cloth.emission_enabled = true
+			cloth.emission_texture = load(FOLDER+id+"_glow.jpg")
+			cloth.emission = Color.BLACK
+		bones.get_node("Outfit").set_surface_override_material(0,cloth)
+	if bones.has_node("Void"):
+		hollow(bones.get_node("Void"),shines(id))
 	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*of(id).get("head",1.0))
 	raise_run(bones,model.get_node("AnimationPlayer"))
 	return model
+
+# What is under the hood of somebody whose face nobody sees (tools/cloaked.py void): no
+# light falls on it, so it is as dark at noon as at night and has no shape. Nor does
+# anything that shines on them lie on it (face.gd parts). Under a game master's there are
+# a few stars besides, a long way off.
+const DARKNESS := Color("030405")
+static var _darkness: StandardMaterial3D
+static var _night: ShaderMaterial
+static func hollow(piece: MeshInstance3D,starry := false):
+	piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if starry:
+		if not _night:
+			_night = ShaderMaterial.new()
+			_night.shader = preload("res://art/hood_night.gdshader")
+		piece.material_override = _night
+		return
+	if not _darkness:
+		_darkness = StandardMaterial3D.new()
+		_darkness.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_darkness.albedo_color = DARKNESS
+		_darkness.cull_mode = BaseMaterial3D.CULL_DISABLED
+	piece.material_override = _darkness
 
 static func cloth_paint(path: String, rough: float, shine: float) -> StandardMaterial3D:
 	var skin := StandardMaterial3D.new()

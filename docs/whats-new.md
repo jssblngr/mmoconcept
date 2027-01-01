@@ -2,7 +2,24 @@
 
 What changed for players in each version, newest first. The [project status](project-status.md) has the full account of each one, with test routes and what is still unproven.
 
-Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
+Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.111.0](releases/0.111.0.md). Host and players need the same version.
+
+## 0.111 · Who a game master is · 1 January 2027
+
+![A figure in a coat like the evening sky, with a gold light in one hand and a blue one in the other](art/evenfolk/figure.jpg)
+
+- **A game master at work can wear a coat of their own now,** so you will know them when you see them. And you will see them come, and go.
+- **There is nobody under the hood aboard ship either.** You could see a ball in there. It's gone.
+- **Host and players update together.** Travelers keep everything.
+
+## 0.110 · The game master's panel · 1 January 2027
+
+- **Your host can make somebody a game master,** who can help from inside the game: get you unstuck, put you back on your feet, bring you to them, take a whole group somewhere, or send somebody away who spoils it for the others.
+- **You are always told who did it.** And everything they do is written in the server's log.
+- **They may wear the hooded cloak,** and now and then the sky does as they please.
+- **They can also be there unseen,** and see and hear what anybody standing there would. Your host's log says when.
+- **They gain nothing by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing.
+- **Hosts:** it is one word in the server's console. [How](host-guide.md#game-masters)
 
 ## 0.109 · Who wants what · 1 January 2027
 

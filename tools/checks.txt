@@ -9,6 +9,7 @@
 run chat 5 -- client name=Mara
 run company 20 -- client name=Mara
 run draw 20 -- client name=Mara
+run passing 15 -- client name=Mara
 run select 5 -- client name=Mara
 
 run balance 105
@@ -48,6 +49,7 @@ together coach 17
 together dragged 77
 together ember 89
 together fallow 45
+together gm 50
 together fishing 60
 together forge 24
 together hands 26

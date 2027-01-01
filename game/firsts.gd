@@ -19,6 +19,7 @@ const Hive = preload("res://world/pieces/hive.gd")
 const Cave = preload("res://world/pieces/cave.gd")
 const Forge = preload("res://world/pieces/forge.gd")
 const Motes = preload("res://world/motes.gd")
+const Passing = preload("res://passing.gd")
 const AT := {LAMP:Vector3(-4,0,0),BARE:Vector3(4,0,0)}
 # In what light a thing is seen: near a lamp, away from any, or both.
 const NOT := 0
@@ -141,6 +142,11 @@ func show_all(coast,tell: Callable):
 			# And the light that comes over them when they borrow (borrowed.gd).
 			things.append([_warm.skin,thing.mesh,false,BOTH,LAMP])
 	things.append([_warm.air.material_override,_warm.air.mesh,false,BOTH,LAMP])
+	# Somebody may come up out of the ground at any time (passing.gd).
+	for part in [["res://art/passing.gdshader",Passing.box()],["res://art/passing_motes.gdshader",Passing.motes()]]:
+		var look := ShaderMaterial.new()
+		look.shader = load(part[0])
+		things.append([look,part[1],false,LAMP,NOT])
 	# The residents come and go in play (neighbors.gd). By day and by night there are lamps about.
 	for id in PEOPLE:
 		var actor = coast.neighbors.somebody(id)

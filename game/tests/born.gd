@@ -111,7 +111,7 @@ func nobody():
 			check(numbers(a)==numbers(b) and a.feeble==0,"nobody is born with anything unasked")
 	for body in Book.BODIES:
 		check(Training.birth(["care","quay"],body).is_empty(),"whatever they look like: "+body)
-		check(Training.birth([Training.BORN],body).is_empty()==(body==Book.HOODED),"but by their people once they have said so: "+body)
+		check(Training.birth([Training.BORN],body).is_empty()==(body in Book.VEILED),"but by their people once they have said so: "+body)
 	check(Training.birth([Training.BORN],Book.HOODED,"zo_m")==Training.PEOPLES.born.zo,"under a hood as well")
 	for bad in [null,3,"born",{}]:
 		check(Training.birth(bad,"zo_f").is_empty(),"nothing comes of a spoiled mark")

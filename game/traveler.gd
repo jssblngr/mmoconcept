@@ -137,6 +137,12 @@ func mount():
 	tree.tree_root = graph
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
+	if shining:
+		shining.free()
+		shining = null
+	if painted and Painted.shines(painted):
+		shining = preload("res://handlight.gd").new()
+		add_child(shining)
 	if painted and not bare:
 		colour_in()
 		for item in held:
@@ -226,6 +232,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			Moves.hold(self,elapsed,1.0-float(tree.get("parameters/Down/blend_amount")))
 		if acting:
 			acting.act(self,dt)
+		if shining:
+			shining.advance(self,dt)
 		if distant:
 			for cloth in [cape_cloth,mantle_cloth]+cloak_cloth:
 				if cloth:
@@ -1359,6 +1367,16 @@ func dreamt():
 	for i in 2:
 		veil.append(ShaderMaterial.new())
 		veil[i].shader = preload("res://art/lucid.gdshader")
+# As pale as a dream on their own screen, for as long as nobody else sees them at all
+# (a game master, server/gm.gd).
+func seem(unseen: bool):
+	if unseen==not veil.is_empty():
+		return
+	if unseen:
+		dreamt()
+	else:
+		veil.clear()
+	overlay()
 # The dream they are in comes to its end: 1 is quite pale. Hair is cut out of its
 # picture, where nothing can be laid over it, so its own colour goes.
 const ASH := Color("cfdcf2")
@@ -1422,6 +1440,12 @@ func overlay():
 		if pale>.004:
 			_blanch.next_pass = over[1]
 			face.material_overlay = _blanch
+
+# The light at a game master's hands (handlight.gd). Nobody else has any.
+var shining
+# How far under the ground they still are, m, when they come up out of it (passing.gd).
+# Whoever puts them where they stand takes it off.
+var sunk := 0.0
 
 # What they have borrowed, and whether they go on mending (loan.gd shown), or 0.
 var loan                     # borrowed.gd

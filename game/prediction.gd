@@ -89,6 +89,8 @@ func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
 		if f.motion.map.connected(f.motion.point,f.motion.storey,row[0],row[26]):
 			near.append(row[0])
 	f.motion.block(origin,near)
+	if f.unseen:
+		return                   # nothing stands in their way, nor they in anybody's
 	f.contact(f.orient(heading,active),DT,false,f.roster.list)
 	f.motion.block(origin,near)
 
@@ -106,7 +108,7 @@ func accept(f,frame,who) -> bool:
 	neighbors.clear()
 	for name_tag in frame[1]:
 		# Lucids are no obstacle, except to a hand that would mend them (world.gd bodies).
-		if name_tag!=who and (not "~" in name_tag or frame[1][name_tag][3]<frame[1][name_tag][17] and frame[1][who][16]):
+		if name_tag!=who and not f.unseen and (not "~" in name_tag or frame[1][name_tag][3]<frame[1][name_tag][17] and frame[1][who][16]):
 			neighbors.append(frame[1][name_tag])
 	var row = frame[1][who]
 	var before: Vector2 = f.motion.point

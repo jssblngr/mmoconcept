@@ -6,12 +6,14 @@ extends "res://vellum.gd"
 
 signal chosen(title: String,at: Vector2,what: String,id: String)   # what waits there, or nothing
 const Content = preload("res://content.gd")
+const Protocol = preload("res://protocol.gd")
 # Five columns, and the longest of them, have to fit 1280 × 720 clear of the bar.
 const COLUMN := 244
 const ROW := 29
 const TOP := 98
 var groups: Array = []
 var shared := false        # with others: without the canoes, which are for solo play
+var whom := ""             # who is sent there instead of oneself, by a game master (server/gm.gd)
 var choices := {}
 var hover := Vector2.ZERO
 
@@ -51,7 +53,7 @@ func _draw():
 	choices.clear()
 	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
 	frame(Rect2(6,6,size.x-12,size.y-12),Color.TRANSPARENT,Color("615638"))
-	title("Go to a landmark",38,22,GOLD,0,int(size.x))
+	title("Go to a landmark" if not whom else "Send everybody near you to…" if whom==Protocol.NEAR_ME else "Send %s to…" % whom,38,22,GOLD,0,int(size.x))
 	title("Esc to close" if shared else "Solo play only   ·   Esc to close",60,13,MUTED,0,int(size.x))
 	for i in groups.size():
 		var x := 14+COLUMN*i
