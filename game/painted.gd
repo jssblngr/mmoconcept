@@ -208,9 +208,25 @@ static func figure(id: String,as_painted := true,geared := false) -> Node3D:
 		bones.set_bone_pose_position(neck,bones.get_bone_pose_position(neck)+Vector3.DOWN*low)
 	elif as_painted:
 		bones.get_node("Outfit").set_surface_override_material(0,cloth_paint(FOLDER+clothes(id),.85,.3))
+	if bones.has_node("Void"):
+		hollow(bones.get_node("Void"))
 	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*of(id).get("head",1.0))
 	raise_run(bones,model.get_node("AnimationPlayer"))
 	return model
+
+# What is under the hood of somebody whose face nobody sees (tools/cloaked.py void): no
+# light falls on it, so it is as dark at noon as at night and has no shape. Nor does
+# anything that shines on them lie on it (face.gd parts).
+const DARKNESS := Color("030405")
+static var _darkness: StandardMaterial3D
+static func hollow(piece: MeshInstance3D):
+	if not _darkness:
+		_darkness = StandardMaterial3D.new()
+		_darkness.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_darkness.albedo_color = DARKNESS
+		_darkness.cull_mode = BaseMaterial3D.CULL_DISABLED
+	piece.material_override = _darkness
+	piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 static func cloth_paint(path: String, rough: float, shine: float) -> StandardMaterial3D:
 	var skin := StandardMaterial3D.new()

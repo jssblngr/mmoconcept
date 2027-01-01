@@ -11,6 +11,12 @@ the moonstone.
     python3 tools/cloaked.py paint WORK    # colour and relief
     python3 tools/cloaked.py rig WORK      # weights, net, export
 
+The last three take "gamemaster" as well, for the figure a game master wears: the same
+cloth, sewn once, in a taller hood and other colours, with a picture of what shines on
+it (docs/lore.md). What is baked for one is no use to the other, so each has a folder:
+
+    python3 tools/cloaked.py bake WORK gamemaster      # and so on, into WORK/gamemaster
+
 Needs bpy 5.3 and numpy with Pillow. The game never runs this.
 """
 import sys, os, math, json
@@ -21,6 +27,15 @@ OUT = os.path.join(ROOT, "game/art/painted")
 BASE = os.path.join(OUT, "human_m.glb")
 TAU = math.tau
 SIZE = 2048
+WHO = "cloaked"              # whose figure is being made: "cloaked" or "gamemaster"
+
+
+def baked(work, name):
+    """Where a figure keeps what was baked for it. The cloth itself is sewn once for both."""
+    folder = work if WHO == "cloaked" else os.path.join(work, WHO)
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, name)
+
 
 # Where each pattern lies in the picture: x, y, wide, tall in texels, from the top left.
 SHEET = {
@@ -37,7 +52,6 @@ SHEET = {
     "CuffL":   (440, 1740, 270, 150),
     "Pouch":   (724, 1446, 284, 284),
     "Brooch":  (724, 1744, 190, 190),
-    "Face":    (930, 1744, 78, 78),
     "HoodIn":  (1740, 8, 300, 220),
     "Limbs":   (1024, 1370, 1016, 670),
 }
@@ -677,24 +691,45 @@ def made(G):
         cu = np.sign(np.cos(u)) * np.abs(np.cos(u)) ** .62; su = np.sign(np.sin(u)) * np.abs(np.sin(u)) ** .7
         rows.append(c + np.array([0, 0, z]) + t * (cu * w)[:, None] + n * (su * dp + dp + .002)[:, None])
     out["Pouch"] = np.stack(rows)
-    # Nothing to see under the hood: a dark shape, wrapped to the eyes.
-    U, V = np.meshgrid(np.linspace(0, 1, 21), np.linspace(0, 1, 13))
-    a = (U - .5) * math.radians(230); b = (V - .5) * math.radians(170)
-    out["Face"] = np.stack([np.sin(a) * np.cos(b) * .084, np.cos(a) * np.cos(b) * .094 + .014, 1.668 - np.sin(b) * .118], -1)
-    # Inside faces, drawn in, so the lining shows its own colour.
+    # Inside faces, drawn in, so the lining shows its own colour. Of the hood's only
+    # what there is before the dark begins (void).
     n = normals(G["Hood"]); sign = 1 if outside(G["Hood"], (0, .02, 1.68)) else -1
     inner = G["Hood"] - n * sign * .007
     inner[0] = G["Hood"][0] - n[0] * sign * .001
-    # Well inside the seam at the back.
-    k = smooth(.70, 1, np.linspace(0, 1, len(inner)))[:, None, None]
-    inner = inner + (np.array([0, .02, 1.68]) - inner) * .14 * k
-    out["HoodIn"] = inner
+    out["HoodIn"] = inner[:LINED]
     n = normals(G["Cloak"]); sign = 1 if outside(G["Cloak"], (0, .02, 1.0)) else -1
     inner = G["Cloak"] - n * sign * .015
     for edge in (np.s_[-1], np.s_[:, 0], np.s_[:, -1]):
         inner[edge] = G["Cloak"][edge] - n[edge] * sign * .0008
     out["Lining"] = inner
     return out
+
+
+DARK = 8                     # the row of the hood, from the rim, where the dark begins,
+LINED = DARK + 2             # and how many have a lining: none of it behind that
+
+
+def void(hood):
+    """Nothing to see under the hood. There was a dark ball here until 0.107, and the
+    light found it. This is a curtain that bows inward, from a little behind the rim,
+    and painted.gd lets no light fall on it: so it has no shape at all."""
+    # Its edge lies within the thickness of the cloth, so that nothing shines through there.
+    n = normals(hood)[DARK] * (1 if outside(hood, (0, .02, 1.68)) else -1)
+    ring = (hood[DARK] - n * .003)[np.r_[0:len(n) - 1:2, len(n) - 1]]
+    # Across the throat, behind the scarf.
+    low = np.linspace(0, 1, 9)[1:-1, None]
+    across = ring[-1] * (1 - low) + ring[0] * low
+    across[:, 1] -= .020 * np.sin(low[:, 0] * math.pi)
+    ring = np.concatenate([ring, across, ring[:1]])
+    deep = np.array([0, .050, 1.672])           # in front of the seam behind, and of most of the scarf
+    rows = []
+    for s in np.linspace(0, 1, 7):
+        # Straight back at first, and then round.
+        back = math.sqrt(1 - (1 - s) ** 2)
+        P = ring + (deep - ring) * s
+        P[:, 1] = ring[:, 1] + (deep[1] - ring[:, 1]) * back
+        rows.append(P)
+    return np.stack(rows)
 
 
 def brooch(G):
@@ -773,8 +808,11 @@ def assemble(work):
         if name in ("HoodIn", "Lining"):
             flip = outside(P, (0, .02, 1.68 if name == "HoodIn" else 1.0))
         ob = sheet(name, P, flip)
-        low[name] = thin(ob, {"HoodIn": 700, "Lining": 1400, "Cowl": 900, "Pouch": 640}.get(name, 10 ** 6))
+        low[name] = thin(ob, {"HoodIn": 420, "Lining": 1400, "Cowl": 900, "Pouch": 640}.get(name, 10 ** 6))
         to_sheet(ob, name)
+    # Drawn and shaded with the rest, so that it darkens the lining, but never painted.
+    P = void(G["Hood"])
+    sheet("Void", P, np.sum(normals(P) * np.array([0, 1, 0])) < 0)
     P, n = brooch(G)
     ob = sheet("Brooch", P, np.sum(normals(P)[4] @ n) < 0)
     # Laid flat in the picture, as seen from in front.
@@ -853,7 +891,7 @@ def bake(work):
         a = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32)
         im.pixels.foreach_get(a)
         a = a.reshape(im.size[1], im.size[0], 4)[::-1, :, :3]
-        np.save(os.path.join(work, im.name + ".npy"), a.astype(np.float32))
+        np.save(baked(work, im.name + ".npy"), a.astype(np.float32))
 
     for o in high.values():
         o.hide_render = True
@@ -898,7 +936,7 @@ def bake(work):
     save(im)
     for o in list(high.values()):
         bpy.data.objects.remove(o)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(work, "light.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=baked(work, "light.blend"))
 
 
 # ---------------------------------------------------------------- painting
@@ -1066,7 +1104,7 @@ def emblem(w, h, scale):
 
 def paint(work):
     from PIL import Image
-    load = lambda n: np.load(os.path.join(work, n + ".npy")).astype(float)
+    load = lambda n: np.load(baked(work, n + ".npy")).astype(float)
     ao = load("ao")[..., 0]
     ao = np.asarray(Image.fromarray((np.clip(blur(ao, 1), 0, 1) * 65535).astype(np.uint16)).resize((SIZE, SIZE), Image.BICUBIC), float) / 65535
     tangent = load("tangent") * 2 - 1
@@ -1109,7 +1147,7 @@ def paint(work):
     pieces["Hood"] = p
 
     p = Cloth("HoodIn", rgb("121a20"), seed=320); p.weave(tint=.05)
-    p.c *= (1.15 * (1 - smooth(.02, .42, p.Y / p.h)) + .10)[..., None]
+    p.c *= (1.15 * (1 - smooth(.0, .8 * DARK / (LINED - 1), p.Y / p.h)))[..., None]
     pieces["HoodIn"] = p
 
     p = Cloth("Robe", UMBER, seed=400); p.weave(3.2, .5, .09)
@@ -1194,9 +1232,6 @@ def paint(work):
     p.metal[:] = 1
     pieces["Brooch"] = p
 
-    p = Cloth("Face", rgb("0a0d10"), .1, seed=700)
-    pieces["Face"] = p
-
     p = Cloth("Limbs", rgb("000000"), seed=720)
     old = load("limbs")[p.box]; up = load("high_up")[..., 2]
     up = np.asarray(Image.fromarray(up.astype(np.float32)).resize((SIZE, SIZE), Image.NEAREST), float)[p.box]
@@ -1240,9 +1275,9 @@ def paint(work):
     n[..., 1] += np.gradient(height, axis=0) * k * 3
     n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-6)
     save = lambda a, name, q: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, name), quality=q, subsampling=0)
-    save(colour, "cloaked_color.jpg", 88)
-    save(n * .5 + .5, "cloaked_relief.jpg", 88)
-    print("   painted", os.path.getsize(os.path.join(OUT, "cloaked_color.jpg")), os.path.getsize(os.path.join(OUT, "cloaked_relief.jpg")))
+    save(colour, WHO + "_color.jpg", 88)
+    save(n * .5 + .5, WHO + "_relief.jpg", 88)
+    print("   painted", os.path.getsize(os.path.join(OUT, WHO + "_color.jpg")), os.path.getsize(os.path.join(OUT, WHO + "_relief.jpg")))
 
 
 # ---------------------------------------------------------------- bones
@@ -1349,7 +1384,7 @@ def godot(p):
 def rig(work):
     import bpy
     G = grids(work)
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(work, "light.blend"))
+    bpy.ops.wm.open_mainfile(filepath=baked(work, "light.blend"))
     pieces = {o.name: o for o in bpy.data.objects if o.type == "MESH"}
     kept = {}
     ob = pieces["Limbs"]
@@ -1378,8 +1413,6 @@ def rig(work):
             W = {"Chest": np.ones(len(P))}
         else:
             k = smooth(1.52, 1.64, P[:, 2])
-            if name == "Face":
-                k = np.ones(len(P))
             W = {"Head": k, "Chest": 1 - k}
         give(ob, W)
         ob.data.uv_layers.active = ob.data.uv_layers["UVMap"]
@@ -1396,6 +1429,8 @@ def rig(work):
         ob.data.polygons.foreach_set("material_index", [0] * len(ob.data.polygons))
         for a in list(ob.data.color_attributes):
             ob.data.color_attributes.remove(a)
+    # What is under the hood stays a piece of its own.
+    dark = pieces.pop("Void")
     only(limbs_)
     for ob in pieces.values():
         ob.select_set(True)
@@ -1412,12 +1447,13 @@ def rig(work):
                 b = eb.new("%s%d_%d" % (label, c, r))
                 b.head = N[c, r]; b.tail = N[c, r] + np.array([0, 0, .1]); b.roll = 0
     bpy.ops.object.mode_set(mode="OBJECT")
-    outfit.parent = rig_
-    m = outfit.modifiers.new("Armature", "ARMATURE"); m.object = rig_
+    for ob in (outfit, dark):
+        ob.parent = rig_
+        m = ob.modifiers.new("Armature", "ARMATURE"); m.object = rig_
     for o in bpy.data.objects:
-        o.select_set(o in (rig_, outfit) or o.name in ("Sword", "Moonstone"))
+        o.select_set(o in (rig_, outfit, dark) or o.name in ("Sword", "Moonstone"))
     print("   triangles", sum(len(p.vertices) - 2 for p in outfit.data.polygons), "bones", len(rig_.data.bones), "actions", len(bpy.data.actions))
-    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "cloaked.glb"), export_format="GLB", use_selection=True, export_animations=True,
+    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, WHO + ".glb"), export_format="GLB", use_selection=True, export_animations=True,
         export_animation_mode="ACTIONS", export_materials="EXPORT", export_image_format="NONE", export_yup=True, export_skins=True,
         export_influence_nb=4, export_force_sampling=False, export_apply=False, export_extras=False)
     # The nets the game hangs the cloth on (game/drape_cloth.gd).
@@ -1427,7 +1463,7 @@ def rig(work):
     side = lambda N: ["R" if N[c].mean(0)[0] > 0 else "L" for c in range(N.shape[0])]
     json.dump({"cols": CLOAK_NET[0], "rows": CLOAK_NET[1], "rest": [godot(p) for p in flat], "arm": [round(float(a), 3) for a in arm],
         "side": side(nets["Drape"]), "radius": {"ArmR": .082, "ElbowR": .070, "ThighR": .135, "ShinR": .155, "ArmL": .082, "ElbowL": .070, "ThighL": .135, "ShinL": .155},
-        "scale": 1.0}, open(os.path.join(OUT, "cloaked_cape_net.json"), "w"))
+        "scale": 1.0}, open(os.path.join(OUT, WHO + "_cape_net.json"), "w"))
     flat = nets["Mantle"].reshape(-1, 3)
     W = shoulder_weights(flat)
     rides = []
@@ -1436,10 +1472,12 @@ def rig(work):
         total = sum(w for _, w in share)
         rides.append([[n, round(w / total, 3)] for n, w in share])
     json.dump({"cols": MANTLE_NET[0], "rows": MANTLE_NET[1], "rest": [godot(p) for p in flat], "arm": [0.0] * len(flat), "side": side(nets["Mantle"]),
-        "radius": {}, "scale": .5, "rides": rides}, open(os.path.join(OUT, "cloaked_mantle_net.json"), "w"))
+        "radius": {}, "scale": .5, "rides": rides}, open(os.path.join(OUT, WHO + "_mantle_net.json"), "w"))
 
 
 if __name__ == "__main__":
-    stage, work = sys.argv[1], sys.argv[2]
+    stage, work, more = sys.argv[1], sys.argv[2], sys.argv[3:]
     os.makedirs(work, exist_ok=True)
-    globals()[stage](work, *sys.argv[3:])
+    if "gamemaster" in more:
+        WHO = more.pop(more.index("gamemaster"))
+    globals()[stage](work, *more)
