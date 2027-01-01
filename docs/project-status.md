@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels."
 
-**On the branch `claude/magical-newton-apk9a4`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. Version and protocol stay as they are, so clients and servers of 0.107.0 from before and after go together.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. Version and protocol stay as they are, so clients and servers of 0.107.0 from before and after go together.
 
 - **The engine's own smoothing of frame times is off.** On most displays it made one picture every few seconds move on by two.
 - **The server comes back to ticks it has missed,** and what waits for it from the time of loading is gone as soon as somebody stands still.
