@@ -33,6 +33,7 @@ func fresh() -> Book:
 func run():
 	painting()
 	owning()
+	far()
 	saving()
 	faults()
 	shared()
@@ -50,8 +51,15 @@ func painting():
 			[Vector2(1660,4560),"north_farms","North Farms"],[Vector2(1748,4970),"north_farms","the hive's mouth"],
 			[Vector2(1560,3480),"south_farms","South Farms"],[Vector2(1800,2950),"south_farms","its far end"],
 			[Vector2(960,5600),"moonpool","North Beach"],[Vector2(1440,6048),"moonpool","the Moonpool"],
+			[Vector2(3767,3882),"east_road","the halfway fire"],[Vector2(4645,3858),"east_road","Chum’s Toll"],[Vector2(5508,4190),"east_road","Fort Rostock"],
+			[Vector2(3860,6720),"cedarhearth","Cedarhearth"],[Vector2(4640,6166),"cedarhearth","the logging camp"],[Vector2(5236,5722),"cedarhearth","Talon Bend"],
+			[Vector2(4380,1760),"tamarak","Tamarak"],[Vector2(4608,1712),"tamarak","the shallows"],[Vector2(3600,2560),"tamarak","the Low Meads"],
+			[Vector2(2258,1677),"south_wood","the charcoal fire"],[Vector2(2050,1500),"south_wood","the Southern Forest"],
+			[Vector2(2300,6500),"north_wood","the North Moor"],[Vector2(4690,7543),"north_wood","the Notch"],[Vector2(5365,8799),"north_wood","the Jam"],
+			[Vector2(6104,9624),"longreach","Sinners Refuge"],[Vector2(5562,10334),"longreach","the Last Bench"],[Vector2(6862,9884),"longreach","the east bank"],
+			# What nobody has drawn, on purpose.
 			[Vector2(912,2038),"","Smuggler’s Rest"],[Vector2(835,2038),"","Ebbrock"],
-			[Vector2(5280,3840),"","Fort Rostock"],[Vector2(3860,6720),"","Cedarhearth"],[Vector2(4380,1760),"","Tamarak"]]:
+			[Vector2(5560,3120),"","the Blackspruce"],[Vector2(6800,3440),"","the deep woods"]]:
 		var part := Atlas.part_at(Atlas.lay(spot[0]))
 		check(part==spot[1],"%s is on “%s”, not “%s”" % [spot[2],spot[1],part])
 		seen[part] = true
@@ -106,6 +114,21 @@ func owning():
 	said = Services.answer(b,"host","map",true)
 	check(b.has_chart("north_farms") and b.glints==0 and said.offers.is_empty(),"and gets it once")
 
+# 0.107: the rest of the Reach, each part from somebody who lives at the edge of it.
+func far():
+	for deal in [["halfway","east_road",8],["bridgewarden","cedarhearth",10],["eelcatcher","tamarak",10],
+			["collier","south_wood",12],["watchman","north_wood",14],["marl","longreach",14]]:
+		var b := fresh()
+		b.glints = deal[2]-1
+		var said: Dictionary = Services.answer(b,deal[0],deal[1],true)
+		check("short" in said.message and not b.has_chart(deal[1]) and b.glints==deal[2]-1,"%s is not sold for less" % deal[1])
+		b.glints = deal[2]
+		Services.answer(b,"reed",deal[1],true)
+		check(not b.has_chart(deal[1]),"%s is not Ula's to sell" % deal[1])
+		said = Services.answer(b,deal[0],deal[1],true)
+		check(b.has_chart(deal[1]) and b.glints==0 and said.message==Book.CHARTS[deal[1]].handed,"%s is sold by %s" % [deal[1],deal[0]])
+		check(Content.data("maps").labels.any(func(label): return label.chart==deal[1]),"%s has names on it" % deal[1])
+
 func saving():
 	var b := fresh()
 	check(not b.record().has("charts"),"nothing new in a save without maps")
@@ -135,6 +158,7 @@ func faults():
 			[func(d): d.charts.south_farms.color = d.charts.moonpool.color,"same colour"],
 			[func(d): d.charts.south_farms.color = "#ffffff","white and black"],
 			[func(d): d.charts.south_farms.erase("price"),'"price" is missing'],
+			[func(d): d.charts.tamarak.erase("ask"),'"ask" is missing'],
 			[func(d): d.charts.pebblewick.erase("start"),'"start": true'],
 			[func(d): d.labels[0].place = "peblewick",'Did you mean "pebblewick"'],
 			[func(d): d.labels[0].chart = "south",'no chart called'],
@@ -160,6 +184,15 @@ func shared():
 	world.action(g,4,"answer","reed","north_farms")
 	check(g.book.charts.is_empty(),"nor one she does not sell")
 	world.action(g,5,"answer","reed","south_farms")
+	# A long way off it is the same: only of whoever is there.
+	world.action(g,6,"answer","halfway","east_road")
+	check(g.book.charts==["south_farms"] and g.book.glints==16,"nor of Mab from the shore")
+	g.fight.motion.point = g.fight.motion.map.residents.halfway.at+Vector2(1.2,0)
+	world.action(g,7,"meet","halfway","")
+	world.action(g,8,"answer","halfway","east_road")
+	check(g.book.charts==["south_farms","east_road"] and g.book.glints==8,"but from Mab at the fire (%s, %d)" % [g.book.charts,g.book.glints])
+	g.book.charts = ["south_farms"]
+	g.book.glints = 16
 	check(g.book.charts==["south_farms"] and g.book.glints==16 and g.book.view().charts==["south_farms"],"bought on the server (%s)" % [g.book.charts])
 
 func key(scene,code: int):
@@ -185,8 +218,23 @@ func page():
 	await process_frame
 	check(Rect2(Vector2.ZERO,atlas.VIEW.size).grow(-60).has_point(atlas.on_view(Atlas.lay(scene.motion.point))),"and in sight as you go")
 	check(atlas.fog_note()=="map_fog","who draws the rest")
-	scene.motion.point = Vector2(4400,1764)
-	check(atlas.fog_note()=="map_beyond","but nobody has drawn Tamarak")
+	# Who the line under the map sends them to: [where, maps owned, who is named].
+	var ula := ["south_farms","moonpool"]
+	for ask in [[Vector2(1440,3936),[],"Ula"],[Vector2(1440,3936),ula,""],[Vector2(1660,4560),[],"Orris"],[Vector2(1660,4560),["north_farms"],"Aldous"],
+			[Vector2(4645,3858),[],"Mab"],[Vector2(4645,3858),["east_road"],""],[Vector2(4400,1764),[],"Dov"],[Vector2(2050,1500),[],"Wynn"],
+			[Vector2(3860,6720),[],"Aldous"],[Vector2(3860,6720),["cedarhearth"],"Tam"],[Vector2(3860,6720),["cedarhearth","north_wood"],""],
+			[Vector2(5365,8799),[],"Tam"],[Vector2(5365,8799),["north_wood"],""],[Vector2(6104,9624),[],"Marl"]]:
+		scene.motion.point = ask[0]
+		scene.book.charts = ask[1].duplicate()
+		var line: String = atlas.fog_line()
+		check(line.begins_with("The rest is fog.") and (ask[2] in line if ask[2] else line=="The rest is fog."),"at %s with %s it names “%s” (%s)" % [ask[0],ask[1],ask[2],line])
+		check(panel.measure(line,12)<=atlas.WIDE-60,"and it fits (%s)" % line)
+	scene.book.charts = []
+	scene.motion.point = Vector2(5560,3120)
+	check(atlas.fog_note()=="map_beyond" and atlas.fog_line()=="Nobody has drawn this far out yet.","but nobody has drawn the Blackspruce")
+	scene.book.charts = Book.CHARTS.keys()
+	check(atlas.fog_line()=="Nobody has drawn the rest yet.","and with every map there is no one left to ask")
+	scene.book.charts = []
 	scene.motion.point = Vector2(1660,4560)
 	# A wheel over the map is for the map.
 	var wheel := InputEventMouseButton.new()

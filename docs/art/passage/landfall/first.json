@@ -1,0 +1,28 @@
+{
+ "made": "2027-01-01",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "layout.png",
+   "sha256": "3278dd4fc5cb9b9cfed8dd1f8e026ff387646b94ffc1272a95e7b5664f44e8d1"
+  },
+  {
+   "file": "headland.jpg",
+   "sha256": "c3412dd3f44de7da4de1258de969214a2931e24d5543d7ebe09cd40e44ec9c93"
+  },
+  {
+   "file": "style.jpg",
+   "sha256": "a1860c55154b700f2c36ef526f3298c425e268f9fcabb77771710c36f6a1be15"
+  }
+ ],
+ "prompt": "Paint the finished, large opening picture of a cosy, mysterious fantasy adventure game. A small sailing ship brings a sleeping traveller to a strange island for the first time, at night. Everybody aboard is asleep but the captain at the wheel.\n\nTHE FIRST PICTURE IS THE EXACT LAYOUT. It is a rough study with blurred margins and a few crude patches. Keep everything in it exactly where it is and exactly that size: the ship, her masts and sails, the moon, the lighthouse, the beam, the village, the pier, the hills, the horizon. Do not enlarge the ship or the land and do not move them down. Paint it again from edge to edge as one seamless finished painting: carry sky, sea and coast naturally on into the blurred margins at the left and right, and fill the whole blurred strip along the bottom with open dark water.\n\nTHE BOTTOM of the picture, below the ship's keel and from side to side, is calm deep teal water, darkening gently toward the bottom edge, with long slow swells and only the faintest glints. Words will be laid there later.\n\nKEEP THE SHIP'S FACTS. Two masts, each with exactly two big square sails, one above the other, plus one jib at the bow, and no other sails. The large orange marigold on the upper sail of the mast nearer the stern. A thin brick-red pennant at the top of that mast and a plain dark teal flag on the short staff at the stern, whole and untorn: both stream to the RIGHT, toward the bow, with the same wind that fills the sails. Flat teal stern with the name MARIGOLD in crisp gilt capitals over one row of five lit square windows, a row of round lit brass portholes along the teal band, ochre-gold trim, barn-red inside the bulwarks. One small figure only, at the ship's wheel, seen from behind: an old woman with a white knot of hair under a navy felt hat and a long blue coat. Nobody else anywhere.\n\nCHANGE THESE THINGS.\n- The lighthouse stands alone. Remove the little house beside it. It is as in the SECOND picture: round, whitewashed, flaking down to the stone, one ochre band, on a bare grassy bluff.\n- Every cottage in the village has small warm golden lit windows and a thatched or shingled roof. The turquoise spring among them is small and soft, a glow and not a fire.\n- The sky is clear and deep above the thin clouds and full of fine stars of many sizes, with a faint pale river of stars slanting across it.\n- Moonlight comes through the sailcloth so the sails glow ivory at their edges, and warm lantern light climbs their lower parts from the deck. Every rope, seam and plank catches a little light.\n- The moon is a plain old rock, softly cratered all over, ivory and pale gold, with a wide gentle halo that lights the edges of the thin clouds.\n- Luminous sea mist lies between the near water, the bluff, the forest and the far hills, so the land goes back in clear layers and looks much bigger than it first did.\n\nSTYLE. The THIRD picture is the painting style to match: rich, dense, painterly fantasy illustration with tactile wood, rope, moss and wet stone, warm honey lamplight against deep teal, aged brass and verdigris. Do not copy its people or its scene. Bold light and shadow, confident visible brushwork, subtle colour shifts inside the darks, never flat black and never purple. Museum-quality storybook key art by a master painter. Never like a 3D render, a photograph or clip art.\n\nNo text anywhere except MARIGOLD on her stern. No title, no letters, no user interface, no border, no frame, no blurred edge, no signature, no watermark.",
+ "sha256": "b239e769a6c064b3ac674b726e67e1c3442ed53ddb47bdce61ec1177e96f9708",
+ "tokens": {
+  "input": 4161,
+  "output": 1680,
+  "thought": 4506
+ }
+}

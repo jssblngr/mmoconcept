@@ -40,7 +40,18 @@ The game's own movement code ran each of these, slopes included, with no creatur
 
 **The woods beyond Fort Rostock are left in the fog on purpose.** The map leaves them out by itself, by the outline they are built from.
 
-**Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about ten minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one.
+**Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about ten minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one, and the lines on the one below.
+
+## How long it takes
+
+[![The Reach with a line for every minute's run from Pebblewick](art/travel-times.jpg)](art/travel-times.jpg)
+
+The same painting, with the minutes laid over it, as built in 0.106. Each red line is five more minutes from Pebblewick, each thin one a single minute. The table in the corner goes from town to town.
+
+- **On foot, by the shortest line,** with no canoe, no creatures in the way and nothing that Pathfinding opens. By road it is a little longer.
+- **East of Aroo's River the lines go by Chum's Toll.** That costs 12 glints, or nothing for anyone the soldiers think strong enough. Coming back is free.
+- **The game ran every route in the table.** From Pebblewick it is the way out. Between the others it is the middle of there and back, which are never more than 12 seconds apart.
+- **The lines are the distance at the usual pace,** 2.6 minutes for a kilometre. Against 31 runs to places picked at random they were out by 2 seconds as a rule, and by 11 at most.
 
 ## The land so far
 

@@ -1,9 +1,10 @@
 # The painted maps
 
-Three maps, painted on 25 December 2026 and lettered by script:
+Three maps, painted on 25 December 2026 and lettered by script, and a fourth laid over the first:
 
 - [The Penobay Reach](../thrice-owed-reach.jpg): the whole region to scale, with what is still to be built.
 - [How far a traveller can go](../../../travel-map-painted.jpg): only what is in the game, the rest under fog.
+- [How long it takes](../../../travel-times.jpg): the Reach with a line for every minute from Pebblewick. Added on 1 January 2027.
 - [The land so far](../thrice-owed-world.jpg): the Reach in a far bigger land, all of it fogged but what is built.
 
 **Google Nano Banana painted them** (`gemini-nano-banana-3`, through the Gemini API), from the game's own chart and the project's own paintings. [pictures.json](pictures.json) holds every prompt and reference. The credit has to stay: Google's terms don't let anyone pass its pictures off as made by a person.

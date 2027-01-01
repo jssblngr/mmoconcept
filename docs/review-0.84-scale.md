@@ -247,6 +247,8 @@ Answered on 25 December: regions yes, short pauses yes, the United States. The g
 | **Save copies only of what changed,** and places every few seconds | Up to 5 of those 42 ms | A few seconds of walking after a crash |
 | **Invasions made of fronts.** Waves at several places, and hordes on the horizon that are only scenery until they arrive | The whole load, because nobody is near all of it | Nothing. It may well be the better battle |
 
+**Since 1 January, the creator's idea:** draw only the nearest so many. It saves the most of all, but [hounds vanish from the middle of the screen](decisions.md#1-january--only-the-nearest-drawn). A simple figure in their place would keep the saving. **Battle Kettlewick.command** with `n` [measures how much there is to save](playtesting.md#how-many-figures-a-computer-can-draw).
+
 **I'd begin with the last one when an invasion is designed,** because a fight laid out well costs nothing to speed up. For the Mac I'd begin with the 10 ms nobody can account for: Apple's own tools can say whether it is the graphics chip, and the first three ideas depend on the answer.
 
 **How to know.** `sh tools/battle.sh` for the server, with a fingerprint that shows whether a fight still plays out the same. **Battle Kettlewick.command** with `m` for a player's computer. `tests/poses.gd` for how people move. One idea at a time, each measured before and after.

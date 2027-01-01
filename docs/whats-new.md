@@ -14,6 +14,24 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The chat and the log are together at the lower left.** New lines show by themselves and fade. **Chat** and **Activity** open what has gone before, and the wheel turns it back.
 - **Host and players update together.** Travelers keep everything.
 
+## After 0.107 · The Marigold by night · 1 January 2027
+
+![The Marigold under way by moonlight, with the lighthouse and Pebblewick ahead](art/passage/asleep.jpg)
+
+- **There is a new picture while you sleep aboard the Marigold.** You sleep, and she doesn’t.
+- **Nobody asks the captain when they will land once they have landed.** Ask her where she goes next instead.
+- **Nobody has to update together.** Travelers keep everything.
+
+## 0.107 · The rest of the map · 1 January 2027
+
+![Mab's map for sale, and the marsh with the fog off it](art/map/marsh.jpg)
+
+- **There are six more maps to buy,** and the fog under **M** can lift from nearly everywhere you can walk.
+- **Each is sold by somebody who lives at the edge of that country.** They cost 8 to 14 glints.
+- **The line under the map says who has the one you need,** if they live nearby. It used to send everybody to Ula.
+- **Some country has still not been drawn.**
+- **Host and players update together.** Travelers keep everything, and the maps they have.
+
 ## 0.106 · Anywhere at once · 1 January 2027
 
 - **For a playtest, your host can let everybody go anywhere at once.** Press **Shift+F12** and choose **Go to a place…**. On a Mac laptop it may be fn+Shift+F12. If nothing opens, your host has it turned off, as it is to begin with.

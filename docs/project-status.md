@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"
 
-**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.106. No save changes.
+**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107. No save changes.
 
 - **[Key items](art/interface/key-items.jpg) (K)** is the third tab beside the satchel. In your pocket, still to find, and your tools. Whose a thing is stays open until its owner has said that they miss it.
 - **Who wants a thing is remembered as long as you have it.** Until now that was forgotten at midnight, while the thing stayed.
@@ -15,6 +15,44 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The log is with the chat** at the lower left, in solo play as well. Folded, both kinds show as they come. The tabs **Chat** and **Activity** each open the last 80 lines. Until now the log kept three.
 - **A friend’s fall** is told once on the screen, not twice.
 - [Choices, and what is still open](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log) · [Tests](playtesting.md#0109--who-wants-what)
+
+## After 0.107 · How many can be drawn · 1 January
+
+**Creator direction.** To draw only the nearest so many once a fight grows too large. Measured first: "Add the Mac test".
+
+**On `main` since 1 January,** at the creator's word.
+
+- **Battle Kettlewick.command has a third choice, `n`.** It draws everybody, the nearest 100, 60 and 40, then nobody, and says where the time of each picture goes. **Nothing in the game has changed,** nor its version.
+- **Needs the Mac,** about three minutes: [the route](playtesting.md#how-many-figures-a-computer-can-draw).
+- **What it decides:** whether simple figures for the rest of a crowd are worth building. [Why not simply leave them out](decisions.md#1-january--only-the-nearest-drawn)
+
+## After 0.107 · The Marigold by night · 1 January
+
+**Creator direction.** "Please rebuild the Marigold splash screen after you go to your bunk in the opening/tutorial area. Looks a little poor artistically. Use Nano Banana to make a really nice introductory image to the game." And: "if you talk to the captain after landing, you can still ask 'when do we land?' and she states 'when we get there'. Should change that :)"
+
+**On `main` since 1 January.** The creator saw a picture of it and put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check are as in 0.107, so nobody has to update together.
+
+![As it is in the game](art/passage/asleep.jpg)
+
+- **A painting in place of a picture of the game.** She is under way by moonlight with only the captain awake, and the lighthouse and Pebblewick are ahead. [How it was made, and what is in it](art/passage/landfall/README.md).
+- **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view draws very slowly nearer to the land. The sleep takes a second and a half longer, so that there is time to look.
+- **It is in memory only while somebody is aboard.** The old one was there for everybody, always.
+- **The captain's questions** are in three lists: always, at sea, in port. In port she can be asked where she goes now. Nobody else aboard had the same trouble.
+- [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)
+
+**Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0107--the-marigold-by-night).
+
+## 0.107 · The rest of the map · 1 January
+
+**Creator direction.** Maps that lift the fog, for the rest of the world: "we should spec out where to buy these", then "Build all six".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together,** and the published downloads are still 0.106.0. Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
+
+- **Six more maps to buy,** from [Mab, Aldous, Dov, Wynn, Tam and Marl](maps-for-sale.md), for 8 to 14 glints. With those of Ula and Orris, the fog can lift from nearly all that can be walked.
+- **The line under the map says who has the one you need.** It used to send everybody to Ula.
+- **Ula and Oswin** each have one thing more to be asked.
+- **Left in fog on purpose:** the deep woods, Smuggler's Rest and Ebbrock.
+- [Choices, and what is still open](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map) · [Tests](playtesting.md#0107--the-rest-of-the-map)
 
 ## 0.106 · Anywhere at once · 1 January
 
@@ -25,6 +63,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **`teleport=true` in server.cfg** gives everybody who signs in the list of places, under Shift+F12. It is off unless the host turns it on. A development server always has it, so `Kettlewick.command` shows it.
 - **Nothing else of the panel** is there in shared play.
 - **The first packaged downloads since 0.36.3.** Each is about 800 MB, where 0.36.3 was 55 to 87. Nearly all of it is the painted people and their clothes. [Notes](releases/0.106.0.md).
+- **A map for the creator, after the release:** [landmarks and hunting rings round Pebblewick](hunting.md#where-around-pebblewick). It gives away where to hunt, so it stays out of the player guide.
 - **Each download has CREDITS.txt now,** because the icons ask for their makers to be named.
 - [Choices, and what is still open](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once) · [Tests](playtesting.md#0106--anywhere-at-once)
 

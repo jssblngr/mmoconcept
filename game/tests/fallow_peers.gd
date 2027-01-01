@@ -73,6 +73,8 @@ func run():
 	if again:
 		await until(func(): return said(Fallow.line("woke")) and said(Fallow.line("settled")),"Thorn slept like a stone, and something settled",300)
 		check(Fallow.holds(coast.motion),"and is where they lay down")
+		# Who has come and gone is told twice a second. Whoever left sooner was never seen.
+		await until(func(): return seen("Mara done"),"and Mara has seen them",3600)
 	elif net.who=="Thorn":
 		await until(func(): return seen("down") and Fallow.holds(coast.motion),"Thorn is in the Fallow",3600)
 		await until(func(): return coast.fight.events.has(Fallow.line("in")) and coast.fight.events.has(Fallow.line("ember")),"it is dark there",300)

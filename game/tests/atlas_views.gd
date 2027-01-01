@@ -12,6 +12,11 @@ const SHOTS := {
 	"south": [Vector2(1560,3300),["north_farms","south_farms"],1.6],
 	"beach": [Vector2(960,5600),["north_farms","moonpool"],1.05],
 	"all": [Vector2(1890,3916),["north_farms","south_farms","moonpool"],0.0],
+	# 0.107: all ten, and the far country.
+	"reach": [Vector2(3767,3882),["north_farms","south_farms","moonpool","east_road","cedarhearth","tamarak","south_wood","north_wood","longreach"],0.0],
+	"east": [Vector2(4645,3858),["east_road"],1.9],
+	"marsh": [Vector2(4400,1764),["south_farms","tamarak","south_wood"],1.6],
+	"north": [Vector2(5365,8799),["cedarhearth","north_wood","longreach"],1.9],
 	"fogged": [Vector2(1200,5000),[],1.05],
 	"lifting": [Vector2(1440,3932),["north_farms"],1.05],
 	"below": [Vector2(12486,3860),["north_farms"],1.05],
@@ -96,6 +101,16 @@ func run():
 		for who in ["reed","quay","host"]:
 			scene.book.paid = true
 			scene.book.charts = [] if who=="host" else ["moonpool"]
+			scene.talk.begin(who,scene.book,{})
+			await shot("shop-"+who)
+	if wanted.is_empty() or "far-shop" in wanted:
+		scene.windows.close()
+		scene.book.glints = 12
+		scene.book.charts = []
+		for who in ["halfway","bridgewarden","eelcatcher","collier","watchman","marl"]:
+			scene.motion.point = scene.motion.map.residents[who].at+Vector2(1.4,0)
+			scene.stream.update(scene.motion.point)
+			scene.present(Vector2.ZERO,0.0)
 			scene.talk.begin(who,scene.book,{})
 			await shot("shop-"+who)
 	quit()
