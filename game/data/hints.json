@@ -9,7 +9,7 @@
 		"ledger_empty_where": "south-east of {font}, by the drill yard.",
 		"sella_first_hunt": "Try the malt yard northeast of {font}. The old sheds beyond have teeth. If you like it, Varn makes Fighters at the yard gate. For healing, ask me about the Healer.",
 		"satchel_full": "No room left. Sell to Nib, use your sea chest in the Copper Kettle, or ask Tarn at the pier about a larger pack.",
-		"map_fog": "The rest is fog. Ula, down the shore from {netting}, draws maps of these parts.",
+		"map_fog": "The rest is fog.",
 		"map_beyond": "Nobody has drawn this far out yet.",
 		"map_all": "Nobody has drawn the rest yet.",
 		"no_bow": "You have no bow. Linnet, in {threadmarket}, lends one to anybody.",

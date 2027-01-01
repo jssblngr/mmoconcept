@@ -707,6 +707,7 @@ Lost players need help that works. The creator chose "a world map with a fog of 
 - **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
 - **Signs give minutes, not metres,** at a steady run by road.
 - **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+- **More maps, and who sells them:** [built in 0.107](#1-january--the-rest-of-the-map).
 
 ## 0.54 · Clear water
 
@@ -1991,3 +1992,32 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **The risk.** If everybody sleeps there, nobody is left to bring along. It pays less, it is a walk of a minute or two from Pebblewick, and friends can see it. Whether that is enough shows only in play. The first things to change would be `a_day` and `part` in [fallow.json](../game/data/fallow.json).
 
 **Not decided.** Whether there should ever be another such place, further out.
+
+## 1 January · Anywhere at once
+
+*Version 0.106.0.*
+
+**Creator direction.** "can we make it so any login can have the dev console to teleport also?", for a first evening with friends.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The host turns it on,** with `teleport=true` in server.cfg, and it is off to begin with. So a world where people should find things for themselves stays as it is.
+- **Only teleporting.** The hour, the weather, lessons and the rest touch everybody, or what is saved.
+- **Places on the list only,** and not to another player. Those with a canoe are left out, because canoes are for solo play.
+- **Not once somebody has fallen,** so that rescue keeps its meaning. It is a way out of a fight before that.
+- **Three seconds between two of them,** because the server makes new land ready each time.
+- **A lucid comes along.**
+
+**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+
+## 1 January · The rest of the map
+
+*Version 0.107.0.*
+
+**Creator direction.** "we discussed maps that could be purchased that remove the fog of war from the player's in game map. we should spec out where to buy these", and of the [six proposed](maps-for-sale.md): "Build all six".
+
+**Chosen for the prototype, not yet by the creator.**
+- **The last friendly face before new country sells the map of it,** and not Ula all of them. So every settlement has one thing nobody else has.
+- **Prices of 8 to 14 glints,** rising with the distance.
+- **The line under the map names only somebody near.** It doesn't tell anybody in Pebblewick who lives at the far end of the world.
+- **Left in fog on purpose:** the deep woods past Fort Rostock, Smuggler's Rest and Ebbrock.
+- **Aldous sells a "Map of Cedarhearth",** which the proposal called the Timber Road. In the game that is the road from the camp to Fort Rostock.

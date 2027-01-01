@@ -77,7 +77,7 @@ Playing together
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | Shift+G | Show the clothes you wear, or your people’s painted outfit |
-| Shift+F12 | Solo play only: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
+| Shift+F12 | With friends: **Go to a place…**, a list of places to go to at once, if your host has turned that on. Otherwise nothing opens. Alone: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
 | P | Change places with the traveler closest to you. Run up behind someone, press it, and run on past them. |
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |
@@ -129,6 +129,7 @@ Finding your way
 
 - Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
 - You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.
+- Further out, each part has its own map, sold by somebody who lives at the edge of it. The line under the map says who, when you are near. They cost 8 to 14 glints. Some country has never been drawn.
 
 **Signposts** stand where roads part. Walk up to one and a card shows where each road goes, how many minutes it takes to run there, and which way to steer. A greyed arm is a road you can’t get through yet.
 

@@ -1,6 +1,6 @@
 # One panel for development, and later for a GM
 
-**The solo panel is built,** in 0.103. **The GM's part is a proposal,** and nothing of it is built or decided.
+**The solo panel is built,** in 0.103. **Everybody can have its list of places in shared play** since 0.106, if the host turns on `teleport` ([decision](decisions.md#1-january--anywhere-at-once)). **The GM's part is a proposal,** and nothing of it is built or decided.
 
 ![The panel, beside the bar](art/interface/development.jpg)
 
@@ -19,7 +19,7 @@ For older routes and notes that still name the keys. Everything here is solo pla
 | Time and weather | T, Shift+T | **An hour on**, **An hour back** |
 | | Y, Shift+Y | **Next moon**, **Previous moon** |
 | | W | **Seasons and weather…** ([forecast.gd](../game/forecast.gd)) |
-| Places | F9 | **Go to a place…** ([landmarks.gd](../game/landmarks.gd)) |
+| Places | F9 | **Go to a place…** ([landmarks.gd](../game/landmarks.gd)). In shared play too, where the host allows it |
 | | Shift+F9 | **Next region** |
 | | N | **Sail in again**, *kept*. Aboard it is **Skip a step**, on a development server too |
 | Yourself | K | **Nothing hurts** |

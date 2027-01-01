@@ -2,7 +2,25 @@
 
 What changed for players in each version, newest first. The [project status](project-status.md) has the full account of each one, with test routes and what is still unproven.
 
-Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
+Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
+
+## 0.107 · The rest of the map · 1 January 2027
+
+![Mab's map for sale, and the marsh with the fog off it](art/map/marsh.jpg)
+
+- **There are six more maps to buy,** and the fog under **M** can lift from nearly everywhere you can walk.
+- **Each is sold by somebody who lives at the edge of that country.** They cost 8 to 14 glints.
+- **The line under the map says who has the one you need,** if they live nearby. It used to send everybody to Ula.
+- **Some country has still not been drawn.**
+- **Host and players update together.** Travelers keep everything, and the maps they have.
+
+## 0.106 · Anywhere at once · 1 January 2027
+
+- **For a playtest, your host can let everybody go anywhere at once.** Press **Shift+F12** and choose **Go to a place…**. On a Mac laptop it may be fn+Shift+F12. If nothing opens, your host has it turned off, as it is to begin with.
+- **The list gives things away.** Some of those places are meant to be found.
+- **Not while you are down,** and not twice within three seconds. A friend who walks with you in their sleep comes along.
+- **There are [downloads](https://github.com/jssblngr/mmoconcept/releases) again,** for players and for hosts, on Windows, Mac and Linux.
+- **Host and players update together.** Travelers keep everything.
 
 ## 0.105 · Lying fallow · 30 December 2026
 

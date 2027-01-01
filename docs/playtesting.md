@@ -3561,6 +3561,40 @@ On `claude/kind-keller-t3zvda`, 31 December. [What was decided](decisions.md#31-
 
 **Needs a Mac and a phone:** everything about Xcode, signing and installing; whether it starts, how much memory iOS lets it have, how fast and how warm; and how any of it feels. [A route for one evening](ios.md#what-only-a-phone-can-tell).
 
+## 0.107 · The rest of the map
+
+Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map)
+
+**Mac route, five minutes, solo.** You need about 20 glints.
+1. **Shift+F12, Go to a place…, "The halfway fire".** Press **M**. The line under the map should name Mab.
+2. **Buy the map from Mab** and press **M**. Does the fog lifting feel like something you paid for?
+3. **Go to Chum's Toll and Fort Rostock.** Is the arrowhead about where you think you are?
+4. **Go to Cedarhearth and press M.** It should name Aldous. Would you have gone back to the bridge for it?
+
+*To judge:* are 8 to 14 glints too much or too little? Is it a pleasure that each map has its own seller, or a nuisance?
+
+- **`tests/atlas.gd`:** each of the six is sold by the right person only, for the right price, once. 30 known places lie on the map that should show them, or on none. The line under the map names the right person in 14 cases, and fits. Mab sells over the server's own rules, and not from across the country.
+- **Looked at in renders, Linux:** all six shop windows, all ten maps together, the marsh and the far north. `tests/atlas_views.gd` makes them again (`reach`, `east`, `marsh`, `north`, `far-shop`).
+- **Expectations changed on purpose:** that test said Fort Rostock, Cedarhearth and Tamarak had no map, and that the line for Tamarak was "nobody has drawn this far".
+- **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), atlas, content, chunking, select, accounts, sharing, halfway, landmarks, refuge, folk, satchel, delivery, wire, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/upper.sh`. Before the change, GitHub had passed every test on the same game code as 0.106.0.
+- **Not tried on a Mac,** and nobody has played it.
+
+## 0.106 · Anywhere at once
+
+Version 0.106.0, protocol 97, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once)
+
+**Mac route, three minutes, `Kettlewick.command`.**
+1. **In Mara's window press Shift+F12** (perhaps fn+Shift+F12) and choose **Go to a place…**, then Cedarhearth. How long is it before the town looks finished?
+2. **Send Thorn to the same place.** They stand side by side.
+3. **Start a fight and leave it that way.**
+
+**With friends, from the downloads.** Set `teleport=true` in server.cfg first ([host guide](host-guide.md#12-settings-servercfg)).
+- *To judge:* does the download open on Windows and on a Mac with only the steps in How to play.txt? Is 800 MB too much to ask? Does anybody get lost by going everywhere at once?
+
+- **`tests/teleport.gd`,** a few seconds: nobody is moved where it is off, nor to a place that isn't on the list; every place on it is open ground; not twice within three seconds; two at one place stand side by side; not for the fallen; and server.cfg with and without the setting.
+- **`tools/online.sh`** has it over a real encrypted connection, refused before the restart and allowed after it.
+- **The real client in a window,** on Linux, from the pier in Pebblewick to Cedarhearth: there 46 ms after the click, with the town drawn in the first picture.
+
 ## 0.105 · Lying fallow
 
 Version 0.105.0, protocol 96, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#30-december--lying-fallow) · [How it works](technical-architecture.md#0105--lying-fallow)

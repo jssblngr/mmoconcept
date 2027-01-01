@@ -151,6 +151,23 @@ CHARTS = {
                 (300, 478), (250, 490), (178, 498), (120, 492)],                                # Moonpool
 }
 
+# 0.107: only laid on what is black, so they may run under the four above and off the land.
+# The deep woods past Fort Rostock and the shore of Smuggler's Rest stay black on purpose.
+FAR = {
+    "#c9c04a": [(362, 624), (400, 600), (450, 612), (520, 620), (540, 660), (535, 715), (500, 745), (450, 760),
+                (400, 770), (362, 790), (352, 748), (390, 716), (388, 672)],    # the East Road
+    "#8a5fb0": [(338, 370), (420, 350), (500, 385), (545, 390), (600, 362), (650, 365), (655, 440), (625, 520),
+                (600, 560), (540, 620), (520, 620), (450, 612), (400, 600), (362, 624), (372, 590), (378, 536),
+                (352, 504), (300, 478), (336, 440)],    # Cedarhearth
+    "#3f9a8c": [(338, 370), (420, 350), (500, 385), (545, 390), (600, 362), (604, 290), (592, 240), (585, 145),
+                (540, 145), (400, 170), (330, 200), (318, 250), (275, 300), (228, 318), (300, 322)],    # the north wood, from the tower
+    "#d07aa0": [(600, 362), (650, 365), (700, 330), (745, 260), (740, 145), (585, 145), (592, 240), (604, 290)],    # Longreach
+    "#4f74d0": [(362, 790), (400, 770), (450, 760), (500, 745), (504, 790), (540, 850), (590, 900), (600, 950),
+                (540, 965), (470, 955), (400, 945), (352, 925), (330, 900), (352, 850)],    # the marsh
+    "#7d7a3a": [(330, 900), (352, 925), (400, 945), (470, 955), (540, 965), (545, 1010), (500, 1050), (380, 1060),
+                (230, 1060), (165, 1030), (165, 960), (215, 930), (226, 900), (262, 912)],    # the Southern Forest
+}
+
 
 def spline():
     here = np.array([p[0] for p in PINS], float) / 1000
@@ -187,6 +204,11 @@ def main():
         draw.polygon(LAND, fill="#000000")
         for color, corners in CHARTS.items():
             draw.polygon(corners, fill=color)
+        for color, corners in FAR.items():
+            part = Image.new("L", SIZE, 0)
+            ImageDraw.Draw(part).polygon(corners, fill=255)
+            bare = (np.asarray(regions) == 0).all(-1)
+            regions.paste(color, mask=Image.fromarray(np.uint8(bare & (np.asarray(part) > 0)) * 255))
         regions.save(OUT / "regions.png", optimize=True)
     mist().save(OUT / "mist.png", optimize=True)
     with open(OUT / "warp.json", "w") as f:

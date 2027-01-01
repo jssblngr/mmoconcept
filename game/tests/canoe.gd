@@ -11,6 +11,10 @@ var failures := 0
 var checks := 0
 var scene
 
+class Net extends Node:
+	var online := true
+	func send(_verb: String,_id:="",_key:=""): pass
+
 class Coast extends "res://coast.gd":
 	var way := Vector2.ZERO
 	func screen_heading(_offset: Vector2,_height: float) -> Vector2:
@@ -257,7 +261,7 @@ func outing():
 	var book = scene.book
 	var motion = scene.motion
 	check(scene.canoe==null and not ResourceLoader.has_cached("res://canoe/trip.gd"),"nothing of it is loaded before it is asked for")
-	check(list_stop().size()==3 and "Talon Bend" in list_stop()[0],"the list of places has it")
+	check(list_stop().size()==4 and "Talon Bend" in list_stop()[0],"the list of places has it")
 	scene.arrive(Vector2(5236,5722))
 	await steps(1)
 	var before := as_it_was()
@@ -465,9 +469,10 @@ func outing():
 	await down_there()
 	await to_the_mist()
 	# Shared play has none of it.
-	scene.net = Node.new()
-	scene.go_see("A canoe",Vector2(5662,5937),"canoe")
-	check(scene.canoe==null,"none of it in shared play")
+	scene.net = Net.new()
+	var on_foot: Vector2 = scene.motion.point
+	scene.go_see("A canoe",Vector2(5662,5937),"canoe","2:1")
+	check(scene.canoe==null and scene.motion.point==on_foot,"none of it in shared play")
 	scene.net.free()
 	scene.net = null
 	scene.free()

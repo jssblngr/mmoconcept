@@ -3,8 +3,9 @@
 # another list can stand there for somebody else (docs/dev-panel.md).
 #
 # Playing alone it is all of it. On a private development server it is the little
-# that server allows (world.gd, "body"), and on any other server nothing, so the
-# panel does not open there. Nothing here is a power over a server: what is asked
+# that server allows (world.gd, "body"). On a server whose host turned on teleport it
+# is the list of places (world.gd, "goto"), and on any other nothing, so the panel does
+# not open there. Nothing here is a power over a server: what is asked
 # of one it checks for itself, as it always has.
 #
 # A list is columns of groups, a group is [title, rows], a row is one item or two:
@@ -39,7 +40,7 @@ static func item(id: String,label: String,does: String,run: Callable,more:={}) -
 static func of(coast) -> Array:
 	if not coast.net:
 		return alone(coast)
-	return shared(coast) if coast.net.get("dev")==true else []
+	return shared(coast) if coast.net.get("dev")==true or coast.net.get("teleport")==true else []
 
 # ---------------------------------------------------------------- the lists
 
@@ -105,12 +106,19 @@ static func alone(coast) -> Array:
 	]]
 
 # A development server only listens on the computer it runs on, and says so when
-# somebody comes in (host.gd). Whoever claims it is one gains nothing by it.
+# somebody comes in (host.gd), as another says whether one may teleport there.
+# Whoever claims either gains nothing by it.
 static func shared(coast) -> Array:
-	var rows := [[item("body","Next body","The next of the peoples. The server keeps it with your traveler.",body.bind(coast),{"no":AT_SEA if coast.voyage else "","kept":true})]]
-	if coast.voyage:
+	var dev: bool = coast.net.get("dev")==true
+	var ashore: String = AT_SEA if coast.voyage else ""
+	var rows := []
+	if coast.net.get("teleport")==true:
+		rows.append([item("places","Go to a place…","The list of places. Opens in place of this. Some are meant to be found, so it gives things away.",coast.open_landmarks,{"no":ashore if ashore else DOWN if coast.fight.player.health<=0 else ""})])
+	if dev:
+		rows.append([item("body","Next body","The next of the peoples. The server keeps it with your traveler.",body.bind(coast),{"no":ashore,"kept":true})])
+	if coast.voyage and dev:
 		rows.append([item("skip","Skip a step","On to the next part of the passage, or ashore from the last.",coast.voyage.skip,{"no":"Not behind the curtain." if coast.voyage.busy else ""})])
-	return [[["Development server",rows]],[["The picture",[picture(coast)]]]]
+	return [[["Development server" if dev else "Playtest world",rows]],[["The picture",[picture(coast)]]]]
 
 static func picture(coast) -> Array:
 	return [item("readout","Frame rate","Frame rate and position at the upper left. Also F3.",func(): coast.set_readout(not coast.debug),{"on":coast.debug}),

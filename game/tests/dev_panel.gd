@@ -17,6 +17,7 @@ var dev
 class Net:
 	extends Node
 	var dev := false
+	var teleport := false
 	var online := true
 	var sent := []
 	var selected := ""
@@ -285,5 +286,30 @@ func servers():
 	net.dev = false
 	dev._process(.1)
 	check(not dev.visible,"it closes if the server is another")
+	# A server whose host lets everybody go anywhere (0.106).
+	net.sent.clear()
+	net.teleport = true
+	key(KEY_F12,true)
+	check(dev.visible and items().map(func(i): return i.id)==["places","readout","survey"],"where the host allows teleporting it opens, with the places and nothing else")
+	for id in ALL+["skip"]:
+		if id not in ["places","readout","survey"]:
+			check(not dev.use(id),"%s is not on it" % id)
+	check(net.sent.is_empty(),"and nothing was asked")
+	# A client of its own makes its list when it is first opened.
+	var own = scene.landmarks
+	scene.landmarks = null
+	check(dev.use("places") and scene.landmarks.visible and scene.landmarks.shared and not dev.visible,"the list opens")
+	check(scene.landmarks.groups.all(func(g): return g.stops.all(func(s): return s[2]=="")),"without the canoes")
+	var here: Vector2 = scene.motion.point
+	scene.landmarks.choices = {Rect2(0,0,10,10):scene.landmarks.groups[1].stops[2]}
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = Vector2(5,5)
+	scene.landmarks._gui_input(press)
+	check(net.sent==[["goto","1:3",""]] and scene.motion.point==here and not scene.landmarks.visible,"a click asks the server for that one by its place in the file (%s)" % [net.sent])
+	scene.landmarks.queue_free()
+	scene.landmarks = own
+	net.teleport = false
 	scene.net = null
 	net.free()

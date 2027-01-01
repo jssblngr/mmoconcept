@@ -65,6 +65,8 @@ status=0
 godot --headless -s tests/online.gd -- "port=$port" "data=$data" phase=first >"$XDG_DATA_HOME/client1.log" 2>&1 || status=1
 admin status >"$XDG_DATA_HOME/status.txt"
 stop
+# And then with everybody allowed to go anywhere at once (world.gd teleports).
+echo "teleport=true" >>"$data/server.cfg"
 start second
 # While it runs: made beside the world, and the admin tool waits for it.
 admin backup >"$XDG_DATA_HOME/backup.txt"

@@ -100,7 +100,7 @@ var helper
 var helper_state = preload("res://player.gd").new()
 var helper_hurt             # their fight, once they are to be hurt
 var talk := preload("res://conversation.gd").new()
-var landmarks                    # the list of places; solo play only (landmarks.gd)
+var landmarks                    # the list of places (landmarks.gd); online only once it is opened
 var sights       # archery_view.gd, a bow's line and everybody's arrows
 var furrows = preload("res://furrows.gd").new()     # solo: where a body was dragged
 var furrowed := []       # and what shows of it from here (furrows.gd about)
@@ -373,9 +373,7 @@ func _ready():
 	panel.request_blade.connect(draw_blade)
 	panel.dismissed.connect(panel.toggle)
 	if not net:
-		landmarks = preload("res://landmarks.gd").new()
-		add_child(landmarks)
-		landmarks.chosen.connect(go_see)
+		list_places()
 		forecast = preload("res://forecast.gd").new()
 		forecast.coast = self
 		add_child(forecast)
@@ -493,6 +491,7 @@ func sail(trip: Dictionary):
 		panel.toggle()
 	if landmarks:
 		landmarks.hide()
+	if forecast:
 		forecast.hide()
 	voyage = preload("res://voyage/voyage.gd").new()
 	add_child(voyage)
@@ -1054,15 +1053,24 @@ func make_way():
 	dev.hide()
 	if landmarks:
 		landmarks.hide()
+	if forecast:
 		forecast.hide()
 	if panel.visible:
 		panel.toggle()
 
 # The list of places (landmarks.gd), from the development panel.
 func open_landmarks():
+	if not landmarks:
+		list_places()
 	make_way()
 	stop()
 	landmarks.toggle()
+
+func list_places():
+	landmarks = preload("res://landmarks.gd").new()
+	landmarks.shared = net!=null
+	add_child(landmarks)
+	landmarks.chosen.connect(go_see)
 
 # Any weather at once (forecast.gd), likewise.
 func open_forecast():
@@ -1070,8 +1078,14 @@ func open_forecast():
 	stop()
 	forecast.toggle()
 
-func go_see(title: String,at: Vector2,what:=""):
-	if net or fight.player.health<=0:
+func go_see(title: String,at: Vector2,what:="",id:=""):
+	if fight.player.health<=0:
+		return
+	if net:
+		# The server moves them, if it allows that at all (world.gd go_at_once).
+		talk.hide()
+		stop()
+		net.send("goto",id)
 		return
 	arrive(at)
 	fight.log_event("Landmark · "+title)

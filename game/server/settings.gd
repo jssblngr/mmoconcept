@@ -20,6 +20,7 @@ const DEFAULTS := {
 	"auth_per_minute":8,
 	"password_iterations":600000,
 	"motd":"",
+	"teleport":false,
 }
 const NOTES := """; Thrice Owed dedicated server settings.
 ; Stop the server before editing. Lines starting with ; are comments.
@@ -44,6 +45,9 @@ const NOTES := """; Thrice Owed dedicated server settings.
 ; auth_per_minute       Sign-in attempts allowed per address each minute.
 ; password_iterations   PBKDF2-SHA256 rounds for new or changed passwords.
 ; motd                  Short welcome line shown at the gate.
+; teleport              true lets everybody go anywhere at once, from a list
+;                       of places under Shift+F12. For playtests: the list
+;                       also names what there is to find. Nothing else on it.
 """
 
 var values := DEFAULTS.duplicate()

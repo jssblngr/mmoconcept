@@ -1,10 +1,14 @@
 # 0.48: the list of landmarks in solo play, from the development panel. Every stop is on open ground and
-# close to where it says, the list opens, goes and closes, and shared play has
-# none of it.
+# close to where it says, the list opens, goes and closes, and in shared play it only
+# asks the server (tests/teleport.gd).
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/landmarks.gd
 extends SceneTree
 
 const Content = preload("res://content.gd")
+class Net extends Node:
+	var online := true
+	var sent := []
+	func send(verb: String,id:="",key:=""): sent.append([verb,id,key])
 var failures := 0
 
 func check(ok,label):
@@ -94,10 +98,10 @@ func run():
 	scene.go_see("elsewhere",Vector2(1438,3934))
 	check(scene.motion.point==here,"nobody travels while down")
 	scene.fight.player.health = scene.fight.player.vitality
-	# Shared play: a client has a net, and is given no list.
-	scene.net = Node.new()
-	scene.go_see("elsewhere",Vector2(1438,3934))
-	check(scene.motion.point==here,"nor in shared play")
+	# Shared play: a client has a net, and moves nobody by itself.
+	scene.net = Net.new()
+	scene.go_see("elsewhere",Vector2(1438,3934),"","3:0")
+	check(scene.motion.point==here and scene.net.sent==[["goto","3:0",""]],"in shared play the server is asked, and nobody moves before it says so")
 	scene.net.free()
 	scene.net = null
 	print("Landmark failures ",failures)

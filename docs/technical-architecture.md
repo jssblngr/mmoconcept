@@ -1127,8 +1127,8 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 - **[dev_panel.gd](../game/dev_panel.gd) is the window** and knows nothing of what stands on it. **[dev_list.gd](../game/dev_list.gd) is the list:** `of(coast)` gives columns of groups of rows. Each item has its `id`, its words, what `run`s, whether it is `on`, why it can't be done now (`no`), whether the save keeps it (`kept`) and what it `asks` first. The list is made anew for every picture, so the panel is never out of step with the game.
 - **To add something,** add an item there and its id to `ALL` in `tests/dev_panel.gd`. No key, and nothing in coast.gd.
-- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one, and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
-- **It gives no power over a server.** The one request is `body`, as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
+- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
+- **It gives no power over a server.** Of its requests `body` is as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
@@ -1140,6 +1140,19 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **The counter by the satchel** ([dock.gd](../game/dock.gd)) asks the weapon in hand what it uses up (`spare` in archery.gd: a picture and a number). Something that is thrown one day answers for itself there.
 - **`low_priority_thread_ratio.ios`** is what the Mac has, for [the same reason](#063--tiles-made-on-another-core): the renderer is the same Metal one.
 - **The export** needs a team to be named and leaves an Xcode project (`export_project_only`). The preset names an impossible one, `0000000000`, and [ios.sh](../tools/ios.sh) tells xcodebuild the real one.
+
+## 0.107 · The rest of the map
+
+- **Six more entries in [maps.json](../game/data/maps.json), and six more colours on `regions.png`.** Selling, paying, saving and the fog are as they were in [0.55](#055--the-map-and-the-signposts). [atlas.py](../tools/atlas.py) keeps the corners of each part (`FAR`), and lays the new ones only on what no map had.
+- **`fog_line` in [atlas.gd](../game/atlas.gd)** puts the words under the map together. `wanting` finds the map: that of the part you stand in, or else one whose seller stands in the same part. Each map says for itself who has it (`ask`).
+- **It is the client's own picture** of where residents stand and which maps are owned. The server is asked nothing new, and no message changed. The protocol went up only because both ends need the same maps.
+
+## 0.106 · Anywhere at once
+
+- **`teleport` in server.cfg** ([settings.gd](../game/server/settings.gd)) sets `teleports` on the world, as a development server does by itself. The welcome says so, and [dev_list.gd](../game/dev_list.gd) then puts the list of places on the panel. That only shows or hides a button.
+- **The request is `goto` with "group:stop",** a place by its position in [landmarks.json](../game/data/landmarks.json), never a point on the map. `action` in [world.gd](../game/world.gd) looks at the setting, the list and the time since the last one, and somebody who has fallen never gets that far.
+- **`go_at_once`** ends what they were at, wakes the land there (`wake_around`) before it looks for room, and moves whoever they dream of as well. The client hears of it in the next picture, as after a departure: [prediction.gd](../game/prediction.gd) jumps rather than glides when it is off by more than 2.5 metres.
+- **[host.gd](../game/server/host.gd) writes each into the log.**
 
 ## 0.105 · Lying fallow
 
