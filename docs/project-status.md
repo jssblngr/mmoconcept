@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.108.0
+# Thrice Owed · POC 0.110.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.108 · The game master's panel · 1 January
+## 0.110 · The game master's panel · 1 January
 
 **Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", knowing that it changes the rule about admin commands on the network. Then, the same day: "GMs can be invisible, so they can spy on players :)" and "able to teleport people, even groups of people".
 
-**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check still `e8e5334dd43e`, on top of 0.109.
 
 - **The host makes somebody a game master** in the server's own console: `gm ACCOUNT`, and `gm ACCOUNT off`. Nothing in the game can.
 - **[Shift+F12 is then their list](art/interface/gamemaster.jpg):** nothing hurts, places, the hour and the sky for everybody, and for one player: go to them, bring them, send them to a place, raise them, get them unstuck, send them away. Everybody within 15 metres can be sent to a place at once. And a line for everybody.
@@ -15,7 +15,21 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Every use is in the server's log,** and whoever it is done to is told by whom.
 - **Accounts, invitations, backups and stopping the server** stay in the console.
 - In `Kettlewick.command`, type 4 to make Mara one.
-- [Choices, and what is still open](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0108--the-game-masters-panel) · [Tests](playtesting.md#0108--the-game-masters-panel)
+- [Choices, and what is still open](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel) · [Tests](playtesting.md#0110--the-game-masters-panel)
+
+## 0.109 · Who wants what · 1 January
+
+**Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107 and the steadier running. No save changes.
+
+- **[Key items](art/interface/key-items.jpg) (K)** is the third tab beside the satchel. In your pocket, still to find, and your tools. Whose a thing is stays open until its owner has said that they miss it.
+- **Who wants a thing is remembered as long as you have it.** Until now that was forgotten at midnight, while the thing stayed.
+- **The rod was nowhere to be seen** because a loan is a mark on the traveler and no item. The same was true of the bow and the heavy hilt. All of them are on the page now.
+- **Four windows,** which stand side by side. Two fit on a 1280 wide screen and on the Air. The buttons at the lower right stand in the same groups.
+- **The log is with the chat** at the lower left, in solo play as well. Folded, both kinds show as they come. The tabs **Chat** and **Activity** each open the last 80 lines. Until now the log kept three.
+- **A friend’s fall** is told once on the screen, not twice.
+- [Choices, and what is still open](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log) · [Tests](playtesting.md#0109--who-wants-what)
 
 ## After 0.107 · Steadier running · 1 January
 
@@ -123,7 +137,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The list of places** was wider than a window of 1280 and lay over the bar. It fits now.
 - [Choices, and what is still open](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel) · [Tests](playtesting.md#0103--one-key-for-all-of-it)
 
-**The same panel for a game master** on the live server came with [0.108](#0108--the-game-masters-panel--1-january).
+**The same panel for a game master** on the live server came with [0.110](#0110--the-game-masters-panel--1-january).
 
 ## 0.102 · At your word · 29 December
 

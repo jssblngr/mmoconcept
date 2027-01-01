@@ -44,7 +44,7 @@ flowchart LR
 | Server | [host.gd](../game/server/host.gd) authentication and the loop, [doors](../game/server/doors.gd) the network on threads of its own, [picture](../game/picture.gd) what each is told, [scribe](../game/server/scribe.gd) saving on a thread, [sharing](../game/server/sharing.gd) | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
-| Game masters | [gm.gd](../game/server/gm.gd): the short list that whoever the host has chosen has in the game ([0.108](#0108--the-game-masters-panel)) | Over the network, checked and logged each time |
+| Game masters | [gm.gd](../game/server/gm.gd): the short list that whoever the host has chosen has in the game ([0.110](#0110--the-game-masters-panel)) | Over the network, checked and logged each time |
 
 The server still builds the scene headlessly to reuse deterministic collision placement, then disables presentation. Extracting collision generation would cut server memory, about 200 MB now, but it is not needed for a small playtest.
 
@@ -1128,12 +1128,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 - **[dev_panel.gd](../game/dev_panel.gd) is the window** and knows nothing of what stands on it. **[dev_list.gd](../game/dev_list.gd) is the list:** `of(coast)` gives columns of groups of rows. Each item has its `id`, its words, what `run`s, whether it is `on`, why it can't be done now (`no`), whether the save keeps it (`kept`) and what it `asks` first. The list is made anew for every picture, so the panel is never out of step with the game.
 - **To add something,** add an item there and its id to `ALL` in `tests/dev_panel.gd`. No key, and nothing in coast.gd.
-- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), `gm` where it has said that they are a game master ([0.108](#0108--the-game-masters-panel)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
+- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), `gm` where it has said that they are a game master ([0.110](#0110--the-game-masters-panel)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
 - **It gives no power over a server.** Of its requests `body` is as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
-## 0.108 · The game master's panel
+## 0.110 · The game master's panel
 
 - **Who is one** is `"gm": true` in their account file ([vault.gd](../game/server/vault.gd)). Only `gm` in [admin.gd](../game/server/admin.gd) writes it. `may` in [server/gm.gd](../game/server/gm.gd) reads it from there for every request, never from what a session or a client was told.
 - **The request is `["gm", what, to whom or what]`,** nothing else, and at most a line of text. From anybody who isn't one it counts as a strike, like any message that makes no sense, and is logged once a session.
@@ -1150,6 +1150,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
+
+## 0.109 · Windows, key items and the log
+
+- **[windows.gd](../game/windows.gd) keeps the four windows.** Each is a [satchel.gd](../game/satchel.gd) told which pages are its own. Only the one with the character has a mirror, only the map’s an atlas and only the ledger’s a chart. `of` finds the window of a page, `turn` opens or closes it, `arrange` stands them side by side from the right and closes the oldest when there is no room. `coast.panel` is still the one with the satchel.
+- **[key_items.gd](../game/key_items.gd) only reads:** the coal, `errands` ([needs.gd](../game/needs.gd)) and the marks among `visits`. It gives the same for solo play, the server and a client, and `tests/key_items.gd` compares them.
+- **`errands.asked` is sent to the client** with `held` and `helped`, without its days, and `tidy` keeps it past midnight for as long as the thing is held. That is the change to the protocol, now 100. It is nothing the traveler hasn’t been told in a conversation.
+- **A new thing in needs.json** wants a picture under "key " and its name in `PICTURES` ([vellum.gd](../game/vellum.gd)), and a colour there or in `TINTS`. The test says what is missing.
+- **A new loan** wants a line in `tools` of key_items.gd. A mark alone is seen nowhere.
+- **[tidings.gd](../game/tidings.gd) is the lower left corner:** both kinds of lines, the tabs and what has gone before. It hangs under [hud.gd](../game/hud.gd), so it is hidden and shown with the gauges. [hearth.gd](../game/hearth.gd) gives it what is said, and the field to type in.
+- **It takes the log from the encounter** it is shown: `log_event` counts `unread`, and every frame the corner takes as many from the end of `events`. That list still holds three, because it is also what the server sends.
 
 ## 0.107 · The rest of the map
 

@@ -1,6 +1,6 @@
 # One panel, for development and for a game master
 
-**The solo panel is built,** in 0.103. **Everybody can have its list of places in shared play** since 0.106, if the host turns on `teleport` ([decision](decisions.md#1-january--anywhere-at-once)). **A game master has a list of their own** on the live server since 0.108 ([decision](decisions.md#1-january--the-game-masters-panel)).
+**The solo panel is built,** in 0.103. **Everybody can have its list of places in shared play** since 0.106, if the host turns on `teleport` ([decision](decisions.md#1-january--anywhere-at-once)). **A game master has a list of their own** on the live server since 0.110 ([decision](decisions.md#1-january--the-game-masters-panel)).
 
 ![The panel, beside the bar](art/interface/development.jpg)
 
@@ -12,7 +12,7 @@
 
 ## Which key is which button
 
-For older routes and notes that still name the keys. Everything here is solo play only, unless it says otherwise.
+For older routes and notes that still name the keys. Everything here is solo play only, unless it says otherwise. **K** by itself opens the [key items](decisions.md#1-january--who-wants-what) since 0.109, and no longer keeps anybody from being hurt.
 
 | Group | Was on | Button |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ For older routes and notes that still name the keys. Everything here is solo pla
 
 ## The game master's list
 
-The creator decided on 1 January 2027 that some of this may go over the network. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0108--the-game-masters-panel) · [How a host makes one](host-guide.md#game-masters)
+The creator decided on 1 January 2027 that some of this may go over the network. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel) · [How a host makes one](host-guide.md#game-masters)
 
 ![The game master's panel](art/interface/gamemaster.jpg)
 

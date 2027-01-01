@@ -1,14 +1,17 @@
 extends "res://vellum.gd"
 
-# The traveller's own window at the right (0.47), one page at a time:
+# One of the traveller's windows at the right (0.47), one page at a time:
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
+#   keys       what they carry for somebody, and who asked for what (key_items.gd)
 #   abilities  what they can take in hand or do, and which key does it
 #   ledger     training materials, and a chart of where they lean (chart.gd)
 #   map        the painted world and where they stand in it (0.55)
 #   travelers  who is in the world and who their friends are (shared play)
+# Since 0.109 the first three are one window, the next two another, and the map and
+# the travelers have one each (windows.gd). Without being told, this is the first.
 # Drawn here except for travelers, which is client/roster.gd placed inside,
-# and map, which is atlas.gd and reaches further left than the rest.
+# and map, which is atlas.gd and wider than the rest.
 # Beside their sea chest (0.73, sea_chest.gd) what lies in it is shown on the
 # other side of the screen, and each kind of thing can be moved across.
 # It only shows and asks. The server, or the solo game, decides.
@@ -29,26 +32,30 @@ signal dismissed
 signal turned                # another page is showing
 const Content = preload("res://content.gd")
 const Lean = preload("res://lean.gd")
+const KeyItems = preload("res://key_items.gd")
+const Atlas = preload("res://atlas.gd")
+const TRAVELER := ["character","satchel","keys"]
+const SKILLS := ["abilities","ledger"]
+const MAP := ["map"]
+const SOCIAL := ["travelers"]
 const WIDE := 372.0
 const HIGH := 612.0
 const LEFT := 18.0
 const ACROSS := 336.0
-const TABS := {"character":"Character","satchel":"Satchel","abilities":"Abilities","ledger":"Ledger","map":"Map","travelers":"Travelers"}
-const KEYS := {"character":"C","satchel":"I","abilities":"A","ledger":"L","map":"M","travelers":"O"}
+const TABS := {"character":"Character","satchel":"Satchel","keys":"Key items","abilities":"Abilities","ledger":"Ledger","map":"Map","travelers":"Travelers"}
+const KEYS := {"character":"C","satchel":"I","keys":"K","abilities":"A","ledger":"L","map":"M","travelers":"O"}
 const HEAD := 50.0           # below the tabs
 const STEEL := Color("d8d4c4")
 const EMBER := Color("ffd98a")
+var own := TRAVELER          # its pages
+var breadth := WIDE
 var page := "character"
-# Older callers ask only whether the ledger is showing.
-var ledger: bool:
-	get: return page=="ledger"
-	set(on): page = "ledger" if on else "satchel"
 var book
 var coast                    # for the Abilities page: what is in hand, and the bar
 var who := ""                # shared play: this traveller's name
 var guest: Control           # the travelers page, when there is one
-var atlas := preload("res://atlas.gd").new()
-var chart := preload("res://chart.gd").new()
+var atlas: Atlas             # only where the map is
+var chart                    # and only where the ledger is (chart.gd)
 var leaning := false         # the ledger is open at the chart
 var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
@@ -68,23 +75,43 @@ var bag_page := 0
 var by_chest := false
 var berths := {}             # rect -> item id, in the chest
 var picked := ""             # and the one chosen there
-# Character
+# Key items
+var looked_at := ""          # which of them, by its id
+# Character, where there is a glass to look in
 var part := "Mantle"
-var mirror := SubViewport.new()
-var actor := preload("res://traveler.gd").new()
-var camera := Camera3D.new()
-var state := preload("res://player.gd").new()
+var mirror: SubViewport
+var actor
+var camera: Camera3D
+var state
 var turning := false
 
+func _init(pages:=TRAVELER):
+	own = pages
+	page = own[0]
+	if "map" in own:
+		atlas = Atlas.new()
+		breadth = Atlas.WIDE
+	if "ledger" in own:
+		chart = preload("res://chart.gd").new()
+	if "character" in own:
+		mirror = SubViewport.new()
+		actor = preload("res://traveler.gd").new()
+		camera = Camera3D.new()
+		state = preload("res://player.gd").new()
+
 func _ready():
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	size = Vector2(WIDE,HIGH)
-	position = Vector2(position.x-WIDE-20,20)
+	size = Vector2(breadth,HIGH)
+	stand(20.0)
 	hide()
-	add_child(atlas)
-	add_child(chart)
-	chart.position = Vector2(LEFT,88)
-	chart.hide()
+	if atlas:
+		add_child(atlas)
+	if chart:
+		add_child(chart)
+		chart.position = Vector2(LEFT,88)
+		chart.hide()
+	mouse_exited.connect(func(): hover = Vector2(-1,-1); queue_redraw())
+	if not mirror:
+		return
 	mirror.size = Vector2i(376,524)
 	mirror.own_world_3d = true
 	mirror.transparent_bg = true
@@ -100,7 +127,21 @@ func _ready():
 	lamp.rotation_degrees = Vector3(-32,-37,0)
 	lamp.light_color = PAPER
 	lamp.light_energy = 1.12
-	mouse_exited.connect(func(): hover = Vector2(-1,-1); queue_redraw())
+
+# So far in from the right of the screen, whatever its size.
+func stand(from: float):
+	set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	offset_right = -from
+	offset_left = -from-breadth
+	offset_top = 20
+	offset_bottom = 20+HIGH
+
+# What lies open to the left of it, and how much room that and the window take.
+func beside() -> float:
+	return WIDE+APART if by_chest else 0.0
+
+func takes() -> float:
+	return breadth+beside()
 
 # The mirror steps closer to a small traveler, though not so close that it
 # hides how small they are.
@@ -111,9 +152,14 @@ func look():
 
 func refresh(profile):
 	book = profile
-	atlas.know(book)
-	chart.book = book
-	chart.queue_redraw()
+	queue_redraw()
+	if atlas:
+		atlas.know(book)
+	if chart:
+		chart.book = book
+		chart.queue_redraw()
+	if not actor:
+		return
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
@@ -127,7 +173,6 @@ func refresh(profile):
 	bag_page = mini(bag_page,page_count()-1)
 	if not book.chest.has(picked):
 		picked = ""
-	queue_redraw()
 
 func open(next: String):
 	page = next
@@ -142,13 +187,17 @@ func open(next: String):
 	hover = get_local_mouse_position()
 	settle()
 
-func toggle(training:=false):
+func close():
+	hide()
+	by_chest = false
+	settle()
+
+# As it was left, or away.
+func toggle():
 	if visible:
-		hide()
-		by_chest = false
-		settle()
+		close()
 	else:
-		open("ledger" if training else "satchel")
+		open(page)
 
 # Beside the chest, or away from it.
 func unlock(on: bool):
@@ -157,14 +206,17 @@ func unlock(on: bool):
 		by_chest = true
 		open("satchel")
 	elif by_chest:
-		toggle()
+		close()
 
 func settle():
-	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible and page=="character" else SubViewport.UPDATE_DISABLED
-	atlas.visible = page=="map"
-	chart.visible = page=="ledger" and leaning and Lean.here(book)
-	if visible and atlas.visible:
-		atlas.opened()
+	if mirror:
+		mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible and page=="character" else SubViewport.UPDATE_DISABLED
+	if chart:
+		chart.visible = page=="ledger" and leaning and Lean.here(book)
+	if atlas:
+		atlas.visible = visible
+		if visible:
+			atlas.opened()
 	if guest:
 		guest.visible = page=="travelers"
 		if guest.visible and visible:
@@ -228,23 +280,20 @@ var TURN: Rect2:
 
 # ---------------------------------------------------------------- input
 
+# Its pages. Alone there is nobody to list.
 func tabs() -> Array:
-	return TABS.keys().filter(func(id): return id!="travelers" or guest!=null)
+	return own.filter(func(id): return id!="travelers" or guest!=null)
 
-# Six tabs, in shared play, are written a little smaller.
-func lettering() -> int:
-	return 13 if tabs().size()>5 else 14
-
-# As wide as its word needs, with the rest shared out evenly.
+const LETTERS := 15
+# Each as wide as its word, side by side. A window of one page has its name there.
 func tab(i: int) -> Rect2:
-	var wide: Array = tabs().map(func(id): return measure(TABS[id],lettering()))
-	var spare: float = (WIDE-52-wide.reduce(func(a,b): return a+b))/wide.size()
 	var from := 10.0
 	for before in i:
-		from += wide[before]+spare
-	return Rect2(from,8,wide[i]+spare-4,32)
+		from += measure(TABS[own[before]],LETTERS)+28
+	return Rect2(from,8,measure(TABS[own[i]],LETTERS)+24,32)
 
-const CLOSE := Rect2(WIDE-40,8,32,32)
+var CLOSE: Rect2:
+	get: return Rect2(breadth-40,8,32,32)
 const GLASS := Rect2(92,98,188,262)
 
 func _gui_input(event):
@@ -264,10 +313,10 @@ func _gui_input(event):
 	if CLOSE.has_point(p):
 		dismissed.emit()
 		return
-	for i in tabs().size():
-		if tab(i).has_point(p):
-			if tabs()[i]!=page:
-				open(tabs()[i])
+	for i in own.size():
+		if own.size()>1 and tab(i).has_point(p):
+			if own[i]!=page:
+				open(own[i])
 			return
 	# Everything comes off the same way: a double click on it, or drag it off.
 	if event.double_click and worn_at(p) and take_off(worn_at(p)):
@@ -321,7 +370,13 @@ func act(pair: Array):
 		"blade": request_blade.emit(pair[0]=="on")
 		"hold": request_hold.emit(pair[0])
 		"arm": coast.take_arm(pair[0])
-		"page": open(pair[0])
+		"page":
+			# It may be in another window.
+			if pair[0] in own:
+				open(pair[0])
+			else:
+				coast.open_page(pair[0])
+		"look": looked_at = pair[0]
 		"turn": actor.rotation.y += float(pair[0])
 		"more": bag_page = (bag_page+1)%page_count()
 		"use": request_use.emit(pair[0])
@@ -481,22 +536,22 @@ func _draw():
 	controls.clear()
 	if by_chest:
 		draw_chest()
-	var over := atlas.OVER if page=="map" else 0.0
-	frame(Rect2(-over,0,WIDE+over,HIGH),INK,GOLD)
-	if over:
-		words("Penobay Reach",Vector2(14-over,31),over,20,GOLD)
-	var list := tabs()
-	for i in list.size():
-		var rect := tab(i)
-		var on: bool = list[i]==page
-		if on:
-			frame(rect,Color("27403a"),GOLD)
-		words(TABS[list[i]],Vector2(rect.position.x,rect.position.y+21),rect.size.x,lettering(),GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+	frame(Rect2(0,0,breadth,HIGH),INK,GOLD)
+	if own.size()==1:
+		words("Penobay Reach" if page=="map" else TABS[page],Vector2(LEFT,31),breadth-70,20,GOLD)
+	else:
+		for i in own.size():
+			var rect := tab(i)
+			var on: bool = own[i]==page
+			if on:
+				frame(rect,Color("27403a"),GOLD)
+			words(TABS[own[i]],Vector2(rect.position.x,rect.position.y+22),rect.size.x,LETTERS,GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
-	draw_line(Vector2(10-over,44),Vector2(WIDE-10,44),Color("615638"),1)
+	draw_line(Vector2(10,44),Vector2(breadth-10,44),Color("615638"),1)
 	match page:
 		"character": draw_character()
 		"satchel": draw_satchel()
+		"keys": draw_keys()
 		"abilities": draw_abilities()
 		"ledger": draw_ledger()
 
@@ -728,10 +783,91 @@ func draw_satchel():
 		if on and i>6:
 			draw_rect(Rect2(rect.position+Vector2(8,rect.size.y-4),Vector2(rect.size.x-16,2)),GOLD)
 		words(label,Vector2(rect.position.x-4,rect.end.y+13),wide+5,11,GOLD if on and i>6 else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
-	# What somebody is missing and will have back (needs.gd). It takes no room.
-	var pocket: String = Wardrobe.Needs.pocket(book)
-	if pocket:
-		passage(pocket,Vector2(LEFT,HIGH-26),ACROSS,13,GOLD,2)
+	# What takes no room, for having an owner, has a page to itself.
+	if KeyItems.summary(book):
+		var said := KeyItems.summary(book)+"  ›"
+		var rect := Rect2(LEFT,HIGH-38,ACROSS,28)
+		controls[rect] = ["keys","page"]
+		press(rect,said,rect.has_point(hover),true,14 if measure(said,14)<ACROSS-16 else 12)
+
+# ---- key items
+
+const PAD := 138.0           # the card at the foot, with what was said about it
+const ROW := 48.0            # one of them, as long as there is room
+const SNUG := 24.0           # and the least of it before they stand two by two
+
+func draw_keys():
+	var mine := KeyItems.carried(book)
+	var asked := KeyItems.wanted(book,coast.today())
+	var tools := KeyItems.tools(book)
+	var every := mine+asked+tools
+	if every.is_empty():
+		glyph("keys",Vector2(WIDE*.5,210),54,Color("6d6549"))
+		title("Nothing in your pocket",268,18,GOLD,0,int(WIDE))
+		title("What you find for somebody is kept here, with",294,14,MUTED,0,int(WIDE))
+		title("who asked for it, and what you’ve been lent.",314,14,MUTED,0,int(WIDE))
+		return
+	var foot := Rect2(LEFT,HIGH-18-PAD,ACROSS,PAD)
+	var groups := [[mine,"In your pocket",1],[asked,"Still to find",1],[tools,"Your tools",2]].filter(func(group): return not group[0].is_empty())
+	# However many there are, all of them show: two to a row when it gets crowded.
+	var room := foot.position.y-58-30*groups.size()
+	var deep := func() -> float: return minf(ROW,floorf(room/groups.reduce(func(sum,group): return sum+ceili(float(group[0].size())/group[2]),0)))
+	if deep.call()<SNUG:
+		for group in groups:
+			group[2] = 2
+	var step: float = deep.call()
+	# The one under the pointer, or else the one chosen last.
+	var shown: Dictionary = every[0]
+	for one in every:
+		if one.id==looked_at:
+			shown = one
+	var y := 58.0
+	var rects := {}
+	for group in groups:
+		y += 16
+		caption(group[1],LEFT,y,ACROSS)
+		y += 10
+		var wide: float = (ACROSS+4)/group[2]
+		for i in group[0].size():
+			rects[Rect2(LEFT+wide*(i%int(group[2])),y+step*int(i/float(group[2])),wide-4,step-4)] = group[0][i]
+		y += step*ceili(float(group[0].size())/group[2])+4
+	for rect in rects:
+		controls[rect] = [rects[rect].id,"look"]
+		if rect.has_point(hover):
+			shown = rects[rect]
+	for rect in rects:
+		draw_key_item(rect,rects[rect],rects[rect]==shown,rects[rect] not in asked)
+	frame(foot,Color("0c1a18"),Color("5d5637"))
+	key_picture(shown,foot.position+Vector2(28,28),34)
+	words(shown.title,foot.position+Vector2(54,24),ACROSS-64,16,PAPER)
+	words(shown.line+("  ·  "+KeyItems.trade(shown.who) if shown.who else ""),foot.position+Vector2(54,43),ACROSS-64,13,GOLD if shown.who else MUTED)
+	passage(shown.note,foot.position+Vector2(14,68),ACROSS-28,13,PAPER,4)
+
+# What they have yet to find is only an outline.
+func draw_key_item(rect: Rect2,one: Dictionary,on: bool,here: bool):
+	frame(rect,Color("273e32") if on else DARK if here else Color.TRANSPARENT,GOLD if on else Color("706447") if here else Color("4b553f"))
+	var middle := rect.get_center().y
+	key_picture(one,Vector2(rect.position.x+24,middle),minf(30,rect.size.y-4),1.0 if here else .6)
+	var from := rect.position.x+48
+	var wide := rect.end.x-from-8
+	var tint := GOLD if one.who else MUTED
+	if rect.size.y>=40:
+		snug(one.title,Vector2(from,middle-3),wide,16,PAPER)
+		snug(one.line,Vector2(from,middle+15),wide,13,tint)
+	elif rect.size.x<ACROSS:
+		snug(one.title,Vector2(from,middle+5),wide,14,PAPER)
+	else:
+		snug(one.title,Vector2(from,middle+5),150,14,PAPER)
+		snug(one.line,Vector2(from+156,middle+5),wide-156,13,tint)
+
+func key_picture(one: Dictionary,at: Vector2,across: float,fade:=1.0):
+	# These are small, so the dark ones want more light than goods do.
+	var tint: Color = one.tint
+	tint = Color(tint.lerp(Color.WHITE,clampf((.5-tint.get_luminance())*.9,0,1)),fade)
+	if one.picture=="bow":
+		draw_bow(at,across*.8,tint)
+	else:
+		glyph(one.picture,at,across,tint)
 
 # How many, on a dark tag so it reads over any picture.
 func tally(count: int,rect: Rect2,full:=Wardrobe.STACK):

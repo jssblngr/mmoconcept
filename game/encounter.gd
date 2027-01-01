@@ -440,6 +440,7 @@ var events: Array[String] = []
 # on; in solo play they go to the one traveller there is.
 var cries := []
 var message_time := 0.0
+var unread := 0              # lines since the screen last took them (tidings.gd)
 # Set by the traveller's book (wardrobe.gd bind): the line for a kill, which
 # depends on hidden standing the encounter does not know.
 var judge: Callable
@@ -1014,6 +1015,7 @@ func log_event(message: String):
 	if "omething" in message:
 		message = message.replace("The something","Something").replace("A something","Something").replace("the something","something").replace("a something","something")
 	events.append(message)
+	unread += 1
 	if events.size()>3:
 		events.pop_front()
 	# Long enough to read it.

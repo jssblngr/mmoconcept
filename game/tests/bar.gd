@@ -84,7 +84,7 @@ func slot(n: int) -> Vector2:
 	return bar.global_position+bar.spot(n-1).get_center()
 
 func source(id: String) -> Vector2:
-	return scene.panel.global_position+scene.panel.sources.find_key(id).get_center()
+	return scene.windows.skills.global_position+scene.windows.skills.sources.find_key(id).get_center()
 
 # What is in the hands, left then right.
 func hands() -> String:
@@ -203,14 +203,14 @@ func while_busy():
 	await frames(3)
 	var drawn := [0]
 	var count := func(): drawn[0] += 1
-	scene.panel.draw.connect(count)
+	scene.windows.skills.draw.connect(count)
 	await frames(3)
 	check(drawn[0]==0,"the page rests while nothing changes")
 	scene.fight.care.self_active = false
 	await frames(3)
 	check(drawn[0]>0,"and shows that mending has ended")
-	scene.panel.draw.disconnect(count)
-	scene.panel.hide()
+	scene.windows.skills.draw.disconnect(count)
+	scene.windows.close()
 	# The numbers answer whoever is spoken to.
 	scene.talk.begin("care",book)
 	await frames()
@@ -239,8 +239,8 @@ func arranged():
 	bare("Healer")
 	key(KEY_A)
 	await frames()
-	check(scene.panel.visible and scene.panel.page=="abilities","A opens the page")
-	check(scene.panel.sources.values().has("torch:Right") and not scene.panel.sources.values().has("places"),"with what this traveller has")
+	check(scene.windows.showing("abilities"),"A opens the page")
+	check(scene.windows.skills.sources.values().has("torch:Right") and not scene.windows.skills.sources.values().has("places"),"with what this traveller has")
 	point(source("where"))
 	key(KEY_6)
 	check(bar.key_of("where")==6,"point and press")
@@ -262,14 +262,14 @@ func arranged():
 	point(scene.panel.global_position+belt.get_center())
 	key(KEY_6)
 	check(bar.key_of("torch")==6,"the torch in the satchel goes on the bar too")
-	key(KEY_I)
+	scene.windows.close()
 	bar.start_over()
-	# Shared play has a sixth tab.
+	# Shared play has one more window.
 	var others := Control.new()
-	scene.panel.guest = others
-	for i in scene.panel.tabs().size():
-		check(scene.panel.tab(i).size.x>=scene.panel.measure(scene.panel.TABS[scene.panel.tabs()[i]],scene.panel.lettering()) and scene.panel.tab(i).end.x<=scene.panel.CLOSE.position.x+4,"room for the word %s among six" % scene.panel.tabs()[i])
-	scene.panel.guest = null
+	scene.windows.social.guest = others
+	check("travelers" in scene.dock.pages() and scene.windows.of("travelers")==scene.windows.social,"and a button for it")
+	scene.windows.social.guest = null
+	check(not "travelers" in scene.dock.pages(),"which solo play has not")
 	others.free()
 	# What cannot be seen is not lost.
 	bare("Fighter")
@@ -336,10 +336,10 @@ func by_mouse():
 	click(slot(2))
 	await frames()
 	check(hands()=="torch sword","a click still works with the page open")
-	click(scene.panel.global_position+scene.panel.controls.find_key(["","over"]).get_center())
+	click(scene.windows.skills.global_position+scene.windows.skills.controls.find_key(["","over"]).get_center())
 	check(bar.layout==Bar.FIRST,"as it was at first")
 	key(KEY_A)
-	check(not scene.panel.visible,"A closes it")
+	check(not scene.windows.any(),"A closes it")
 
 func remembered():
 	check(not FileAccess.file_exists(Profile.FILE),"a test's scene keeps nothing")

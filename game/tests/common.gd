@@ -41,8 +41,7 @@ func run():
 			spider.home = spider.point
 			a.fight.motion.point = spider.point+Vector2(-3,-2)
 			b.fight.motion.point = spider.point+Vector2(2,-3)
-			net.lobby.linger = 0
-			net.lobby.redraw()
+			scene.hud.tidings.quiet()
 		if frame==94:
 			a.fight.motion.point = Vector2(31,20.7)
 			b.fight.motion.point = Vector2(33,21.3)

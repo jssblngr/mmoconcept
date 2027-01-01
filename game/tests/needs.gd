@@ -266,7 +266,7 @@ func junk():
 	check(a.book.errands.held.size()==1,"nor from afar")
 	# What the client is told: which, never when, and nothing to count.
 	var view: Dictionary = Protocol.read_message(Protocol.message(Protocol.S_RECORD,[a.book.view(),[],{},""]))[0]
-	check(view.errands=={"held":[need.thing],"helped":[]} and not view.has("slips"),"only what is of today: %s" % [view.errands])
+	check(view.errands=={"held":[need.thing],"helped":[],"asked":a.book.errands.asked.keys()} and not view.has("slips"),"only what is of today: %s" % [view.errands])
 	check(not digits.search(str(view.errands)),"without a figure in it")
 	var client := Book.new()
 	client.bind(Encounter.new())

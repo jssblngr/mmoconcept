@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## 0.108 · The game master's panel · 1 January 2027
+## 0.110 · The game master's panel · 1 January 2027
 
 - **Your host can make somebody a game master,** who can help from inside the game: get you unstuck, put you back on your feet, bring you to them, take a whole group somewhere, or send somebody away who spoils it for the others.
 - **You are always told who did it.** And everything they do is written in the server's log.
@@ -12,6 +12,15 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **They can also be there unseen,** and see and hear what anybody standing there would. Your host's log says when.
 - **They gain nothing by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing.
 - **Hosts:** it is one word in the server's console. [How](host-guide.md#game-masters)
+
+## 0.109 · Who wants what · 1 January 2027
+
+![Key items beside the map, and the log at the lower left](art/interface/key-items.jpg)
+
+- **What you pick up for somebody has a page of its own now.** **K** opens Key items: what is in your pocket, whom it is for once they have told you, and who has asked you for something you have yet to find. What they said is there to read again.
+- **So has what you are lent:** Tarn’s rod, Linnet’s bow, Bram’s heavy hilt. At the bottom of the satchel it says how many you have.
+- **Four windows instead of one.** Character, satchel and key items are together. Abilities and ledger are another. The map and the travelers each have their own. Two of them fit side by side, and a third takes the place of the one that was open longest. Every key does what it did.
+- **The chat and the log are together at the lower left.** New lines show by themselves and fade. **Chat** and **Activity** open what has gone before, and the wheel turns it back.
 - **Host and players update together.** Travelers keep everything.
 
 ## After 0.107 · Steadier running · 1 January 2027
