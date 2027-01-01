@@ -46,8 +46,10 @@ if [ "$mode" = battle ]; then
     case "$many" in ''|*[!0-9]*) many=100 ;; esac
     read -r -p "Against how many hounds? Press Return for 100, or type 1 for a giant: " foes
     case "$foes" in ''|*[!0-9]*) foes=100 ;; esac
-    read -r -p "Press Return to walk about in it, or type m to have it measured (about two minutes): " how
-    case "$how" in [mM]*) how=measure ;; *) how=visit ;; esac
+    echo "Press Return to walk about in it. Or have it measured, which takes about two minutes:"
+    read -r -p "m for each level of detail, n for how many figures this computer can draw: " how
+    what=levels
+    case "$how" in [mM]*) how=measure ;; [nN]*) how=measure; what=nearest ;; *) how=visit ;; esac
     port=$((41000 + RANDOM % 8000))
     mkdir "$visit/world"
     echo "Gathering everybody. Logs are in $visit"
@@ -69,7 +71,7 @@ if [ "$mode" = battle ]; then
         echo "Walk about, fight and zoom. There is a line here every ten seconds. Close the window to end."
     fi
     "$engine" --resolution 1280x720 -s tests/battlefield.gd -- client name=Mara address=127.0.0.1 "port=$port" \
-        "many=$many" "foes=$foes" "$how" 2>&1 | tee "$visit/battle.log" | grep --line-buffered '^Battle' || true
+        "many=$many" "foes=$foes" "$how" "$what" 2>&1 | tee "$visit/battle.log" | grep --line-buffered '^Battle' || true
     exit 0
 fi
 

@@ -45,7 +45,9 @@
 		"jam": "the Jam",
 		"kettles": "the Kettles",
 		"dark_shore": "the Dark Shore",
-		"pardon": "Pardon"
+		"pardon": "Pardon",
+		"south_wood": "the Southern Forest",
+		"low_meads": "the Low Meads"
 	},
 	"regions": {
 		"square": "on {brassring}, by {font} of {pebblewick}",

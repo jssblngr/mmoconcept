@@ -243,6 +243,12 @@ The Sun, the Moon and the Earth behind Gawky in game/art/splash.png were painted
 Nano Banana, a generative AI, from the project's own words and sketch. Gawky is the game's own
 model. The record is in docs/art/splash of the source repository.
 
+## The Marigold by night
+
+The picture while a new traveller sleeps aboard, game/art/landfall.jpg, was painted by the same
+generative AI from the project's own pictures and words, and finished by tools/landfall.py. The
+record is in docs/art/passage/landfall of the source repository.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

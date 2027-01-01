@@ -4,12 +4,30 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## After 0.106 · Steadier running · 1 January 2027
+## After 0.107 · Steadier running · 1 January 2027
 
 - **Running no longer jerks every few seconds.** On many screens one picture in a few hundred moved on too far. Nobody has tried it on a Mac yet.
 - **With friends, nobody is thrown back any more because the server stood still for a moment,** and what you do gets to the server a little sooner.
 - **F3 tells how often the server had to put you right.** If it still jerks, tell your host what it says.
 - **Nobody has to update for it.** Whoever does gets the steadier picture. The rest comes with the host's server.
+
+## After 0.107 · The Marigold by night · 1 January 2027
+
+![The Marigold under way by moonlight, with the lighthouse and Pebblewick ahead](art/passage/asleep.jpg)
+
+- **There is a new picture while you sleep aboard the Marigold.** You sleep, and she doesn’t.
+- **Nobody asks the captain when they will land once they have landed.** Ask her where she goes next instead.
+- **Nobody has to update together.** Travelers keep everything.
+
+## 0.107 · The rest of the map · 1 January 2027
+
+![Mab's map for sale, and the marsh with the fog off it](art/map/marsh.jpg)
+
+- **There are six more maps to buy,** and the fog under **M** can lift from nearly everywhere you can walk.
+- **Each is sold by somebody who lives at the edge of that country.** They cost 8 to 14 glints.
+- **The line under the map says who has the one you need,** if they live nearby. It used to send everybody to Ula.
+- **Some country has still not been drawn.**
+- **Host and players update together.** Travelers keep everything, and the maps they have.
 
 ## 0.106 · Anywhere at once · 1 January 2027
 

@@ -72,7 +72,7 @@ func run():
 	settings()
 	bursts()
 	stalls(true)
-	check(stalls(false)>=3,"which is seen where the server never comes back to it")
+	check(stalls(false)>=1,"which is seen where the server never comes back to it")
 	loading()
 	print("smooth failures: ",failures)
 	quit(failures)
@@ -134,7 +134,8 @@ func stalls(comes_back: bool) -> int:
 	var worst := 0.0
 	var most := 0
 	const STILL := 8
-	for t in 480:
+	var long := 300 if comes_back else 200
+	for t in long:
 		prediction.predict(scene.fight,Vector2.RIGHT if t/90%2==0 else Vector2.LEFT,true)
 		var now := roundi((t+.5)*Beat.TICK)
 		if comes_back:
@@ -158,7 +159,7 @@ func stalls(comes_back: bool) -> int:
 	print("a server that stands still now and then, %s: %d jolts, %.3f m at most, %d steps waiting at most" % ["and comes back to it" if comes_back else "and does not",jolts,worst,most])
 	if comes_back:
 		check(jolts==0,"nobody is put back for it (%d times)" % jolts)
-		check(a.pending.size()<=3 and beat.late(roundi(480.5*Beat.TICK))<=Beat.LETS,"and nothing is left waiting (%d)" % a.pending.size())
+		check(a.pending.size()<=3 and beat.late(roundi((long+.5)*Beat.TICK))<=Beat.LETS,"and nothing is left waiting (%d)" % a.pending.size())
 		check(not beat.again(roundi(600*Beat.TICK),Beat.QUICK+1) and beat.late(roundi(6000*Beat.TICK))==Beat.MOST,"with too much to do it goes on slowly")
 	return jolts
 

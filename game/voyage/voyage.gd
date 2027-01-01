@@ -99,6 +99,8 @@ var first_look := false      # the mirror they sit down at as the hood comes off
 var screen := CanvasLayer.new()
 var veil := ColorRect.new()
 var dream := Control.new()
+var painting := TextureRect.new()   # of her, under way at night
+var dreamt := VBoxContainer.new()   # and what is heard through it
 var banner := Label.new()
 var whisper := Label.new()   # what a shut door has to say
 var bubbles := {}
@@ -400,16 +402,16 @@ func sleep():
 	speaking = ""
 	var lines := []
 	for line in says.sleep:
+		var last: bool = line==says.sleep.back()
 		var label := Label.new()
 		label.text = line
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-		label.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		label.add_theme_font_size_override("font_size",22 if line!=says.sleep.back() else 34)
-		label.add_theme_color_override("font_color",PAPER if line!=says.sleep.back() else GOLD)
-		label.position.y -= 172-lines.size()*42
+		label.add_theme_font_size_override("font_size",34 if last else 22)
+		label.add_theme_color_override("font_color",GOLD if last else PAPER)
+		label.add_theme_color_override("font_outline_color",Color("0a1a22b0"))
+		label.add_theme_constant_override("outline_size",6)
 		label.modulate.a = 0
-		dream.add_child(label)
+		dreamt.add_child(label)
 		lines.append(label)
 	dream.modulate.a = 0
 	dream.show()
@@ -417,10 +419,13 @@ func sleep():
 	var tween := nap
 	tween.tween_property(veil,"color:a",1.0,.9)
 	tween.tween_callback(berth)
-	tween.tween_property(dream,"modulate:a",1.0,1.1)
+	tween.tween_callback(drift)
+	tween.tween_property(dream,"modulate:a",1.0,1.4)
+	tween.tween_interval(.8)
 	for label in lines:
 		tween.tween_property(label,"modulate:a",1.0,.8)
 		tween.tween_interval(1.0)
+	tween.tween_interval(.6)
 	tween.tween_property(dream,"modulate:a",0.0,.9)
 	tween.tween_callback(func():
 		dream.hide()
@@ -428,6 +433,13 @@ func sleep():
 			label.queue_free()
 		busy = false)
 	tween.tween_property(veil,"color:a",0.0,1.3)
+
+# Very slowly nearer to the land while they sleep. The sea under her keel stays
+# where it is, so that she never comes down into the words.
+func drift():
+	painting.pivot_offset = painting.size*Vector2(.62,.80)
+	painting.scale = Vector2.ONE
+	painting.create_tween().tween_property(painting,"scale",Vector2.ONE*1.06,13.0)
 
 # Alongside, while nobody is looking. The town's tiles load here.
 func berth():
@@ -939,8 +951,12 @@ func close():
 static func row(key: String,label: String,art:="speak",aside:="",vow:=false) -> Dictionary:
 	return {"key":key,"label":label,"art":art,"aside":aside,"vow":vow}
 
+# What they can be asked, and the answers. Nobody asks when she lands once she has.
+func questions(d: Dictionary) -> Dictionary:
+	return d.get("asks_in_port" if ported() else "asks_at_sea",{}).merged(d.get("asks",{}))
+
 func asks(d: Dictionary) -> Array:
-	return d.get("asks",{}).keys().map(func(q): return row("ask "+q,q))
+	return questions(d).keys().map(func(q): return row("ask "+q,q))
 
 # Someone, or something, has their attention. text is what has just been said.
 func talk(id: String,text:=""):
@@ -1107,7 +1123,7 @@ func answer(key: String):
 		return
 	if key.begins_with("ask "):
 		var d: Dictionary = says[id] if says.has(id) else says.people[id]
-		talk(id,d.asks.get(key.trim_prefix("ask "),""))
+		talk(id,questions(d).get(key.trim_prefix("ask "),""))
 		return
 	match [id,key]:
 		["men","wash"],["women","wash"]:
@@ -1288,12 +1304,29 @@ func build_screen():
 		sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	veil.color = Color(.02,.04,.05,1.0)
-	var painting := TextureRect.new()
-	painting.texture = preload("res://art/landfall.jpg")
+	# Loaded for whoever sails, and let go again with the ship: it is a large one.
+	painting.texture = load("res://art/landfall.jpg")
 	painting.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	painting.modulate = Color(.62,.66,.70)
-	dream.add_child(painting)
-	painting.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	painting.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	# The words lie on the dark water below her, and the water darkens under them.
+	var shade := TextureRect.new()
+	var falls := Gradient.new()
+	falls.set_color(0,Color(.02,.06,.08,0.0))
+	falls.set_color(1,Color(.02,.06,.08,.80))
+	shade.texture = GradientTexture2D.new()
+	shade.texture.gradient = falls
+	shade.texture.fill_from = Vector2(0,.68)
+	shade.texture.fill_to = Vector2(0,1)
+	for sheet in [painting,shade]:
+		dream.add_child(sheet)
+		sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dream.add_child(dreamt)
+	dreamt.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dreamt.offset_bottom = -26
+	dreamt.alignment = BoxContainer.ALIGNMENT_END
+	dreamt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dreamt.add_theme_constant_override("separation",5)
 	dream.hide()
 	create_tween().tween_property(veil,"color:a",0.0,1.4)
