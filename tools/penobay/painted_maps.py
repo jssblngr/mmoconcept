@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Letters the painted maps, and lays the fog. Needs numpy, scipy, Pillow, fonttools and brotli.
 
-    python3 tools/penobay/painted_maps.py
+    python3 tools/penobay/painted_maps.py [reach] [travel] [times] [world]
+
+Without a name it draws them all.
 
 The paintings hold no words (docs/art/concepts/maps/painted/README.md). Every
 name, line and patch of fog is put on here, from where things are in the game:
   reach   the Penobay Reach, to scale, with what is still to be built
   travel  how far a traveller can go today. walk.png and walk.json are written
           by travel_map.sh, which runs the ways with the game's own feet
+  times   how long it takes to get there: the Reach with a line for every minute
+          from Pebblewick, and the minutes from town to town. walk_far.png holds
+          how far everything is, from travel_map.sh too
   world   the whole land, under fog but for what is in the game. Needs
           private/land.jpg, which the creator keeps
 """
 import json
 import math
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -31,6 +37,13 @@ OVER = 192                          # reach.jpg has this much more on its left a
 BOX = (403,429,326,457)             # the Reach in land.jpg, on a canvas of 2400 by 1800
 INK, PAPER, SEPIA, BLUE = (58,38,22), (244,231,203), (74,48,28), (38,78,122)
 GOLD, ORANGE = (196,140,36), (190,84,30)
+RED, WASH = (150,34,30), (168,52,74)
+# Names on the Reach: metres east and north, size, and how far turned.
+WATERS = {"Longreach":(6090,10240,33,-26),"Mudpool":(5880,9480,28,0),"Crosswind":(5030,8330,30,-62),"Keg Lake":(5760,7390,34,0),"Talon Bend":(5300,5930,34,0),
+          "Moonpool Basin":(1760,6500,30,0),"Aroo’s River":(3560,4700,30,-24),"Saint Jonn’s River":(4960,5010,28,44),"Aroo’s River ":(5120,3020,28,-72)}
+TOWNS = {"Pebblewick":(2330,4190,48),"Cedarhearth":(3900,7330,48),"Fort Rostock":(5660,4640,46),"Tamarak":(4420,1290,48)}
+PLACES = {"Lighthouse":(1010,4590,26),"North Farms":(1800,4900,32),"South Farms":(1560,2960,32),"Saint Jonn’s Bridge":(3190,5560,30),
+          "Logging camp":(4020,6090,26),"Chum’s Toll":(4130,3590,32),"Cattail Shallows":(5330,1870,28),"North Moor":(2620,6830,34),"The Southern Forest":(2600,760,40)}
 _face = TTFont(ART/"classes/map/alegreya-latin-700-normal.woff2")
 _face.flavor = None
 _bytes = BytesIO()
@@ -138,16 +151,17 @@ def reach_sheet():
     return im,per,lambda e,n:((e+OVER)*per,(HIGH-n)*per)
 
 
-def reach():
-    im,per,at = reach_sheet()
-    for text,e,n,size,turn in (("Longreach",6090,10240,33,-26),("Mudpool",5880,9480,28,0),("Crosswind",5030,8330,30,-62),("Keg Lake",5760,7390,34,0),("Talon Bend",5300,5930,34,0),
-                               ("Moonpool Basin",1760,6500,30,0),("Aroo’s River",3560,4700,30,-24),("Saint Jonn’s River",4960,5010,28,44),("Aroo’s River",5120,3020,28,-72)):
-        words(im,at(e,n),text,size,BLUE,turn)
-    for text,e,n,size in (("Pebblewick",2330,4190,48),("Cedarhearth",3900,7330,48),("Fort Rostock",5660,4640,46),("Tamarak",4420,1290,48),
-                          ("Lighthouse",1010,4590,26),("North Farms",1800,4900,32),("South Farms",1560,2960,32),("Saint Jonn’s Bridge",3190,5560,30),
-                          ("Logging camp",4020,6090,26),("Chum’s Toll",4130,3590,32),("Cattail Shallows",5330,1870,28),("North Moor",2620,6830,34),("The Southern Forest",2600,760,40)):
+def named(im, at, waters, places):
+    for text,(e,n,size,turn) in waters.items():
+        words(im,at(e,n),text.strip(),size,BLUE,turn)
+    for text,(e,n,size) in places.items():
         words(im,at(e,n),text,size)
     words(im,at(6420,2250),"The Blackspruce",42,SEPIA,-24)
+
+
+def reach():
+    im,per,at = reach_sheet()
+    named(im,at,WATERS,TOWNS|PLACES)
     title(im,(336,150),"The Penobay Reach",68)
     compass(im,(250,470),112)
     scale(im,(70,im.height-60),1,1000*per,"1 kilometre")
@@ -200,6 +214,81 @@ def travel():
     framed(im).save(ART/"travel-map-painted.jpg",quality=90)
 
 
+def times():
+    im,per,at = reach_sheet()
+    west,south,east,north = WALK["frame"]
+    size = round((east-west)*per),round((north-south)*per)
+    x,y = map(round,at(west,north))
+    x0,y0 = max(x,0),max(y,0)
+
+    def laid(picture):
+        out = np.zeros((im.height,im.width))
+        part = np.asarray(picture.resize(size,Image.Resampling.BILINEAR))[y0-y:,x0-x:][:im.height-y0,:im.width-x0]
+        out[y0:y0+part.shape[0],x0:x0+part.shape[1]] = part
+        return out
+    minutes = laid(Image.fromarray(np.asarray(Image.open(ROOT/"tools/penobay/walk_far.png")).astype(np.float32)))/WALK["pace"]
+    land = laid(Image.fromarray(np.asarray(Image.open(ROOT/"tools/penobay/walk.png").convert("L")).astype(np.float32)/255))
+    land = np.clip(land*2-.5,0,1)
+    a = np.asarray(im).astype(float)
+    # One colour, deeper for every five minutes. Near home the paint keeps its own.
+    steps = np.array([0,.15,.29,.42,.54])
+    wash = (ndimage.gaussian_filter(steps[np.clip(minutes//5,0,4).astype(int)],.7)*land)[...,None]
+    a = a*(1-wash)+(a*.25+np.array(WASH)*.75)*wash
+    pixel = 1/per/WALK["pace"]                                # minutes to the pixel
+    for m in range(1,int(minutes[land>.5].max())+1):
+        for half,colour,strength in (((4.2,PAPER,.75),(2.1,RED,1)) if m%5==0 else ((.7,(110,40,26),.55),)):
+            k = (np.clip(half+.5-np.abs(minutes-m)/pixel,0,1)*land*strength)[...,None]
+            a = a*(1-k)+np.array(colour)*k
+    im = Image.fromarray(np.uint8(np.clip(a,0,255)))
+
+    def way(k):
+        return f"{WALK['ways'][k]['minutes']:.1f}"
+    named(im,at,WATERS|{"Mudpool":(5930,9010,28,0)},PLACES)
+    towns = TOWNS|{"Fort Rostock":(5990,4790,46),"Sinners Refuge":(6330,9800,44)}
+    under = {k:[way(k)+" min"] for k in towns if k!="Pebblewick"}|{"Pebblewick":["start"],"Fort Rostock":[way("Fort Rostock by the toll")+" min by the toll",way("Fort Rostock")+" min without paying"]}
+    for name,(e,n,big) in towns.items():
+        words(im,at(e,n),name,big)
+        for i,line in enumerate(under[name]):
+            words(im,(at(e,n)[0],at(e,n)[1]+40+31*i),line,29,RED)
+    # Each number sits on the nearest stretch of its own line.
+    d = ImageDraw.Draw(im)
+    for m,e,n in ((5,3352,4346),(5,1936,2100),(5,1266,5808),(10,2322,6256),(10,4820,5458),(10,5036,3454),(15,5962,6658),(15,4614,8276),(15,5592,1662),(20,6338,8720)):
+        px,py = at(e,n)
+        r,c = np.nonzero((np.abs(minutes-m)<pixel)&(land>.9))
+        k = np.argmin((c-px)**2+(r-py)**2)
+        px,py,wide = int(c[k]),int(r[k]),24 if m<10 else 29
+        d.rounded_rectangle((px-wide,py-19,px+wide,py+19),19,fill=PAPER,outline=RED,width=3)
+        d.text((px,py+1),str(m),font=font(30),fill=RED,anchor="mm")
+    title(im,(336,112),"The Penobay Reach, in minutes at a run",68)
+    x,y,wide,high = 52,236,74,44
+    order = ["Pebblewick","Cedarhearth","Tamarak","Fort Rostock","Sinners Refuge"]
+    for r,to in enumerate(order):
+        for c,start in enumerate(order[:r]):
+            def told(toll):
+                return way(to+toll) if c==0 else f"{WALK['towns'][start+' > '+to+toll]:.1f}"
+            short = (c==0 and to=="Fort Rostock") or start+" > "+to+" by the toll" in WALK["towns"]
+            text,left = told(" by the toll" if short else ""),x+c*wide
+            d.rectangle((left,y+r*high-high/2,left+wide,y+r*high+high/2),fill=PAPER,outline=(150,104,60),width=2)
+            d.text((left+wide/2-d.textlength(text,font=font(28))/2,y+r*high+1),text+"*"*short,font=font(28),fill=INK,anchor="lm")
+        d.text((x+r*wide+12,y+r*high+1),to,font=font(30),fill=SEPIA,anchor="lm")
+    y += len(order)*high+10
+    for line in ("* By Chum’s Toll: 12 glints going east, free",f"coming back. Without paying: {way('Fort Rostock')} from",f"Pebblewick, {WALK['towns']['Tamarak > Fort Rostock']:.1f} from Tamarak."):
+        d.text((x,y),line,font=font(24),fill=INK,anchor="lm")
+        y += 29
+    y += 24
+    for line,(colour,thick) in {"Every five minutes from Pebblewick":(RED,5),"Every minute":((150,100,80),2),"No lines: can’t be walked to yet":(None,0)}.items():
+        if colour:
+            d.line((x,y,x+44,y),fill=colour,width=thick)
+        else:
+            d.rounded_rectangle((x,y-10,x+44,y+10),6,fill=(176,186,84),outline=INK,width=2)
+        d.text((x+56,y),line,font=font(24),fill=INK,anchor="lm")
+        y += 32
+    compass(im,(150,800),92)
+    scale(im,(60,im.height-60),1,1000*per,f"1 km · {1000/WALK['pace']:.1f} minutes")
+    words(im,(im.width-24,im.height-34),f"as built in {WALK['version']} · shortest way on foot, nothing chasing you",24,INK,anchor="rm")
+    framed(im).save(ART/"travel-times.jpg",quality=90)
+
+
 def world():
     land = Image.open(PRIVATE).convert("RGB").resize((2400,1800),Image.Resampling.LANCZOS)
     bx,by,bw,bh = BOX
@@ -245,8 +334,12 @@ def by_(n):
 
 
 if __name__ == "__main__":
-    reach()
-    travel()
+    wanted = sys.argv[1:] or ["reach","travel","times","world"]
+    for sheet in (reach,travel,times):
+        if sheet.__name__ in wanted:
+            sheet()
+    if "world" not in wanted:
+        raise SystemExit
     if not PRIVATE.exists():
         raise SystemExit("private/land.jpg isn't here (the creator has it), so the world map wasn't drawn")
     base,clear = world()
