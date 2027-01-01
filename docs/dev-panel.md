@@ -61,7 +61,7 @@ The creator decided on 1 January 2027 that some of this may go over the network.
 | Unseen | Nobody sees or hears them or is told that they are there. They can only look and go about. It lasts until it is pressed again. |
 | Get up | Back on their own feet, where they fell |
 | Go to a place… | The list of places, whether or not `teleport` is on |
-| The cloak | The hooded figure, so that everybody sees who is at work |
+| The cloak | The figure of a game master, one of [the Evenfolk](lore.md#the-evenfolk), so that everybody sees who is at work. Those near see them come and go. |
 | An hour on / The right time | For the whole world. Less than a day, and back. |
 | Clear, Fair, Cloudy, Drizzle, Storm, Thunder / As it comes | Holds the sky for the whole world, or lets it go |
 | Choose somebody… | Opens the Travelers page. Whoever is picked there is who the buttons down to **Let them out** are for. |

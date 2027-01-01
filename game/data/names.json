@@ -129,7 +129,8 @@
 		"thoom_f": "Frosk woman",
 		"fen_m": "Minou man",
 		"fen_f": "Minou woman",
-		"cloaked": "hooded traveller"
+		"cloaked": "hooded traveller",
+		"gamemaster": "game master"
 	},
 	"creatures": {
 		"grafted": "something",

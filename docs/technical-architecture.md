@@ -491,7 +491,7 @@ Protocol 53, archive 16. [Looks](looks.md) has the nine numbers, the pictures be
 
 **What others receive.** The byte that says which body also says, by its highest bit, whether nine more follow. A traveller as painted costs nothing extra.
 
-**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller shows none and keeps their own.
+**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller, or a game master, shows none and keeps their own.
 
 ## 0.59 · Seasons and weather
 
@@ -586,7 +586,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.60, the [guise](#060--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
-**Bodies.** `Wardrobe.BODIES` lists the painted figures and `cloaked`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps `cloaked` out of a player's hands; only [admin.gd](../game/server/admin.gd) gives it. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
+**Bodies.** `Wardrobe.BODIES` lists the painted figures, `cloaked` and, since 0.111, `gamemaster`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps those two out of a player's hands; only [admin.gd](../game/server/admin.gd) gives the second. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
 **A fault this found.** The sea bed is lowered in its shader, so the engine still judged it by its undisplaced box and dropped patches near the top of the picture. `ground.gd` now allows for it.
 
@@ -1143,6 +1143,17 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **From the console:** `jail`, `free` and `jailed` in [admin.gd](../game/server/admin.gd). With the server stopped they write to the same file.
 - **From a game master's panel:** `["gm","jail","120 Thorn"]` and `["gm","release","Thorn"]` ([gm.gd](../game/server/gm.gd)), checked and logged like the rest of their list. Only the lengths in `GAOL` ([protocol.gd](../game/protocol.gd)) are taken. `S_GM` has the names of who is in there, and is sent again when that changes. `watch` leaves a game master alone who stands in a cell without a sentence.
 - **What is said in a shut cell** is held back in `say` of [host.gd](../game/server/host.gd) from everybody who isn't in the house.
+
+## 0.111 · Who a game master is
+
+- **One more body,** `gamemaster`, at the end of `Wardrobe.BODIES`, so its place in the list goes on the wire like any other. `Wardrobe.MASTER` is who has it, `VEILED` is both who have no face, and `chosen` keeps both out of a player's hands. A save that has the plain hooded figure from `cloak` is read as the new one (`restore_record`).
+- **Both figures are sewn by [tools/cloaked.py](../tools/cloaked.py):** `sew`, `bake`, `paint`, `rig`, and the word `gamemaster` after it for the second. That one has a picture more, `gamemaster_glow.jpg`, of what shines by itself.
+- **Under the hood** is a mesh of its own, `Void`, that no light falls on and that throws no shadow (`hollow` in [painted.gd](../game/painted.gd)). The game master's has a [shader](../game/art/hood_night.gdshader) with stars that stand still while the hood turns. They are small and many, so that no two of them are eyes.
+- **[handlight.gd](../game/handlight.gd)** is the light at the hands, and the motes that stay where the hands were. The figure owns it (`Traveler.shining`). It is two draw calls and no particles. [lamps.gd](../game/lamps.gd) lights the ground about them after dark, as it does for a torch, with less than half the strength.
+- **[passing.gd](../game/passing.gd)** is how they come and go. **Nothing is sent for it.** Everybody within 50 m is always in what a client is told, and nobody walks the 10 m from there to where it shows between two words of it. So a game master who is suddenly there has come, and one who is suddenly not has gone. Somebody set down elsewhere, or given the look or freed of it, is both: shared.gd lets go of the old figure and makes a new one. The old one is kept until it has sunk. Going unseen is the same to everybody else, who are told that somebody has left. On their own screen a game master sees it just when the others do, so nothing plays there while they are unseen.
+- **When all of it is news** nobody comes: for a second and a half after one signs in, goes somewhere at once, or wakes from being a small light (`settle`).
+- **`Traveler.sunk`** is how far under the ground a figure still is. Whoever puts it where it stands takes that off. The view doesn't go down with it.
+- **The ground that opens** is a [shader](../game/art/passing.gdshader) on a box, which finds out from the depth picture what it lies on, as the Moon's ripples do. On the Low setting it isn't drawn, and the figure and the motes do without. Both are drawn once behind the loading screen ([firsts.gd](../game/firsts.gd)), so that the first arrival doesn't make the game stand still.
 
 ## 0.110 · The game master's panel
 

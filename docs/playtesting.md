@@ -3618,6 +3618,33 @@ Version 0.112.0, protocol 103, archive 34, tile check `d86ef9b6f557`. [What was 
 - **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), gaol, gm, dev_panel, teleport, roofs, landmarks, torches, signs, cast, content, tone, training, hands, chunking, accounts, sharing and select, with `tools/gm.sh`, `life.sh`, `shared.sh` and `online.sh`. GitHub runs the rest.
 - **Not tried on a Mac,** and nobody has played it.
 
+## 0.111 · Who a game master is
+
+Version 0.111.0, protocol 102, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0111--who-a-game-master-is)
+
+**Mac route, three minutes, solo.**
+1. **Shift+F12** (perhaps fn+Shift+F12) **and Next body,** until the panel says you play as the game master. They are the last in the list. You come up out of the ground.
+2. **Walk, stop and turn round.** Are the hands bright enough by day? Is it too much?
+3. **Go to a place…** and see yourself arrive there. Turn the sound on: there is a low ring.
+4. **Set the hour to night** on the same panel and walk again.
+5. **Next body** once more, and the evening folds up where you stand.
+6. **Look under the hood** of the plain one aboard ship, with a new traveler.
+
+**Mac route, three minutes, `Kettlewick.command`.** This is what the others see.
+1. **Type 4 in the Terminal window,** so that Mara is a game master. In Mara's window, with Thorn near, press Shift+F12 and **The cloak**. Watch it in Thorn's window.
+2. **Unseen,** and once more. To Thorn the ground takes her, and gives her back. In her own window she is pale meanwhile.
+3. **Go to a place…** with Mara, and then **Go to them** to come back to Thorn.
+4. **Close Mara's window,** and open it again. In Thorn's window she goes, and comes.
+- *To judge:* is it too long, at three seconds? Is it grand, or a bit much? Would it frighten somebody new? And does the game stay smooth while the ground is open?
+
+- **`tests/hooded.gd`,** a few seconds: nothing under either hood takes light or throws a shadow; only a game master's hands shine, and stop when the look comes off; motes stay where the hands were, and not across the land.
+- **`tests/passing.gd`,** a quarter of a minute, the real client on the real world: who was there already hasn't just come; they begin under the ground, only ever come up, and stand there after a second and a half; set down elsewhere, they go here and come there; signing out; the look given and taken; going unseen and being seen again; oneself, without the view going down; no more than six at once; nobody else has any of it; and nothing of it is left when the world goes.
+- **Pictures** of both figures from every side and under the hood, by day and by night, standing, walking, coming and going (`tests/hooded_views.gd`).
+- **Linux, Godot 4.7.2: 0 failures** here in route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, hooded, passing, voyage, chat, crowd, smooth, tone and dev_panel, and in `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`. GitHub runs these and all the rest for the branch.
+- **Joined with [the game master's panel](#0110--the-game-masters-panel)** of 0.110: **The cloak** there gives this figure, and takes it off again. `tests/gm.gd`, `tests/dev_panel.gd` and `tools/gm.sh` were run on both together.
+- **Another old fault of Tibb's,** which turned GitHub's tests red once. When somebody stood on the bend he was making for, near it was near enough, and from there he could cut through the corner of a wall. He looks out for that on all of his way now. `tests/tibb.gd` sets it up on purpose: 33 steps inside the wall before, none since.
+- **Not tried on a Mac.** How smoothly it runs there while the ground is open, and how it sounds, nobody knows yet.
+
 ## 0.110 · The game master's panel
 
 Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel)

@@ -254,9 +254,9 @@ func unhurt():
 	check(not mara.fight.invincible,"not from the ground")
 	mara.fight.player.health = mara.fight.player.vitality
 	ask("Mara","cloak")
-	check(mara.book.body==mara.book.HOODED and desk.told(11,Protocol.S_GM).back().cloak,"the cloak")
+	check(mara.book.body==mara.book.MASTER and desk.told(11,Protocol.S_GM).back().cloak,"the cloak")
 	ask("Mara","cloak")
-	check(mara.book.body!=mara.book.HOODED and not desk.told(11,Protocol.S_GM).back().cloak,"and out of it")
+	check(mara.book.body not in mara.book.VEILED and not desk.told(11,Protocol.S_GM).back().cloak,"and out of it")
 
 # Nobody hides behind somebody whom nothing can hurt: what would bite turns to the next.
 func shield():
@@ -593,7 +593,7 @@ func unseen():
 	ask("Mara","cloak")
 	mara.changed = true
 	w.board()
-	check(mara.book.body==mara.book.HOODED and own_eyes(mara),"and in the cloak once she puts it on")
+	check(mara.book.body==mara.book.MASTER and own_eyes(mara),"and in the cloak once she puts it on")
 	ask("Mara","cloak")
 	mara.changed = true
 	w.board()
@@ -791,7 +791,7 @@ func over():
 	w.notices.clear()
 	check("no longer" in Admin.run(desk,vault,"gm a-mara off"),"the console ends it")
 	var mara = w.people.Mara
-	check(not mara.fight.invincible and not mara.fight.unheeded and w.hidden.is_empty() and mara.peer==11 and mara.book.body!=mara.book.HOODED and not mara.gm,"and everything of it with it")
+	check(not mara.fight.invincible and not mara.fight.unheeded and w.hidden.is_empty() and mara.peer==11 and mara.book.body not in mara.book.VEILED and not mara.gm,"and everything of it with it")
 	check(desk.told(11,Protocol.S_GM).back()=={} and heard("Mara")==[Gm.LINES.unmade],"she is told")
 	var before := signs()
 	for pair in VERBS:

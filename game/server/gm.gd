@@ -79,7 +79,7 @@ func state(s) -> Dictionary:
 	var g = host.world.people.get(s.who) if s.who else null
 	if not g or not may(s.account):
 		return {}
-	return {"unhurt":g.fight.invincible,"unseen":g.unseen>0,"cloak":g.book.body==g.book.HOODED,"sky":host.world.weather.held if holding else "","hours":hours,"gaol":host.world.gaol.names()}
+	return {"unhurt":g.fight.invincible,"unseen":g.unseen>0,"cloak":g.book.body in g.book.VEILED,"sky":host.world.weather.held if holding else "","hours":hours,"gaol":host.world.gaol.names()}
 
 func tell(s):
 	var now := state(s)
@@ -104,7 +104,7 @@ func changed(account: Dictionary):
 			seen(s,g)
 			if g.fight.invincible:
 				mortal(g)
-			if g.book.body==g.book.HOODED:
+			if g.book.body in g.book.VEILED:
 				hood(g)
 		tell(s)
 		if g:
@@ -208,10 +208,10 @@ func arrive(s,g):
 	host.log_line("GM %s (%s) · arrives unseen" % [g.who,s.account.name])
 
 func hood(g) -> String:
-	g.book.cloak(g.book.body!=g.book.HOODED)
+	g.book.cloak(g.book.body not in g.book.VEILED)
 	g.changed = true
 	g.dirty = true
-	return "wears the cloak" if g.book.body==g.book.HOODED else "takes the cloak off"
+	return "wears the cloak" if g.book.body in g.book.VEILED else "takes the cloak off"
 
 func hour(g) -> String:
 	if hours>=MOST_HOURS:

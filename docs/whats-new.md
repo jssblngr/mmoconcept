@@ -11,6 +11,13 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Fort Rostock has a gaol,** in the corner by the south gate. Look for the key over the door. Gunda, Quill and Sorrel keep it, and they have things to say.
 - **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
 - **The four with doors are for whoever spoils it for the others.** A game master or your host can send them there, for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
+
+## 0.111 · Who a game master is · 1 January 2027
+
+![A figure in a coat like the evening sky, with a gold light in one hand and a blue one in the other](art/evenfolk/figure.jpg)
+
+- **A game master at work can wear a coat of their own now,** so you will know them when you see them. And you will see them come, and go.
+- **There is nobody under the hood aboard ship either.** You could see a ball in there. It's gone.
 - **Host and players update together.** Travelers keep everything.
 
 ## 0.110 · The game master's panel · 1 January 2027

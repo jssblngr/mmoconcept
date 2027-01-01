@@ -471,7 +471,10 @@ func manners(motion):
 	check(person.place.x>1312,"past a whole crowd in the end")
 	# Beside his way with a corner of a wall between, and somebody by whom he has waited
 	# for long enough: through people if he must, but never through the wall.
-	for ends in [[Vector2(1417,3976),Vector2(1417,3973.6)],[Vector2(1417.2,3973.6),Vector2(1417.2,3976)]]:
+	# And the same when he doesn't know that he is beside it: somebody stood on the last
+	# bend, and near it was near enough.
+	for ends in [[Vector2(1417,3976),Vector2(1417,3973.6),true],[Vector2(1417.2,3973.6),Vector2(1417.2,3976),true],
+			[Vector2(1417,3976),Vector2(1417,3973.6),false],[Vector2(1417.2,3973.6),Vector2(1417.2,3976),false]]:
 		check(motion.clear_spot(ends[0],0) and motion.clear_spot(ends[1],0) and not folk.clear_line(ends[0],ends[1]),"a corner in his way")
 		folk.settle(life,ends[0],ends[0].direction_to(ends[1]))
 		life.pause = 0
@@ -479,13 +482,14 @@ func manners(motion):
 		life.spot = "west road"
 		folk.depart(life,PackedVector2Array([ends[1]]))
 		life.stroll = 1e6
-		life.off = true
+		life.off = ends[2]
 		life.waiting = Folk.PATIENCE
 		var inside := 0
 		var by: Vector2 = ends[0]+Vector2(-1.6,0)
 		for i in 60*40:
 			folk.step(1.0/60,12.0,[by],{})
-			if not motion.clear_spot(person.place,0):
+			# By a hair doesn't count, as in wandering.
+			if folk.within(person.place):
 				inside += 1
 			if person.place.distance_to(ends[1])<.1:
 				break

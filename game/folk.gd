@@ -640,9 +640,10 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 		life.waiting += dt
 		if life.waiting>PATIENCE+2.0:
 			life.waiting = 0.0
-	# Back from a step aside, with a corner between here and the way. Through people if
-	# need be, but not through that.
-	var corner: bool = life.off and next!=person.place and not motion.clear_spot(next,0) and motion.clear_spot(person.place,0)
+	# A corner between here and the way: back from a step aside, or after a bend where
+	# somebody stood and near it was near enough. Through people if need be, but not
+	# through that.
+	var corner: bool = next!=person.place and not motion.clear_spot(next,0) and (life.off or within(next)) and not within(person.place)
 	if corner:
 		life.baffled = BAFFLED
 		next = person.place
@@ -679,6 +680,11 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 				# Somebody has come to stand here meanwhile. Not for long, then.
 				life.rest = minf(life.rest,3.0)
 	return false
+
+# Whether that is inside something, and not just at its edge by a hair, where a way that
+# was looked at step by step may lead.
+func within(p: Vector2) -> bool:
+	return not motion.clear_spot(p,0) and not range(8).any(func(k): return motion.clear_spot(p+Vector2.from_angle(k*TAU/8)*.02,0))
 
 # The next step toward target that comes no nearer to anybody than it must.
 # Keeps to the side it began with. The same place again if there is none.

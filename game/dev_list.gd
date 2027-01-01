@@ -169,7 +169,7 @@ static func gm(coast) -> Array:
 				net.master.bind("unhurt","off" if now.get("unhurt") else "on"),{"on":now.get("unhurt")==true,"no":up if up else "Not while you are unseen." if now.get("unseen") else ""}),
 			item("unseen","Unseen","Nobody sees or hears you, or is told that you are here. You can only look and go about. It lasts until you press it again, also when you sign out.",
 				net.master.bind("unseen","off" if now.get("unseen") else "on"),{"on":now.get("unseen")==true,"no":up})],
-			[item("cloak","The cloak","The hooded figure, so that everybody sees you are at work. Only a look.",net.master.bind("cloak"),{"on":now.get("cloak")==true}),
+			[item("cloak","The cloak","The coat of a game master, so that everybody sees you are at work. Those near you see you come and go. Only a look.",net.master.bind("cloak"),{"on":now.get("cloak")==true}),
 			item("stand","Get up","Back on your feet where you lie, with all your health.",net.master.bind("up",net.who),{"no":"" if fallen else "You are on your feet."})],
 			[item("places","Go to a place…","A list of places to go to at once.",coast.open_landmarks,{"no":up})]]],
 		["The hour, for everybody",[
@@ -252,6 +252,11 @@ static func named(coast):
 static func body(coast):
 	var next := beside(coast,1)
 	if coast.net:
+		# A development server makes game masters too, but no newcomers (world.gd).
+		for by in range(2,Wardrobe.BODIES.size()):
+			if Wardrobe.chosen(next) or next==Wardrobe.MASTER:
+				break
+			next = beside(coast,by)
 		coast.net.send("body","",next)
 	else:
 		coast.play_as(next)
