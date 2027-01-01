@@ -9,6 +9,8 @@
 # many=, foes=, creature=, variant=, ranks= and seed= are as in tests/battle.gd, and have to
 #            be the same for both, because each works out by itself which creatures there are
 # measure    looks by itself: open ground, then the battle at each level of detail, and closes
+# nearest    with measure: on Max, with only the nearest 100, 60, 40 or none of them drawn, for how
+#            many figures this computer can draw. Both programs need measure, only the client this
 # views=     a folder for a picture of each of those
 # blind      draws nothing but those pictures: for a computer without a graphics chip
 #
@@ -29,6 +31,8 @@ const LIES := 2.5                 # and a fallen creature where it fell
 const FROM := 17.0                # metres off, where the next one comes from
 const STAYS_IN := 9.0             # and how far from the middle a bot goes after one
 const EACH := 10.0                # seconds a line is about
+const ALL := 1000000
+const LIMITS := [ALL,100,60,40,0,ALL]   # the last is the first again: a computer that grew hot is slower then
 const CLOTHES := [["fine_shirt","slate","hide","","","fern"],["quilted_coat_woad","slate","ankle_wraps","felt_hat","",""],
 	["leather_chest","leather_legs","leather_boots","","leather_gloves",""],["mail_chest","mail_legs","mail_boots","mail_coif","mail_gloves","ember"],
 	["plate_chest","plate_legs","plate_boots","","plate_gloves",""],["requited_chest","requited_legs","requited_boots","","plate_gloves","sun_tabard"],
@@ -186,20 +190,91 @@ class Watch extends Node:
 		process_physics_priority = process_priority
 	var steps := 0               # sixty a second, however often it is drawn
 	var stepping := 0            # microseconds of those in all,
-	var framing := 0             # and of what is done for each picture
+	var framing := 0             # of what is done for each picture,
+	var reading := 0             # of taking in what the server tells,
+	var settling := 0            # of what Godot puts off until everybody is done: joints, above all,
+	var painting := 0            # and of its drawing, with any waiting for the graphics chip
 	var other: Watch
+	func _ready():
+		if other:
+			RenderingServer.frame_pre_draw.connect(func(): began = Time.get_ticks_usec())
+			RenderingServer.frame_post_draw.connect(func(): painting += Time.get_ticks_usec()-began)
+	func settled():
+		settling += Time.get_ticks_usec()-began
 	func _physics_process(_dt):
 		if other:
 			stepping += Time.get_ticks_usec()-other.began
 			steps += 1
+			settled.call_deferred()
 		began = Time.get_ticks_usec()
 	func _process(_dt):
 		if other:
 			framing += Time.get_ticks_usec()-other.began
+			settled.call_deferred()
+		else:
+			# Godot does this itself just before, where nobody can time it (watch).
+			began = Time.get_ticks_usec()
+			multiplayer.poll()
+			reading += Time.get_ticks_usec()-began
 		began = Time.get_ticks_usec()
+
+# Only so many figures are shown, the nearest to the traveller. The others are neither posed nor
+# drawn. They are still told of, move, bite and stand in the way, as they would if something
+# cheaper were drawn in their place. Only here: nothing in the game does this.
+class Nearest extends Node:
+	const LOOK := 10             # steps between one look round and the next
+	var coast
+	var most := ALL
+	var left_out := {}           # figure -> what of it was put out of sight
+	var beasts := {}             # which of them are creatures
+	var steps := 0
+	func _init():
+		process_physics_priority = 999999     # when everybody has moved
+	func _physics_process(_dt):
+		if steps%LOOK==0:
+			look_round()
+		steps += 1
+		for figure in left_out:
+			if not is_instance_valid(figure):
+				continue
+			# As if it had just been posed (take_shape in companion.gd and beast.gd).
+			if beasts.has(figure):
+				figure.moved = false
+			else:
+				figure.shown_turn = figure.turn
+	func look_round():
+		var ranks := []
+		var here: Vector3 = coast.hero.position
+		beasts.clear()
+		for model in coast.creatures.values():
+			beasts[model] = true
+			ranks.append([model.stood.distance_squared_to(here),model])
+		for other in coast.net.others.values():
+			if other.visible:
+				ranks.append([other.position.distance_squared_to(here),other])
+		ranks.sort_custom(func(a,b): return a[0]<b[0])
+		var out := {}
+		for i in range(most,ranks.size()):
+			out[ranks[i][1]] = true
+		for figure in left_out.keys():
+			if not is_instance_valid(figure):
+				left_out.erase(figure)
+			elif not out.has(figure):
+				for part in left_out[figure]:
+					if is_instance_valid(part):
+						part.visible = true
+				left_out.erase(figure)
+		for figure in out:
+			var parts: Array = left_out.get_or_add(figure,[])
+			for part in figure.get_children():
+				if part is Node3D and part.visible:
+					part.visible = false
+					parts.append(part)
 
 var clock: Watch
 var before: Watch
+var nearest: Nearest
+var table := []                   # what each limit came to
 var frames := PackedFloat64Array()
 var last := 0
 var watching := false
@@ -215,6 +290,7 @@ func watch(many: int,foes: int):
 	clock.other = before
 	root.add_child(before)
 	root.add_child(clock)
+	multiplayer_poll = false
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
 	# The first start on a Mac can stand still for a minute while Metal gets ready. Only time in
 	# which somebody could have answered counts.
@@ -256,6 +332,9 @@ func by_itself():
 	while coast.motion.point.distance_to(ground)<60 or coast.motion.point.distance_to(ground)>400:
 		await process_frame
 	await seconds(4)
+	if "nearest" in args:
+		await how_many()
+		return
 	await look("open ground")
 	for level in ["max","high","medium","low"]:
 		coast.display.level = level
@@ -267,6 +346,30 @@ func by_itself():
 			if not lost:
 				break
 			print("Battle · the server was lost for a moment, so that one doesn't count")
+
+# How many figures this computer can draw.
+func how_many():
+	coast.display.level = "max"
+	coast.display.dress()
+	await look("open ground")
+	nearest = Nearest.new()
+	nearest.coast = coast
+	root.add_child(nearest)
+	for most in LIMITS:
+		if most<ALL and most>=clampi(int(given.many),0,400)+clampi(int(given.foes),1,400):
+			continue
+		nearest.most = most
+		for again in 3:
+			await gathered()
+			await look("everybody drawn" if most==ALL else "nobody drawn" if most==0 else "only the nearest %d drawn" % most)
+			if not lost:
+				break
+			table.pop_back()
+			print("Battle · the server was lost for a moment, so that one doesn't count")
+	print("Battle · for one picture, in ms:")
+	print("Battle     %-27s %8s %7s %9s %8s %6s %6s %6s %6s %8s %6s" % ["","a second","people","creatures","picture","steps","told","poses","joints","drawing","rest"])
+	for row in table:
+		print("Battle     %-27s %8.0f %7d %9d %8.1f %6.1f %6.1f %6.1f %6.1f %8.1f %6.1f" % row)
 
 # Until everybody is there to be seen, and has been for a little.
 func gathered():
@@ -299,6 +402,9 @@ func look(what: String):
 	clock.steps = 0
 	clock.stepping = 0
 	clock.framing = 0
+	clock.settling = 0
+	clock.painting = 0
+	before.reading = 0
 	lost = false
 	var from: int = net.about_tick
 	var since := Time.get_ticks_usec()
@@ -319,13 +425,15 @@ func look(what: String):
 	if "blind" in args:
 		drawing = 0
 		chip = 0
-	var costs := "%.1f ms of %.1f to move everybody, %.1f to draw them%s · %d draw calls, %.1f million triangles · %d × %d %s, zoom %.0f" % [
-		clock.stepping/1000.0/maxi(1,clock.steps),STEP,(drawing+clock.framing/1000.0)/many,", %.1f on the graphics chip" % (chip/many) if chip>0 else "",
+	var costs := "%.1f ms of %.1f to move everybody, %.1f to draw them%s, %.1f to hear of them · %d draw calls, %.1f million triangles · %d × %d %s, zoom %.0f" % [
+		clock.stepping/1000.0/maxi(1,clock.steps),STEP,(drawing+clock.framing/1000.0)/many,", %.1f on the graphics chip" % (chip/many) if chip>0 else "",before.reading/1000.0/many,
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)/1e6,
 		size.x,size.y,coast.display.LEVELS[coast.display.level].name,coast.zoom]
 	print("Battle%s · %s · %s" % [" · "+what if what else "",pace,there])
 	print("Battle     ",costs)
 	words.text = pace+"\n"+there
+	var parts := [clock.stepping,before.reading,clock.framing,clock.settling,clock.painting].map(func(all): return all/1000.0/many)
+	table.append([what,many/took,seen.x/looks,seen.y/looks,took*1000/many]+parts+[took*1000/many-parts.reduce(func(a,b): return a+b)])
 	if given.has("views"):
 		RenderingServer.render_loop_enabled = true
 		for i in 3:
@@ -333,10 +441,13 @@ func look(what: String):
 		root.get_texture().get_image().save_png(given.views.path_join("battle-%s.png" % (what.replace(" ","-") if what else str(Time.get_ticks_msec()))))
 		RenderingServer.render_loop_enabled = not "blind" in args
 
+func shown(figure) -> bool:
+	return not nearest or not nearest.left_out.has(figure)
+
 func in_view() -> Vector2i:
 	var out := Vector2i.ZERO
 	for one in net.others.values():
-		out.x += int(one.visible and coast.camera.is_position_in_frustum(one.position+Vector3.UP))
+		out.x += int(one.visible and shown(one) and coast.camera.is_position_in_frustum(one.position+Vector3.UP))
 	for one in coast.creatures.values():
-		out.y += int(one.visible and coast.camera.is_position_in_frustum(one.position+Vector3.UP*.5))
+		out.y += int(one.visible and shown(one) and coast.camera.is_position_in_frustum(one.position+Vector3.UP*.5))
 	return out

@@ -61,7 +61,7 @@ func walk():
 		var way: Array = routes[name].points.map(func(p): return Vector2(p[0],p[1]))
 		var m := Motion.new()
 		m.index_map()
-		m.point = m.START
+		m.point = way[0]
 		if routes[name].toll:
 			for gate in m.map.gates:
 				m.passes["gate "+gate.gate] = true
@@ -74,9 +74,9 @@ func walk():
 			while at<way.size()-1 and m.point.distance_to(way[at])<1.2:
 				at += 1
 			stuck = 0 if at>before else stuck+1
-			# Round a tight corner, one waypoint at a time.
-			ahead = 5 if at>before else 0 if stuck>40 else ahead
-			m.step(m.point.direction_to(way[mini(at+ahead,way.size()-1)]),true,1.0/60)
+			# Round a tight corner, one waypoint at a time. Caught on it, a few steps back first.
+			ahead = 5 if at>before else ahead if stuck<=40 else -6 if stuck%160>120 else 0
+			m.step(m.point.direction_to(way[clampi(at+ahead,0,way.size()-1)]),true,1.0/60)
 			ticks += 1
 		var arrived: bool = m.point.distance_to(way[-1])<=1.0
 		out[name] = {"minutes":ticks/3600.0,"arrived":arrived}

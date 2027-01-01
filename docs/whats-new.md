@@ -13,6 +13,14 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Hosts:** it is one word in the server's console. [How](host-guide.md#game-masters)
 - **Host and players update together.** Travelers keep everything.
 
+## After 0.107 · The Marigold by night · 1 January 2027
+
+![The Marigold under way by moonlight, with the lighthouse and Pebblewick ahead](art/passage/asleep.jpg)
+
+- **There is a new picture while you sleep aboard the Marigold.** You sleep, and she doesn’t.
+- **Nobody asks the captain when they will land once they have landed.** Ask her where she goes next instead.
+- **Nobody has to update together.** Travelers keep everything.
+
 ## 0.107 · The rest of the map · 1 January 2027
 
 ![Mab's map for sale, and the marsh with the fog off it](art/map/marsh.jpg)

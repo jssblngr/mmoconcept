@@ -16,6 +16,32 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - In `Kettlewick.command`, type 4 to make Mara one.
 - [Choices, and what is still open](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0108--the-game-masters-panel) · [Tests](playtesting.md#0108--the-game-masters-panel)
 
+## After 0.107 · How many can be drawn · 1 January
+
+**Creator direction.** To draw only the nearest so many once a fight grows too large. Measured first: "Add the Mac test".
+
+**On `main` since 1 January,** at the creator's word.
+
+- **Battle Kettlewick.command has a third choice, `n`.** It draws everybody, the nearest 100, 60 and 40, then nobody, and says where the time of each picture goes. **Nothing in the game has changed,** nor its version.
+- **Needs the Mac,** about three minutes: [the route](playtesting.md#how-many-figures-a-computer-can-draw).
+- **What it decides:** whether simple figures for the rest of a crowd are worth building. [Why not simply leave them out](decisions.md#1-january--only-the-nearest-drawn)
+
+## After 0.107 · The Marigold by night · 1 January
+
+**Creator direction.** "Please rebuild the Marigold splash screen after you go to your bunk in the opening/tutorial area. Looks a little poor artistically. Use Nano Banana to make a really nice introductory image to the game." And: "if you talk to the captain after landing, you can still ask 'when do we land?' and she states 'when we get there'. Should change that :)"
+
+**On `main` since 1 January.** The creator saw a picture of it and put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check are as in 0.107, so nobody has to update together.
+
+![As it is in the game](art/passage/asleep.jpg)
+
+- **A painting in place of a picture of the game.** She is under way by moonlight with only the captain awake, and the lighthouse and Pebblewick are ahead. [How it was made, and what is in it](art/passage/landfall/README.md).
+- **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view draws very slowly nearer to the land. The sleep takes a second and a half longer, so that there is time to look.
+- **It is in memory only while somebody is aboard.** The old one was there for everybody, always.
+- **The captain's questions** are in three lists: always, at sea, in port. In port she can be asked where she goes now. Nobody else aboard had the same trouble.
+- [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)
+
+**Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0107--the-marigold-by-night).
+
 ## 0.107 · The rest of the map · 1 January
 
 **Creator direction.** Maps that lift the fog, for the rest of the world: "we should spec out where to buy these", then "Build all six".
