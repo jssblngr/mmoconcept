@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "want to prep a current release for github to try with some friends", "including server", and "can we make it so any login can have the dev console to teleport also?"
 
-**Built and tested on Linux, not tried on a Mac or on Windows.** **Host and players update together.** Version `0.106.0`, protocol 97, archive 34, tile check still `e8e5334dd43e`, on top of 0.105.
+**On `main` and published as a [release](https://github.com/jssblngr/mmoconcept/releases/tag/v0.106.0) on 1 January,** at the creator’s word. Built and tested on Linux, not tried on a Mac or on Windows. **Host and players update together.** Version `0.106.0`, protocol 97, archive 34, tile check still `e8e5334dd43e`, on top of 0.105.
 
 - **`teleport=true` in server.cfg** gives everybody who signs in the list of places, under Shift+F12. It is off unless the host turns it on. A development server always has it, so `Kettlewick.command` shows it.
 - **Nothing else of the panel** is there in shared play.
