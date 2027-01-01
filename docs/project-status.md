@@ -12,6 +12,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Nothing else of the panel** is there in shared play.
 - **The first packaged downloads since 0.36.3.** Each is about 800 MB, where 0.36.3 was 55 to 87. Nearly all of it is the painted people and their clothes. [Notes](releases/0.106.0.md).
 - **A map for the creator, after the release:** [landmarks and hunting rings round Pebblewick](hunting.md#where-around-pebblewick). It gives away where to hunt, so it stays out of the player guide.
+- **Proposed, not built:** [six more maps to buy](maps-for-sale.md), each from somebody on the way, so that the fog can lift over the whole Reach. Four things are for the creator to decide.
 - **Each download has CREDITS.txt now,** because the icons ask for their makers to be named.
 - [Choices, and what is still open](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once) · [Tests](playtesting.md#0106--anywhere-at-once)
 

@@ -707,6 +707,7 @@ Lost players need help that works. The creator chose "a world map with a fog of 
 - **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
 - **Signs give minutes, not metres,** at a steady run by road.
 - **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+- **More maps, and who sells them,** are [proposed](maps-for-sale.md) and not decided (1 January).
 
 ## 0.54 · Clear water
 
