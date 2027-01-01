@@ -20,6 +20,19 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - One cabin of the fort stands in the south-east corner now, and a cart has moved.
 - [Choices, and what is still open](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0112--the-gaol) · [Tests](playtesting.md#0112--the-long-think)
 
+## After 0.111 · A map to keep in sight · 1 January
+
+**Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.111, and no save changes.
+
+- **[The map](art/map/loose.jpg) opens beside the others as before,** until somebody takes it by the top or pulls at an edge. Then it is loose: it keeps its place, and only M and its cross close it.
+- **Any size** from 250 × 230 up to the whole screen, and from solid down to 15%.
+- **For steering it isn’t there.** The pointer steers over it, and a click or the bow’s button goes through to the world. Dragging it no longer stops you, docked or loose: you keep to your way.
+- **Kept on the computer,** for all travelers, in a corner on any screen if it was put in a corner.
+- **A map bought while it is open** lifts its fog there and then.
+- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0111--the-loose-map) · [Tests](playtesting.md#after-0111--a-map-to-keep-in-sight)
+
 ## After 0.111 · A server that stays up · 1 January
 
 **Creator direction.** "I feel like we may be at the point where having it persistent would help with testing and improving the game." Something "usable for maybe 100 players", though "I'll realistically probably only get a few". Then: "Build update & backup".

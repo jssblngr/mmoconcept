@@ -6,6 +6,7 @@ shader_type canvas_item;
 uniform sampler2D cleared : filter_linear, repeat_disable;
 uniform sampler2D mist : filter_linear, repeat_enable;
 uniform float lift = 1.0;
+uniform float strength = 1.0;    // less, and the world shows through
 const vec2 SHEET = vec2(832.0, 1248.0);
 
 void fragment() {
@@ -29,5 +30,5 @@ void fragment() {
 	vapour = mix(vapour, vec3(0.45, 0.36, 0.25), line * 0.17);
 	// The fog casts a little shade on what it is about to cover.
 	land *= 1.0 - 0.22 * smoothstep(0.0, 0.5, fog);
-	COLOR = vec4(mix(land, vapour, fog), 1.0);
+	COLOR = vec4(mix(land, vapour, fog), strength);
 }

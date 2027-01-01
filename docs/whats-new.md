@@ -12,6 +12,16 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
 - **Whoever spoils it for the others can be sent there.** A game master or your host can keep them behind the bars, where they can go about and have company, or in solitary, alone behind a door. It is for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
 
+## After 0.111 · A map to keep in sight · 1 January 2027
+
+![The map, small and a little faint, in a corner while running](art/map/loose.jpg)
+
+- **The map can stay on the screen while you run.** Take it by the top and put it where you like. Pull at an edge or a corner to make it larger or smaller.
+- **The slider at its top lets the world show through.** You stay as bright as ever on it.
+- **Once you have moved it, it stays.** Esc, a conversation and other windows leave it alone. **M** closes it, and it comes back in the same place. Two clicks on the top put it back beside the others.
+- **It isn’t in your way.** The pointer steers over it, and a click on it goes to the world. Drag it, and you run on the way you were.
+- **Nobody has to update together.** Travelers keep everything.
+
 ## 0.111 · Who a game master is · 1 January 2027
 
 ![A figure in a coat like the evening sky, with a gold light in one hand and a blue one in the other](art/evenfolk/figure.jpg)

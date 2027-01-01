@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.112 · The Long Think.** Fort Rostock has a gaol. Four cells stand open to anybody, and a game master can keep somebody behind their bars for a while, or alone in one of four others.
 
+**After 0.111 · A map to keep in sight.** Move the map where you like, make it smaller and let the world show through, and keep it open while you run.
+
 **0.111 · Who a game master is.** They have a figure of their own now, and you can see them come and go.
 
 **0.110 · The game master's panel.** A host can make somebody a game master, who can help the others from inside the game.

@@ -30,6 +30,15 @@ const SIGNS := {
 	"sign-night": [Vector2(1131,4473),23.5,12.0],
 	"sign-last": [Vector2(1036,2460),11.0,16.0],
 }
+# name: [where the window is put, or nowhere, how strong it is, zoom]
+const LOOSE := {
+	"row": [Rect2(),1.0,1.05],
+	"row-faint": [Rect2(),.5,1.05],
+	"loose-corner": [Rect2(20,110,330,300),.7,1.0],
+	"loose-large": [Rect2(190,60,900,560),.35,1.2],
+	"loose-least": [Rect2(1020,20,250,230),1.0,1.0],
+	"loose-satchel": [Rect2(560,120,520,460),.6,1.05],
+}
 var scene
 
 func _initialize():
@@ -103,6 +112,33 @@ func run():
 			scene.book.charts = [] if who=="host" else ["moonpool"]
 			scene.talk.begin(who,scene.book,{})
 			await shot("shop-"+who)
+	# Kept in sight while running about (map_window.gd).
+	for label in LOOSE:
+		if wanted and label not in wanted:
+			continue
+		var chart = scene.windows.chart
+		scene.windows.close()
+		scene.book.charts = ["north_farms","south_farms","moonpool"]
+		scene.motion.point = Vector2(1560,4300)
+		scene.stream.update(scene.motion.point)
+		scene.zoom = 12
+		scene.refresh()
+		if not chart.visible:
+			scene.open_page("map")
+		if LOOSE[label][0].has_area():
+			chart.settle_at(LOOSE[label][0])
+		chart.fade(LOOSE[label][1])
+		atlas.zoom = LOOSE[label][2]
+		atlas.following = true
+		atlas.lifting = 1.0
+		atlas.fog.set_shader_parameter("lift",1.0)
+		if label=="loose-satchel":
+			scene.open_page("satchel")
+		for i in 8:
+			scene.present(Vector2.ZERO,1.0/30)
+			await process_frame
+		scene.hint.hide()
+		await shot(label)
 	if wanted.is_empty() or "far-shop" in wanted:
 		scene.windows.close()
 		scene.book.glints = 12
