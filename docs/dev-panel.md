@@ -12,7 +12,7 @@
 
 ## Which key is which button
 
-For older routes and notes that still name the keys. Everything here is solo play only, unless it says otherwise.
+For older routes and notes that still name the keys. Everything here is solo play only, unless it says otherwise. **K** by itself opens the [key items](decisions.md#1-january--who-wants-what) since 0.109, and no longer keeps anybody from being hurt.
 
 | Group | Was on | Button |
 | --- | --- | --- |

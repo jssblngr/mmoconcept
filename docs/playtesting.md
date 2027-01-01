@@ -3604,7 +3604,10 @@ Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tests/key_items.gd`:** every thing anybody can miss has a picture and a colour of its own; no name is given away before its owner has spoken; who wants it is known past midnight; a client shows what the server knows; the coal; each loan; as many as there can be at once fit on the page; every two windows side by side, and the third, at four sizes of screen; the chest beside the satchel; Esc and the System window.
 - **`tests/tidings.gd`** for the log alone, and **`tests/chat.gd`** for both together: what shows and for how long, that neither crowds out the other, the tabs, the wheel, a click through to the world, a fall told once, and room for two windows.
 - **The tests that used one window** now use the one their page is in: satchel, atlas, bar, select, stride, system, leaning and training.
-- **Renders** at 1280 × 720 on Linux of every page, alone and together ([key items and the map](art/interface/key-items.jpg)). Not seen on a Mac.
+- **Expectations changed on purpose:** `tests/dev_panel.gd` said that K does nothing any more, because it was one of the old development keys. Now it looks that K opens the key items and nothing else, and that Shift+K and Ctrl+K still do nothing.
+- **Renders** at 1280 × 720 on Linux of every page, alone and together ([key items and the map](art/interface/key-items.jpg)).
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), 40 more around what changed, and `tools/life.sh`, `tools/shared.sh` and `tools/online.sh` with a server and two players. The rest runs on GitHub.
+- **Not tried on a Mac,** and nobody has played it.
 
 ## After 0.107 · The Marigold by night
 

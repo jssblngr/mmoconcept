@@ -906,7 +906,7 @@ func _unhandled_input(event):
 					open_page("system")
 			KEY_I: open_page("satchel")
 			KEY_K:
-				if not event.is_command_or_control_pressed():
+				if not event.shift_pressed and not event.is_command_or_control_pressed():
 					open_page("keys")
 			KEY_L:
 				if not event.shift_pressed:
