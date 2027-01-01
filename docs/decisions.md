@@ -1997,6 +1997,19 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Left in fog on purpose:** the deep woods past Fort Rostock, Smuggler's Rest and Ebbrock.
 - **Aldous sells a "Map of Cedarhearth",** which the proposal called the Timber Road. In the game that is the road from the camp to Fort Rostock.
 
+## 1 January · The Marigold by night
+
+*After 0.107, without a new version.*
+
+**Creator direction.** "make a really nice introductory image to the game", with Nano Banana, in place of the picture shown while a new traveller sleeps. And nobody should ask "When do we land?" once they have landed.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Night, and still at sea.** The line over it says that she doesn't sleep. And nobody may promise an hour of landing, so a picture of the arrival itself would be wrong half of the time.
+- **Hesper is at the wheel,** small, because she said she would bring you in.
+- **The lighthouse gives away that there is one.** The lore already has it as the first thing seen from the Marigold, and anybody on the pier sees it. Nothing hidden is in the picture, and no figures in the stars.
+- **No title on it.** "Thrice Owed" could stand there, as a film shows its name after the first scene. The place where you land stands there now. *To decide.*
+- **In port the captain is asked something else,** not less: where she goes now. Her answer is new, and the creator hasn't read it.
+
 ## 1 January · Only the nearest drawn
 
 **Creator direction.** "Beyond 100 players + 100 enemies when the game starts slowing markedly, can we implement a system that just causes excess players or creates to not render. That the game only renders the closer x amount of models closest to the player?" Then, offered a measurement first: "Add the Mac test".

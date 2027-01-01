@@ -3587,6 +3587,22 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## After 0.107 · The Marigold by night
+
+Version, protocol, archive and tile check as in 0.107. [What was decided](decisions.md#1-january--the-marigold-by-night) · [How the picture was made](art/passage/landfall/README.md)
+
+**Mac route, two minutes, solo.**
+1. **Shift+F12, Sail in again.** You choose again who you are. What you have and know stays.
+2. **Skip a step,** in the same panel, seven times. The last one is the sleep.
+3. **Watch it to the end,** in the window and in full screen. *To judge:* is there time enough to look? Is the slow drift pleasant, or would you rather it stood still? Is the writing easy to read?
+4. **Up on deck, to the captain.** "When do we land?" is gone, and "Where does she go now?" is there.
+
+- **`tests/voyage.gd`** has the captain both ways: before bed she is asked when they land and not where she goes, and in port the other way round, with the answer.
+- **Looked at in renders on Linux,** at 1280 × 720, 1280 × 800 and 1720 × 720, with all three lines up. Nothing is cut off on the first two. On the wide one the top of the mainmast is.
+- **`tests/voyage_views.gd`** no longer ran, because its travellers lacked the colours chosen at the barber's mirror, and runs again. `asleep=3,8` takes the picture while they sleep.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
+- **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show.
+
 ## 0.107 · The rest of the map
 
 Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map)

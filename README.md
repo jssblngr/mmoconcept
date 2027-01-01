@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.107 · The Marigold by night.** A new picture while you sleep on the way over, and a captain who knows when she has landed.
+
 **0.107 · The rest of the map.** Six more maps to buy, each from somebody who lives at the edge of that country.
 
 **0.106 · Anywhere at once.** For playtests, a host can let everybody go to any place on a list. And there are downloads again.

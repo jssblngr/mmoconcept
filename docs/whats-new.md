@@ -4,6 +4,14 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
+## After 0.107 · The Marigold by night · 1 January 2027
+
+![The Marigold under way by moonlight, with the lighthouse and Pebblewick ahead](art/passage/asleep.jpg)
+
+- **There is a new picture while you sleep aboard the Marigold.** You sleep, and she doesn’t.
+- **Nobody asks the captain when they will land once they have landed.** Ask her where she goes next instead.
+- **Nobody has to update together.** Travelers keep everything.
+
 ## 0.107 · The rest of the map · 1 January 2027
 
 ![Mab's map for sale, and the marsh with the fog off it](art/map/marsh.jpg)
