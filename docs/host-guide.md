@@ -352,7 +352,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.108.0 build uses protocol 99, so the server and every player must update together. Saves and land are as in 0.106. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.
+The 0.108.0 build uses protocol 99, so the server and every player must update together. Saves and land are as in 0.107. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.
+
+The 0.107.0 build uses protocol 98, so the server and every player must update together. Saves and land are as in 0.106, and nothing needs setting up.
 
 The 0.106.0 build uses protocol 97, so the server and every player must update together. Saves and land are as in 0.105. There is one new setting, `teleport`, and it is off. To turn it on, add `teleport=true` to the lines under `[server]` in server.cfg ([section 12](#12-settings-servercfg)). Nothing else needs setting up.
 

@@ -1145,6 +1145,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sent away** is an account id and a time in memory. `accept` in [host.gd](../game/server/host.gd) asks for it after the password or the token, so nobody else learns of it. A restart or `enable ACCOUNT` lets them in.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.107 · The rest of the map
+
+- **Six more entries in [maps.json](../game/data/maps.json), and six more colours on `regions.png`.** Selling, paying, saving and the fog are as they were in [0.55](#055--the-map-and-the-signposts). [atlas.py](../tools/atlas.py) keeps the corners of each part (`FAR`), and lays the new ones only on what no map had.
+- **`fog_line` in [atlas.gd](../game/atlas.gd)** puts the words under the map together. `wanting` finds the map: that of the part you stand in, or else one whose seller stands in the same part. Each map says for itself who has it (`ask`).
+- **It is the client's own picture** of where residents stand and which maps are owned. The server is asked nothing new, and no message changed. The protocol went up only because both ends need the same maps.
+
 ## 0.106 · Anywhere at once
 
 - **`teleport` in server.cfg** ([settings.gd](../game/server/settings.gd)) sets `teleports` on the world, as a development server does by itself. The welcome says so, and [dev_list.gd](../game/dev_list.gd) then puts the list of places on the panel. That only shows or hides a button.

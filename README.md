@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.108 · The game master's panel.** A host can make somebody a game master, who can help the others from inside the game.
 
+**0.107 · The rest of the map.** Six more maps to buy, each from somebody who lives at the edge of that country.
+
 **0.106 · Anywhere at once.** For playtests, a host can let everybody go to any place on a list. And there are downloads again.
 
 **0.105 · Lying fallow.** There is one field in South Farms that nobody sows. Whoever sleeps under it is left alone, even by the Moon.
