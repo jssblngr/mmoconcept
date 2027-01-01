@@ -24,6 +24,43 @@ func put(file_path: String,text: String):
 	f.store_string(text)
 	f.close()
 
+# Who a traveler cannot be called after, and that it is nobody else.
+func names():
+	for who in ["Tarn","tarn","TARN","Lull","Josune","Hesper","Rudd","Plash","Wren","Sedge","Marrow","Bailiff","Pebblewick","Gm","Gamemaster","Admin"]:
+		check(Vault.reserved(who),who+" is kept")
+	for who in ["Mara","Ember","Tarna","Brammel","Lulla","Marigold","Keeper","Fighter","Of","Xo"]:
+		check(not Vault.reserved(who),who+" is free")
+	# As the files themselves have it, so that whoever is added next is kept as well. A new
+	# file of people who have a "name" each fails here until Vault.names_in_game reads it.
+	var known := []
+	for title in found("res://data/residents.json","title"):
+		known.append(title.split("  ·  ")[0])
+	check(known.size()>60,"residents are found")
+	for file in DirAccess.get_files_at("res://data"):
+		if file.ends_with(".json") and not file in NOT_PEOPLE:
+			known.append_array(found("res://data/"+file,"name"))
+	check("Hesper Rudd" in known,"and those aboard")
+	for who in known:
+		for word in who.split(" "):
+			check(Vault.reserved(word),"%s is kept, of %s" % [word,who])
+
+# Files in which a "name" is a path or a sign in the sky.
+const NOT_PEOPLE := ["classes.json","zodiac.json"]
+
+# Everything a data file has under a key, however deep.
+func found(file: String,key: String) -> Array:
+	var out := []
+	var left := [JSON.parse_string(FileAccess.get_file_as_string(file))]
+	while left:
+		var part = left.pop_back()
+		if part is Dictionary:
+			if part.get(key) is String:
+				out.append(part[key])
+			left.append_array(part.values())
+		elif part is Array:
+			left.append_array(part)
+	return out
+
 # What is in the backup folder, oldest first.
 func zips(vault) -> Array:
 	var all := Array(DirAccess.get_files_at(vault.path("backups"))).filter(func(f): return f.ends_with(".zip"))
@@ -129,7 +166,7 @@ func run():
 		check(Vault.valid_account_name(good),"accept account "+good)
 	for bad in ["","ab","../etc","a/b","a b","x".repeat(25),"con\\x","...",".hidden","-dash"]:
 		check(not Vault.valid_account_name(Vault.canonical(bad)),"reject account "+bad.c_escape())
-	check(Vault.reserved("Tarn") and Vault.reserved("admin") and not Vault.reserved("Mara"),"reserved names")
+	names()
 	check(Vault.password_problem("mara","short")!="" and Vault.password_problem("mara","MARA")!="" and Vault.password_problem("mara","x".repeat(129))!="","weak passwords refused")
 	check(Vault.password_problem("mara","a quiet harbor")=="","reasonable password")
 
@@ -216,6 +253,8 @@ func run():
 	check(vault.import_character(source,"mara").begins_with("Imported Wren"),"import legacy traveler")
 	check(FileAccess.get_file_as_string(source)==before,"legacy file unchanged")
 	check(vault.owners.get("Wren")==mara.id,"imported traveler owned")
+	check(Vault.reserved("Wren") and w.join("Wren",8,mara.id)=="","whoever had a name before it was kept still has it")
+	w.leave("Wren")
 	check(not vault.import_character(source,"thorn").begins_with("Imported"),"cannot import a name twice")
 	check(vault.import_character(source,"thorn","Wrenna").begins_with("Imported") and vault.owners.Wrenna==thorn.id,"import under a new name")
 	check(not vault.import_character(source,"nobody").begins_with("Imported"),"import needs an account")

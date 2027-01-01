@@ -3627,6 +3627,20 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## After 0.111 · Names that are spoken for
+
+Version, protocol, archive and tile check as in 0.111. [What was decided](decisions.md#1-january--names-that-are-spoken-for)
+
+**Mac route, two minutes, signed in to a server that runs this.**
+1. **Make a traveler called Lull,** then Plash, then Pebblewick. Each should say that the name is spoken for.
+2. **Make one called Tarna.** That should work.
+
+- **`tests/accounts.gd`:** who is kept and who is free, every name in `game/data` against the list, and a traveler from before who has such a name still gets in.
+- **`tests/online.gd`:** a real server refuses "lull", "GM" and "Pebblewick".
+- **On the code before,** the new `accounts` fails on every name that was free, and on nothing else.
+- **Linux, Godot 4.7.2, 0 failures, before and after:** the seven core suites, accounts, sharing, select, content, tibb, voyage, guise and wire. After only: online, life and shared. [GitHub's whole run](https://github.com/jssblngr/mmoconcept/actions/runs/53211416612) passed on `26cd7dc2`, as it had on the `main` it was made from.
+- **Not tried on a Mac,** and nobody has typed these names at the gate by hand.
+
 ## After 0.111 · Backups that outlast a crash
 
 Version, protocol, archive and tile check as in 0.111. No change for players. [What is kept](host-guide.md#7-backups)
