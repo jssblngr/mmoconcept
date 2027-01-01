@@ -1,6 +1,6 @@
-# One panel for development, and later for a GM
+# One panel, for development and for a game master
 
-**The solo panel is built,** in 0.103. **Everybody can have its list of places in shared play** since 0.106, if the host turns on `teleport` ([decision](decisions.md#1-january--anywhere-at-once)). **The GM's part is a proposal,** and nothing of it is built or decided.
+**The solo panel is built,** in 0.103. **Everybody can have its list of places in shared play** since 0.106, if the host turns on `teleport` ([decision](decisions.md#1-january--anywhere-at-once)). **A game master has a list of their own** on the live server since 0.110 ([decision](decisions.md#1-january--the-game-masters-panel)).
 
 ![The panel, beside the bar](art/interface/development.jpg)
 
@@ -49,17 +49,28 @@ For older routes and notes that still name the keys. Everything here is solo pla
 
 **How it is made** and how to add to it: [technical architecture](technical-architecture.md#0103--the-development-panel). **A route to try it:** [playtesting](playtesting.md#0103--one-key-for-all-of-it).
 
-## The part that needs a decision first
+## The game master's list
 
-[AGENTS.md](../AGENTS.md) says: "Keep every gameplay decision on the server and admin commands off the network." A GM menu on the live server puts some of them on the network. So the creator has to change that rule knowingly before anything of it is built.
+The creator decided on 1 January 2027 that some of this may go over the network. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel) · [How a host makes one](host-guide.md#game-masters)
 
-**Proposed for the live server, not decided:**
-- **Being a GM is given on the server's own machine,** in its console, to an account by name. Nothing a client sends can make anybody one.
-- **The server sends the list of what a GM may do,** and the panel shows only that. It checks every request again. A changed client gets nothing by asking.
-- **Every use is written into the server's log,** with who, what and when.
-- **What stays in the console:** accounts, invitations, passwords, backups, restoring and stopping the server.
-- **A small list to begin with:** say something to everybody, hour and weather, go to somebody or fetch them, put somebody back on their feet, get somebody unstuck, send somebody away. Giving experience or things comes last, if at all, because it touches everybody's saves.
-- **How a GM looks is there already:** `cloak NAME` in the server window gives them the hooded figure ([host guide](host-guide.md)). It gives no powers.
-- **Play and work apart.** A GM who learns or wins something with these powers cheapens it for the others. Either the powers belong to a traveler of their own, or using one ends what could be learned for a while.
+![The game master's panel](art/interface/gamemaster.jpg)
 
-**The smallest step to try it:** the panel is filled from a list already, and has a short list of its own on the private development server. Two or three commands could be tried there next, since that server is nobody's real world.
+| Button | Does |
+| --- | --- |
+| Nothing hurts | Nothing can hurt them, and no creature minds them. They learn nothing meanwhile, and for a minute after. |
+| Unseen | Nobody sees or hears them or is told that they are there. They can only look and go about. It lasts until it is pressed again. |
+| Get up | Back on their own feet, where they fell |
+| Go to a place… | The list of places, whether or not `teleport` is on |
+| The cloak | The hooded figure, so that everybody sees who is at work |
+| An hour on / The right time | For the whole world. Less than a day, and back. |
+| Clear, Fair, Cloudy, Drizzle, Storm, Thunder / As it comes | Holds the sky for the whole world, or lets it go |
+| Choose somebody… | Opens the Travelers page. Whoever is picked there is who the next six are for. |
+| Go to them / Bring them here | To where they are, or to where the game master is |
+| Send them to a place… | Opens the list of places for them. The game master stays. |
+| Back on their feet | With all their health, where they lie |
+| Get them unstuck | To the nearest font, from below ground too |
+| Send them away… | Asks first. Signs them out, for ten minutes. |
+| Everybody near you: Send them all to a place… | The same for everybody within 15 metres, whose names it says |
+| Say something to all… | One line that everybody who is signed in reads |
+
+**Never on it:** accounts, invitations, passwords, backups, restoring, stopping the server and making somebody a game master.

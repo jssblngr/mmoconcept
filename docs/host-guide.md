@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.107.0. The server uses protocol 98 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.110.0. The server uses protocol 101 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -233,12 +233,14 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `invites` / `revoke CODE` | List or cancel unused codes |
 | `accounts` | Accounts and their travelers |
 | `recover ACCOUNT` | One-time code your friend enters under Forgot password (24 hours) |
-| `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
-| `kick NAME` | Sign a traveler out. They can return. |
+| `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out. `enable` also lets somebody back in whom a game master has sent away. |
+| `kick NAME` | Sign a traveler out. They can return at once. |
 | `say MESSAGE` | A notice to everyone online |
 | `weather` | The month, the sky, how cold it is and how much snow lies. It only tells; nothing changes the weather of a real world. |
 | `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are, and to be born to those people (0.91). Signs them out first. They keep everything and are not paid twice. |
-| `cloak NAME` | Gives a game master the hooded figure, or takes it off again. Only a look: it gives no powers. |
+| `gm` | Who is a game master |
+| `gm ACCOUNT` / `gm ACCOUNT off` | Makes an account a game master, or ends it, at once ([below](#game-masters)) |
+| `cloak NAME` | Gives somebody the hooded figure, or takes it off again. Only a look: it gives no powers. A game master can do it themselves. |
 | `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
 | `legacy` / `import FILE ACCOUNT [Name]` | Bring an older traveler across (section 9) |
@@ -258,6 +260,31 @@ Stopping safely saves every traveler and writes a backup. If the server crashes 
 If the computer loses power, a Linux server loses about the last five seconds, and in our tests it never lost a traveler. It asks the disk every few seconds to finish writing. On a Mac it asks too, but a Mac may say yes too early. On Windows it can't ask, and the server says so when it starts: there a power cut can cost the last half minute, and in the worst case a traveler has to come from a backup.
 
 **Players come back by themselves.** When the server stops, their game waits for three minutes. If it is up again by then, they are back where they stood without a password. After a crash it takes about half a minute before the server can start again.
+
+### Game masters
+
+A game master can help from inside the game, without your server's window. Make one only of somebody you would trust with the whole evening. It can be you.
+
+**Give them a second account for it,** with an invitation of its own, and leave the one they play with as it is. Every traveler on a game master's account has the powers. An account can be signed in once at a time, so with two they can also have both open at once.
+
+1. Look up the account with `accounts`. It is the account, not the traveler.
+2. Type `gm ACCOUNT`. If they are in the game, they are told at once. Otherwise it is there when they sign in.
+3. In the game they press **Shift+F12** (on a Mac laptop perhaps fn+Shift+F12).
+4. `gm ACCOUNT off` ends it, at once as well. `gm` alone says who is one.
+
+**What they can do:** go anywhere, go to somebody or bring them, send somebody or everybody near to a place on the list, put somebody back on their feet, get somebody unstuck, send somebody away for ten minutes, say something to everybody, and change the hour and the sky for everybody. And nothing can hurt them, if they turn that on. [Every button](dev-panel.md#the-game-masters-list)
+
+**They can also go unseen,** and watch and listen without anybody knowing. The [player guide](player-guide.md#if-something-goes-wrong) tells players that this can happen. The log has when it begins and ends, and `who` in your window shows them as `unseen`.
+
+**What they can't do:** give anybody anything, or touch accounts, invitations, passwords or backups. They can't stop the server or make another game master. That is all still done here.
+
+**The server's log has everything they do,** on lines marked `GM`. To see only those on a Linux server:
+
+```bash
+journalctl -u clearing | grep "GM "
+```
+
+**Ask them for a password they use nowhere else.** Whoever has it has all of the above.
 
 ## 7. Backups
 
@@ -328,6 +355,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.110.0 build uses protocol 101, so the server and every player must update together. Saves and land are as in 0.109. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.
 
 The 0.107.0 build uses protocol 98, so the server and every player must update together. Saves and land are as in 0.106, and nothing needs setting up.
 

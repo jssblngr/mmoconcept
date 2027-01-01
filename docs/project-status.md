@@ -1,19 +1,34 @@
-# Thrice Owed · POC 0.109.0
+# Thrice Owed · POC 0.110.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.109 · A map to keep in sight · 1 January
+## After 0.110 · A map to keep in sight · 1 January
 
 **Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
 
-**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.109, and no save changes.
+**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.110, and no save changes.
 
 - **[The map](art/map/loose.jpg) opens beside the others as before,** until somebody takes it by the top or pulls at an edge. Then it is loose: it keeps its place, and only M and its cross close it.
 - **Any size** from 250 × 230 up to the whole screen, and from solid down to 15%.
 - **For steering it isn’t there.** The pointer steers over it, and a click or the bow’s button goes through to the world. Dragging it no longer stops you, docked or loose: you keep to your way.
 - **Kept on the computer,** for all travelers, in a corner on any screen if it was put in a corner.
 - **A map bought while it is open** lifts its fog there and then.
-- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0109--the-loose-map) · [Tests](playtesting.md#after-0109--a-map-to-keep-in-sight)
+- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0110--the-loose-map) · [Tests](playtesting.md#after-0110--a-map-to-keep-in-sight)
+
+## 0.110 · The game master's panel · 1 January
+
+**Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", knowing that it changes the rule about admin commands on the network. Then, the same day: "GMs can be invisible, so they can spy on players :)" and "able to teleport people, even groups of people".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check still `e8e5334dd43e`, on top of 0.109.
+
+- **The host makes somebody a game master** in the server's own console: `gm ACCOUNT`, and `gm ACCOUNT off`. Nothing in the game can.
+- **[Shift+F12 is then their list](art/interface/gamemaster.jpg):** nothing hurts, places, the hour and the sky for everybody, and for one player: go to them, bring them, send them to a place, raise them, get them unstuck, send them away. Everybody within 15 metres can be sent to a place at once. And a line for everybody.
+- **Unseen,** they are for everybody else as if signed out. They can only look, listen and go about.
+- **Nobody gains by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing. Nothing can be given away.
+- **Every use is in the server's log,** and whoever it is done to is told by whom.
+- **Accounts, invitations, backups and stopping the server** stay in the console.
+- In `Kettlewick.command`, type 4 to make Mara one.
+- [Choices, and what is still open](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel) · [Tests](playtesting.md#0110--the-game-masters-panel)
 
 ## 0.109 · Who wants what · 1 January
 
@@ -135,7 +150,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The list of places** was wider than a window of 1280 and lay over the bar. It fits now.
 - [Choices, and what is still open](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel) · [Tests](playtesting.md#0103--one-key-for-all-of-it)
 
-**Next, and not before the creator decides it:** the same panel for a GM on the live server. [What is proposed](dev-panel.md#the-part-that-needs-a-decision-first), and the rule it would change.
+**The same panel for a game master** on the live server came with [0.110](#0110--the-game-masters-panel--1-january).
 
 ## 0.102 · At your word · 29 December
 
