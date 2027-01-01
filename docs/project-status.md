@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I think tools should just take up a regular inventory space and need to be equipped in your weapon slot. Fishing lures and bait can either be used directly from the inventory, or equipped as ranged ammo. Should have a ranged ammo spot. A fishing pole takes two hands to wield." Shown the plan below and its risk: "Map and tools".
 
-**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.113.0`, protocol 104, archive 35, tile check still `e8e5334dd43e`, on top of 0.111. (0.112 is the gaol's, on a branch of its own.)
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.113.0`, protocol 104, archive 35, tile check still `e8e5334dd43e`, on top of 0.111. (0.112 is the gaol's, on a branch of its own.)
 
 ![The rod in the satchel, in both hands, and what is on its hook](art/interface/tools.jpg)
 
