@@ -169,8 +169,7 @@ var animals := {}
 var swings := []
 var blows := []          # blades on their way round to a creature
 var bites := []
-var panel_open := false
-var panel_ledger := false
+var pages_open := {}      # the windows that are open -> the page each shows (windows.gd)
 var talking := false
 var anchor := Vector2.ZERO
 var was_online := false
@@ -472,8 +471,7 @@ func baseline():
 	book_id = coast.book.get_instance_id()
 	heard = f.events.duplicate()
 	heard_time = f.message_time
-	panel_open = coast.panel.visible
-	panel_ledger = coast.panel.ledger
+	pages_open = open_pages()
 	talking = coast.talk.visible
 	anchor = coast.motion.point
 
@@ -723,16 +721,23 @@ func resolve(f):
 func position_of(actor) -> Vector2:
 	return coast.motion.point if actor==coast.hero else actor.point
 
+func open_pages() -> Dictionary:
+	var out := {}
+	for window in coast.windows.opened:
+		out[window] = window.page
+	return out
+
+# One sound, also when one window makes room for another or all of them close.
 func interface():
-	var panel = coast.panel
-	if panel.visible!=panel_open:
-		if settle<=0:
-			if panel.visible:
-				play("ui_ledger_open" if panel.ledger else "ui_satchel")
-			else:
-				play("ui_ledger_close" if panel_ledger else "ui_satchel")
-		panel_open = panel.visible
-	panel_ledger = panel.ledger if panel.visible else panel_ledger
+	var now := open_pages()
+	if settle<=0:
+		var come: Array = now.keys().filter(func(w): return not pages_open.has(w))
+		var gone: Array = pages_open.keys().filter(func(w): return not now.has(w))
+		if come:
+			play("ui_ledger_open" if now[come[0]]=="ledger" else "ui_satchel")
+		elif gone:
+			play("ui_ledger_close" if gone.any(func(w): return pages_open[w]=="ledger") else "ui_satchel")
+	pages_open = now
 	if coast.talk.visible and not talking and settle<=0:
 		play("ui_page")
 	talking = coast.talk.visible

@@ -1008,6 +1008,22 @@
    "changes": "Black background removed; foreground set to white on transparent for tinting."
   },
   {
+   "id": "key",
+   "path": "res://icons/hud/key.svg",
+   "group": "hud",
+   "concept": "Key items",
+   "suggested_for": [
+    "keys"
+   ],
+   "original_name": "key",
+   "author": "Lorc",
+   "source": "lorc/key",
+   "source_url": "https://game-icons.net/1x1/lorc/key.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
    "id": "health",
    "path": "res://icons/hud/health.svg",
    "group": "hud",
@@ -3176,6 +3192,246 @@
    "author": "Caro Asercion",
    "source": "caro-asercion/clothesline",
    "source_url": "https://game-icons.net/1x1/caro-asercion/clothesline.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "stool",
+   "path": "res://icons/lost/stool.svg",
+   "group": "lost",
+   "concept": "The short stool",
+   "suggested_for": [
+    "key stool"
+   ],
+   "original_name": "bar-stool",
+   "author": "Delapouite",
+   "source": "delapouite/bar-stool",
+   "source_url": "https://game-icons.net/1x1/delapouite/bar-stool.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "spoon",
+   "path": "res://icons/lost/spoon.svg",
+   "group": "lost",
+   "concept": "The good spoon",
+   "suggested_for": [
+    "key spoon"
+   ],
+   "original_name": "spoon",
+   "author": "Lorc",
+   "source": "lorc/spoon",
+   "source_url": "https://game-icons.net/1x1/lorc/spoon.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "mug",
+   "path": "res://icons/lost/mug.svg",
+   "group": "lost",
+   "concept": "A blue cup",
+   "suggested_for": [
+    "key cup"
+   ],
+   "original_name": "coffee-mug",
+   "author": "Lorc",
+   "source": "lorc/coffee-mug",
+   "source_url": "https://game-icons.net/1x1/lorc/coffee-mug.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "ribbon",
+   "path": "res://icons/lost/ribbon.svg",
+   "group": "lost",
+   "concept": "A white ribbon",
+   "suggested_for": [
+    "key ribbon"
+   ],
+   "original_name": "ribbon",
+   "author": "Lorc",
+   "source": "lorc/ribbon",
+   "source_url": "https://game-icons.net/1x1/lorc/ribbon.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "bundle",
+   "path": "res://icons/lost/bundle.svg",
+   "group": "lost",
+   "concept": "A lunch in a cloth",
+   "suggested_for": [
+    "key lunch"
+   ],
+   "original_name": "swap-bag",
+   "author": "Lorc",
+   "source": "lorc/swap-bag",
+   "source_url": "https://game-icons.net/1x1/lorc/swap-bag.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "bone",
+   "path": "res://icons/lost/bone.svg",
+   "group": "lost",
+   "concept": "A small bone",
+   "suggested_for": [
+    "key knuckle"
+   ],
+   "original_name": "crossed-bones",
+   "author": "Lorc",
+   "source": "lorc/crossed-bones",
+   "source_url": "https://game-icons.net/1x1/lorc/crossed-bones.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "whistle",
+   "path": "res://icons/lost/whistle.svg",
+   "group": "lost",
+   "concept": "A tin whistle",
+   "suggested_for": [
+    "key whistle"
+   ],
+   "original_name": "whistle",
+   "author": "Delapouite",
+   "source": "delapouite/whistle",
+   "source_url": "https://game-icons.net/1x1/delapouite/whistle.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "oil-can",
+   "path": "res://icons/lost/oil-can.svg",
+   "group": "lost",
+   "concept": "A can of oil",
+   "suggested_for": [
+    "key oilcan"
+   ],
+   "original_name": "oil-can",
+   "author": "Delapouite",
+   "source": "delapouite/oil-can",
+   "source_url": "https://game-icons.net/1x1/delapouite/oil-can.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "arrow",
+   "path": "res://icons/lost/arrow.svg",
+   "group": "lost",
+   "concept": "Maude the arrow",
+   "suggested_for": [
+    "key maude"
+   ],
+   "original_name": "broadhead-arrow",
+   "author": "Lorc",
+   "source": "lorc/broadhead-arrow",
+   "source_url": "https://game-icons.net/1x1/lorc/broadhead-arrow.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "pot",
+   "path": "res://icons/lost/pot.svg",
+   "group": "lost",
+   "concept": "A pot of fish glue",
+   "suggested_for": [
+    "key gluepot"
+   ],
+   "original_name": "covered-jar",
+   "author": "Delapouite",
+   "source": "delapouite/covered-jar",
+   "source_url": "https://game-icons.net/1x1/delapouite/covered-jar.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "waterskin",
+   "path": "res://icons/lost/waterskin.svg",
+   "group": "lost",
+   "concept": "A full waterskin",
+   "suggested_for": [
+    "key waterskin"
+   ],
+   "original_name": "waterskin",
+   "author": "Delapouite",
+   "source": "delapouite/waterskin",
+   "source_url": "https://game-icons.net/1x1/delapouite/waterskin.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "tally",
+   "path": "res://icons/lost/tally.svg",
+   "group": "lost",
+   "concept": "A notched stick",
+   "suggested_for": [
+    "key tally"
+   ],
+   "original_name": "tally-mark-5",
+   "author": "Delapouite",
+   "source": "delapouite/tally-mark-5",
+   "source_url": "https://game-icons.net/1x1/delapouite/tally-mark-5.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "jar",
+   "path": "res://icons/lost/jar.svg",
+   "group": "lost",
+   "concept": "A jar of purple",
+   "suggested_for": [
+    "key shellpurple"
+   ],
+   "original_name": "mason-jar",
+   "author": "Caro Asercion",
+   "source": "caro-asercion/mason-jar",
+   "source_url": "https://game-icons.net/1x1/caro-asercion/mason-jar.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "knot",
+   "path": "res://icons/lost/knot.svg",
+   "group": "lost",
+   "concept": "A knotted cord",
+   "suggested_for": [
+    "key cord"
+   ],
+   "original_name": "knot",
+   "author": "Delapouite",
+   "source": "delapouite/knot",
+   "source_url": "https://game-icons.net/1x1/delapouite/knot.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "hot-cup",
+   "path": "res://icons/lost/hot-cup.svg",
+   "group": "lost",
+   "concept": "A hot cup for Tovin",
+   "suggested_for": [
+    "key hotcup"
+   ],
+   "original_name": "coffee-cup",
+   "author": "Delapouite",
+   "source": "delapouite/coffee-cup",
+   "source_url": "https://game-icons.net/1x1/delapouite/coffee-cup.html",
    "licence": "CC BY 3.0",
    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
    "changes": "Black background removed; foreground set to white on transparent for tinting."

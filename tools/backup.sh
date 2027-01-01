@@ -89,7 +89,7 @@ server() {
     # shellcheck disable=SC2029
     ssh -t "$login" "if [ \$(id -u) = 0 ]; then s=; else s=sudo; fi; \$s /opt/clearing/copies.sh allow '$(cat "$home/key.pub")'" || {
         echo "That didn't work. Can you sign in with: ssh $login"
-        echo "If you can, the server is older than 0.107. Update it there: sudo /opt/clearing/update.sh"
+        echo "If you can, the server is 0.106 or older. Update it there: sudo /opt/clearing/update.sh"
         return 1
     }
     echo "${login#*@}" >"$home/address"

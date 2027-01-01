@@ -23,8 +23,8 @@ func shot(label: String):
 
 func page(name: String,label:=""):
 	scene.refresh()
-	if not scene.panel.visible or scene.panel.page!=name:
-		scene.open_page(name)
+	scene.windows.close()
+	scene.open_page(name)
 	scene.hint.hide()
 	await shot(label if label else name)
 
@@ -71,12 +71,33 @@ func run():
 	await page("satchel")
 	b.bag.merge({"silk":16,"scute":7,"hare_pelt":14,"crown":1,"surf":1,"slate":1},true)
 	await page("satchel","satchel-over")
+	# What is carried for somebody, and who wants what: by itself, then beside the map.
+	var Needs = preload("res://needs.gd")
+	var all: Dictionary = Needs.today(scene.today())
+	var ids := all.keys()
+	b.visits.append_array(["rod","training_bow"])
+	for i in 3:
+		b.errands.asked[ids[i]] = scene.today()
+	for i in [1,3]:
+		b.errands.held[all[ids[i]].thing] = scene.today()
+	scene.panel.looked_at = all[ids[1]].thing
+	await page("keys")
+	scene.open_page("map")
+	net.hear("Thorn","Did you find it?")
+	net.hear("Mara","I did. Now whose was it?")
+	scene.fight.log_event("You defeat the granary rat.")
+	await shot("keys-map")
+	scene.hud.tidings.turn("log")
+	await shot("activity")
+	scene.hud.tidings.turn("log")
+	scene.hud.tidings.quiet()
 	await page("ledger")
+	await page("abilities")
 	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Ash","Fennel","Mara","Pike","Thorn","Wren"],"out":["Thorn"],"in":["Wren"],"friends":["Bracken","Thorn","Wren"]}))
 	net.select("Thorn")
 	await page("travelers")
 	scene.system.open("settings")
-	scene.panel.hide()
+	scene.windows.close()
 	await shot("system-settings")
 	scene.system.open("keys")
 	await shot("system-keys")

@@ -173,9 +173,9 @@ func escape():
 	key(KEY_ESCAPE)
 	aboard()
 	key(KEY_M,true)
-	check(not scene.panel.visible,"Command-M is not the map")
+	check(not scene.windows.any(),"Command-M is not the map")
 	key(KEY_M)
-	check(scene.panel.visible and scene.panel.page=="map","M is")
+	check(scene.windows.showing("map"),"M is")
 	key(KEY_M)
 	scene.system.open()
 	scene.survey(true)
@@ -185,11 +185,11 @@ func escape():
 # Sailing in again (0.58), and System is the one window there is aboard.
 func aboard():
 	scene.dev.use("sail")
-	check(scene.voyage!=null and not scene.panel.visible,"it sails")
+	check(scene.voyage!=null and not scene.windows.any(),"it sails")
 	check(scene.dock.visible and scene.dock.pages()==["system"],"with only the cog to press")
 	key(KEY_M)
 	key(KEY_I)
-	check(not scene.panel.visible,"no map or satchel at sea")
+	check(not scene.windows.any(),"no map or satchel at sea")
 	scene.following = true
 	key(KEY_ESCAPE)
 	check(not scene.following and not system.visible,"Esc first stops you aboard")

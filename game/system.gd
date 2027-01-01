@@ -35,9 +35,9 @@ const COLUMNS := [
 			["Q","Take up your bow, or not"],
 		]],
 		["Windows",[
-			["C","Character"],
-			["I / L","Satchel, ledger"],
-			["A","Abilities, and your bar"],
+			["C / I","Character, satchel"],
+			["K","Key items"],
+			["A / L","Abilities and your bar, ledger"],
 			["M","Map"],
 			["Shift + G","Show your own clothes"],
 			["O","Travelers","online"],

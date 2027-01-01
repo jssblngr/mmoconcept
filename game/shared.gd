@@ -77,8 +77,8 @@ func start(args):
 	gate.build(self)
 	roster = Roster.new()
 	roster.build(self)
-	coast.panel.guest = roster
-	coast.panel.add_child(roster)
+	coast.windows.social.guest = roster
+	coast.windows.social.add_child(roster)
 	coast.dock.fit()
 	refresh_server()
 	var mp: SceneMultiplayer = multiplayer
@@ -90,7 +90,6 @@ func start(args):
 	mp.server_disconnected.connect(on_lost)
 	mp.peer_packet.connect(on_packet)
 	coast.panel.request_change.connect(func(id,remove): send("wear",id,"off" if remove else "on"))
-	coast.hud.shared = true
 	coast.hud.hide()
 	coast.dock.hide()
 	if quick and target:
@@ -495,10 +494,10 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				phase = "select"
 				gate.show_characters(characters,data[1],true)
 			elif kind=="host":
-				lobby.note("Host · "+data[1])
-				coast.fight.log_event("Message from your host")
+				lobby.note("Host · "+data[1],20)
 			elif kind=="alert":
-				lobby.note(data[1])
+				# The log shows it now. Both keep it.
+				lobby.note(data[1],0)
 				coast.fight.log_event(data[1])
 			else:
 				lobby.note(data[1])
@@ -510,8 +509,7 @@ func teardown_world():
 	coast.stop()
 	coast.fight.events.clear()
 	coast.talk.hide()
-	if coast.panel.visible:
-		coast.panel.toggle()
+	coast.windows.close()
 	coast.system.hide()
 	coast.dev.hide()
 	if coast.landmarks:

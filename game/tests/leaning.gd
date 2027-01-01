@@ -205,6 +205,7 @@ func server():
 func solo():
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
+	var skills = scene.windows.skills
 	scene.set_physics_process(false)
 	await process_frame
 	scene.clock.running = false
@@ -226,10 +227,10 @@ func solo():
 	var asks: String = Lean.DATA.classes.anchor.asks
 	check(rows.call().any(func(r): return r.key==asks),"solo: Hale can be asked")
 	check(Lean.stands_for(b,"drillmaster")=="","and isn’t called anything yet")
-	check(scene.panel.chart.find(Chart.at(Lean.DATA.classes.anchor.spot))=="","nor is anything on the chart")
+	check(skills.chart.find(Chart.at(Lean.DATA.classes.anchor.spot))=="","nor is anything on the chart")
 	scene.respond(asks)
 	check(scene.talk.message==Lean.DATA.classes.anchor.tells and Lean.stands_for(b,"drillmaster")=="anchor","solo: he says what he is")
-	check(scene.panel.chart.find(Chart.at(Lean.DATA.classes.anchor.spot))=="anchor","and it is on the chart")
+	check(skills.chart.find(Chart.at(Lean.DATA.classes.anchor.spot))=="anchor","and it is on the chart")
 	check(rows.call().filter(func(r): return scene.talk.leans(r)).size()==1,"a small chart beside his lesson")
 	go.call("master")
 	check(rows.call().filter(func(r): return r.kind=="lesson" and not scene.talk.leans(r)).map(func(r): return r.key)==["hilt"],"but none beside the hilt")
@@ -243,17 +244,17 @@ func solo():
 	check(scene.talk.message in Lean.DATA.pure.captain.Earth or b.heard.has("captain/lean"),"solo: Orla has noticed")
 	# Both leaves of the ledger.
 	scene.talk.hide()
-	scene.panel.open("ledger")
-	check(not scene.panel.chart.visible,"solo: the ledger opens at the training")
-	scene.panel.act(["chart","leaf"])
-	check(scene.panel.chart.visible and scene.panel.leaning,"solo: and turns to the chart")
-	scene.panel.open("satchel")
-	check(not scene.panel.chart.visible,"which stays in the ledger")
-	scene.panel.open("ledger")
-	check(scene.panel.chart.visible,"where it was left")
+	skills.open("ledger")
+	check(not skills.chart.visible,"solo: the ledger opens at the training")
+	skills.act(["chart","leaf"])
+	check(skills.chart.visible and skills.leaning,"solo: and turns to the chart")
+	skills.open("abilities")
+	check(not skills.chart.visible,"which stays in the ledger")
+	skills.open("ledger")
+	check(skills.chart.visible,"where it was left")
 	b.viewing = true
-	scene.panel.settle()
-	check(not scene.panel.chart.visible,"and never in shared play")
+	skills.settle()
+	check(not skills.chart.visible,"and never in shared play")
 	b.viewing = false
 	# Kept, and read again: the marks are ones any save of this version may hold.
 	b.file = "user://leaning.json"

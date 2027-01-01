@@ -89,13 +89,13 @@ func running(label: String):
 func pages():
 	off()
 	running("running")
-	for page in [[KEY_I,"satchel"],[KEY_C,"character"],[KEY_L,"ledger"],[KEY_M,"map"]]:
+	for page in [[KEY_I,"satchel"],[KEY_C,"character"],[KEY_K,"keys"],[KEY_L,"ledger"],[KEY_M,"map"]]:
 		off()
 		key(page[0])
-		check(game.panel.visible and game.panel.page==page[1],"the %s opens" % page[1])
+		check(game.windows.showing(page[1]),"the %s opens" % page[1])
 		running("and does not stop you")
 		key(page[0])
-		check(not game.panel.visible,"it closes")
+		check(not game.windows.any(),"it closes")
 		running("nor does closing it")
 	off()
 	key(KEY_I)

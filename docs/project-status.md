@@ -1,8 +1,8 @@
-# Thrice Owed · POC 0.107.0
+# Thrice Owed · POC 0.109.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.107 · A server that stays up · 1 January
+## After 0.109 · A server that stays up · 1 January
 
 **Creator direction.** "I feel like we may be at the point where having it persistent would help with testing and improving the game." Something "usable for maybe 100 players", though "I'll realistically probably only get a few". Then: "Build update & backup".
 
@@ -13,6 +13,20 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The [host guide](host-guide.md#which-one-to-rent) has today's prices** and what each computer might hold. A hundred people [still fit](playtesting.md#a-hundred-people-in-0106), with less to spare than in 0.79.
 - **It waits for the next published version.** 0.106.0 doesn't let backups be fetched yet.
 - [What was tested, and a Mac route](playtesting.md#a-rented-server-kept-up-and-copied) · [Why it is so](decisions.md#1-january--a-server-that-stays-up)
+
+## 0.109 · Who wants what · 1 January
+
+**Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107 and the steadier running. No save changes.
+
+- **[Key items](art/interface/key-items.jpg) (K)** is the third tab beside the satchel. In your pocket, still to find, and your tools. Whose a thing is stays open until its owner has said that they miss it.
+- **Who wants a thing is remembered as long as you have it.** Until now that was forgotten at midnight, while the thing stayed.
+- **The rod was nowhere to be seen** because a loan is a mark on the traveler and no item. The same was true of the bow and the heavy hilt. All of them are on the page now.
+- **Four windows,** which stand side by side. Two fit on a 1280 wide screen and on the Air. The buttons at the lower right stand in the same groups.
+- **The log is with the chat** at the lower left, in solo play as well. Folded, both kinds show as they come. The tabs **Chat** and **Activity** each open the last 80 lines. Until now the log kept three.
+- **A friend’s fall** is told once on the screen, not twice.
+- [Choices, and what is still open](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log) · [Tests](playtesting.md#0109--who-wants-what)
 
 ## After 0.107 · Steadier running · 1 January
 

@@ -55,9 +55,9 @@ func run():
 	await shot("bar-torch")
 	scene.open_page("abilities")
 	scene.bar.hover = 5
-	var at: Rect2 = scene.panel.sources.find_key("where") if scene.panel.sources.find_key("where") else Rect2(18,380,300,50)
-	scene.panel.hover = at.get_center()
-	scene.panel.queue_redraw()
+	var at: Rect2 = scene.windows.skills.sources.find_key("where") if scene.windows.skills.sources.find_key("where") else Rect2(18,380,300,50)
+	scene.windows.skills.hover = at.get_center()
+	scene.windows.skills.queue_redraw()
 	await shot("abilities")
 	b.take_bow(true)
 	settle()

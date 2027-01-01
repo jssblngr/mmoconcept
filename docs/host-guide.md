@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.107.0. The server uses protocol 98 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.109.0. The server uses protocol 100 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -306,7 +306,7 @@ It copies all of them to `KettlewickBackups` in your home folder at once, and ag
 - **To stop it:** `sh tools/backup.sh stop`. What you have stays.
 - **On another Linux computer** use `sh tools/backup.sh`, which says what to add to crontab.
 
-The server has to be 0.107 or newer for this.
+The server has to be newer than 0.106 for this.
 
 Keep backups private. They contain password hashes and the server's private identity key. Passwords themselves are never stored.
 
@@ -381,7 +381,7 @@ It fetches the newest published version, checks the download and tries it out wh
 - **If the new version doesn't come up, or has fewer accounts or travelers than there were,** the old one and its world are put back by themselves. It says so.
 - **If your connection breaks meanwhile,** it goes on by itself. What it did is in `/opt/clearing/update.log`.
 - **To go back later:** `sudo /opt/clearing/update.sh undo`. That puts back the version before **and the world as it was then,** because older versions can't always read newer travelers. What was played since is set aside in `world-data/replaced-DATE`. It can go back one version.
-- **A server from before 0.107** hasn't got `update.sh` yet. Fetch and run it once as in [step 4](#4-bring-a-linux-vps-online): it sees that there is a server and updates it.
+- **A server of 0.106 or older** hasn't got `update.sh` yet. Fetch and run it once as in [step 4](#4-bring-a-linux-vps-online): it sees that there is a server and updates it.
 - **It needs about 3 GB free** and keeps the version before, another 1.3 GB.
 
 **Update the live world about once a week, and only to published versions.** Every player has to download 800 MB again each time, and can't play until they have. Try daily changes on your own server at home. F5 from a newer `main` can't join the live one.
@@ -391,6 +391,8 @@ On Windows or a Mac, stop the server, put the new program in place of the old an
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.109.0 build uses protocol 100, so the server and every player must update together. Saves and land are as in 0.107, and nothing needs setting up.
 
 The 0.107.0 build uses protocol 98, so the server and every player must update together. Saves and land are as in 0.106, and nothing needs setting up.
 
