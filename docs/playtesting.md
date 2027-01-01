@@ -3720,7 +3720,7 @@ Version 0.113.0, protocol 104, archive 35, tile check `e8e5334dd43e`. [What was 
 - **It found one fault before anybody else could:** a client that asked to *wear* a rod stopped the server in the middle of that request. Now it is refused.
 - **Expectations changed on purpose** in archery, atlas, bar, fishing, gm, key_items, loan, picture, voyage, weapons, wire and peers: a loan is a thing in the satchel and no longer a mark, and a row is one longer. In `tests/fishing.gd` a better rod is in hand from the next time one begins, and no longer in the middle of a cast.
 - **Renders** at 1280 × 720 on Linux: the satchel, the character page with each tool, the Abilities page, the rod carried and cast by day and at night ([three of them](art/interface/tools.jpg)).
-- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), accounts, sharing, select, and 27 more around what changed. With a server and two players: RESULTS_TOGETHER. The rest runs on GitHub.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), accounts, sharing, select, and about 30 more around what changed. With a server and two players: `life.sh`, `fishing.sh`, `shared.sh`, `online.sh`, `gm.sh`, `loan.sh`, `hands.sh`, `forge.sh`, `chest.sh` and `torches.sh`. The rest runs on GitHub.
 - **Not tried on a Mac,** and nobody has played it.
 
 ## 0.109 · Who wants what
