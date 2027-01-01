@@ -494,6 +494,7 @@ func solo():
 	check(v.looking<0 and not scene.system.visible,"and so does Esc, which does nothing else")
 	scene.interact()
 	check(v.speaking=="captain" and v.parley.page.text==v.says.captain.rest,"she sends them to bed")
+	check("ask When do we land?" in keys() and "ask What are the islands like?" in keys() and not "ask Where does she go now?" in keys(),"at sea they can ask when she lands: %s" % [keys()])
 	v.close()
 	scene.set_view(1)
 	v.put_at(Voyage.BEDSIDE,Plan.BELOW)
@@ -534,6 +535,12 @@ func solo():
 	v.close()
 	await change_to("dwarf")
 	check(scene.hero.body=="dwarf_m" and v.stage()==Voyage.PORT,"no, a dwarf")
+	# Nobody asks the captain when they will land once they have (creator).
+	v.talk("captain")
+	check(v.parley.page.text==v.says.captain.port and not "ask When do we land?" in keys() and "ask What are the islands like?" in keys(),"she has landed, and isn't asked when: %s" % [keys()])
+	pick("ask Where does she go now?","the captain in port")
+	check(v.parley.page.text==v.says.captain.asks_in_port["Where does she go now?"],"but where she goes next")
+	v.close()
 	# Whoever comes in at night finds the deck lit, and by day the lanterns are out.
 	for h in [[23.0,true],[12.0,false]]:
 		scene.clock.hour = h[0]
