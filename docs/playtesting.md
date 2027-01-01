@@ -3659,6 +3659,20 @@ Version 0.112.0, protocol 103, archive 34, tile check `d86ef9b6f557`. [What was 
 - **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), gaol, gm, dev_panel, teleport, roofs, landmarks, torches, signs, cast, content, tone, training, hands, chunking, accounts, sharing and select, with `tools/gm.sh`, `life.sh`, `shared.sh` and `online.sh`. GitHub runs the rest.
 - **Not tried on a Mac,** and nobody has played it.
 
+## After 0.111 · Names that are spoken for
+
+Version, protocol, archive and tile check as in 0.111. [What was decided](decisions.md#1-january--names-that-are-spoken-for)
+
+**Mac route, two minutes, signed in to a server that runs this.**
+1. **Make a traveler called Lull,** then Plash, then Pebblewick. Each should say that the name is spoken for.
+2. **Make one called Tarna.** That should work.
+
+- **`tests/accounts.gd`:** who is kept and who is free, every name in `game/data` against the list, and a traveler from before who has such a name still gets in.
+- **`tests/online.gd`:** a real server refuses "lull", "GM" and "Pebblewick".
+- **On the code before,** the new `accounts` fails on every name that was free, and on nothing else.
+- **Linux, Godot 4.7.2, 0 failures, before and after:** the seven core suites, accounts, sharing, select, content, tibb, voyage, guise and wire. After only: online, life and shared. [GitHub's whole run](https://github.com/jssblngr/mmoconcept/actions/runs/53211416612) passed on `26cd7dc2`, as it had on the `main` it was made from.
+- **Not tried on a Mac,** and nobody has typed these names at the gate by hand.
+
 ## After 0.111 · A map to keep in sight
 
 Version, protocol, archive and tile check as in 0.111. [What was decided](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0111--the-loose-map)

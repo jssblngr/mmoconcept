@@ -374,6 +374,11 @@ func first():
 	ash.json(["create","Tarn"])
 	await wait(func(): return ash.of(Protocol.S_NOTICE).size()>0)
 	check(ash.of(Protocol.S_NOTICE).back()[0]=="create","resident names reserved")
+	for who in ["lull","GM","Pebblewick"]:
+		var heard := ash.of(Protocol.S_NOTICE).size()
+		ash.json(["create",who])
+		await wait(func(): return ash.of(Protocol.S_NOTICE).size()>heard)
+		check(ash.of(Protocol.S_NOTICE).size()==heard+1 and "spoken for" in ash.of(Protocol.S_NOTICE).back()[1],"nobody can be called "+who)
 	ash.json(["create","Ember"])
 	await wait(func(): return ash.of(Protocol.S_CHARACTERS).size()>1)
 	check(ash.of(Protocol.S_CHARACTERS).back().characters.map(func(c): return c.name)==["Ember"],"create traveler")
