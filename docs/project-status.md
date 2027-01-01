@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
 
-**On the branch `claude/festive-ramanujan-gq46y3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
 
 ![Under the hood before and now](art/evenfolk/hood.jpg)
 
