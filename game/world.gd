@@ -69,6 +69,7 @@ var notices := []
 var habitat
 var people := {}
 var dev := false      # a development server (host.gd): bodies can be changed
+var teleports := false   # everybody may go to any landmark at once (server.cfg, for playtests)
 var drops := {}
 var furrows = Furrows.new()     # where bodies were dragged
 var strays := Strays.new()   # the lost lights that healers bring home
@@ -145,6 +146,7 @@ class Guest:
 	var saved := []
 	var speaker := ""
 	var pulled := -120
+	var went := -1000     # when they last went somewhere at once (go_at_once)
 	var last_health := 1.0
 	var idle_tick := 0
 	var kindled := 0.0     # seconds a lit ember has been held to their dark one
@@ -762,6 +764,12 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.book.guise = Wardrobe.Guise.carry(g.book.body,key,g.book.guise)
 		g.book.body = key
 		g.book.apply_training()
+	elif verb=="goto":
+		var stop := landmark(id)
+		if not teleports or stop.is_empty() or tick-g.went<GOES_EVERY:
+			return {}
+		go_at_once(g,stop)
+		result = {"went":stop[0]}
 	elif verb=="outfit" and key in ["gear","painted"] and g.book.geared!=(key=="gear"):
 		g.book.geared = key=="gear"
 		f.log_event(Wardrobe.outfit_line(g.book.geared))
@@ -2271,6 +2279,36 @@ func make_room(m,guest):
 			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot) and m.hold_gates(m.point,spot)==spot:
 				m.point = spot
 				return
+
+# To a place on the list of landmarks at once, where the server allows it (teleports).
+# A client only says which one, as "group:stop". Those with a canoe are for solo play.
+const GOES_EVERY := 180       # ticks: new land is made ready each time
+static func landmark(id: String) -> Array:
+	var at := id.split(":")
+	if id.length()>7 or at.size()!=2 or not at[0].is_valid_int() or not at[1].is_valid_int():
+		return []
+	var groups: Array = Content.data("landmarks").get("groups",[])
+	var group := int(at[0])
+	var n := int(at[1])
+	if group<0 or group>=groups.size() or n<0 or n>=groups[group].stops.size() or groups[group].stops[n][2]:
+		return []
+	return groups[group].stops[n]
+
+func go_at_once(g: Guest,stop: Array):
+	var m = g.fight.motion
+	g.went = tick
+	interrupt(g)
+	making.stop(g.who,"left")
+	g.tending = false
+	g.speaker = ""
+	g.book.reviewing = ""
+	g.fight.engaged = null
+	wake_around(stop[1])
+	m.point = m.resume(stop[1])
+	make_room(m,g)
+	for l in lucids.with(g.who):
+		lucids.appear(l,g)
+	g.fight.log_event("Landmark · "+stop[0])
 
 func pull(g: Guest):
 	var m = g.fight.motion

@@ -3546,6 +3546,22 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.106 · Anywhere at once
+
+Version 0.106.0, protocol 97, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once)
+
+**Mac route, three minutes, `Kettlewick.command`.**
+1. **In Mara's window press Shift+F12** (perhaps fn+Shift+F12) and choose **Go to a place…**, then Cedarhearth. How long is it before the town looks finished?
+2. **Send Thorn to the same place.** They stand side by side.
+3. **Start a fight and leave it that way.**
+
+**With friends, from the downloads.** Set `teleport=true` in server.cfg first ([host guide](host-guide.md#12-settings-servercfg)).
+- *To judge:* does the download open on Windows and on a Mac with only the steps in How to play.txt? Is 800 MB too much to ask? Does anybody get lost by going everywhere at once?
+
+- **`tests/teleport.gd`,** a few seconds: nobody is moved where it is off, nor to a place that isn't on the list; every place on it is open ground; not twice within three seconds; two at one place stand side by side; not for the fallen; and server.cfg with and without the setting.
+- **`tools/online.sh`** has it over a real encrypted connection, refused before the restart and allowed after it.
+- **The real client in a window,** on Linux, from the pier in Pebblewick to Cedarhearth: there 46 ms after the click, with the town drawn in the first picture.
+
 ## 0.105 · Lying fallow
 
 Version 0.105.0, protocol 96, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#30-december--lying-fallow) · [How it works](technical-architecture.md#0105--lying-fallow)

@@ -251,6 +251,7 @@ func first():
 	await wait(func(): return unpinned.last_auth("welcome"),6)
 	check(Protocol.clean_pem(str(unpinned.last_auth("welcome").get("certificate","")))==pem,"welcome carries the certificate for first-use pinning")
 	check(not unpinned.last_auth("welcome").has("token") and unpinned.last_auth("welcome").get("dev")==false,"welcome reveals nothing private")
+	check(unpinned.last_auth("welcome").get("teleport")==false,"and that nobody can teleport here, unless the host says so")
 	unpinned.shut()
 
 	# Version and malformed handshakes
@@ -569,6 +570,27 @@ func ask(c: Conn):
 	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].get("message")=="It keeps a night warm." and r[3]==WHO),"and the answer comes back")
 	c.json(["act",number+2,"bye","",""])
 	service.stop()
+	# Whoever asks to be moved where the host has not allowed it stays where they are (0.106).
+	var here := place(c.of(Protocol.S_PICTURE).back(),"Ember")
+	c.json(["act",number+3,"goto",FORT,""])
+	var seen: int = c.of(Protocol.S_PICTURE).size()
+	await wait(func(): return c.of(Protocol.S_PICTURE).size()>seen+20)
+	check(here.is_finite() and here.distance_to(place(c.of(Protocol.S_PICTURE).back(),"Ember"))<1.0,"a client that asks to teleport is not moved")
+
+# Fort Rostock, inside: a place on the list of landmarks (data/landmarks.json).
+const FORT := "0:3"
+
+# The same server with teleport=true in its server.cfg (tools/online.sh).
+func teleported(c: Conn):
+	var to: Vector2 = preload("res://content.gd").data("landmarks").groups[0].stops[3][1]
+	await wait(func(): return c.of(Protocol.S_PICTURE).size()>3)
+	var from := place(c.of(Protocol.S_PICTURE).back(),"Ember")
+	c.json(["act",1.0,"goto","0:99",""])
+	c.json(["act",2.0,"goto","../../etc",""])
+	c.json(["act",3.0,"goto",FORT,""])
+	await wait(func(): return place(c.of(Protocol.S_PICTURE).back(),"Ember").distance_to(to)<5)
+	check(from.distance_to(to)>1000 and place(c.of(Protocol.S_PICTURE).back(),"Ember").distance_to(to)<5,"where the host allows it they are there at once (from %s)" % from)
+	check(c.state=="connected" and c.of(Protocol.S_CLOSE).is_empty(),"and still connected")
 
 # Where a traveller stands, from the raw snapshot (Protocol.put_row).
 func place(b: PackedByteArray,_who: String) -> Vector2:
@@ -608,6 +630,7 @@ func second():
 	var r: Array = await attempt({"op":"login","account":"ash","password":"embers in the grate"})
 	check(r[1].get("op")=="accepted","account survives restart")
 	var c: Conn = r[0]
+	check(c.last_auth("welcome").get("teleport")==true,"the welcome says that everybody can teleport here")
 	c.complete()
 	await wait(func(): return c.of(Protocol.S_CHARACTERS).size()>0)
 	var list = c.of(Protocol.S_CHARACTERS).back().characters
@@ -616,4 +639,5 @@ func second():
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
 	forecast(c,"the same weather after a restart")
 	one_sky(c,"the sky after a restart")
+	await teleported(c)
 	c.shut()

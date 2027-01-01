@@ -155,6 +155,7 @@ func start(args):
 	last_backup = Time.get_ticks_msec()
 	world = World.new(coast.motion,vault.characters_dir())
 	world.dev = dev
+	world.teleports = dev or settings.values.teleport
 	world.scribe = Scribe.new()
 	Archive.scribe = world.scribe
 	var disk := Disk.new()
@@ -169,6 +170,8 @@ func start(args):
 	world.named.falls = World.Named.read(vault.named())
 	world.lucids.restore(vault.lucids())
 	log_line("Weather · "+world.weather.describe())
+	if settings.values.teleport:
+		log_line("Everybody may go anywhere at once (teleport in server.cfg).")
 	var native: Array = [null,""] if "native=off" in args else Melee.find()
 	if native[0]:
 		world.rely_on(native[0])
@@ -384,7 +387,7 @@ func authenticate(peer: int,data: PackedByteArray):
 			# There is more room at another door. They are gone in a moment.
 			return reply(peer,{"op":"welcome","name":settings.values.name,"version":Protocol.version(),"door":better})
 		reply(peer,{"op":"welcome","name":settings.values.name,"motd":settings.values.motd,"version":Protocol.version(),
-			"registration":settings.values.registration,"certificate":cert_pem,"dev":dev})
+			"registration":settings.values.registration,"certificate":cert_pem,"dev":dev,"teleport":world.teleports})
 		return
 	if not gate.hello:
 		return deny(peer,"malformed","Say hello first.")
@@ -874,6 +877,9 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 	var result: Dictionary = world.action(g,number,verb,id,key)
 	if result.erase("sails"):
 		cross(s,g)
+		return
+	if result.has("went"):
+		log_line("%s went to “%s” at once" % [s.who,result.went])
 		return
 	if result:
 		send(s.peer,Protocol.S_RECORD,[{},[],result,id])

@@ -1966,3 +1966,19 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **The risk.** If everybody sleeps there, nobody is left to bring along. It pays less, it is a walk of a minute or two from Pebblewick, and friends can see it. Whether that is enough shows only in play. The first things to change would be `a_day` and `part` in [fallow.json](../game/data/fallow.json).
 
 **Not decided.** Whether there should ever be another such place, further out.
+
+## 1 January · Anywhere at once
+
+*Version 0.106.0.*
+
+**Creator direction.** "can we make it so any login can have the dev console to teleport also?", for a first evening with friends.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The host turns it on,** with `teleport=true` in server.cfg, and it is off to begin with. So a world where people should find things for themselves stays as it is.
+- **Only teleporting.** The hour, the weather, lessons and the rest touch everybody, or what is saved.
+- **Places on the list only,** and not to another player. Those with a canoe are left out, because canoes are for solo play.
+- **Not once somebody has fallen,** so that rescue keeps its meaning. It is a way out of a fight before that.
+- **Three seconds between two of them,** because the server makes new land ready each time.
+- **A lucid comes along.**
+
+**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).

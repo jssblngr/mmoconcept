@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.105.0. The server uses protocol 96 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.106.0. The server uses protocol 97 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -74,7 +74,7 @@ This is a good proof that everything works, and good for evenings at home. The w
 
 ### Set it up
 
-1. Get **TheClearingServer-0.36.3-Windows.zip** from the [GitHub release](https://github.com/jssblngr/mmoconcept/releases), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
+1. Get **ThriceOwedServer-0.106.0-Windows.zip** from the [GitHub release](https://github.com/jssblngr/mmoconcept/releases), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
 2. Before extracting, right-click the ZIP, choose Properties, tick **Unblock** and choose OK. This stops Windows warning about each file inside.
 3. Extract to a plain folder such as `C:\ClearingServer`.
    - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
@@ -127,17 +127,17 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.36.3/`, which Git ignores:
+That writes these files to `dist/0.106.0/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| TheClearing-0.36.3-Windows.zip | Players on Windows (x86-64) |
-| TheClearing-0.36.3-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| TheClearing-0.36.3-Linux-x86_64.zip | Players on Linux (x86-64) |
-| TheClearingServer-0.36.3-Linux-x86_64.zip | Most VPS plans |
-| TheClearingServer-0.36.3-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
-| TheClearingServer-0.36.3-Windows.zip | A Windows PC server |
-| TheClearingServer-0.36.3-Mac.zip | A Mac server |
+| ThriceOwed-0.106.0-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.106.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.106.0-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.106.0-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.106.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| ThriceOwedServer-0.106.0-Windows.zip | A Windows PC server |
+| ThriceOwedServer-0.106.0-Mac.zip | A Mac server |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -153,7 +153,7 @@ These steps assume Ubuntu 24.04 and that you can open Terminal on your Mac. Repl
 2. Copy the server package up:
 
 ```bash
-scp ~/path/to/dist/0.36.3/TheClearingServer-0.36.3-Linux-x86_64.zip root@ADDRESS:
+scp ~/path/to/dist/0.106.0/ThriceOwedServer-0.106.0-Linux-x86_64.zip root@ADDRESS:
 ```
 
 3. Sign in to the VPS and install:
@@ -167,11 +167,11 @@ apt update && apt install -y unzip
 ```
 
 ```bash
-unzip TheClearingServer-0.36.3-Linux-x86_64.zip
+unzip ThriceOwedServer-0.106.0-Linux-x86_64.zip
 ```
 
 ```bash
-cd "The Clearing Server 0.36.3 Linux x86_64" && sh install-linux.sh
+cd "Thrice Owed Server 0.106.0 Linux x86_64" && sh install-linux.sh
 ```
 
 The installer copies the server to /opt/clearing and creates a `clearing` user with no login. It starts the server as a service that restarts after crashes and reboots. It does not open any firewall port.
@@ -327,7 +327,9 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
-To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.106.0 build uses protocol 97, so the server and every player must update together. Saves and land are as in 0.105. There is one new setting, `teleport`, and it is off. To turn it on, add `teleport=true` to the lines under `[server]` in server.cfg ([section 12](#12-settings-servercfg)). Nothing else needs setting up.
 
 The 0.105.0 build uses protocol 96, so the server and every player must update together. The land has changed in one small place, and the tile check with it. Saves are as in 0.104. Who lies fallow, and what has yet to settle for whom, is kept in `lucid.json` in world-data with the rest about lucids. Stop the server with `stop`, as always: whoever is in the Fallow at that moment counts as asleep there from then on. Nothing needs setting up.
 
@@ -503,6 +505,7 @@ Stop the server before editing world-data/server.cfg.
 | port | 32732 | UDP port |
 | registration | invite | invite, open (anyone who can reach the server) or closed |
 | max_players | 24 | Travelers in the world at once, up to 1,000. Watch `status` as you raise it, and keep `max_connections` well above it. |
+| teleport | false | `true` lets everybody who is signed in go anywhere at once: Shift+F12, then **Go to a place…**. Meant for playtests. The list names hidden places too, and it is a way out of any fight, though not once somebody has fallen. Each use is written in the server’s log. Nothing else of the development panel is there. |
 | max_connections | 48 | Including people at the gate |
 | doors | 0 | How many UDP ports the server uses, from `port` on. 0 lets it choose: one for every hundred of `max_players`. See [below](#more-than-100-people). |
 | characters_per_account | 4 | |

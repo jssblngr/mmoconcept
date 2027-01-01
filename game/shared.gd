@@ -58,6 +58,8 @@ var sailing := {}      # a passage under way: what the server was last told
 var told := 0.0        # and how long ago
 var dev: bool:         # a development server, whose development panel has something on it (dev_list.gd)
 	get: return welcome.get("dev",false)==true
+var teleport: bool:    # whether this server lets everybody go anywhere at once (likewise)
+	get: return welcome.get("teleport",false)==true
 
 func start(args):
 	coast = get_parent()
@@ -512,6 +514,8 @@ func teardown_world():
 		coast.panel.toggle()
 	coast.system.hide()
 	coast.dev.hide()
+	if coast.landmarks:
+		coast.landmarks.hide()
 	coast.action.hide()
 	coast.bar.hide()
 	coast.orders.hear([])

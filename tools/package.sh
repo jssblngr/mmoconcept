@@ -71,8 +71,13 @@ bundle_connect() {
 finish() {
     # $1 folder, $2 archive name
     cp "$work/NOTICES.txt" "$1/NOTICES.txt"
+    # The icons are CC BY, so whoever gets a download has to be able to read whose they are.
+    cp "$root/game/CREDITS.md" "$1/CREDITS.txt"
     echo "$version $revision" >"$1/VERSION.txt"
     (cd "$(dirname "$1")" && rm -f "$dist/$2.zip" && zip -qry "$dist/$2.zip" "$(basename "$1")")
+    # Each is over a gigabyte unpacked, and all of them at once could fill the disk of the
+    # computer GitHub lends. The Mac one stays: the Mac server is made from it.
+    case "$2" in ThriceOwed-*-Mac) ;; *) rm -rf "$1" ;; esac
     echo "  wrote dist/$version/$2.zip"
 }
 
@@ -90,6 +95,7 @@ if [ "$only" != servers ]; then
     mkdir -p "$m"
     export_preset "macOS" "$work/mac.zip"
     (cd "$m" && unzip -q "$work/mac.zip")
+    rm "$work/mac.zip"
     cp "$root/docs/player-guide.md" "$m/How to play.txt"
     bundle_connect "$m"
     finish "$m" "ThriceOwed-$version-Mac"

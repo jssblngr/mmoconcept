@@ -77,7 +77,7 @@ Playing together
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | Shift+G | Show the clothes you wear, or your people’s painted outfit |
-| Shift+F12 | Solo play only: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
+| Shift+F12 | With friends: **Go to a place…**, a list of places to go to at once, if your host has turned that on. Otherwise nothing opens. Alone: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
 | P | Change places with the traveler closest to you. Run up behind someone, press it, and run on past them. |
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |

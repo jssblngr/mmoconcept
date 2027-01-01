@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.105.0, 30 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.106.0, 1 January 2027.** It is played from the `main` branch or as a [download](https://github.com/jssblngr/mmoconcept/releases/latest), alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.106 · Anywhere at once.** For playtests, a host can let everybody go to any place on a list. And there are downloads again.
 
 **0.105 · Lying fallow.** There is one field in South Farms that nobody sows. Whoever sleeps under it is left alone, even by the Moon.
 
@@ -184,7 +186,9 @@ The first two show the whole region to scale, with the northern lakes and other 
 
 ## Play
 
-You need the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and nothing else. There is no up-to-date download: the packaged [releases](https://github.com/jssblngr/mmoconcept/releases) stop at 0.36.3, from before this world was built.
+**To join a friend's world,** get the [download](https://github.com/jssblngr/mmoconcept/releases/latest) for Windows, Mac or Linux. You also need the host's address and an invitation code: [player guide](docs/player-guide.md).
+
+**To play from this repository,** you need the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and nothing else. `main` is often newer than the download, and host and players need the same version.
 
 ### Alone
 
