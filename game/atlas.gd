@@ -287,13 +287,33 @@ func _draw():
 	draw_line(Vector2(10,y),Vector2(WIDE-10,y),Color("615638"),1)
 	glyph("map",Vector2(27,y+22),20,GOLD)
 	words(coast.whereabouts(),Vector2(46,y+28),WIDE-60,16,PAPER)
-	snug(Content.hint(fog_note()),Vector2(46,y+48),WIDE-60,13,MUTED)
+	snug(fog_line(),Vector2(46,y+48),WIDE-60,13,MUTED)
 
-# What to say about the fog. Out where no map reaches, Ula has none to sell.
+# What to say about the fog. Out where no map reaches, nobody has one to sell.
 func fog_note() -> String:
 	if Wardrobe.CHARTS.keys().all(coast.book.has_chart):
 		return "map_all"
 	return "map_beyond" if part_at(lay(traveller()))=="" else "map_fog"
+
+# The same in words, with who to ask (0.107).
+func fog_line() -> String:
+	var line := Content.hint(fog_note())
+	var id := wanting() if fog_note()=="map_fog" else ""
+	return line+" "+Wardrobe.CHARTS[id].ask if id else line
+
+# The map they might ask after here: the one of the part they stand in, or else
+# one that is sold in it. "" when they have those, so nobody hears of a seller
+# who lives in country they have yet to see.
+func wanting() -> String:
+	var here := part_at(lay(traveller()))
+	if Wardrobe.CHARTS.has(here) and not coast.book.has_chart(here):
+		return here
+	var people: Dictionary = coast.motion.map.residents
+	for id in Wardrobe.CHARTS:
+		var who: String = Wardrobe.CHARTS[id].seller
+		if who and not coast.book.has_chart(id) and people.has(who) and part_at(lay(people[who].at))==here:
+			return id
+	return ""
 
 func draw_sheet():
 	sheet.draw_texture_rect(painting,Rect2(on_view(Vector2.ZERO),PAINTING*zoom),false)

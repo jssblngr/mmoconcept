@@ -1,5 +1,5 @@
 {
-	"about": "The traveller's map (0.55). The picture is the concept painting of Penobay Reach, and fog covers whatever no map of theirs shows. charts: each map someone can own clears one part. The id on the left is used by saves, so never rename one. title and note are what a shop shows. handed is what is said as it changes hands. color is the flat colour that marks its part on art/map/regions.png, which can be repainted in any paint program: white is never fogged and black always is. Each chart has exactly one way to come by it: \"start\": true for what everyone begins with, seller (a resident id) with a price in glints, or given_by (a resident id) for one that comes with their pay. labels: names written on the painting once that chart is owned. place is an id from names.json, at is where the middle of the name goes in the painting's own pixels from its top left, size its letters, water true for blue and slanted, turn degrees to tilt it.",
+	"about": "The traveller's map (0.55). The picture is the concept painting of Penobay Reach, and fog covers whatever no map of theirs shows. charts: each map someone can own clears one part. The id on the left is used by saves, so never rename one. title and note are what a shop shows. handed is what is said as it changes hands. ask is the line under the map that says who has it: shown where this map would help, and round where its seller lives, to whoever has not got it. color is the flat colour that marks its part on art/map/regions.png, which can be repainted in any paint program: white is never fogged and black always is. Each chart has exactly one way to come by it: \"start\": true for what everyone begins with, seller (a resident id) with a price in glints, or given_by (a resident id) for one that comes with their pay. labels: names written on the painting once that chart is owned. place is an id from names.json, at is where the middle of the name goes in the painting's own pixels from its top left, size its letters, water true for blue and slanted, turn degrees to tilt it.",
 	"charts": {
 		"pebblewick": {
 			"title": "Map of Pebblewick",
@@ -12,6 +12,7 @@
 			"note": "Drawn on the back of a bill. The ring is from a mug.",
 			"color": "#6fa04a",
 			"given_by": "host",
+			"ask": "Orris, at the inn in {pebblewick}, has a map of these parts.",
 			"handed": "And take this. It’s {ryebarrow}, on the back of a bill. The ring is from a mug. It isn’t a lake. Press M to look at it."
 		},
 		"south_farms": {
@@ -20,6 +21,7 @@
 			"color": "#a8553a",
 			"seller": "reed",
 			"price": 4,
+			"ask": "Ula, down the shore from {netting}, draws maps of these parts.",
 			"handed": "{sorrelmead}. I walked every lane of it and was shouted at in most. Press M to unfold it."
 		},
 		"moonpool": {
@@ -28,7 +30,62 @@
 			"color": "#3f7fa6",
 			"seller": "reed",
 			"price": 8,
+			"ask": "Ula, down the shore from {netting}, draws maps of these parts.",
 			"handed": "{north_beach}, all the way up to {moonpool}. I drew it with sea water, so it’s a little damp at high tide. Press M to unfold it."
+		},
+		"east_road": {
+			"title": "Map of the East Road",
+			"note": "From the halfway fire to the gate of Fort Rostock.",
+			"color": "#c9c04a",
+			"seller": "halfway",
+			"price": 8,
+			"ask": "Mab, at the halfway fire, has a map of the road east.",
+			"handed": "There’s the bar at {tollboard}, there’s the mill, there’s {fort_rostock}. The brown ring is this kettle. You’re in it. Press M to unfold it."
+		},
+		"cedarhearth": {
+			"title": "Map of Cedarhearth",
+			"note": "The way up, the logging camp and two lakes.",
+			"color": "#8a5fb0",
+			"seller": "bridgewarden",
+			"price": 10,
+			"ask": "Aldous, at {heron_steps}, has a map of {cedarhearth}.",
+			"handed": "That’s the way to {cedarhearth}, and the camp past it. Jonn’s own, copied fair. He’d marked it all as “straight on”. Press M to unfold it."
+		},
+		"tamarak": {
+			"title": "Map of the Marsh",
+			"note": "Tamarak, the shallows and the Low Meads.",
+			"color": "#4f74d0",
+			"seller": "eelcatcher",
+			"price": 10,
+			"ask": "Dov, at the edge of {tamarak}, has a map of the marsh.",
+			"handed": "It’s the marsh as the eels have it. The pale parts hold you. The dark parts I left dark. Press M to unfold it."
+		},
+		"south_wood": {
+			"title": "Map of the Southern Forest",
+			"note": "Drawn in charcoal. Don’t rub it.",
+			"color": "#7d7a3a",
+			"seller": "collier",
+			"price": 12,
+			"ask": "Wynn, who burns charcoal in the forest, has a map of it.",
+			"handed": "That’s the wood, and the smudge is my thumb. I can’t be drawing everything that moves in there. Press M to unfold it."
+		},
+		"north_wood": {
+			"title": "Map from the Tower",
+			"note": "The moor, the north wood and the lakes.",
+			"color": "#3f9a8c",
+			"seller": "watchman",
+			"price": 14,
+			"ask": "Tam, in {cedarhearth}’s tower, draws the north.",
+			"handed": "That’s everything I can see from up there. Where it stops, I’d have to stand on the rail. Press M to unfold it."
+		},
+		"longreach": {
+			"title": "Somebody’s map of Longreach",
+			"note": "Sinners Refuge and the long lake. Folded by another hand.",
+			"color": "#d07aa0",
+			"seller": "marl",
+			"price": 14,
+			"ask": "Marl, in {sinners_refuge}, has somebody’s map of these parts.",
+			"handed": "It was somebody’s. They got here, so they didn’t need it. Press M to unfold it."
 		}
 	},
 	"labels": [
@@ -38,6 +95,21 @@
 		{ "chart": "north_farms", "place": "heron_steps", "at": [356, 556], "size": 13 },
 		{ "chart": "south_farms", "place": "sorrelmead", "at": [259, 830], "size": 18 },
 		{ "chart": "moonpool", "place": "moonpool", "at": [254, 434], "size": 18, "water": true, "turn": -24 },
-		{ "chart": "moonpool", "place": "north_beach", "at": [176, 474], "size": 13 }
+		{ "chart": "moonpool", "place": "north_beach", "at": [176, 474], "size": 13 },
+		{ "chart": "east_road", "place": "tollboard", "at": [415, 706], "size": 13 },
+		{ "chart": "east_road", "place": "fort_rostock", "at": [482, 640], "size": 16 },
+		{ "chart": "cedarhearth", "place": "cedarhearth", "at": [440, 470], "size": 18 },
+		{ "chart": "cedarhearth", "place": "talon", "at": [570, 500], "size": 12, "water": true },
+		{ "chart": "cedarhearth", "place": "keg", "at": [598, 402], "size": 12, "water": true },
+		{ "chart": "tamarak", "place": "tamarak", "at": [438, 905], "size": 18 },
+		{ "chart": "tamarak", "place": "low_meads", "at": [405, 812], "size": 12 },
+		{ "chart": "south_wood", "place": "south_wood", "at": [330, 1020], "size": 16 },
+		{ "chart": "tamarak", "place": "shingle_ford", "at": [510, 880], "size": 12, "water": true },
+		{ "chart": "north_wood", "place": "notch", "at": [523, 365], "size": 12 },
+		{ "chart": "north_wood", "place": "crosswind", "at": [555, 318], "size": 12, "water": true },
+		{ "chart": "north_wood", "place": "bald_downs", "at": [470, 225], "size": 13 },
+		{ "chart": "longreach", "place": "sinners_refuge", "at": [655, 246], "size": 14 },
+		{ "chart": "longreach", "place": "mudpool", "at": [618, 268], "size": 10, "water": true },
+		{ "chart": "longreach", "place": "longreach", "at": [660, 190], "size": 16, "water": true }
 	]
 }

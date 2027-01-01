@@ -707,6 +707,7 @@ Lost players need help that works. The creator chose "a world map with a fog of 
 - **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
 - **Signs give minutes, not metres,** at a steady run by road.
 - **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+- **More maps, and who sells them:** [built in 0.107](#1-january--the-rest-of-the-map).
 
 ## 0.54 · Clear water
 
@@ -1982,6 +1983,19 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A lucid comes along.**
 
 **What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+
+## 1 January · The rest of the map
+
+*Version 0.107.0.*
+
+**Creator direction.** "we discussed maps that could be purchased that remove the fog of war from the player's in game map. we should spec out where to buy these", and of the [six proposed](maps-for-sale.md): "Build all six".
+
+**Chosen for the prototype, not yet by the creator.**
+- **The last friendly face before new country sells the map of it,** and not Ula all of them. So every settlement has one thing nobody else has.
+- **Prices of 8 to 14 glints,** rising with the distance.
+- **The line under the map names only somebody near.** It doesn't tell anybody in Pebblewick who lives at the far end of the world.
+- **Left in fog on purpose:** the deep woods past Fort Rostock, Smuggler's Rest and Ebbrock.
+- **Aldous sells a "Map of Cedarhearth",** which the proposal called the Timber Road. In the game that is the road from the camp to Fort Rostock.
 
 ## 1 January · Only the nearest drawn
 
