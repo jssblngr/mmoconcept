@@ -47,7 +47,7 @@ const WORDS := {
 	"gate":"Not past the bars yet. %s to go.",
 	"still":"You are in the gaol at Fort Rostock. %s to go.",
 	"out":"Your time in the gaol is over. You are back where you were.",
-	"door":"Your time in the gaol is over. The way out is past the bars.",
+	"go":"Your time in the gaol is over. You can go.",
 	"goto":"Not from in here.",
 	"lucid":"Nobody can sleepwalk into the gaol.",
 }
@@ -201,9 +201,13 @@ func watch(g):
 			changed = true       # out by some other way, and not to be sent there next time
 		return
 	var barred: bool = held[g.book.owner].barred
-	if not (behind(m) if barred else cell>=0):
-		# Through the gate, if they were in there already and are not far.
-		if barred and cell<0 and back.has(g.who) and in_house(m) and now()-turned.get(g.who,0.0)>=AGAIN:
+	if behind(m) if barred else cell>=0:
+		# Whoever sat in there already has nowhere else to go back to.
+		if not back.has(g.who):
+			keep_place(g)
+	else:
+		# Out at the gate, if they were in there before.
+		if barred and cell<0 and back.has(g.who) and now()-turned.get(g.who,0.0)>=AGAIN:
 			turned[g.who] = now()
 			world.tell(g.who,WORDS.gate%lasting(rest),true)
 		put_in(g)
@@ -211,11 +215,15 @@ func watch(g):
 		told[g.who] = now()
 		world.tell(g.who,WORDS.still%lasting(rest),true)
 
+func keep_place(g):
+	var m = g.fight.motion
+	back[g.who] = [m.point.x,m.point.y,m.storey,m.crossed]
+	changed = true
+
 func put_in(g):
 	var m = g.fight.motion
 	if not back.has(g.who):
-		back[g.who] = [m.point.x,m.point.y,m.storey,m.crossed]
-		changed = true
+		keep_place(g)
 	# Whoever walks with them in their sleep wakes up.
 	world.lucids.leave(g.who)
 	var barred: bool = held[g.book.owner].barred
@@ -246,7 +254,7 @@ func let_out(g):
 	g.dirty = true
 	told.erase(g.who)
 	turned.erase(g.who)
-	world.tell(g.who,WORDS.out if to else WORDS.door,true)
+	world.tell(g.who,WORDS.out if to and not behind(m) else WORDS.go,true)
 
 # ------------------------------------------------------------ being kept
 

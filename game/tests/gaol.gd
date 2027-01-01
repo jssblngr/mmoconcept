@@ -267,6 +267,24 @@ func barred():
 	check(m.point.distance_to(was)<1 and said("Mara","is over") and w.gaol.back.is_empty(),"and when it is over they are back where they were")
 	seconds(1.2)
 	check(Gaol.behind(guest.fight.motion) and not said("Thorn","gaol"),"a visitor is left alone all the while")
+	# Who already sits there of their own accord is kept like the rest, and told when it is over.
+	for how in ["clock","host"]:
+		w.gaol.ahead = 0
+		var sat: Vector2 = guest.fight.motion.point
+		w.gaol.jail(guest.book.owner,"Thorn",30,"","",true)
+		check(guest.fight.motion.point.distance_to(sat)<.01,"left where they sit")
+		w.notices.clear()
+		guest.fight.motion.point = YARD+Vector2(-3,0)
+		seconds(1.2)
+		check(Gaol.behind(guest.fight.motion) and said("Thorn","Not past the bars yet"),"put back from the yard too, and told why: %s" % [w.notices])
+		w.notices.clear()
+		if how=="clock":
+			w.gaol.ahead = 1801
+			seconds(1.2)
+		else:
+			w.gaol.release(guest.book.owner)
+		check(said("Thorn",Gaol.WORDS.go) and guest.fight.motion.point.distance_to(sat)<1 and w.gaol.back.is_empty(),"%s: told that they can go: %s" % [how,w.notices])
+	w.gaol.ahead = 0
 	# More than there are cells.
 	var all := []
 	for i in 9:
@@ -363,7 +381,7 @@ func nowhere():
 	var g = come("Stray",Gaol.place(2))
 	check(here(g)==2,"a stray in a cell")
 	seconds(1.2)
-	check(here(g)<0 and Gaol.in_house(g.fight.motion) and said("Stray","past the bars"),"is let out into the guard room")
+	check(here(g)<0 and Gaol.in_house(g.fight.motion) and said("Stray","You can go"),"is let out into the guard room")
 	# Somebody whose way out was another one is not sent back there next time.
 	w.gaol.jail(g.book.owner,"Stray",10)
 	g.fight.player.health = 0

@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players." Then, to the session that built the game master's panel, of "sending naughty players to solitary confinement or to a regular prison cell": "A regular prison cell might be set with a timer or something." A game master may do it for "up to 1 day".
 
-**On the branch `claude/ecstatic-dijkstra-vegrff`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.112.0`, protocol 103, archive 34, tile check `d86ef9b6f557`, on top of 0.111. No traveler's save changes.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.112.0`, protocol 103, archive 34, tile check `d86ef9b6f557`, on top of 0.111. No traveler's save changes.
 
 ![The guard room, the bars and both kinds of cell](art/frontier/gaol.jpg)
 
