@@ -34,6 +34,7 @@ run reach 50
 run relief 20
 run respawn 235
 run shun_fights 400
+run smooth 40
 run teachers 145
 run tibb 60
 run workshop 100

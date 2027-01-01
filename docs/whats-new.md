@@ -14,6 +14,13 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Hosts:** it is one word in the server's console. [How](host-guide.md#game-masters)
 - **Host and players update together.** Travelers keep everything.
 
+## After 0.107 · Steadier running · 1 January 2027
+
+- **Running no longer jerks every few seconds.** On many screens one picture in a few hundred moved on too far. Nobody has tried it on a Mac yet.
+- **With friends, nobody is thrown back any more because the server stood still for a moment,** and what you do gets to the server a little sooner.
+- **F3 tells how often the server had to put you right.** If it still jerks, tell your host what it says.
+- **Nobody has to update for it.** Whoever does gets the steadier picture. The rest comes with the host's server.
+
 ## After 0.107 · The Marigold by night · 1 January 2027
 
 ![The Marigold under way by moonlight, with the lighthouse and Pebblewick ahead](art/passage/asleep.jpg)

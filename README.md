@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.108 · The game master's panel.** A host can make somebody a game master, who can help the others from inside the game.
 
+**After 0.107 · Steadier running.** Running no longer jerks every few seconds, and a server that stands still for a moment throws nobody back.
+
 **After 0.107 · The Marigold by night.** A new picture while you sleep on the way over, and a captain who knows when she has landed.
 
 **0.107 · The rest of the map.** Six more maps to buy, each from somebody who lives at the edge of that country.

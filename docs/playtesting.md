@@ -3605,12 +3605,53 @@ Version 0.108.0, protocol 99, archive 34, tile check `e8e5334dd43e`. [What was d
 
 - *To judge:* is anything missing that you would want on the first evening? Is there anything you would rather not have in somebody else's hands? Should the cloak go on by itself? Is 15 metres what you would call a group?
 
-- **`tests/gm.gd`,** a few seconds, with real accounts and the real world: whoever isn't one can do none of it, and the log says so once; only the console makes one, and it is in the account's file; each thing on the list, and when it is refused; nothing learned, passed on or left behind while nothing can hurt them, and a minute after; the sky and the hour let go by themselves; sent away is kept out at the gate; eleven kinds of nonsense; and everything is over when the host ends it. Creatures: one that is after them turns to the next person, and no blow, arrow or challenge of theirs brings it back. Unseen: not in what anybody else is sent, on no list, no footprints, in nobody's way, heard by nobody; ten things they may not do; gone and back without a word; their own screen still shows them as they are. Sent off: one, or everybody near and nobody else, and only to places on the list. Broken on purpose in sixteen places, it noticed each.
+- **`tests/gm.gd`,** a few seconds, with real accounts and the real world: whoever isn't one can do none of it, and the log says so once; only the console makes one, and it is in the account's file; each thing on the list, and when it is refused; nothing learned, passed on or left behind while nothing can hurt them, and a minute after; the sky and the hour let go by themselves; sent away is kept out at the gate; eleven kinds of nonsense; and everything is over when the host ends it. Creatures: one that is after them turns to the next person, and no blow, arrow or challenge of theirs brings it back. Unseen: not in what anybody else is sent, on no list, no footprints, in nobody's way, heard by nobody; ten things they may not do; gone and back without a word; their own screen still shows them as they are. Sent off: one, or everybody near and nobody else, and only to places on the list. Broken on purpose in twenty-one places, it noticed each.
 - **`tests/teleport.gd`** now also sends a full server of 24 to every place on the list.
 - **`tests/dev_panel.gd`** has the list: what is on it, what is lit, what needs somebody chosen, what asks first, and that every name fits.
 - **`tools/gm.sh`,** under a minute: a real server and two real clients. Mara is made one in the console while she plays and presses the buttons. Thorn's client is then tampered with to open the same panel, and nothing it asks for happens. Mara goes unseen, hears Thorn, walks straight through them, signs out and in, and Thorn's client is looked at every step meanwhile: there is no sign of her. Then she sends everybody near to the font. The log has every line.
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 23 suites and `tools/gm.sh`, `tools/online.sh` and `tools/shared.sh`, all passed. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
+
+## After 0.107 · Steadier running
+
+**Creator, on the Mac, with a server of their own on it:** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels. I think we addressed this once before".
+
+It looks like [the one of 0.36](#036-follow-up--smooth-frames), and its cure still holds. Three other things do the same to the eye.
+
+**1. The engine's own smoothing of frame times,** on by default in Godot. It takes the display for a whole number of pictures a second and hands time out in whole pictures. Where that is not quite so, what is left over adds up, and then one picture moves on by two. Or the game runs ahead of the clock, and sends the server more steps than it may take. The engine's own code (`main_timer_sync.cpp`, 4.7.2), fed for five minutes with pictures as such displays show them:
+
+| Pictures a second | With the smoothing | Without |
+| --- | --- | --- |
+| 60.00 | none | none |
+| 59.94 | one jerk every 16 s | none |
+| 59.79 | every 4.7 s | none |
+| 60.20 | none, but 12 steps a minute too many | none |
+| 70 to 80, as many as can be drawn | every 1.5 s | none |
+| 74 to 76 | every 3 to 8 s | none |
+
+It is off now (`run/delta_smoothing` in project.godot).
+
+**2. A server never came back to a tick it had missed.** Two are taken in one frame at most, and the engine lets go of the rest. Each left one step waiting. Eight may wait, and from then on every further one put whoever was running back by 11 cm. Most of the eight were taken from the start: a game that is still loading sends several steps at once, and those waited ever after, which was also up to 0.13 s of delay on everything one did. Now a server takes the missed ticks a little later, one more at a time ([beat.gd](../game/server/beat.gd)), and what waits is taken up while somebody stands still.
+
+**3. `--max-fps 60` in Kettlewick.command and Join Kettlewick.command** held the picture back with a second clock beside the display's. [display.gd](../game/display.gd) says why that loses one every so often. It is gone. A limit can still be chosen on the Graphics page.
+
+**A real server and a real client** on the clock, encrypted, on Linux. The server was made to stand still for 130 ms every five seconds, and the client ran for 250 m:
+
+| | Before | After |
+| --- | --- | --- |
+| Put back | 8 times, by 43 to 65 cm | never |
+| Steps waiting | 4 to 7 | 1 |
+
+Left alone, the server took 1.1 ms a tick and nobody was put back, before or after.
+
+`tests/smooth.gd` has all three: the settings, a server that stands still, and a game that is still loading.
+
+**Not tried on a Mac.** Which of the three it was there is not known. The first fits best, by the 70 to 80 pictures a second the creator's Mac has shown.
+
+**Mac route, three minutes, the way you played when it jerked.** Start the server afresh as well.
+1. **Press F3 and run in a long line** for a minute or two. *To judge:* does it still jerk?
+2. **If it does, look at the last line of F3 as it happens.** "Put right … times in a minute" goes up with a jerk: it is the server. It doesn't, and "longest … ms" on the first line is well over 17: it is the drawing. Neither: say so, and it is something else.
+3. **Type `status` in the server's window** and send the Load line with it.
 
 ## After 0.107 · The Marigold by night
 

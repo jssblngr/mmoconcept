@@ -58,6 +58,7 @@ const CREDIT := 12.0
 const INTEREST := 50.0
 const DOORWAY := 30.0           # how near a doorway both sides of it are sent
 const MAX_PENDING := 8    # steering inputs held at most; older ones are skipped
+const SPARE := 2          # and as many are worth keeping, for those that come late
 const GUESS_TICKS := 6    # repeat the last direction this long while inputs are late
 var storage: String
 var sharing = Sharing.new(self)
@@ -78,6 +79,7 @@ var upper := Upper.new()      # and what answers round the Upper Lakes
 var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
+var late := 0         # ticks it has yet to catch up with (server/beat.gd): steps for those wait too
 var writes := 0
 var write_usec := 0
 # The hour and the residents' day (0.43). host.gd starts both; until then
@@ -203,10 +205,20 @@ class Guest:
 			return
 		if not pending.has(next):
 			next = oldest()               # lost input, or a fresh sequence
+		# Whoever signs in sends several at once while their game is still loading, and
+		# those would wait ever after. Standing still, they are taken up together: steps
+		# that go nowhere are the same one by one.
+		while pending.size()>SPARE and pending.has(next+1) and idle(pending[next]) and fight.motion.velocity==Vector2.ZERO and not world.making.towing:
+			pending.erase(next)
+			next += 1
 		var input: Array = pending[next]
 		pending.erase(next)
 		simulated = next
 		heed(world,input)
+
+	# Neither pressing, aiming, letting go of a string nor leading anybody.
+	func idle(input: Array) -> bool:
+		return not input[1] and not input[3] and (input[2].is_empty() or not input[2][0] and input[2][2]==let_go)
 
 	# They are kept in the order they came, and none is taken that is not newer than
 	# the last. So the first is the oldest.
@@ -239,7 +251,7 @@ class Guest:
 				heed(world,input)
 			else:
 				pending[seq] = input
-				if pending.size()>MAX_PENDING:
+				if pending.size()>MAX_PENDING+world.late:
 					pending.erase(oldest())
 
 	# What creatures go by, once everybody has moved.

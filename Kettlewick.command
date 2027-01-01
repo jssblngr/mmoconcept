@@ -26,7 +26,7 @@ fi
 
 if [ "$mode" = join ]; then
     echo "Opening the gate. Logs are in $visit"
-    exec "$engine" --max-fps 60 -- client >"$visit/client.log" 2>&1
+    exec "$engine" -- client >"$visit/client.log" 2>&1
 fi
 
 if [ "$mode" = crowd ]; then
@@ -112,7 +112,7 @@ master() {
     "$engine" --headless -- admin dev gm mara "$@" 2>/dev/null | grep -Ev "^Godot|^World data|^$" || true
 }
 traveler() {
-    "$engine" --resolution 800x450 --position "$2" --max-fps 60 -- client "quick=$1" address=127.0.0.1 port=32732 >"$visit/$1-$$-$RANDOM.log" 2>&1 &
+    "$engine" --resolution 800x450 --position "$2" -- client "quick=$1" address=127.0.0.1 port=32732 >"$visit/$1-$$-$RANDOM.log" 2>&1 &
 }
 traveler Mara 20,45
 traveler Thorn 585,340

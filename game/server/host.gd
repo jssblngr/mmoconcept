@@ -24,6 +24,7 @@ const Disk = preload("res://server/disk.gd")
 const Melee = preload("res://server/melee.gd")
 const Bundle = preload("res://server/bundle.gd")
 const Gm = preload("res://server/gm.gd")
+const Beat = preload("res://server/beat.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const GATE_MINUTES := 15
 const MOST_JOBS := 6            # passwords being checked at once, on a computer with cores to spare
@@ -1018,10 +1019,19 @@ var warned := -36000             # the tick of the last such line
 var took := PackedInt64Array()
 var began := PackedInt64Array()
 
+var beat := Beat.new()           # and whether it owes the players a tick (beat.gd)
+
 func _physics_process(_dt):
 	if not started:
 		return
+	take_tick()
+	if beat.again(Time.get_ticks_usec(),took[-1]) and started and closing<0:
+		take_tick()
+
+func take_tick():
 	began.append(Time.get_ticks_usec())
+	world.late = beat.late(began[-1])
+	beat.ran(began[-1])
 	doors.hear()
 	run_tick()
 	doors.pass_on()

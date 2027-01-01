@@ -83,7 +83,7 @@ Playing together
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
 | F6 | Return to your traveler list |
-| F3, F4 | Frame rate and position. Hide the interface, and bring it back. |
+| F3, F4 | Frame rate and position, and with friends how often the server had to put you right. Hide the interface, and bring it back. |
 | F11 | Full screen, and back to what you had |
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
