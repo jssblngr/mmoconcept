@@ -194,6 +194,7 @@ static func skies(coast,which: String,label: String) -> Dictionary:
 	return item("sky_"+which,label,"Holds the sky so for the whole world, until you let it go or no game master is about.",
 		coast.net.master.bind("sky",which),{"on":coast.net.gm.get("sky")==which})
 
+# ---------------------------------------------------------------- what they do
 # What is more than a line or two, or has a rule of its own, is in coast.gd.
 
 static func say(coast,line: String):

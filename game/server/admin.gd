@@ -158,11 +158,15 @@ static func run(host,vault,line: String) -> String:
 				account.gm = true
 			else:
 				account.erase("gm")
-			if not vault.save_account(account):
-				return "Could not save "+account.name+"."
+			var saved: bool = vault.save_account(account)
+			if not saved and on:
+				account.erase("gm")
+				return "Could not save "+account.name+". Nothing has changed."
 			if live:
 				host.gm.changed(account)
 				host.log_line("%s is %s game master" % [account.name,"now a" if on else "no longer a"])
+			if not saved:
+				return account.name+" is no longer a game master until the server restarts. It could not be saved."
 			return account.name+(" is a game master now. In the game, Shift+F12 opens what they can do." if on else " is no longer a game master.")
 		"kick":
 			if not live:
