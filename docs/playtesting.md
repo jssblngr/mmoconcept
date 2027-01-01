@@ -3565,6 +3565,8 @@ Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was d
 - **`tests/gm.gd`,** a few seconds, with real accounts and the real world: whoever isn't one can do none of it, and the log says so once; only the console makes one, and it is in the account's file; each thing on the list, and when it is refused; nothing learned, passed on or left behind while nothing can hurt them, and a minute after; the sky and the hour let go by themselves; sent away is kept out at the gate; eleven kinds of nonsense; and everything is over when the host ends it. Broken on purpose in five places, it noticed each.
 - **`tests/dev_panel.gd`** has the list: what is on it, what is lit, what needs somebody chosen, what asks first, and that every name fits.
 - **`tools/gm.sh`,** under a minute: a real server and two real clients. Mara is made one in the console while she plays and presses the buttons. Thorn's client is then tampered with to open the same panel, and nothing it asks for happens. The log has every line once.
+- **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
+- **Here on Linux:** 23 suites and `tools/gm.sh`, `tools/online.sh` and `tools/shared.sh`, all passed. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
 ## 0.106 · Anywhere at once
 
