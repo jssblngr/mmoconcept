@@ -3604,7 +3604,7 @@ Version, protocol, archive and tile check as in 0.110. [What was decided](decisi
 - **Expectations changed on purpose:** `tests/atlas.gd` said that dragging the map stops you. Now you run on.
 - **Renders** at 1280 × 720 on Linux, in the row and loose, solid and faint ([one of them](art/map/loose.jpg)). `tests/atlas_views.gd` makes them again (`row`, `loose-corner`, `loose-large` and so on).
 - **Two starts of the real game, one after the other,** because a test writes nothing down: the second opens the map where the first left it, as large and as faint.
-- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement and 13 more around what changed. Respawn, the rest and everything with two players run on GitHub.
+- **Linux, Godot 4.7.2, 0 failures,** with 0.110 merged in: the seven core suites, nine more around what changed, and life. Shared failed once in three on "authority patrols away from players", which fails by chance now and then on `main` too (see the notes of 0.60), and passed twice after. GitHub runs the rest.
 - **What it costs to leave it open:** about half a millisecond a picture in the scripts, on the Linux machine used here, with every map owned. What a graphics card makes of it was not measured.
 - **Not tried on a Mac,** and nobody has played it. Trackpad gestures in particular are untried.
 
