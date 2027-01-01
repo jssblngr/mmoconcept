@@ -4,6 +4,7 @@ var state = preload("res://player.gd").new()
 var point: Vector2
 const Soak = preload("res://soak.gd")
 const Mud = preload("res://mud.gd")
+const Tools = preload("res://tools.gd")
 var mud := 0.0
 var samples := []
 var cursor := 0.0
@@ -260,6 +261,8 @@ func appear(row):
 		show_bow(row[29])
 		bow_drawn = row[30]
 		bow_loaded = row[31]>0
+	if row.size()>=47:
+		show_tool(Tools.at(row[46]))
 
 # The server tells where an arrow left from, which way and how far it was sent.
 # Where it goes from there is worked out here, as for one's own.

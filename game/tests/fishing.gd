@@ -71,7 +71,7 @@ func still(_sees) -> Array:
 # able: how good they are, 0 to 100.
 func angler(bench: Bench,who: String,at: Vector2,mind: Callable,delay:=0.0,able:=0.0):
 	var p = bench.player(who,at,mind,delay)
-	p.book.visits.append(Fishing.ROD)
+	p.book.add(Fishing.ROD)
 	p.book.practise(Angling.CRAFT,taught(able))
 	return p
 
@@ -153,10 +153,10 @@ func loan():
 	book.bind(fight)
 	check(Services.ROD_TOPIC in preload("res://residents.gd").PEOPLE.quay.topics,"Tarn can be asked")
 	var said: Dictionary = Services.answer(book,"quay",Services.ROD_TOPIC,true)
-	check(Fishing.ROD in book.visits and "rod" not in book.bag,"the loan is a mark, not a thing in the satchel")
+	check(book.bag.get(Fishing.ROD,0)==1 and book.visits.filter(func(v): return "rod" in v).is_empty(),"the loan is a thing in the satchel, and no mark (0.113)")
 	check("cry" in said.message,"and Tarn says so")
 	Services.answer(book,"quay",Services.ROD_TOPIC,true)
-	check(book.visits.count(Fishing.ROD)==1,"once")
+	check(book.bag.get(Fishing.ROD,0)==1,"once")
 	for kind in KINDS:
 		var item: String = Content.data("making").kinds.fishing.tuning.kinds[kind].item
 		check(Wardrobe.PRICES.has(item),"Nib buys %s" % item)
@@ -365,16 +365,16 @@ func skill():
 	for able in [0,1,9,19,34,74]:
 		p.book.crafts = {}
 		p.book.practise(Angling.CRAFT,taught(able))
-		p.book.visits = [Fishing.ROD]
+		p.book.bag = {Fishing.ROD:1}
 		var line: String = Services.answer(p.book,"quay",Angling.CRAFT,true).message
 		check((line.ends_with(tuning.tarn.rod) or able==0) and line not in said,"Tarn has something to say at %d, and mentions the rod: %s" % [able,line])
 		check(line.length()<=Content.SAID,"and it fits in the window (%d letters)" % line.length())
 		check(not line.contains("%") and not RegEx.create_from_string("[0-9]").search(line),"and never a number")
 		said.append(line)
-		p.book.visits.append("ash_rod")
+		p.book.add("ash_rod")
 		check(not tuning.tarn.rod in Services.answer(p.book,"quay",Angling.CRAFT,true).message,"nor the rod, once it is theirs")
 	check(Angling.news(7.9,8.1,0)==[spec_of("trout").ready] and Angling.news(8.1,9,0).is_empty(),"they hear when they are ready for a trout, once")
-	p.book.visits = []
+	p.book.bag = {}
 	check(Services.answer(p.book,"quay",Angling.CRAFT,true).get("message","")!=tuning.tarn.dry,"nobody without a rod is told how they fish")
 
 # Fights by somebody who makes no mistake, against fish above them.
@@ -388,7 +388,7 @@ func reach():
 		bench.hour = 15.0
 		var p = angler(bench,"Ann",RIVER if id=="aroo_rocks" else BEACH,func(_sees): return [Vector2(turn.to,0),false,false],0.0,row[1])
 		if row[2]:
-			p.book.visits.append(row[2])
+			p.book.add(row[2])
 		var had: int = p.book.craft(Angling.CRAFT)
 		bench.run(1)
 		var line = hooked(bench,"Ann",id,kind,p.fight.motion.point+offing(id))
@@ -436,14 +436,14 @@ func kept():
 	var price: int = Wardrobe.RODS.ash_rod.price
 	book.glints = price-1
 	Services.answer(book,"quay","ash_rod",true)
-	check("ash_rod" not in book.visits and book.glints==price-1,"nobody buys what they can't pay for")
+	check(not book.owns("ash_rod") and book.glints==price-1,"nobody buys what they can't pay for")
 	book.glints = price+5
 	Services.answer(book,"host","ash_rod",true)
-	check("ash_rod" not in book.visits,"nor from anybody else")
+	check(not book.owns("ash_rod"),"nor from anybody else")
 	Services.answer(book,"quay","ash_rod",true)
 	Services.answer(book,"quay","ash_rod",true)
-	check(book.visits.count("ash_rod")==1 and book.glints==5,"one rod, paid for once")
-	check(Angling.has_rod(book) and Angling.rod(book)=="ash_rod" and Fishing.ROD not in book.visits,"it is enough to fish with")
+	check(book.bag.get("ash_rod",0)==1 and book.glints==5,"one rod, paid for once")
+	check(Angling.has_rod(book) and Angling.rod(book)=="ash_rod" and not book.owns(Fishing.ROD),"it is enough to fish with")
 	book.practise(Angling.CRAFT,1234)
 	check(not JSON.stringify(book.view()).contains("craft") and not JSON.stringify(book.view()).contains("1234"),"and no client is told how good they are")
 	var path := "user://angler.json"
@@ -466,11 +466,13 @@ func kept():
 	d.version = 26
 	preload("res://tests/places.gd").before_burning(d)
 	d.worn.erase("Gloves")        # which nobody had a place for before 30
-	d.visits = [Fishing.ROD]
+	d.visits = ["rod"]
+	d.bag.erase("ash_rod")
+	d.erase("hook")
 	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(d))
 	var older := Wardrobe.new()
 	older.bind(Encounter.new(Motion.new(),false))
-	check(older.restore(path) and older.crafts.is_empty() and Angling.has_rod(older),"whoever fished before 0.84 has the rod and everything to learn")
+	check(older.restore(path) and older.crafts.is_empty() and Angling.rod(older)==Fishing.ROD and "rod" not in older.visits,"whoever fished before 0.84 has the rod and everything to learn")
 
 # Nib takes fish by the so many, and what is too little stays theirs.
 func sold():
@@ -529,7 +531,7 @@ func tackle():
 	# What is on the hook.
 	var bench := water("",5)
 	var p = angler(bench,"Ann",BEACH,still,0,40)
-	p.book.bag = {}
+	p.book.bag = {Fishing.ROD:1}
 	bench.run(1)
 	bench.making.ask("Ann","west_water","begin")
 	var w = bench.work("west_water")
@@ -538,7 +540,7 @@ func tackle():
 	check(w.says(hand)=="Cast" and w.hook_of(line)=="bread","with nothing else to put on, nobody is asked")
 	bench.making.ask("Ann","west_water","swap")
 	check(w.hook_of(line)=="bread","and there is nothing to change")
-	p.book.bag = {"bait":3,"lure":2}
+	p.book.bag = {Fishing.ROD:1,"bait":3,"lure":2}
 	check("bread" in w.says(hand) and w.says(hand).ends_with("Q    Change"),"bread to begin with: "+w.says(hand))
 	var went := []
 	for i in 3:
@@ -610,22 +612,22 @@ func tackle():
 	bench.step()
 	check(not p.book.bag.has("lure") and "bread" in p.log[-1],"left with a fish on, hook and all: "+p.log[-1])
 	# Set down while it is out.
-	p.book.bag = {"lure":1}
+	p.book.bag = {Fishing.ROD:1,"lure":1}
 	bench.making.ask("Ann","west_water","begin")
 	line = w.lines[hand]
 	check(w.hook_of(line)=="lure","what they had ready is ready again")
 	bite.call(line,mackerel)
 	bench.step()
 	w.press(hand)
-	p.book.bag = {}
+	p.book.bag = {Fishing.ROD:1}
 	w.lose(line,"The line parts.")
 	bench.step()
-	check(p.book.bag.is_empty() and hand.spent.is_empty() and w.hook_of(line)=="bread","what was set down isn't paid for twice")
+	check(p.book.bag=={Fishing.ROD:1} and hand.spent.is_empty() and w.hook_of(line)=="bread","what was set down isn't paid for twice")
 	# Each brings what it is for: two fish as far away, one on either side.
 	for row in [["bait","flounder","mackerel"],["lure","pollock","flounder"]]:
 		var b2 := water("",6)
 		var q = angler(b2,"Ann",BEACH,still)
-		q.book.bag = {row[0]:5}
+		q.book.bag = {Fishing.ROD:1,row[0]:5}
 		b2.run(1)
 		b2.making.ask("Ann","west_water","begin")
 		b2.making.ask("Ann","west_water","swap")
@@ -643,7 +645,7 @@ func tackle():
 		b2.run(8,func(): return l2.fish!=null)
 		check(l2.fish==liked,"%s brings the %s, though a %s is nearer" % row)
 	# What everybody near is told of it.
-	p.book.bag = {"bait":1}
+	p.book.bag = {Fishing.ROD:1,"bait":1}
 	bench.making.ask("Ann","west_water","swap")
 	check(Fishing.read(w.shown(),w.at).lines[0].hook==1,"the float says what is under it")
 	check(not Fishing.problems({"hooks":{"bait":{"title":"bait","gone":"stolen","last":"x","draws":{"whale":2,"eel":0}}}}).filter(func(s): return "whale" in s).is_empty(),"and a slip in the file is found")
@@ -660,9 +662,9 @@ func waters():
 		var who := Anglers.new(given.styles if given.styles else "newcomer",id,bench.work(id).at,4)
 		who.sea = Vector2.RIGHT if river else Vector2.DOWN if given.place=="pier" else Vector2.LEFT
 		var p = angler(bench,"Ann",at,who.mind,.08,float(given.able))
+		p.book.bag = {Fishing.ROD:1}
 		if given.rod:
-			p.book.visits.append(given.rod)
-		p.book.bag = {}
+			p.book.add(given.rod)
 		p.book.pack = "hide_pack"
 		bench.hour = float(given.hour)
 		var caught := {}
@@ -674,7 +676,7 @@ func waters():
 				p.book.bag[hook] = 40
 				var hand = bench.making.people.get("Ann")
 				if hand:
-					hand.habits.fishing = hook
+					p.book.hook = hook
 					for l in bench.work(id).lines.values():
 						l.hook = hook
 			bench.run(10)
@@ -755,8 +757,8 @@ func solo():
 	scene.motion.point = BEACH
 	scene.motion.velocity = Vector2.ZERO
 	scene.clock.hour = 12.0
-	if Fishing.ROD not in scene.book.visits:
-		scene.book.visits.append(Fishing.ROD)
+	if not scene.book.owns(Fishing.ROD):
+		scene.book.add(Fishing.ROD)
 	var go := func(count: int,heading:=Vector2.ZERO):
 		for i in count:
 			scene.steps += 1
@@ -810,9 +812,17 @@ func solo():
 			break
 	check(scene.book.bag.get("mackerel",0)==had+1,"caught, and in the satchel (%s)" % [scene.book.bag])
 	check(scene.book.craft(Angling.CRAFT)>0,"and something learnt")
-	# With a rod of their own it is another rod they hold.
-	scene.book.visits.append("ash_rod")
+	# With a rod of their own it is another rod they hold, the next time they begin.
+	scene.book.add("ash_rod")
 	go.call(30)
+	check(scene.book.in_hands()==Fishing.ROD and not view_.rods[0].fine,"what is in their hands stays there")
+	scene.work("leave")
+	scene.book.put_by()
+	go.call(30)
+	scene.interact()
+	go.call(30)
+	check(scene.book.in_hands()=="ash_rod","and then they take the better one")
+	view_ = scene.stage.views.values().filter(func(v): return v[0].id=="west_water")[0][0]
 	check(scene.stage._wielding.values().any(func(t): return t[1]==Fishing.FINE+"0") and view_.rods[0].fine,"the better rod is the one in their hands")
 	view_._process(DT)
 	# What Tarn has for sale, and to say.
@@ -888,7 +898,7 @@ func evening():
 	var bench := water("",11)
 	var p = angler(bench,"Ann",BEACH,who.mind,.08,float(given.able))
 	if given.rod:
-		p.book.visits.append(given.rod)
+		p.book.add(given.rod)
 	bench.hour = 6.0
 	var earned := 0
 	var kinds := {}
@@ -922,7 +932,7 @@ func bands():
 				var who := Anglers.new(style,"west_water",bench.work("west_water").at,5)
 				var p = angler(bench,"Ann",BEACH,who.mind,.05)
 				if rod:
-					p.book.visits.append(rod)
+					p.book.add(rod)
 				bench.run(1)
 				var fights := 10 if style=="plain" else 50
 				var landed := 0

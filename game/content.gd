@@ -9,7 +9,7 @@ extends RefCounted
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
 const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge"]
-const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
+const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand","Tool",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","not_now","no_boots","no_hats","not_your_cut","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","not_now","no_boots","no_hats","not_your_cut","no_bow","no_rod","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -2114,12 +2114,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color","rare","use","cut","dye","only","band","soon","hook","sold","stack"],where)
+		c.only(d,["title","slot","note","color","rare","use","cut","dye","only","band","soon","hook","sold","stack","kit","lent","back"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
 		if d.get("slot") is String and d.slot not in SLOTS:
-			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Gloves, Mantle, Head, Neck, Hand or empty "".' % [where,d.slot])
+			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Gloves, Mantle, Head, Neck, Hand, Tool or empty "".' % [where,d.slot])
 		item["note"] = c.text(d,"note",where)
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
@@ -2158,6 +2158,19 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 				item["hook"] = d.hook
 			else:
 				c.wrong(where,"hook","true or false, and only for goods with an empty slot",d.hook)
+		# Something for both hands (tools.gd): what it is for, who lends it if anybody does, and
+		# what they say when it comes back.
+		if d.get("slot")=="Tool" or d.has("kit"):
+			item["kit"] = c.text(d,"kit",where)
+			if d.get("slot")!="Tool" or d.get("kit") not in ["rod","bow"]:
+				c.say('%s: kit should be "rod" or "bow", and only for something whose slot is Tool.' % where)
+		if d.has("lent") or d.has("back"):
+			item["lent"] = c.text(d,"lent",where)
+			item["back"] = c.text(d,"back",where)
+			if d.get("slot")!="Tool":
+				c.say('%s: only a tool is lent.' % where)
+			elif residents is Dictionary and item.lent and not known.has(item.lent):
+				c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,item.lent,c.guess(item.lent,known.keys())])
 		if d.has("stack"):
 			item["stack"] = c.whole(d,"stack",where,1)
 		if d.has("sold"):
@@ -2173,7 +2186,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		else:
 			out.barred[slot] = barred[slot]
 	var listed: bool = source.get("items") is Dictionary
-	for id in ["white","ember","torch"]:
+	for id in ["white","ember","torch","willow_rod","practice_bow"]:
 		if listed and not catalogue.has(id):
 			c.say('item "%s" is missing. The game gives it out by this id.' % id)
 	var basics: Dictionary = c.texts(source,"starting_clothes","the file")
@@ -2286,18 +2299,19 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 	if source.get("bags") is Dictionary and not built.has(out.first_bag):
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
-	# 0.84: rods to fish with, better than the one Tarn lends (angling.gd).
+	# 0.84: rods to fish with, better than the one Tarn lends (angling.gd). What each is
+	# called and looks like is with the items (tools.gd).
 	var rods: Dictionary = c.group(source,"rods","the file") if source.has("rods") else {}
 	out["rods"] = {}
 	for id in rods:
 		var where := 'rod "%s"' % id
 		var d: Dictionary = c.group(rods,id,"rods")
-		c.only(d,["title","note","misses","seller","price"],where)
-		var made := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"misses":c.whole(d,"misses",where,1),"seller":c.text(d,"seller",where),"price":c.whole(d,"price",where,0)}
+		c.only(d,["misses","seller","price"],where)
+		var made := {"title":catalogue.get(id,{}).get("title",""),"note":catalogue.get(id,{}).get("note",""),"misses":c.whole(d,"misses",where,1),"seller":c.text(d,"seller",where),"price":c.whole(d,"price",where,0)}
 		if residents and made.seller and not residents.has(made.seller):
 			c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,made.seller,c.guess(made.seller,residents.keys())])
-		if catalogue.has(id) or built.has(id):
-			c.say('%s: an item or a bag already has this id. Give the rod another.' % where)
+		if catalogue.get(id,{}).get("kit","")!="rod":
+			c.say('%s: there should be an item with this id, whose slot is Tool and whose kit is "rod".%s' % [where,c.guess(id,catalogue.keys())])
 		out.rods[id] = made
 	# 0.73: the sea chest (sea_chest.gd). at is where it stands and stand the middle
 	# of the ground it is opened from, reach metres to every side.

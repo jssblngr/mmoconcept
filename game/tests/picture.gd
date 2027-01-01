@@ -119,7 +119,7 @@ class Client:
 			frame = album.take(b,places,g.who)
 		return frame
 
-const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember","geared","sheathed","gloves","torch"]
+const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember","geared","sheathed","gloves","torch","own light","tool"]
 # How exact each is: what a byte or a half can hold.
 func alike(k: int,a,b,row: Array) -> bool:
 	match k:
@@ -155,7 +155,7 @@ func compare(c: Client,frame: Array,where: String):
 		var b: Array = frame[1][name_tag]
 		small += int(a[40]<1.0)
 		dressed += int(a[41] and a[42] and a[43]!="")
-		for k in 45:
+		for k in NAMES.size():
 			var same: bool = a[k]==b[k] if name_tag==g.who else alike(k,a[k],b[k],a)
 			if not same:
 				check(false,"%s, tick %d: %s has %s of %s as %s and not %s" % [where,world.tick,g.who,NAMES[k],name_tag,b[k],a[k]])

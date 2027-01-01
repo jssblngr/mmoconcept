@@ -63,6 +63,8 @@ var pocketing := false   # they have just done something that may bring one
 var shown_keys := false  # once in a sitting they are told where it went
 
 const Services = preload("res://services.gd")
+const Tools = preload("res://tools.gd")
+const Angling = preload("res://angling.gd")
 const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
@@ -389,6 +391,7 @@ func _ready():
 		add_child(forecast)
 	panel.request_drop.connect(set_down)
 	panel.request_use.connect(use_up)
+	panel.request_tool.connect(take_tool)
 	panel.request_stow.connect(func(id,every): move_across("stow",id,every))
 	panel.request_fetch.connect(func(id,every): move_across("fetch",id,every))
 	panel.request_stone.connect(toggle_stone)
@@ -576,7 +579,7 @@ func toggle_stone():
 
 # The sword in hand, or away (0.67). Online the server decides.
 func draw_blade(out: bool):
-	if fight.player.health<=0 or stage.at_it:
+	if fight.player.health<=0 or stage.tied():
 		return
 	if (crowded_out() if out else book.worn.Right==book.TORCH) and not surely():
 		return
@@ -707,31 +710,40 @@ func take_torch(hand: String):
 		fight.log_event(book.torch_line())
 		persist()
 
-# Q takes up the practice bow, once Linnet has lent one (services.gd), or puts
-# it away. The server decides online, as it does for a torch.
-func toggle_bow():
-	if fight.player.health<=0 or stage.at_it or aboard():
+# Q takes up the practice bow, once Linnet has lent one (services.gd), or puts it
+# away, and a place on the bar does the same for a rod.
+func toggle_tool(kit: String):
+	var held: String = book.in_hands()
+	if Tools.kit(held)==kit:
+		take_tool(held,false)
 		return
-	var out: bool = not fight.archery.bow
-	if out and fight.archery.LOAN in book.visits and not surely():
+	var id: String = Angling.rod(book) if kit==Tools.ROD else Tools.PRACTICE
+	if book.bag.has(id):
+		take_tool(id,true)
+	elif fight.player.health>0 and not aboard():
+		fight.log_event(Tools.wanting(book,kit))
+
+# A rod or a bow in both hands, or back in the satchel (tools.gd). The server decides
+# online, as it does for a torch.
+func take_tool(id: String,out: bool):
+	if fight.player.health<=0 or stage.tied() or aboard():
+		return
+	if out and not surely():
 		return
 	if net:
-		net.send("bow","","on" if out else "off")
-		return
-	if out and fight.archery.LOAN not in book.visits:
-		fight.log_event(Content.hint("no_bow"))
+		net.send("tool",id,"on" if out else "off")
 		return
 	var ready_: bool = book.stone
-	if book.take_bow(out):
+	if book.take_tool(id) if out else book.in_hands()==id and book.put_by():
 		if ready_ and not book.stone:
 			free_hands()
 		refresh()
-		fight.log_event(book.bow_line())
+		fight.log_event(Tools.line(id,out))
 		persist()
 
 # Another of their own weapons in hand (0.83). The server decides online.
 func take_arm(id: String):
-	if voyage or fight.player.health<=0 or stage.at_it:
+	if voyage or fight.player.health<=0 or stage.tied():
 		return
 	if id in book.arms and crowded_out() and not surely():
 		return
@@ -947,7 +959,7 @@ func _unhandled_input(event):
 					# At a work the hands are full, and it changes what is in them.
 					work("swap")
 				else:
-					toggle_bow()
+					toggle_tool(Tools.BOW)
 			KEY_V: turn_view()
 			KEY_F:
 				if not event.is_command_or_control_pressed():
@@ -1464,12 +1476,15 @@ func make(heading: Vector2):
 func work(key: String):
 	if key=="press":
 		stage.pressed()
+	# A torch is put out for it, and one kind asks twice.
+	if key=="begin" and stage.takes_hands() and not surely():
+		return
 	if net:
 		net.send("work",stage.id(),key)
 	elif making.ask("",stage.id(),key):
 		tending = false
-		book.stow_bow()
-		hero.show_bow(false)
+		refresh()
+		persist()
 
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
@@ -1982,6 +1997,10 @@ func arm_self():
 		if figure.weapon!=now:
 			figure.arm(now)
 			panel.queue_redraw()
+		# A blow puts a rod away, too.
+		if figure.carried!=fight.player.tool:
+			figure.show_tool(fight.player.tool)
+			panel.queue_redraw()
 
 func present(travel: Vector2, dt: float):
 	if not voyage:
@@ -2299,6 +2318,7 @@ func refresh():
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH),torch_told())
 	hero.show_bow(fight.archery.bow)
+	panel.actor.show_bow(fight.archery.bow)
 	if canoe:
 		canoe.dress()
 	windows.refresh(book)
@@ -2418,7 +2438,7 @@ func reset(wipe: bool):
 		put_away(place)
 	if wipe:
 		var path := book.file if book.file else save_path
-		book.stow_bow()
+		book.put_by()
 		book = Wardrobe.new()
 		book.bind(fight)
 		book.file = path
@@ -2574,11 +2594,16 @@ func collect():
 	refresh()
 	persist()
 
-# Goods left on the ground: to make room, or for somebody else (world.gd).
-# Something that is gone once it has been used (dressing.gd).
+# Something that is gone once it has been used (dressing.gd), or goes on a hook (tools.gd).
 func use_up(id: String):
 	if net:
 		net.send("use",id)
+	elif Tools.baits(id) or id==Tools.BREAD:
+		var word := Tools.put_on(book,id)
+		if word:
+			fight.log_event(word)
+			refresh()
+			persist()
 	elif id==Dressing.ITEM and Dressing.apply(book,threatened()):
 		refresh()
 		persist()
@@ -2615,6 +2640,7 @@ func move_across(verb: String,id: String,every: bool):
 		refresh()
 		persist()
 
+# Goods left on the ground: to make room, or for somebody else (world.gd).
 func set_down(id: String,every: bool):
 	if fight.player.health<=0:
 		return
@@ -2752,6 +2778,7 @@ func update_actions(dt: float):
 	hud.healer = book.has_ember()
 	hud.raises = fight.player.ember>=fight.care.EMBER.raises_from
 	hud.lender = book.own_light()
+	hud.hook = Tools.loaded(book)
 	info.position.y = 146 if hud.healer or hud.lender else 112
 	for b in bundles.duplicate():
 		b.life -= dt
@@ -2860,7 +2887,7 @@ func respond(key: String):
 		talk.hide()
 		return
 	# A bow or a weapon that somebody puts into their hands.
-	if (id==Services.ARCHER and key==Services.BOW_TOPIC and fight.archery.LOAN not in book.visits or crowded_out() and key in book.Weapons.sold_by(id) and key not in book.arms) and not surely():
+	if (id==Services.ARCHER and key==Services.BOW_TOPIC and not book.owns(Tools.PRACTICE) or crowded_out() and key in book.Weapons.sold_by(id) and key not in book.arms) and not surely():
 		return
 	if key=="aid":
 		# Having your wounds tended is done sitting down.

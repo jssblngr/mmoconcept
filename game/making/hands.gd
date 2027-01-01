@@ -181,6 +181,8 @@ func ending(hand) -> String:
 		return "fell"
 	if hand.finished:
 		return "done"
+	if hand.tool and hand.tool!=hand.book.in_hands():
+		return "left"
 	if tick%EVERY==0 and threatened(hand.who):
 		return "threatened"
 	if hand.level!=0 or hand.work.away(hand.point)>hand.work.leash:
@@ -287,6 +289,18 @@ func begin(hand,w) -> bool:
 	hand.finished = false
 	hand.tow = Vector2.ZERO
 	w.hands.append(hand)
+	# A rod comes out of the satchel, and a bow goes back in.
+	hand.tool = w.tool(hand)
+	if not hand.tool:
+		hand.book.put_by()
+	else:
+		var lit: bool = hand.book.holding(hand.book.TORCH)!=""
+		var ember: bool = hand.book.stone
+		if hand.book.take_tool(hand.tool):
+			hand.fight.care.release()
+			hand.torch = false
+			if lit or ember:
+				hand.say("%s. A rod takes both hands." % ("You put out your torch" if lit else "You stow your ember"))
 	w.join(hand)
 	hurried = true
 	return true
@@ -296,6 +310,7 @@ func end(hand,why: String):
 	if not w:
 		return
 	hand.work = null
+	hand.tool = ""
 	hand.presses = 0
 	hand.tow = Vector2.ZERO
 	w.hands.erase(hand)
@@ -308,6 +323,11 @@ func stop(who: String,why: String):
 
 func busy(who: String) -> bool:
 	return people.has(who) and people[who].work!=null
+
+# Busy with something that their hands can't be taken off. With a tool in them they can:
+# they take up something else, and with that they are through (ending).
+func tied(who: String) -> bool:
+	return busy(who) and not people[who].tool
 
 # Whether anybody at all is dragged along just now.
 var towing := false
@@ -322,7 +342,7 @@ func forget(who: String):
 # Whether they have anything coming from a work, or to pay for it.
 func owed(who: String) -> bool:
 	var hand = people.get(who)
-	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty())
+	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty() and hand.chosen=="")
 
 # What the village will talk about, once.
 func gossip(who: String) -> Array:
@@ -336,9 +356,12 @@ func gossip(who: String) -> Array:
 # spill(items). True when anything about the traveller changed.
 func settle_up(who: String,spill: Callable) -> bool:
 	var hand = people.get(who)
-	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty()):
+	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty() and hand.chosen==""):
 		return false
-	var wiser: bool = not (hand.taught.is_empty() and hand.spent.is_empty())
+	var wiser: bool = not (hand.taught.is_empty() and hand.spent.is_empty() and hand.chosen=="")
+	if hand.chosen:
+		hand.book.hook = hand.chosen
+		hand.chosen = ""
 	for id in hand.spent:
 		if hand.book.bag.has(id):
 			hand.book.spend(id,1)

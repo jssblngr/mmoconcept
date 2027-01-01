@@ -361,8 +361,8 @@ func served():
 	# A bow takes both hands.
 	b.book.fire.done = false
 	b.book.fire.hers = true
-	b.book.visits.append(b.fight.archery.LOAN)
-	check(b.book.take_bow(true) and b.book.take_bow(false) and b.book.hold("torch","Left") and not b.book.fire.hers,"whoever takes up a bow has put it out")
+	b.book.add(b.fight.archery.LOAN)
+	check(b.book.take_tool("practice_bow") and b.book.put_by() and b.book.hold("torch","Left") and not b.book.fire.hers,"whoever takes up a bow has put it out")
 	# Rain puts out an ordinary one.
 	put(b.book,Places.OPEN+Vector2(3,0))
 	w.weather.start(w.clock,["weather=storm"])
@@ -411,7 +411,7 @@ func played():
 	scene.toggle_torch(false)
 	check(Sunfire.hers(book),"and whoever asks again much later is warned again")
 	# Everything else that would do it, by a key or a click.
-	book.visits.append(scene.fight.archery.LOAN)
+	book.add(scene.fight.archery.LOAN)
 	book.visits.append("unbound_moonstone")
 	for what in ["bow","empty hand","sword beside an ember","weapon beside an ember"]:
 		scene._asked = -scene.SURE
@@ -426,7 +426,7 @@ func played():
 		scene.fight.events.clear()
 		var act_ := func():
 			match what:
-				"bow": scene.toggle_bow()
+				"bow": scene.toggle_tool("bow")
 				"empty hand": scene.draw_blade(false)
 				"sword beside an ember": scene.draw_blade(true)
 				_: scene.take_arm(book.wielded())

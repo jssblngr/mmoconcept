@@ -75,7 +75,9 @@ func run():
 	var Needs = preload("res://needs.gd")
 	var all: Dictionary = Needs.today(scene.today())
 	var ids := all.keys()
-	b.visits.append_array(["rod","training_bow"])
+	b.add("willow_rod")
+	b.add("practice_bow")
+	b.visits.append("weighted_hilt")
 	for i in 3:
 		b.errands.asked[ids[i]] = scene.today()
 	for i in [1,3]:

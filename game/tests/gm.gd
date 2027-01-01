@@ -449,7 +449,7 @@ func unseen():
 	# Nothing she does touches anything.
 	w.drops[9000] = {"point":at("Mara"),"items":["pelt"],"until":w.tick+9999}
 	var record: Array = mara.book.as_they_stand().get("items",[]).duplicate() if mara.book.as_they_stand().get("items") is Array else []
-	for what in [["gather",""],["pull",""],["rest",""],["mend","on"],["bow","on"],["drop","one"],["light","on"],["work","on"],["meet","Orris"],["reach","on"]]:
+	for what in [["gather",""],["pull",""],["rest",""],["mend","on"],["tool","on"],["drop","one"],["light","on"],["work","on"],["meet","Orris"],["reach","on"]]:
 		act("Mara",what[0],what[1],what[1])
 		check(events("Mara").back()=="You are unseen, and can only look.","not “%s”" % what[0])
 	check(w.drops.has(9000) and w.drops[9000].items==["pelt"],"what lies there goes on lying there")

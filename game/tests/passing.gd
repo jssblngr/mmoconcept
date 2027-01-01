@@ -59,7 +59,7 @@ func run():
 
 func master(at: Vector2,storey:=0) -> Array:
 	var row := []
-	row.resize(46)
+	row.resize(47)
 	row[0] = at
 	row[25] = Wardrobe.MASTER
 	row[26] = storey

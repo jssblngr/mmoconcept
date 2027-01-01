@@ -16,6 +16,7 @@
 | **Sun ember** | Left | A torch there moves to the right, and the sword is put away |
 | **Torch** | The free one: left, so the sword stays out. Right if an ember has the left | Nothing. It never takes the ember's place by itself |
 | **Bow** | Both | Everything is put by |
+| **Fishing rod** | Both | Everything is put by. Not on the bar at first, because **E** by the water takes it out. It comes by itself to a place that is really free |
 
 - **Press again to put it away.** The sword too, since 0.67 on `claude/clothing-and-equipment`. It comes out by itself for the first blow, so nobody is caught without it.
 - **Shift and the number: the other hand.** Only a torch can change.

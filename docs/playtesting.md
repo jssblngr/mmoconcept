@@ -3700,6 +3700,29 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.113 · Both hands
+
+Version 0.113.0, protocol 104, archive 35, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--both-hands) · [How it works](technical-architecture.md#0113--tools)
+
+**Mac route, ten minutes, alone (F5).**
+1. **Press I.** If you had Tarn’s rod or Linnet’s bow, they are first in the satchel. Otherwise borrow them, on the West Pier and in the Fighters’ Yard.
+2. **Choose the rod and press Take in hand.** Look at yourself, in the world and with **C**. Does a rod carried like that look right?
+3. **Buy bait from Tarn, choose it and press Use.** Then press **C** and look under **Ammo**.
+4. **Light a torch and press E by the water.** The torch goes out and you cast. Is it plain why?
+5. **With a fish on, press 1.** The line is gone and your sword is out. Is that what you would expect?
+6. **Fish after dark.** Is it too dark, or is it a reason to bring somebody?
+7. **Ask Tarn to take the rod back,** and borrow it again.
+
+**Together, `Kettlewick.command`.** Mara fishes and Thorn stands by with a torch. Can each see what the other holds?
+- *To judge:* do eight spaces still feel like enough? Did you look for the ammo place where it is? Should the rod go away by itself when you walk off?
+
+- **`tests/tools.gd`:** somebody saved before this, with room and without; that it is saved and read again, and a spoiled hook loses nobody; one pair of hands, for everything that can be in them; lending, giving back and buying, with a full satchel too; what a tampered client might ask for; what others see; what ends the fishing; the buttons, the double click and the ammo place; that no two places on a page touch; the bar.
+- **It found one fault before anybody else could:** a client that asked to *wear* a rod stopped the server in the middle of that request. Now it is refused.
+- **Expectations changed on purpose** in archery, atlas, bar, fishing, gm, key_items, loan, picture, voyage, weapons, wire and peers: a loan is a thing in the satchel and no longer a mark, and a row is one longer. In `tests/fishing.gd` a better rod is in hand from the next time one begins, and no longer in the middle of a cast.
+- **Renders** at 1280 × 720 on Linux: the satchel, the character page with each tool, the Abilities page, the rod carried and cast by day and at night ([three of them](art/interface/tools.jpg)).
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), accounts, sharing, select, and 27 more around what changed. With a server and two players: RESULTS_TOGETHER. The rest runs on GitHub.
+- **Not tried on a Mac,** and nobody has played it.
+
 ## 0.109 · Who wants what
 
 Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log)

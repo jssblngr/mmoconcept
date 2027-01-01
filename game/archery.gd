@@ -12,8 +12,8 @@ extends RefCounted
 # aiming answers at once: it wounds nothing and spends nothing (foreseen).
 #
 # The one bow there is so far is lent, for practice, by the fletcher in the
-# Fighters' Yard (services.gd). The loan is a mark on the traveller. The bow
-# is not an item, and neither what is in hand nor in the quiver is saved. It
+# Fighters' Yard (services.gd). It is an item in the satchel (tools.gd), and
+# neither whether it is in hand nor what is in the quiver is saved. It
 # never holds its encounter: two things holding each other are never let go of.
 
 const Training = preload("res://training.gd")
@@ -21,7 +21,7 @@ const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
 const Wild = preload("res://wild.gd")
 const Content = preload("res://content.gd")
-const LOAN := "training_bow"  # the fletcher's mark on a traveller (services.gd)
+const LOAN := "practice_bow"  # what the fletcher lends (data/items.json)
 
 # Prototype tuning (docs/decisions.md). Training draws the bow sooner and
 # makes an arrow surer and heavier. It never sends one further.

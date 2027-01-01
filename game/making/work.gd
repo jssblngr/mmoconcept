@@ -44,6 +44,12 @@ func refuses(_hand) -> String:
 func says(_hand) -> String:
 	return ""
 
+# What is in both their hands while they are at it, a tool of theirs by its id
+# (tools.gd), or "". It is taken out of the satchel as they begin, and is hand.tool
+# from then on. They are through here as soon as something else is in those hands.
+func tool(_hand) -> String:
+	return ""
+
 func join(_hand):
 	pass
 

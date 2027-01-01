@@ -3,9 +3,8 @@ extends RefCounted
 # What a traveller has on them that is no goods (0.109): the coal from Sella
 # (coal.gd), and whatever they have picked up or fetched for somebody in Pebblewick
 # (needs.gd), with who wants it. Who has asked them for something they have yet to
-# find. And their tools, most of them lent: a rod, a bow or a hilt is a mark on the
-# traveller and no thing in the satchel, so it is shown here. The Key items page
-# (satchel.gd) has all three.
+# find. And Bram's hilt, which goes on a weapon and is no thing by itself. The Key items
+# page (satchel.gd) has all three. A rod and a bow are in the satchel (0.113, tools.gd).
 #
 # It only reads what is kept elsewhere, and is the same for solo play and for a
 # client. Nobody is told here what they haven't heard: until its owner has said that
@@ -15,9 +14,6 @@ const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Residents = preload("res://residents.gd")
-const Angling = preload("res://angling.gd")
-const Archery = preload("res://archery.gd")
-const Wardrobe = preload("res://wardrobe.gd")
 const HILT := "weighted_hilt"    # Bram's mark (services.gd)
 const COAL := "coal"
 const KEY := "key "          # before the thing, for its picture (vellum.gd PICTURES)
@@ -61,17 +57,9 @@ static func wanted(book,day: int) -> Array:
 			out.append(entry(need,id,called(id)+" is missing it",quoted(need.tell+(" "+need.place[2] if need.has("place") else ""))))
 	return out
 
-# What they have to work with that lies in no satchel: lent, or bought for good.
+# What they have been lent that lies in no satchel.
 static func tools(book) -> Array:
 	var out := []
-	var best: String = Angling.rod(book)
-	if Angling.LOAN in book.visits:
-		out.append(tool_("rod","Willow rod","quay","Lent by ","Press E by the water, and Tarn’s rod is in your hands."+(" You have a better one, and fish with that." if best else ""),"ash_rod","b9a878"))
-	for id in Wardrobe.RODS:
-		if id in book.visits:
-			out.append(tool_(id,Wardrobe.RODS[id].title,Wardrobe.RODS[id].seller,"From ",Wardrobe.RODS[id].note+(" You fish with it by itself. Press E by the water." if id==best else ""),"ash_rod","e6cf9c"))
-	if Archery.LOAN in book.visits:
-		out.append(tool_("bow","Practice bow","fletcher","Lent by ","Q takes it up, and puts it away. Say hello to Linnet for arrows.","bow","d9b27c"))
 	if HILT in book.visits:
 		out.append(tool_("hilt","Heavy hilt","master","Lent by ","Opens with a heavy blow, and every swing costs more Balance. Bram takes it back.","sword","b8bdc0"))
 	return out
@@ -93,12 +81,8 @@ static func summary(book) -> String:
 	var said := []
 	if count(book):
 		said.append("%d key item%s in your pocket" % [count(book),"" if count(book)==1 else "s"])
-	var mine := tools(book)
-	var lent: int = mine.filter(func(one): return one.line.begins_with("Lent")).size()
-	if lent:
-		said.append("%d lent to you" % lent)
-	if mine.size()>lent:
-		said.append("%d bought" % (mine.size()-lent))
+	if tools(book):
+		said.append("%d lent to you" % tools(book).size())
 	return ", ".join(said) if said else ""
 
 static func called(id: String) -> String:

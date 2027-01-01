@@ -151,7 +151,7 @@ func serve():
 	await create_timer(.6).timeout
 	mark("placed")
 	await until(func(): return seen("asked"),"Mara asked")
-	m.book.visits.append(Fishing.ROD)
+	m.book.add(Fishing.ROD)
 	m.book.bag.bait = 9
 	m.changed = true
 	mark("lent")

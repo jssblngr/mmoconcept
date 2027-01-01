@@ -12,6 +12,7 @@ const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Angling = preload("res://angling.gd")
+const Tools = preload("res://tools.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Haul = preload("res://haul.gd")
 const Named = preload("res://named.gd")
@@ -210,9 +211,10 @@ func groups() -> Array:
 	var lessons := []
 	var asks := []
 	var acts := []
+	var last := []           # to give back what they lent (tools.gd)
 	var course: Dictionary = book.Training.COURSES.get(speaker,{})
 	# Everything but what somebody may be missing (needs.gd).
-	var business := offers.filter(func(o): return not Needs.is_ours(o[0]))
+	var business := offers.filter(func(o): return not Needs.is_ours(o[0]) and not o[0].begins_with(Tools.BACK))
 	for offer in offers:
 		if Needs.is_ours(offer[0]):
 			(acts if offer[0]==Needs.GIVE else asks).append(row("plain",offer[0],offer[1]))
@@ -222,6 +224,9 @@ func groups() -> Array:
 			continue
 		if offer[0].begins_with(Wardrobe.Loan.MARK):
 			(acts if offer[0].ends_with(" yes") else asks).append(row("plain",offer[0],offer[1]))
+			continue
+		if offer[0].begins_with(Tools.BACK):
+			last.append(row("plain",offer[0],offer[1]))
 			continue
 		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]):
 			asks.append(row("plain",offer[0],offer[1]))
@@ -269,7 +274,7 @@ func groups() -> Array:
 	for key in Wardrobe.RODS:
 		if Wardrobe.RODS[key].seller==speaker:
 			# A rod they have already goes to the end, behind what they come back for.
-			(theirs if key in book.visits else wares).append(row("ware",key,Wardrobe.RODS[key].title))
+			(theirs if book.owns(key) else wares).append(row("ware",key,Wardrobe.RODS[key].title))
 	for key in Wardrobe.Weapons.sold_by(speaker):
 		wares.append(row("ware",key,Wardrobe.Weapons.of(key).title))
 	for key in Wardrobe.STOCK.get(speaker,{}):
@@ -317,6 +322,7 @@ func groups() -> Array:
 		asks.append(row("plain",curious,curious))
 	if Haul.PLAN.asked.has(speaker):
 		asks.append(row("plain",Haul.PLAN.asked.question,Haul.PLAN.asked.question))
+	asks.append_array(last)
 	if asks:
 		out.append(["Ask",asks])
 	shelve(out)
@@ -510,7 +516,7 @@ func ware(r: Dictionary,rect: Rect2):
 	elif chart:
 		refused = "Owned" if book.has_chart(r.key) else ""
 	elif rod:
-		refused = "Yours" if r.key in book.visits else ""
+		refused = "Yours" if book.owns(r.key) else ""
 	elif not thing.slot:
 		note = "%s %d carried." % [thing.note,book.bag.get(r.key,0)]
 	elif r.key==book.TORCH:

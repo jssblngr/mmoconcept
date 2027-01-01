@@ -13,6 +13,7 @@ const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
 const Weapons = preload("res://weapons.gd")
 const Torch = preload("res://torch.gd")
+const Tools = preload("res://tools.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -27,8 +28,7 @@ static var FIRST_PAY: int = GOODS.first_pay
 # What travellers carry things in, and how many of one good share a space.
 static var BAGS: Dictionary = GOODS.bags
 static var STACK: int = GOODS.stack
-# Rods better than the borrowed one (0.84, angling.gd). Whoever has one has it as
-# a mark among their visits, and it is in their hands only while they fish.
+# Rods better than the borrowed one (0.84, angling.gd), and what they cost.
 static var RODS: Dictionary = GOODS.get("rods",{})
 static var FIRST_BAG: String = GOODS.first_bag
 # The parts of the world map a traveller can own (0.55, data/maps.json).
@@ -99,8 +99,7 @@ static func armoury(saved,held: String) -> Array:
 func draw(id: String) -> bool:
 	if viewing or id not in arms:
 		return false
-	var strung: bool = fight!=null and fight.archery!=null and fight.archery.bow
-	if id==wielded() and not worn.Right and not strung and not sheathed:
+	if id==wielded() and not worn.Right and not in_hands() and not sheathed:
 		return false
 	if fight:
 		fight.player.sheathed = false
@@ -111,7 +110,7 @@ func draw(id: String) -> bool:
 			worn.Left = held
 		else:
 			add(held)
-	stow_bow()
+	put_by()
 	if id!=wielded():
 		lent = ""
 		blade = id
@@ -166,9 +165,9 @@ func lend(id: String,as_practised: bool) -> String:
 		Weapons.change(fight.player)
 	return Weapons.of(id).badly if sits<1 else Weapons.of(id).taken
 
-# Something else is wanted in a hand that a bow or a big weapon needs.
+# Something else is wanted in a hand that a tool or a big weapon needs.
 func free_both():
-	stow_bow()
+	put_by()
 	if lent and Weapons.two_handed(lent):
 		lent = ""
 		apply_training()
@@ -364,6 +363,23 @@ func torch_gives() -> float:
 func torch_told() -> float:
 	return Torch.told(torch_gives(),fire.hers)
 
+# What goes on the hook of their rod (0.113, tools.gd): bread, which is always there,
+# or some bait or a lure of theirs, for as long as they have any.
+var hook := Tools.BREAD
+
+func on_hook() -> String:
+	return hook if bag.get(hook,0)>0 else Tools.BREAD
+
+# What is in both their hands, a rod or a bow, or "". It stays in the satchel as well.
+func in_hands() -> String:
+	if not fight:
+		return ""
+	return Tools.PRACTICE if fight.archery and fight.archery.bow else fight.player.tool
+
+# Whether it is theirs, wherever it is.
+func owns(id: String) -> bool:
+	return bag.has(id) or chest.has(id) or worn.values().has(id)
+
 # Whether they can do with no more of something that is worn or held. Nobody goes
 # about with two of a garment, but a few torches hang at the belt.
 func has_enough(id: String) -> bool:
@@ -442,7 +458,7 @@ func change(id: String, remove: bool) -> bool:
 	if id=="hood" and worn.Mantle and not ITEMS[worn.Mantle].has("cut"):
 		hood = not remove
 		return true
-	if not ITEMS.has(id) or (id=="white" and profession!="Healer"):
+	if not ITEMS.has(id) or Tools.is_one(id) or (id=="white" and profession!="Healer"):
 		return false
 	var slot: String = ITEMS[id].slot
 	if slot=="Hand":
@@ -483,6 +499,8 @@ func spend(id: String,count: int):
 	bag[id] -= count
 	if bag[id]<=0:
 		bag.erase(id)
+		if in_hands()==id:
+			put_by()
 
 # ---------------------------------------------------------------- the bag
 
@@ -493,8 +511,9 @@ func spaces() -> int:
 static func stack(id: String) -> int:
 	return ITEMS[id].get("stack",STACK)
 
-# Garments take a space each. Goods share one, so many at a time. Things for the
-# hand hang at the belt and take none, so a torch can always be put away.
+# Garments and tools take a space each, and a tool takes it in the hands as well.
+# Goods share one, so many at a time. Things for the hand hang at the belt and take
+# none, so a torch can always be put away.
 static func spaces_for(id: String,count: int) -> int:
 	match ITEMS[id].slot:
 		"Hand": return 0
@@ -542,7 +561,7 @@ func warn_full():
 		fight.log_event(full_line())
 
 # Take what fits from a pile. Returns {"taken": {id: count}, "left": [ids]}.
-# A garment they already have stays where it is: nobody carries two.
+# A garment or a tool they already have stays where it is: nobody carries two.
 func gather(items: Array) -> Dictionary:
 	var taken := {}
 	var left := []
@@ -554,7 +573,7 @@ func gather(items: Array) -> Dictionary:
 		taken[id] = taken.get(id,0)+1
 	return {"taken":taken,"left":left}
 
-# Goods to leave on the ground: one, or all of a kind. Clothing stays, and a
+# Goods to leave on the ground: one, or all of a kind. Clothing and tools stay, and a
 # necklace may go to somebody else (named.gd).
 func set_down(id: String,every: bool) -> Array:
 	if not ITEMS.has(id) or ITEMS[id].slot not in ["",Named.NECK] or bag.get(id,0)<=0:
@@ -597,10 +616,10 @@ func buy_bag(who: String,id: String) -> bool:
 # ---------------------------------------------------------------- maps
 
 func buy_rod(who: String,id: String) -> bool:
-	if not RODS.has(id) or RODS[id].seller!=who or id in visits or glints<RODS[id].price:
+	if not RODS.has(id) or RODS[id].seller!=who or owns(id) or glints<RODS[id].price or not room_for(id):
 		return false
 	glints -= RODS[id].price
-	visits.append(id)
+	add(id)
 	return true
 
 func has_chart(id: String) -> bool:
@@ -654,11 +673,12 @@ var sheathed: bool:
 	get: return fight!=null and fight.player.sheathed
 
 func sheathe(away: bool) -> bool:
-	if not fight or (away and sheathed and not worn.Right):
+	if not fight or (away and sheathed and not worn.Right and not in_hands()):
 		return false
-	if not away and not sheathed and not worn.Right and not (fight.archery and fight.archery.bow):
+	if not away and not sheathed and not worn.Right and not in_hands():
 		return false
 	fight.player.sheathed = away
+	put_by()
 	if away and worn.Right:
 		hold(worn.Right,"")
 	if not away:
@@ -670,7 +690,6 @@ func sheathe(away: bool) -> bool:
 				worn.Left = held
 			else:
 				add(held)
-		stow_bow()
 	return true
 
 func blade_line() -> String:
@@ -702,31 +721,34 @@ func show_stone(out: bool) -> bool:
 			worn.Right = held
 	return true
 
-# The practice bow (archery.gd), once Linnet has lent them one. It takes both
-# hands, so a torch or an ember is put by, and the sword stays at the hip.
-# It is not an item: whether it is in hand is never saved.
-func take_bow(out: bool) -> bool:
-	var archery = fight.archery if fight else null
-	if not archery or archery.bow==out or (out and archery.LOAN not in visits):
+# A rod or a bow out of the satchel (0.113, tools.gd). It takes both hands, so a torch
+# or an ember is put by, and the weapon stays at the hip until a blow brings it out.
+# Whether one is in hand is never saved.
+func take_tool(id: String) -> bool:
+	if not fight or not Tools.is_one(id) or not bag.has(id) or in_hands()==id:
 		return false
-	if out:
-		for hand in HANDS:
-			if worn[hand]:
-				hold(worn[hand],"")
-		stone = false
-		free_both()
-	archery.take_up(out)
+	var bow: bool = Tools.kit(id)==Tools.BOW
+	if bow and not fight.archery:
+		return false
+	for hand in HANDS:
+		if worn[hand]:
+			hold(worn[hand],"")
+	stone = false
+	free_both()
+	if bow:
+		fight.archery.take_up(true)
+	else:
+		fight.player.tool = id
 	return true
 
-func stow_bow():
-	if fight and fight.archery:
+# And back into it. False when their hands were empty of any.
+func put_by() -> bool:
+	if not in_hands():
+		return false
+	if fight.archery:
 		fight.archery.take_up(false)
-
-# What the log says once the bow has been moved.
-func bow_line() -> String:
-	if not fight.archery.bow:
-		return "You put your bow away."
-	return "Practice bow in hand. Hold the right button, or Space, to aim."
+	fight.player.tool = ""
+	return true
 
 # What the log says once a torch has been moved.
 func torch_line() -> String:
@@ -1328,6 +1350,8 @@ func record() -> Dictionary:
 			data.bag[TORCH] = data.bag.get(TORCH,0)+hurried.spent
 	if hurried.burned if hurried else burned:
 		data["burned"] = hurried.burned if hurried else burned
+	if hook!=Tools.BREAD:
+		data["hook"] = hook
 	if walks.tiles:
 		data["walks"] = walks.text()
 	if walks.found:
@@ -1392,7 +1416,7 @@ func view() -> Dictionary:
 	var out := {"body":body,"geared":geared,"guise":shown_guise(),"blade":blade,"arms":arms,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys(),"asked":errands.asked.keys()},"coal":Coal.title(self),"dark":dark,
-		"learned":practice>0,"torch":Torch.WORDS[torch_stage()],"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
+		"learned":practice>0,"torch":Torch.WORDS[torch_stage()],"known":known(),"wage":wage_due(),"hook":hook,"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 	if Moonlight.owns(self):
 		out["light"] = [moon.on,moon.cold>0]
@@ -1424,6 +1448,7 @@ func restore_view(data: Dictionary):
 	for id in chest:
 		chest[id] = int(chest[id])
 	charts = data.get("charts",[])
+	hook = data.get("hook",Tools.BREAD)
 	glints = int(data.get("glints",0))
 	visits = data.get("visits",[])
 	focus = data.get("focus","")
@@ -1554,6 +1579,10 @@ func restore_record(data):
 		visits = visits.filter(func(id): return id not in [Coal.LIT,Coal.CALLED])
 	if data.get("version",1)<25:
 		visits = visits.filter(func(id): return id!=Training.BORN)
+	if data.get("version",1)<35:
+		Tools.from_marks(self)
+	var hooked = data.get("hook")
+	hook = hooked if hooked is String and Tools.baits(hooked) else Tools.BREAD
 	var out = data.get("dark",false)
 	dark = has_ember() and out is bool and out
 	moon = Moonlight.read(data.get("moon"))

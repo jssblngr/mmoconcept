@@ -839,6 +839,7 @@ func snapshot(frame: Array):
 	coast.set_moonlight(row[36] if row.size()>36 else [],frame[13] if frame.size()>13 else 0.0)
 	coast.hero.borrow(row[45] if row.size()>45 else 0)
 	coast.hero.show_bow(f.archery.bow)
+	coast.hero.show_tool(f.player.tool)
 	if row.size()>44 and row[44]>0:
 		coast.hero.show_torch(coast.hero.torch_hand,row[44])
 	coast.tending = row[13]

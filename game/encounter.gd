@@ -1746,6 +1746,7 @@ func strike(who:="",tick:=0):
 		player.balance -= player.swing_cost
 		player.cooldown = player.interval
 		player.sheathed = false
+		player.tool = ""
 		if player.lag>0:
 			player.raised = target
 			player.due = player.lag

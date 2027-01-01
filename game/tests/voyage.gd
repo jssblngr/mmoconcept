@@ -606,8 +606,8 @@ func solo():
 	check(scene.voyage==null and scene.book.body=="dwarf_m" and scene.hero.painted=="dwarf_m" and scene.hero.weapon=="Dagger","the same dwarf next time")
 	# Sailing in again with a bow in hand: it stays ashore, and so does the
 	# captain's pay.
-	scene.book.visits.append(scene.fight.archery.LOAN)
-	scene.book.take_bow(true)
+	scene.book.add(scene.fight.archery.LOAN)
+	scene.book.take_tool("practice_bow")
 	scene.refresh()
 	check(scene.hero.bow!=null,"a bow in hand")
 	var purse: int = scene.book.glints
@@ -620,7 +620,7 @@ func solo():
 	scene.land_as("fen_f",[2,9,0,0,0,0,3,11,0,0])
 	check(scene.voyage==null and scene.book.body=="fen_f" and scene.hero.painted=="fen_f" and scene.book.glints==purse,"ashore as a fen, not paid twice")
 	check(scene.book.guise==[2,9,0,0,0,0,3,11,0,0] and scene.hero.guise==scene.book.guise and scene.panel.actor.guise==scene.book.guise and scene.panel.actor.body=="fen_f","in a black coat with a white front")
-	check(not scene.fight.archery.bow and scene.fight.archery.LOAN in scene.book.visits,"the bow still theirs to take up")
+	check(not scene.fight.archery.bow and scene.book.bag.has(scene.fight.archery.LOAN),"the bow still theirs to take up")
 	v = null
 	Engine.time_scale = 1
 	unload_current_scene()

@@ -420,6 +420,8 @@ func dress():
 	var hero = coast.hero
 	hero.show_torch("")
 	hero.show_bow(false)
+	coast.fight.player.tool = ""
+	hero.show_tool("")
 	hero.show_stone(false)
 	if not hero.tool:
 		hero.wield(Node3D.new())     # so that the right hand closes

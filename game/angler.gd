@@ -106,7 +106,7 @@ static func piece(what: String) -> MeshInstance3D:
 	if not _made.has(what):
 		_made[what] = make(what)
 	var out := MeshInstance3D.new()
-	out.name = "Angler"+what.capitalize()
+	out.name = "Angler"+what.to_pascal_case()
 	out.mesh = _made[what]
 	if what in ["line","float"]:
 		out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -116,10 +116,11 @@ static func make(what: String) -> ArrayMesh:
 	var f := Forge.new(3)
 	match what:
 		# Thicker than a rod is, like everybody's: a real one is no pixel wide from up here.
-		"rod":
-			f.stick(Vector3(0,0,.34),Vector3(0,0,-.05),.030,.028,Color("8a5a34"),7)
-			f.stick(Vector3(0,0,-.05),Vector3(0,0,-ROD*.55),.024,.018,Color("9a6b38"),6)
-			f.stick(Vector3(0,0,-ROD*.55),Vector3(0,0,-ROD),.018,.009,Color("c49a5c"),6)
+		"rod","ash_rod":
+			var woods: Array = ["8a5a34","9a6b38","c49a5c"] if what=="rod" else ["a98250","d9bd86","f3e6c0"]
+			f.stick(Vector3(0,0,.34),Vector3(0,0,-.05),.030,.028,Color(woods[0]),7)
+			f.stick(Vector3(0,0,-.05),Vector3(0,0,-ROD*.55),.024,.018,Color(woods[1]),6)
+			f.stick(Vector3(0,0,-ROD*.55),Vector3(0,0,-ROD),.018,.009,Color(woods[2]),6)
 		"line":
 			f.stick(Vector3.ZERO,Vector3(0,1,0),.009,.009,Color("d9d6c4"),4)
 		"float":

@@ -204,32 +204,26 @@ func coal():
 	both(g,day,"lit")
 	g.book.visits.erase(Coal.LIT)
 
-# A loan is a mark on the traveller, so this is the only place that shows it.
+# Bram's hilt goes on a weapon and is no thing in the satchel, so it is shown here. A rod
+# and a bow are (0.113, tests/tools.gd), and are not.
 func tools():
 	var g = w.people.Mara
 	var day := floori(w.clock.day)
 	check(KeyItems.tools(g.book).is_empty() and KeyItems.summary(g.book)=="","nothing lent yet")
 	meet(g,"quay")
 	act(g,"answer","quay",Services.ROD_TOPIC)
-	var mine := KeyItems.tools(g.book)
-	check(mine.size()==1 and mine[0].id=="rod" and mine[0].line=="Lent by "+KeyItems.called("quay"),"Tarn's rod, and who lent it (%s)" % [mine])
-	check(KeyItems.summary(g.book)=="1 lent to you" and KeyItems.count(g.book)==0,"the satchel says so, and the button doesn't count it for ever (%s)" % KeyItems.summary(g.book))
-	both(g,day,"a rod")
-	g.book.glints = 50
-	meet(g,"quay")
-	act(g,"answer","quay","ash_rod")
-	check(KeyItems.tools(g.book).map(func(one): return one.id)==["rod","ash_rod"] and "better" in KeyItems.tools(g.book)[0].note,"his better one too (%s)" % [KeyItems.tools(g.book)])
 	meet(g,Services.ARCHER)
 	act(g,"answer",Services.ARCHER,Services.BOW_TOPIC)
+	check(g.book.bag.has("willow_rod") and g.book.bag.has("practice_bow") and KeyItems.tools(g.book).is_empty(),"a rod and a bow are in the satchel")
 	meet(g,"master")
 	act(g,"answer","master","hilt")
-	mine = KeyItems.tools(g.book)
-	check(mine.map(func(one): return one.id)==["rod","ash_rod","bow","hilt"],"the bow and the hilt (%s)" % [mine.map(func(one): return one.id)])
-	check(mine.all(func(one): return one.picture=="bow" or Vellum.picture(one.picture)!=null),"with pictures")
-	both(g,day,"all tools")
+	var mine := KeyItems.tools(g.book)
+	check(mine.size()==1 and mine[0].id=="hilt" and mine[0].line=="Lent by "+KeyItems.called("master"),"the hilt, and who lent it (%s)" % [mine])
+	check(KeyItems.summary(g.book)=="1 lent to you" and KeyItems.count(g.book)==0,"the satchel says so, and the button doesn't count it for ever (%s)" % KeyItems.summary(g.book))
+	check(Vellum.picture(mine[0].picture)!=null,"with a picture")
+	both(g,day,"a hilt")
 	act(g,"answer","master","hilt")
-	check(KeyItems.tools(g.book).size()==3,"and the hilt is gone when it is given back")
-	check("3 lent" not in KeyItems.summary(g.book) and "2 lent to you, 1 bought" in KeyItems.summary(g.book),"lent and bought told apart (%s)" % KeyItems.summary(g.book))
+	check(KeyItems.tools(g.book).is_empty(),"and it is gone when it is given back")
 
 # ------------------------------------------------------------ the page
 
@@ -261,14 +255,14 @@ func page():
 	var day: int = scene.today()
 	var all: Dictionary = Needs.today(day)
 	b.coal = 1
-	b.visits.append_array(["rod","ash_rod","training_bow","weighted_hilt"])
+	b.visits.append("weighted_hilt")
 	for id in Needs.DATA.residents:
 		b.errands.held[Needs.DATA.residents[id].needs[0].thing] = day
 		b.errands.asked[id] = day
 	scene.refresh()
 	await settle()
 	var rects: Array = panel.controls.keys()
-	check(rects.size()==5+Needs.DATA.residents.size(),"a place for each (%d)" % rects.size())
+	check(rects.size()==2+Needs.DATA.residents.size(),"a place for each (%d)" % rects.size())
 	var foot := Rect2(panel.LEFT,panel.HIGH-18-panel.PAD,panel.ACROSS,panel.PAD)
 	for i in rects.size():
 		check(Rect2(Vector2.ZERO,panel.size).encloses(rects[i]) and not rects[i].intersects(foot) and rects[i].size.y>=20,"each in its place (%s)" % rects[i])
@@ -276,8 +270,7 @@ func page():
 			check(not rects[i].intersects(rects[j]),"and not over another")
 	# Some in the pocket, the rest still to find.
 	b.errands.held.clear()
-	for id in ["rod","ash_rod","training_bow","weighted_hilt"]:
-		b.visits.erase(id)
+	b.visits.erase("weighted_hilt")
 	var first: String = all.keys()[0]
 	b.errands.held[all[first].thing] = day
 	scene.refresh()
@@ -291,7 +284,7 @@ func page():
 	key(KEY_I)
 	await settle()
 	check(panel.page=="satchel" and panel.controls.find_key(["keys","page"])!=null,"the satchel says how many there are")
-	check(panel.measure("12 key items in your pocket, 3 lent to you, 1 bought  ›",12)<panel.ACROSS-16,"with room for the words")
+	check(panel.measure("12 key items in your pocket, 1 lent to you  ›",12)<panel.ACROSS-16,"with room for the words")
 	click(panel,panel.controls.find_key(["keys","page"]).get_center())
 	check(panel.page=="keys","and turns to them")
 	# Alone: picking one up says where it went, once.

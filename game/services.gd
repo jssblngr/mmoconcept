@@ -19,6 +19,7 @@ const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
+const Tools = preload("res://tools.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
 const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
@@ -222,7 +223,7 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)
+	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)+Tools.offers(book,id)
 	if id==SENDER and book.could_cross(context.get("births",false)):
 		var words: Dictionary = Training.PEOPLES.crossing
 		if book.reviewing==CROSS:
@@ -258,7 +259,7 @@ const HAILED := "hailed"
 # Whoever has the practice bow gets its arrows for nothing, by saying hello.
 static func fill_quiver(book):
 	var archery = book.fight.archery
-	if archery and Archery.LOAN in book.visits and archery.arrows<Archery.QUIVER:
+	if archery and book.owns(Archery.LOAN) and archery.arrows<Archery.QUIVER:
 		archery.fill()
 		book.fight.log_event("Linnet fills your quiver.")
 
@@ -513,22 +514,25 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		if "root" not in book.visits:
 			book.visits.append("root")
 		result.message = person.topics[key]
-	elif id=="quay" and key==ROD_TOPIC and Angling.LOAN not in book.visits:
-		# The loan is a mark on the traveller, not a thing in the satchel. The
-		# rod is in their hand only while they fish (making/fishing.gd).
-		book.visits.append(Angling.LOAN)
+	elif id=="quay" and key==ROD_TOPIC and not book.owns(Angling.LOAN):
+		# Like every gift, it goes in the satchel however full that is.
+		book.add(Angling.LOAN)
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
-		fight.log_event("Tarn lends you a rod. Press E by the water.")
+		fight.log_event("Tarn lends you a rod. It’s in your satchel. Press E by the water.")
 	elif id=="quay" and key==Angling.CRAFT and Angling.has_rod(book):
 		result.message = Angling.remark(book)
-	elif id==ARCHER and key==BOW_TOPIC and Archery.LOAN not in book.visits:
-		# A loan like Tarn's rod: a mark on the traveller, and into their hands.
-		book.visits.append(Archery.LOAN)
+	elif id==ARCHER and key==BOW_TOPIC and not book.owns(Archery.LOAN):
+		# A loan like Tarn's rod, and straight into their hands.
+		book.add(Archery.LOAN)
 		if fight.archery:
 			fight.archery.fill()
-		book.take_bow(true)
+		book.take_tool(Archery.LOAN)
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
-		fight.log_event("Linnet lends you a practice bow. Q puts it away.")
+		fight.log_event("Linnet lends you a practice bow. Q puts it in your satchel.")
+	elif key.begins_with(Tools.BACK) and Tools.lends(id,key.trim_prefix(Tools.BACK)):
+		var said := Tools.give_back(book,id,key)
+		if said:
+			result.message = said
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
 		if not book.bag.has("ember") and book.worn.Mantle!="ember":
@@ -601,9 +605,13 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	elif Wardrobe.RODS.has(key) and Wardrobe.RODS[key].seller==id:
 		if book.buy_rod(id,key):
 			result.message = "There. Ash, and silk on the reel. It forgives more than I do."
-			fight.log_event("%s: yours from now on. It’s in your hands whenever you fish." % Wardrobe.RODS[key].title)
+			fight.log_event("%s: yours from now on. It’s in your satchel. Press E by the water." % Wardrobe.RODS[key].title)
+		elif book.owns(key):
+			result.message = "You’ve got it already. Look after it."
+		elif book.glints<Wardrobe.RODS[key].price:
+			result.message = "A few glints short. The willow one’ll wait with you."
 		else:
-			result.message = "You’ve got it already. Look after it." if key in book.visits else "A few glints short. The willow one’ll wait with you."
+			result.message = "You’ve nowhere to put it. Make some room in that satchel first."
 	elif key in Wardrobe.Weapons.sold_by(id):
 		var arm: Dictionary = Wardrobe.Weapons.of(key)
 		if key in book.arms:

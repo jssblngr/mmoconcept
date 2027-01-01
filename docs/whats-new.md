@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.111.0](releases/0.111.0.md). Host and players need the same version.
 
+## 0.113 · Both hands · 1 January 2027
+
+![Tarn’s rod in the satchel, in both hands on the character page, and what is on its hook](art/interface/tools.jpg)
+
+- **A fishing rod and a bow are things in your satchel now.** Each takes one space, in your hands or not. **Take in hand** in the satchel does it, or a double click. **E** by the water still takes your rod out by itself.
+- **Both take two hands.** A torch or an ember goes away while you hold one. So when it’s dark, fish by a fire or bring a friend with a light.
+- **There is a place for ammo.** Choose bait or a lure in the satchel and press **Use**, or choose it under **Ammo** on the character page. It goes on your hook and stays there, also for tomorrow. Practice arrows show there too, and you still don’t pay for them.
+- **Draw your sword, and the line is dropped.** When something attacks, your weapon comes out by itself.
+- **Tarn and Linnet take back what they lent,** if you need the space. Ask them. They’ll lend it again.
+- **Yours is waiting for you.** A rod or a bow you already had is in your satchel, or in your sea chest in the Copper Kettle if the satchel was full.
+- **Host and players update together.** Travelers keep everything.
+
 ## After 0.111 · A map to keep in sight · 1 January 2027
 
 ![The map, small and a little faint, in a corner while running](art/map/loose.jpg)

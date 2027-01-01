@@ -1171,13 +1171,23 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.113 · Tools
+
+- **[tools.gd](../game/tools.gd) has the rules** for things that take both hands. In [items.json](../game/data/items.json) such a thing has the slot `Tool` and a `kit`, what it is for (`rod`, `bow`). `lent` is who lends it, and `back` what they say when it comes home. content.gd checks all of it. `rods` there has only the price, the seller and what the better one forgives.
+- **It never leaves the satchel.** `in_hands()` of [wardrobe.gd](../game/wardrobe.gd) says which is in use: the bow when the archery has it up, otherwise `player.tool`. `take_tool` empties both hands first, and `put_by` is called by everything that wants a hand, by `spend` when the thing goes, and by `strike` in [encounter.gd](../game/encounter.gd). None of this is saved.
+- **`hook` is what is loaded:** the id of some bait or a lure, or `bread`. `on_hook()` asks whether there is any left, so an empty stack is bread again without anybody saying so. It is saved when it isn’t bread, and sent in the view.
+- **A work can want a tool** (`tool(hand)` in [work.gd](../game/making/work.gd)). [hands.gd](../game/making/hands.gd) takes it out at the start and ends the work when something else is in the hands. `tied()` is for works that want none: there the weapon and the torch stay where they are, as before.
+- **A client asks with `tool`** (an item, `on` or `off`), which is in place of `bow`, and with `use` for what goes on the hook. Anything that isn’t a tool, isn’t in the satchel or is already so does nothing. `wear` and `drop` refuse a tool.
+- **Others see it** in the last byte of their row, its place in `Tools.ALL` from 1. In a picture it shares a byte with three other bits, so there can be 31. Drawn by [angler.gd](../game/angler.gd) and `show_tool` in [traveler.gd](../game/traveler.gd).
+- **Archive 35.** `Tools.from_marks` turns the marks `rod`, `ash_rod` and `training_bow` into the things, once. An older game would take whoever has one for spoilt, so there is no way back but a backup. (The luggage tag’s branch, which isn’t on `main`, has a 35 of its own. Whichever comes second takes 36.)
+
 ## 0.109 · Windows, key items and the log
 
 - **[windows.gd](../game/windows.gd) keeps the four windows.** Each is a [satchel.gd](../game/satchel.gd) told which pages are its own. Only the one with the character has a mirror, only the map’s an atlas and only the ledger’s a chart. `of` finds the window of a page, `turn` opens or closes it, `arrange` stands them side by side from the right and closes the oldest when there is no room. `coast.panel` is still the one with the satchel.
 - **[key_items.gd](../game/key_items.gd) only reads:** the coal, `errands` ([needs.gd](../game/needs.gd)) and the marks among `visits`. It gives the same for solo play, the server and a client, and `tests/key_items.gd` compares them.
 - **`errands.asked` is sent to the client** with `held` and `helped`, without its days, and `tidy` keeps it past midnight for as long as the thing is held. That is the change to the protocol, now 100. It is nothing the traveler hasn’t been told in a conversation.
 - **A new thing in needs.json** wants a picture under "key " and its name in `PICTURES` ([vellum.gd](../game/vellum.gd)), and a colour there or in `TINTS`. The test says what is missing.
-- **A new loan** wants a line in `tools` of key_items.gd. A mark alone is seen nowhere.
+- **A new loan that is no item** wants a line in `tools` of key_items.gd. A mark alone is seen nowhere. Since 0.113 a rod and a bow [are items](#0113--tools).
 - **[tidings.gd](../game/tidings.gd) is the lower left corner:** both kinds of lines, the tabs and what has gone before. It hangs under [hud.gd](../game/hud.gd), so it is hidden and shown with the gauges. [hearth.gd](../game/hearth.gd) gives it what is said, and the field to type in.
 - **It takes the log from the encounter** it is shown: `log_event` counts `unread`, and every frame the corner takes as many from the end of `events`. That list still holds three, because it is also what the server sends.
 

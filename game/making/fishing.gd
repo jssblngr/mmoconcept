@@ -7,16 +7,18 @@ extends "res://making/work.gd"
 # and the angler answers the same way, a few times, until it is out.
 #
 # What is on the hook decides who comes, and how soon. Bread is always there and
-# costs nothing. Bait and lures are goods in the satchel. Q changes them.
+# costs nothing. Bait and lures are goods in the satchel. Q changes them, and so
+# does using one from the satchel (tools.gd).
 
 const Fish = preload("res://making/fishing_fish.gd")
 const Sea = preload("res://sea.gd")
 const Angling = preload("res://angling.gd")
-const ROD := Angling.LOAN    # Tarn's mark on a traveller who has borrowed one (services.gd)
+const Tools = preload("res://tools.gd")
+const ROD := Angling.LOAN    # the one Tarn lends
 const ROOM := 6              # rods at one water
 const NOTHING := 7           # no kind to be seen
 const HOOKS := ["bread","bait","lure"]   # what can be on one. All but the first are goods (items.json)
-const BREAD := "bread"
+const BREAD := Tools.BREAD
 
 # What a line is doing.
 const READY := 0             # rod in hand, nothing out
@@ -56,7 +58,7 @@ class Line:
 	var to := Vector2.ZERO
 	var fish                 # who is coming to this bait, or is on the hook
 	var word := QUIET
-	var hook := BREAD        # one of HOOKS. Ask hook_of(), which knows what they still have
+	var hook := BREAD        # one of HOOKS, as it was cast. Ask hook_of()
 	var splashes := 0        # counted
 	# The bite.
 	var lonely := 0.0        # seconds nothing has looked at it
@@ -152,9 +154,12 @@ func offer(_hand) -> String:
 	return "Fish here"
 
 func refuses(hand) -> String:
-	if not Angling.has_rod(hand.book):
-		return "You need a rod. Ask Tarn: the West Pier by day, the tavern after seven."
+	if not Angling.rod(hand.book):
+		return Tools.wanting(hand.book,Tools.ROD)
 	return "There’s no room for another line here." if hands.size()>=ROOM else ""
+
+func tool(hand) -> String:
+	return Angling.rod(hand.book)
 
 func join(hand):
 	var line := Line.new()
@@ -162,7 +167,7 @@ func join(hand):
 	var taken := lines.values().map(func(l): return l.slot)
 	while line.slot in taken:
 		line.slot += 1
-	line.hook = hand.habits.get(kind,BREAD)
+	line.hook = hand.on_hook()
 	lines[hand] = line
 
 func part(hand,_why: String):
@@ -214,9 +219,12 @@ func press(hand):
 func choices(hand) -> Array:
 	return HOOKS.filter(func(id): return id==BREAD or hand.held(id)>0)
 
-# What is on it now: bread, once they have no more of the other.
+# What is on it now: bread, once they have no more of the other. Until it is cast that
+# is whatever they have put on it, here or from the satchel.
 func hook_of(line: Line) -> String:
-	return line.hook if line.hook==BREAD or line.hand.held(line.hook)>0 else BREAD
+	if line.phase==READY:
+		return line.hand.on_hook()
+	return line.hook if line.hand.held(line.hook)>0 else BREAD
 
 # In words, with how many are left.
 func told(line: Line) -> String:
@@ -229,8 +237,8 @@ func swap(hand):
 	if not line or line.phase!=READY:
 		return
 	var have := choices(hand)
-	line.hook = have[(have.find(hook_of(line))+1)%have.size()]
-	hand.habits[kind] = line.hook
+	hand.chosen = have[(have.find(hook_of(line))+1)%have.size()]
+	line.hook = hand.chosen
 
 # How much a kind cares for it: 1 as for bread, more and it comes from farther
 # off, less and only when there is nothing else.
@@ -753,7 +761,7 @@ func pose(hand) -> Array:
 	var line: Line = lines.get(hand)
 	if not line:
 		return []
-	var rod := (FINE if Angling.rod(hand.book) else PLAIN)+str(line.slot)
+	var rod := (FINE if Angling.spare(hand.tool)>0 else PLAIN)+str(line.slot)
 	match line.phase:
 		READY: return [rod,.35,.30]
 		FLYING: return [rod,lerpf(1.0,.4,clampf(line.clock*2.5,0,1)),lerpf(0.0,.7,clampf(line.clock*2.5,0,1))]

@@ -45,6 +45,15 @@ func clear():
 func id() -> String:
 	return places[about].id if about>=0 and about<places.size() else ""
 
+# At something that their hands can't be taken off. With a rod in them they can: whatever
+# they take up instead, they are through fishing (hands.gd tied).
+func tied() -> bool:
+	return at_it and not coast.book.in_hands()
+
+# Whether what they could begin here takes both hands.
+func takes_hands() -> bool:
+	return about>=0 and places[about].kind=="fishing"
+
 func offered() -> bool:
 	return about>=0 and not at_it and words!=""
 

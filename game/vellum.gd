@@ -84,7 +84,7 @@ const PICTURES := {
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
 	"class_anchor":"dock/anchor","class_beacon":"own/ring-fire","class_wayfarer":"own/kettle","class_healer":"own/ember-hand",
-	"ash_rod":"professions/fishing","map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
+	"ash_rod":"professions/fishing","willow_rod":"professions/fishing","bread":"food/bread","map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
 	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
@@ -138,10 +138,10 @@ func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
 	if Wardrobe.ITEMS.has(id):
 		var tint := lit(Color(Wardrobe.ITEMS[id].color))
 		tint.a = fade
-		if not glyph(id,center,across,tint):
+		if Wardrobe.Tools.kit(id)==Wardrobe.Tools.BOW:
+			draw_bow(center,across*.8,tint)
+		elif not glyph(id,center,across,tint):
 			sketch(id,center)
-	elif Wardrobe.RODS.has(id):
-		glyph(id,center,across,Color(ROD_TINT,fade))
 	elif Wardrobe.BAGS.has(id):
 		glyph("satchel",center,across,Color(BAG_TINTS[mini(Wardrobe.BAGS.keys().find(id),BAG_TINTS.size()-1)],fade))
 
@@ -172,8 +172,25 @@ func draw_bow(center: Vector2,across: float,tint: Color):
 		var barb := across*.17
 		draw_colored_polygon([tip+away*barb*.6,tip-away*barb*.7+away.orthogonal()*barb*.75,tip-away*barb*.7-away.orthogonal()*barb*.75],ink)
 
+# Two blunt arrows out of Linnet's basket.
+func draw_arrows(center: Vector2,across: float,tint: Color):
+	var away := Vector2(1,-1).normalized()
+	var side := away.orthogonal()
+	for pass_ in 2:
+		var ink := Color(0,0,0,.55*tint.a) if pass_==0 else tint
+		var more := 2.0 if pass_==0 else 0.0
+		for k in [-1,1]:
+			var middle: Vector2 = center+side*across*.13*k
+			var tail: Vector2 = middle-away*across*.5
+			var tip: Vector2 = middle+away*across*.44
+			draw_line(tail,tip,ink,across*.05+more,true)
+			draw_line(tip-away*across*.03,tip+away*across*.07,ink,across*.13+more,true)
+			for i in 3:
+				var at: Vector2 = tail+away*across*(.03+.08*i)
+				for way in [-1,1]:
+					draw_line(at,at+(side*way-away).normalized()*across*.12,ink,across*.04+more,true)
+
 const BAG_TINTS := ["c9a56b","ddd3b4","b07a4b"]
-const ROD_TINT := "e6cf9c"
 
 # Drawn by hand, for anything the library has no picture of.
 func sketch(id: String, center: Vector2):

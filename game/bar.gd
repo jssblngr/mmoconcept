@@ -19,8 +19,13 @@ const NEWER := ["still"]
 # And what there is no place for on anybody's first bar. It comes by itself, on the day
 # it is learned. EDITION goes up whenever something is added: a bar kept before that has
 # never heard of it, and one kept since may have been cleared of it on purpose.
-const LATER := ["kindle","flourish"]
-const EDITION := "2"
+const LATER := ["kindle","flourish","rod"]
+const EDITION := "3"
+# What each of them came with. A bar of an edition before that has never heard of it.
+const SINCE := {"kindle":2,"flourish":2,"rod":3}
+# These wait for a place that is really empty. Somebody may have a rod before an ember or
+# a bow, whose places only look empty until then, and E takes a rod out at the water anyway.
+const MODEST := ["rod"]
 var coast
 var layout := FIRST.duplicate()
 var coming := LATER.duplicate()     # not theirs yet, or put out of its place: see welcome()
@@ -123,7 +128,7 @@ func welcome():
 			continue
 		coming.erase(id)
 		var free := layout.find("")
-		if free<0:
+		if free<0 and id not in MODEST:
 			free = layout.find_custom(func(other): return not shown(other))
 		if free>=0 and id not in layout:
 			if layout[free]:
@@ -187,8 +192,8 @@ static func read(line: String) -> Array:
 static func later(line: String,places: Array) -> Array:
 	var out := []
 	var known_: Array = Array(line.get_slice("|",1).split(",")) if "|" in line else NEWER
-	if line.get_slice_count("|")<3:
-		known_ = known_+LATER
+	var edition := int(line.get_slice("|",2)) if line.get_slice_count("|")>2 else 1
+	known_ = known_+LATER.filter(func(id): return SINCE[id]>edition)
 	for id in known_:
 		if Deeds.ALL.has(id) and id not in places and id not in out:
 			out.append(id)

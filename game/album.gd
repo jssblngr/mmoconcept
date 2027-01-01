@@ -174,7 +174,7 @@ func read_block(s: StreamPeerBuffer,tick: int,mine: int):
 
 static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 	var row := []
-	row.resize(46)
+	row.resize(47)
 	row[0] = base+Vector2(s.get_u16(),s.get_u16())/Picture.GRAIN
 	row[1] = Vector2.ZERO
 	row[2] = Picture.way_of(s.get_u16())
@@ -217,12 +217,14 @@ static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 	row[30] = -1.0
 	row[31] = 0
 	row[32] = []
+	row[46] = 0
 	if marks&Picture.BOW:
 		var drawn := s.get_u8()
 		row[30] = (drawn-1)/254.0 if drawn else -1.0
 		var has := s.get_u8()
 		row[31] = has&1
 		row[29] = has&4!=0
+		row[46] = has>>3&31
 		if has&2:
 			row[32] = [s.get_u8(),Vector2(s.get_float(),s.get_float()),Picture.way_of(s.get_u16()),s.get_u16()/1000.0]
 	row[36] = []

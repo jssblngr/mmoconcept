@@ -47,7 +47,7 @@ Miss a pull and the line frays. Three misses and the fish is gone.
 
 - **Skill is saved with the traveller,** from 0 to 100, and never shown as a number. It comes only from fishing: the first fish teach quickly, a fish at your level or above teaches most, one far below next to nothing. A lost fish teaches a little, by how far you got.
 - **Tarn tells you how you are doing.** Ask "How’s my fishing?" once you have a rod. A line on the screen also says when you are ready for a new kind.
-- **Tarn sells an ash rod and line** for 10 glints (40 in 0.84.0). It stands one more missed pull than the willow one they lend. It is yours for good, takes no room, and looks paler, with red thread. When there are woodworkers it is theirs to make ([catalogue](catalogue.md)).
+- **Tarn sells an ash rod and line** for 10 glints (40 in 0.84.0). It stands one more missed pull than the willow one they lend. It is yours for good and looks paler, with red thread. When there are woodworkers it is theirs to make ([catalogue](catalogue.md)).
 - **Fishing skill is not combat standing.** Debt and untraining don't touch it.
 
 | Fish | Level | Skill at which the willow rod can hold it | With the ash rod |
@@ -62,7 +62,9 @@ Miss a pull and the line frays. Three misses and the fish is gone.
 
 Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves room for one or two.
 
-*Prototype tuning, not the creator's:* every number here, the price, the words, and that a rod is a mark on the traveller instead of a thing in the satchel.
+*Prototype tuning, not the creator's:* every number here, the price and the words.
+
+**A rod is a thing in the satchel since 0.113,** at the creator’s word. It takes one space and both hands, so there is no torch while you fish. [What was decided](../decisions.md#1-january--both-hands)
 
 ## Bait and lures
 
@@ -79,7 +81,8 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 | **Lure** | What hunts: trout, pollock | 1 glint | A fish gets away with it. Land every one and it lasts for ever |
 
 - **Q changes it,** at the water, before a cast. The words at the foot of the screen say what is on and how many are left: *E Cast, with bait (12 left) · Q Change*. Somebody with neither sees only *Cast*, as before.
-- **It begins with bread,** so nothing is used up that nobody asked for. What you had on last is on again at the next water, until you leave the game.
+- **Or choose it in the satchel and press Use,** or under **Ammo** on the character page (0.113). In the middle of a cast that counts from the next one.
+- **It begins with bread,** so nothing is used up that nobody asked for. What you had on last is on again the next time, also after you have left the game.
 - **A fish that likes it** comes from two and a half to three times as far, takes it without looking twice, and others of its kind come back to those waters sooner. The rest come only when there is nothing else. Hours and tides hold: no bait brings an eel by day.
 - **Everybody near can see it:** the cap of the float is red for bread, green for bait and violet for a lure.
 - **Tarn sells both,** to whoever has a rod. They won't sell a lure until you are ready for trout. Before that it only brings pollock that take it: a simulated beginner lost 63 in twenty minutes. Their answers to "How's my fishing?" say what to use.

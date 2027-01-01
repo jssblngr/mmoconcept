@@ -139,7 +139,7 @@ func beside(scene) -> Array:
 	scene.add_child(other)
 	var there: Vector2 = scene.motion.point+Vector2(-1.9,-.3)
 	var row := []
-	row.resize(46)
+	row.resize(47)
 	row[0] = there
 	row[2] = Vector2(.5,-1).normalized()
 	row[26] = 0

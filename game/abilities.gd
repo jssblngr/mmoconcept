@@ -12,6 +12,8 @@ extends RefCounted
 const Coal = preload("res://coal.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Tools = preload("res://tools.gd")
+const Angling = preload("res://angling.gd")
 const ALL := {
 	"sword":{"title":"Sword","group":"hands","hand":"Right","picture":"sword","tint":"d8d4c4","note":"Whatever else is in that hand goes away."},
 	"torch":{"title":"Torch","group":"hands","hand":"","picture":"torch","tint":"ffa64a","note":"In whichever hand is free.",
@@ -19,6 +21,8 @@ const ALL := {
 	"stone":{"title":"Sun ember","group":"hands","hand":"Left","picture":"stone","tint":"ffd98a","note":"Hold it to offer care. A torch changes hands.",
 		"more":"Keep Spirit above the notch to raise a lightly fallen companion."},
 	"bow":{"title":"Practice bow","group":"hands","hand":"Both","picture":"bow","tint":"d9b27c","note":"Takes both hands.","key":"Q"},
+	"rod":{"title":"Fishing rod","group":"hands","hand":"Both","picture":"ash_rod","tint":"e6cf9c","note":"Takes both hands.",
+		"more":"Press E by the water, and it comes out by itself."},
 	"mend":{"title":"Mend yourself","group":"deeds","picture":"Mending","tint":"ffd98a","note":"Until you are well, or you press it again.",
 		"more":"Healing somebody else at the same time costs double the Health."},
 	# Called what the lesson is called (teachers.json).
@@ -51,7 +55,8 @@ static func has(coast,id: String) -> bool:
 		"stone","mend": return book.has_ember()
 		"still": return book.own_light()
 		"kindle","flourish": return Loan.has(book,id)
-		"bow": return coast.fight.archery!=null and coast.fight.archery.LOAN in book.visits
+		"bow": return book.bag.has(Tools.PRACTICE)
+		"rod": return Angling.rod(book)!=""
 		"places": return coast.net!=null
 	return false
 
@@ -78,12 +83,11 @@ static func dull(coast,id: String) -> bool:
 # In hand now, or going on now.
 static func lit(coast,id: String) -> bool:
 	var book = coast.book
-	var bow: bool = coast.fight.archery!=null and coast.fight.archery.bow
 	match plain(id):
-		"sword": return book.worn.Right=="" and not bow and not book.sheathed
+		"sword": return book.worn.Right=="" and not book.in_hands() and not book.sheathed
 		"torch": return book.holding(book.TORCH)!="" and pinned(id) in ["",book.holding(book.TORCH)]
 		"stone": return book.stone
-		"bow": return bow
+		"bow","rod": return Tools.kit(book.in_hands())==plain(id)
 		"mend": return coast.fight.care.self_active
 		"still": return book.lit_up()
 		"kindle","flourish": return book.borrowed()==id
@@ -138,7 +142,7 @@ static func use(coast,id: String,other:=false):
 			else:
 				coast.take_torch(want)
 		"stone": coast.toggle_stone()
-		"bow": coast.toggle_bow()
+		"bow","rod": coast.toggle_tool(plain(id))
 		"mend": coast.mend_self()
 		"still": coast.toggle_light()
 		"kindle","flourish": coast.borrow(id)

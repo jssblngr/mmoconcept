@@ -138,7 +138,7 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==6 and coast.hero.body=="elf_m" and Archery.LOAN in coast.book.visits and not coast.fight.archery.bow,"resume after restart")
+			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==6 and coast.hero.body=="elf_m" and coast.book.bag.has(Archery.LOAN) and not coast.fight.archery.bow,"resume after restart")
 		else:
 			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<coast.fight.player.spirit_max and coast.fight.player.health<coast.fight.player.vitality and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()

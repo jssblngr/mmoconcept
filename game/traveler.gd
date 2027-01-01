@@ -1156,7 +1156,23 @@ var tool: Node3D
 var tool_pose := Vector2.ZERO
 var _tool_mount: BoneAttachment3D
 
+# A rod out of the satchel, for as long as it is in their hands (tools.gd). At the
+# water the work has one of its own to draw, line and all, and that takes its place.
+var carried := ""
+const CARRIED := Vector2(.22,.20)    # held low, and nearly upright
+
+func show_tool(id: String):
+	if id==carried:
+		return
+	carried = id
+	if not tool or tool.has_meta("carried"):
+		wield(null)
+
 func wield(thing: Node3D):
+	if not thing and carried:
+		thing = preload("res://angler.gd").piece("ash_rod" if carried=="ash_rod" else "rod")
+		thing.set_meta("carried",true)
+		tool_pose = CARRIED
 	if _tool_mount and is_instance_valid(_tool_mount):
 		_tool_mount.free()
 	_tool_mount = null

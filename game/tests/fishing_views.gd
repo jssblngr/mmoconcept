@@ -38,7 +38,7 @@ func run():
 	await wait(4)
 	scene.clock.hour = 12.0
 	scene.zoom = 12
-	scene.book.visits.append(Angling.LOAN)
+	scene.book.add(Angling.LOAN)
 	scene.book.glints = 52
 	scene.book.practise(Angling.CRAFT,4200)
 	var wanted := OS.get_cmdline_user_args()
@@ -51,11 +51,11 @@ func run():
 		scene.talk.take(Angling.CRAFT)
 		await wait(10)
 		await shot("tarn-asked")
-		scene.book.visits.append("ash_rod")
+		scene.book.add("ash_rod")
 		scene.talk.begin("quay",scene.book,scene.context())
 		await wait(10)
 		await shot("tarn-again")
-		scene.book.visits.erase("ash_rod")
+		scene.book.spend("ash_rod",1)
 		scene.talk.hide()
 	if wanted.is_empty() or "nib" in wanted:
 		scene.book.bag.merge({"mackerel":13,"flounder":3,"pollock":4,"grain":2},true)
@@ -67,7 +67,7 @@ func run():
 		scene.talk.hide()
 	if wanted.is_empty() or "hooks" in wanted:
 		# What is on the hook: the words at the water, the float of each, and the satchel.
-		scene.book.bag = {"torch":1,"bait":37,"lure":3,"mackerel":10,"flounder":4}
+		scene.book.bag = {"willow_rod":1,"torch":1,"bait":37,"lure":3,"mackerel":10,"flounder":4}
 		scene.zoom = 14
 		scene.arrive(Vector2(1303,3927))
 		await wait(30)
@@ -95,7 +95,7 @@ func run():
 	if wanted.is_empty() or "rods" in wanted:
 		for rod in ["willow","ash"]:
 			if rod=="ash":
-				scene.book.visits.append("ash_rod")
+				scene.book.add("ash_rod")
 				# Away from the water, so that they take it up anew.
 				scene.arrive(Vector2(1330,3950))
 				await wait(20)

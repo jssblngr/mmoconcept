@@ -2141,3 +2141,29 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The painting is not to scale,** so it shows where one is and not how far it is. Small and close, that is more noticeable than on a large page.
 
 **Not decided.** Whether the other windows should be movable too. It is the same few lines for each, but every one that stands about covers a fight.
+
+## 1 January · Both hands
+
+*Version 0.113.0.*
+
+**Creator direction.** "I think tools should just take up a regular inventory space and need to be equipped in your weapon slot. Fishing lures and bait can either be used directly from the inventory, or equipped as ranged ammo. Should have a ranged ammo spot. A fishing pole takes two hands to wield." It began with "I don't see the borrowed fishing rod in my inventory anywhere?" Shown a plan for the rod, the bow and the ammo place, with its main risk: "Map and tools".
+
+**Why it is better.** Loans had a rule of their own, a mark nobody could see, and each new one needed a line in three places. Now a rod is a thing like any other, and whoever looks for it finds it where things are.
+
+**This takes the place, for now, of two weapons ready at the hip and on the back** ([25 December](crafting/items.md)). With a rod, a bow and a weapon that changes hands by itself, nobody needs a second place on the body yet. It comes back with the next weapon, and a bow that is a thing makes it easier.
+
+**Chosen for the prototype, not yet by the creator.**
+- **It takes its space while it is in the hands as well.** Otherwise a fish could take that space, and there would be nowhere to put the rod when something attacks.
+- **The ammo place points at a stack in the satchel** and holds nothing itself. That makes both of the creator’s ways one: use it from the satchel, or choose it in the place. It is remembered with the traveler. Before, a new session began with bread.
+- **No torch while fishing.** Eels only bite at night, so it costs something: a friend with a light, a fire, or the dark. A Healer’s ember goes away too.
+- **E still takes the rod out.** Nobody has to open a page to fish.
+- **A weapon drawn drops the line,** and the fish with it. A blow brings the weapon out by itself, so nobody is bitten while they look for it.
+- **Practice arrows stay free and take no space.** They come with Linnet’s bow, and she fills them up. Real arrows, when there are fletchers, can be a stack like bait.
+- **A gift fits into a full satchel,** as gifts always have. What is bought doesn’t: Tarn keeps the ash rod until there is room.
+- **The bar doesn’t give the rod somebody else’s place.** It comes by itself only to one that is really free.
+- **Bram’s heavy hilt stays with the key items.** It goes on a weapon and is no thing by itself.
+
+**Not decided.**
+- Whether eight spaces are still right to begin with. A rod, a bow, bait and a lure fill four. If that is a nuisance, two more at the start is the smallest remedy.
+- Whether a bought rod can be given to a friend. Like a garment, it can’t be set down yet.
+- Whether the axe at the felling and the forge’s hammer should be things too. They are there where they are used, and nobody has to bring them.

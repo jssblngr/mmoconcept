@@ -26,8 +26,8 @@ func run():
 	scene.age = 60
 	var s = scene.fight.at_den("ReedSouth")
 	scene.arrive(s.home+Vector2(-7.6,1.5))
-	scene.book.visits.append("training_bow")
-	scene.book.take_bow(true)
+	scene.book.add("practice_bow")
+	scene.book.take_tool("practice_bow")
 	scene.refresh()
 	scene.hint.modulate.a = 0
 	go(3)

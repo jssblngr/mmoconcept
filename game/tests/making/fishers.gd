@@ -25,8 +25,8 @@ func prepare(scene,asked: Dictionary):
 	rules = scene.making.works[work]
 	at = rules.at
 	rules.rng.seed = seeded
-	if Fishing.ROD not in scene.book.visits:
-		scene.book.visits.append(Fishing.ROD)
+	if not scene.book.owns(Fishing.ROD):
+		scene.book.add(Fishing.ROD)
 	var fish: String = asked.get("fish","")
 	if fish:
 		rules.stock = rules.stock.filter(func(e): return e[0].kind==fish or fish=="old" and e[0].kind=="mackerel")
@@ -43,7 +43,7 @@ func prepare(scene,asked: Dictionary):
 	scene.book.crafts = {}
 	scene.book.practise(Angling.CRAFT,ceili((exp(able/s.slope)-1.0)/s.step*Angling.FISH))
 	if asked.has("rod"):
-		scene.book.visits.append(asked.rod)
+		scene.book.add(asked.rod)
 
 func act(sees: Dictionary) -> Array:
 	if sees.at_it and not began and get_meta("fish")=="old":

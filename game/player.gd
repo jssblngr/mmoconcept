@@ -36,6 +36,8 @@ var exhausted := false
 # The sword is put away and the hand is empty. It comes out by itself for the first blow, so
 # nobody is ever caught without it. Not saved.
 var sheathed := false
+# What is in both hands instead of it, by its id, but for a bow (tools.gd, archery.gd).
+var tool := ""
 var swing_direction := Vector2.DOWN
 var capacity := MAX_BALANCE
 var vitality := MAX_HEALTH

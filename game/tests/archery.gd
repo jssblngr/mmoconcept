@@ -403,19 +403,19 @@ func lending():
 	var book = preload("res://wardrobe.gd").new()
 	book.bind(fight)
 	fight.archery.take_up(false)
-	check(not book.take_bow(true) and not fight.archery.bow,"no loan, no bow")
+	check(not book.take_tool("practice_bow") and not fight.archery.bow,"no loan, no bow")
 	var place: Vector2 = Services.Residents.PEOPLE[Services.ARCHER].place
 	check(place.distance_to(SPOT)<2.65 and Services.Residents.nearest(SPOT)==Services.ARCHER,"Linnet can be spoken to from the spot")
 	Services.greet(book,Services.ARCHER)
-	check(Archery.LOAN not in book.visits and not fight.archery.bow,"a greeting lends nothing")
+	check(not book.owns(Archery.LOAN) and not fight.archery.bow,"a greeting lends nothing")
 	for path in ["Traveller","Fighter","Healer"]:
 		book.profession = path
-		book.visits.erase(Archery.LOAN)
+		book.bag.erase(Archery.LOAN)
 		fight.archery.take_up(false)
 		fight.archery.arrows = 0
 		book.stone = path=="Healer"
 		var said: Dictionary = Services.answer(book,Services.ARCHER,Services.BOW_TOPIC,true)
-		check(fight.archery.bow and fight.archery.arrows==Archery.QUIVER and Archery.LOAN in book.visits and said.message,"a %s is lent a bow and a full quiver" % path)
+		check(fight.archery.bow and fight.archery.arrows==Archery.QUIVER and book.bag.has(Archery.LOAN) and said.message,"a %s is lent a bow and a full quiver" % path)
 		check(not book.stone,"in both hands")
 	fight.archery.arrows = 3
 	Services.greet(book,Services.ARCHER)
@@ -424,16 +424,16 @@ func lending():
 	Services.greet(book,Services.ARCHER)
 	check(fight.events.is_empty(),"a full one is not remarked on")
 	Services.answer(book,Services.ARCHER,Services.BOW_TOPIC,true)
-	check(book.visits.count(Archery.LOAN)==1,"it is lent once")
+	check(book.bag.get(Archery.LOAN,0)==1,"it is lent once")
 	# One pair of hands.
 	book.add(book.TORCH)
 	check(book.hold(book.TORCH,"Left") and not fight.archery.bow,"a torch puts the bow away")
-	check(book.take_bow(true) and book.holding(book.TORCH)=="" and book.bag.get(book.TORCH,0)>0,"and the bow the torch")
+	check(book.take_tool("practice_bow") and book.holding(book.TORCH)=="" and book.bag.get(book.TORCH,0)>0,"and the bow the torch")
 	check(book.show_stone(true) and not fight.archery.bow,"a moonstone puts the bow away")
-	check(book.take_bow(true) and not book.stone,"and the bow the moonstone")
-	check(not book.take_bow(true) and book.take_bow(false) and not book.take_bow(false),"asking for what is so changes nothing")
+	check(book.take_tool("practice_bow") and not book.stone,"and the bow the moonstone")
+	check(not book.take_tool("practice_bow") and book.put_by() and not book.put_by(),"asking for what is so changes nothing")
 	var saved := JSON.stringify(book.public_record())
-	check(Archery.LOAN in saved and not "arrows" in saved,"only the loan is remembered")
+	check(Archery.LOAN in saved and not "arrows" in saved,"only the bow is remembered")
 
 # ------------------------------------------------------------ online
 
@@ -458,7 +458,7 @@ func online():
 	var f = g.fight
 	check(f.archery!=null and not f.archery.bow and not f.archery.foreseen,"the server keeps everybody's bow, and nobody starts with one")
 	server.step()
-	server.action(g,1,"bow","","on")
+	server.action(g,1,"tool","practice_bow","on")
 	check(not f.archery.bow and "Linnet" in " ".join(f.events),"no loan, and it says who lends them")
 	# The right button without a bow turns them round and no more.
 	say(server,g,Vector2.UP,false,true,1.0,0)
@@ -470,9 +470,9 @@ func online():
 	server.action(g,2,"meet",Services.ARCHER,"")
 	var said: Dictionary = server.action(g,3,"answer",Services.ARCHER,Services.BOW_TOPIC)
 	check(said.has("message") and f.archery.bow and f.archery.arrows==Archery.QUIVER,"Linnet lends one online")
-	server.action(g,4,"bow","","off")
+	server.action(g,4,"tool","practice_bow","off")
 	check(not f.archery.bow,"put away")
-	server.action(g,5,"bow","","on")
+	server.action(g,5,"tool","practice_bow","on")
 	check(f.archery.bow,"and taken up")
 	# At the farthest straw, and who sees what of it.
 	var t: Dictionary = server.habitat.motion.map.targets.filter(func(b): return b.at.distance_to(SPOT)>8.5)[0]
@@ -546,9 +546,9 @@ func unfair():
 	f.motion.point = SPOT+Vector2(-40,0)
 	server.action(g,1,"meet",Services.ARCHER,"")
 	server.action(g,2,"answer",Services.ARCHER,Services.BOW_TOPIC)
-	check(Archery.LOAN not in g.book.visits and not f.archery.bow,"nobody is lent a bow from across town")
-	g.book.visits.append(Archery.LOAN)
-	server.action(g,3,"bow","","on")
+	check(not g.book.owns(Archery.LOAN) and not f.archery.bow,"nobody is lent a bow from across town")
+	g.book.add(Archery.LOAN)
+	server.action(g,3,"tool","practice_bow","on")
 	f.archery.arrows = 0
 	server.action(g,4,"meet",Services.ARCHER,"")
 	check(f.archery.arrows==0,"nor given arrows")
@@ -612,9 +612,9 @@ func unfair():
 func foreseen():
 	var server = party(["Mara"])
 	var g = server.people.Mara
-	g.book.visits.append(Archery.LOAN)
+	g.book.add(Archery.LOAN)
 	server.step()
-	server.action(g,1,"bow","","on")
+	server.action(g,1,"tool","practice_bow","on")
 	var mine := Encounter.new(Motion.new(),true)
 	mine.archery = Archery.new()
 	mine.archery.foreseen = true
@@ -689,7 +689,7 @@ func scene():
 	check(not bow.aiming and not game.system.visible,"Esc lowers the bow and opens nothing")
 	key(game,KEY_Q,true)
 	check(not bow.bow and "Linnet" in game.fight.events[-1],"Q before the loan says who lends bows")
-	game.book.visits.append(Archery.LOAN)
+	game.book.add(Archery.LOAN)
 	key(game,KEY_Q,true)
 	check(bow.bow and game.hero.bow!=null and not "Sword" in game.hero.wearing,"Q puts a bow in hand in place of the sword")
 	for i in 70:
@@ -706,7 +706,7 @@ func scene():
 	game.present(Vector2.ZERO,DT)
 	check(game.sights.arrows.size()==1,"and it is seen")
 	var kept := str(game.book.worn)+str(game.book.bag)
-	check(not "arrow" in kept and not "bow" in kept,"it is nothing the traveller owns")
+	check(not "arrow" in kept and kept.count("bow")==1 and not "bow" in str(game.book.worn),"one bow in the satchel, no arrows, and nothing worn")
 	# The straw in the yard: a ring at its feet once the shot would reach it.
 	var butt: Node3D = game.get_tree().get_nodes_in_group("targets")[0] if game.get_tree().get_nodes_in_group("targets") else null
 	if butt:

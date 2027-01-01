@@ -1,6 +1,24 @@
-# Thrice Owed · POC 0.111.0
+# Thrice Owed · POC 0.113.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.113 · Both hands · 1 January
+
+**Creator direction.** "I think tools should just take up a regular inventory space and need to be equipped in your weapon slot. Fishing lures and bait can either be used directly from the inventory, or equipped as ranged ammo. Should have a ranged ammo spot. A fishing pole takes two hands to wield." Shown the plan below and its risk: "Map and tools".
+
+**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.113.0`, protocol 104, archive 35, tile check still `e8e5334dd43e`, on top of 0.111. (0.112 is the gaol's, on a branch of its own.)
+
+![The rod in the satchel, in both hands, and what is on its hook](art/interface/tools.jpg)
+
+- **A rod or a bow is an item like any other** and takes one space, in the hands or not. So there is always room to put it away.
+- **In use it is in both hands,** where the weapon otherwise is. A torch or an ember is put by. A weapon drawn, a torch lit or a blow struck ends the fishing.
+- **E by the water still does everything:** takes the rod out and casts. The rod stays in hand until something else is wanted. It can also go on the bar.
+- **Ammo** has a place on the character page and at the belt. Bait or a lure stays in the satchel, and **Use** puts it on the hook, where it stays when one comes back another day. The bow’s arrows are there too, free as before.
+- **What is lent can be given back** and lent again. It can lie in the sea chest. It can’t be sold or set down.
+- **Older travelers** find theirs in the satchel, or in the sea chest when there was no room.
+- [Choices, and what is still open](decisions.md#1-january--both-hands) · [How it works](technical-architecture.md#0113--tools) · [Tests and a Mac route](playtesting.md#0113--both-hands)
+
+**The risk is space.** A rod, a bow, bait and a lure fill four of a newcomer’s eight spaces.
 
 ## After 0.111 · A map to keep in sight · 1 January
 

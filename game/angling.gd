@@ -13,8 +13,9 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const Wardrobe = preload("res://wardrobe.gd")
+const Tools = preload("res://tools.gd")
 const CRAFT := "fishing"     # its name among a traveller's crafts (wardrobe.gd)
-const LOAN := "rod"          # Tarn's mark on whoever has borrowed one (services.gd)
+const LOAN := "willow_rod"   # the one Tarn lends (data/items.json)
 const FISH := 100            # what one fish of their own level teaches
 const MOST := 100.0
 
@@ -62,20 +63,25 @@ static func ready(spec: Dictionary,able: float,spare:=0,tuning:=numbers()) -> bo
 
 # ---------------------------------------------------------------- rods
 
-# The best they have: one of RODS, or "" for the borrowed one.
-static func rod(book) -> String:
+# The rod they fish with: the one in their hands, or else the best they have with
+# them. "" for nobody's. anywhere: the one in their sea chest counts as well.
+static func rod(book,anywhere:=false) -> String:
+	var held: String = book.in_hands()
+	if Tools.kit(held)==Tools.ROD and not anywhere:
+		return held
 	var best := ""
-	for id in Wardrobe.RODS:
-		if id in book.visits and (not best or Wardrobe.RODS[id].misses>Wardrobe.RODS[best].misses):
+	for id in Tools.ALL:
+		if Tools.kit(id)==Tools.ROD and (book.bag.has(id) or anywhere and book.owns(id)) and (not best or spare(id)>spare(best)):
 			best = id
 	return best
 
+# Whether they have one at all, for whoever sells what goes with it.
 static func has_rod(book) -> bool:
-	return LOAN in book.visits or rod(book)!=""
+	return rod(book,true)!=""
 
 # Missed pulls it forgives beyond what the borrowed one does.
 static func spare(id: String) -> int:
-	return Wardrobe.RODS[id].misses if id else 0
+	return Wardrobe.RODS[id].misses if Wardrobe.RODS.has(id) else 0
 
 static func best_spare() -> int:
 	return Wardrobe.RODS.values().reduce(func(most,r): return maxi(most,r.misses),0)
@@ -86,7 +92,7 @@ static func best_spare() -> int:
 # that would only take it from a beginner.
 static func unready(book,id: String) -> String:
 	var row: Dictionary = numbers().hooks.get(id,{})
-	if not row.has("asks") or ready(numbers().kinds[row.asks],skill_of(book),spare(rod(book))):
+	if not row.has("asks") or ready(numbers().kinds[row.asks],skill_of(book),spare(rod(book,true))):
 		return ""
 	return row.refused
 
@@ -104,7 +110,7 @@ static func remark(book) -> String:
 	if book.craft(CRAFT)<=0:
 		return said.dry
 	var able := skill_of(book)
-	var held := spare(rod(book))
+	var held := spare(rod(book,true))
 	var line: String = said.done
 	for spec in ladder():
 		if not ready(spec,able,held):

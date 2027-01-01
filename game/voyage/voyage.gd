@@ -157,7 +157,9 @@ func begin(owner_coast,at: Dictionary):
 	motion.map = plan
 	motion.passes = {}
 	fight = Encounter.new(motion,false)
-	# No bow aboard: whoever sails again puts theirs away.
+	# No bow aboard, and no rod: whoever sails again puts theirs away.
+	home_fight.player.tool = ""
+	coast.hero.show_tool("")
 	fight.archery = preload("res://archery.gd").new()
 	if home_fight.archery:
 		home_fight.archery.take_up(false)

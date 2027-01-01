@@ -94,7 +94,7 @@ func hands() -> String:
 
 func bare(profession:="Fighter"):
 	if scene.fight.archery.bow:
-		scene.toggle_bow()
+		scene.toggle_tool("bow")
 	book.hold(book.TORCH,"")
 	book.profession = profession
 	book.stone = false
@@ -131,7 +131,7 @@ func who_has_what():
 	check(Deeds.listed(scene,"hands")==["sword","torch","stone"] and "mend" in Deeds.listed(scene,"deeds"),"a Healer has an ember and can mend")
 	key(KEY_3)
 	check(hands()=="stone sword","and finds it on 3 the same day")
-	book.visits.append(scene.fight.archery.LOAN)
+	book.add(scene.fight.archery.LOAN)
 	key(KEY_4)
 	check(hands()=="bow","as whoever has been lent a bow finds it on 4")
 	key(KEY_4)
@@ -163,7 +163,7 @@ func which_hand():
 			"stone torch":
 				book.show_stone(true)
 				book.hold(book.TORCH,"Right")
-			"bow": book.take_bow(true)
+			"bow": book.take_tool("practice_bow")
 		check(row[1]=="" or hands()==row[1],"starts with %s (%s)" % [row[1],hands()])
 		key(row[2],row[3])
 		check(hands()==row[4],"%s: %s and %s gives %s" % [row[5],row[1],OS.get_keycode_string(row[2]),hands()])
@@ -278,13 +278,12 @@ func arranged():
 	check(bar.layout[2]=="where" and bar.key_of("stone")==6,"what is to come moves over")
 	bar.start_over()
 	# Nor when there is no empty place left for it.
-	var lent: Array = book.visits.duplicate()
-	book.visits.erase(scene.fight.archery.LOAN)
+	book.bag.erase(scene.fight.archery.LOAN)
 	bar.put("where",2)
 	bar.put("torch:Left",5)
 	check(bar.coming==Bar.LATER+["stone","still"],"or waits (%s)" % [bar.coming])
 	await frames()
-	check(bar.coming.size()==4 and bar.key_of("stone")==0,"until it is theirs")
+	check(bar.coming.size()==Bar.LATER.size()+2 and bar.key_of("stone")==0,"until it is theirs")
 	bare("Healer")
 	await frames()
 	check(bar.coming==Bar.LATER+["still","bow"] and bar.key_of("stone")==4 and bar.key_of("where")==3 and bar.key_of("torch:Left")==6,"and then takes the first place that looks empty (%s, %s)" % [bar.layout,bar.coming])
@@ -293,13 +292,12 @@ func arranged():
 	bar.put("where",3)
 	bar.put("torch:Left",5)
 	check(bar.coming==Bar.LATER+["bow","still"],"both wait (%s)" % [bar.coming])
-	book.visits.append(scene.fight.archery.LOAN)
+	book.add(scene.fight.archery.LOAN)
 	await frames()
 	check(bar.key_of("bow")==0 and bar.coming==Bar.LATER+["still"] and bar.layout.all(func(id): return bar.shown(id)),"no room, no change (%s)" % [bar.layout])
 	bar.clear(3)
 	await frames()
 	check(bar.layout[3]=="","nor when there is some again")
-	book.visits = lent
 	bare("Healer")
 	bar.start_over()
 
@@ -313,7 +311,7 @@ func by_mouse():
 	click(slot(6))
 	check(scene.following,"an empty place is not in the way")
 	scene.stop()
-	book.take_bow(true)
+	book.take_tool("practice_bow")
 	point(slot(1))
 	button(slot(1),true,MOUSE_BUTTON_RIGHT)
 	check(scene.fight.archery.aiming,"nor is the bar, for aiming")

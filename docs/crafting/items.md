@@ -182,7 +182,7 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 *25 December 2026.*
 
 - **A necklace and one ring,** in place of the two charms I had first (neck and belt).
-- **Two weapons ready,** at the hip and on the back. A third in the satchel needs a quiet moment.
+- **Two weapons ready,** at the hip and on the back. A third in the satchel needs a quiet moment. *For now a bow is in the satchel like a rod, and takes both hands* ([1 January](../decisions.md#1-january--both-hands)).
 - **One sea chest in one place,** moved by coach. No storage in every town.
 - **Rare parts can be sold,** and so can what is made from them.
 - **The hook ring** adds 1% to [fishing skill](fishing.md#skill-and-a-better-rod), which exists since 0.84. The ring isn’t built.
@@ -194,7 +194,7 @@ Everything else on these pages is still a proposal: every number, name, recipe a
 
 - **It's a very long list.** 209 things, each with a name, a picture and a reason. Thirty would make a good first year. *The order in [building it](build.md) still stands.*
 - **34 goods have only one use.** That's fine for kelp or hill ore, which lead to something everybody needs. If a guild's session can't find a second use for sundew, dye whelk or bog iron, they should go.
-- **A second place for a weapon needs the bow to be a thing.** Today it's a loan with a rule of its own.
+- **A second place for a weapon needs the bow to be a thing.** *It is one since 0.113.*
 
 ## What it costs to build
 

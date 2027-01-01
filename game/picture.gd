@@ -31,6 +31,7 @@ const Weapons = preload("res://weapons.gd")
 const Coal = preload("res://coal.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Tools = preload("res://tools.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Shun = preload("res://shun.gd")
 
@@ -139,12 +140,13 @@ static func person_row(world,g,base: Vector2) -> PackedByteArray:
 		b.encode_u8(n+2,int(p.giving>0)|int(f.care.self_active)<<1|int(g.tending)<<2|borrowed<<3)
 		b.encode_u8(n+3,p.beats if p.giving>0 else 0)
 	var bow = f.archery
-	if bow.bow or bow.latest:
+	var tool := Tools.place(p.tool)
+	if bow.bow or bow.latest or tool:
 		marks |= BOW
 		var drawn: float = bow.shown() if bow.bow else -1.0
 		b.append(0 if drawn<0 else 1+roundi(clampf(drawn,0,1)*254))
 		var shot: Dictionary = bow.latest
-		b.append(int(bow.arrows>0)|int(not shot.is_empty())<<1|int(bow.bow)<<2)
+		b.append(int(bow.arrows>0)|int(not shot.is_empty())<<1|int(bow.bow)<<2|tool<<3)
 		if shot:
 			var n := b.size()
 			b.resize(n+13)
@@ -744,7 +746,7 @@ static func own_row(world,g) -> PackedByteArray:
 		b.append(floori(clampf(p.ember,0,1)*255))
 	if Protocol.TORCH in [g.book.worn.Left,g.book.worn.Right]:
 		b.append(look[-1])
-	b.append(Loan.shown(g.book))
+	b.append(Loan.shown(g.book)|Tools.place(p.tool)<<3)
 	return b
 
 # What there is besides, the same for most. extras: piles, finds, glass, eggs,

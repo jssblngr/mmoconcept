@@ -509,7 +509,7 @@ func shared():
 
 func bars():
 	check("kindle" in Bar.later("sword,torch,stone,bow,mend,still|",Bar.FIRST),"a bar from before will have it once it is learned")
-	check(Bar.later("sword,torch,stone,bow,mend,still||2",Bar.FIRST).is_empty(),"and one it was taken off will not")
+	check(Bar.later("sword,torch,stone,bow,mend,still||2",Bar.FIRST)==["rod"],"and one it was taken off will not, and has only the rod to come (0.113)")
 	check("still" in Bar.later("sword,torch,stone,bow,mend,",["sword","torch","stone","bow","mend",""]),"and the oldest still wait for the light")
 
 func key(code: int,shift:=false):

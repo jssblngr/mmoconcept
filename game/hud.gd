@@ -8,6 +8,7 @@ const CHILLED := Color("a3b1bf")
 const BURNED := Color("b8aca0")
 var adrift := false          # a small light, far from the body the words are about
 var fight
+var hook := ""               # what is on it, while they have a rod in hand (tools.gd loaded)
 var tidings := preload("res://tidings.gd").new()   # what is said and what happens, lower left
 const INK := Color("152724ef")
 const GOLD := Color("d5b476")
@@ -69,6 +70,9 @@ func _draw():
 		var left: int = fight.archery.arrows
 		panel(Rect2(20,210,204,30))
 		text_at(Vector2(32,230),"%d arrow%s" % [left,"" if left==1 else "s"] if left else "No arrows left",PAPER if left else GOLD)
+	elif hook:
+		panel(Rect2(20,210,204,30))
+		text_at(Vector2(32,230),hook,PAPER)
 	if fight.player.health<=0 and not adrift:
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))

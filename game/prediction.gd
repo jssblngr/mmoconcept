@@ -15,6 +15,7 @@ var heard := {}      # work -> the tick it was last told of
 # all it knows of where they have walked: what the server has told of lately.
 const Wisp = preload("res://wisp.gd")
 const Weapons = preload("res://weapons.gd")
+const Tools = preload("res://tools.gd")
 var light
 const FORGET := 90   # ticks without a word, and it is out of sight
 
@@ -59,6 +60,8 @@ static func pose(p,row):
 		p.ember = row[40]
 	if row.size()>42:
 		p.sheathed = row[42]
+	if row.size()>46:
+		p.tool = Tools.at(row[46])
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.

@@ -65,12 +65,12 @@ Playing together
 | E | Talk to someone, pick something up or use what is in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
-| K | Key items: what you carry for somebody, who has asked you for what, and what you have been lent |
+| K | Key items: what you carry for somebody, and who has asked you for what |
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
 | 7, 8, 9, 0 | While a [friend’s lucid](#telling-them-what-to-do) walks with you: as they see fit, stay close, wait here, lead them |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
-| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
+| Q | Take your bow in both hands, or put it back in your satchel. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
 | Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
@@ -152,6 +152,8 @@ Something truly rare doesn't join the bundle. It lies glowing by itself, and who
 Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
 
 **What you wear shows,** piece by piece. Choose a place on the character page to see what you have for it. Double-click a piece, or drag it off you, and it goes back into your bag. If your people can’t wear something, the page says so: Halflings and Frosk have no use for boots, and nothing sits on a Minou’s or a Frosk’s head. The button under your figure changes between your clothes and your people’s painted outfit.
+
+**A fishing rod or a bow** takes one space, in your hands or not. Choose it and press **Take in hand**, or double-click it. It takes both hands, and your weapon comes out by itself when you strike. **Ammo**, on the character page and at the bottom of the satchel, shows what is on your hook or how many arrows you have. Bait and lures stay in the satchel: choose some and press **Use**. Whoever lent you something takes it back if you ask, and lends it again.
 
 **Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
 
@@ -327,7 +329,7 @@ Fishing and making
 
 Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. The rod is with your key items (**K**), and in your hands only while you fish. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod, and things to put on your hook. Bait brings what lives on the bottom, and a lure brings what hunts. **Q** changes what is on it before you cast. Bread costs nothing and always works. Bait is gone once a fish has taken it. A lure lasts until one gets away with it.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. The rod goes in your satchel, and **E** by the water takes it in both hands and casts where you point. A torch goes out while you hold it, so at night fish by a fire or bring a friend with a light. Draw your weapon, and the line is dropped. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod, and things to put on your hook. Bait brings what lives on the bottom, and a lure brings what hunts. **Q** changes what is on it before you cast, and so does **Use** in the satchel. Bread costs nothing and always works. Bait is gone once a fish has taken it. A lure lasts until one gets away with it.
 - **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
 - **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 

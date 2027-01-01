@@ -45,6 +45,7 @@ const Lucid = preload("res://server/lucid.gd")
 const Fallows = preload("res://server/fallow.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
+const Tools = preload("res://tools.gd")
 const Wisp = preload("res://wisp.gd")
 const Vicinity = preload("res://vicinity.gd")
 const Trails = preload("res://trails.gd")
@@ -777,7 +778,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		f.care.release()
 		g.book.show_stone(key=="on")
 	elif verb=="blade" and key in ["on","off"]:
-		if making.busy(g.who) or not g.book.sheathe(key=="off"):
+		if making.tied(g.who) or not g.book.sheathe(key=="off"):
 			return {}
 		f.log_event(g.book.blade_line())
 	elif verb=="light" and Moonlight.owns(g.book) and key in ["on","off"]:
@@ -791,28 +792,30 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			return {}
 		f.log_event(word)
 		g.dirty = true
-	elif verb=="bow" and key in ["on","off"]:
-		if making.busy(g.who):
+	elif verb=="tool" and key in ["on","off"]:
+		# A rod or a bow in both hands, or back in the satchel (0.113, tools.gd).
+		if making.tied(g.who) or not Tools.is_one(id):
 			return {}
-		if key=="on" and Archery.LOAN not in g.book.visits:
-			f.log_event(Services.Residents.Content.hint("no_bow"))
+		if key=="on" and not g.book.bag.has(id):
+			f.log_event(Tools.wanting(g.book,Tools.kit(id)))
 			return {}
 		var ready_: bool = g.book.stone
-		if not g.book.take_bow(key=="on"):
+		if not (g.book.take_tool(id) if key=="on" else g.book.in_hands()==id and g.book.put_by()):
 			return {}
 		if ready_ and not g.book.stone:
 			f.care.release()
-		f.log_event(g.book.bow_line())
+		f.log_event(Tools.line(id,key=="on"))
 	elif verb=="arm":
 		# Another of their own weapons (0.83). How long it takes is theirs to wait.
-		if making.busy(g.who) or not g.book.draw(key):
+		if making.tied(g.who) or not g.book.draw(key):
 			return {}
 		f.log_event(Wardrobe.Weapons.of(key).taken)
 	elif verb=="work":
 		# What comes of it is told by S_WORK and the log (making/hands.gd).
 		if making.ask(g.who,id,key):
 			g.halt()
-			g.book.stow_bow()
+			g.changed = true
+			g.dirty = true
 			g.tending = false
 			g.speaker = ""
 			g.book.reviewing = ""
@@ -853,6 +856,12 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
+	elif verb=="use" and (Tools.baits(id) or id==Tools.BREAD):
+		# Bait or a lure on the hook from now on, or off it again.
+		var word := Tools.put_on(g.book,id)
+		if not word:
+			return {}
+		f.log_event(word)
 	elif verb=="use" and id==Dressing.ITEM:
 		if not Dressing.apply(g.book,g.threatened()):
 			return {}
@@ -2184,7 +2193,9 @@ func row_of(who: String) -> Array:
 		# is away, and their gloves.
 		g.book.geared and g.book.body not in Wardrobe.VEILED,g.book.sheathed,g.book.worn.get("Gloves",""),
 		# What a torch in their hand gives.
-		g.book.torch_told(),Loan.shown(g.book)]
+		g.book.torch_told(),Loan.shown(g.book),
+		# And what is in both their hands in place of a weapon, but for a bow.
+		Tools.place(p.tool)]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:

@@ -161,11 +161,11 @@ func hands():
 	b.lend("Dagger",true)
 	check(b.wielded()=="Dagger" and b.worn.Left=="torch","a dagger leaves a hand for it")
 	b.lend("Maul",true)
-	b.visits.append(b.fight.archery.LOAN)
-	b.take_bow(true)
+	b.add(b.fight.archery.LOAN)
+	b.take_tool("practice_bow")
 	check(b.wielded()=="Sword" and e.archery.bow,"or a bow")
 	# Bram's hilt goes on what is held in one hand.
-	b.take_bow(false)
+	b.put_by()
 	b.visits.append("weighted_hilt")
 	b.apply_training()
 	check(e.player.hilt and e.player.heavy,"a heavy hilt makes heavy blows")
@@ -241,8 +241,8 @@ func shop():
 		# With their hands full of other things.
 		b.hold("torch","Right")
 		check(b.draw("Short") and b.worn.Left=="torch" and b.worn.Right=="","the light goes over")
-		b.visits.append(b.fight.archery.LOAN)
-		b.take_bow(true)
+		b.add(b.fight.archery.LOAN)
+		b.take_tool("practice_bow")
 		check(b.draw("Short") and not b.fight.archery.bow and b.blade=="Short","and a bow goes away")
 		b.file = "user://bought.json"
 		check(b.save(),"saved")

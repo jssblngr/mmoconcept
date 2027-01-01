@@ -419,6 +419,8 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
+The 0.113.0 build uses protocol 104, so the server and every player must update together. Travelers are saved in a new form (35), so **make a backup first:** an older version can’t read them. Borrowed rods and bows turn into things in the satchel, or in the sea chest when it is full. Land is as in 0.111, and nothing needs setting up.
+
 The 0.111.0 build uses protocol 102, so the server and every player must update together. Saves, settings and land are as in 0.110. Whoever had the hooded figure from `cloak` has the new one. Nothing needs setting up.
 
 The 0.110.0 build uses protocol 101, so the server and every player must update together. Saves and land are as in 0.109. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.

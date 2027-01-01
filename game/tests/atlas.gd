@@ -315,7 +315,7 @@ func talking():
 	var hooks: Array = Book.STOCK.quay.keys().filter(func(id): return Book.ITEMS[id].get("hook",false))
 	for rod in [false,true]:
 		if rod:
-			scene.book.visits.append("rod")
+			scene.book.add("willow_rod")
 		talk.begin("quay",scene.book,{})
 		var sold := {}
 		for i in 12:

@@ -21,6 +21,7 @@ var fight                    # encounter.gd
 
 var work                     # the work they are at, or null
 var since := 0.0             # seconds at it
+var tool := ""               # what is in both their hands for it, by its id, or "" (work.gd tool)
 var tow := Vector2.ZERO      # metres a second something drags them (east, north), 3 at most
 
 # What hands.gd empties: into their log, their satchel and the village's gossip.
@@ -29,7 +30,7 @@ var goods := []
 var news := []
 var taught := []             # [craft, points]
 var spent := []              # goods used up, by their id
-var habits := {}             # kind of work -> what they had ready there last. Gone when they leave the game
+var chosen := ""             # what they have just put on their hook
 var presses := 0
 var rested := false          # has stood still since they began
 var finished := false        # the work is through with them
@@ -50,6 +51,11 @@ func held(id: String) -> int:
 func use(id: String):
 	if held(id)>0:
 		spent.append(id)
+
+# What is on their hook: bread, once they have no more of the other (wardrobe.gd).
+func on_hook() -> String:
+	var id: String = chosen if chosen else book.hook
+	return id if held(id)>0 else book.Tools.BREAD
 
 # What this has taught them of a craft (wardrobe.gd crafts).
 func learn(craft: String,points: int):

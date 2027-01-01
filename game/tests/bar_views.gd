@@ -44,7 +44,7 @@ func run():
 	var b = scene.book
 	b.profession = "Healer"
 	b.stone = true
-	b.visits.append(scene.fight.archery.LOAN)
+	b.add(scene.fight.archery.LOAN)
 	scene.fight.player.health = 60
 	scene.fight.events.clear()
 	settle()
@@ -59,10 +59,10 @@ func run():
 	scene.windows.skills.hover = at.get_center()
 	scene.windows.skills.queue_redraw()
 	await shot("abilities")
-	b.take_bow(true)
+	b.take_tool("practice_bow")
 	settle()
 	await shot("abilities-bow")
-	b.take_bow(false)
+	b.put_by()
 	b.dark = true
 	settle()
 	await shot("abilities-dark")
