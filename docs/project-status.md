@@ -2,6 +2,22 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.106 · The Marigold by night · 1 January
+
+**Creator direction.** "Please rebuild the Marigold splash screen after you go to your bunk in the opening/tutorial area. Looks a little poor artistically. Use Nano Banana to make a really nice introductory image to the game." And: "if you talk to the captain after landing, you can still ask 'when do we land?' and she states 'when we get there'. Should change that :)"
+
+**On `claude/sweet-lamport-b27v9v`, not on `main` yet.** Built and tested on Linux, not tried on a Mac, and the creator has not seen it in the game. Version, protocol, archive and tile check are as in 0.106, so nobody has to update together.
+
+![As it is in the game](art/passage/asleep.jpg)
+
+- **A painting in place of a picture of the game.** She is under way by moonlight with only the captain awake, and the lighthouse and Pebblewick are ahead. [How it was made, and what is in it](art/passage/landfall/README.md).
+- **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view draws very slowly nearer to the land. The sleep takes a second and a half longer, so that there is time to look.
+- **It is in memory only while somebody is aboard.** The old one was there for everybody, always.
+- **The captain's questions** are in three lists: always, at sea, in port. In port she can be asked where she goes now. Nobody else aboard had the same trouble.
+- [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0106--the-marigold-by-night)
+
+**Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0106--the-marigold-by-night).
+
 ## 0.106 · Anywhere at once · 1 January
 
 **Creator direction.** "want to prep a current release for github to try with some friends", "including server", and "can we make it so any login can have the dev console to teleport also?"

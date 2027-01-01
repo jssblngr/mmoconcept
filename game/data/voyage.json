@@ -1,5 +1,5 @@
 {
-	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: look is how each is drawn, as a man and as a woman, written as in residents.json. build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). steps: the line at the top of the screen for each stage. sunset: the four things the captain says at the rail, in order. deck: what the first breath of sea air is like. Nobody aboard may say what hour it will be on landing: that is the world’s own, day or night.",
+	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: look is how each is drawn, as a man and as a woman, written as in residents.json. build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). The captain has two lists more: asks_at_sea is asked only under way, asks_in_port only once she has landed. steps: the line at the top of the screen for each stage. sunset: the four things the captain says at the rail, in order. deck: what the first breath of sea air is like. Nobody aboard may say what hour it will be on landing: that is the world’s own, day or night.",
 	"ship": "Marigold",
 	"rats": 5,
 	"pay": 4,
@@ -31,8 +31,13 @@
 			"even": "About the size I’d guessed, too.",
 			"tall": "And that cloak hid how tall you were. Mind the rigging."
 		},
+		"asks_at_sea": {
+			"When do we land?": "When we land. She gets there when she gets there. Noon or midnight, the plank’s the same width."
+		},
+		"asks_in_port": {
+			"Where does she go now?": "Back, for the next lot. There’s always somebody on the mainland with their hood up. My own bunk first, though. Somebody had to stay awake."
+		},
 		"asks": {
-			"When do we land?": "When we land. She gets there when she gets there. Noon or midnight, the plank’s the same width.",
 			"What are the islands like?": "Small, green, and fuller than they look. Start in the town. Talk to people. Somebody will teach you something, and somebody will feed you, and it’s often the same somebody."
 		}
 	},

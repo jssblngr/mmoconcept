@@ -1982,3 +1982,17 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A lucid comes along.**
 
 **What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+
+## 1 January · The Marigold by night
+
+*After 0.106, without a new version.*
+
+**Creator direction.** "make a really nice introductory image to the game", with Nano Banana, in place of the picture shown while a new traveller sleeps. And nobody should ask "When do we land?" once they have landed.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Night, and still at sea.** The line over it says that she doesn't sleep. And nobody may promise an hour of landing, so a picture of the arrival itself would be wrong half of the time.
+- **Hesper is at the wheel,** small, because she said she would bring you in.
+- **The lighthouse gives away that there is one.** The lore already has it as the first thing seen from the Marigold, and anybody on the pier sees it. Nothing hidden is in the picture, and no figures in the stars.
+- **No title on it.** "Thrice Owed" could stand there, as a film shows its name after the first scene. The place where you land stands there now. *To decide.*
+- **In port the captain is asked something else,** not less: where she goes now. Her answer is new, and the creator hasn't read it.
+

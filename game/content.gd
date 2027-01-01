@@ -239,7 +239,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 
 # The passage from the mainland (0.58): words, how many rats and what the
 # captain pays. Everything the game says must be there; names are filled in.
-const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","sunset","rest","port","hooded","jokes","asks"],
+const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","sunset","rest","port","hooded","jokes","asks_at_sea","asks_in_port","asks"],
 	"barber":["name","title","look","early","hello","trim","style","mirror","fresh","suits","done","again","hooded","jokes","asks"],
 	"choices":["yes","switch","sure","unsure","wonder","closet","ours","theirs","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
 	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
