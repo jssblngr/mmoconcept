@@ -2,7 +2,9 @@ extends RefCounted
 
 # Host-only administration. Reached from the server console, from files in
 # admin/inbox (the admin tool while the server runs) or directly on the data
-# directory while the server is stopped. Never exposed over the network.
+# directory while the server is stopped. Never exposed over the network: what a game
+# master may do from inside the game is a short list of its own (gm.gd), and only `gm`
+# here makes anybody one.
 
 const Vault = preload("res://server/vault.gd")
 const Protocol = preload("res://protocol.gd")
@@ -17,6 +19,7 @@ const HELP := """Commands
   accounts                     List accounts and their travelers
   recover ACCOUNT              One-time code to reset a password (24 hours)
   disable ACCOUNT / enable ACCOUNT
+  gm [ACCOUNT] [off]           Make an account a game master, or end that. Alone: who is one
   kick NAME                    Sign a traveler out (they can return)
   jail NAME [TIME] [reason]    Shut a traveler in the gaol at Fort Rostock: 30 is minutes,
                                2h hours, 3d days (30 minutes if you don't say, 30 days at most)
@@ -93,7 +96,7 @@ static func run(host,vault,line: String) -> String:
 				for who in host.by_character:
 					var s = host.sessions.get(host.by_character[who])
 					var rest_: float = host.world.gaol.left(s.account.id) if s else 0.0
-					lines.append("  %s (%s)%s" % [who,s.account.name if s else "?"," · in the gaol, %s to go" % Gaol.lasting(rest_) if rest_>0 else ""])
+					lines.append("  %s (%s)%s%s" % [who,s.account.name if s else "?"," · unseen" if host.world.hidden.has(who) else ""," · in the gaol, %s to go" % Gaol.lasting(rest_) if rest_>0 else ""])
 			else:
 				lines.append("Server not running.")
 			return "\n".join(lines)
@@ -127,7 +130,7 @@ static func run(host,vault,line: String) -> String:
 			var lines := []
 			for name in vault.accounts:
 				var a = vault.accounts[name]
-				lines.append("%s%s  travelers: %s  last sign-in: %s" % [name," (disabled)" if a.disabled else "",", ".join(vault.characters_of(a.id)),a.get("last_login","")])
+				lines.append("%s%s  travelers: %s  last sign-in: %s" % [name,(" (disabled)" if a.disabled else "")+(" (GM)" if a.get("gm")==true else ""),", ".join(vault.characters_of(a.id)),a.get("last_login","")])
 			var orphans := []
 			for who in vault.owners:
 				if not vault.by_id.has(vault.owners[who]):
@@ -148,12 +151,41 @@ static func run(host,vault,line: String) -> String:
 			if account.disabled:
 				vault.revoke_tokens(account.name)
 			vault.save_account(account)
+			if live and not account.disabled:
+				host.gm.kept_out.erase(account.id)
 			if live and account.disabled:
 				for s in host.sessions.values():
 					if s.account.id==account.id:
 						host.close(s.peer,"disabled","This account is paused. Contact your host.")
 						host.release(s)
 			return account.name+(" disabled." if account.disabled else " enabled.")
+		"gm":
+			if rest.is_empty():
+				var names: Array = vault.accounts.keys().filter(func(n): return vault.accounts[n].get("gm")==true)
+				return "Game masters: "+", ".join(names) if names else "Nobody is a game master."
+			var account = vault.accounts.get(Vault.canonical(rest[0]))
+			if not account:
+				var of = vault.by_id.get(vault.owners.get(rest[0].capitalize(),""))
+				return "No such account."+(" %s is a traveler of the account %s." % [rest[0].capitalize(),of if of is String else of.name] if of else "")
+			if rest.size()>1 and rest[1].to_lower() not in ["on","off"]:
+				return "Write gm ACCOUNT, or gm ACCOUNT off."
+			var on: bool = rest.size()<2 or rest[1].to_lower()=="on"
+			if on==(account.get("gm")==true):
+				return account.name+(" is a game master already." if on else " is not a game master.")
+			if on:
+				account.gm = true
+			else:
+				account.erase("gm")
+			var saved: bool = vault.save_account(account)
+			if not saved and on:
+				account.erase("gm")
+				return "Could not save "+account.name+". Nothing has changed."
+			if live:
+				host.gm.changed(account)
+				host.log_line("%s is %s game master" % [account.name,"now a" if on else "no longer a"])
+			if not saved:
+				return account.name+" is no longer a game master until the server restarts. It could not be saved."
+			return account.name+(" is a game master now. In the game, Shift+F12 opens what they can do." if on else " is no longer a game master.")
 		"kick":
 			if not live:
 				return "Server not running."
@@ -209,7 +241,7 @@ static func run(host,vault,line: String) -> String:
 			for owner in gaol.held:
 				if gaol.left(owner)>0:
 					var s = gaol.held[owner]
-					lines.append("%s (%s)  cell %d  %s to go%s" % [s.who,vault.by_id.get(owner,"?"),s.cell+1,Gaol.lasting(gaol.left(owner)),"  "+s.why if s.why else ""])
+					lines.append("%s (%s)  cell %d  %s to go%s%s" % [s.who,vault.by_id.get(owner,"?"),s.cell+1,Gaol.lasting(gaol.left(owner)),"  by "+s.by if s.by else "","  "+s.why if s.why else ""])
 			return "\n".join(lines) if lines else "Nobody is in the gaol."
 		"say","broadcast":
 			if not live:

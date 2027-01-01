@@ -260,7 +260,7 @@ def place(prop, marker, land, water):
     p("buildings/tavern", x-22, n+27, 8, 1.6, "RostockHall")
     for e,m,yaw in [(7,31.5,0),(-35,-13,70),(33,-16,-74),(25.2,-32.4,16),(16,-30,-10)]:
         p("buildings/cabin_log", x+e, n+m, yaw, 1.4)
-    # The gaol (0.110), in the quiet corner by the south gate. It stands square to the
+    # The gaol (0.111), in the quiet corner by the south gate. It stands square to the
     # world: server/gaol.gd and tests/gaol.gd count on the cells being where they are.
     p("buildings/gaol", x-30.2, n-28.6, 0, 1., "RostockGaol")
     p("village/archery_range", x+23, n-20, -90, .9)
@@ -308,9 +308,9 @@ def place(prop, marker, land, water):
     someone("quartermaster","Oswin",x-12,n+9.5)
     someone("fortshield","Brin",x+42,n+6.8)
     someone("fortbow","Hale",x+3,n-16)
-    someone("gaoler","Gaoler",x-24.7,n-25.35)
+    someone("gaoler","Gaoler",x-23.0,n-25.9)
     someone("gaolbars","Bars",x-25.95,n-30.5)
-    someone("gaolward","Ward",x-32.35,n-29.8)
+    someone("gaolward","Ward",x-32.35,n-28.9)
 
     # ================================================================ TAMARAK
     # Stilts and boardwalks on an island of peat between the lake and the river.

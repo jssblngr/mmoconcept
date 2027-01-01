@@ -1,4 +1,4 @@
-# The gaol at Fort Rostock (0.110): that the house stands where the server thinks it does, who
+# The gaol at Fort Rostock (0.111): that the house stands where the server thinks it does, who
 # can walk where in it, who keeps it, and that only the host puts anybody in a shut cell
 # (server/gaol.gd, server/admin.gd) and nothing but the host or the clock lets them out.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/gaol.gd

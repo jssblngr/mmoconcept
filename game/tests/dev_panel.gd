@@ -1,6 +1,7 @@
 # The development panel (dev_panel.gd, dev_list.gd): one key opens it, everything is on
 # it, what is marked as kept is what the save keeps, erasing asks first, the keys it took
-# over do nothing any more, and no server but a private development one has any of it.
+# over do nothing any more, and no server but a private development one has any of it. To
+# a game master it is their own list (tests/gm.gd has what the server makes of it).
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/dev_panel.gd
 extends SceneTree
 
@@ -22,6 +23,19 @@ class Net:
 	var sent := []
 	var selected := ""
 	var lobby := {"input":{"visible":false},"visible":true}
+	var gm := {}
+	var who := "Mara"
+	var shares := {"names":["Mara","Thorn"]}
+	var asked := []
+	func master(verb: String,what:=""):
+		asked.append([verb,what])
+	var near := []
+	func near_me() -> Array:
+		return near
+	func pick():
+		asked.append(["pick"])
+	func call_out():
+		asked.append(["call"])
 	func send(verb: String,a:="",b:=""):
 		sent.append([verb,a,b])
 
@@ -74,6 +88,7 @@ func run():
 	await erasing()
 	await aboard()
 	servers()
+	await masters()
 	scene.queue_free()
 	await process_frame
 	print("Development panel failures ",failures)
@@ -137,7 +152,7 @@ func fits():
 					check(dev.measure(item.label,12)<=wide-(30 if item.kept else 10),"room for “%s”" % item.label)
 					var lines := font.get_multiline_string_size(item.does+" "+item.no,HORIZONTAL_ALIGNMENT_LEFT,dev.WIDE-2*dev.LEFT,14).y
 					check(lines<45,"two lines at most for “%s”" % item.does)
-	for line in [dev.KEPT,dev.HELD]:
+	for line in [List.KEPT,List.HELD,List.MASTERS]:
 		check(dev.measure(line,13)<=dev.WIDE-2*dev.LEFT-14,"room for “%s”" % line)
 	for size in [Vector2(1280,720),Vector2(1280,800),Vector2(1720,720)]:
 		scene.get_window().size = size
@@ -318,5 +333,98 @@ func servers():
 	scene.landmarks.queue_free()
 	scene.landmarks = own
 	net.teleport = false
+	scene.net = null
+	net.free()
+
+# A game master's list, on a server with nothing else turned on.
+func masters():
+	var net := Net.new()
+	scene.net = net
+	key(KEY_F12,true)
+	check(not dev.visible and not List.master(scene),"nobody is one until the server says so")
+	net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0,"gaol":[]}
+	key(KEY_F12,true)
+	check(dev.visible and List.heading(scene)=="Game master" and List.foot(scene)==List.MASTERS,"then it is their own list")
+	var all := items().map(func(i): return i.id)
+	check(all.size()==29 and "body" not in all and "erase" not in all and "lesson" not in all,"%d things, and nothing from development" % all.size())
+	check(items().all(func(i): return not i.kept),"nothing of it is kept in a save")
+	check(items().filter(func(i): return i.asks).map(func(i): return i.id)==["away","jail","jail_hours","jail_day"],"what is a punishment asks first")
+	# Nobody chosen, and then somebody.
+	for id in ["go","fetch","send","up","free","away","jail","jail_hours","jail_day","release"]:
+		check(dev.find(id).no==List.NOBODY and not dev.use(id),"%s needs somebody" % id)
+	net.selected = "Nell"
+	check(dev.find("go").no=="Nell is not in the world.","who is here")
+	net.selected = "Thorn"
+	net.asked.clear()
+	for id in ["unhurt","unseen","cloak","hour","sky_storm","choose","go","fetch","up","free","say"]:
+		check(dev.use(id),id+" can be done")
+	check(net.asked==[["unhurt","on"],["unseen","on"],["cloak",""],["hour",""],["sky","storm"],["pick"],["go","Thorn"],["fetch","Thorn"],["up","Thorn"],["free","Thorn"],["call"]],"and is asked of the server: %s" % [net.asked])
+	check(net.sent.is_empty() and not scene.fight.invincible,"which decides")
+	net.asked.clear()
+	# Somebody, or everybody near, to a place on the list. The list says for whom it is.
+	check(dev.find("send_near").no=="Nobody is near you.","nobody near")
+	net.near = ["Ash","Thorn","Wren"]
+	check("Ash, Thorn and Wren" in dev.find("send_near").does,"who is near: "+dev.find("send_near").does)
+	check(List.crowd(["A","B","C","D","E","F","G","H"])=="A, B, C, D, E and 3 others" and List.crowd(["A"])=="A","told in short when they are many")
+	for pair in [["send","Thorn"],["send_near","*"]]:
+		dev.show()
+		check(dev.use(pair[0]) and scene.landmarks.visible and scene.landmarks.whom==pair[1] and net.asked.is_empty(),"%s opens the list of places" % pair[0])
+		scene.landmarks.hide()
+		scene.landmarks.chosen.emit("The fort",Vector2.ZERO,"","0:3")
+		check(net.asked==[["send","0:3 "+pair[1]]] and net.sent.is_empty(),"and the place chosen is where they go: %s" % [net.asked])
+		net.asked.clear()
+	dev.show()
+	check(dev.use("places") and scene.landmarks.whom=="","their own list is for themselves")
+	scene.landmarks.hide()
+	scene.landmarks.chosen.emit("The fort",Vector2.ZERO,"","0:3")
+	check(net.asked.is_empty() and net.sent==[["goto","0:3",""]],"and takes them there")
+	net.sent.clear()
+	dev.show()
+	check(dev.use("away") and dev.asking=="away" and net.asked.is_empty(),"sending somebody away asks first")
+	dev.queue_redraw()
+	await process_frame
+	await process_frame
+	check(dev.controls.values().has("yes") and dev.controls.values().has("no"),"with two answers")
+	click(dev.controls.find_key("no").get_center())
+	check(dev.asking=="" and net.asked.is_empty(),"no is no")
+	dev.use("away")
+	check(dev.sure() and net.asked==[["away","Thorn"]],"yes is yes")
+	# The gaol, for one of three lengths, and out again.
+	net.asked.clear()
+	check(not dev.use("release"),"nobody to let out")
+	for id in ["jail","jail_hours","jail_day"]:
+		dev.show()
+		check(dev.use(id) and dev.asking==id and dev.sure(),id+" asks, and then")
+	check(net.asked==[["jail","30 Thorn"],["jail","120 Thorn"],["jail","1440 Thorn"]],"so long: %s" % [net.asked])
+	net.gm.gaol = ["Thorn"]
+	dev.show()
+	check(["fetch","send","free"].all(func(id): return dev.find(id).no=="Thorn is in the gaol.") and not dev.find("go").no and not dev.find("jail_day").no,"whoever is in there stays there")
+	net.asked.clear()
+	check(dev.use("release") and net.asked==[["release","Thorn"]],"until they are let out")
+	net.gm.gaol = []
+	net.online = false
+	dev.toggle() if not dev.visible else null
+	check(not List.master(scene) and not dev.use("unhurt"),"nor anything while the connection is lost")
+	net.online = true
+	# What is switched on is what the server says.
+	check(not dev.use("time") and not dev.use("sky") and not dev.use("stand"),"nothing to take back yet")
+	net.gm = {"unhurt":true,"cloak":true,"sky":"storm","hours":3}
+	for id in ["unhurt","cloak","sky_storm"]:
+		check(dev.find(id).on,id+" is lit")
+	check(dev.use("time") and dev.use("sky") and dev.use("unhurt") and net.asked.slice(1)==[["time",""],["sky",""],["unhurt","off"]],"and can be taken back")
+	net.gm.unseen = true
+	check(dev.find("unseen").on and dev.find("unhurt").no and dev.use("unseen") and net.asked.back()==["unseen","off"],"unseen, nothing hurts them anyway")
+	net.gm.unseen = false
+	scene.fight.player.health = 0
+	check(not dev.find("stand").no and dev.find("unhurt").no and dev.find("unseen").no and dev.find("go").no and dev.find("fetch").no and dev.find("send").no and dev.find("send_near").no and not dev.find("up").no,"down, they can get up and raise others")
+	scene.fight.player.health = scene.fight.player.vitality
+	net.dev = true
+	check("body" in items().map(func(i): return i.id),"a development server adds its own")
+	dev.hide()
+	await fits()
+	net.dev = false
+	net.gm = {}
+	dev._process(.1)
+	check(not dev.visible and List.of(scene).is_empty(),"and it is gone when they are one no more")
 	scene.net = null
 	net.free()

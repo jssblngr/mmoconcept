@@ -1,15 +1,16 @@
 extends RefCounted
 
-# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.110).
+# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.111).
 #
-# Server only, and only the host's own commands put anybody here (admin.gd jail, free and
-# jailed): nothing a client sends can. The open cells of the same house are for anybody to
-# sit in. The shut ones have no gap in their walls (world/pieces/gaol.gd), so whoever is
+# Server only. The host puts people here in the server's console (admin.gd jail, free and
+# jailed), and a game master from the list they have in the game (gm.gd). Nothing any other
+# client sends can. The open cells of the same house are for anybody to sit in. The shut ones have no gap in their walls (world/pieces/gaol.gd), so whoever is
 # in one comes out when the host or the clock lets them, and by no other way.
 #
 # A sentence belongs to an account, or another traveller on it would do instead. It runs by
 # the clock on the wall, whether they are here or not. Each traveller is put back where they
 # were fetched from: a cell is no free ride to the frontier, and no place to strand anybody.
+# A game master can look in on somebody, and goes again as they came.
 #
 # Kept in gaol.json in world-data (record).
 
@@ -26,8 +27,10 @@ const USUAL := 30.0                   # minutes
 const MOST := 30*24*60.0
 const REMIND := 300                   # seconds between one word of how long it still is and the next
 const WORDS := {
-	"in":"Your host has put you in the gaol at Fort Rostock for %s.",
-	"why":"Your host has put you in the gaol at Fort Rostock for %s: %s",
+	"in":"%s has put you in the gaol at Fort Rostock for %s.",
+	"why":"%s has put you in the gaol at Fort Rostock for %s: %s",
+	"host":"Your host",
+	"gm":"%s, a game master,",
 	"still":"You are in the gaol at Fort Rostock. %s to go.",
 	"out":"Your time in the gaol is over. You are back where you were.",
 	"door":"Your time in the gaol is over. The way out is past the bars.",
@@ -35,15 +38,20 @@ const WORDS := {
 	"lucid":"Nobody can sleepwalk into the gaol.",
 }
 
-var world
-var held := {}         # account -> {"who", "from", "until" (seconds since 1970), "why", "cell"}
+# Weak, because the world owns this object; a strong pair would never free. The console has
+# one without a world while the server is stopped.
+var home: WeakRef
+var world:
+	get: return home.get_ref() if home else null
+# account -> {"who", "from", "until" (seconds since 1970), "why", "cell", "by" (a game master, or "")}
+var held := {}
 var back := {}         # traveller -> [east, north, storey, over ice]
 var changed := false
 var told := {}         # traveller -> when they last heard how long it still is
 var ahead := 0.0       # for tests: how far the clock on the wall has been put on
 
 func _init(owner_world=null):
-	world = owner_world
+	home = weakref(owner_world) if owner_world else null
 
 func now() -> float:
 	return Time.get_unix_time_from_system()+ahead
@@ -57,15 +65,16 @@ func left(owner: String) -> float:
 func holds(g) -> bool:
 	return not g.dream and left(g.book.owner)>0
 
-# In place of any they had.
-func jail(owner: String,who: String,minutes: float,why:="") -> int:
+# In place of any they had. By the host, unless a game master is named.
+func jail(owner: String,who: String,minutes: float,why:="",by:="") -> int:
 	var t := now()
 	var cell: int = held[owner].cell if held.has(owner) else emptiest()
-	held[owner] = {"who":who,"from":t,"until":t+clampf(minutes,1.0,MOST)*60,"why":why,"cell":cell}
+	held[owner] = {"who":who,"from":t,"until":t+clampf(minutes,1.0,MOST)*60,"why":why,"cell":cell,"by":by}
 	changed = true
+	var whose: String = WORDS.gm%by if by else WORDS.host
 	for g in here(owner):
 		told[g.who] = t
-		world.tell(g.who,WORDS.why%[lasting(held[owner].until-t),why] if why else WORDS["in"]%lasting(held[owner].until-t),true)
+		world.tell(g.who,WORDS.why%[whose,lasting(held[owner].until-t),why] if why else WORDS["in"]%[whose,lasting(held[owner].until-t)],true)
 		watch(g)
 	return cell
 
@@ -79,7 +88,15 @@ func release(owner: String) -> bool:
 	return true
 
 func here(owner: String) -> Array:
-	return world.people.values().filter(func(g): return g.peer and not g.dream and g.book.owner==owner) if world and owner else []
+	return world.people.values().filter(func(g): return g.ear() and not g.dream and g.book.owner==owner) if world and owner else []
+
+# Everybody in the world who is shut in, by name.
+func names() -> Array:
+	if held.is_empty():
+		return []
+	var out: Array = world.people.values().filter(func(g): return g.ear() and holds(g)).map(func(g): return g.who)
+	out.sort()
+	return out
 
 # A cell of their own while there is one.
 func emptiest() -> int:
@@ -139,14 +156,14 @@ func muffled(from,listener) -> bool:
 # Once a second for each of them (world.gd live): in if they belong in, and out if not.
 # Whoever lies fallen is left alone until they are up again, and is fetched then.
 func watch(g):
-	if g.dream or not g.peer or g.fight.player.health<=0:
+	if g.dream or not g.ear() or g.fight.player.health<=0:
 		return
 	var cell := cell_at(g.fight.motion)
 	var rest := left(g.book.owner)
 	if rest<=0:
 		if held.erase(g.book.owner):
 			changed = true
-		if cell>=0:
+		if cell>=0 and (not g.gm or back.has(g.who)):
 			let_out(g)
 		elif back.erase(g.who):
 			changed = true       # out by some other way, and not to be sent there next time
@@ -208,7 +225,7 @@ func restore(saved):
 	for owner in cells:
 		var s = cells[owner]
 		if s is Dictionary and ["from","until","cell"].all(func(k): return number(s.get(k))) and s.get("who") is String and s.get("why") is String:
-			held[owner] = {"who":s.who,"from":float(s.from),"until":minf(s.until,s.from+MOST*60),"why":s.why,"cell":clampi(int(s.cell),0,WALLS.size()-2)}
+			held[owner] = {"who":s.who,"from":float(s.from),"until":minf(s.until,s.from+MOST*60),"why":s.why,"cell":clampi(int(s.cell),0,WALLS.size()-2),"by":s.by if s.get("by") is String else ""}
 	var places: Dictionary = saved.get("back") if saved.get("back") is Dictionary else {}
 	for who in places:
 		var p = places[who]

@@ -2701,9 +2701,9 @@
 		{"name":"Oswin","resident":"quartermaster","at":[5508.0,4189.5]},
 		{"name":"Brin","resident":"fortshield","at":[5562.0,4186.8]},
 		{"name":"Hale","resident":"fortbow","at":[5523.0,4164.0]},
-		{"name":"Gaoler","resident":"gaoler","at":[5495.3,4154.65]},
+		{"name":"Gaoler","resident":"gaoler","at":[5497.0,4154.1]},
 		{"name":"Bars","resident":"gaolbars","at":[5494.05,4149.5]},
-		{"name":"Ward","resident":"gaolward","at":[5487.65,4150.2]}
+		{"name":"Ward","resident":"gaolward","at":[5487.65,4151.1]}
 	],
 	"regions": [
 		{"name":"RegFortRostock1","region":"fort_rostock","at":[5520.0,4180.0]}

@@ -4,14 +4,23 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## 0.110 · The Long Think · 1 January 2027
+## 0.111 · The Long Think · 1 January 2027
 
 ![The gaol at Fort Rostock: four cells behind bars, four behind doors, and the guard room](art/frontier/gaol.jpg)
 
 - **Fort Rostock has a gaol,** in the corner by the south gate. Look for the key over the door. Gunda, Quill and Sorrel keep it, and they have things to say.
 - **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
-- **The four with doors are your host’s.** Whoever makes trouble can be sent there for a while, and is told for how long and why. Afterwards they are back where they were.
+- **The four with doors are for whoever spoils it for the others.** A game master or your host can send them there, for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
 - **Host and players update together.** Travelers keep everything.
+
+## 0.110 · The game master's panel · 1 January 2027
+
+- **Your host can make somebody a game master,** who can help from inside the game: get you unstuck, put you back on your feet, bring you to them, take a whole group somewhere, or send somebody away who spoils it for the others.
+- **You are always told who did it.** And everything they do is written in the server's log.
+- **They may wear the hooded cloak,** and now and then the sky does as they please.
+- **They can also be there unseen,** and see and hear what anybody standing there would. Your host's log says when.
+- **They gain nothing by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing.
+- **Hosts:** it is one word in the server's console. [How](host-guide.md#game-masters)
 
 ## 0.109 · Who wants what · 1 January 2027
 

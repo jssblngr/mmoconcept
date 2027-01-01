@@ -1,13 +1,13 @@
 @tool
 extends "res://world/pieces/walk_in.gd"
 
-# The gaol at Fort Rostock, which the fort calls the Long Think (0.110). One long low house
+# The gaol at Fort Rostock, which the fort calls the Long Think (0.111). One long low house
 # of logs on a stone footing, the door at the east end toward the yard. First the guard
 # room; then bars from wall to wall with a gate in them; and behind those a passage with
 # four open cells on the north side and four shut ones on the south.
 #
 # The open cells never lock, so that nobody can shut anybody in. The shut ones have no
-# way in or out on foot at all: only the host puts people in them and takes them out
+# way in or out on foot at all: the host or a game master puts people in and lets them out
 # (server/gaol.gd). Everything here is in the house's own metres, x east and z south,
 # and the camera looks in from the south-east: what is near it is kept low.
 

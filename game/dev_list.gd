@@ -1,12 +1,12 @@
-# What stands on the development panel (dev_panel.gd), and what each of it does.
-# The panel itself knows none of this: it draws whatever list it is given, so that
-# another list can stand there for somebody else (docs/dev-panel.md).
+# What stands on the panel behind Shift+F12 (dev_panel.gd), and what each of it does.
+# The panel itself knows none of this: it draws whatever list it is given.
 #
-# Playing alone it is all of it. On a private development server it is the little
-# that server allows (world.gd, "body"). On a server whose host turned on teleport it
-# is the list of places (world.gd, "goto"), and on any other nothing, so the panel does
-# not open there. Nothing here is a power over a server: what is asked
-# of one it checks for itself, as it always has.
+# Playing alone it is everything for development. On a private development server it is
+# the little that server allows (world.gd, "body"). On a server whose host turned on
+# teleport it is the list of places (world.gd, "goto"). To a game master it is what they
+# may do there (server/gm.gd), and for anybody else nothing, so the panel does not open.
+# Nothing here is a power over a server by itself: what is asked of one it checks for
+# itself, as it always has.
 #
 # A list is columns of groups, a group is [title, rows], a row is one item or two:
 #   id     what tests and the panel call it by
@@ -16,11 +16,12 @@
 #   on     whether it is so now (drawn in gold)
 #   no     why it can't be done now, or ""
 #   kept   whether it changes the save for good (a gold mark)
-#   asks   what is asked first, or ""
+#   asks   what is asked first, or "", and what the two answers are called
 extends RefCounted
 
 const Wardrobe = preload("res://wardrobe.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Protocol = preload("res://protocol.gd")
 # The studies, in the order of traveler.gd preview_fern.
 const STUDIES := ["Painted traveler","Fern","Fern human • equipped gear","Tide","Tide human • equipped gear",
 	"Knott","Knott • equipped gear","Frosk","Frosk • equipped gear","Male Alder","Male Alder • equipped gear",
@@ -31,16 +32,36 @@ const AT_SEA := "Not aboard ship."
 const DOWN := "Not while you are down."
 const BUSY := "Not while your hands are at work."
 const AFLOAT := "Not in the canoe."
+const NOBODY := "Choose somebody first."
+const KEPT := "Kept in your save for good. The rest goes when you quit, except where you stand."
+const HELD := "Kept by the server with your traveler."
+const MASTERS := "The server writes down everything you do here."
 
 static func item(id: String,label: String,does: String,run: Callable,more:={}) -> Dictionary:
-	var out := {"id":id,"label":label,"does":does,"run":run,"on":false,"no":"","kept":false,"asks":""}
+	var out := {"id":id,"label":label,"does":does,"run":run,"on":false,"no":"","kept":false,"asks":"","yes":"Yes","stay":"No"}
 	out.merge(more,true)
 	return out
 
 static func of(coast) -> Array:
 	if not coast.net:
 		return alone(coast)
+	if master(coast):
+		return gm(coast)
 	return shared(coast) if coast.net.get("dev")==true or coast.net.get("teleport")==true else []
+
+# Whether they are a game master here. The server says so, and only to them (S_GM). Not
+# while the connection is lost, when none of it would do anything.
+static func master(coast) -> bool:
+	return coast.net!=null and coast.net.get("online")==true and not coast.voyage and coast.net.get("gm") is Dictionary and not coast.net.gm.is_empty()
+
+# Over the list, and what stands at its foot while nothing is pointed at.
+static func heading(coast) -> String:
+	return "Game master" if master(coast) else "Development"
+
+static func foot(coast) -> String:
+	if master(coast):
+		return MASTERS
+	return HELD if coast.net else KEPT
 
 # ---------------------------------------------------------------- the lists
 
@@ -75,7 +96,7 @@ static func alone(coast) -> Array:
 			[item("lesson","Learn a lesson","One lesson in the skill you are training. It is yours for good.",coast.cram.bind(1),{"no":up,"kept":true}),
 			item("lessons","Learn ten","Ten lessons in the skill you are training. They are yours for good.",coast.cram.bind(10),{"no":up,"kept":true})],
 			[item("erase","Erase everything…","Your traveler and all they have and know. It asks first.",coast.reset.bind(true),{"kept":true,
-				"asks":"Erase this traveler, with all they have and know, and begin again aboard ship? There is no way back."})],
+				"asks":"Erase this traveler, with all they have and know, and begin again aboard ship? There is no way back.","yes":"Erase","stay":"Keep them"})],
 		]],
 	],[
 		["To try",[
@@ -115,14 +136,92 @@ static func shared(coast) -> Array:
 	if coast.net.get("teleport")==true:
 		rows.append([item("places","Go to a place…","The list of places. Opens in place of this. Some are meant to be found, so it gives things away.",coast.open_landmarks,{"no":ashore if ashore else DOWN if coast.fight.player.health<=0 else ""})])
 	if dev:
-		rows.append([item("body","Next body","The next of the peoples. The server keeps it with your traveler.",body.bind(coast),{"no":ashore,"kept":true})])
+		rows.append([next_body(coast,ashore)])
 	if coast.voyage and dev:
 		rows.append([item("skip","Skip a step","On to the next part of the passage, or ashore from the last.",coast.voyage.skip,{"no":"Not behind the curtain." if coast.voyage.busy else ""})])
 	return [[["Development server" if dev else "Playtest world",rows]],[["The picture",[picture(coast)]]]]
 
+static func next_body(coast,no:="") -> Dictionary:
+	return item("body","Next body","The next of the peoples. The server keeps it with your traveler.",body.bind(coast),{"no":no,"kept":true})
+
 static func picture(coast) -> Array:
 	return [item("readout","Frame rate","Frame rate and position at the upper left. Also F3.",func(): coast.set_readout(not coast.debug),{"on":coast.debug}),
 		item("survey","Hide all this","Nothing over the picture. F4 hides it too, and brings it back.",coast.survey.bind(true))]
+
+# What a game master may do (server/gm.gd). Each is only asked for: the server looks up
+# who asks, does it or says why not, and then tells this client what is switched on.
+static func gm(coast) -> Array:
+	var net = coast.net
+	var now: Dictionary = net.gm
+	var fallen: bool = coast.fight.player.health<=0
+	var up: String = DOWN if fallen else ""
+	var who: String = net.selected
+	var here: bool = who in net.shares.names
+	var them: String = NOBODY if not who else "" if here else "%s is not in the world." % who
+	var both: String = them if them else up
+	var name: String = who if who else "them"
+	var near: Array = net.near_me()
+	var shut: bool = here and who in now.get("gaol",[])
+	var free: String = both if both else "%s is in the gaol." % who if shut else ""
+	var columns := [[
+		["Yourself",[
+			[item("unhurt","Nothing hurts","Nothing can hurt you, and no creature minds you. Meanwhile you learn nothing, and what you bring down leaves nothing.",
+				net.master.bind("unhurt","off" if now.get("unhurt") else "on"),{"on":now.get("unhurt")==true,"no":up if up else "Not while you are unseen." if now.get("unseen") else ""}),
+			item("unseen","Unseen","Nobody sees or hears you, or is told that you are here. You can only look and go about. It lasts until you press it again, also when you sign out.",
+				net.master.bind("unseen","off" if now.get("unseen") else "on"),{"on":now.get("unseen")==true,"no":up})],
+			[item("cloak","The cloak","The hooded figure, so that everybody sees you are at work. Only a look.",net.master.bind("cloak"),{"on":now.get("cloak")==true}),
+			item("stand","Get up","Back on your feet where you lie, with all your health.",net.master.bind("up",net.who),{"no":"" if fallen else "You are on your feet."})],
+			[item("places","Go to a place…","A list of places to go to at once.",coast.open_landmarks,{"no":up})]]],
+		["The hour, for everybody",[
+			[item("hour","An hour on","The day goes on an hour for the whole world.",net.master.bind("hour")),
+			item("time","The right time","Takes back every hour you put on.",net.master.bind("time"),{"no":"" if now.get("hours",0)>0 else "It is right already."})]]],
+		["The sky, for everybody",[
+			[skies(coast,"clear","Clear"),skies(coast,"fair","Fair"),skies(coast,"cloudy","Cloudy")],
+			[skies(coast,"drizzle","Drizzle"),skies(coast,"storm","Storm"),skies(coast,"thunder","Thunder")],
+			[item("sky","As it comes","The sky is its own again.",net.master.bind("sky"),{"no":"" if now.get("sky") else "It is its own already."})]]],
+		["Everybody",[
+			[item("say","Say something to all…","Write a line that everybody who is signed in reads, with your name to it.",coast.net.call_out)]]],
+		["The picture",[picture(coast)]],
+	],[
+		["Somebody: "+(who if who else "nobody yet"),[
+			[item("choose","Choose somebody…","Opens the Travelers page. Whoever you pick there is who the buttons below are for.",net.pick)],
+			[item("go","Go to them","Takes you to %s, wherever they are." % name,net.master.bind("go",who),{"no":both}),
+			item("fetch","Bring them here","Brings %s to you. They are told who did it." % name,net.master.bind("fetch",who),{"no":free})],
+			[item("send","Send them to a place…","Opens the list of places and sends %s to the one you press. You stay here. They are told who did it." % name,coast.open_landmarks.bind(who),{"no":free})],
+			[item("up","Back on their feet","Puts %s back on their feet where they lie, with all their health." % name,net.master.bind("up",who),{"no":them}),
+			item("free","Get them unstuck","Takes %s to the nearest font." % name,net.master.bind("free",who),{"no":free})],
+			[item("away","Send them away…","Signs %s out, for ten minutes at least." % name,net.master.bind("away",who),
+				{"no":them,"asks":"Send %s away? They are signed out at once and can come back in ten minutes." % name,"yes":"Send away","stay":"Let them be"})]]],
+		["The gaol at Fort Rostock: "+(who if who else "nobody yet"),[
+			[gaol(coast,"jail","30 minutes",0,them),gaol(coast,"jail_hours","2 hours",1,them),gaol(coast,"jail_day","A day",2,them)],
+			[item("release","Let them out","Lets %s out of the gaol, back to where they were. Otherwise they come out when their time is over." % name,net.master.bind("release",who),{"no":them if them else "" if shut else "%s is not in the gaol." % who})]]],
+		["Everybody near you: %d" % near.size(),[
+			[item("send_near","Send them all to a place…","Opens the list of places and sends %s to the one you press. You stay here. They are told who did it." % crowd(near),coast.open_landmarks.bind(Protocol.NEAR_ME),
+				{"no":up if up else "" if near else "Nobody is near you."})]]],
+	]]
+	if net.get("dev")==true:
+		columns[1].append(["Development server",[[next_body(coast)]]])
+	return columns
+
+# For one of the lengths both sides know (protocol.gd GAOL).
+static func gaol(coast,id: String,label: String,which: int,no: String) -> Dictionary:
+	var who: String = coast.net.selected if coast.net.selected else "them"
+	var long: String = label.to_lower()
+	return item(id,label,"Shuts %s in a cell for %s. They are told who did it, and lose nothing." % [who,long],
+		coast.net.master.bind("jail","%d %s" % [Protocol.GAOL[which],coast.net.selected]),
+		{"no":no,"asks":"Shut %s in the gaol for %s? It goes on while they are signed out." % [who,long],"yes":"Shut them in","stay":"Let them be"})
+
+# "Ash, Thorn and Wren", and no more than fit.
+static func crowd(names: Array) -> String:
+	if names.size()<2:
+		return names[0] if names else "them"
+	if names.size()>6:
+		return "%s and %d others" % [", ".join(names.slice(0,5)),names.size()-5]
+	return ", ".join(names.slice(0,-1))+" and "+names[-1]
+
+static func skies(coast,which: String,label: String) -> Dictionary:
+	return item("sky_"+which,label,"Holds the sky so for the whole world, until you let it go or no game master is about.",
+		coast.net.master.bind("sky",which),{"on":coast.net.gm.get("sky")==which})
 
 # ---------------------------------------------------------------- what they do
 # What is more than a line or two, or has a rule of its own, is in coast.gd.

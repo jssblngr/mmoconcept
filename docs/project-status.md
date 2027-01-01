@@ -1,23 +1,38 @@
-# Thrice Owed · POC 0.110.0
+# Thrice Owed · POC 0.111.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.110 · The Long Think · 1 January
+## 0.111 · The Long Think · 1 January
 
 **Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players."
 
-**On the branch `claude/ecstatic-dijkstra-vegrff`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check `1272ce793f5a`, on top of 0.109. No traveler's save changes.
+**On the branch `claude/ecstatic-dijkstra-vegrff`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.111.0`, protocol 102, archive 34, tile check `d86ef9b6f557`, on top of 0.110. No traveler's save changes.
 
 ![The guard room, the bars and both kinds of cell](art/frontier/gaol.jpg)
 
 - **A house to walk into,** 20 by 10 metres, in the corner of the fort by the south gate. The people there call it the Long Think. A guard room with a fire, then bars right across with a gate in them, and the cells behind.
 - **Four cells with bars,** two bunks each. They never lock, so nobody can shut anybody in.
 - **Four cells with doors,** for one each. They have no way in or out on foot.
-- **Three keepers:** Gunda at the table, Quill at the bars, Sorrel by the doors.
-- **`jail NAME [TIME] [reason]`, `free NAME` and `jailed`** in the server window ([host guide](host-guide.md#sending-somebody-to-the-gaol)). Nothing a player sends can do it, the host's own traveler included.
-- **Not built: a GM's menu inside the game.** It would put admin commands on the network, which is [still the creator's decision](dev-panel.md#the-part-that-needs-a-decision-first).
+- **Three keepers:** Gunda by the fire, Quill at the bars, Sorrel by the doors.
+- **A game master sends somebody there from their panel,** for 30 minutes, 2 hours or a day, and can let them out again. It asks first.
+- **The host can do it in the server's window,** up to 30 days and with a reason: `jail NAME [TIME] [reason]`, `free NAME` and `jailed` ([host guide](host-guide.md#sending-somebody-to-the-gaol)).
 - One cabin of the fort stands in the south-east corner now, and a cart has moved.
-- [Choices, and what is still open](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0110--the-gaol) · [Tests](playtesting.md#0110--the-long-think)
+- [Choices, and what is still open](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0111--the-gaol) · [Tests](playtesting.md#0111--the-long-think)
+
+## 0.110 · The game master's panel · 1 January
+
+**Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", knowing that it changes the rule about admin commands on the network. Then, the same day: "GMs can be invisible, so they can spy on players :)" and "able to teleport people, even groups of people".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check still `e8e5334dd43e`, on top of 0.109.
+
+- **The host makes somebody a game master** in the server's own console: `gm ACCOUNT`, and `gm ACCOUNT off`. Nothing in the game can.
+- **[Shift+F12 is then their list](art/interface/gamemaster.jpg):** nothing hurts, places, the hour and the sky for everybody, and for one player: go to them, bring them, send them to a place, raise them, get them unstuck, send them away. Everybody within 15 metres can be sent to a place at once. And a line for everybody.
+- **Unseen,** they are for everybody else as if signed out. They can only look, listen and go about.
+- **Nobody gains by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing. Nothing can be given away.
+- **Every use is in the server's log,** and whoever it is done to is told by whom.
+- **Accounts, invitations, backups and stopping the server** stay in the console.
+- In `Kettlewick.command`, type 4 to make Mara one.
+- [Choices, and what is still open](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel) · [Tests](playtesting.md#0110--the-game-masters-panel)
 
 ## 0.109 · Who wants what · 1 January
 
@@ -139,7 +154,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The list of places** was wider than a window of 1280 and lay over the bar. It fits now.
 - [Choices, and what is still open](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel) · [Tests](playtesting.md#0103--one-key-for-all-of-it)
 
-**Next, and not before the creator decides it:** the same panel for a GM on the live server. [What is proposed](dev-panel.md#the-part-that-needs-a-decision-first), and the rule it would change.
+**The same panel for a game master** on the live server came with [0.110](#0110--the-game-masters-panel--1-january).
 
 ## 0.102 · At your word · 29 December
 

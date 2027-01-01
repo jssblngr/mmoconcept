@@ -58868,7 +58868,7 @@
 			"variant": "grey_heron: 3, night_heron: 1"
 		}
 	],
-	"digest": "1272ce793f5a0339f77b4870679d82e9a61a32b243067770b8626e38db7be956",
+	"digest": "d86ef9b6f5575c09ede98eda730bcf5d3f62ab80544cb86c79dc976ea628f97e",
 	"extent": [
 		384.0,
 		960.0,
@@ -61777,8 +61777,8 @@
 		},
 		{
 			"at": [
-				5495.3,
-				4154.65
+				5497.0,
+				4154.1
 			],
 			"name": "Gaoler",
 			"resident": "gaoler",
@@ -61802,7 +61802,7 @@
 		{
 			"at": [
 				5487.65,
-				4150.2
+				4151.1
 			],
 			"name": "Ward",
 			"resident": "gaolward",

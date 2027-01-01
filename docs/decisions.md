@@ -1907,7 +1907,7 @@ They are gone from today's files. The Git history still has them.
 - **On a private development server** it holds one thing, the next body, as F7 did there, and aboard ship the next step, as N did. Anywhere else online it doesn't open.
 - **All clothes** used to leave a traveler in their own clothes for good, and to save it. Now they are seen afterwards as they were before.
 
-**Not decided.** Whether there is ever a GM's list, and everything about it. [The proposal](dev-panel.md#the-part-that-needs-a-decision-first) stands as it was.
+**Not decided.** Whether there is ever a GM's list, and everything about it. The proposal stood as it was, until [0.110](#1-january--the-game-masters-panel).
 
 ## 29 December · Waking up
 
@@ -1982,7 +1982,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Three seconds between two of them,** because the server makes new land ready each time.
 - **A lucid comes along.**
 
-**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list was as open as it had been, until [later the same day](#1-january--the-game-masters-panel).
 
 ## 1 January · The rest of the map
 
@@ -2047,20 +2047,60 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A thing is still fetched back after the second midnight,** as before. With a page for it, that may feel like losing something. It could stay until it is brought back, or the page could say when it is old.
 - **Should what is handed over leave a trace,** such as a list of whom one has helped? It would be pleasant to have, and it would show a number that is kept hidden on purpose.
 
-## 1 January · The Long Think
+## 1 January · The game master's panel
 
 *Version 0.110.0.*
+
+**Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", after reading that this would let admin commands travel over the network, which the project's rules forbade. Earlier: "that same dev menu will become a gm menu on the live server and allow gm powers :)"
+
+**And once it was built,** the same day:
+- **A separate account for the work.** "maybe does make more sense to have it on a separate account. Then they can dual box if needed." It stays with the account, and the [host guide](host-guide.md#game-masters) recommends a second one.
+- **No creature minds a game master whom nothing can hurt.** Otherwise they could stand before a traveler of their own, in a second window, as a shield that never falls. Proposed with the answer about accounts, and agreed: "Do both".
+- **They can go unseen.** "we should also make it so GMs can be invisible, so they can spy on players :)"
+- **They can send people to the places on the list.** "GMs should be able to teleport people, even groups of people, to some of the locations we've setup as teleport spots already."
+
+**What that changes in the rule.** Admin commands stayed off the network altogether. Now one short list of them is on it, for whoever the host has made a game master. [AGENTS.md](../AGENTS.md) says so, and what never goes on that list: accounts, invitations, passwords, backups, restoring and stopping the server, and making somebody a game master.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The host makes one in the server's own console,** with `gm ACCOUNT`, and ends it with `gm ACCOUNT off`. It belongs to the account, so to every traveler on it. Nothing a player's game sends can make anybody one.
+- **What is on the list:** nothing hurts, get up, go to a place, the cloak; an hour on and the right time; the sky; go to somebody, bring them, put them on their feet, get them unstuck, send them away; say something to everybody.
+- **Work isn't play.** While nothing can hurt them, and for a minute after, they learn nothing, pass nothing on, and what they bring down leaves nothing. Whoever fights beside them learns as usual.
+- **Nobody can be given anything.** No experience and no things, because those stay in everybody's saves.
+- **Players are told who did it.** "Mara, a game master, has brought you here." Nobody should have to wonder what happened to them.
+- **The server's log has every use,** with who and to whom.
+- **The hour goes forward only,** less than a day, and back to where it was. A sky and an hour that somebody put on let go by themselves five minutes after the last game master has left, and with the server.
+- **Sent away means for ten minutes.** `kick` in the console lets somebody straight back in, which helps nobody against a nuisance. Keeping somebody out for good is still `disable`, in the console.
+- **One game master can't send another away.** That is the host's business.
+- **Unseen is as if signed out.** Nobody's game is told that they are there, so not even one that has been tampered with can show them. They are on no list, a share with them ends, nobody bumps into them, and they leave no footprints. They see, hear and go about. They can't speak, fight, trade or pick anything up, and nothing can hurt them meanwhile.
+- **It lasts** until they press it again, also when they sign out and in, so that nobody is announced by mistake. After a restart of the server they are seen like anybody.
+- **It isn't kept from players that it can happen.** The [player guide](player-guide.md#if-something-goes-wrong) says so, and the log has when it began and ended. Whoever is helped by somebody unseen is still told by whom.
+- **A group is everybody within 15 metres,** on the same floor. The button says who that is before it is pressed. Whoever is down stays, and so does the game master, who can follow by their own list. Lucids go along with their friend.
+
+**The risk.** A game master's password is worth more than another's. Whoever has it can move people about and change the sky, though not take, give or erase anything. `gm ACCOUNT off` ends it at once.
+
+**Not decided.**
+- Whether players should be able to call for one.
+- Whether the cloak should go on by itself while somebody works.
+- Whether they should be able to set down creatures for an evening's event, or give things.
+- ~~How a game master sends somebody to a cell.~~ Built in 0.111: [The Long Think](#1-january--the-long-think).
+
+## 1 January · The Long Think
+
+*Version 0.111.0.*
 
 **Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players."
 
 **Chosen for the prototype, not yet by the creator.**
-- **The command is given in the server's own window,** because admin commands stay off the network. So for now whoever runs the server is the only GM. A menu in the game is [a decision of its own](dev-panel.md#the-part-that-needs-a-decision-first).
+- **A game master does it from [their panel](dev-panel.md#the-game-masters-list),** for 30 minutes, 2 hours or a day. It asks first, as sending somebody away does. The host can do it in the server's window too, for up to 30 days and with a reason.
+- **A game master can't shut in another one.** The host can, and then none of their own powers gets them out.
+- **Nor does any other button take somebody out by mistake.** Bringing them, sending them to a place and getting them unstuck all say that they are in the gaol. Going to them works, so that one can talk.
+- **Any game master can let anybody out,** also whom the host has put there. The log says who did.
 - **The cells with bars never lock.** They are there to sit in, to wait for a friend or to play at prisoners. A door that one player can shut on another is a way to be nasty.
 - **The cells with doors have no way through at all.** Nobody can be let in or out by a trick, and nobody wanders in by mistake.
 - **A sentence is for the account,** not only for the traveler named. Otherwise the next traveler on it would carry on.
 - **It runs by the real clock,** also while they are signed out. Nobody has to sit at the screen for it.
-- **Half an hour when no time is given, and 30 days at most.** Whoever should stay out for good is better served with `disable`.
-- **They are told how long and why,** in the host's own words, and again every five minutes.
+- **In the window, half an hour when no time is given, and 30 days at most.** Whoever should stay out for good is better served with `disable`.
+- **They are told who did it and for how long,** with the host's reason if there is one. Every five minutes they hear how long it still is.
 - **They come back to where they were.** So it is no free ride to the frontier, and nobody from Pebblewick is left alone among wolves.
 - **What they say is heard in the house only.** Friends can come and talk to them through the door. Nobody in the yard has to listen.
 - **Nothing is taken from them:** no glints, no experience, no mark that others see.
@@ -2069,3 +2109,4 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not decided.**
 - **Whether crime in the game should ever lead here.** A cell for a night, for stealing or for a brawl in the tavern, would be a different thing from a host's punishment, and the two shouldn't look the same.
 - **Whether visitors should be allowed.** They are now.
+- **Whether a game master should be able to lock the cells with bars as well,** for a milder turn with others to talk to. Now only the four with doors hold anybody. Up to five share one when more than four are in.

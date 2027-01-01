@@ -54,6 +54,7 @@ func run():
 	for id in ["","3","3:","3:0:0","-1:0","0:-1","99:0","0:99","a:b","1e1:0","99999999999999999999:0"]:
 		check(ask(mara,id).is_empty() and mara.fight.motion.point==home,"no such place: “%s”" % id)
 	everywhere(mara)
+	crowd()
 	# A moment between two of them.
 	rested(mara)
 	check(ask(mara,FORT).get("went","")==w.landmark(FORT)[0],"to the fort")
@@ -120,6 +121,36 @@ func everywhere(g):
 			w.step()
 	check(went>=50,"there is plenty to choose from (%d)" % went)
 	print("%d places, the slowest took %d ms" % [went,worst])
+
+# A full server sent there at once by a game master (server/gm.gd send): nobody lands on
+# somebody else, in a wall or out of sight of the others.
+func crowd():
+	var all := []
+	for i in 24:
+		all.append(come("Pa"+char(97+i/26)+char(97+i%26)))
+	var groups: Array = Content.data("landmarks").groups
+	var worst := 0
+	for group in groups:
+		for stop in group.stops:
+			if stop[2]:
+				continue
+			var began := Time.get_ticks_msec()
+			for g in all:
+				w.put_at(g,stop[1])
+			worst = maxi(worst,Time.get_ticks_msec()-began)
+			var far := 0.0
+			var tight := 0
+			for a in all.size():
+				var m = all[a].fight.motion
+				far = maxf(far,m.point.distance_to(stop[1]))
+				tight += int(not m.clear_spot(m.point))
+				for b in a:
+					tight += int(m.point.distance_to(all[b].fight.motion.point)<Motion.BODY-.01)
+			check(tight==0 and far<9,"%s holds a whole server (%d too close, %.1f m)" % [stop[0],tight,far])
+	print("24 at each place, the slowest took %d ms" % worst)
+	for g in all:
+		w.leave(g.who)
+		w.people.erase(g.who)
 
 # server.cfg: off unless the host turns it on, and a file from before it still reads.
 func setting():

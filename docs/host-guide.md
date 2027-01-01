@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.110.0. The server uses protocol 101 and should report tile check `1272ce793f5a`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.111.0. The server uses protocol 102 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -233,14 +233,16 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `invites` / `revoke CODE` | List or cancel unused codes |
 | `accounts` | Accounts and their travelers |
 | `recover ACCOUNT` | One-time code your friend enters under Forgot password (24 hours) |
-| `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
-| `kick NAME` | Sign a traveler out. They can return. |
+| `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out. `enable` also lets somebody back in whom a game master has sent away. |
+| `kick NAME` | Sign a traveler out. They can return at once. |
 | `jail NAME [TIME] [reason]` | Shut a traveler in the gaol at Fort Rostock. [More below](#sending-somebody-to-the-gaol). |
 | `free NAME` / `jailed` | Let them out again, or see who is in, for how long and why |
 | `say MESSAGE` | A notice to everyone online |
 | `weather` | The month, the sky, how cold it is and how much snow lies. It only tells; nothing changes the weather of a real world. |
 | `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are, and to be born to those people (0.91). Signs them out first. They keep everything and are not paid twice. |
-| `cloak NAME` | Gives a game master the hooded figure, or takes it off again. Only a look: it gives no powers. |
+| `gm` | Who is a game master |
+| `gm ACCOUNT` / `gm ACCOUNT off` | Makes an account a game master, or ends it, at once ([below](#game-masters)) |
+| `cloak NAME` | Gives somebody the hooded figure, or takes it off again. Only a look: it gives no powers. A game master can do it themselves. |
 | `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
 | `legacy` / `import FILE ACCOUNT [Name]` | Bring an older traveler across (section 9) |
@@ -259,21 +261,51 @@ Stopping safely saves every traveler and writes a backup. If the server crashes 
 
 If the computer loses power, a Linux server loses about the last five seconds, and in our tests it never lost a traveler. It asks the disk every few seconds to finish writing. On a Mac it asks too, but a Mac may say yes too early. On Windows it can't ask, and the server says so when it starts: there a power cut can cost the last half minute, and in the worst case a traveler has to come from a backup.
 
+**Players come back by themselves.** When the server stops, their game waits for three minutes. If it is up again by then, they are back where they stood without a password. After a crash it takes about half a minute before the server can start again.
+
+### Game masters
+
+A game master can help from inside the game, without your server's window. Make one only of somebody you would trust with the whole evening. It can be you.
+
+**Give them a second account for it,** with an invitation of its own, and leave the one they play with as it is. Every traveler on a game master's account has the powers. An account can be signed in once at a time, so with two they can also have both open at once.
+
+1. Look up the account with `accounts`. It is the account, not the traveler.
+2. Type `gm ACCOUNT`. If they are in the game, they are told at once. Otherwise it is there when they sign in.
+3. In the game they press **Shift+F12** (on a Mac laptop perhaps fn+Shift+F12).
+4. `gm ACCOUNT off` ends it, at once as well. `gm` alone says who is one.
+
+**What they can do:** go anywhere, go to somebody or bring them, send somebody or everybody near to a place on the list, put somebody back on their feet, get somebody unstuck, send somebody away for ten minutes, [shut somebody in the gaol](#sending-somebody-to-the-gaol) for up to a day, say something to everybody, and change the hour and the sky for everybody. And nothing can hurt them, if they turn that on. [Every button](dev-panel.md#the-game-masters-list)
+
+**They can also go unseen,** and watch and listen without anybody knowing. The [player guide](player-guide.md#if-something-goes-wrong) tells players that this can happen. The log has when it begins and ends, and `who` in your window shows them as `unseen`.
+
+**What they can't do:** give anybody anything, or touch accounts, invitations, passwords or backups. They can't stop the server or make another game master. That is all still done here.
+
+**The server's log has everything they do,** on lines marked `GM`. To see only those on a Linux server:
+
+```bash
+journalctl -u clearing | grep "GM "
+```
+
+**Ask them for a password they use nowhere else.** Whoever has it has all of the above.
+
 ### Sending somebody to the gaol
 
-For a friend, or a friend of a friend, who spoils it for the others. Since 0.110 there are four cells at Fort Rostock that only you can put somebody in, and only you or the clock let them out of.
+For a friend, or a friend of a friend, who spoils it for the others. Since 0.111 there are four cells at Fort Rostock that nobody can walk into or out of.
+
+**A game master** has it on their panel, under the name they have chosen: 30 minutes, 2 hours or a day, and **Let them out**. Only for somebody who is in the game, and not for another game master.
+
+**You** can do it in the server's window or with the admin tool, for anybody and for longer:
 
 - `jail Mara` for half an hour. `jail Mara 45`, `jail Mara 2h` or `jail Mara 3d` for 45 minutes, two hours or three days. 30 days is the most.
 - **Whatever you write after that is shown to them,** so say what it is for: `jail Mara 2h shouting at people`.
-- `free Mara` lets them out at once. `jailed` lists who is in. `status` says it too.
+- `free Mara` lets them out at once, whoever put them there. `jailed` lists who is in, and which game master did it.
+
+**What it means for them**
+
 - **It holds for every traveler on the account,** and goes on while they are signed out or the server is stopped. If they aren't there, they go in when they next sign in.
 - **They can talk,** but only people in the gaol hear them. They lose nothing, and come out where they were before.
-- To send the same person down again for longer, just type `jail` again. The new time takes the place of the old.
+- To send the same person down again for longer, just do it again. The new time takes the place of the old.
 - **To keep somebody out altogether** there is `disable ACCOUNT`.
-
-Nobody can do this from inside the game, you included. It is typed in the server's window or its admin tool.
-
-**Players come back by themselves.** When the server stops, their game waits for three minutes. If it is up again by then, they are back where they stood without a password. After a crash it takes about half a minute before the server can start again.
 
 ## 7. Backups
 
@@ -345,9 +377,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.110.0 build uses protocol 101, so the server and every player must update together. The land has changed in one place, at Fort Rostock, and the tile check with it: it is `1272ce793f5a` now. Saves are as in 0.109. Who is in the gaol is kept in a new file, `gaol.json` in world-data. It appears the first time you send somebody there, and is in the backups. Nothing needs setting up.
+The 0.111.0 build uses protocol 102, so the server and every player must update together. The land has changed in one place, at Fort Rostock, and the tile check with it: it is `d86ef9b6f557` now. Saves are as in 0.110. Who is in the gaol is kept in a new file, `gaol.json` in world-data. It appears the first time you send somebody there, and is in the backups. Nothing needs setting up.
 
-The 0.109.0 build uses protocol 100, so the server and every player must update together. Saves and land are as in 0.107, and nothing needs setting up.
+The 0.110.0 build uses protocol 101, so the server and every player must update together. Saves and land are as in 0.109. Nobody is a game master until you make somebody one ([section 6](#game-masters)). Nothing needs setting up.
 
 The 0.107.0 build uses protocol 98, so the server and every player must update together. Saves and land are as in 0.106, and nothing needs setting up.
 

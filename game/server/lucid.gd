@@ -93,7 +93,7 @@ func witness(s):
 	for m in DATA.milestones:
 		if m.falls!=s.definition.id:
 			continue
-		var there: Array = world.draw.took_part(s).filter(func(who): return world.people.has(who) and world.people[who].peer)
+		var there: Array = world.draw.took_part(s).filter(func(who): return world.people.has(who) and world.people[who].peer and not world.people[who].book.spared)
 		if there.size()<m.people:
 			return
 		for who in there:
@@ -197,7 +197,7 @@ func call_for(g,who: String,owner:="") -> String:
 
 func awake(who: String,owner: String) -> bool:
 	for g in world.people.values():
-		if not g.dream and (g.who==who or owner and g.book.owner==owner):
+		if not g.dream and not g.unseen and (g.who==who or owner and g.book.owner==owner):
 			return true
 	return false
 

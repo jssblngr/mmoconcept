@@ -1057,10 +1057,12 @@ func make_way():
 		forecast.hide()
 	windows.close()
 
-# The list of places (landmarks.gd), from the development panel.
-func open_landmarks():
+# The list of places (landmarks.gd), from the development panel. whom: a game master
+# sends somebody there, or everybody near them, and stays where they are.
+func open_landmarks(whom:=""):
 	if not landmarks:
 		list_places()
+	landmarks.whom = whom
 	make_way()
 	stop()
 	landmarks.toggle()
@@ -1079,6 +1081,9 @@ func open_forecast():
 
 func go_see(title: String,at: Vector2,what:="",id:=""):
 	if fight.player.health<=0:
+		return
+	if net and landmarks and landmarks.whom:
+		net.master("send",id+" "+landmarks.whom)
 		return
 	if net:
 		# The server moves them, if it allows that at all (world.gd go_at_once).

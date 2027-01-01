@@ -44,6 +44,7 @@ flowchart LR
 | Server | [host.gd](../game/server/host.gd) authentication and the loop, [doors](../game/server/doors.gd) the network on threads of its own, [picture](../game/picture.gd) what each is told, [scribe](../game/server/scribe.gd) saving on a thread, [sharing](../game/server/sharing.gd) | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
+| Game masters | [gm.gd](../game/server/gm.gd): the short list that whoever the host has chosen has in the game ([0.110](#0110--the-game-masters-panel)) | Over the network, checked and logged each time |
 
 The server still builds the scene headlessly to reuse deterministic collision placement, then disables presentation. Extracting collision generation would cut server memory, about 200 MB now, but it is not needed for a small playtest.
 
@@ -1127,20 +1128,39 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 - **[dev_panel.gd](../game/dev_panel.gd) is the window** and knows nothing of what stands on it. **[dev_list.gd](../game/dev_list.gd) is the list:** `of(coast)` gives columns of groups of rows. Each item has its `id`, its words, what `run`s, whether it is `on`, why it can't be done now (`no`), whether the save keeps it (`kept`) and what it `asks` first. The list is made anew for every picture, so the panel is never out of step with the game.
 - **To add something,** add an item there and its id to `ALL` in `tests/dev_panel.gd`. No key, and nothing in coast.gd.
-- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
+- **Who gets which list** is decided in `of` alone: all of it without a server, `shared` where the server says it is a development one or allows teleporting ([0.106](#0106--anywhere-at-once)), `gm` where it has said that they are a game master ([0.110](#0110--the-game-masters-panel)), and otherwise nothing. With an empty list the panel doesn't open, and `use` does nothing. `use` looks the item up anew each time, so an old picture can't do what is no longer allowed.
 - **It gives no power over a server.** Of its requests `body` is as before, and the server refuses it unless it runs as a development server itself (world.gd). A development server listens on its own computer only.
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
-## 0.110 · The gaol
+## 0.111 · The gaol
 
 - **[pieces/gaol.gd](../game/world/pieces/gaol.gd) is the house,** a [walk-in building](workshop.md#walk-in-buildings) like the tavern. `CELLS` are the open ones and `SHUT` the others. In the walking map the walls of a shut cell have no gap, so its door is only a picture.
 - **[server/gaol.gd](../game/server/gaol.gd) is who sits in it.** `held` is by account, with the time it ends, and `back` by traveler, with where they came from. `watch` runs once a second for everybody signed in: in if they belong in, out if they don't. So signing in, falling, a restart or whatever moves a traveler in future needs no case of its own.
 - **Where the shut cells are stands in both files,** because the server loads no models. `tests/gaol.gd` compares them. Whoever moves the house moves `AT` too.
-- **`carry`** in [world.gd](../game/world.gd) is the part of `go_at_once` that puts somebody down elsewhere, with the land there awake first. Both use it.
+- **`carry`** in [world.gd](../game/world.gd) is the inner half of `put_at`: to that very spot, without making room and without lucids. The gaol chooses its own spots, because room made by `make_room` could be beyond the wall.
 - **`gaol.json` in world-data** is written at once after a command, and else with the sky and the lucids. It is in `KEPT_FILES`, so it is in backups too.
-- **`jail`, `free` and `jailed`** are in [admin.gd](../game/server/admin.gd) alone. With the server stopped they write to the same file. There is no message for any of it in the protocol, which went up only because both ends need the same land.
+- **From the console:** `jail`, `free` and `jailed` in [admin.gd](../game/server/admin.gd). With the server stopped they write to the same file.
+- **From a game master's panel:** `["gm","jail","120 Thorn"]` and `["gm","release","Thorn"]` ([gm.gd](../game/server/gm.gd)), checked and logged like the rest of their list. Only the lengths in `GAOL` ([protocol.gd](../game/protocol.gd)) are taken. `S_GM` has the names of who is in there, and is sent again when that changes. `watch` leaves a game master alone who stands in a cell without a sentence.
 - **What is said in a shut cell** is held back in `say` of [host.gd](../game/server/host.gd) from everybody who isn't in the house.
+
+## 0.110 · The game master's panel
+
+- **Who is one** is `"gm": true` in their account file ([vault.gd](../game/server/vault.gd)). Only `gm` in [admin.gd](../game/server/admin.gd) writes it. `may` in [server/gm.gd](../game/server/gm.gd) reads it from there for every request, never from what a session or a client was told.
+- **The request is `["gm", what, to whom or what]`,** nothing else, and at most a line of text. From anybody who isn't one it counts as a strike, like any message that makes no sense, and is logged once a session.
+- **`S_GM`** tells a game master's client, and nobody else's, that they are one and what is switched on. [dev_list.gd](../game/dev_list.gd) `gm` makes the list from it. So a button is lit when the server has done it, not when it was pressed. `{}` says that it is over.
+- **`spared`** on the book ([wardrobe.gd](../game/wardrobe.gd)) is what makes work no play: `absorb` is the one way in for experience of any kind. `award` in [world.gd](../game/world.gd) leaves them out before anything is shared, and ends there if they struck the last blow.
+- **`put_at`** in world.gd is what `go_at_once` was: what they were at ends, the land is made ready, room is found, whoever they dream of comes too. Three seconds between two for whoever is moved.
+- **Unstuck** looks for the font from above ground ([atlas.gd](../game/atlas.gd) `surface`), because what lies below is far off to the east on the map.
+- **The hour** is the development clock's `skip`, by whole hours, and gm.gd remembers how many, so it can be taken back. **The sky** is `weather.held`, as `weather=` on a development server.
+- **Sent away** is an account id and a time in memory. `accept` in [host.gd](../game/server/host.gd) asks for it after the password or the token, so nobody else learns of it. A restart or `enable ACCOUNT` lets them in.
+- **Unheeded.** `fight.unheeded` ([encounter.gd](../game/encounter.gd)) goes with `invincible` for a game master, not in solo play. `advance` and `taunting` in world.gd pass over them, and neither a blow nor an arrow of theirs turns a creature on them.
+- **Unseen.** `hide` in world.gd sets their `peer` to 0, which is what everything already takes for "nobody there", and keeps the real one in `unseen`. Whoever has to tell them something asks for `ear()`. `hidden` is the list of them. `board` in picture.gd leaves them out before anything is packed, so no other client is sent a byte about them. Their own row still goes to themselves (`freshen`). The server tells everybody `went` when it begins and `came` when it ends.
+- **What they may ask for meanwhile** is the four words in `UNSEEN_MAY`, and nothing else gets past the top of `action`. Both ends let them walk through people and creatures ([prediction.gd](../game/prediction.gd)), or they would be pulled back at every step.
+- **Coming back unseen** is an account id in memory (`lurking`), like being sent away. `join` takes it before anybody could hear of them.
+- **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
+- **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
+- **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
 ## 0.109 · Windows, key items and the log
 

@@ -107,6 +107,10 @@ until grep -q 'Kettlewick listening' "$visit/world.log"; do
     fi
     sleep 1
 done
+# As a host does it, in the server's own console (docs/host-guide.md, section 6).
+master() {
+    "$engine" --headless -- admin dev gm mara "$@" 2>/dev/null | grep -Ev "^Godot|^World data|^$" || true
+}
 traveler() {
     "$engine" --resolution 800x450 --position "$2" -- client "quick=$1" address=127.0.0.1 port=32732 >"$visit/$1-$$-$RANDOM.log" 2>&1 &
 }
@@ -114,6 +118,7 @@ traveler Mara 20,45
 traveler Thorn 585,340
 echo "Mara and Thorn sign in by themselves. Enter speaks. O lists who is online."
 echo "Type 3 here and press Return to set down a practice amber by Mara, and try the draw."
+echo "Type 4 here to make Mara a game master (then Shift+F12 in Mara's window), and again to end it."
 echo "After closing a window, type 1 or 2 here and press Return to reopen it."
 echo "To finish, close all windows, then type q and press Return here."
 while read -r choice; do
@@ -121,6 +126,7 @@ while read -r choice; do
         1) traveler Mara 20,45 ;;
         2) traveler Thorn 585,340 ;;
         3) "$engine" --headless -- admin dev practice 2>/dev/null | grep -Ev "^Godot|^World data|^$" || true ;;
+        4) said=$(master); case "$said" in *already*) said=$(master off) ;; esac; echo "$said" ;;
         q|Q) break ;;
     esac
 done

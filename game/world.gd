@@ -109,6 +109,7 @@ class Guest:
 	var book = preload("res://wardrobe.gd").new()
 	var who := ""
 	var peer := 0
+	var unseen := 0       # the peer of a game master of whom nobody is told (hide). Then peer is 0
 	var dream             # whose lucid this is (server/lucid.gd), and then nobody is at the other end. Or null
 	var expires := 0
 	var sequence := 0     # newest steering input received
@@ -150,7 +151,9 @@ class Guest:
 	var saved := []
 	var speaker := ""
 	var pulled := -120
-	var went := -1000     # when they last went somewhere at once (go_at_once)
+	var went := -1000     # when they last went somewhere at once (put_at)
+	var gm := false       # whether they are a game master (server/gm.gd), and when one who
+	var spared_until := 0 # can be hurt again learns again
 	var last_health := 1.0
 	var idle_tick := 0
 	var kindled := 0.0     # seconds a lit ember has been held to their dark one
@@ -230,7 +233,7 @@ class Guest:
 	# message, already looked at (protocol.gd read_steer). A server that has fallen
 	# behind gets several from everybody each tick, so they are taken together.
 	func told_to(world,steers: Array):
-		if not peer:
+		if not ear():
 			return
 		var tick: int = world.tick
 		for one: Array in steers:
@@ -278,6 +281,12 @@ class Guest:
 	# What they ask for on this tick. Whoever is aiming stands where they are.
 	# How far the bow is drawn by now is counted here, never taken from them.
 	func heed(world,input: Array):
+		if unseen:
+			# They only walk about: no bow, and nobody to lead.
+			leads = []
+			direction = input[0]
+			active = input[1]
+			return
 		if input[3]:
 			# Their eyes are closed, and somebody else goes there.
 			leads = [input[0],input[1]]
@@ -360,7 +369,7 @@ class Guest:
 					m.block(origin,world.bodies(self,true))
 					here = m.point
 			# It minds nobody who has not gone a stride since it last did.
-			if not world.weather.bare and not (here.distance_to(trod)<Trails.STRIDE):
+			if not world.weather.bare and not unseen and not (here.distance_to(trod)<Trails.STRIDE):
 				trod = here
 				world.weather.trails.walk(who,here,m)
 			if here!=origin:
@@ -372,12 +381,19 @@ class Guest:
 					dirty = true
 		fights = f.engaged!=null or p.exhausted or p.raised!=null or not bow.idle()
 		rests = tending or p.dressed
+		if unseen:
+			fights = false
+			rests = false
 		heals = (peer!=0 or dream!=null) and (book.has_ember() or f.care.practice_patient!=null)
 
 	# Whatever their hands are at ends, and their feet go on (coast.gd).
 	func free_hands():
 		fight.care.release()
 		fight.archery.lower()
+
+	# Who is at the other end, seen or unseen, to be told what is seen and heard there.
+	func ear() -> int:
+		return peer if peer else unseen
 
 	# Where they see and hear from.
 	func eye() -> Vector2:
@@ -497,11 +513,12 @@ func land(g: Guest,body: String,guise = null) -> bool:
 
 # Owner is empty only for trusted local fixtures. Online play always passes
 # the authenticated account so a name alone never opens a traveler.
-func join(who: String,peer: int,owner:="") -> String:
+# unseen: a game master who was so when they left (server/gm.gd). Nobody hears of them.
+func join(who: String,peer: int,owner:="",unseen:=false) -> String:
 	if not valid_name(who):
 		return "Choose a name of 2–16 letters (A–Z)."
 	var g: Guest = people.get(who)
-	if g and g.peer:
+	if g and g.ear():
 		return "Already traveling. Choose another name or retry shortly."
 	if g and owner and g.book.owner!=owner:
 		return "That traveler belongs to another account."
@@ -537,10 +554,70 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.last_health = g.fight.player.health
 	g.halt()
 	wake_around(g.fight.motion.point)
-	lucids.wake(g)
+	if unseen:
+		hide(g)
+	else:
+		lucids.wake(g)
 	lucids.remember(g)
 	fallow.wake(g)
 	return ""
+
+# A game master goes unseen (server/gm.gd). For everybody and everything else it is as if
+# they had signed out: whatever looks for somebody asks for a peer, and there is none. They
+# still walk, see and hear (ear), and nothing they do touches anything (action, heed).
+var hidden := {}             # who -> true
+func hide(g: Guest):
+	if g.unseen or not g.peer:
+		return
+	var who := g.who
+	give_back(who)
+	sharing.leave(who)
+	lucids.leave(who)
+	interrupt(g)
+	making.stop(who,"gone")
+	paid(g)
+	making.forget(who)
+	g.hand = null
+	g.tending = false
+	g.kindled = 0.0
+	g.speaker = ""
+	g.book.reviewing = ""
+	g.fight.engaged = null
+	g.fight.player.raised = null
+	Moonlight.put_out(g.book)
+	g.unseen = g.peer
+	g.peer = 0
+	hidden[who] = true
+	weather.trails.forget(who)
+	elbows.forget(g)
+	hands.forget(g)
+	vanished[g.number] = tick/Picture.ROUND
+	if lucids.out:
+		lucids.settle(g)
+	g.changed = true
+	g.dirty = true
+
+# And is there again, as if they had just signed in.
+func show(g: Guest):
+	if not g.unseen:
+		return
+	g.peer = g.unseen
+	g.unseen = 0
+	hidden.erase(g.who)
+	vanished.erase(g.number)
+	# Introduced to everybody anew, and looked for where they stand now.
+	g.look = PackedByteArray()
+	g.told = [null,0]
+	g.told_at = Vector2.INF
+	g.nook = Vector2i(-1000000,0)
+	g.stood = Vector2i(-1000000,0)
+	g.trod = Vector2.INF
+	make_room(g.fight.motion,g)
+	g.changed = true
+	lucids.wake(g)
+
+func all_seen(those: Array) -> Array:
+	return those if hidden.is_empty() else those.filter(func(g): return not g.unseen)
 
 var arrivals := 0
 func counted() -> int:
@@ -620,7 +697,10 @@ func leave(who: String):
 	making.stop(who,"gone")
 	paid(g)
 	making.forget(who)
+	var was_unseen := g.unseen>0
 	g.peer = 0
+	g.unseen = 0
+	hidden.erase(who)
 	g.kindled = 0.0
 	g.tending = false
 	Wisp.end(self,g)
@@ -636,7 +716,8 @@ func leave(who: String):
 		g.dirty = true
 	checkpoint(g)
 	fallow.leave(g)
-	if not g.threatened():
+	# Nobody saw them, so nobody sees them stand there for a while either.
+	if was_unseen or not g.threatened():
 		gone(g)
 
 # Out of the world, and out of everybody's sight at once (picture.gd).
@@ -652,11 +733,16 @@ func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[],leads:=fals
 	if direction.is_finite() and direction.length_squared()<=1.001:
 		g.told_to(self,[[seq,direction,active,aim,leads]])
 
+# What touches nobody and nothing but themselves.
+const UNSEEN_MAY := ["goto","wear","outfit","bye"]
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
-	if not g.peer or number<=g.request:
+	if not g.ear() or number<=g.request:
 		return {}
 	g.request = number
 	g.idle_tick = tick
+	if g.unseen and verb not in UNSEEN_MAY:
+		g.fight.log_event("You are unseen, and can only look.")
+		return {}
 	if lucids.out:
 		lucids.look_up(g)
 	var f = g.fight
@@ -780,7 +866,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.book.apply_training()
 	elif verb=="goto":
 		var stop := landmark(id)
-		if not teleports or stop.is_empty() or tick-g.went<GOES_EVERY:
+		if not (teleports or g.gm) or stop.is_empty() or tick-g.went<GOES_EVERY:
 			return {}
 		if gaol.holds(g):
 			f.log_event(Gaol.WORDS.goto)
@@ -1033,13 +1119,14 @@ func live():
 			g.nook = nook
 			if g.number==0:
 				g.number = counted()
-			elbows.follow(g,p)
+			if not g.unseen:
+				elbows.follow(g,p)
 		if g.peer:
 			if m.storey==0 and f.player.health>0:
 				near.append(p)
 			if g.speaker:
 				held[g.speaker] = p
-	elbows.keep(everybody)
+	elbows.keep(all_seen(everybody))
 	if strays.busy() or tick%30==0:
 		bring_home(everybody)
 	if not folk.active:
@@ -1132,7 +1219,7 @@ func advance(s,dt:=DT):
 	# Whoever it is after already comes first, and if it keeps after them nobody else
 	# is looked at. Struck from afar, it minds who did it, noticed or not (0.57).
 	var after: Guest = people.get(s.quarry) if s.fright>0 or s.alert else null
-	if after and after.fight.led and after.fight.spares(s):
+	if after and (after.fight.unheeded or after.fight.led and after.fight.spares(s)):
 		after = null
 	if after and after.up and after.at.distance_to(here)<=Encounter.SLEEP and (s.fright>0 or Encounter.keeps(s,after.at)):
 		choice = s.quarry
@@ -1146,7 +1233,7 @@ func advance(s,dt:=DT):
 			if d<closest:
 				closest = d
 			# Nothing notices or keeps after anyone this far.
-			if d>horizon or g.fight.led and g.fight.spares(s):
+			if d>horizon or g.fight.unheeded or g.fight.led and g.fight.spares(s):
 				continue
 			# Challenge (0.40): a challenger counts as nearer than they are.
 			var seems: float = d-g.challenge
@@ -1187,7 +1274,7 @@ func pass_on(owner):
 		for g in people.values():
 			if cry[2]==Dragged.DRAGGED and g.fight.player.health<=0:
 				continue         # whoever it is knows already, and a light hears nothing
-			if g.peer and g.fight.motion.storey==0 and Encounter.in_hearing(cry,g.fight.motion.point):
+			if g.ear() and g.fight.motion.storey==0 and Encounter.in_hearing(cry,g.fight.motion.point):
 				g.fight.log_event(cry[2])
 	owner.cries.clear()
 
@@ -1199,7 +1286,7 @@ func taunting(s,about: Array) -> String:
 	var best := INF
 	var found := ""
 	for g: Guest in about:
-		if not g.up or g.taunt<=0:
+		if not g.up or g.taunt<=0 or g.fight.unheeded:
 			continue
 		var d: float = g.at.distance_to(s.point)
 		if d<=g.taunt and d<best:
@@ -1239,7 +1326,9 @@ func award(s,finisher):
 		if people.has(who) and people[who].peer and people[who].fight.motion.storey==0 and people[who].fight.motion.point.distance_to(s.point)<=HELPING.near:
 			had[who] = maxf(had.get(who,0.0),s.raisers[who])
 	for who in had:
-		gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
+		# One whom nothing could hurt has done nothing that teaches (server/gm.gd).
+		if not people[who].book.spared:
+			gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
 	for who in s.felled:
 		var g = soul(who)
 		if g and g.fight.player.health<=0:
@@ -1270,6 +1359,9 @@ func award(s,finisher):
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
+	if finisher.book.spared:
+		s.forget_fight()
+		return
 	if s.definition.xp>=NOTABLE:
 		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
 	var items: Array = finisher.book.spoils(s.definition)
@@ -1332,7 +1424,7 @@ func lend_hand(s,gains: Dictionary) -> Dictionary:
 	var helpers := {}
 	for who in people:
 		var g: Guest = people[who]
-		if not g.peer or g.fight.player.health<=0 or g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>HELPING.near:
+		if not g.peer or g.book.spared or g.fight.player.health<=0 or g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>HELPING.near:
 			continue
 		var past: float = g.book.outgrown(s.definition)
 		if past<=0:
@@ -1431,7 +1523,7 @@ func step():
 		lucids.advance()
 	for who in people.keys():
 		var g: Guest = people[who]
-		if not g.peer and not g.dream and tick>=g.expires:
+		if not g.ear() and not g.dream and tick>=g.expires:
 			checkpoint(g)
 			gone(g)
 			weather.trails.forget(who)
@@ -1452,9 +1544,10 @@ func step():
 		if stood!=g.stood:
 			g.stood = stood
 			heeded.follow(g,p)
-			hands.follow(g,p)
+			if not g.unseen:
+				hands.follow(g,p)
 	heeded.keep(everybody)
-	hands.keep(everybody)
+	hands.keep(all_seen(everybody))
 	gathered = tick
 	tide()
 	shine()
@@ -1587,7 +1680,7 @@ func drag(everybody: Array):
 			if not habitat.roster.sight.night and g.fight.hold==null:
 				continue
 			if standing.is_empty():
-				standing = everybody.filter(func(o): return o.up).map(func(o): return o.fight.motion.point)
+				standing = all_seen(everybody).filter(func(o): return o.up).map(func(o): return o.fight.motion.point)
 			var m = g.fight.motion
 			var lies: Vector2 = Dragged.advance(g.fight,m.point,standing,DT)
 			if lies!=m.point:
@@ -1605,7 +1698,7 @@ func drag(everybody: Array):
 func look_about(everybody: Array):
 	var rows := []
 	for g: Guest in everybody:
-		if g.up and g.fight.motion.storey==0:
+		if g.up and not g.unseen and g.fight.motion.storey==0:
 			var f = g.fight
 			rows.append([g.at,f.player.facing,g.book.torch_gives(),f.care.equipped(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
 	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
@@ -1615,13 +1708,14 @@ func look_about(everybody: Array):
 func pair(everybody: Array,eyes: Array,awake: Array[Encounter.Creature]):
 	if melee:
 		var places := PackedInt32Array()
-		var hidden := PackedInt32Array()
+		var buried := PackedInt32Array()
 		for s in awake:
 			places.append(s.place)
 			if s.pose and Encounter.Wild.out_of_reach(s):
-				hidden.append(s.place)
-		for i in melee.pair(places,hidden,PackedVector2Array(eyes),TOUCH):
-			everybody[i].fights = true
+				buried.append(s.place)
+		for i in melee.pair(places,buried,PackedVector2Array(eyes),TOUCH):
+			if not everybody[i].unseen:
+				everybody[i].fights = true
 		return
 	for g: Guest in beset:
 		g.beset.clear()
@@ -2159,6 +2253,8 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 		if not viewer or people[who]==viewer:
 			players[who] = row_of(who)
 			continue
+		if hidden.has(who):
+			continue
 		var row = rows.get(who)
 		if row==null:
 			var there: Vector2 = people[who].fight.motion.point
@@ -2260,7 +2356,7 @@ static func near_any(p: Vector2,places: Array) -> bool:
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []
 	for g in people.values():
-		if g!=guest:
+		if g!=guest and not g.unseen:
 			if guest.fight.motion.shares_space(g.fight.motion):
 				points.append(g.fight.motion.point)
 			# A provisional step into a creature can still be pushed back
@@ -2273,6 +2369,8 @@ func neighbors(guest,reserve:=false) -> Array:
 # needs to know. Nobody gets further than ELBOW from their square in a tick.
 func bodies(guest: Guest,reserve:=false) -> Array:
 	var points := []
+	if guest.unseen:
+		return points            # and they walk through everybody (prediction.gd accept)
 	var m = guest.fight.motion
 	var here: Vector2 = m.point
 	for g: Guest in elbows.at(here):
@@ -2313,15 +2411,19 @@ static func landmark(id: String) -> Array:
 	return groups[group].stops[n]
 
 func go_at_once(g: Guest,stop: Array):
+	put_at(g,stop[1])
+	g.fight.log_event("Landmark · "+stop[0])
+
+# Somewhere else at once, standing still and at nothing, with whoever walks with them.
+func put_at(g: Guest,at: Vector2,storey:=0,iced:=false):
 	g.went = tick
-	carry(g,stop[1])
+	carry(g,at,storey,iced)
 	make_room(g.fight.motion,g)
 	for l in lucids.with(g.who):
 		lucids.appear(l,g)
-	g.fight.log_event("Landmark · "+stop[0])
 
-# Away from whatever they were at, and somewhere else.
-func carry(g: Guest,to: Vector2,level:=0,iced:=false):
+# The same without them, and to that very spot, whoever stands on it.
+func carry(g: Guest,at: Vector2,storey:=0,iced:=false):
 	var m = g.fight.motion
 	interrupt(g)
 	making.stop(g.who,"left")
@@ -2329,8 +2431,8 @@ func carry(g: Guest,to: Vector2,level:=0,iced:=false):
 	g.speaker = ""
 	g.book.reviewing = ""
 	g.fight.engaged = null
-	wake_around(to)
-	m.point = m.resume(to,level,iced)
+	wake_around(at)
+	m.point = m.resume(at,storey,iced)
 
 func pull(g: Guest):
 	var m = g.fight.motion
@@ -2338,7 +2440,7 @@ func pull(g: Guest):
 	var partner: Guest
 	for other in people.values():
 		var d: float = m.point.distance_to(other.fight.motion.point)
-		if other!=g and other.fight.motion.storey==m.storey and d<best:
+		if other!=g and not other.unseen and other.fight.motion.storey==m.storey and d<best:
 			partner = other
 			best = d
 	if not partner or tick-maxi(g.pulled,partner.pulled)<120:
@@ -2353,7 +2455,7 @@ func pull(g: Guest):
 		if not m.clear_spot(spot):
 			return
 		for other in people.values():
-			if other!=g and other!=partner and m.shares_space(other.fight.motion) and spot.distance_to(other.fight.motion.point)<m.BODY:
+			if other!=g and other!=partner and not other.unseen and m.shares_space(other.fight.motion) and spot.distance_to(other.fight.motion.point)<m.BODY:
 				return
 	var old: Vector2 = m.point
 	m.point = dest.point

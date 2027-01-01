@@ -102,7 +102,14 @@ func opened():
 	refresh()
 
 func closed():
+	net.picking = false
 	find.release_focus()
+
+# Ready for a name to be typed (shared.gd pick).
+func look():
+	find.clear()
+	find.grab_focus()
+	refresh()
 
 func typing() -> bool:
 	return is_visible_in_tree() and find.has_focus()
@@ -124,11 +131,13 @@ func matching(names: Array) -> Array:
 
 # Enter takes the first name shown, or offers to add one that is not.
 func pick_first():
-	var shown := matching(friends())+matching(net.shares.names.filter(func(who): return who!=net.who))
+	var shown := matching(net.shares.names.filter(func(who): return who!=net.who))
+	if not net.picking:
+		shown = matching(friends())+shown
 	if shown:
 		net.select(shown[0])
 		find.release_focus()
-	elif typed():
+	elif typed() and not net.picking:
 		net.befriend(typed(),true)
 
 func refresh():
@@ -140,7 +149,8 @@ func refresh():
 	tally.text = "%d in the world" % here.size()+("   ·   %d of %d friends here" % [about.size(),known.size()] if known else "")
 	for child in list.get_children():
 		child.queue_free()
-	var mine := matching(about)+matching(known.filter(func(who): return who not in here))
+	# A game master chooses among those who are here, themselves aside.
+	var mine := matching(about)+([] if net.picking else matching(known.filter(func(who): return who not in here)))
 	var others := matching(here.filter(func(who): return who not in known))
 	if mine:
 		heading("Friends")
@@ -152,10 +162,12 @@ func refresh():
 			entry(who,true)
 	if not mine and not others:
 		heading("Nobody by that name is here now.")
+	elif net.picking:
+		heading("Choose who it is for.")
 	elif not known and find.text=="":
 		heading("Select someone and choose Befriend to keep them here.")
 	var who := subject()
-	chosen.text = who if who else "Nobody selected"
+	chosen.text = who if who else "Choose somebody" if net.picking else "Nobody selected"
 	chosen.add_theme_color_override("font_color",BRIGHT if who else MUTED)
 	var present: bool = who in here
 	share_button.text = "Unshare" if who in net.shares.out else "Share"
@@ -175,6 +187,7 @@ func heading(text: String):
 	l.text = text
 	l.custom_minimum_size.y = 26
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART      # or a long one makes the page too wide
 	list.add_child(l)
 
 func entry(who: String,present: bool):
@@ -210,5 +223,5 @@ func entry(who: String,present: bool):
 	if who!=net.who:
 		b.pressed.connect(func():
 			find.release_focus()
-			net.select("" if net.selected==who else who))
+			net.select("" if net.selected==who and not net.picking else who))
 	list.add_child(b)
