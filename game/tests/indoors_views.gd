@@ -3,12 +3,12 @@
 #   -s tests/indoors_views.gd -- out=/tmp/indoors noon:0:12:14 door:-4.5:12:14:0:1
 # Each shot is name:metres:hour:moon[:zoom[:view[:aside[:floor]]]]. The metres are
 # north from the middle of the room, less than nothing toward the south door.
-# at=cedarhearth, at=rostock or at=mayor goes to another house; torch lights one.
+# at=cedarhearth, at=rostock, at=gaol or at=mayor goes to another house; torch lights one.
 # sky=winter,storm,30 is a month or season, a weather and centimetres of snow, and
 # flash is the height of a flash of lightning.
 extends SceneTree
 
-const HOUSES := {"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0]}
+const HOUSES := {"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0],"gaol":[Vector2(5489.8,4151.4),0.0]}
 
 func _initialize():
 	run.call_deferred()

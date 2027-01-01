@@ -5,6 +5,7 @@
 extends SceneTree
 
 const Gm = preload("res://server/gm.gd")
+const Gaol = preload("res://server/gaol.gd")
 const Protocol = preload("res://protocol.gd")
 var coast
 var net
@@ -172,7 +173,21 @@ func mara():
 	await until(func(): return not net.others.has("Thorn") and coast.fight.events.has(Gm.LINES.gone % [font[0],"Thorn"]),"Thorn is off, and she is told",600)
 	check(here().distance_to(stays)<.1,"she stays")
 	await until(func(): return seen("Thorn sent"),"Thorn is there",3600)
+	# Into the gaol, and out again.
 	key(KEY_F12,true)
+	check(coast.dev.use("jail") and coast.dev.asking=="jail" and coast.dev.sure(),"half an hour for Thorn, once she is sure")
+	await until(func(): return net.gm.gaol.has("Thorn") and coast.fight.events.has(Gm.LINES.jailed % ["Thorn",Gaol.WORDS.bars,"30 minutes"]),"and her list says so",600)
+	await until(func(): return seen("Thorn behind bars"),"Thorn is in there",3600)
+	if not coast.dev.visible:
+		key(KEY_F12,true)
+	check(coast.dev.use("solitary") and coast.dev.use("jail") and coast.dev.sure(),"and then alone")
+	await until(func(): return coast.fight.events.has(Gm.LINES.jailed % ["Thorn",Gaol.WORDS.alone,"30 minutes"]),"which she is told as well",600)
+	await until(func(): return seen("Thorn shut in"),"Thorn is in there too",3600)
+	if not coast.dev.visible:
+		key(KEY_F12,true)
+	check(coast.dev.use("release"),"and out")
+	await until(func(): return not net.gm.gaol.has("Thorn"),"which her list says too",600)
+	await until(func(): return seen("Thorn let out"),"Thorn is back",3600)
 	# Out with them.
 	check(coast.dev.use("away") and coast.dev.asking=="away","it asks first")
 	await still(30)
@@ -202,6 +217,8 @@ func thorn():
 	net.master("send","3:0 *")
 	net.master("send","3:0 Mara")
 	net.master("say","I am in charge now.")
+	net.master("jail","30 Mara")
+	net.master("solitary","30 Mara")
 	net.send("goto","0:3")
 	await still(180)
 	check(here().distance_to(at)<2 and not coast.fight.invincible and net.online,"and none of it does a thing")
@@ -231,6 +248,40 @@ func thorn():
 	await until(func(): return here().distance_to(font[1])<5 and said(Gm.LINES.sent % ["Mara",font[0]]),"sent to the font, and told by whom",3600)
 	await until(func(): return not net.others.has("Mara"),"without her",300)
 	mark("Thorn sent")
+	await until(func(): return here().distance_to(Gaol.place(0,0,true))<.5 and said("Mara, a game master, has put you behind bars in the gaol"),"behind the bars, and told by whom",3600)
+	# Out of the cell and through the gate on foot, which isn't shut, and back again.
+	coast.following = true
+	for spot in [Vector2(-7.5,.35),Vector2(1.8,.35)]:
+		var to := Vector2(Gaol.AT.x+spot.x,Gaol.AT.y-spot.y)
+		for i in 600:
+			if here().distance_to(to)<.3:
+				break
+			net.play(here().direction_to(to),1./60)
+			await physics_frame
+		await still(20)
+		check(here().distance_to(to)<.8,"out of the cell and along the passage: %s" % Gaol.inside(here()))
+	var far := -INF
+	for i in 600:
+		if said("Not past the bars"):
+			break
+		net.play(Vector2.RIGHT,1./60)
+		await physics_frame
+		far = maxf(far,Gaol.inside(here()).x)
+	await still(30)
+	check(said("Not past the bars") and Gaol.behind(coast.motion) and far>Gaol.BARS and far<Gaol.HALF.x,"and not past the gate for long: %.1f m, then %s" % [far,Gaol.inside(here())])
+	mark("Thorn behind bars")
+	await until(func(): return here().distance_to(Gaol.place(0))<.5 and said("Mara, a game master, has put you in solitary in the gaol"),"into a cell, and told by whom",3600)
+	for i in 90:
+		net.play(Vector2.RIGHT,1./60)
+		await physics_frame
+	check(here().distance_to(Gaol.place(0))>.3,"into its wall: %s" % Gaol.inside(here()))
+	coast.following = false
+	net.send("goto","0:3")
+	await still(90)
+	check(Gaol.cell_at(coast.motion)==0,"and no way out of it: %s" % Gaol.inside(here()))
+	mark("Thorn shut in")
+	await until(func(): return here().distance_to(font[1])<5 and said(Gaol.WORDS.out),"let out, back to the font",3600)
+	mark("Thorn let out")
 	await until(func(): return net.phase=="gate" and not net.online,"sent away",3600)
 	check("sent you away" in net.gate.status.text,"and told so: "+net.gate.status.text)
 	await still(60)

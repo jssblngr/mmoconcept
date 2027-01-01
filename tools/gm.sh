@@ -49,7 +49,7 @@ cat "$XDG_DATA_HOME"/*.log "$XDG_DATA_HOME/console.txt"
 if grep -E 'ERROR|FAIL' "$XDG_DATA_HOME"/*.log | grep -v 'TLS handshake error'; then exit 1; fi
 # What was done is written down, with who did it, and what was refused once.
 for line in "GM Mara (mara) · can’t be hurt" "GM Mara (mara) · goes to “Fort Rostock, inside”" "GM Mara (mara) · brings Thorn to them" "GM Mara (mara) · says to everybody: The gate opens at dusk." \
-    "GM Mara (mara) · goes unseen" "GM Mara (mara) · arrives unseen" "GM Mara (mara) · can be seen again" "GM Mara (mara) · sends Thorn to " "GM Mara (mara) · the sky is held at storm" "GM Mara (mara) · sends Thorn away for ten minutes" "Refused · Thorn (thorn) asked for what only a game master may do"; do
+    "GM Mara (mara) · goes unseen" "GM Mara (mara) · arrives unseen" "GM Mara (mara) · can be seen again" "GM Mara (mara) · sends Thorn to " "GM Mara (mara) · puts Thorn behind bars in the gaol for 30 minutes" "GM Mara (mara) · puts Thorn in solitary in the gaol for 30 minutes" "GM Mara (mara) · lets Thorn out of the gaol" "GM Mara (mara) · the sky is held at storm" "GM Mara (mara) · sends Thorn away for ten minutes" "Refused · Thorn (thorn) asked for what only a game master may do"; do
     if [ "$(grep -cF "$line" "$XDG_DATA_HOME/server.log")" != 1 ]; then echo "FAIL not in the log once: $line"; exit 1; fi
 done
 exit $status

@@ -3627,6 +3627,38 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.112 · The Long Think
+
+Version 0.112.0, protocol 103, archive 34, tile check `d86ef9b6f557`. [What was decided](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0112--the-gaol)
+
+**Mac route, three minutes, alone (F5).**
+1. **Shift+F12, Go to a place…, "Fort Rostock, the gaol".** You stand before the door. Does it look like a gaol from there?
+2. **Walk in, past the bars and into a cell.** Does the roof open in good time, and is it easy to find the way through the bars?
+3. **Talk to Gunda, Quill and Sorrel.**
+4. **Come back after dark.** Is there light enough inside?
+
+**With two, five minutes, `Kettlewick.command`.** In the Terminal window type 4, so that Mara is a game master.
+1. **In Mara's window press Shift+F12, choose Thorn,** and under **The gaol at Fort Rostock** press **30 minutes**, with **Behind bars** lit. Does the question before it say enough?
+2. **In Thorn's window:** do they know what happened, who did it and for how long? Walk about in there, then out at the gate. Is being put back clear, or does it look like a fault?
+3. **Mara: In solitary, 30 minutes.** Thorn tries to walk out, and says something.
+4. **Mara: Go to them.** She stands in the cell, hears Thorn, and can leave by **Go to a place…**
+5. **Let them out.** Thorn is back where they were.
+
+**On a real server** the same goes in its window: `jail NAME 2 testing`, or `solitary NAME 2 testing`. Mara's buttons for that one are grey then.
+- Stand outside the door: you shouldn't hear them. Stand in the passage: you should.
+- After two minutes they should be back where they were by themselves.
+- *To judge:* is it a place to cool down, or only annoying? Is half an hour right when no time is given? Should a friend be able to visit, as now?
+
+- **`tests/gaol.gd`:** every open cell can be walked into and out of, and no shut one. The shut cells are where the server thinks they are. What counts as a length of time. Somebody is put in from wherever they stood, with cause and time told, and comes back there. Running at the walls in sixteen directions doesn't get them out, nor a teleport, a fall, changing places with somebody at the door, signing out, another traveler on the same account or a restart. More people than cells. Somebody who has fallen is fetched when they are up again. Whoever walked with them in their sleep wakes up. What is said inside isn't heard outside. A spoilt file counts as none. Behind bars: free to go about in the cells and the passage, put back past the gate and told so once, never as far as the front door; fetched again after a fall; from one kind to the other and back; a visitor left alone; whoever sat there already is kept like the rest and told when they can go; nine at once without standing on each other. The four commands with the server running and stopped.
+- **`tests/gm.gd`:** a game master shuts somebody in and lets them out; who is told what, and what the log says; none of their other powers takes anybody out; a visit to a cell; not themselves, not another game master, not somebody who isn't there, and no other length of time; and one whom the host has shut in has no way out of their own, seen or unseen. Both kinds of cell, and a line of its own for somebody who is down. A game master can neither shorten, change nor end what the host decided.
+- **`tests/dev_panel.gd`** has the six new buttons, and **`tools/gm.sh`** presses them with a real server and two clients. Thorn walks out of the open cell and through the gate, gets three metres, and is put back; then into the wall of a shut one. Thorn's tampered client asks to jail Mara, and nothing happens.
+- **`tools/online.sh`** has the console's side over a real encrypted connection: a client that asks for `jail` and `free` gets nothing, and the host's command through the admin tool puts its traveler in and out while it stays connected.
+- **Looked at in renders on Linux:** the front by day and at dusk, the guard room, both kinds of cell.
+- **The [travel map](world-map.md) isn't drawn again.** A dot on it is 2.7 metres, the whole fort lies under its own marker, and the map leaves houses out of its outline. The ways and times are as they were.
+- **Found by GitHub and put right:** the gaol kept the world from ever being freed, which failed `hands`, the native part and a dozen scripts at their end, and two of the keepers stood where nobody could walk up to them (`settlement`).
+- **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), gaol, gm, dev_panel, teleport, roofs, landmarks, torches, signs, cast, content, tone, training, hands, chunking, accounts, sharing and select, with `tools/gm.sh`, `life.sh`, `shared.sh` and `online.sh`. GitHub runs the rest.
+- **Not tried on a Mac,** and nobody has played it.
+
 ## After 0.111 · Names that are spoken for
 
 Version, protocol, archive and tile check as in 0.111. [What was decided](decisions.md#1-january--names-that-are-spoken-for)
@@ -3733,7 +3765,7 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 
 ## 0.113 · Both hands
 
-Version 0.113.0, protocol 104, archive 35, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--both-hands) · [How it works](technical-architecture.md#0113--tools)
+Version 0.113.0, protocol 104, archive 35, tile check `d86ef9b6f557`. [What was decided](decisions.md#1-january--both-hands) · [How it works](technical-architecture.md#0113--tools)
 
 **Mac route, ten minutes, alone (F5).**
 1. **Press I.** If you had Tarn’s rod or Linnet’s bow, they are first in the satchel. Otherwise borrow them, on the West Pier and in the Fighters’ Yard.

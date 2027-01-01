@@ -88,6 +88,9 @@ const DATAGRAM := 1350
 # what they ask for, and how near, in metres.
 const NEAR_ME := "*"
 const NEAR := 15.0
+# How long a game master can have somebody shut in the gaol (server/gaol.gd), in minutes.
+# For longer there is the host's own console.
+const GAOL := [30,120,1440]
 
 # Client and server must hold the same workshop tiles (world/baked). The
 # hello carries this digest and the server refuses a different one.

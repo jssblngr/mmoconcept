@@ -43,6 +43,7 @@ const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const Lucid = preload("res://server/lucid.gd")
 const Fallows = preload("res://server/fallow.gd")
+const Gaol = preload("res://server/gaol.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Tools = preload("res://tools.gd")
@@ -65,6 +66,7 @@ var storage: String
 var sharing = Sharing.new(self)
 var lucids = Lucid.new(self)     # friends who walk along in their sleep
 var fallow = Fallows.new(self)   # and those nobody can dream of (fallow.gd)
+var gaol = Gaol.new(self)        # who is shut in at Fort Rostock (gaol.gd)
 var draw
 # [character name, line] for the host to deliver to that character only.
 var notices := []
@@ -879,6 +881,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		var stop := landmark(id)
 		if not (teleports or g.gm) or stop.is_empty() or tick-g.went<GOES_EVERY:
 			return {}
+		if gaol.holds(g):
+			f.log_event(Gaol.WORDS.goto)
+			return {}
 		go_at_once(g,stop)
 		result = {"went":stop[0]}
 	elif verb=="outfit" and key in ["gear","painted"] and g.book.geared!=(key=="gear"):
@@ -1115,6 +1120,7 @@ func live():
 			turned_over(g)
 			waned(g)
 			repaid(g)
+			gaol.watch(g)
 			if g.peer:
 				lucids.meet(g)
 				fallow.pass_by(g)
@@ -2425,8 +2431,15 @@ func go_at_once(g: Guest,stop: Array):
 
 # Somewhere else at once, standing still and at nothing, with whoever walks with them.
 func put_at(g: Guest,at: Vector2,storey:=0,iced:=false):
-	var m = g.fight.motion
 	g.went = tick
+	carry(g,at,storey,iced)
+	make_room(g.fight.motion,g)
+	for l in lucids.with(g.who):
+		lucids.appear(l,g)
+
+# The same without them, and to that very spot, whoever stands on it.
+func carry(g: Guest,at: Vector2,storey:=0,iced:=false):
+	var m = g.fight.motion
 	interrupt(g)
 	making.stop(g.who,"left")
 	g.tending = false
@@ -2435,9 +2448,6 @@ func put_at(g: Guest,at: Vector2,storey:=0,iced:=false):
 	g.fight.engaged = null
 	wake_around(at)
 	m.point = m.resume(at,storey,iced)
-	make_room(m,g)
-	for l in lucids.with(g.who):
-		lucids.appear(l,g)
 
 func pull(g: Guest):
 	var m = g.fight.motion

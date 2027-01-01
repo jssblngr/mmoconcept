@@ -29,6 +29,7 @@ class Net:
 	var asked := []
 	func master(verb: String,what:=""):
 		asked.append([verb,what])
+	var solitary := false
 	var near := []
 	func near_me() -> Array:
 		return near
@@ -342,15 +343,15 @@ func masters():
 	scene.net = net
 	key(KEY_F12,true)
 	check(not dev.visible and not List.master(scene),"nobody is one until the server says so")
-	net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0}
+	net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0,"gaol":[]}
 	key(KEY_F12,true)
 	check(dev.visible and List.heading(scene)=="Game master" and List.foot(scene)==List.MASTERS,"then it is their own list")
 	var all := items().map(func(i): return i.id)
-	check(all.size()==25 and "body" not in all and "erase" not in all and "lesson" not in all,"%d things, and nothing from development" % all.size())
+	check(all.size()==31 and "body" not in all and "erase" not in all and "lesson" not in all,"%d things, and nothing from development" % all.size())
 	check(items().all(func(i): return not i.kept),"nothing of it is kept in a save")
-	check(items().filter(func(i): return i.asks).map(func(i): return i.id)==["away"],"one of them asks first")
+	check(items().filter(func(i): return i.asks).map(func(i): return i.id)==["away","jail","jail_hours","jail_day"],"what is a punishment asks first")
 	# Nobody chosen, and then somebody.
-	for id in ["go","fetch","send","up","free","away"]:
+	for id in ["go","fetch","send","up","free","away","jail","jail_hours","jail_day","release"]:
 		check(dev.find(id).no==List.NOBODY and not dev.use(id),"%s needs somebody" % id)
 	net.selected = "Nell"
 	check(dev.find("go").no=="Nell is not in the world.","who is here")
@@ -389,6 +390,30 @@ func masters():
 	check(dev.asking=="" and net.asked.is_empty(),"no is no")
 	dev.use("away")
 	check(dev.sure() and net.asked==[["away","Thorn"]],"yes is yes")
+	# The gaol, for one of three lengths, and out again.
+	net.asked.clear()
+	check(not dev.use("release"),"nobody to let out")
+	for id in ["jail","jail_hours","jail_day"]:
+		dev.show()
+		check(dev.use(id) and dev.asking==id and dev.sure(),id+" asks, and then")
+	check(net.asked==[["jail","30 Thorn"],["jail","120 Thorn"],["jail","1440 Thorn"]],"so long: %s" % [net.asked])
+	# Of which kind is chosen first, and the question says it.
+	dev.show()
+	check(dev.find("bars").on and not dev.find("solitary").on and "behind bars for 2 hours" in dev.find("jail_hours").asks,"behind bars, unless she says otherwise: "+dev.find("jail_hours").asks)
+	net.asked.clear()
+	check(dev.use("solitary") and net.asked.is_empty() and dev.find("solitary").on and not dev.find("bars").on and "in solitary for 2 hours" in dev.find("jail_hours").asks,"or in solitary: "+dev.find("jail_hours").asks)
+	check(dev.use("jail_hours") and dev.sure() and net.asked==[["solitary","120 Thorn"]],"which is what is asked for: %s" % [net.asked])
+	check(dev.use("bars") and dev.find("bars").on,"and back")
+	net.gm.gaol = ["Thorn"]
+	dev.show()
+	check(["fetch","send","free"].all(func(id): return dev.find(id).no=="Thorn is in the gaol.") and not dev.find("go").no and not dev.find("jail_day").no,"whoever is in there stays there")
+	net.asked.clear()
+	check(dev.use("release") and net.asked==[["release","Thorn"]],"until they are let out")
+	# Whom the host put there, only the host lets out.
+	net.gm.hosts = ["Thorn"]
+	check(["jail","jail_hours","jail_day","release"].all(func(id): return dev.find(id).no=="Your host put Thorn in the gaol." and not dev.use(id)),"and not whom the host has put there")
+	net.gm.hosts = []
+	net.gm.gaol = []
 	net.online = false
 	dev.toggle() if not dev.visible else null
 	check(not List.master(scene) and not dev.use("unhurt"),"nor anything while the connection is lost")

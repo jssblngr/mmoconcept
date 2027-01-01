@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/gaol.gd" id="1_gaol"]
+[ext_resource type="Script" path="res://world/pieces/flame.gd" id="2_smoke"]
+
+[node name="Gaol" type="Node3D"]
+script = ExtResource("1_gaol")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+
+[node name="_Smoke" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 5.2, -4.15)
+script = ExtResource("2_smoke")
+bed = 0.42
+tongues = 0
+embers = 0
+smoke = 5

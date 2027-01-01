@@ -174,6 +174,7 @@ func start(args):
 	world.coach.short = World.Coach.Haul.read(vault.coach())
 	world.named.falls = World.Named.read(vault.named())
 	world.lucids.restore(vault.lucids())
+	world.gaol.restore(vault.gaol())
 	log_line("Weather · "+world.weather.describe())
 	if settings.values.teleport:
 		log_line("Everybody may go anywhere at once (teleport in server.cfg).")
@@ -765,6 +766,8 @@ func lucid(s: Session,g,who: String) -> String:
 	var Lucid := World.Lucid
 	if g.light or g.fight.player.health<=0:
 		return Lucid.line("down",who)
+	if world.gaol.holds(g):
+		return World.Gaol.WORDS.lucid
 	var owner: String = vault.owners.get(who,"")
 	if owner==s.account.id:
 		return Lucid.line("own",who)
@@ -890,6 +893,8 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		for listener in world.people.values():
 			if not listener.ear():
 				continue
+			if world.gaol.muffled(g,listener):
+				continue
 			if hears(listener,g.fight.motion):
 				send(listener.ear(),Protocol.S_HEAR,[s.who,line])
 			elif stone.is_finite() and listener.fight.motion.storey==0 and World.Upper.hears(listener.eye(),stone):
@@ -998,6 +1003,8 @@ func keep_sky(whatever:=false):
 		world.coach.changed = not vault.keep_coach(world.coach.short)
 	if world.named.changed:
 		world.named.changed = not vault.keep_named(world.named.falls)
+	if world.gaol.changed:
+		world.gaol.changed = not vault.keep_gaol(world.gaol.record())
 	if world.lucids.changed and (whatever or world.tick-lucids_kept>=LUCIDS_EVERY):
 		lucids_kept = world.tick
 		world.lucids.changed = not vault.keep_lucids(world.lucids.record())

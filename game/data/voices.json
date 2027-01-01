@@ -1105,6 +1105,46 @@
 				"Inside, inside. Font first. Tell me what it was, and I’ll tell you if it’s still out there."
 			]
 		},
+		"gaoler": {
+			"any": [
+				"Visiting’s till the candle’s down. Mind the step, and don’t pass them anything.",
+				"Name? No, don’t tell me. I’d only have to write it down.",
+				"Twelve pegs. I count them when it’s quiet."
+			],
+			"night": [
+				"They snore in here. All of them. It’s the one thing I can’t charge them with."
+			],
+			"dawn": [
+				"Porridge. Theirs first, then mine. It’s only manners."
+			],
+			"hurt": [
+				"If you did that fighting in the yard, there’s a bed in there with your name on. If you didn’t, the font’s outside."
+			]
+		},
+		"gaolbars": {
+			"any": [
+				"Hands off the bars, please. I’ve just done them.",
+				"I hold the gate open. People find it harder to walk through than a shut one."
+			],
+			"night": [
+				"I don’t blink much. They say it puts them off."
+			],
+			"hurt": [
+				"You’re dripping on my flags. The font’s in the yard."
+			]
+		},
+		"gaolward": {
+			"any": [
+				"Mind your voice. It carries in here. It doesn’t carry out.",
+				"Bread at noon, water when they ask nicely. You’d be surprised who learns to."
+			],
+			"night": [
+				"This is when they start saying sorry. I’m the wrong person, but I don’t like to interrupt."
+			],
+			"hurt": [
+				"You can’t come in here for a lie-down. You’ve to do something first."
+			]
+		},
 		"fortbow": {
 			"any": [
 				"Feet. It’s always feet. Nobody ever looks at their own.",
@@ -1410,6 +1450,24 @@
 				"Same lot. Last night it leaned twice."
 			]
 		},
+		"gaoler": {
+			"Who ends up in here?": [
+				"Two for singing, one for the song. And there’s a goose we’re calling a witness."
+			],
+			"And the shut cells?": [
+				"Another slip this morning. Same hand, no name. They’ve lovely writing."
+			]
+		},
+		"gaolbars": {
+			"Has anyone ever escaped?": [
+				"Somebody tries the spoon every winter. On stone. I let them. It passes the time."
+			]
+		},
+		"gaolward": {
+			"When do they come out?": [
+				"When the paper says. I did ask if I could write on it. I can’t."
+			]
+		},
 		"drury": {
 			"What are you looking for?": ["Same as yesterday. It’d be a poor sort of key log that came when you called."],
 			"What if you find it?": ["I’d put it back. Don’t tell the crew.", "I did find one, once. I was up all night. It was only a log."],
@@ -1645,6 +1703,9 @@
 		"tollshield": ["Left foot’s gone to sleep.", "Hup."],
 		"tollbow": ["Otter.", "Two carts. One’s ours."],
 		"fortshield": ["Go on, then. Lean.", "Hup. Hup. Good."],
+		"gaoler": ["Eleven. Twelve. No. Eleven.", "Who’s had my pie?"],
+		"gaolbars": ["In. Out. In.", "You missed a bit, Quill."],
+		"gaolward": ["Hm? No. Nobody spoke.", "Shh."],
 		"fortbow": ["Feet.", "Better. Awful, but better."],
 		"drury": ["No.", "Could be. … No.", "You’d like me to think so, wouldn’t you?", "Nearly had me there."],
 		"nance": ["That’s three. That’s … that’s everybody. Who’s that?", "There’s more. There’s always more.", {"say": "The Bailiff’s been. I had that shirt drying.", "when": {"bailiff": true}}],

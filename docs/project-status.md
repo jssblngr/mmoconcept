@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I think tools should just take up a regular inventory space and need to be equipped in your weapon slot. Fishing lures and bait can either be used directly from the inventory, or equipped as ranged ammo. Should have a ranged ammo spot. A fishing pole takes two hands to wield." Shown the plan below and its risk: "Map and tools".
 
-**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.113.0`, protocol 104, archive 35, tile check still `e8e5334dd43e`, on top of 0.111. (0.112 is the gaol's, on a branch of its own.)
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.113.0`, protocol 104, archive 35, tile check `d86ef9b6f557`, on top of 0.112.
 
 ![The rod in the satchel, in both hands, and what is on its hook](art/interface/tools.jpg)
 
@@ -19,6 +19,24 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - [Choices, and what is still open](decisions.md#1-january--both-hands) · [How it works](technical-architecture.md#0113--tools) · [Tests and a Mac route](playtesting.md#0113--both-hands)
 
 **The risk is space.** A rod, a bow, bait and a lure fill four of a newcomer’s eight spaces.
+
+## 0.112 · The Long Think · 1 January
+
+**Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players." Then, to the session that built the game master's panel, of "sending naughty players to solitary confinement or to a regular prison cell": "A regular prison cell might be set with a timer or something." A game master may do it for "up to 1 day".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.112.0`, protocol 103, archive 34, tile check `d86ef9b6f557`, on top of 0.111. No traveler's save changes.
+
+![The guard room, the bars and both kinds of cell](art/frontier/gaol.jpg)
+
+- **A house to walk into,** 20 by 10 metres, in the corner of the fort by the south gate. The people there call it the Long Think. A guard room with a fire, then bars right across with a gate in them, and the cells behind.
+- **Four cells with bars,** two bunks each. They never lock, so nobody can shut anybody in.
+- **Four cells with doors,** for one each. They have no way in or out on foot.
+- **Three keepers:** Gunda by the fire, Quill at the bars, Sorrel by the doors.
+- **Two ways to be kept.** Behind bars one has the run of the four open cells and the passage, with whoever else is there, and is put back on going past the gate. In solitary one is alone behind a door.
+- **[A game master](art/interface/gamemaster.jpg) sends somebody to either from their panel,** for 30 minutes, 2 hours or a day, and can let them out again. It asks first.
+- **The host can do it in the server's window,** up to 30 days and with a reason: `jail NAME [TIME] [reason]` for behind bars, `solitary NAME [TIME] [reason]`, `free NAME` and `jailed`. What the host decided no game master can change ([host guide](host-guide.md#sending-somebody-to-the-gaol)).
+- One cabin of the fort stands in the south-east corner now, and a cart has moved.
+- [Choices, and what is still open](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0112--the-gaol) · [Tests](playtesting.md#0112--the-long-think)
 
 ## After 0.111 · Names that are spoken for · 1 January
 
@@ -2246,7 +2264,6 @@ Built and tested on Linux; not yet on `main`. Version 0.39.0, protocol 8, travel
 **Tested here.** All 26 headless suites (the 22 from 0.38c plus walls, creatures and pace, and the replay with new digests), `tools/life.sh`, `tools/online.sh` twice and `tools/shared.sh` passed on Linux, plus an exported Linux server pack driven by `tools/online.sh`, the headless editor opening without errors, and software renders of every creature at zoom 18 and 22 and three places in the world. Measurements: a solo step is cheaper than in 0.38c everywhere measured; an idle server tick fell from about 200 to 61 µs; a scripted fresh traveller earned three ranks in about 17 minutes (0.38c's bot needed 46, mostly walking). Details and every changed test expectation: [playtesting](playtesting.md#039--things-that-live-there).
 
 **Not verified here.** No Mac, Apple GPU or Windows run, so frame rate on the M1 Air with creatures on screen is untested (the busiest creature view drew 116 draw calls, the busiest place 69). No hands-on editor session (the new Variant field on den markers was only exercised through files). No packaged downloads built with export templates and no internet play. Habits, chases and fights were checked by scripted tests and renders, not played with a mouse: whether each habit is recognisable, whether variants read at play zoom and how sharp the forest feels need your eyes. Whether a small group with a Healer can manage the forest has not been played or simulated. Creatures don't follow the time of day yet, and there is no swarm.
-
 
 ## 0.38c · The west in grey · on the same branch, superseded by 0.39
 

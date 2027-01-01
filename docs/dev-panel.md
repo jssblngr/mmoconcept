@@ -64,12 +64,15 @@ The creator decided on 1 January 2027 that some of this may go over the network.
 | The cloak | The figure of a game master, one of [the Evenfolk](lore.md#the-evenfolk), so that everybody sees who is at work. Those near see them come and go. |
 | An hour on / The right time | For the whole world. Less than a day, and back. |
 | Clear, Fair, Cloudy, Drizzle, Storm, Thunder / As it comes | Holds the sky for the whole world, or lets it go |
-| Choose somebody… | Opens the Travelers page. Whoever is picked there is who the next six are for. |
+| Choose somebody… | Opens the Travelers page. Whoever is picked there is who the buttons down to **Let them out** are for. |
 | Go to them / Bring them here | To where they are, or to where the game master is |
 | Send them to a place… | Opens the list of places for them. The game master stays. |
 | Back on their feet | With all their health, where they lie |
 | Get them unstuck | To the nearest font, from below ground too |
 | Send them away… | Asks first. Signs them out, for ten minutes. |
+| The gaol: Behind bars / In solitary | Which kind of cell the next three are for, since 0.112. Nothing happens yet. |
+| 30 minutes / 2 hours / A day | Asks first. Puts them in the gaol at Fort Rostock for so long. Greyed for whoever the host has put there. [What it means for them](host-guide.md#sending-somebody-to-the-gaol) |
+| Let them out | Out of the gaol, back to where they were. Not whom the host has put there. |
 | Everybody near you: Send them all to a place… | The same for everybody within 15 metres, whose names it says |
 | Say something to all… | One line that everybody who is signed in reads |
 

@@ -85,6 +85,14 @@ const KINDS := {
 		"lights":[[Vector3(-4.6,1.0,-.35),EMBER,4.4,12.0,.12,.55],[Vector3(-.8,1.15,1.2),LAMP,4.6,12.0,.03,.12]],
 		"within":[[Vector3(2.6,1.5,-.4),LAMP,2.6,9.0,.03,.25]],
 		"panes":[["+z",-4.85,.98,2.638,"small"],["+z",2.75,.98,2.638,"small"],["+z",5.35,.98,2.638,"small"],["+x",0.0,1.02,6.338,"small"],["-x",0.0,1.02,6.338,"small"]]},
+	# The gaol (world/pieces/gaol.gd): its lantern and its hearth; then, for whoever is in
+	# it, the two lanterns in the passage and the gaoler's candle.
+	"res://props/buildings/gaol.tscn":{
+		"lights":[[Vector3(10.7,1.6,-.8),LAMP,3.4,10.0,.03,0.0],[Vector3(7.9,.9,-3.7),EMBER,4.6,11.0,.12,.60]],
+		"within":[[Vector3(-6.4,2.2,.3),LAMP,5.2,11.0,.03,.75],[Vector3(-.1,2.2,.3),LAMP,5.2,11.0,.03,.75],[Vector3(6.0,1.9,-1.2),LAMP,3.2,9.0,.03,.60]],
+		"panes":[["+x",-2.9,1.45,10.01,"small"],["+x",3.2,1.45,10.01,"small"],["+z",5.2,1.45,5.21,"small"],["+z",7.8,1.45,5.21,"small"],["-x",0.35,1.55,10.01,"small"],
+			["-z",-7.89,1.55,5.21,"small"],["-z",-4.66,1.55,5.21,"small"],["-z",-1.44,1.55,5.21,"small"],["-z",1.79,1.55,5.21,"small"],
+			["+z",-8.43,1.55,5.21,"small"],["+z",-5.88,1.55,5.21,"small"],["+z",-3.32,1.55,5.21,"small"],["+z",-0.78,1.55,5.21,"small"]]},
 	# Never lit, and smoke from its pipe round noon only.
 	"res://props/buildings/turf_house.tscn":{"noon":true},
 	"res://props/buildings/mayors_house.tscn":{

@@ -346,6 +346,8 @@ Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the c
 
 What the fort needs comes over the East Road with Barrow, who leaves the pier early in the morning and is there by night. The next day he goes back. If you find him lying in the road, he will stay there until a Healer presses into him, who learns a little by it, and things at the fort get a little dearer every day until he has been through again. People along the road can tell you whether he has been by.
 
+In the corner of the fort by the south gate is the gaol. You may walk in and sit in any cell with bars, because those never lock. Your host or a [game master](#if-something-goes-wrong) can keep somebody there for a while: behind the bars, where you can go about and talk with whoever else is there but not leave by the gate, or alone in one of the cells with doors. If that is you, you are told who did it and for how long. Only people in the gaol hear you. The time goes on while you are signed out, and when it is over you are back where you were.
+
 Oswin at the fort sells bandages. Pick one in your satchel and choose **Put one on**. It mends you slowly, up to half your Health, while you stand still with nothing after you. A bite tears it off.
 
 Creatures
@@ -422,4 +424,4 @@ If your connection drops, or your host restarts the server, the game goes on try
 
 Your host can see your account name, your traveler and the internet address you connect from. Your host cannot see your password.
 
-**A game master** is somebody your host trusts to help from inside the game. They can get you unstuck, put you back on your feet, bring you to them, send you to another place or away for ten minutes, and change the sky. You are always told who did it, and your host’s log has all of it. They can’t give or take anything. **They can be near without your seeing them,** and then they see and hear what anybody standing there would. Your host’s log says when.
+**A game master** is somebody your host trusts to help from inside the game. They can get you unstuck, put you back on your feet, bring you to them, send you to another place or away for ten minutes, keep you in the gaol at Fort Rostock for up to a day, and change the sky. You are always told who did it, and your host’s log has all of it. They can’t give or take anything. **They can be near without your seeing them,** and then they see and hear what anybody standing there would. Your host’s log says when.

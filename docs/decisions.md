@@ -2104,7 +2104,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - Whether players should be able to call for one.
 - Whether the cloak should go on by itself while somebody works.
 - Whether they should be able to set down creatures for an evening's event, or give things.
-- How a game master sends somebody to a cell. The creator wants a prison with ordinary cells, perhaps for a set time, and one for solitary. It is being built separately. Until then there is **Send them away…**
+- ~~How a game master sends somebody to a cell.~~ Built in 0.112: [The Long Think](#1-january--the-long-think).
 
 ## 1 January · A server that stays up
 
@@ -2122,7 +2122,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Left for later:** small patches for players in place of 800 MB each time. Godot 4.7 can make them, and nobody has tried it with this game.
 
-**Before strangers are invited:** nobody can be silenced or reported, though a [game master](#1-january--the-game-masters-panel) can send somebody away for ten minutes. A lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.
+**Before strangers are invited:** nobody can be silenced or reported, though a [game master](#1-january--the-game-masters-panel) can send somebody away for ten minutes or [into the gaol](#1-january--the-long-think). A lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.
 
 ## 1 January · A map to keep in sight
 
@@ -2154,6 +2154,37 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Nobody loses a name.** It is asked when a traveler is made, and at no other time. So somebody new in the game can turn out to share a name with a traveler who is there already: look before naming them.
 - **The host may still do as they please.** `import` doesn't ask.
 - **It no longer says "someone in town".** Some of them aren't, and it told a little too much.
+
+## 1 January · The Long Think
+
+*Version 0.112.0.*
+
+**Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players." Then, to the session that built the game master's panel, which was to agree with this one on "sending naughty players to solitary confinement or to a regular prison cell, and what that looks like": "A regular prison cell might be set with a timer or something." Asked how long a game master may keep somebody without the host: "Up to 1 day".
+
+**Chosen for the prototype, not yet by the creator.**
+- **Behind bars is the milder turn, and comes first on the list.** They have the run of the four open cells and the passage, and can talk with whoever is there. Nothing holds them but the server: on going past the gate they are put back, within a second, and told how long it still is. So the cells need no lock that one player could turn on another.
+- **Both kinds have the same three lengths,** and a game master can move somebody from one to the other.
+- **What the host decided is the host's.** No game master can shorten it, change the kind or let them out. Else half an hour from the panel would make an end of the host's thirty days, and a game master may have a second account that the host has shut in.
+- **A game master does it from [their panel](dev-panel.md#the-game-masters-list),** for 30 minutes, 2 hours or a day. It asks first, as sending somebody away does. The host can do it in the server's window too, for up to 30 days and with a reason.
+- **A game master can't shut in another one.** The host can, and then none of their own powers gets them out.
+- **Nor does any other button take somebody out by mistake.** Bringing them, sending them to a place and getting them unstuck all say that they are in the gaol. Going to them works, so that one can talk.
+- **Any game master can let out whoever another one put there.** The log says who did.
+- **The cells with bars never lock.** They are there to sit in, to wait for a friend or to play at prisoners. A door that one player can shut on another is a way to be nasty.
+- **The cells with doors have no way through at all.** Nobody can be let in or out by a trick, and nobody wanders in by mistake.
+- **A sentence is for the account,** not only for the traveler named. Otherwise the next traveler on it would carry on.
+- **It runs by the real clock,** also while they are signed out. Nobody has to sit at the screen for it.
+- **In the window, half an hour when no time is given, and 30 days at most.** Whoever should stay out for good is better served with `disable`.
+- **They are told who did it and for how long,** with the host's reason if there is one. Every five minutes they hear how long it still is.
+- **They come back to where they were.** So it is no free ride to the frontier, and nobody from Pebblewick is left alone among wolves.
+- **What they say is heard in the house only.** Friends can come and talk to them through the door. Nobody in the yard has to listen.
+- **Nothing is taken from them:** no glints, no experience, no mark that others see.
+- **The gaol has its own small joke,** a dozen keys of which one is always missing. Nobody can be sent there by a resident or for anything done in the game.
+
+**Not decided.**
+- **Whether crime in the game should ever lead here.** A cell for a night, for stealing or for a brawl in the tavern, would be a different thing from a host's punishment, and the two shouldn't look the same.
+- **Whether visitors should be allowed.** They are now.
+- **Whether whoever is behind the bars should see the gate shut.** It stands open, as for everybody, and they only notice on going through.
+- **More than four in solitary** share, up to five in a cell. Then it isn't solitary.
 
 ## 1 January · Both hands
 

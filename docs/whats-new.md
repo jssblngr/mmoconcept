@@ -16,6 +16,14 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Yours is waiting for you.** A rod or a bow you already had is in your satchel, or in your sea chest in the Copper Kettle if the satchel was full.
 - **Host and players update together.** Travelers keep everything.
 
+## 0.112 · The Long Think · 1 January 2027
+
+![The gaol at Fort Rostock: four cells behind bars, four behind doors, and the guard room](art/frontier/gaol.jpg)
+
+- **Fort Rostock has a gaol,** in the corner by the south gate. Look for the key over the door. Gunda, Quill and Sorrel keep it, and they have things to say.
+- **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
+- **Whoever spoils it for the others can be sent there.** A game master or your host can keep them behind the bars, where they can go about and have company, or in solitary, alone behind a door. It is for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
+
 ## After 0.111 · Names that are spoken for · 1 January 2027
 
 - **Nobody new can go by the name of somebody in the game.** That was so for most of the villagers. Now it is so for everybody, those aboard the Marigold as well, for the town, and for what a game master might be called.

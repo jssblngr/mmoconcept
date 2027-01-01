@@ -18,6 +18,7 @@ class Net:
 	var who := "Mara"
 	var selected := ""
 	var shares := {"names":["Mara","Thorn"]}
+	var solitary := false
 	var near := []
 	func near_me() -> Array: return near
 	func master(_verb: String,_what:=""): pass
@@ -49,11 +50,11 @@ func point(id: String):
 func master():
 	scene.net = Net.new()
 	scene.net.dev = false
-	scene.net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0}
+	scene.net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0,"gaol":[]}
 	scene.dev.toggle()
 	await shot("master")
 	scene.net.selected = "Thorn"
-	scene.net.gm = {"unhurt":true,"unseen":false,"cloak":false,"sky":"storm","hours":2}
+	scene.net.gm = {"unhurt":true,"unseen":false,"cloak":false,"sky":"storm","hours":2,"gaol":[]}
 	scene.net.near = ["Ash","Thorn","Wren"]
 	scene.fight.invincible = true
 	scene.hud.queue_redraw()
@@ -62,7 +63,14 @@ func master():
 	await shot("master_pointed")
 	scene.dev.use("away")
 	await shot("master_asking")
+	scene.dev.use("solitary")
+	scene.dev.use("jail_hours")
+	await shot("master_gaol")
+	scene.net.gm.gaol = ["Thorn"]
 	scene.dev.asking = ""
+	point("release")
+	await shot("master_release")
+	scene.net.gm.gaol = []
 	point("send_near")
 	await shot("master_group")
 	scene.dev.use("send_near")

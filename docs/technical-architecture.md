@@ -1135,6 +1135,19 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## 0.112 · The gaol
+
+- **[pieces/gaol.gd](../game/world/pieces/gaol.gd) is the house,** a [walk-in building](workshop.md#walk-in-buildings) like the tavern. `CELLS` are the open ones and `SHUT` the others. In the walking map the walls of a shut cell have no gap, so its door is only a picture.
+- **[server/gaol.gd](../game/server/gaol.gd) is who sits in it.** `held` is by account, with the time it ends, and `back` by traveler, with where they came from. `watch` runs once a second for everybody signed in: in if they belong in, out if they don't. So signing in, falling, a restart or whatever moves a traveler in future needs no case of its own.
+- **`barred` says which of the two kinds it is.** For solitary the walls do the work. Behind bars nothing does but `watch`, which puts back whoever isn't `behind` the bars any more. That is a second late at most, which is three metres into the guard room on foot. Whoever already sits there when it begins has that seat as the place they go back to. A gate that stops one traveler and not the next would have to be known to their own client too, as at [Chum's Toll](../game/toll.gd).
+- **`by_host`** is asked by gm.gd before a game master changes or ends anything.
+- **Where the cells are stands in both files,** because the server loads no models. `tests/gaol.gd` compares them. Whoever moves the house moves `AT` too.
+- **`carry`** in [world.gd](../game/world.gd) is the inner half of `put_at`: to that very spot, without making room and without lucids. The gaol chooses its own spots, because room made by `make_room` could be beyond the wall.
+- **`gaol.json` in world-data** is written at once after a command, and else with the sky and the lucids. It is in `KEPT_FILES`, so it is in backups too.
+- **From the console:** `jail`, `solitary`, `free` and `jailed` in [admin.gd](../game/server/admin.gd). With the server stopped they write to the same file.
+- **From a game master's panel:** `["gm","jail","120 Thorn"]`, `["gm","solitary","120 Thorn"]` and `["gm","release","Thorn"]` ([gm.gd](../game/server/gm.gd)), checked and logged like the rest of their list. Only the lengths in `GAOL` ([protocol.gd](../game/protocol.gd)) are taken. `S_GM` has the names of who is in there (`gaol`) and of those the host put there (`hosts`), and is sent again when that changes. `watch` leaves a game master alone who stands in a cell without a sentence.
+- **What is said in a shut cell, or by whoever is kept behind the bars,** is held back in `say` of [host.gd](../game/server/host.gd) from everybody who isn't in the house.
+
 ## After 0.111 · The loose map
 
 - **[map_window.gd](../game/map_window.gd) is a satchel.gd with a place, a size and a strength of its own.** As long as `loose` is false, [windows.gd](../game/windows.gd) stands it in the row. `settle_at` makes it loose, and it is then no longer one of `opened`. So `any`, `edge` and `close` don’t know of it, and `showing` does.
