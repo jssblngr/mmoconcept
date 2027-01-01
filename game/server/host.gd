@@ -23,6 +23,7 @@ const Doors = preload("res://server/doors.gd")
 const Disk = preload("res://server/disk.gd")
 const Melee = preload("res://server/melee.gd")
 const Bundle = preload("res://server/bundle.gd")
+const Gm = preload("res://server/gm.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const GATE_MINUTES := 15
 const MOST_JOBS := 6            # passwords being checked at once, on a computer with cores to spare
@@ -47,6 +48,8 @@ class Session:
 	var sky := PackedByteArray()     # the last S_SKY they were sent
 	var befriended := -FRIEND_GAP
 	var fallow := []             # what they were last told of the Fallow
+	var gm := {}                 # and of what a game master has switched on (server/gm.gd)
+	var posed := false           # asked for that without being one
 	# Their traveller who has not landed yet (world.gd passenger), and when the
 	# passage was last written down.
 	var passenger
@@ -54,6 +57,7 @@ class Session:
 
 var coast
 var world
+var gm = Gm.new(self)  # what game masters ask for
 var muse               # open questions to residents, off unless voices.cfg says so
 var vault
 var settings = Settings.new()
@@ -543,6 +547,8 @@ func finish_job(job: Dictionary):
 func accept(peer: int,account: Dictionary,token:=""):
 	if account.disabled:
 		return deny(peer,"disabled","This account is paused. Contact your host.")
+	if gm.waits(account.id)>0:
+		return deny(peer,"kicked","A game master has sent you away. You can come back in %d min." % gm.waits(account.id))
 	for other in sessions.values():
 		if other.account.id==account.id:
 			close(other.peer,"elsewhere","You signed in from another place.")
@@ -591,6 +597,7 @@ func release(s: Session):
 			world.leave(s.who)
 		muse.forget(s.who)
 	s.who = ""
+	s.gm = {}
 
 # ---------------------------------------------------------------- messages
 
@@ -697,6 +704,8 @@ func handle(s: Session,msg: Array):
 		"act":
 			if g and msg.size()==5 and msg[1] is float:
 				act(s,g,int(msg[1]),text_arg(msg,2),text_arg(msg,3),text_arg(msg,4))
+		"gm":
+			gm.ask(s,g,msg)
 		"share","unshare","sense":
 			if not g:
 				return
@@ -799,6 +808,7 @@ func enter(s: Session,who: String):
 	went.erase(who)
 	came[who] = true
 	send_roster(s)
+	gm.tell(s)
 	herald(who)
 
 # How far a newcomer's passage has got: a bookmark for next time and a sign that
@@ -879,7 +889,7 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		cross(s,g)
 		return
 	if result.has("went"):
-		log_line("%s went to “%s” at once" % [s.who,result.went])
+		log_line(("GM %s (%s) · goes to “%s”" % [s.who,s.account.name,result.went]) if g.gm else "%s went to “%s” at once" % [s.who,result.went])
 		return
 	if result:
 		send(s.peer,Protocol.S_RECORD,[{},[],result,id])
@@ -1093,6 +1103,7 @@ func run_tick():
 			drops.erase(peer)
 			doors.send_away(peer)
 	if world.tick%60==0:
+		gm.step()
 		housekeeping()
 	if closing>=0:
 		closing -= 1

@@ -146,7 +146,9 @@ class Guest:
 	var saved := []
 	var speaker := ""
 	var pulled := -120
-	var went := -1000     # when they last went somewhere at once (go_at_once)
+	var went := -1000     # when they last went somewhere at once (put_at)
+	var gm := false       # whether they are a game master (server/gm.gd), and when one who
+	var spared_until := 0 # can be hurt again learns again
 	var last_health := 1.0
 	var idle_tick := 0
 	var kindled := 0.0     # seconds a lit ember has been held to their dark one
@@ -766,7 +768,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.book.apply_training()
 	elif verb=="goto":
 		var stop := landmark(id)
-		if not teleports or stop.is_empty() or tick-g.went<GOES_EVERY:
+		if not (teleports or g.gm) or stop.is_empty() or tick-g.went<GOES_EVERY:
 			return {}
 		go_at_once(g,stop)
 		result = {"went":stop[0]}
@@ -1221,7 +1223,9 @@ func award(s,finisher):
 		if people.has(who) and people[who].peer and people[who].fight.motion.storey==0 and people[who].fight.motion.point.distance_to(s.point)<=HELPING.near:
 			had[who] = maxf(had.get(who,0.0),s.raisers[who])
 	for who in had:
-		gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
+		# One whom nothing could hurt has done nothing that teaches (server/gm.gd).
+		if not people[who].book.spared:
+			gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
 	for who in s.felled:
 		var g = soul(who)
 		if g and g.fight.player.health<=0:
@@ -1252,6 +1256,9 @@ func award(s,finisher):
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
+	if finisher.book.spared:
+		s.forget_fight()
+		return
 	if s.definition.xp>=NOTABLE:
 		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
 	var items: Array = finisher.book.spoils(s.definition)
@@ -1314,7 +1321,7 @@ func lend_hand(s,gains: Dictionary) -> Dictionary:
 	var helpers := {}
 	for who in people:
 		var g: Guest = people[who]
-		if not g.peer or g.fight.player.health<=0 or g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>HELPING.near:
+		if not g.peer or g.book.spared or g.fight.player.health<=0 or g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>HELPING.near:
 			continue
 		var past: float = g.book.outgrown(s.definition)
 		if past<=0:
@@ -2295,6 +2302,11 @@ static func landmark(id: String) -> Array:
 	return groups[group].stops[n]
 
 func go_at_once(g: Guest,stop: Array):
+	put_at(g,stop[1])
+	g.fight.log_event("Landmark · "+stop[0])
+
+# Somewhere else at once, standing still and at nothing, with whoever walks with them.
+func put_at(g: Guest,at: Vector2,storey:=0,iced:=false):
 	var m = g.fight.motion
 	g.went = tick
 	interrupt(g)
@@ -2303,12 +2315,11 @@ func go_at_once(g: Guest,stop: Array):
 	g.speaker = ""
 	g.book.reviewing = ""
 	g.fight.engaged = null
-	wake_around(stop[1])
-	m.point = m.resume(stop[1])
+	wake_around(at)
+	m.point = m.resume(at,storey,iced)
 	make_room(m,g)
 	for l in lucids.with(g.who):
 		lucids.appear(l,g)
-	g.fight.log_event("Landmark · "+stop[0])
 
 func pull(g: Guest):
 	var m = g.fight.motion

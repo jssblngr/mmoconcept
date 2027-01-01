@@ -1142,7 +1142,12 @@ func next_lesson() -> int:
 				skill = key
 	return Training.threshold(level(skill)+1)-Training.threshold(level(skill)) if skill else 0
 
+# A game master whom nothing can hurt learns nothing (server/gm.gd). Never saved.
+var spared := false
+
 func absorb(gain: int) -> int:
+	if spared:
+		return 0
 	if debt>0 and gain>0:
 		# Paying the debt adds nothing to practice or standing, so going to ground
 		# costs time, never what creatures still have to teach.

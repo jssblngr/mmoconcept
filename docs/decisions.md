@@ -1906,7 +1906,7 @@ They are gone from today's files. The Git history still has them.
 - **On a private development server** it holds one thing, the next body, as F7 did there, and aboard ship the next step, as N did. Anywhere else online it doesn't open.
 - **All clothes** used to leave a traveler in their own clothes for good, and to save it. Now they are seen afterwards as they were before.
 
-**Not decided.** Whether there is ever a GM's list, and everything about it. [The proposal](dev-panel.md#the-part-that-needs-a-decision-first) stands as it was.
+**Not decided.** Whether there is ever a GM's list, and everything about it. The proposal stood as it was, until [0.107](#1-january--the-game-masters-panel).
 
 ## 29 December · Waking up
 
@@ -1981,4 +1981,31 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Three seconds between two of them,** because the server makes new land ready each time.
 - **A lucid comes along.**
 
-**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+**What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list was as open as it had been, until [later the same day](#1-january--the-game-masters-panel).
+
+## 1 January · The game master's panel
+
+*Version 0.107.0.*
+
+**Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", after reading that this would let admin commands travel over the network, which the project's rules forbade. Earlier: "that same dev menu will become a gm menu on the live server and allow gm powers :)"
+
+**What that changes in the rule.** Admin commands stayed off the network altogether. Now one short list of them is on it, for whoever the host has made a game master. [AGENTS.md](../AGENTS.md) says so, and what never goes on that list: accounts, invitations, passwords, backups, restoring and stopping the server, and making somebody a game master.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The host makes one in the server's own console,** with `gm ACCOUNT`, and ends it with `gm ACCOUNT off`. It belongs to the account, so to every traveler on it. Nothing a player's game sends can make anybody one.
+- **What is on the list:** nothing hurts, get up, go to a place, the cloak; an hour on and the right time; the sky; go to somebody, bring them, put them on their feet, get them unstuck, send them away; say something to everybody.
+- **Work isn't play.** While nothing can hurt them, and for a minute after, they learn nothing, pass nothing on, and what they bring down leaves nothing. Whoever fights beside them learns as usual.
+- **Nobody can be given anything.** No experience and no things, because those stay in everybody's saves.
+- **Players are told who did it.** "Mara, a game master, has brought you here." Nobody should have to wonder what happened to them.
+- **The server's log has every use,** with who and to whom.
+- **The hour goes forward only,** less than a day, and back to where it was. A sky and an hour that somebody put on let go by themselves five minutes after the last game master has left, and with the server.
+- **Sent away means for ten minutes.** `kick` in the console lets somebody straight back in, which helps nobody against a nuisance. Keeping somebody out for good is still `disable`, in the console.
+- **One game master can't send another away.** That is the host's business.
+
+**The risk.** A game master's password is worth more than another's. Whoever has it can move people about and change the sky, though not take, give or erase anything. `gm ACCOUNT off` ends it at once.
+
+**Not decided.**
+- Whether a game master should have a traveler only for that, as people often do elsewhere. Nothing stops them: a second account is enough.
+- Whether players should be able to call for one.
+- Whether the cloak should go on by itself while somebody works.
+- Whether they should be able to go unseen, set down creatures for an evening's event, or give things.

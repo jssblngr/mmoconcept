@@ -2,7 +2,9 @@ extends RefCounted
 
 # Host-only administration. Reached from the server console, from files in
 # admin/inbox (the admin tool while the server runs) or directly on the data
-# directory while the server is stopped. Never exposed over the network.
+# directory while the server is stopped. Never exposed over the network: what a game
+# master may do from inside the game is a short list of its own (gm.gd), and only `gm`
+# here makes anybody one.
 
 const Vault = preload("res://server/vault.gd")
 const Protocol = preload("res://protocol.gd")
@@ -16,6 +18,7 @@ const HELP := """Commands
   accounts                     List accounts and their travelers
   recover ACCOUNT              One-time code to reset a password (24 hours)
   disable ACCOUNT / enable ACCOUNT
+  gm [ACCOUNT] [off]           Make an account a game master, or end that. Alone: who is one
   kick NAME                    Sign a traveler out (they can return)
   say MESSAGE                  Notice to everyone online
   sail NAME                    Put a traveler back aboard ship, to choose again who they are
@@ -109,7 +112,7 @@ static func run(host,vault,line: String) -> String:
 			var lines := []
 			for name in vault.accounts:
 				var a = vault.accounts[name]
-				lines.append("%s%s  travelers: %s  last sign-in: %s" % [name," (disabled)" if a.disabled else "",", ".join(vault.characters_of(a.id)),a.get("last_login","")])
+				lines.append("%s%s  travelers: %s  last sign-in: %s" % [name,(" (disabled)" if a.disabled else "")+(" (GM)" if a.get("gm")==true else ""),", ".join(vault.characters_of(a.id)),a.get("last_login","")])
 			var orphans := []
 			for who in vault.owners:
 				if not vault.by_id.has(vault.owners[who]):
@@ -130,12 +133,37 @@ static func run(host,vault,line: String) -> String:
 			if account.disabled:
 				vault.revoke_tokens(account.name)
 			vault.save_account(account)
+			if live and not account.disabled:
+				host.gm.kept_out.erase(account.id)
 			if live and account.disabled:
 				for s in host.sessions.values():
 					if s.account.id==account.id:
 						host.close(s.peer,"disabled","This account is paused. Contact your host.")
 						host.release(s)
 			return account.name+(" disabled." if account.disabled else " enabled.")
+		"gm":
+			if rest.is_empty():
+				var names: Array = vault.accounts.keys().filter(func(n): return vault.accounts[n].get("gm")==true)
+				return "Game masters: "+", ".join(names) if names else "Nobody is a game master."
+			var account = vault.accounts.get(Vault.canonical(rest[0]))
+			if not account:
+				var of = vault.by_id.get(vault.owners.get(rest[0].capitalize(),""))
+				return "No such account."+(" %s is a traveler of the account %s." % [rest[0].capitalize(),of if of is String else of.name] if of else "")
+			if rest.size()>1 and rest[1].to_lower() not in ["on","off"]:
+				return "Write gm ACCOUNT, or gm ACCOUNT off."
+			var on: bool = rest.size()<2 or rest[1].to_lower()=="on"
+			if on==(account.get("gm")==true):
+				return account.name+(" is a game master already." if on else " is not a game master.")
+			if on:
+				account.gm = true
+			else:
+				account.erase("gm")
+			if not vault.save_account(account):
+				return "Could not save "+account.name+"."
+			if live:
+				host.gm.changed(account)
+				host.log_line("%s is %s game master" % [account.name,"now a" if on else "no longer a"])
+			return account.name+(" is a game master now. In the game, Shift+F12 opens what they can do." if on else " is no longer a game master.")
 		"kick":
 			if not live:
 				return "Server not running."

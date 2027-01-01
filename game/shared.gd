@@ -47,6 +47,8 @@ var quick_step := ""
 var selected := ""
 var shares := {"names":[],"out":[],"in":[],"friends":[]}
 var fallow := []             # which friends lie fallow (fallow.gd)
+var gm := {}                 # what a game master has switched on, or nothing for anybody else
+var picking := false         # the Travelers page is open to choose somebody for them
 var characters := {}
 var resolving := -1
 var resolve_left := 0.0
@@ -467,6 +469,9 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			closed = data
 		Protocol.S_ORDERS:
 			coast.orders.hear(data)
+		Protocol.S_GM:
+			gm = data
+			coast.fight.invincible = gm.get("unhurt")==true      # which the health bar shows
 		Protocol.S_FALLOW:
 			fallow = data[0]
 			Cave.asleep = Cave.LOCALS+data[1]
@@ -497,6 +502,9 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			elif kind=="host":
 				lobby.note("Host · "+data[1])
 				coast.fight.log_event("Message from your host")
+			elif kind=="gm":
+				lobby.note("%s, game master · %s" % [data[2],data[1]])
+				coast.fight.log_event("%s speaks to everybody" % data[2])
 			elif kind=="alert":
 				lobby.note(data[1])
 				coast.fight.log_event(data[1])
@@ -527,6 +535,9 @@ func teardown_world():
 	others.clear()
 	unmade.clear()
 	selected = ""
+	gm = {}
+	picking = false
+	coast.fight.invincible = false
 	if coast.murmurs:
 		coast.murmurs.clear()
 	coast.stage.clear()
@@ -560,6 +571,29 @@ func select(name_tag: String):
 	for tag in others:
 		others[tag].set_selected(tag.get_slice("~",0)==selected)
 	roster.refresh()
+	if picking and selected:
+		picking = false
+		if not coast.dev.visible:
+			coast.dev.toggle()
+
+# ---------------------------------------------------------------- a game master
+
+# One of the things on their list (dev_list.gd gm). The server decides (server/gm.gd).
+func master(verb: String,what:=""):
+	if online:
+		send_json(["gm",verb,what])
+
+# Whom it is for: chosen on the Travelers page, which then gives way to the list again.
+func pick():
+	if not coast.panel.visible or coast.panel.page!="travelers":
+		coast.open_page("travelers")
+	picking = true
+	roster.look()
+
+# A line for everybody, written where speech is.
+func call_out():
+	coast.make_way()
+	lobby.open(true)
 
 # Command-click on Mac or Control-click elsewhere. Empty ground clears.
 func select_at(screen: Vector2):

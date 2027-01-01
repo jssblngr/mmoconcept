@@ -10,6 +10,8 @@ var lines := []
 var expanded := false
 var linger := 0.0
 var bubbles := {}
+const NEARBY := "Speak nearby   ·   /share Name   ·   Esc to cancel"
+var calling := false      # what is being written is for everybody (shared.gd call_out)
 
 func skin(control,style: String):
 	var border := StyleBoxFlat.new()
@@ -43,7 +45,7 @@ func build(owner_net):
 	toggle.pressed.connect(func(): expanded = not expanded; redraw())
 	skin(toggle,"normal")
 	input.max_length = 160
-	input.placeholder_text = "Speak nearby   ·   /share Name   ·   Esc to cancel"
+	input.placeholder_text = NEARBY
 	skin(input,"normal")
 	add_child(banner)
 	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -138,15 +140,22 @@ func _input(event):
 	var enter: bool = event.keycode in [KEY_ENTER,KEY_KP_ENTER]
 	if input.visible and (enter or event.keycode==KEY_ESCAPE):
 		var line := input.text.strip_edges()
-		if enter and line and not net.slash(line):
+		if enter and line and calling:
+			net.master("say",line)
+		elif enter and line and not net.slash(line):
 			net.send("say","",line)
 		input.clear()
 		input.hide()
 		redraw()
 		get_viewport().set_input_as_handled()
 	elif enter:
-		net.coast.survey(false)
-		input.show()
-		input.grab_focus()
-		redraw()
+		open()
 		get_viewport().set_input_as_handled()
+
+func open(to_all:=false):
+	calling = to_all
+	input.placeholder_text = "To everybody in the world   ·   Esc to cancel" if to_all else NEARBY
+	net.coast.survey(false)
+	input.show()
+	input.grab_focus()
+	redraw()
