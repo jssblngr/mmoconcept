@@ -238,6 +238,7 @@ func typing() -> bool:
 func _process(dt):
 	# An arrow is gone, or what was on the hook.
 	if visible and page in ["character","satchel"] and ammo()!=loaded:
+		loaded = ammo()          # also when there is no place for it any more
 		queue_redraw()
 	if visible and page=="character":
 		actor.pose(Vector2.ZERO,dt,state,false)
@@ -525,7 +526,7 @@ func take_off(place: String) -> bool:
 # The sword or the ember, in hand or away.
 func in_hand(id: String):
 	if id=="sword":
-		request_blade.emit(on_them("Sword")=="")
+		request_blade.emit(on_them("Sword")!="sword")
 	else:
 		request_stone.emit()
 
@@ -1127,7 +1128,8 @@ func pair_of(rect: Rect2,id: String,count: int,one: Array,all: Array):
 
 # The sword and the ember are nobody's goods, but they can be looked at and put away.
 func draw_belt_card(rect: Rect2):
-	var on := on_them("Sword" if selected=="sword" else "Ember")!=""
+	# A rod may be where the sword goes, and then the sword is away.
+	var on := on_them("Sword" if selected=="sword" else "Ember")==selected
 	emblem(selected,rect.position+Vector2(36,40),46,1.0,selected=="stone" and book.dark,book.Weapons.of(book.wielded()).picture if selected=="sword" else "")
 	words(book.Weapons.of(book.wielded()).title if selected=="sword" else book.ember_title(),rect.position+Vector2(72,27),ACROSS-84,17,PAPER)
 	snug("It comes out by itself when you strike." if selected=="sword" else "It has to be lit again. Ask Sella." if book.dark else "Hold it to offer care.",rect.position+Vector2(72,46),ACROSS-80,13,MUTED)

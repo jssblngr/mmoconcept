@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.111.0. The server uses protocol 102 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.113.0. The server uses protocol 104 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 35 from now on, so **back up world-data first**: 0.111 and earlier cannot read a traveler saved by 0.113. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -150,17 +150,17 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.111.0/`, which Git ignores:
+That writes these files to `dist/0.113.0/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| ThriceOwed-0.111.0-Windows.zip | Players on Windows (x86-64) |
-| ThriceOwed-0.111.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| ThriceOwed-0.111.0-Linux-x86_64.zip | Players on Linux (x86-64) |
-| ThriceOwedServer-0.111.0-Linux-x86_64.zip | Most VPS plans |
-| ThriceOwedServer-0.111.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
-| ThriceOwedServer-0.111.0-Windows.zip | A Windows PC server |
-| ThriceOwedServer-0.111.0-Mac.zip | A Mac server |
+| ThriceOwed-0.113.0-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.113.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.113.0-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.113.0-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.113.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| ThriceOwedServer-0.113.0-Windows.zip | A Windows PC server |
+| ThriceOwedServer-0.113.0-Mac.zip | A Mac server |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 

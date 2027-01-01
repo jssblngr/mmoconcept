@@ -1179,7 +1179,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **A work can want a tool** (`tool(hand)` in [work.gd](../game/making/work.gd)). [hands.gd](../game/making/hands.gd) takes it out at the start and ends the work when something else is in the hands. `tied()` is for works that want none: there the weapon and the torch stay where they are, as before.
 - **A client asks with `tool`** (an item, `on` or `off`), which is in place of `bow`, and with `use` for what goes on the hook. Anything that isn’t a tool, isn’t in the satchel or is already so does nothing. `wear` and `drop` refuse a tool.
 - **Others see it** in the last byte of their row, its place in `Tools.ALL` from 1. In a picture it shares a byte with three other bits, so there can be 31. Drawn by [angler.gd](../game/angler.gd) and `show_tool` in [traveler.gd](../game/traveler.gd).
-- **Archive 35.** `Tools.from_marks` turns the marks `rod`, `ash_rod` and `training_bow` into the things, once. An older game would take whoever has one for spoilt, so there is no way back but a backup. (The luggage tag’s branch, which isn’t on `main`, has a 35 of its own. Whichever comes second takes 36.)
+- **Archive 35.** `Tools.from_marks` turns the marks `rod`, `ash_rod` and `training_bow` into the things, once. An older game would take whoever has one for spoilt, so there is no way back but a backup. The luggage tag’s branch, which isn’t on `main`, calls its saves 35 too, with the marks still in them, so marks are turned whatever the version says. If that branch is merged it takes 36.
 
 ## 0.109 · Windows, key items and the log
 

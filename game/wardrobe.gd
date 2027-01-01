@@ -1579,8 +1579,9 @@ func restore_record(data):
 		visits = visits.filter(func(id): return id not in [Coal.LIT,Coal.CALLED])
 	if data.get("version",1)<25:
 		visits = visits.filter(func(id): return id!=Training.BORN)
-	if data.get("version",1)<35:
-		Tools.from_marks(self)
+	# Whatever the version: nobody gets such a mark any more, and a branch that isn't on
+	# main wrote travellers as 35 with the marks still in them.
+	Tools.from_marks(self)
 	var hooked = data.get("hook")
 	hook = hooked if hooked is String and Tools.baits(hooked) else Tools.BREAD
 	var out = data.get("dark",false)

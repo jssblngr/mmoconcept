@@ -90,18 +90,18 @@ func meet(g,id: String):
 # ------------------------------------------------------------ saved before this
 
 # A traveller's file as 0.111 wrote it, with these marks and this in the satchel.
-func older(marks: Array,bag: Dictionary) -> Book:
+func older(marks: Array,bag: Dictionary,version:=34) -> Book:
 	var book := fresh()
 	book.file = "user://older.json"
 	check(book.save(),"saved")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(book.file))
-	d.version = 34
+	d.version = version
 	d.erase("hook")
 	d.visits = marks
 	d.bag = bag
 	FileAccess.open(book.file,FileAccess.WRITE).store_string(JSON.stringify(d))
 	var back := fresh()
-	check(back.restore("user://older.json"),"a traveller of 34 is read (%s)" % [marks])
+	check(back.restore("user://older.json"),"a traveller of %d is read (%s)" % [version,marks])
 	return back
 
 func before():
@@ -116,6 +116,9 @@ func before():
 	check(b.save(),"saved with tools in the chest")
 	var later := fresh()
 	check(later.restore(b.file) and later.chest=={ASH:1,PRACTICE:1} and later.bag==b.bag,"and read again")
+	# A branch that isn't on main called its saves 35 as well, and had the marks still.
+	b = older(["rod","ash_rod"],{"grain":1},35)
+	check(b.bag.has(WILLOW) and b.bag.has(ASH) and b.visits.is_empty(),"marks turn whatever the version says (%s)" % b.bag)
 	b = older([],{"grain":1})
 	check(Tools.ALL.all(func(id): return not b.owns(id)),"who had none has none")
 	# Kept again and read again, it is once and for all.
@@ -449,8 +452,32 @@ func page():
 			for j in i:
 				check(not rects[i].intersects(rects[j]),"%s, and not over %s (%s)" % [rects[i],rects[j],each])
 	check(panel.on_and_about().size()==11,"all eleven places at the belt")
+	# The sword's own card, while a rod is where it goes.
+	check(panel.visible and panel.page=="satchel","the satchel is still open")
+	for away in [false,true]:
+		b.put_by()
+		b.sheathed = away
+		b.take_tool(WILLOW)
+		panel.selected = "sword"
+		panel.worn = false
+		panel.queue_redraw()
+		await settle()
+		click(spot(["on","blade"]))
+		await settle()
+		check(b.in_hands()=="" and not b.sheathed,"the sword out in place of the rod, by its card (%s)" % away)
+		b.take_tool(WILLOW)
+		panel.in_hand("sword")
+		check(b.in_hands()=="" and not b.sheathed,"and by a double click")
+	# The last tool gone while the page is open: drawn once more, and not for ever.
+	var drawn := [0]
+	var count := func(): drawn[0] += 1
+	panel.draw.connect(count)
 	b.bag = {"grain":1}
 	b.put_by()
+	for i in 12:
+		await process_frame
+	panel.draw.disconnect(count)
+	check(drawn[0] in range(1,4),"the page comes to rest (%d)" % drawn[0])
 	check(panel.ammo().is_empty() and "Ammo" not in panel.on_and_about() and panel.on_them("Ammo")=="","without a tool there is no ammo")
 	panel.part = "Ammo"
 	scene.open_page("character")
