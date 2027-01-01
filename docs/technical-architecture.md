@@ -1143,6 +1143,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Unstuck** looks for the font from above ground ([atlas.gd](../game/atlas.gd) `surface`), because what lies below is far off to the east on the map.
 - **The hour** is the development clock's `skip`, by whole hours, and gm.gd remembers how many, so it can be taken back. **The sky** is `weather.held`, as `weather=` on a development server.
 - **Sent away** is an account id and a time in memory. `accept` in [host.gd](../game/server/host.gd) asks for it after the password or the token, so nobody else learns of it. A restart or `enable ACCOUNT` lets them in.
+- **Unheeded.** `fight.unheeded` ([encounter.gd](../game/encounter.gd)) goes with `invincible` for a game master, not in solo play. `advance` and `taunting` in world.gd pass over them, and neither a blow nor an arrow of theirs turns a creature on them.
+- **Unseen.** `hide` in world.gd sets their `peer` to 0, which is what everything already takes for "nobody there", and keeps the real one in `unseen`. Whoever has to tell them something asks for `ear()`. `hidden` is the list of them. `board` in picture.gd leaves them out before anything is packed, so no other client is sent a byte about them. Their own row still goes to themselves (`freshen`). The server tells everybody `went` when it begins and `came` when it ends.
+- **What they may ask for meanwhile** is the four words in `UNSEEN_MAY`, and nothing else gets past the top of `action`. Both ends let them walk through people and creatures ([prediction.gd](../game/prediction.gd)), or they would be pulled back at every step.
+- **Coming back unseen** is an account id in memory (`lurking`), like being sent away. `join` takes it before anybody could hear of them.
+- **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
+- **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
 ## 0.107 · The rest of the map

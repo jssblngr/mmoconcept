@@ -472,6 +472,8 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		Protocol.S_GM:
 			gm = data
 			coast.fight.invincible = gm.get("unhurt")==true      # which the health bar shows
+			coast.fight.unseen = gm.get("unseen")==true          # and that, and prediction.gd goes by it
+			coast.hero.seem(coast.fight.unseen)
 		Protocol.S_FALLOW:
 			fallow = data[0]
 			Cave.asleep = Cave.LOCALS+data[1]
@@ -538,6 +540,8 @@ func teardown_world():
 	gm = {}
 	picking = false
 	coast.fight.invincible = false
+	coast.fight.unseen = false
+	coast.hero.seem(false)
 	if coast.murmurs:
 		coast.murmurs.clear()
 	coast.stage.clear()
@@ -582,6 +586,16 @@ func select(name_tag: String):
 func master(verb: String,what:=""):
 	if online:
 		send_json(["gm",verb,what])
+
+# Who a game master sends off when they send everybody near them (server/gm.gd near).
+func near_me() -> Array:
+	var m = coast.motion
+	var out := []
+	for tag in about:
+		if tag!=who and not "~" in tag and about[tag][26]==m.storey and about[tag][0].distance_to(m.point)<=Protocol.NEAR:
+			out.append(tag)
+	out.sort()
+	return out
 
 # Whom it is for: chosen on the Travelers page, which then gives way to the list again.
 func pick():

@@ -588,14 +588,19 @@ func depart(peer: int):
 		sessions.erase(peer)
 		log_line("Signed out %s #%d" % [s.account.name,peer])
 
+# For everybody else they have left the world.
+func out_of_sight(who: String):
+	departed[who] = world.tick
+	came.erase(who)
+	went[who] = true
+
 func release(s: Session):
 	disembark(s)
 	if s.who and by_character.get(s.who)==s.peer:
 		log_line("Depart "+s.who)
 		by_character.erase(s.who)
-		departed[s.who] = world.tick
-		came.erase(s.who)
-		went[s.who] = true
+		if not world.hidden.has(s.who):
+			out_of_sight(s.who)
 		if world.people.has(s.who):
 			world.leave(s.who)
 		muse.forget(s.who)
@@ -765,7 +770,7 @@ func lucid(s: Session,g,who: String) -> String:
 	if not owner or who not in vault.friends_of(s.account):
 		return Lucid.line("stranger",who)
 	for other in sessions.values():
-		if other.account.id==owner and (other.who or other.passenger):
+		if other.account.id==owner and (other.who and not world.hidden.has(other.who) or other.passenger):
 			return Lucid.line("awake",who)
 	return world.lucids.call_for(g,who,owner)
 
@@ -796,7 +801,9 @@ func enter(s: Session,who: String):
 	if by_character.size()>=settings.values.max_players:
 		send(s.peer,Protocol.S_NOTICE,["enter","The world is full right now. Try again soon."])
 		return
-	var reason: String = world.join(who,s.peer,s.account.id)
+	# A game master who was unseen when they left comes back so, and nobody hears of it.
+	var unseen: bool = gm.lurks(s.account)
+	var reason: String = world.join(who,s.peer,s.account.id,unseen)
 	if reason:
 		send(s.peer,Protocol.S_NOTICE,["enter",reason])
 		return
@@ -808,11 +815,15 @@ func enter(s: Session,who: String):
 	doors.send(s.peer,s.sky)
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
-	went.erase(who)
-	came[who] = true
+	if unseen:
+		gm.arrive(s,world.people[who])
+	else:
+		went.erase(who)
+		came[who] = true
 	send_roster(s)
 	gm.tell(s)
-	herald(who)
+	if not unseen:
+		herald(who)
 
 # How far a newcomer's passage has got: a bookmark for next time and a sign that
 # somebody is there. Nothing aboard is worth anything ashore, so what it says is
@@ -866,6 +877,9 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 				g.speech = world.tick
 				g.fight.log_event(World.Wisp.WORDS.voiceless)
 			return
+		if g.unseen:
+			g.fight.log_event(Gm.LINES.mute)
+			return
 		var line := key.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
 		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
 			return
@@ -873,19 +887,19 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		# At one of the two stones by Longreach it comes out of the other as well.
 		var stone: Vector2 = World.Upper.across(g.fight.motion.point,g.fight.motion.storey)
 		for listener in world.people.values():
-			if not listener.peer:
+			if not listener.ear():
 				continue
 			if hears(listener,g.fight.motion):
-				send(listener.peer,Protocol.S_HEAR,[s.who,line])
+				send(listener.ear(),Protocol.S_HEAR,[s.who,line])
 			elif stone.is_finite() and listener.fight.motion.storey==0 and World.Upper.hears(listener.eye(),stone):
-				send(listener.peer,Protocol.S_HEAR,[World.Upper.STONE,line])
+				send(listener.ear(),Protocol.S_HEAR,[World.Upper.STONE,line])
 		return
 	if verb=="ask":
 		g.request = number
 		g.idle_tick = world.tick
 		var question := Muse.tidy(key)
 		if question and muse.enabled and g.speaker==id and World.Residents.within(g.fight.motion.point,id) and g.fight.player.health>0:
-			muse.ask(s.who,id,question,world.clock.hour,world.people.keys().filter(func(who): return world.people[who].peer),answered.bind(s.who,id))
+			muse.ask(s.who,id,question,world.clock.hour,world.people.keys().filter(func(who): return world.people[who].ear()),answered.bind(s.who,id))
 		return
 	var result: Dictionary = world.action(g,number,verb,id,key)
 	if result.erase("sails"):
@@ -928,7 +942,7 @@ func answered(line: String,who: String,id: String):
 # Everybody's name, once, on coming in, and whenever they ask. After that only who
 # has come and gone (tell_who). It used to be every name to everybody each time.
 func send_roster(s: Session):
-	var names := by_character.keys()
+	var names := by_character.keys().filter(func(who): return who==s.who or not world.hidden.has(who))
 	names.sort()
 	s.shared = [world.sharing.outgoing(s.who),world.sharing.incoming(s.who)]
 	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":s.shared[0],"in":s.shared[1],"friends":vault.friends_of(s.account)})
@@ -1085,8 +1099,8 @@ func run_tick():
 		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
 		for listener in world.people.values():
 			# Nobody goes on asking for what this traveller has brought them.
-			if listener.peer and (listener.light.hears(from) if listener.light else from.distance_to(listener.fight.motion.point)<=16) and not World.Needs.settled(listener.book,line,world.today()):
-				send(listener.peer,Protocol.S_MURMUR,line)
+			if listener.ear() and (listener.light.hears(from) if listener.light else from.distance_to(listener.fight.motion.point)<=16) and not World.Needs.settled(listener.book,line,world.today()):
+				send(listener.ear(),Protocol.S_MURMUR,line)
 	world.folk.said.clear()
 	for note in world.notices:
 		var peer = by_character.get(note[0])

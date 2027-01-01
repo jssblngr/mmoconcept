@@ -1359,6 +1359,16 @@ func dreamt():
 	for i in 2:
 		veil.append(ShaderMaterial.new())
 		veil[i].shader = preload("res://art/lucid.gdshader")
+# As pale as a dream on their own screen, for as long as nobody else sees them at all
+# (a game master, server/gm.gd).
+func seem(unseen: bool):
+	if unseen==not veil.is_empty():
+		return
+	if unseen:
+		dreamt()
+	else:
+		veil.clear()
+	overlay()
 # The dream they are in comes to its end: 1 is quite pale. Hair is cut out of its
 # picture, where nothing can be laid over it, so its own colour goes.
 const ASH := Color("cfdcf2")

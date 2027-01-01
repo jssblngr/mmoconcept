@@ -265,12 +265,16 @@ If the computer loses power, a Linux server loses about the last five seconds, a
 
 A game master can help from inside the game, without your server's window. Make one only of somebody you would trust with the whole evening. It can be you.
 
+**Give them a second account for it,** with an invitation of its own, and leave the one they play with as it is. Every traveler on a game master's account has the powers. An account can be signed in once at a time, so with two they can also have both open at once.
+
 1. Look up the account with `accounts`. It is the account, not the traveler.
 2. Type `gm ACCOUNT`. If they are in the game, they are told at once. Otherwise it is there when they sign in.
 3. In the game they press **Shift+F12** (on a Mac laptop perhaps fn+Shift+F12).
 4. `gm ACCOUNT off` ends it, at once as well. `gm` alone says who is one.
 
-**What they can do:** go anywhere, go to somebody or bring them, put somebody back on their feet, get somebody unstuck, send somebody away for ten minutes, say something to everybody, and change the hour and the sky for everybody. And nothing can hurt them, if they turn that on. [Every button](dev-panel.md#the-game-masters-list)
+**What they can do:** go anywhere, go to somebody or bring them, send somebody or everybody near to a place on the list, put somebody back on their feet, get somebody unstuck, send somebody away for ten minutes, say something to everybody, and change the hour and the sky for everybody. And nothing can hurt them, if they turn that on. [Every button](dev-panel.md#the-game-masters-list)
+
+**They can also go unseen,** and watch and listen without anybody knowing. The [player guide](player-guide.md#if-something-goes-wrong) tells players that this can happen. The log has when it begins and ends, and `who` in your window shows them as `unseen`.
 
 **What they can't do:** give anybody anything, or touch accounts, invitations, passwords or backups. They can't stop the server or make another game master. That is all still done here.
 
@@ -280,7 +284,7 @@ A game master can help from inside the game, without your server's window. Make 
 journalctl -u clearing | grep "GM "
 ```
 
-**Ask them for a password they use nowhere else.** Whoever has it has all of the above. If they also play for themselves, a second account for the work keeps the two apart.
+**Ask them for a password they use nowhere else.** Whoever has it has all of the above.
 
 ## 7. Backups
 

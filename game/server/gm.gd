@@ -28,6 +28,10 @@ const LINES := {
 	"unhurt":"Nothing can hurt you. You learn nothing from now on.",
 	"hurt":"You can be hurt again. In a minute you will learn again, too.",
 	"learns":"You can learn again.",
+	"unseen":"Nobody sees or hears you now. You can look, and go anywhere.",
+	"seen":"Everybody can see you again. Nothing can hurt you yet.",
+	"mute":"Nobody can hear you while you are unseen.",
+	"first":"Not while you are unseen.",
 	"down":"Not while you are down.",
 	"absent":"%s is not in the world.",
 	"lies":"%s is down. Put them back on their feet first.",
@@ -38,6 +42,11 @@ const LINES := {
 	"raised":"%s, a game master, puts you back on your feet.",
 	"fetched":"%s, a game master, has brought you here.",
 	"freed":"%s, a game master, has brought you to the nearest font.",
+	"sent":"%s, a game master, has sent you here: %s.",
+	"alone":"Nobody is near you.",
+	"gone":"%s · %s",
+	"stay":"Down, so still here: %s. Put them back on their feet first.",
+	"wait":"Only just moved, so still here: %s.",
 	"far":"That is as far as the day will go.",
 }
 
@@ -47,6 +56,7 @@ var holding := false     # whether the sky is held by a GM
 var usual := ""          # what held it before that, which a development server may have
 var alone := 0
 var kept_out := {}       # account id -> unix time
+var lurking := {}        # account id -> true: unseen, and so again when they come back
 
 func _init(of=null):
 	host = of
@@ -62,7 +72,7 @@ func state(s) -> Dictionary:
 	var g = host.world.people.get(s.who) if s.who else null
 	if not g or not may(s.account):
 		return {}
-	return {"unhurt":g.fight.invincible,"cloak":g.book.body==g.book.HOODED,"sky":host.world.weather.held if holding else "","hours":hours}
+	return {"unhurt":g.fight.invincible,"unseen":g.unseen>0,"cloak":g.book.body==g.book.HOODED,"sky":host.world.weather.held if holding else "","hours":hours}
 
 func tell(s):
 	var now := state(s)
@@ -84,6 +94,7 @@ func changed(account: Dictionary):
 			continue
 		var g = host.world.people.get(s.who) if s.who else null
 		if g and not may(account):
+			seen(s,g)
 			if g.fight.invincible:
 				mortal(g)
 			if g.book.body==g.book.HOODED:
@@ -109,11 +120,13 @@ func ask(s,g,msg: Array):
 	var did := ""
 	match msg[1]:
 		"unhurt": did = unhurt(g,msg[2]=="on")
+		"unseen": did = unseen(s,g) if msg[2]=="on" else seen(s,g)
 		"cloak": did = hood(g)
 		"hour": did = hour(g)
 		"time": did = back_in_time()
 		"sky": did = sky(msg[2])
 		"say": did = say(s,g,msg[2])
+		"send": did = send(s,g,msg[2])
 		"up","go","fetch","free","away": did = somebody(s,g,msg[1],msg[2].strip_edges().capitalize())
 		_: host.strike(s)
 	if did:
@@ -127,20 +140,63 @@ func answer(g,line: String) -> String:
 func unhurt(g,on: bool) -> String:
 	if on==g.fight.invincible:
 		return ""
+	if g.unseen:
+		return answer(g,LINES.first)
 	if not on:
 		mortal(g)
 		answer(g,LINES.hurt)
 		return "can be hurt again"
 	if g.fight.player.health<=0:
 		return answer(g,LINES.down)
-	g.fight.invincible = true
-	g.book.spared = true
+	spare(g)
 	answer(g,LINES.unhurt)
 	return "can’t be hurt"
 
+# Nor does any creature go for them, or they could stand before somebody as a shield that
+# never falls.
+func spare(g):
+	g.fight.invincible = true
+	g.fight.unheeded = true
+	g.book.spared = true
+
 func mortal(g):
 	g.fight.invincible = false
+	g.fight.unheeded = false
 	g.spared_until = host.world.tick+AFTER
+
+# Nobody else is told of them, nor of anything they do (world.gd hide), so that no client,
+# whatever has been done to it, can show them. Nothing can hurt them meanwhile.
+func unseen(s,g) -> String:
+	if g.unseen:
+		return ""
+	if g.fight.player.health<=0:
+		return answer(g,LINES.down)
+	spare(g)
+	lurking[s.account.id] = true
+	host.world.hide(g)
+	host.out_of_sight(g.who)
+	answer(g,LINES.unseen)
+	return "goes unseen"
+
+func seen(s,g) -> String:
+	lurking.erase(s.account.id)
+	if not g.unseen:
+		return ""
+	host.world.show(g)
+	host.went.erase(g.who)
+	host.came[g.who] = true
+	host.herald(g.who)
+	answer(g,LINES.seen)
+	return "can be seen again"
+
+func lurks(account: Dictionary) -> bool:
+	return lurking.has(account.id) and may(account)
+
+# Back in the world, as unseen as they left it.
+func arrive(s,g):
+	spare(g)
+	answer(g,LINES.unseen)
+	host.log_line("GM %s (%s) · arrives unseen" % [g.who,s.account.name])
 
 func hood(g) -> String:
 	g.book.cloak(g.book.body!=g.book.HOODED)
@@ -196,7 +252,7 @@ func somebody(s,g,what: String,who: String) -> String:
 	var world = host.world
 	var t = world.people.get(who)
 	# A lucid is somebody's dream, and not a person to be sent anywhere.
-	if not t or not t.peer:
+	if not t or not t.peer and t!=g:
 		return answer(g,LINES.absent % (who if who else "Nobody"))
 	if what=="up":
 		if t.fight.player.health>0:
@@ -231,6 +287,58 @@ func somebody(s,g,what: String,who: String) -> String:
 	if t!=g:
 		world.tell(who,LINES.freed % g.who,true)
 	return "brings %s to the nearest font" % who
+
+# To a place on the list of landmarks (world.gd landmark), which is all a client can name:
+# "0:3 Thorn", or "0:3 *" for everybody who stands near them. They themselves stay. Who
+# is down stays too, for somebody else may be tending them, and so does whoever has only
+# just been moved.
+func send(s,g,text: String) -> String:
+	var world = host.world
+	var stop: Array = world.landmark(text.get_slice(" ",0))
+	var who := text.substr(text.find(" ")+1).strip_edges().capitalize() if " " in text else ""
+	if stop.is_empty():
+		host.strike(s)
+		return ""
+	if g.fight.player.health<=0:
+		return answer(g,LINES.down)
+	var group := []
+	if who==Protocol.NEAR_ME:
+		group = near(g)
+		if group.is_empty():
+			return answer(g,LINES.alone)
+	else:
+		var t = world.people.get(who)
+		if not t or not t.peer and t!=g:
+			return answer(g,LINES.absent % (who if who else "Nobody"))
+		if t==g:
+			return answer(g,LINES.self)
+		group = [t]
+	var went := []
+	var down := []
+	var soon := []
+	for t in group:
+		if t.fight.player.health<=0:
+			down.append(t.who)
+		elif world.tick-t.went<world.GOES_EVERY:
+			soon.append(t.who)
+		else:
+			world.put_at(t,stop[1])
+			world.tell(t.who,LINES.sent % [g.who,stop[0]],true)
+			went.append(t.who)
+	if went:
+		answer(g,LINES.gone % [stop[0],", ".join(went)])
+	if down:
+		answer(g,LINES.stay % ", ".join(down))
+	if soon:
+		answer(g,LINES.wait % ", ".join(soon))
+	return "sends %s to %s" % [", ".join(went),stop[0]] if went else ""
+
+# Everybody about them on the same floor but lucids, who go where their friend goes, and
+# whoever is unseen.
+func near(g) -> Array:
+	var m = g.fight.motion
+	return host.world.people.values().filter(func(t):
+		return t!=g and t.peer and t.fight.motion.storey==m.storey and t.fight.motion.point.distance_to(m.point)<=Protocol.NEAR)
 
 static func to_font(motion) -> Vector2:
 	return motion.return_point(Atlas.surface(motion.map,motion.point))

@@ -415,4 +415,4 @@ If your connection drops, or your host restarts the server, the game goes on try
 
 Your host can see your account name, your traveler and the internet address you connect from. Your host cannot see your password.
 
-**A game master** is somebody your host trusts to help from inside the game. They can get you unstuck, put you back on your feet, bring you to them or send you away for ten minutes, and change the sky. You are always told who did it, and your host’s log has all of it. They can’t give or take anything, and they see no more about you than any other player.
+**A game master** is somebody your host trusts to help from inside the game. They can get you unstuck, put you back on your feet, bring you to them, send you to another place or away for ten minutes, and change the sky. You are always told who did it, and your host’s log has all of it. They can’t give or take anything. **They can be near without your seeing them,** and then they see and hear what anybody standing there would. Your host’s log says when.

@@ -78,7 +78,7 @@ static func wrapped(font: Font,line: String,across: float) -> Array:
 func _draw():
 	if not fight:
 		return
-	gauge(20,"Invincible" if fight.invincible else "Health",fight.player.health,
+	gauge(20,"Unseen" if fight.unseen else "Invincible" if fight.invincible else "Health",fight.player.health,
 		fight.player.vitality,GOLD if fight.invincible else Color("c85342"))
 	var beat := throb()
 	if beat>.02:

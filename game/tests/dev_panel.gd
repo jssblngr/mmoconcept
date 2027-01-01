@@ -29,6 +29,9 @@ class Net:
 	var asked := []
 	func master(verb: String,what:=""):
 		asked.append([verb,what])
+	var near := []
+	func near_me() -> Array:
+		return near
 	func pick():
 		asked.append(["pick"])
 	func call_out():
@@ -332,25 +335,44 @@ func masters():
 	scene.net = net
 	key(KEY_F12,true)
 	check(not dev.visible and not List.master(scene),"nobody is one until the server says so")
-	net.gm = {"unhurt":false,"cloak":false,"sky":"","hours":0}
+	net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0}
 	key(KEY_F12,true)
 	check(dev.visible and List.heading(scene)=="Game master" and List.foot(scene)==List.MASTERS,"then it is their own list")
 	var all := items().map(func(i): return i.id)
-	check(all.size()==22 and "body" not in all and "erase" not in all and "lesson" not in all,"%d things, and nothing from development" % all.size())
+	check(all.size()==25 and "body" not in all and "erase" not in all and "lesson" not in all,"%d things, and nothing from development" % all.size())
 	check(items().all(func(i): return not i.kept),"nothing of it is kept in a save")
 	check(items().filter(func(i): return i.asks).map(func(i): return i.id)==["away"],"one of them asks first")
 	# Nobody chosen, and then somebody.
-	for id in ["go","fetch","up","free","away"]:
+	for id in ["go","fetch","send","up","free","away"]:
 		check(dev.find(id).no==List.NOBODY and not dev.use(id),"%s needs somebody" % id)
 	net.selected = "Nell"
 	check(dev.find("go").no=="Nell is not in the world.","who is here")
 	net.selected = "Thorn"
 	net.asked.clear()
-	for id in ["unhurt","cloak","hour","sky_storm","choose","go","fetch","up","free","say"]:
+	for id in ["unhurt","unseen","cloak","hour","sky_storm","choose","go","fetch","up","free","say"]:
 		check(dev.use(id),id+" can be done")
-	check(net.asked==[["unhurt","on"],["cloak",""],["hour",""],["sky","storm"],["pick"],["go","Thorn"],["fetch","Thorn"],["up","Thorn"],["free","Thorn"],["call"]],"and is asked of the server: %s" % [net.asked])
+	check(net.asked==[["unhurt","on"],["unseen","on"],["cloak",""],["hour",""],["sky","storm"],["pick"],["go","Thorn"],["fetch","Thorn"],["up","Thorn"],["free","Thorn"],["call"]],"and is asked of the server: %s" % [net.asked])
 	check(net.sent.is_empty() and not scene.fight.invincible,"which decides")
 	net.asked.clear()
+	# Somebody, or everybody near, to a place on the list. The list says for whom it is.
+	check(dev.find("send_near").no=="Nobody is near you.","nobody near")
+	net.near = ["Ash","Thorn","Wren"]
+	check("Ash, Thorn and Wren" in dev.find("send_near").does,"who is near: "+dev.find("send_near").does)
+	check(List.crowd(["A","B","C","D","E","F","G","H"])=="A, B, C, D, E and 3 others" and List.crowd(["A"])=="A","told in short when they are many")
+	for pair in [["send","Thorn"],["send_near","*"]]:
+		dev.show()
+		check(dev.use(pair[0]) and scene.landmarks.visible and scene.landmarks.whom==pair[1] and net.asked.is_empty(),"%s opens the list of places" % pair[0])
+		scene.landmarks.hide()
+		scene.landmarks.chosen.emit("The fort",Vector2.ZERO,"","0:3")
+		check(net.asked==[["send","0:3 "+pair[1]]] and net.sent.is_empty(),"and the place chosen is where they go: %s" % [net.asked])
+		net.asked.clear()
+	dev.show()
+	check(dev.use("places") and scene.landmarks.whom=="","their own list is for themselves")
+	scene.landmarks.hide()
+	scene.landmarks.chosen.emit("The fort",Vector2.ZERO,"","0:3")
+	check(net.asked.is_empty() and net.sent==[["goto","0:3",""]],"and takes them there")
+	net.sent.clear()
+	dev.show()
 	check(dev.use("away") and dev.asking=="away" and net.asked.is_empty(),"sending somebody away asks first")
 	dev.queue_redraw()
 	await process_frame
@@ -370,8 +392,11 @@ func masters():
 	for id in ["unhurt","cloak","sky_storm"]:
 		check(dev.find(id).on,id+" is lit")
 	check(dev.use("time") and dev.use("sky") and dev.use("unhurt") and net.asked.slice(1)==[["time",""],["sky",""],["unhurt","off"]],"and can be taken back")
+	net.gm.unseen = true
+	check(dev.find("unseen").on and dev.find("unhurt").no and dev.use("unseen") and net.asked.back()==["unseen","off"],"unseen, nothing hurts them anyway")
+	net.gm.unseen = false
 	scene.fight.player.health = 0
-	check(not dev.find("stand").no and dev.find("unhurt").no and dev.find("go").no and dev.find("fetch").no and not dev.find("up").no,"down, they can get up and raise others")
+	check(not dev.find("stand").no and dev.find("unhurt").no and dev.find("unseen").no and dev.find("go").no and dev.find("fetch").no and dev.find("send").no and dev.find("send_near").no and not dev.find("up").no,"down, they can get up and raise others")
 	scene.fight.player.health = scene.fight.player.vitality
 	net.dev = true
 	check("body" in items().map(func(i): return i.id),"a development server adds its own")

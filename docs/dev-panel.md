@@ -57,17 +57,20 @@ The creator decided on 1 January 2027 that some of this may go over the network.
 
 | Button | Does |
 | --- | --- |
-| Nothing hurts | Nothing can hurt them. They learn nothing meanwhile, and for a minute after. |
+| Nothing hurts | Nothing can hurt them, and no creature minds them. They learn nothing meanwhile, and for a minute after. |
+| Unseen | Nobody sees or hears them or is told that they are there. They can only look and go about. It lasts until it is pressed again. |
 | Get up | Back on their own feet, where they fell |
 | Go to a place… | The list of places, whether or not `teleport` is on |
 | The cloak | The hooded figure, so that everybody sees who is at work |
 | An hour on / The right time | For the whole world. Less than a day, and back. |
 | Clear, Fair, Cloudy, Drizzle, Storm, Thunder / As it comes | Holds the sky for the whole world, or lets it go |
-| Choose somebody… | Opens the Travelers page. Whoever is picked there is who the next five are for. |
+| Choose somebody… | Opens the Travelers page. Whoever is picked there is who the next six are for. |
 | Go to them / Bring them here | To where they are, or to where the game master is |
+| Send them to a place… | Opens the list of places for them. The game master stays. |
 | Back on their feet | With all their health, where they lie |
 | Get them unstuck | To the nearest font, from below ground too |
 | Send them away… | Asks first. Signs them out, for ten minutes. |
+| Everybody near you: Send them all to a place… | The same for everybody within 15 metres, whose names it says |
 | Say something to all… | One line that everybody who is signed in reads |
 
 **Never on it:** accounts, invitations, passwords, backups, restoring, stopping the server and making somebody a game master.

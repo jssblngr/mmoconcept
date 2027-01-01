@@ -84,6 +84,10 @@ const CH_WORK := 3
 # stays a little below. Godot sends each message off by itself, so no two ever
 # share a datagram, however small. tests/hands.gd measures both.
 const DATAGRAM := 1350
+# A game master sends everybody near them somewhere (server/gm.gd near): who that is in
+# what they ask for, and how near, in metres.
+const NEAR_ME := "*"
+const NEAR := 15.0
 
 # Client and server must hold the same workshop tiles (world/baked). The
 # hello carries this digest and the server refuses a different one.

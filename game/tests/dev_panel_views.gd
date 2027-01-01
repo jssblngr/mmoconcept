@@ -18,6 +18,8 @@ class Net:
 	var who := "Mara"
 	var selected := ""
 	var shares := {"names":["Mara","Thorn"]}
+	var near := []
+	func near_me() -> Array: return near
 	func master(_verb: String,_what:=""): pass
 	func pick(): pass
 	func call_out(): pass
@@ -47,11 +49,12 @@ func point(id: String):
 func master():
 	scene.net = Net.new()
 	scene.net.dev = false
-	scene.net.gm = {"unhurt":false,"cloak":false,"sky":"","hours":0}
+	scene.net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0}
 	scene.dev.toggle()
 	await shot("master")
 	scene.net.selected = "Thorn"
-	scene.net.gm = {"unhurt":true,"cloak":false,"sky":"storm","hours":2}
+	scene.net.gm = {"unhurt":true,"unseen":false,"cloak":false,"sky":"storm","hours":2}
+	scene.net.near = ["Ash","Thorn","Wren"]
 	scene.fight.invincible = true
 	scene.hud.queue_redraw()
 	await shot("master_on")
@@ -59,6 +62,20 @@ func master():
 	await shot("master_pointed")
 	scene.dev.use("away")
 	await shot("master_asking")
+	scene.dev.asking = ""
+	point("send_near")
+	await shot("master_group")
+	scene.dev.use("send_near")
+	await shot("master_places")
+	scene.landmarks.hide()
+	# Unseen: pale to themselves, and the bar says it.
+	scene.net.gm.unseen = true
+	scene.fight.unseen = true
+	scene.hero.seem(true)
+	settle()
+	await shot("master_unseen")
+	scene.hero.seem(false)
+	scene.fight.unseen = false
 	scene.fight.invincible = false
 	scene.dev.hide()
 	scene.net.free()

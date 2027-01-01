@@ -6,10 +6,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ## 0.108 · The game master's panel · 1 January 2027
 
-- **Your host can make somebody a game master,** who can help from inside the game: get you unstuck, put you back on your feet, bring you to them, or send somebody away who spoils it for the others.
+- **Your host can make somebody a game master,** who can help from inside the game: get you unstuck, put you back on your feet, bring you to them, take a whole group somewhere, or send somebody away who spoils it for the others.
 - **You are always told who did it.** And everything they do is written in the server's log.
 - **They may wear the hooded cloak,** and now and then the sky does as they please.
-- **They gain nothing by it.** While nothing can hurt them they learn nothing, and what they bring down leaves nothing.
+- **They can also be there unseen,** and see and hear what anybody standing there would. Your host's log says when.
+- **They gain nothing by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing.
 - **Hosts:** it is one word in the server's console. [How](host-guide.md#game-masters)
 - **Host and players update together.** Travelers keep everything.
 

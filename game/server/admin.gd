@@ -78,7 +78,7 @@ static func run(host,vault,line: String) -> String:
 				lines.append(host.load_line())
 				for who in host.by_character:
 					var s = host.sessions.get(host.by_character[who])
-					lines.append("  %s (%s)" % [who,s.account.name if s else "?"])
+					lines.append("  %s (%s)%s" % [who,s.account.name if s else "?"," · unseen" if host.world.hidden.has(who) else ""])
 			else:
 				lines.append("Server not running.")
 			return "\n".join(lines)

@@ -122,6 +122,57 @@ func mara():
 	await until(func(): return coast.weather.cloud>.95 and coast.weather.fall>.5 and coast.dev.find("sky_storm").on,"over her",600)
 	await until(func(): return seen("Thorn tried"),"Thorn has tried all of it",3600)
 	check(net.gm.unhurt and net.gm.sky=="storm","and changed none of it")
+	# Nobody sees her, and she sees and hears them.
+	check(coast.dev.use("unseen"),"unseen")
+	await until(func(): return net.gm.unseen and coast.fight.unseen and not coast.hero.veil.is_empty() and coast.dev.find("unseen").on,"her own bar says so, and she is pale to herself",300)
+	check(net.prediction.neighbors.is_empty() or net.prediction.neighbors.size()==1,"still told of Thorn")
+	mark("veiled")
+	await until(func(): return said("Is she gone?"),"she hears Thorn",1800)
+	check(net.others.has("Thorn"),"and sees them")
+	var from := here()
+	# Straight through them, which both ends have to think possible.
+	var there: Vector2 = net.about.Thorn[0]
+	var way: Vector2 = from.direction_to(there)
+	var off := 0.0
+	coast.following = true
+	for i in 90:
+		net.play(way,1./60)
+		await physics_frame
+		off = maxf(off,net.prediction.offset.length())
+	coast.following = false
+	await still(30)
+	check(here().distance_to(from)>from.distance_to(there)+1 and off<.3,"she walks, through Thorn, and the server agrees where (%.1f m, %.1f to them, %.2f off at most)" % [here().distance_to(from),from.distance_to(there),off])
+	net.send("say","","Here I am.")
+	await until(func(): return coast.fight.events.has(Gm.LINES.mute),"nobody hears her, and she is told so",300)
+	# Out and in again, and still nobody hears of her.
+	net.sign_out()
+	await still(60)
+	net.quick_login("Mara")
+	await until(func(): return net.online and net.gm.get("unseen")==true and coast.fight.unseen,"back, and as unseen as before",1800)
+	await until(func(): return net.others.has("Thorn") and "Mara" in net.shares.names,"among the others",600)
+	await still(60)
+	mark("back")
+	await until(func(): return seen("Thorn alone"),"Thorn has seen and heard nothing of it",3600)
+	if not coast.dev.visible:
+		key(KEY_F12,true)
+	check(coast.dev.use("unseen"),"and here she is")
+	await until(func(): return not net.gm.unseen and not coast.fight.unseen and coast.hero.veil.is_empty() and coast.fight.invincible,"as herself again",300)
+	mark("shown")
+	await until(func(): return seen("Thorn sees"),"for Thorn as well",3600)
+	net.selected = "Thorn"
+	# Everybody near her to a place on the list, and she stays.
+	if not coast.dev.visible:
+		key(KEY_F12,true)
+	await until(func(): return net.near_me()==["Thorn"],"Thorn is near",300)
+	var stays := here()
+	check(coast.dev.use("send_near") and coast.landmarks.visible and coast.landmarks.whom=="*","the list of places, for everybody near")
+	var font: Array = preload("res://content.gd").data("landmarks").groups[3].stops[0]
+	coast.landmarks.hide()
+	coast.landmarks.chosen.emit(font[0],font[1],font[2],"3:0")
+	await until(func(): return not net.others.has("Thorn") and coast.fight.events.has(Gm.LINES.gone % [font[0],"Thorn"]),"Thorn is off, and she is told",600)
+	check(here().distance_to(stays)<.1,"she stays")
+	await until(func(): return seen("Thorn sent"),"Thorn is there",3600)
+	key(KEY_F12,true)
 	# Out with them.
 	check(coast.dev.use("away") and coast.dev.asking=="away","it asks first")
 	await still(30)
@@ -141,13 +192,15 @@ func thorn():
 	check(net.gm.is_empty(),"and nothing tells them how")
 	# A client that has been tampered with.
 	var at := here()
-	net.gm = {"unhurt":false,"cloak":false,"sky":"","hours":0}
+	net.gm = {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0}
 	key(KEY_F12,true)
 	check(coast.dev.visible,"they can open a panel of their own making")
 	net.selected = "Mara"
-	for id in ["unhurt","cloak","hour","sky_clear","go","fetch","free","up"]:
+	for id in ["unhurt","unseen","cloak","hour","sky_clear","go","fetch","free","up"]:
 		coast.dev.use(id)
 	net.master("away","Mara")
+	net.master("send","3:0 *")
+	net.master("send","3:0 Mara")
 	net.master("say","I am in charge now.")
 	net.send("goto","0:3")
 	await still(180)
@@ -157,6 +210,27 @@ func thorn():
 	net.gm = {}
 	net.selected = ""
 	mark("Thorn tried")
+	await until(func(): return seen("veiled"),"Mara goes unseen",3600)
+	await until(func(): return not net.others.has("Mara") and "Mara" not in net.shares.names,"she is nowhere, and on no list",600)
+	net.send("say","","Is she gone?")
+	# Every step until she is back: she walks, speaks, signs out and signs in meanwhile.
+	var told := []
+	for i in 7200:
+		if seen("back") or seen("failed"):
+			break
+		if net.others.has("Mara") or "Mara" in net.shares.names or net.prediction.neighbors.size()>0 or said("Here I am.") or said("arrived"):
+			told.append(i)
+		net.play(Vector2.ZERO,1./60)
+		await physics_frame
+	check(seen("back") and told.is_empty(),"and stays so, whatever she does: %s" % [told.slice(0,5)])
+	mark("Thorn alone")
+	await until(func(): return seen("shown"),"she shows herself",3600)
+	await until(func(): return net.others.has("Mara") and net.others.Mara.visible and "Mara" in net.shares.names,"there she is again",600)
+	mark("Thorn sees")
+	var font: Array = preload("res://content.gd").data("landmarks").groups[3].stops[0]
+	await until(func(): return here().distance_to(font[1])<5 and said(Gm.LINES.sent % ["Mara",font[0]]),"sent to the font, and told by whom",3600)
+	await until(func(): return not net.others.has("Mara"),"without her",300)
+	mark("Thorn sent")
 	await until(func(): return net.phase=="gate" and not net.online,"sent away",3600)
 	check("sent you away" in net.gate.status.text,"and told so: "+net.gate.status.text)
 	await still(60)

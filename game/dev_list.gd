@@ -21,6 +21,7 @@ extends RefCounted
 
 const Wardrobe = preload("res://wardrobe.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Protocol = preload("res://protocol.gd")
 # The studies, in the order of traveler.gd preview_fern.
 const STUDIES := ["Painted traveler","Fern","Fern human • equipped gear","Tide","Tide human • equipped gear",
 	"Knott","Knott • equipped gear","Frosk","Frosk • equipped gear","Male Alder","Male Alder • equipped gear",
@@ -159,13 +160,16 @@ static func gm(coast) -> Array:
 	var them: String = NOBODY if not who else "" if here else "%s is not in the world." % who
 	var both: String = them if them else up
 	var name: String = who if who else "them"
+	var near: Array = net.near_me()
 	var columns := [[
 		["Yourself",[
-			[item("unhurt","Nothing hurts","Nothing can hurt you. Meanwhile you learn nothing, and what you bring down leaves nothing.",
-				net.master.bind("unhurt","off" if now.get("unhurt") else "on"),{"on":now.get("unhurt")==true,"no":up}),
+			[item("unhurt","Nothing hurts","Nothing can hurt you, and no creature minds you. Meanwhile you learn nothing, and what you bring down leaves nothing.",
+				net.master.bind("unhurt","off" if now.get("unhurt") else "on"),{"on":now.get("unhurt")==true,"no":up if up else "Not while you are unseen." if now.get("unseen") else ""}),
+			item("unseen","Unseen","Nobody sees or hears you, or is told that you are here. You can only look and go about. It lasts until you press it again, also when you sign out.",
+				net.master.bind("unseen","off" if now.get("unseen") else "on"),{"on":now.get("unseen")==true,"no":up})],
+			[item("cloak","The cloak","The hooded figure, so that everybody sees you are at work. Only a look.",net.master.bind("cloak"),{"on":now.get("cloak")==true}),
 			item("stand","Get up","Back on your feet where you lie, with all your health.",net.master.bind("up",net.who),{"no":"" if fallen else "You are on your feet."})],
-			[item("places","Go to a place…","A list of places to go to at once.",coast.open_landmarks,{"no":up}),
-			item("cloak","The cloak","The hooded figure, so that everybody sees you are at work. Only a look.",net.master.bind("cloak"),{"on":now.get("cloak")==true})]]],
+			[item("places","Go to a place…","A list of places to go to at once.",coast.open_landmarks,{"no":up})]]],
 		["The hour, for everybody",[
 			[item("hour","An hour on","The day goes on an hour for the whole world.",net.master.bind("hour")),
 			item("time","The right time","Takes back every hour you put on.",net.master.bind("time"),{"no":"" if now.get("hours",0)>0 else "It is right already."})]]],
@@ -178,10 +182,14 @@ static func gm(coast) -> Array:
 			[item("choose","Choose somebody…","Opens the Travelers page. Whoever you pick there is who the buttons below are for.",net.pick)],
 			[item("go","Go to them","Takes you to %s, wherever they are." % name,net.master.bind("go",who),{"no":both}),
 			item("fetch","Bring them here","Brings %s to you. They are told who did it." % name,net.master.bind("fetch",who),{"no":both})],
+			[item("send","Send them to a place…","Opens the list of places and sends %s to the one you press. You stay here. They are told who did it." % name,coast.open_landmarks.bind(who),{"no":both})],
 			[item("up","Back on their feet","Puts %s back on their feet where they lie, with all their health." % name,net.master.bind("up",who),{"no":them}),
 			item("free","Get them unstuck","Takes %s to the nearest font." % name,net.master.bind("free",who),{"no":both})],
 			[item("away","Send them away…","Signs %s out, for ten minutes at least." % name,net.master.bind("away",who),
 				{"no":them,"asks":"Send %s away? They are signed out at once and can come back in ten minutes." % name,"yes":"Send away","stay":"Let them be"})]]],
+		["Everybody near you: %d" % near.size(),[
+			[item("send_near","Send them all to a place…","Opens the list of places and sends %s to the one you press. You stay here. They are told who did it." % crowd(near),coast.open_landmarks.bind(Protocol.NEAR_ME),
+				{"no":up if up else "" if near else "Nobody is near you."})]]],
 		["Everybody",[
 			[item("say","Say something to all…","Write a line that everybody who is signed in reads, with your name to it.",coast.net.call_out)]]],
 		["The picture",[picture(coast)]],
@@ -189,6 +197,14 @@ static func gm(coast) -> Array:
 	if net.get("dev")==true:
 		columns[1].insert(2,["Development server",[[next_body(coast)]]])
 	return columns
+
+# "Ash, Thorn and Wren", and no more than fit.
+static func crowd(names: Array) -> String:
+	if names.size()<2:
+		return names[0] if names else "them"
+	if names.size()>6:
+		return "%s and %d others" % [", ".join(names.slice(0,5)),names.size()-5]
+	return ", ".join(names.slice(0,-1))+" and "+names[-1]
 
 static func skies(coast,which: String,label: String) -> Dictionary:
 	return item("sky_"+which,label,"Holds the sky so for the whole world, until you let it go or no game master is about.",
