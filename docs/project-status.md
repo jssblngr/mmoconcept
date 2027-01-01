@@ -66,7 +66,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I feel like we may be at the point where having it persistent would help with testing and improving the game." Something "usable for maybe 100 players", though "I'll realistically probably only get a few". Then: "Build update & backup".
 
-**On `main` and in the [downloads of 0.111.0](releases/0.111.0.md) since 1 January,** at the creator's word. Built and tested on Linux, not tried on a Mac or on a rented server. Tools and the host guide only. Nothing in the game has changed, nor its version.
+**On `main` since 1 January,** at the creator's word. Hosts get it with the first release after 0.106.0, which is to be [0.113.0](releases/0.113.0.md). Built and tested on Linux, not tried on a Mac or on a rented server. Tools and the host guide only. Nothing in the game has changed, nor its version.
 
 - **`sudo /opt/clearing/update.sh`** puts the newest published version on a Linux server. If that doesn't come up or loses anybody, the old version and its world come back by themselves. `undo` goes back later. On a bare server it installs one.
 - **Back Up Kettlewick.command** has your Mac fetch the server's backups, at once and then every night. The key it uses can do nothing else on the server.

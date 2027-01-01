@@ -97,7 +97,7 @@ This is a good proof that everything works, and good for evenings at home. The w
 
 ### Set it up
 
-1. Get **ThriceOwedServer-0.111.0-Windows.zip** from the [GitHub release](https://github.com/jssblngr/mmoconcept/releases), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
+1. Get the ZIP whose name begins with **ThriceOwedServer** and ends in **Windows** from the [newest GitHub release](https://github.com/jssblngr/mmoconcept/releases/latest), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
 2. Before extracting, right-click the ZIP, choose Properties, tick **Unblock** and choose OK. This stops Windows warning about each file inside.
 3. Extract to a plain folder such as `C:\ClearingServer`.
    - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.

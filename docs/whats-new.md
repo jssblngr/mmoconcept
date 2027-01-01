@@ -2,7 +2,7 @@
 
 What changed for players in each version, newest first. The [project status](project-status.md) has the full account of each one, with test routes and what is still unproven.
 
-Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.111.0](releases/0.111.0.md). Host and players need the same version.
+Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
 ## 0.113 · Both hands · 1 January 2027
 
