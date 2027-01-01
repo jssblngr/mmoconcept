@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"
 
-**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107 and the steadier running. No save changes.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107 and the steadier running. No save changes.
 
 - **[Key items](art/interface/key-items.jpg) (K)** is the third tab beside the satchel. In your pocket, still to find, and your tools. Whose a thing is stays open until its owner has said that they miss it.
 - **Who wants a thing is remembered as long as you have it.** Until now that was forgotten at midnight, while the thing stayed.
