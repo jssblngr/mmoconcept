@@ -142,7 +142,7 @@ func pages():
 		scene.panel.queue_redraw()
 		await settle(20)
 		await shoot("satchel_%d" % int(part*100))
-	scene.panel.hide()
+	scene.windows.close()
 	scene.converse("factor")
 	scene.talk.begin("factor",scene.book,scene.context())
 	await settle(20)

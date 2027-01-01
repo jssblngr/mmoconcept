@@ -1,7 +1,7 @@
 @tool
 extends "res://world/pieces/walk_in.gd"
 
-# The gaol at Fort Rostock, which the fort calls the Long Think (0.108). One long low house
+# The gaol at Fort Rostock, which the fort calls the Long Think (0.110). One long low house
 # of logs on a stone footing, the door at the east end toward the yard. First the guard
 # room; then bars from wall to wall with a gate in them; and behind those a passage with
 # four open cells on the north side and four shut ones on the south.

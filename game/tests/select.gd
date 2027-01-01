@@ -78,7 +78,7 @@ func run():
 	# Roster: names only, select from the list.
 	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Mara","Thorn"],"out":["Thorn"],"in":[],"friends":["Wren"]}))
 	key(KEY_O)
-	check(scene.panel.visible and scene.panel.page=="travelers" and net.roster.is_visible_in_tree(),"O opens the travelers page")
+	check(scene.windows.showing("travelers") and net.roster.is_visible_in_tree(),"O opens the travelers page")
 	await process_frame
 	var buttons: Array = net.roster.list.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion())
 	check(buttons.size()==3 and "Wren" in buttons[0].text and "away" in buttons[0].text,"a friend stays listed while away")
@@ -108,7 +108,7 @@ func run():
 	net.roster.refresh()
 	key(KEY_I)
 	key(KEY_S)
-	check(scene.panel.page=="travelers" and net.last_social==["friend","Thorn"],"letters stay in the search field")
+	check(not scene.panel.visible and net.last_social==["friend","Thorn"],"letters stay in the search field")
 	var press := InputEventKey.new()
 	press.keycode = KEY_ENTER
 	press.pressed = true
@@ -117,17 +117,19 @@ func run():
 	net.roster.find.text_submitted.emit("sorrel")
 	check(net.last_social==["friend","Sorrel"],"Enter adds a friend by name")
 	key(KEY_ESCAPE)
-	check(not net.roster.typing() and scene.panel.visible,"Escape leaves the field first")
+	check(not net.roster.typing() and scene.windows.social.visible,"Escape leaves the field first")
 	net.roster.find.text = ""
 	net.roster.refresh()
-	# One window at a time: talk and the pages never overlap.
+	# Talk and the windows never overlap.
 	key(KEY_C)
-	check(scene.panel.page=="character" and not net.roster.is_visible_in_tree(),"C turns to the character page")
+	check(scene.panel.page=="character" and scene.panel.visible and net.roster.is_visible_in_tree(),"C opens the character page beside it")
+	scene.make_way()
+	check(not scene.windows.any(),"what needs the room closes both")
 	scene.talk.begin("care",scene.book)
 	net.roster.toggle()
-	check(not scene.talk.visible and scene.panel.page=="travelers","a page closes the conversation")
+	check(not scene.talk.visible and scene.windows.showing("travelers"),"a page closes the conversation")
 	key(KEY_O)
-	check(not scene.panel.visible,"O again closes it")
+	check(not scene.windows.any(),"O again closes it")
 	# Command-click on empty ground clears. Plain click still steers.
 	click(Vector2(40,40),true)
 	check(net.selected=="" and not scene.following,"command-click elsewhere clears")

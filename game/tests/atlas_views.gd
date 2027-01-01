@@ -53,7 +53,7 @@ func run():
 	scene.set_physics_process(false)
 	await process_frame
 	var wanted := OS.get_cmdline_user_args()
-	var atlas = scene.panel.atlas
+	var atlas = scene.windows.chart.atlas
 	for label in SHOTS:
 		if wanted and label not in wanted:
 			continue
@@ -63,7 +63,7 @@ func run():
 		scene.fight.player.facing = Vector2(.4,.9).normalized()
 		scene.book.charts = how[1].duplicate()
 		atlas.shown = [] if label=="lifting" else scene.book.owned_charts()
-		scene.panel.hide()
+		scene.windows.close()
 		scene.open_page("map")
 		scene.present(Vector2.ZERO,0.0)
 		scene.hint.hide()
@@ -77,7 +77,7 @@ func run():
 		if wanted and label not in wanted:
 			continue
 		var how: Array = SIGNS[label]
-		scene.panel.hide()
+		scene.windows.close()
 		scene.motion.point = how[0]
 		scene.zoom = how[2]
 		scene.clock.skip(how[1]-scene.clock.hour)
@@ -92,7 +92,7 @@ func run():
 		await shot(label)
 		print(scene.bearing())
 	if wanted.is_empty() or "shop" in wanted:
-		scene.panel.hide()
+		scene.windows.close()
 		scene.motion.point = Vector2(1339,3857)
 		scene.stream.update(scene.motion.point)
 		scene.present(Vector2.ZERO,0.0)
@@ -104,7 +104,7 @@ func run():
 			scene.talk.begin(who,scene.book,{})
 			await shot("shop-"+who)
 	if wanted.is_empty() or "far-shop" in wanted:
-		scene.panel.hide()
+		scene.windows.close()
 		scene.book.glints = 12
 		scene.book.charts = []
 		for who in ["halfway","bridgewarden","eelcatcher","collier","watchman","marl"]:

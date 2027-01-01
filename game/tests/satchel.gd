@@ -272,9 +272,9 @@ func windows():
 	b.visits.append("pattern")
 	b.bag = {"grain":23,"dusk":1,"ember":1}
 	scene.refresh()
-	check(not "travelers" in panel.tabs() and scene.dock.pages().size()==6,"no travelers page alone")
+	check(panel.tabs()==["character","satchel","keys"] and scene.dock.pages()==["character","satchel","keys","abilities","ledger","map","system"] and scene.windows.of("travelers")==null,"no travelers page alone")
 	key(scene,KEY_O)
-	check(not panel.visible,"O does nothing alone")
+	check(not scene.windows.any(),"O does nothing alone")
 	key(scene,KEY_C)
 	await process_frame
 	check(panel.visible and panel.page=="character" and panel.part=="Mantle","C opens the character page")
@@ -340,9 +340,14 @@ func windows():
 	check(not b.stone and b.worn.Right=="torch","and an empty hand stows it")
 	b.profession = "Traveller"
 	key(scene,KEY_L)
-	check(panel.page=="ledger" and panel.ledger,"L turns the page")
-	key(scene,KEY_L)
-	check(not panel.visible,"L again closes it")
+	var skills = scene.windows.skills
+	check(skills.visible and skills.page=="ledger" and panel.visible and panel.page=="character","L opens the ledger beside it")
+	key(scene,KEY_A)
+	check(skills.visible and skills.page=="abilities","A turns the page there")
+	key(scene,KEY_A)
+	check(not skills.visible and panel.visible,"A again closes it, and that alone")
+	key(scene,KEY_C)
+	check(not scene.windows.any(),"and C the other")
 	for size in [Vector2(1280,720),Vector2(1280,800),Vector2(1720,720)]:
 		scene.get_window().size = size
 		await process_frame

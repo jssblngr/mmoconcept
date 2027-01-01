@@ -38,7 +38,7 @@ func run():
 	b.manage("Aim","remove")
 	check(b.materials.size()==3,"back to the three the rest of this test expects")
 	scene.open_bag(true)
-	var panel = scene.panel
+	var panel = scene.windows.skills
 	await process_frame
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -177,8 +177,9 @@ func run():
 		b.worn[slot] = ""
 	for item in Book.ITEMS:
 		b.bag[item] = 1
-	panel.ledger = false
-	panel.show()
+	panel.close()
+	panel = scene.panel
+	panel.open("satchel")
 	panel.selected = b.bag.keys()[0]
 	panel.refresh(b)
 	var seen := {}

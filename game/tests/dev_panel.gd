@@ -161,8 +161,15 @@ func old_keys():
 	for code in [KEY_T,KEY_Y,KEY_W,KEY_F9,KEY_N,KEY_K,KEY_X,KEY_S,KEY_R,KEY_D,KEY_F10,KEY_F7,KEY_J,KEY_U,KEY_Z,KEY_H]:
 		for shift in [false,true]:
 			for ctrl in [false,true]:
+				if code==KEY_K and not shift and not ctrl:
+					continue
 				key(code,shift,ctrl)
 				check(signs()==before,"%s%s%s does nothing alone any more" % ["Ctrl+" if ctrl else "","Shift+" if shift else "",OS.get_keycode_string(code)])
+	# K by itself has another use since 0.109, and only that one.
+	key(KEY_K)
+	check(scene.panel.visible and scene.panel.page=="keys" and not scene.fight.invincible,"K opens the key items, and nobody is spared for it")
+	key(KEY_K)
+	check(signs()==before,"and closes them")
 	for code in [KEY_E,KEY_B,KEY_L,KEY_C]:
 		key(code,true)
 		check(signs()==before,"nor Shift+%s" % OS.get_keycode_string(code))

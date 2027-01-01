@@ -77,8 +77,8 @@ func start(args):
 	gate.build(self)
 	roster = Roster.new()
 	roster.build(self)
-	coast.panel.guest = roster
-	coast.panel.add_child(roster)
+	coast.windows.social.guest = roster
+	coast.windows.social.add_child(roster)
 	coast.dock.fit()
 	refresh_server()
 	var mp: SceneMultiplayer = multiplayer
@@ -90,7 +90,6 @@ func start(args):
 	mp.server_disconnected.connect(on_lost)
 	mp.peer_packet.connect(on_packet)
 	coast.panel.request_change.connect(func(id,remove): send("wear",id,"off" if remove else "on"))
-	coast.hud.shared = true
 	coast.hud.hide()
 	coast.dock.hide()
 	if quick and target:
@@ -495,10 +494,10 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				phase = "select"
 				gate.show_characters(characters,data[1],true)
 			elif kind=="host":
-				lobby.note("Host · "+data[1])
-				coast.fight.log_event("Message from your host")
+				lobby.note("Host · "+data[1],20)
 			elif kind=="alert":
-				lobby.note(data[1])
+				# The log shows it now. Both keep it.
+				lobby.note(data[1],0)
 				coast.fight.log_event(data[1])
 			else:
 				lobby.note(data[1])
@@ -510,8 +509,7 @@ func teardown_world():
 	coast.stop()
 	coast.fight.events.clear()
 	coast.talk.hide()
-	if coast.panel.visible:
-		coast.panel.toggle()
+	coast.windows.close()
 	coast.system.hide()
 	coast.dev.hide()
 	if coast.landmarks:
@@ -730,10 +728,30 @@ func make_others():
 		if name_tag.ends_with("~"+who):
 			roster.refresh()
 
+# How often the server has put this traveller right of late, and by how much. Each is
+# seen as a small jerk, so F3 tells of them (coast.gd present). Going somewhere at once
+# is none.
+const FELT := .02
+const OF_LATE := 60000       # ms
+var corrected := []          # [when, metres]
+func heed_correction(by: float):
+	if online and by>FELT and by<=2.5:
+		corrected.append([Time.get_ticks_msec(),by])
+
+func reading() -> String:
+	var now := Time.get_ticks_msec()
+	while corrected and now-corrected[0][0]>OF_LATE:
+		corrected.pop_front()
+	var most := 0.0
+	for one in corrected:
+		most = maxf(most,one[1])
+	return "%d steps ahead of the server    Put right %d times in a minute%s" % [prediction.history.size(),corrected.size(),", by %d cm at most" % ceili(most*100) if corrected else ""]
+
 func snapshot(frame: Array):
 	var f = coast.fight
 	if not prediction.accept(f,frame,who):
 		return
+	heed_correction(prediction.correction)
 	var row = frame[1][who]
 	timeout = 6
 	if coast.drift and row.size()>39:

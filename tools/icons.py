@@ -128,6 +128,7 @@ CATALOGUE = {
         ("pottery", "delapouite/painted-pottery", "Pottery (reserve craft)", []),
     ],
     "hud": [
+        ("key", "lorc/key", "Key items", ["keys"]),
         ("health", "skoll/hearts", "Health gauge", ["health"]),
         ("balance", "delapouite/body-balance", "Balance gauge", ["balance"]),
         ("spirit", "lorc/aura", "Spirit gauge and Spirit lesson (Ena)", ["spirit", "Spirit"]),
@@ -298,6 +299,25 @@ CATALOGUE = {
         ("signpost", "delapouite/direction-sign", "Signpost", []),
         ("flag", "lorc/flying-flag", "Waypoint flag", []),
         ("drying-frames", "caro-asercion/clothesline", "Drying frames", []),
+    ],
+    # What people in Pebblewick are missing (game/data/needs.json). The rest of it is in
+    # the other groups, and in own/ (tools/lost_icons.py).
+    "lost": [
+        ("stool", "delapouite/bar-stool", "The short stool", ["key stool"]),
+        ("spoon", "lorc/spoon", "The good spoon", ["key spoon"]),
+        ("mug", "lorc/coffee-mug", "A blue cup", ["key cup"]),
+        ("ribbon", "lorc/ribbon", "A white ribbon", ["key ribbon"]),
+        ("bundle", "lorc/swap-bag", "A lunch in a cloth", ["key lunch"]),
+        ("bone", "lorc/crossed-bones", "A small bone", ["key knuckle"]),
+        ("whistle", "delapouite/whistle", "A tin whistle", ["key whistle"]),
+        ("oil-can", "delapouite/oil-can", "A can of oil", ["key oilcan"]),
+        ("arrow", "lorc/broadhead-arrow", "Maude the arrow", ["key maude"]),
+        ("pot", "delapouite/covered-jar", "A pot of fish glue", ["key gluepot"]),
+        ("waterskin", "delapouite/waterskin", "A full waterskin", ["key waterskin"]),
+        ("tally", "delapouite/tally-mark-5", "A notched stick", ["key tally"]),
+        ("jar", "caro-asercion/mason-jar", "A jar of purple", ["key shellpurple"]),
+        ("knot", "delapouite/knot", "A knotted cord", ["key cord"]),
+        ("hot-cup", "delapouite/coffee-cup", "A hot cup for Tovin", ["key hotcup"]),
     ],
 }
 

@@ -70,7 +70,7 @@ func shown(id: String) -> bool:
 # While one of these pages is open the bar can be changed. Otherwise a slip of
 # the hand could take something off it in a fight.
 func arranging() -> bool:
-	return coast.panel.visible and coast.panel.page in ["abilities","satchel"]
+	return coast.windows.showing("abilities") or coast.windows.showing("satchel")
 
 # ---------------------------------------------------------------- using it
 
@@ -79,7 +79,7 @@ func arranging() -> bool:
 func number(n: int,other: bool):
 	if n<1 or n>SLOTS:
 		return
-	var pointed: String = coast.panel.pointed()
+	var pointed: String = coast.windows.pointed()
 	if pointed and layout[n-1]!=pointed:
 		put(pointed,n-1)
 	else:
@@ -162,7 +162,7 @@ func real() -> bool:
 func keep():
 	if real():
 		Profile.keep(coast.net,"bar",{traveller():",".join(layout)+"|"+",".join(coming)+"|"+EDITION})
-	coast.panel.queue_redraw()
+	coast.windows.redraw()
 
 func recall():
 	whose = traveller()

@@ -169,7 +169,7 @@ static func study(coast):
 	var mode: int = (coast.hero.fern_preview+1)%STUDIES.size()
 	for figure in [coast.hero,coast.panel.actor]:
 		figure.preview_fern(mode)
-	coast.panel.refresh(coast.book)
+	coast.windows.refresh(coast.book)
 	say(coast,STUDIES[mode])
 
 static func sword(coast):

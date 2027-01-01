@@ -65,6 +65,7 @@ Playing together
 | E | Talk to someone, pick something up or use what is in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
+| K | Key items: what you carry for somebody, who has asked you for what, and what you have been lent |
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
 | 7, 8, 9, 0 | While a [friend’s lucid](#telling-them-what-to-do) walks with you: as they see fit, stay close, wait here, lead them |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
@@ -83,14 +84,16 @@ Playing together
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
 | F6 | Return to your traveler list |
-| F3, F4 | Frame rate and position. Hide the interface, and bring it back. |
+| F3, F4 | Frame rate and position, and with friends how often the server had to put you right. Hide the interface, and bring it back. |
 | F11 | Full screen, and back to what you had |
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
 
 You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name`, `/lucid Name`, `/unlucid` or `/who` into speech.
 
-The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
+The same pages open from the buttons at the lower right. They are in four windows: character, satchel and key items; abilities and ledger; the map; the travelers. Two windows fit side by side, more on a wide screen. When there is no room for another, the one that was open longest closes. Press a page's key again to close its window, or Escape to close them all.
+
+**What people say and what has just happened** shows at the lower left and fades after a few seconds. **Chat** and **Activity** below it open what has gone before. Scroll with the pointer on it to go further back, and click the same button to fold it again. Alone there is only Activity.
 
 **Keys don't stop you.** You can open a page, pick something up or speak to somebody while running. A click stops you, and so does Esc when nothing is open. Resting, starting a piece of work and the System window stop you too, because you do those standing.
 
@@ -241,7 +244,7 @@ Some hosts let you ask residents questions of your own. If so, a box under the c
 In Pebblewick
 -------------
 
-People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is written at the bottom of your satchel. Tomorrow it will be something else.
+People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is under **Key items** (K), beside your satchel: what it is, whom it is for once they have told you, and who is still waiting for something. Tomorrow it will be something else.
 
 The lighthouse stands on the bluff northwest of the town. Follow the signpost from the North Beach road. Anybody may go up. It is a good many stairs, and at the top the view turns with you as you walk round the rail.
 
@@ -322,7 +325,7 @@ Fishing and making
 
 Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod, and things to put on your hook. Bait brings what lives on the bottom, and a lure brings what hunts. **Q** changes what is on it before you cast. Bread costs nothing and always works. Bait is gone once a fish has taken it. A lure lasts until one gets away with it.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. The rod is with your key items (**K**), and in your hands only while you fish. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod, and things to put on your hook. Bait brings what lives on the bottom, and a lure brings what hunts. **Q** changes what is on it before you cast. Bread costs nothing and always works. Bait is gone once a fish has taken it. A lure lasts until one gets away with it.
 - **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
 - **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 

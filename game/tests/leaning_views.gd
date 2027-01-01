@@ -34,7 +34,7 @@ func be(who: String,told: Array):
 	b.visits.append_array(told.map(func(id): return "class "+id))
 	b.heard = {}
 	b.materials = {}
-	scene.panel.leaning = true
+	scene.windows.skills.leaning = true
 	scene.refresh()
 
 func shot(label: String):
@@ -46,15 +46,15 @@ func shot(label: String):
 
 func ledger(label: String,over:="",mouse:=Vector2(-1,-1)):
 	scene.talk.hide()
-	scene.panel.open("ledger")
-	scene.panel.hover = mouse
+	scene.windows.skills.open("ledger")
+	scene.windows.skills.hover = mouse
 	if over:
-		scene.panel.hover = scene.panel.chart.position+scene.panel.chart.at(scene.Services.Lean.DATA.classes[over].spot)
-	scene.panel.queue_redraw()
+		scene.windows.skills.hover = scene.windows.skills.chart.position+scene.windows.skills.chart.at(scene.Services.Lean.DATA.classes[over].spot)
+	scene.windows.skills.queue_redraw()
 	await shot(label)
 
 func speak(label: String,id: String,key:=""):
-	scene.panel.hide()
+	scene.windows.close()
 	var context: Dictionary = scene.context()
 	context.company = 1
 	scene.talk.begin(id,scene.book,context)
@@ -90,7 +90,7 @@ func run():
 			"books":
 				be("fighter",[])
 				scene.book.collect("captain","Force")
-				scene.panel.leaning = false
+				scene.windows.skills.leaning = false
 				await ledger("ledger-books")
 			"fighter":
 				be("fighter",["mauler","anchor"])

@@ -1132,6 +1132,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## 0.109 · Windows, key items and the log
+
+- **[windows.gd](../game/windows.gd) keeps the four windows.** Each is a [satchel.gd](../game/satchel.gd) told which pages are its own. Only the one with the character has a mirror, only the map’s an atlas and only the ledger’s a chart. `of` finds the window of a page, `turn` opens or closes it, `arrange` stands them side by side from the right and closes the oldest when there is no room. `coast.panel` is still the one with the satchel.
+- **[key_items.gd](../game/key_items.gd) only reads:** the coal, `errands` ([needs.gd](../game/needs.gd)) and the marks among `visits`. It gives the same for solo play, the server and a client, and `tests/key_items.gd` compares them.
+- **`errands.asked` is sent to the client** with `held` and `helped`, without its days, and `tidy` keeps it past midnight for as long as the thing is held. That is the change to the protocol, now 100. It is nothing the traveler hasn’t been told in a conversation.
+- **A new thing in needs.json** wants a picture under "key " and its name in `PICTURES` ([vellum.gd](../game/vellum.gd)), and a colour there or in `TINTS`. The test says what is missing.
+- **A new loan** wants a line in `tools` of key_items.gd. A mark alone is seen nowhere.
+- **[tidings.gd](../game/tidings.gd) is the lower left corner:** both kinds of lines, the tabs and what has gone before. It hangs under [hud.gd](../game/hud.gd), so it is hidden and shown with the gauges. [hearth.gd](../game/hearth.gd) gives it what is said, and the field to type in.
+- **It takes the log from the encounter** it is shown: `log_event` counts `unread`, and every frame the corner takes as many from the end of `events`. That list still holds three, because it is also what the server sends.
+
 ## 0.107 · The rest of the map
 
 - **Six more entries in [maps.json](../game/data/maps.json), and six more colours on `regions.png`.** Selling, paying, saving and the fog are as they were in [0.55](#055--the-map-and-the-signposts). [atlas.py](../tools/atlas.py) keeps the corners of each part (`FAR`), and lays the new ones only on what no map had.

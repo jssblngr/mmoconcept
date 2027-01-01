@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.108).
+# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.110).
 #
 # Server only, and only the host's own commands put anybody here (admin.gd jail, free and
 # jailed): nothing a client sends can. The open cells of the same house are for anybody to
