@@ -13,7 +13,7 @@ class Net:
 	var dev := true
 	var online := true
 	var others := {}
-	var lobby := {"input":{"visible":false},"visible":true}
+	var lobby := {"input":{"visible":false},"visible":true,"expanded":false}
 	var gm := {}
 	var who := "Mara"
 	var selected := ""
