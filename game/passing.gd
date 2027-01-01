@@ -9,7 +9,8 @@ extends Node3D
 # always in what one is told (picture.gd), and nobody walks 15 m between two words of it.
 # So a game master who is suddenly there has come, and one who is suddenly not has gone,
 # or has been set down somewhere else. What the server does with them is over in a
-# moment, as ever, and they can be met, spoken to and hit from that moment on.
+# moment, as ever, and they can be met, spoken to and hit from that moment on. Going
+# unseen is going too: nobody is told of them any more.
 
 const Wardrobe = preload("res://wardrobe.gd")
 const Moonglow = preload("res://moonglow.gd")
@@ -175,7 +176,8 @@ func advance(dt: float):
 # are one no longer, or have been set down somewhere else.
 func watch():
 	var hero = coast.hero
-	var one: bool = hero.shining!=null and not coast.aboard()
+	# Nobody sees a game master who is unseen (server/gm.gd), so to the others they have gone.
+	var one: bool = hero.shining!=null and not coast.fight.unseen and not coast.aboard()
 	var at: Vector2 = coast.motion.point
 	var here := _at.is_finite() and _at.distance_to(at)<LEAP
 	if one and not (_was and here) and not (coast.drift and coast.drift.out()):

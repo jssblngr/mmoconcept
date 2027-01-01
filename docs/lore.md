@@ -671,7 +671,7 @@ It also gives something to people nobody brings along. Until now only somebody w
 
 ## The Evenfolk
 
-*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.110. **The name is decided.** The story, the rules and every line below are proposals.*
+*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.111. **The name is decided.** The story, the rules and every line below are proposals.*
 
 ![One of them in front and from behind: a hooded coat like an evening sky, with stars above and the last of the sun along the hem, one hand of gold light and one of blue, and three linked rings on the back](art/evenfolk/figure.jpg)
 
@@ -724,6 +724,7 @@ And of the name, when it had been proposed: "Call them the Evenfolk".
 | A game master turns up from nowhere | The Earth is one piece all the way through, and he owes them. He opens where they ask, and lets them in again when they're done |
 | They can be anywhere at once | The same. Others he only carries when they've fallen. Them he carries standing up |
 | Nobody can tell who they are, and there is nobody in the hood | They gave it back. The body is borrowed for the evening. What is in the hood is more sky, a long way off |
+| They can be there [unseen](dev-panel.md#the-game-masters-list) | Nobody has lent them anything yet. There is no body to see, and no hands to do anything with |
 | The right hand is gold | The Sun's. It sets people on their feet, like a healer's ember, and doesn't cost anybody anything |
 | The left hand is blue | The Moon's. By it they can be heard by everybody at once, and ask him for another hour, or other weather |
 | The hem of the coat | The one hour when all three are in: the Sun just going, the Moon just up, and the Earth underneath, where he always is |
@@ -733,7 +734,7 @@ And of the name, when it had been proposed: "Call them the Evenfolk".
 | A player becomes one | Somebody noticed. It's never the one who asked |
 
 **What holds them back.** Tolkien's wizards were sent in the bodies of old men and forbidden to rule. These have rules of the same kind, and each is one that a game master needs anyway.
-1. **Never for themselves.** A lender pays only when the favour is for somebody else. They win nothing, learn nothing and take nothing home. *(This is [play and work apart](dev-panel.md#the-part-that-needs-a-decision-first).)*
+1. **Never for themselves.** A lender pays only when the favour is for somebody else. They win nothing, learn nothing and take nothing home. *(This is [play and work apart](decisions.md#1-january--the-game-masters-panel).)*
 2. **Only what has come undone.** They'll shift the wall you're stuck in. They won't tell you what's behind it.
 3. **They don't do it for you.** They won't fight for you, or finish anything you began. "You were doing so well."
 4. **Every coming uses some of it up.** So they don't come for nothing, and they don't stay. Nobody knows how much any of them has left, and that includes them.

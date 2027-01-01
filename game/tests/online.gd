@@ -576,6 +576,12 @@ func ask(c: Conn):
 	var seen: int = c.of(Protocol.S_PICTURE).size()
 	await wait(func(): return c.of(Protocol.S_PICTURE).size()>seen+20)
 	check(here.is_finite() and here.distance_to(place(c.of(Protocol.S_PICTURE).back(),"Ember"))<1.0,"a client that asks to teleport is not moved")
+	# Nor does one do anything that asks for what a game master may do (0.110, server/gm.gd).
+	for pair in [["unhurt","on"],["unseen","on"],["send","3:0 *"],["hour",""],["sky","storm"],["say","I am in charge now."],["away","Ember"],["gm","ash"]]:
+		c.json(["gm",pair[0],pair[1]])
+	seen = c.of(Protocol.S_PICTURE).size()
+	await wait(func(): return c.of(Protocol.S_PICTURE).size()>seen+20)
+	check(c.state=="connected" and c.of(Protocol.S_GM).is_empty() and not c.of(Protocol.S_NOTICE).any(func(n): return n[0]=="gm"),"nor is one a game master for asking")
 
 # Fort Rostock, inside: a place on the list of landmarks (data/landmarks.json).
 const FORT := "0:3"

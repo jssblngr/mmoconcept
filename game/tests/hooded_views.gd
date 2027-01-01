@@ -7,6 +7,7 @@
 #   walk:H  the traveller who is played, as each of them, at a walk
 #   pass:H  a game master who comes, and one who goes (passing.gd), at so many moments of it
 #   film:H  the same as so many pictures, twenty to the second, for a film
+#   pale:H  a game master on their own screen, seen and unseen
 #   large   twice as large, and nothing on the screen but the world: for the documents
 extends SceneTree
 
@@ -36,6 +37,8 @@ func run():
 			await walk(float(arg.get_slice(":",1)))
 		elif arg.begins_with("pass:"):
 			await passing(float(arg.get_slice(":",1)))
+		elif arg.begins_with("pale:"):
+			await pale(float(arg.trim_prefix("pale:")))
 		elif arg.begins_with("film:"):
 			await film(float(arg.get_slice(":",1)))
 	quit()
@@ -206,6 +209,23 @@ func passing(hour: float):
 			RenderingServer.render_loop_enabled = false
 		RenderingServer.render_loop_enabled = true
 		scene.free()
+
+# As pale as a game master is on their own screen while nobody else sees them.
+func pale(hour: float):
+	var scene = await coast(hour)
+	scene.hud.hide()
+	scene.dock.hide()
+	scene.play_as("gamemaster")
+	scene.zoom = 6
+	for on in [false,true]:
+		scene.fight.unseen = on
+		scene.hero.seem(on)
+		for i in 300:
+			scene.present(Vector2.ZERO,1.0/60)
+		for i in 3:
+			await process_frame
+		shoot(root,"%s_%02d"%["unseen" if on else "seen",int(hour)])
+	scene.free()
 
 func town(hour: float):
 	var scene = await coast(hour)

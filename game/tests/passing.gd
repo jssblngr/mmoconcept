@@ -47,6 +47,7 @@ func run():
 	await coming()
 	await elsewhere()
 	await going()
+	await veiled()
 	await cloaked()
 	await oneself()
 	await lights()
@@ -158,6 +159,27 @@ func going():
 	await pass_time(Passing.GOING+.2)
 	check(not is_instance_valid(was) and passing.acts.is_empty(),"and have gone")
 
+# One who goes unseen has gone, and comes again where they are seen again. Nothing is
+# told of it but that they aren't there (world.gd hide, show).
+func veiled():
+	var who: String = "Doita"
+	var g = join(who,Vector2(-2,3),true)
+	await pass_time(Passing.COMING+.2)
+	check(net.others.has(who) and passing.acts.is_empty(),"one stands there")
+	world.hide(g)
+	await pass_time(.3)
+	check(not net.others.has(who) and passing.acts.size()==1 and not passing.acts[0].comes and passing.acts[0].actor,"and going unseen, goes before everybody")
+	await pass_time(Passing.GOING)
+	g.fight.motion.point += Vector2(3,0)
+	await pass_time(.3)
+	check(passing.acts.is_empty() and not net.others.has(who),"walks about, and there is no sign of it")
+	world.show(g)
+	await pass_time(.3)
+	check(passing.acts.size()==1 and passing.acts[0].comes and net.others[who].sunk>1,"and comes where they are seen again")
+	await pass_time(Passing.COMING)
+	world.leave(who)
+	await pass_time(Passing.GOING+.3)
+
 func cloaked():
 	var g = join("Thorn",Vector2(2,3),false)
 	await pass_time(.5)
@@ -187,6 +209,18 @@ func oneself():
 	check(scene.camera.position.distance_to(seen)<.05,"and the view stays where it was (%.2f m)" % scene.camera.position.distance_to(seen))
 	await pass_time(Passing.COMING)
 	check(scene.hero.sunk==0 and passing.acts.is_empty(),"and then stands there")
+	# Unseen (server/gm.gd): to everybody else that is going, so it looks so to oneself.
+	scene.fight.unseen = true
+	await pass_time(.2)
+	check(passing.acts.size()==1 and not passing.acts[0].comes and not passing.acts[0].actor and scene.hero.sunk==0 and scene.hero.visible,"going unseen, one sees what the others see of it, and stays to be seen oneself")
+	await pass_time(Passing.GOING)
+	mara.fight.motion.point = scene.motion.resume(mara.fight.motion.point+Vector2(-40,0))
+	await pass_time(.3)
+	check(passing.acts.is_empty(),"unseen, one is set down somewhere else and nobody comes")
+	scene.fight.unseen = false
+	await pass_time(.2)
+	check(passing.acts.filter(func(a): return a.comes).size()==1 and is_same(passing.acts[0].actor,scene.hero) and scene.hero.sunk>1,"seen again, one comes")
+	await pass_time(Passing.COMING)
 	# Set down where another of them is standing already.
 	var groat = world.people.Groat
 	mara.fight.motion.point = scene.motion.resume(mara.fight.motion.point+Vector2(60,0))

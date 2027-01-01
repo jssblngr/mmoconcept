@@ -1150,7 +1150,12 @@ func next_lesson() -> int:
 				skill = key
 	return Training.threshold(level(skill)+1)-Training.threshold(level(skill)) if skill else 0
 
+# A game master whom nothing can hurt learns nothing (server/gm.gd). Never saved.
+var spared := false
+
 func absorb(gain: int) -> int:
+	if spared:
+		return 0
 	if debt>0 and gain>0:
 		# Paying the debt adds nothing to practice or standing, so going to ground
 		# costs time, never what creatures still have to teach.
@@ -1471,7 +1476,7 @@ func restore_record(data):
 	if data.get("version",1)<23:
 		blade = Weapons.PLAIN
 	arms = armoury(data.get("arms"),blade)
-	# Until 0.110 a game master had the newcomers' hood on, which no record says of anybody else.
+	# Until 0.111 a game master had the newcomers' hood on, which no record says of anybody else.
 	if body==HOODED:
 		body = MASTER
 	voyage = passage(data.get("voyage",{}))

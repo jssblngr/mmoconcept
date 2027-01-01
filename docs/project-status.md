@@ -1,21 +1,37 @@
-# Thrice Owed · POC 0.110.0
+# Thrice Owed · POC 0.111.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.110 · Who a game master is · 1 January
+## 0.111 · Who a game master is · 1 January
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
 
-**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check still `e8e5334dd43e`, on top of 0.109.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.111.0`, protocol 102, archive 34, tile check still `e8e5334dd43e`, on top of 0.110.
 
 ![Under the hood before and now](art/evenfolk/hood.jpg)
 
 - **There is nobody under the hood.** The ball is gone. What one sees there is dark at any hour, from any side.
 - **[A game master has a figure of their own.](art/evenfolk/figure.jpg)** A coat like the evening sky, a deeper hood with stars far back in it, three linked rings on the back, and light in both hands: the Sun's in the right, the Moon's in the left. Motes stay in the air where the hands have been. After dark it lights the ground a little.
 - **[They are seen to come and go.](art/evenfolk/passing.jpg)** It gets dark about one spot, the ground opens on stars, and they rise out of it or sink into it.
-- **`cloak NAME`** in the server window gives the new figure now. The plain hooded one is only for newcomers aboard ship. Neither gives any powers.
+- **The cloak on a game master's own list,** and `cloak NAME` in the server window, give the new figure now. The plain hooded one is only for newcomers aboard ship. It is a look: what they can do is [0.110](#0110--the-game-masters-panel).
+- **Going unseen in it looks like leaving.** To everybody near, the ground takes them, and they come up again when they are seen again.
 - **They are [the Evenfolk](lore.md#the-evenfolk).** The name is the creator's choice. The story behind it, that they gave back more than they ever borrowed, is a proposal, and nobody in the game speaks of them yet.
-- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0110--who-a-game-master-is) · [Tests](playtesting.md#0110--who-a-game-master-is)
+- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0111--who-a-game-master-is) · [Tests](playtesting.md#0111--who-a-game-master-is)
+
+## 0.110 · The game master's panel · 1 January
+
+**Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", knowing that it changes the rule about admin commands on the network. Then, the same day: "GMs can be invisible, so they can spy on players :)" and "able to teleport people, even groups of people".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check still `e8e5334dd43e`, on top of 0.109.
+
+- **The host makes somebody a game master** in the server's own console: `gm ACCOUNT`, and `gm ACCOUNT off`. Nothing in the game can.
+- **[Shift+F12 is then their list](art/interface/gamemaster.jpg):** nothing hurts, places, the hour and the sky for everybody, and for one player: go to them, bring them, send them to a place, raise them, get them unstuck, send them away. Everybody within 15 metres can be sent to a place at once. And a line for everybody.
+- **Unseen,** they are for everybody else as if signed out. They can only look, listen and go about.
+- **Nobody gains by it.** While nothing can hurt them they learn nothing, no creature minds them, and what they bring down leaves nothing. Nothing can be given away.
+- **Every use is in the server's log,** and whoever it is done to is told by whom.
+- **Accounts, invitations, backups and stopping the server** stay in the console.
+- In `Kettlewick.command`, type 4 to make Mara one.
+- [Choices, and what is still open](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel) · [Tests](playtesting.md#0110--the-game-masters-panel)
 
 ## 0.109 · Who wants what · 1 January
 
@@ -137,7 +153,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The list of places** was wider than a window of 1280 and lay over the bar. It fits now.
 - [Choices, and what is still open](decisions.md#29-december--one-key-for-all-of-it) · [How it works](technical-architecture.md#0103--the-development-panel) · [Tests](playtesting.md#0103--one-key-for-all-of-it)
 
-**Next, and not before the creator decides it:** the same panel for a GM on the live server. [What is proposed](dev-panel.md#the-part-that-needs-a-decision-first), and the rule it would change.
+**The same panel for a game master** on the live server came with [0.110](#0110--the-game-masters-panel--1-january).
 
 ## 0.102 · At your word · 29 December
 

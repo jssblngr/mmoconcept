@@ -78,7 +78,7 @@ Playing together
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | Shift+G | Show the clothes you wear, or your people’s painted outfit |
-| Shift+F12 | With friends: **Go to a place…**, a list of places to go to at once, if your host has turned that on. Otherwise nothing opens. Alone: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
+| Shift+F12 | With friends: **Go to a place…**, a list of places to go to at once, if your host has turned that on, and what a game master can do, if you are one. Otherwise nothing opens. Alone: the development panel, with everything for trying things out: the hour and the weather, places to go to, lessons, looks, weapons. Point at a button to read what it does. An orange mark says that it is **kept in your save**; the rest is gone when you quit. **Erase everything** asks first. It spoils a few surprises. On a Mac laptop it may be fn+Shift+F12. |
 | P | Change places with the traveler closest to you. Run up behind someone, press it, and run on past them. |
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |
@@ -411,8 +411,11 @@ If something goes wrong
 | That account name and password don’t match | Check both. After several tries, wait a few minutes. |
 | Forgot password | Ask your host for a recovery code. Choose Forgot password at the gate. |
 | You signed in from another place | Your account was opened in another window or computer. Only one is allowed at a time. |
+| A game master has sent you away | You can sign in again after ten minutes. If you think it was a mistake, ask your host. |
 | This server’s identity has changed | Stop and tell your host. If they moved the server, they will send a new download. Otherwise it may not be their server. |
 
 If your connection drops, or your host restarts the server, the game goes on trying for three minutes and brings you back by itself. There is nothing to type. Your traveler stays where you left them. If you don’t want to wait, press **Esc** to go back to the sign-in screen.
 
 Your host can see your account name, your traveler and the internet address you connect from. Your host cannot see your password.
+
+**A game master** is somebody your host trusts to help from inside the game. They can get you unstuck, put you back on your feet, bring you to them, send you to another place or away for ten minutes, and change the sky. You are always told who did it, and your host’s log has all of it. They can’t give or take anything. **They can be near without your seeing them,** and then they see and hear what anybody standing there would. Your host’s log says when.

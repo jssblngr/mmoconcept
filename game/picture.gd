@@ -285,6 +285,18 @@ static func blocks(key: Vector2i,people: Array,beasts: Array,folk: Array) -> Arr
 			out.append(block(key,part if which==0 else [],part if which==1 else [],part if which==2 else []))
 	return out
 
+# What they look like changes with their record, with the mud on them or with
+# a sword drawn or put away. And looked at once a second whatever happens.
+static func freshen(g,round_: int):
+	if g.changed or (g.book.earth.mud>0)!=g.muddy or g.book.sheathed!=g.away or g.look.is_empty() or (g.number+round_)%20==0:
+		g.muddy = g.book.earth.mud>0
+		g.away = g.book.sheathed
+		var look := look_of(g)
+		if look!=g.look:
+			g.look = look
+			g.look_turn += 1
+			g.sign = [g.number,g.look_turn,card(g)]
+
 # Everything that moves, by squares, as of now.
 static func board(world) -> Board:
 	var out := Board.new()
@@ -292,6 +304,9 @@ static func board(world) -> Board:
 	out.round = world.tick/ROUND
 	var news := {}                   # square -> [people, creatures, residents] that are due
 	for g in world.people.values():
+		if g.unseen:
+			freshen(g,out.round) # for their own eyes (own_row)
+			continue             # of a game master nobody sees, nobody is told (world.gd hide)
 		var p: Vector2 = g.fight.motion.point
 		var key := Vector2i((p/SQUARE).floor())
 		var square: Square = out.squares.get(key)
@@ -313,16 +328,7 @@ static func board(world) -> Board:
 			out.gone.append(g.number&0xFFFF)
 		if g.fight.player.giving>0:
 			out.givers.append(g)
-		# What they look like changes with their record, with the mud on them or with
-		# a sword drawn or put away. And looked at once a second whatever happens.
-		if g.changed or (g.book.earth.mud>0)!=g.muddy or g.book.sheathed!=g.away or g.look.is_empty() or (g.number+out.round)%20==0:
-			g.muddy = g.book.earth.mud>0
-			g.away = g.book.sheathed
-			var look := look_of(g)
-			if look!=g.look:
-				g.look = look
-				g.look_turn += 1
-				g.sign = [g.number,g.look_turn,card(g)]
+		freshen(g,out.round)
 		square.people.append(g.sign)
 		square.roll += (g.number*8191+g.look_turn)*127+g.number
 	for number in world.vanished.keys():

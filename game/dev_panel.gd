@@ -1,9 +1,9 @@
 extends "res://vellum.gd"
 
-# The development panel (Shift+F12): one place for what used to be some thirty keys.
-# What stands on it, and what it does, is in dev_list.gd, which also says who gets
-# which list. Where the list is empty, as on every server people play on, it never
-# opens. It stands where the System window does and takes turns with it and the
+# The panel behind Shift+F12: one place for what used to be some thirty keys, and for what
+# a game master may do on a server (server/gm.gd). What stands on it, and what it does, is
+# in dev_list.gd, which also says who gets which list. Where the list is empty, as for
+# everybody else on a server people play on, it never opens. It stands where the System window does and takes turns with it and the
 # other pages. It stops nobody: whoever is running runs on.
 
 const List = preload("res://dev_list.gd")
@@ -13,8 +13,6 @@ const GAP := 24.0
 const COLUMN := (WIDE-2*LEFT-GAP)*.5
 const TOP := 72.0
 const ROW := 31.0
-const KEPT := "Kept in your save for good. The rest goes when you quit, except where you stand."
-const HELD := "Kept by the server with your traveler."
 const FOOT := 88.0           # room below for what is pointed at, and the mark
 const CLOSE := Rect2(WIDE-40,8,32,32)
 var coast
@@ -117,7 +115,7 @@ func _draw():
 		return
 	size.y = tall(list)
 	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
-	words("Development",Vector2(LEFT,31),200,17,GOLD)
+	words(List.heading(coast),Vector2(LEFT,31),200,17,GOLD)
 	words("Shift + F12 or Esc closes",Vector2(WIDE-300,30),250,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
 	draw_line(Vector2(10,44),Vector2(WIDE-10,44),Color("615638"),1)
@@ -165,8 +163,9 @@ func draw_foot(over: Dictionary):
 	draw_line(Vector2(10,y),Vector2(WIDE-10,y),Color("615638"),1)
 	var across := WIDE-2*LEFT
 	if asking:
-		passage(find(asking).asks,Vector2(LEFT,y+22),across-220,14,PAPER,3)
-		for pair in [["no","Keep them",Vector2(WIDE-LEFT-206,y+26)],["yes","Erase",Vector2(WIDE-LEFT-100,y+26)]]:
+		var item := find(asking)
+		passage(item.asks,Vector2(LEFT,y+22),across-220,14,PAPER,3)
+		for pair in [["no",item.stay,Vector2(WIDE-LEFT-206,y+26)],["yes",item.yes,Vector2(WIDE-LEFT-100,y+26)]]:
 			var rect := Rect2(pair[2],Vector2(100,30))
 			controls[rect] = pair[0]
 			press(rect,pair[1],rect.has_point(hover))
@@ -175,5 +174,8 @@ func draw_foot(over: Dictionary):
 		passage(over.does+(" "+over.no if over.no else ""),Vector2(LEFT,y+21),across,14,PAPER,2)
 	else:
 		words("Point at one to read what it does.",Vector2(LEFT,y+21),across,14,MUTED)
-	mark(Vector2(LEFT+4,size.y-18))
-	words(HELD if coast.net else KEPT,Vector2(LEFT+14,size.y-13),across-14,13,MUTED)
+	var at := LEFT
+	if not List.master(coast):
+		mark(Vector2(LEFT+4,size.y-18))
+		at += 14
+	words(List.foot(coast),Vector2(at,size.y-13),WIDE-LEFT-at,13,MUTED)

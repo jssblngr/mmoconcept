@@ -3587,9 +3587,9 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
-## 0.110 · Who a game master is
+## 0.111 · Who a game master is
 
-Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0110--who-a-game-master-is)
+Version 0.111.0, protocol 102, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0111--who-a-game-master-is)
 
 **Mac route, three minutes, solo.**
 1. **Shift+F12** (perhaps fn+Shift+F12) **and Next body,** until the panel says you play as the game master. They are the last in the list. You come up out of the ground.
@@ -3600,17 +3600,44 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 6. **Look under the hood** of the plain one aboard ship, with a new traveler.
 
 **Mac route, three minutes, `Kettlewick.command`.** This is what the others see.
-1. **In Thorn's window, with Mara near, press Shift+F12 and Next body** until Thorn is a game master, the last in the list. Watch it in Mara's window. Once more, and Thorn is somebody else again.
-2. **As a game master, close Thorn's window,** and type 2 in the Terminal window to open it again. In Mara's window Thorn goes, and comes.
-3. **Go to a place…** with Thorn, and back to Pebblewick.
+1. **Type 4 in the Terminal window,** so that Mara is a game master. In Mara's window, with Thorn near, press Shift+F12 and **The cloak**. Watch it in Thorn's window.
+2. **Unseen,** and once more. To Thorn the ground takes her, and gives her back. In her own window she is pale meanwhile.
+3. **Go to a place…** with Mara, and then **Go to them** to come back to Thorn.
+4. **Close Mara's window,** and open it again. In Thorn's window she goes, and comes.
 - *To judge:* is it too long, at three seconds? Is it grand, or a bit much? Would it frighten somebody new? And does the game stay smooth while the ground is open?
 
 - **`tests/hooded.gd`,** a few seconds: nothing under either hood takes light or throws a shadow; only a game master's hands shine, and stop when the look comes off; motes stay where the hands were, and not across the land.
-- **`tests/passing.gd`,** a quarter of a minute, the real client on the real world: who was there already hasn't just come; they begin under the ground, only ever come up, and stand there after a second and a half; set down elsewhere, they go here and come there; signing out; the look given and taken; oneself, without the view going down; no more than six at once; nobody else has any of it; and nothing of it is left when the world goes.
+- **`tests/passing.gd`,** a quarter of a minute, the real client on the real world: who was there already hasn't just come; they begin under the ground, only ever come up, and stand there after a second and a half; set down elsewhere, they go here and come there; signing out; the look given and taken; going unseen and being seen again; oneself, without the view going down; no more than six at once; nobody else has any of it; and nothing of it is left when the world goes.
 - **Pictures** of both figures from every side and under the hood, by day and by night, standing, walking, coming and going (`tests/hooded_views.gd`).
 - **Linux, Godot 4.7.2: 0 failures** here in route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, hooded, passing, voyage, chat, crowd, smooth, tone and dev_panel, and in `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`. GitHub runs these and all the rest for the branch.
+- **Joined with [the game master's panel](#0110--the-game-masters-panel)** of 0.110: **The cloak** there gives this figure, and takes it off again. `tests/gm.gd`, `tests/dev_panel.gd` and `tools/gm.sh` were run on both together.
 - **Another old fault of Tibb's,** which turned GitHub's tests red once. When somebody stood on the bend he was making for, near it was near enough, and from there he could cut through the corner of a wall. He looks out for that on all of his way now. `tests/tibb.gd` sets it up on purpose: 33 steps inside the wall before, none since.
 - **Not tried on a Mac.** How smoothly it runs there while the ground is open, and how it sounds, nobody knows yet.
+
+## 0.110 · The game master's panel
+
+Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-game-masters-panel) · [How it works](technical-architecture.md#0110--the-game-masters-panel)
+
+**Mac route, fifteen minutes, `Kettlewick.command`.**
+1. **In the Terminal window type 4 and press Return.** Mara is told that she is a game master.
+2. **In Mara's window press Shift+F12** (perhaps fn+Shift+F12). Is it plain what each button does before you press it?
+3. **Nothing hurts,** then find something that bites. The health bar is gold, and it leaves Mara alone.
+4. **Choose somebody…, and pick Thorn.** The panel comes back with Thorn's name on it. Walk Mara well away, then **Bring them here**. In Thorn's window: do they know what happened, and who did it?
+5. **Send them to a place…,** still with Thorn. The list says "Send Thorn to…". Then bring Thorn back, stand near, and do the same under **Everybody near you**.
+6. **Unseen,** with the two side by side. Mara is pale in her own window and gone from Thorn's. Say something as Thorn: does Mara read it? Walk through Thorn. Press it again: does she appear as if nothing had been?
+7. **Storm,** and then **As it comes**. Both windows have the same sky.
+8. **Say something to all…** Does it stand out enough from ordinary speech?
+9. **Send them away…** Then type 2 in the Terminal window: Thorn is told to wait.
+10. **Type 4 again.** It is over at once, and the panel has only what every development server has.
+
+- *To judge:* is anything missing that you would want on the first evening? Is there anything you would rather not have in somebody else's hands? Should the cloak go on by itself? Is 15 metres what you would call a group?
+
+- **`tests/gm.gd`,** a few seconds, with real accounts and the real world: whoever isn't one can do none of it, and the log says so once; only the console makes one, and it is in the account's file; each thing on the list, and when it is refused; nothing learned, passed on or left behind while nothing can hurt them, and a minute after; the sky and the hour let go by themselves; sent away is kept out at the gate; eleven kinds of nonsense; and everything is over when the host ends it. Creatures: one that is after them turns to the next person, and no blow, arrow or challenge of theirs brings it back. Unseen: not in what anybody else is sent, on no list, no footprints, in nobody's way, heard by nobody; ten things they may not do; gone and back without a word; their own screen still shows them as they are. Sent off: one, or everybody near and nobody else, and only to places on the list. Broken on purpose in twenty-one places, it noticed each.
+- **`tests/teleport.gd`** now also sends a full server of 24 to every place on the list.
+- **`tests/dev_panel.gd`** has the list: what is on it, what is lit, what needs somebody chosen, what asks first, and that every name fits.
+- **`tools/gm.sh`,** under a minute: a real server and two real clients. Mara is made one in the console while she plays and presses the buttons. Thorn's client is then tampered with to open the same panel, and nothing it asks for happens. Mara goes unseen, hears Thorn, walks straight through them, signs out and in, and Thorn's client is looked at every step meanwhile: there is no sign of her. Then she sends everybody near to the font. The log has every line.
+- **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
+- **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
 ## 0.109 · Who wants what
 
