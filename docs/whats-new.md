@@ -12,6 +12,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
 - **Whoever spoils it for the others can be sent there.** A game master or your host can keep them behind the bars, where they can go about and have company, or in solitary, alone behind a door. It is for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
 
+## After 0.111 · Names that are spoken for · 1 January 2027
+
+- **Nobody new can go by the name of somebody in the game.** That was so for most of the villagers. Now it is so for everybody, those aboard the Marigold as well, for the town, and for what a game master might be called.
+- **Whoever has such a name already keeps it.**
+- **Only the host has to update.**
+
 ## After 0.111 · A map to keep in sight · 1 January 2027
 
 ![The map, small and a little faint, in a corner while running](art/map/loose.jpg)

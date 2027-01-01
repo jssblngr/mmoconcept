@@ -30,7 +30,7 @@ Choose Create an account. Enter:
 
 If the gate asks for a server, type the address your host gave you. Choose Save.
 
-Then name your first traveler. Other players know you by your traveler's name. Choose Enter.
+Then name your first traveler. Other players know you by your traveler's name. The names of people in the game are spoken for. Choose Enter.
 
 Next time it is just: open the game, Sign in, choose your traveler, Enter. The game can remember your account name. It never saves your password.
 

@@ -17,6 +17,7 @@ extends RefCounted
 # goes through the same flushed temporary and rename as character archives.
 
 const Archive = preload("res://archive.gd")
+const Content = preload("res://content.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Bundle = preload("res://server/bundle.gd")
 const KDF := "pbkdf2-sha256"
@@ -185,6 +186,10 @@ static func valid_account(d) -> bool:
 
 # ---------------------------------------------------------------- names
 
+# Kept from travelers besides the names in the game: whoever runs it, what the server is
+# called unless the host says otherwise, and the town's ids.
+const KEPT := ["admin","server","host","system","moderator","gm","gamemaster","kettlewick","gullcross","tallowquay"]
+
 static func canonical(account: String) -> String:
 	return account.strip_edges().to_lower()
 
@@ -206,13 +211,28 @@ static func valid_account_name(account: String) -> bool:
 			return false
 	return true
 
-# Resident names are reserved so nobody can impersonate the townsfolk.
+# Nobody can pass for somebody who is in the game already, or for whoever runs it. Only
+# the name itself is kept: Tarna is free, though Tarn isn't. This is asked when a traveler
+# is made and never again (server/host.gd), so nobody loses theirs to somebody who is
+# written into the game later.
 static func reserved(who: String) -> bool:
-	for id in preload("res://residents.gd").PEOPLE:
-		var title: String = preload("res://residents.gd").PEOPLE[id].title
-		if title.split(" ")[0].to_lower()==who.to_lower():
-			return true
-	return who.to_lower() in ["admin","server","host","system","moderator","kettlewick","gullcross","tallowquay"]
+	var asked := who.to_lower()
+	return asked in KEPT or names_in_game().any(func(known): return asked in known.to_lower().split(" "))
+
+# Everybody in the game who has a name, as the files in data/ have them now, and the town.
+# Every word of it counts: Sergeant Lull is Lull to most people.
+static func names_in_game() -> Array:
+	var names := Content.names()
+	var residents := Content.data("residents")
+	var voyage := Content.data("voyage")
+	var out := [names.places.tallowquay,voyage.captain.name,voyage.barber.name]
+	for id in residents:
+		out.append(residents[id].title.split("  ·")[0])
+	for id in voyage.people:
+		out.append(voyage.people[id].name)
+	for id in Content.data("named").creatures:
+		out.append(names.creatures[id])
+	return out
 
 func name_taken(who: String) -> bool:
 	for existing in owners:
