@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.106.0
+# Thrice Owed · POC 0.107.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.106 · The Marigold by night · 1 January
+## After 0.107 · The Marigold by night · 1 January
 
 **Creator direction.** "Please rebuild the Marigold splash screen after you go to your bunk in the opening/tutorial area. Looks a little poor artistically. Use Nano Banana to make a really nice introductory image to the game." And: "if you talk to the captain after landing, you can still ask 'when do we land?' and she states 'when we get there'. Should change that :)"
 
-**On `claude/sweet-lamport-b27v9v`, not on `main` yet.** Built and tested on Linux, not tried on a Mac, and the creator has not seen it in the game. Version, protocol, archive and tile check are as in 0.106, so nobody has to update together.
+**On `main` since 1 January.** The creator saw a picture of it and put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check are as in 0.107, so nobody has to update together.
 
 ![As it is in the game](art/passage/asleep.jpg)
 
@@ -14,9 +14,21 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view draws very slowly nearer to the land. The sleep takes a second and a half longer, so that there is time to look.
 - **It is in memory only while somebody is aboard.** The old one was there for everybody, always.
 - **The captain's questions** are in three lists: always, at sea, in port. In port she can be asked where she goes now. Nobody else aboard had the same trouble.
-- [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0106--the-marigold-by-night)
+- [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)
 
-**Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0106--the-marigold-by-night).
+**Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0107--the-marigold-by-night).
+
+## 0.107 · The rest of the map · 1 January
+
+**Creator direction.** Maps that lift the fog, for the rest of the world: "we should spec out where to buy these", then "Build all six".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together,** and the published downloads are still 0.106.0. Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
+
+- **Six more maps to buy,** from [Mab, Aldous, Dov, Wynn, Tam and Marl](maps-for-sale.md), for 8 to 14 glints. With those of Ula and Orris, the fog can lift from nearly all that can be walked.
+- **The line under the map says who has the one you need.** It used to send everybody to Ula.
+- **Ula and Oswin** each have one thing more to be asked.
+- **Left in fog on purpose:** the deep woods, Smuggler's Rest and Ebbrock.
+- [Choices, and what is still open](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map) · [Tests](playtesting.md#0107--the-rest-of-the-map)
 
 ## 0.106 · Anywhere at once · 1 January
 
@@ -27,6 +39,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **`teleport=true` in server.cfg** gives everybody who signs in the list of places, under Shift+F12. It is off unless the host turns it on. A development server always has it, so `Kettlewick.command` shows it.
 - **Nothing else of the panel** is there in shared play.
 - **The first packaged downloads since 0.36.3.** Each is about 800 MB, where 0.36.3 was 55 to 87. Nearly all of it is the painted people and their clothes. [Notes](releases/0.106.0.md).
+- **A map for the creator, after the release:** [landmarks and hunting rings round Pebblewick](hunting.md#where-around-pebblewick). It gives away where to hunt, so it stays out of the player guide.
 - **Each download has CREDITS.txt now,** because the icons ask for their makers to be named.
 - [Choices, and what is still open](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once) · [Tests](playtesting.md#0106--anywhere-at-once)
 

@@ -3546,9 +3546,9 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
-## After 0.106 · The Marigold by night
+## After 0.107 · The Marigold by night
 
-Version, protocol, archive and tile check as in 0.106. [What was decided](decisions.md#1-january--the-marigold-by-night) · [How the picture was made](art/passage/landfall/README.md)
+Version, protocol, archive and tile check as in 0.107. [What was decided](decisions.md#1-january--the-marigold-by-night) · [How the picture was made](art/passage/landfall/README.md)
 
 **Mac route, two minutes, solo.**
 1. **Shift+F12, Sail in again.** You choose again who you are. What you have and know stays.
@@ -3561,6 +3561,24 @@ Version, protocol, archive and tile check as in 0.106. [What was decided](decisi
 - **`tests/voyage_views.gd`** no longer ran, because its travellers lacked the colours chosen at the barber's mirror, and runs again. `asleep=3,8` takes the picture while they sleep.
 - **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
 - **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show.
+
+## 0.107 · The rest of the map
+
+Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map)
+
+**Mac route, five minutes, solo.** You need about 20 glints.
+1. **Shift+F12, Go to a place…, "The halfway fire".** Press **M**. The line under the map should name Mab.
+2. **Buy the map from Mab** and press **M**. Does the fog lifting feel like something you paid for?
+3. **Go to Chum's Toll and Fort Rostock.** Is the arrowhead about where you think you are?
+4. **Go to Cedarhearth and press M.** It should name Aldous. Would you have gone back to the bridge for it?
+
+*To judge:* are 8 to 14 glints too much or too little? Is it a pleasure that each map has its own seller, or a nuisance?
+
+- **`tests/atlas.gd`:** each of the six is sold by the right person only, for the right price, once. 30 known places lie on the map that should show them, or on none. The line under the map names the right person in 14 cases, and fits. Mab sells over the server's own rules, and not from across the country.
+- **Looked at in renders, Linux:** all six shop windows, all ten maps together, the marsh and the far north. `tests/atlas_views.gd` makes them again (`reach`, `east`, `marsh`, `north`, `far-shop`).
+- **Expectations changed on purpose:** that test said Fort Rostock, Cedarhearth and Tamarak had no map, and that the line for Tamarak was "nobody has drawn this far".
+- **Linux, Godot 4.7.2, isolated storage, 0 failures on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), atlas, content, chunking, select, accounts, sharing, halfway, landmarks, refuge, folk, satchel, delivery, wire, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/upper.sh`. Before the change, GitHub had passed every test on the same game code as 0.106.0.
+- **Not tried on a Mac,** and nobody has played it.
 
 ## 0.106 · Anywhere at once
 

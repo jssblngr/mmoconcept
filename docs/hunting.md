@@ -63,6 +63,10 @@ Anything past that is for company, as 0.72.1 wants it. It leaves a Healer who on
 
 ## Where, around Pebblewick
 
+[![Pebblewick and around: landmarks, rat dens and five hunting rings by rank](art/hunting/pebblewick.jpg)](art/hunting/pebblewick.jpg)
+
+The table below as a map, with the landmarks, the rat dens and a close-up of the village. Three spots don't match their ring: the wood south of East Crossroads is far harder, the hook of land by the Lighthouse has wild boar, and the mouth of the Redjaw Hive is easier. [How it was made, and how to draw it again](art/hunting/README.md).
+
 Straight-line distance from the font. A den moves about while nobody is near ([country.gd](../game/country.gd)), so this says how likely, never exactly where.
 
 | Ring | Where that is | For | What lives there | Creatures that bite, by lesson |
