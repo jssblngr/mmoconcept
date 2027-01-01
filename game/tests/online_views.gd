@@ -74,10 +74,9 @@ func run():
 	for line in ["✦ Thorn is sharing experience with you.","✦ You share experience with Thorn."]:
 		net.on_packet(1,net.Protocol.message(net.Protocol.S_NOTICE,["social",line]))
 	await shot("world")
-	scene.panel.hide()
+	scene.windows.close()
 	for line in ["✦ Thorn has fallen.","✦ You sense Thorn lies out in the eastern fields."]:
 		net.on_packet(1,net.Protocol.message(net.Protocol.S_NOTICE,["alert",line]))
-	net.lobby.expanded = true
-	net.lobby.redraw()
+	scene.hud.tidings.turn("chat")
 	await shot("fallen")
 	quit()

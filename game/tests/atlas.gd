@@ -173,9 +173,9 @@ func page():
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	await process_frame
-	var panel = scene.panel
+	var panel = scene.windows.chart
 	var atlas = panel.atlas
-	check(panel.tabs()==["character","satchel","abilities","ledger","map"] and scene.dock.pages()==panel.tabs()+["system"],"a button and a tab for it")
+	check(panel.tabs()==["map"] and "map" in scene.dock.pages(),"a button and a window for it")
 	scene.following = true
 	key(scene,KEY_M)
 	await process_frame
@@ -206,12 +206,14 @@ func page():
 	check(atlas.middle.is_equal_approx(before+Vector2(30,0)) and not atlas.following and not scene.following,"dragging slides it, and stops you steering")
 	atlas.press_button(2)
 	check(atlas.following,"and one button finds you again")
-	check(not atlas._has_point(Vector2(atlas.WIDE-60,20)) and atlas._has_point(Vector2(40,200)),"the tabs stay in reach")
-	var right := 0.0
-	for i in panel.tabs().size():
-		check(panel.tab(i).position.x>=right-.01 and panel.tab(i).size.x>=panel.measure(panel.TABS[panel.tabs()[i]],14),"room for the word %s" % panel.tabs()[i])
-		right = panel.tab(i).end.x
-	check(right<=panel.CLOSE.position.x,"tabs stop short of the close button")
+	check(not atlas._has_point(Vector2(atlas.WIDE-60,20)) and atlas._has_point(Vector2(40,200)),"the top of the window stays in reach")
+	# Each window has room for the words at its top.
+	for window in scene.windows.all:
+		var right := 0.0
+		for i in window.own.size():
+			check(window.tab(i).position.x>=right-.01 and window.tab(i).size.x>=window.measure(window.TABS[window.own[i]],window.LETTERS),"room for the word %s" % window.own[i])
+			right = window.tab(i).end.x
+		check(right<=window.CLOSE.position.x,"and for the button that closes it")
 	key(scene,KEY_M)
 	check(not panel.visible,"M closes it")
 	# A new map is marked until it is looked at, then lifts its fog.

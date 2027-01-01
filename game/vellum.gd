@@ -85,6 +85,13 @@ const PICTURES := {
 	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
+	# What people in Pebblewick are missing (key_items.gd).
+	"keys":"hud/key","key coal":"materials/coal","key pear":"food/pear","key net":"tools/fishing-net","key wax":"materials/beeswax","key thimble":"own/thimble",
+	"key stool":"lost/stool","key spoon":"lost/spoon","key cup":"lost/mug","key ribbon":"lost/ribbon","key lunch":"lost/bundle","key knuckle":"lost/bone",
+	"key whistle":"lost/whistle","key oilcan":"lost/oil-can","key plumb":"own/plumb","key chalk":"own/chalk","key honey":"food/honey","key flag":"markers/flag",
+	"key maude":"lost/arrow","key gluepot":"lost/pot","key letter":"hud/letter","key whetstone":"materials/ingot","key bootlace":"tools/rope","key waterskin":"lost/waterskin",
+	"key tally":"lost/tally","key weight":"own/weight","key shears":"tools/shears","key shellpurple":"lost/jar","key cord":"lost/knot","key sailcloth":"materials/cloth",
+	"key hotcup":"lost/hot-cup",
 }
 const DRAWN := 96
 static var pictures := {}

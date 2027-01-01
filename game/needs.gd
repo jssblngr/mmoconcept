@@ -95,15 +95,18 @@ static func bare(errands: Dictionary) -> bool:
 
 # Yesterday's are over. A thing still in the pocket after a second midnight has
 # been fetched back, and the line that says so is returned with whether anything
-# changed. The first midnight takes nothing away.
+# changed. The first midnight takes nothing away, and who wants it is known for as
+# long as it is in the pocket (key_items.gd).
 static func tidy(book,day: int) -> Array:
 	var line := ""
 	var changed := false
 	var e: Dictionary = book.errands
-	for key in e:
+	for key in ["held","asked","helped"]:
 		for id in e[key].keys():
 			var past: int = day-e[key][id]
 			if past<0 or past>(1 if key=="held" else 0):
+				if key=="asked" and past==1 and holds(book,id):
+					continue
 				changed = true
 				if key=="held" and past>0:
 					line = DATA.late

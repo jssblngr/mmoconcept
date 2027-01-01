@@ -39,7 +39,8 @@ const Draw = preload("res://server/draw.gd")
 const Ground = preload("res://world/ground.gd")
 const Hollow = preload("res://world/hollow.gd")
 var book := Wardrobe.new()
-var panel := preload("res://satchel.gd").new()
+var panel := preload("res://satchel.gd").new()   # the traveller's own window: character, satchel, key items
+var windows := preload("res://windows.gd").new(panel)   # and all of them
 var bundles := []
 var tending := false
 var save_clock := 0.0
@@ -57,6 +58,9 @@ var display      # display.gd, the window and how much is drawn in it. Not on th
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
 var burden := 0      # spaces in use when last looked at
+var pocketed := 0    # key items when last looked at (key_items.gd), and whether
+var pocketing := false   # they have just done something that may bring one
+var shown_keys := false  # once in a sitting they are told where it went
 
 const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
@@ -66,6 +70,7 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const KeyItems = preload("res://key_items.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
 var upper := Upper.new()     # what answers round the Upper Lakes, playing alone
@@ -273,6 +278,7 @@ func _ready():
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.fight = fight
+	hud.tidings.build(self,hud)
 	add_child(camera)
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
@@ -361,14 +367,15 @@ func _ready():
 		if net and net.online:
 			net.send("bye")
 	)
-	panel.atlas.coast = self
-	panel.coast = self
-	add_child(panel)
+	windows.chart.atlas.coast = self
+	for window in windows.all:
+		window.coast = self
+		add_child(window)
+		window.dismissed.connect(window.close)
 	panel.changed.connect(equip)
-	panel.ledger_action.connect(manage_lesson)
+	windows.skills.ledger_action.connect(manage_lesson)
 	panel.request_hold.connect(take_torch)
 	panel.request_blade.connect(draw_blade)
-	panel.dismissed.connect(panel.toggle)
 	if not net:
 		list_places()
 		forecast = preload("res://forecast.gd").new()
@@ -393,8 +400,9 @@ func _ready():
 	add_child(dock)
 	dock.build(self)
 	dock.open.connect(open_page)
-	panel.visibility_changed.connect(dock.queue_redraw)
-	panel.turned.connect(dock.queue_redraw)
+	for window in windows.all:
+		window.visibility_changed.connect(dock.queue_redraw)
+		window.turned.connect(dock.queue_redraw)
 	system.turned.connect(dock.queue_redraw)
 	book.bind(fight)
 	if not net and get_tree().current_scene == self:
@@ -480,8 +488,7 @@ func sail(trip: Dictionary):
 	stop()
 	system.hide()
 	dev.hide()
-	if panel.visible:
-		panel.toggle()
+	windows.close()
 	if landmarks:
 		landmarks.hide()
 	if forecast:
@@ -537,10 +544,10 @@ func disembark():
 		figure.outfit_from(book)
 
 func mend_self():
-	if Coal.dark(book) and not panel.visible and not talk.visible and fight.player.health>0:
+	if Coal.dark(book) and not windows.any() and not talk.visible and fight.player.health>0:
 		fight.log_event(Coal.DATA.again.cold)
 		return
-	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
+	if not fight.care.equipped(book) or windows.any() or talk.visible or fight.player.health>=fight.player.vitality:
 		return
 	var enabled: bool = not fight.care.self_active
 	tending = false
@@ -826,7 +833,7 @@ func _unhandled_input(event):
 			net.give_up()
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
-	var writing: LineEdit = talk.question if talk.typing() else net.roster.find if net and panel.typing() else null
+	var writing: LineEdit = talk.question if talk.typing() else net.roster.find if net and windows.typing() else null
 	if writing:
 		if event is InputEventKey:
 			if event.pressed and event.keycode==KEY_ESCAPE:
@@ -880,10 +887,9 @@ func _unhandled_input(event):
 				# way to the System window.
 				if drift.not_yet():
 					pass
-				elif talk.visible or panel.visible or system.visible or dev.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+				elif talk.visible or windows.any() or system.visible or dev.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 					talk.hide()
-					if panel.visible:
-						panel.toggle()
+					windows.close()
 					if landmarks:
 						landmarks.hide()
 					if forecast:
@@ -899,6 +905,9 @@ func _unhandled_input(event):
 				else:
 					open_page("system")
 			KEY_I: open_page("satchel")
+			KEY_K:
+				if not event.is_command_or_control_pressed():
+					open_page("keys")
 			KEY_L:
 				if not event.shift_pressed:
 					open_page("ledger")
@@ -1046,8 +1055,7 @@ func make_way():
 		landmarks.hide()
 	if forecast:
 		forecast.hide()
-	if panel.visible:
-		panel.toggle()
+	windows.close()
 
 # The list of places (landmarks.gd), from the development panel.
 func open_landmarks():
@@ -1159,8 +1167,7 @@ func survey(enabled: bool):
 		talk.hide()
 		system.hide()
 		dev.hide()
-		if panel.visible:
-			panel.toggle()
+		windows.close()
 
 # Where this is, in words. Place names come from data/names.json; on the
 # tiles, region markers.
@@ -1225,7 +1232,9 @@ func pointer() -> Vector2:
 	return at
 
 func over_window(at: Vector2) -> bool:
-	for window in [panel if panel.page!="map" else null,talk,dev,voyage.parley if voyage else null]:
+	if windows.over(at):
+		return true
+	for window in [talk,dev,voyage.parley if voyage else null]:
 		if window and window.visible and window.get_global_rect().has_point(at):
 			return true
 	return false
@@ -2030,11 +2039,11 @@ func present(travel: Vector2, dt: float):
 		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
 			info.text += "    Above the land around %.1f m" % vista.prominence
-	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
+	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not windows.any() and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
 		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion"+("   ·   The Spirit notch marks a light rescue" if fight.player.raise_depth>0 else "") if book.stone else "Hold your ember to offer care"
-	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
+	if action.visible or (net and net.lobby.input.visible) or hud.tidings.over(hint.get_global_rect()):
 		hint.hide()
 	if book.profession=="Traveller":
 		hint.text = book.quest_hint() if book.quest_hint() else (Content.hint("choose_path") if book.learned() else Content.hint("first_steps"))
@@ -2240,7 +2249,7 @@ func play_as(body: String):
 		if body==book.body:
 			figure.set_guise(book.shown_guise())
 	book.shown_body = body
-	panel.refresh(book)
+	windows.refresh(book)
 	if dev_bodies():
 		fight.log_event("Development · playing as the %s" % Content.names().peoples[body])
 
@@ -2272,8 +2281,16 @@ func refresh():
 	hero.show_bow(fight.archery.bow)
 	if canoe:
 		canoe.dress()
-	panel.refresh(book)
+	windows.refresh(book)
 	dock.queue_redraw()
+	var keys: int = KeyItems.count(book)+KeyItems.tools(book).size()
+	if keys>pocketed and pocketing and not shown_keys:
+		shown_keys = true
+		# After the line that says what it is, which in shared play is yet to come.
+		fight.log_event.call_deferred("It’s with your key items. K shows them.")
+	if keys!=pocketed:
+		pocketing = false
+	pocketed = keys
 	# Room again: what was left behind may be worth another try.
 	if book.used()<burden and book.used()<book.spaces():
 		for b in bundles:
@@ -2310,10 +2327,10 @@ func manage_lesson(skill: String,verb: String):
 		refresh()
 		persist()
 
-# The traveller's window (satchel.gd). The page already showing closes it. The
-# System window (system.gd) takes its place, and gives it back.
+# The traveller's windows (windows.gd). The page already showing closes its own. The
+# System window (system.gd) takes their place, and gives it back.
 func open_page(page: String):
-	if page!="system" and (voyage or page not in panel.tabs()):
+	if page!="system" and (voyage or not windows.of(page)):
 		return
 	survey(false)
 	if landmarks:
@@ -2324,20 +2341,16 @@ func open_page(page: String):
 	dev.hide()
 	if page=="system":
 		stop()
-		if panel.visible:
-			panel.toggle()
+		windows.close()
 		if system.visible:
 			system.hide()
 		else:
 			system.open()
 		return
 	system.hide()
-	if page not in ["map","travelers"]:
+	if page not in ["map","travelers","keys"]:
 		free_hands()
-	if panel.visible and panel.page==page:
-		panel.toggle()
-	else:
-		panel.open(page)
+	windows.turn(page)
 
 func open_bag(training:=false):
 	open_page("ledger" if training else "satchel")
@@ -2351,8 +2364,7 @@ func reset(wipe: bool):
 	talk.hide()
 	stop()
 	system.hide()
-	if panel.visible:
-		panel.toggle()
+	windows.close()
 	for b in bundles:
 		b.marker.queue_free()
 	bundles.clear()
@@ -2407,7 +2419,7 @@ func reward(kind: Dictionary, point: Vector2):
 		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
 	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
-	panel.queue_redraw()
+	windows.redraw()
 	var items := book.spoils(kind)
 	persist()
 	# By itself, a step to the side, as in shared play (server/draw.gd).
@@ -2774,8 +2786,7 @@ func converse(id: String):
 	if not id or nearby_resident()!=id or threatened() or fight.player.health<=0:
 		return
 	free_hands()
-	if panel.visible:
-		panel.toggle()
+	windows.close()
 	system.hide()
 	talk.begin(id,book,context())
 	if net:
@@ -2805,6 +2816,7 @@ func lost_here() -> Dictionary:
 
 func pick_up():
 	free_hands()
+	pocketing = true
 	if net:
 		net.send("find")
 		return
@@ -2825,6 +2837,7 @@ func respond(key: String):
 	if key=="aid":
 		# Having your wounds tended is done sitting down.
 		stop()
+	pocketing = true
 	if net:
 		net.send("answer",id,key)
 		return

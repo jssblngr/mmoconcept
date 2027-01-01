@@ -3546,6 +3546,25 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.109 · Who wants what
+
+Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log)
+
+**Mac route, five minutes, alone (F5).**
+1. **Press K** in Pebblewick. There is nothing there, unless Tarn or Linnet has lent you something.
+2. **Ask Tarn for a rod,** on the West Pier, and press **K** again. Then **I**: the bottom of the satchel says so too.
+3. **Ask a few people whether they are missing anything.** Press **K**: each of them is there, with what they said. Pick one of the things up and look again.
+4. **Press M with key items open.** Both stay. Press **L**: which of them closes, and is it the one you expected?
+5. **Start a fight and watch the lower left.** Then click **Activity** and scroll.
+
+**Together, `Kettlewick.command`.** Speak to Thorn with Enter while Mara fights rats. Click **Chat**, then **Activity**.
+- *To judge:* do you miss the log where it was? Is the corner easy to read on the Air, and do the lines stay long enough? Do two windows cover too much of the middle? Does it bother you that a thing is fetched back after the second midnight?
+
+- **`tests/key_items.gd`:** every thing anybody can miss has a picture and a colour of its own; no name is given away before its owner has spoken; who wants it is known past midnight; a client shows what the server knows; the coal; each loan; as many as there can be at once fit on the page; every two windows side by side, and the third, at four sizes of screen; the chest beside the satchel; Esc and the System window.
+- **`tests/tidings.gd`** for the log alone, and **`tests/chat.gd`** for both together: what shows and for how long, that neither crowds out the other, the tabs, the wheel, a click through to the world, a fall told once, and room for two windows.
+- **The tests that used one window** now use the one their page is in: satchel, atlas, bar, select, stride, system, leaning and training.
+- **Renders** at 1280 × 720 on Linux of every page, alone and together ([key items and the map](art/interface/key-items.jpg)). Not seen on a Mac.
+
 ## 0.106 · Anywhere at once
 
 Version 0.106.0, protocol 97, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once)

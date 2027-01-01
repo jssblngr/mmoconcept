@@ -53,8 +53,8 @@ func _draw():
 		tall += 17*lines+5
 	var top: Vector2 = coast.camera.unproject_position(sign_.global_position+Vector3.UP*2.9*sign_.scale.y)
 	var most := size.x-16-WIDE
-	if coast.panel.visible:
-		most = minf(most,coast.panel.position.x-(coast.panel.atlas.OVER if coast.panel.page=="map" else 0.0)-WIDE-12)
+	if coast.windows.any():
+		most = minf(most,coast.windows.edge()-WIDE-12)
 	elif coast.system.visible:
 		most = minf(most,coast.system.position.x-WIDE-12)
 	elif coast.dev.visible:

@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
+## 0.109 · Who wants what · 1 January 2027
+
+![Key items beside the map, and the log at the lower left](art/interface/key-items.jpg)
+
+- **What you pick up for somebody has a page of its own now.** **K** opens Key items: what is in your pocket, whom it is for once they have told you, and who has asked you for something you have yet to find. What they said is there to read again.
+- **So has what you are lent:** Tarn’s rod, Linnet’s bow, Bram’s heavy hilt. At the bottom of the satchel it says how many you have.
+- **Four windows instead of one.** Character, satchel and key items are together. Abilities and ledger are another. The map and the travelers each have their own. Two of them fit side by side, and a third takes the place of the one that was open longest. Every key does what it did.
+- **The chat and the log are together at the lower left.** New lines show by themselves and fade. **Chat** and **Activity** open what has gone before, and the wheel turns it back.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.106 · Anywhere at once · 1 January 2027
 
 - **For a playtest, your host can let everybody go anywhere at once.** Press **Shift+F12** and choose **Go to a place…**. On a Mac laptop it may be fn+Shift+F12. If nothing opens, your host has it turned off, as it is to begin with.

@@ -121,7 +121,7 @@ func mara():
 	check(net.roster.dream_button.text=="Let go","and can be let go")
 	check(net.others["Thorn~Mara"].tag.text.begins_with("Thorn’s lucid · Healer") and net.others["Thorn~Mara"].veil.size()==2,"seen for what they are: "+net.others["Thorn~Mara"].tag.text)
 	check(not net.shares.names.any(func(n): return "~" in n),"and in nobody's list")
-	coast.panel.hide()
+	coast.windows.close()
 	# Out and back, straight through them.
 	coast.following = true
 	var worst := [0.0,0.0]
