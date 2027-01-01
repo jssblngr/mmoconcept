@@ -342,6 +342,8 @@ Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the c
 
 What the fort needs comes over the East Road with Barrow, who leaves the pier early in the morning and is there by night. The next day he goes back. If you find him lying in the road, he will stay there until a Healer presses into him, who learns a little by it, and things at the fort get a little dearer every day until he has been through again. People along the road can tell you whether he has been by.
 
+In the corner of the fort by the south gate is the gaol. You may walk in and sit in any cell with bars, because those never lock. The ones with doors are for whoever the host of your world sends there. If that is you, you are told for how long and why. The time goes on while you are signed out, and when it is over you are back where you were.
+
 Oswin at the fort sells bandages. Pick one in your satchel and choose **Put one on**. It mends you slowly, up to half your Health, while you stand still with nothing after you. A bite tears it off.
 
 Creatures

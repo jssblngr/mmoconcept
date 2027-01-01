@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
+## 0.110 · The Long Think · 1 January 2027
+
+![The gaol at Fort Rostock: four cells behind bars, four behind doors, and the guard room](art/frontier/gaol.jpg)
+
+- **Fort Rostock has a gaol,** in the corner by the south gate. Look for the key over the door. Gunda, Quill and Sorrel keep it, and they have things to say.
+- **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
+- **The four with doors are your host’s.** Whoever makes trouble can be sent there for a while, and is told for how long and why. Afterwards they are back where they were.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.109 · Who wants what · 1 January 2027
 
 ![Key items beside the map, and the log at the lower left](art/interface/key-items.jpg)

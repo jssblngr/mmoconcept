@@ -1,6 +1,23 @@
-# Thrice Owed · POC 0.109.0
+# Thrice Owed · POC 0.110.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.110 · The Long Think · 1 January
+
+**Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players."
+
+**On the branch `claude/ecstatic-dijkstra-vegrff`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check `1272ce793f5a`, on top of 0.109. No traveler's save changes.
+
+![The guard room, the bars and both kinds of cell](art/frontier/gaol.jpg)
+
+- **A house to walk into,** 20 by 10 metres, in the corner of the fort by the south gate. The people there call it the Long Think. A guard room with a fire, then bars right across with a gate in them, and the cells behind.
+- **Four cells with bars,** two bunks each. They never lock, so nobody can shut anybody in.
+- **Four cells with doors,** for one each. They have no way in or out on foot.
+- **Three keepers:** Gunda at the table, Quill at the bars, Sorrel by the doors.
+- **`jail NAME [TIME] [reason]`, `free NAME` and `jailed`** in the server window ([host guide](host-guide.md#sending-somebody-to-the-gaol)). Nothing a player sends can do it, the host's own traveler included.
+- **Not built: a GM's menu inside the game.** It would put admin commands on the network, which is [still the creator's decision](dev-panel.md#the-part-that-needs-a-decision-first).
+- One cabin of the fort stands in the south-east corner now, and a cart has moved.
+- [Choices, and what is still open](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0110--the-gaol) · [Tests](playtesting.md#0110--the-long-think)
 
 ## 0.109 · Who wants what · 1 January
 

@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.107.0. The server uses protocol 98 and should report tile check `e8e5334dd43e`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
+Update players and host together to 0.110.0. The server uses protocol 101 and should report tile check `1272ce793f5a`. Existing saves still work and are kept as archive 34, so **back up world-data first**: 0.96 and earlier cannot read a traveler saved by 0.97, and 0.99 cannot read one who carries something new. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -235,6 +235,8 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `recover ACCOUNT` | One-time code your friend enters under Forgot password (24 hours) |
 | `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
 | `kick NAME` | Sign a traveler out. They can return. |
+| `jail NAME [TIME] [reason]` | Shut a traveler in the gaol at Fort Rostock. [More below](#sending-somebody-to-the-gaol). |
+| `free NAME` / `jailed` | Let them out again, or see who is in, for how long and why |
 | `say MESSAGE` | A notice to everyone online |
 | `weather` | The month, the sky, how cold it is and how much snow lies. It only tells; nothing changes the weather of a real world. |
 | `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are, and to be born to those people (0.91). Signs them out first. They keep everything and are not paid twice. |
@@ -256,6 +258,20 @@ On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window,
 Stopping safely saves every traveler and writes a backup. If the server crashes instead, it will have saved within the last quarter second of play or a little more.
 
 If the computer loses power, a Linux server loses about the last five seconds, and in our tests it never lost a traveler. It asks the disk every few seconds to finish writing. On a Mac it asks too, but a Mac may say yes too early. On Windows it can't ask, and the server says so when it starts: there a power cut can cost the last half minute, and in the worst case a traveler has to come from a backup.
+
+### Sending somebody to the gaol
+
+For a friend, or a friend of a friend, who spoils it for the others. Since 0.110 there are four cells at Fort Rostock that only you can put somebody in, and only you or the clock let them out of.
+
+- `jail Mara` for half an hour. `jail Mara 45`, `jail Mara 2h` or `jail Mara 3d` for 45 minutes, two hours or three days. 30 days is the most.
+- **Whatever you write after that is shown to them,** so say what it is for: `jail Mara 2h shouting at people`.
+- `free Mara` lets them out at once. `jailed` lists who is in. `status` says it too.
+- **It holds for every traveler on the account,** and goes on while they are signed out or the server is stopped. If they aren't there, they go in when they next sign in.
+- **They can talk,** but only people in the gaol hear them. They lose nothing, and come out where they were before.
+- To send the same person down again for longer, just type `jail` again. The new time takes the place of the old.
+- **To keep somebody out altogether** there is `disable ACCOUNT`.
+
+Nobody can do this from inside the game, you included. It is typed in the server's window or its admin tool.
 
 **Players come back by themselves.** When the server stops, their game waits for three minutes. If it is up again by then, they are back where they stood without a password. After a crash it takes about half a minute before the server can start again.
 
@@ -328,6 +344,10 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.110.0 build uses protocol 101, so the server and every player must update together. The land has changed in one place, at Fort Rostock, and the tile check with it: it is `1272ce793f5a` now. Saves are as in 0.109. Who is in the gaol is kept in a new file, `gaol.json` in world-data. It appears the first time you send somebody there, and is in the backups. Nothing needs setting up.
+
+The 0.109.0 build uses protocol 100, so the server and every player must update together. Saves and land are as in 0.107, and nothing needs setting up.
 
 The 0.107.0 build uses protocol 98, so the server and every player must update together. Saves and land are as in 0.106, and nothing needs setting up.
 

@@ -3587,6 +3587,29 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.110 · The Long Think
+
+Version 0.110.0, protocol 101, archive 34, tile check `1272ce793f5a`. [What was decided](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0110--the-gaol)
+
+**Mac route, three minutes, alone (F5).**
+1. **Shift+F12, Go to a place…, "Fort Rostock, the gaol".** You stand before the door. Does it look like a gaol from there?
+2. **Walk in, past the bars and into a cell.** Does the roof open in good time, and is it easy to find the way through the bars?
+3. **Talk to Gunda, Quill and Sorrel.**
+4. **Come back after dark.** Is there light enough inside?
+
+**With a friend, or a second traveler,** on a real server. In its window type `jail NAME 2 testing`, with the name of theirs.
+- They are in a shut cell within a second. Let them try to walk out, and to talk to you.
+- Stand outside the door: you shouldn't hear them. Stand in the passage: you should.
+- Wait two minutes, or type `free NAME`. They should be back where they were.
+- *To judge:* is it a place to cool down, or only annoying? Is half an hour right when no time is given? Should a friend be able to visit, as now?
+
+- **`tests/gaol.gd`:** every open cell can be walked into and out of, and no shut one. The shut cells are where the server thinks they are. What counts as a length of time. Somebody is put in from wherever they stood, with cause and time told, and comes back there. Running at the walls in sixteen directions doesn't get them out, nor a teleport, a fall, changing places with somebody at the door, signing out, another traveler on the same account or a restart. More people than cells. Somebody who has fallen is fetched when they are up again. Whoever walked with them in their sleep wakes up. What is said inside isn't heard outside. A spoilt file counts as none. The three commands with the server running and stopped.
+- **`tools/online.sh`** has it over a real encrypted connection: a client that asks for `jail` and `free` gets nothing, and the host's command through the admin tool puts its traveler in and out while it stays connected.
+- **Looked at in renders on Linux:** the front by day and at dusk, the guard room, both kinds of cell.
+- **The [travel map](world-map.md) isn't drawn again.** A dot on it is 2.7 metres, the whole fort lies under its own marker, and the map leaves houses out of its outline. The ways and times are as they were.
+- **Linux, Godot 4.7.2, 0 failures on the finished change:** TESTED
+- **Not tried on a Mac,** and nobody has played it.
+
 ## 0.109 · Who wants what
 
 Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log)

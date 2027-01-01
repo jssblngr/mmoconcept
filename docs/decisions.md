@@ -2046,3 +2046,26 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not decided.**
 - **A thing is still fetched back after the second midnight,** as before. With a page for it, that may feel like losing something. It could stay until it is brought back, or the page could say when it is old.
 - **Should what is handed over leave a trace,** such as a list of whom one has helped? It would be pleasant to have, and it would show a number that is kept hidden on purpose.
+
+## 1 January · The Long Think
+
+*Version 0.110.0.*
+
+**Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players."
+
+**Chosen for the prototype, not yet by the creator.**
+- **The command is given in the server's own window,** because admin commands stay off the network. So for now whoever runs the server is the only GM. A menu in the game is [a decision of its own](dev-panel.md#the-part-that-needs-a-decision-first).
+- **The cells with bars never lock.** They are there to sit in, to wait for a friend or to play at prisoners. A door that one player can shut on another is a way to be nasty.
+- **The cells with doors have no way through at all.** Nobody can be let in or out by a trick, and nobody wanders in by mistake.
+- **A sentence is for the account,** not only for the traveler named. Otherwise the next traveler on it would carry on.
+- **It runs by the real clock,** also while they are signed out. Nobody has to sit at the screen for it.
+- **Half an hour when no time is given, and 30 days at most.** Whoever should stay out for good is better served with `disable`.
+- **They are told how long and why,** in the host's own words, and again every five minutes.
+- **They come back to where they were.** So it is no free ride to the frontier, and nobody from Pebblewick is left alone among wolves.
+- **What they say is heard in the house only.** Friends can come and talk to them through the door. Nobody in the yard has to listen.
+- **Nothing is taken from them:** no glints, no experience, no mark that others see.
+- **The gaol has its own small joke,** a dozen keys of which one is always missing. Nobody can be sent there by a resident or for anything done in the game.
+
+**Not decided.**
+- **Whether crime in the game should ever lead here.** A cell for a night, for stealing or for a brawl in the tavern, would be a different thing from a host's punishment, and the two shouldn't look the same.
+- **Whether visitors should be allowed.** They are now.

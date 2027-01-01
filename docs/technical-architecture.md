@@ -1132,6 +1132,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## 0.110 · The gaol
+
+- **[pieces/gaol.gd](../game/world/pieces/gaol.gd) is the house,** a [walk-in building](workshop.md#walk-in-buildings) like the tavern. `CELLS` are the open ones and `SHUT` the others. In the walking map the walls of a shut cell have no gap, so its door is only a picture.
+- **[server/gaol.gd](../game/server/gaol.gd) is who sits in it.** `held` is by account, with the time it ends, and `back` by traveler, with where they came from. `watch` runs once a second for everybody signed in: in if they belong in, out if they don't. So signing in, falling, a restart or whatever moves a traveler in future needs no case of its own.
+- **Where the shut cells are stands in both files,** because the server loads no models. `tests/gaol.gd` compares them. Whoever moves the house moves `AT` too.
+- **`carry`** in [world.gd](../game/world.gd) is the part of `go_at_once` that puts somebody down elsewhere, with the land there awake first. Both use it.
+- **`gaol.json` in world-data** is written at once after a command, and else with the sky and the lucids. It is in `KEPT_FILES`, so it is in backups too.
+- **`jail`, `free` and `jailed`** are in [admin.gd](../game/server/admin.gd) alone. With the server stopped they write to the same file. There is no message for any of it in the protocol, which went up only because both ends need the same land.
+- **What is said in a shut cell** is held back in `say` of [host.gd](../game/server/host.gd) from everybody who isn't in the house.
+
 ## 0.109 · Windows, key items and the log
 
 - **[windows.gd](../game/windows.gd) keeps the four windows.** Each is a [satchel.gd](../game/satchel.gd) told which pages are its own. Only the one with the character has a mirror, only the map’s an atlas and only the ledger’s a chart. `of` finds the window of a page, `turn` opens or closes it, `arrange` stands them side by side from the right and closes the oldest when there is no room. `coast.panel` is still the one with the satchel.
