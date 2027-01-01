@@ -2325,8 +2325,8 @@ static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> D
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","note","color","start","seller","price","given_by","handed"],where)
-		var chart := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"color":c.text(d,"color",where),"start":false,"seller":"","price":0,"given_by":"","handed":""}
+		c.only(d,["title","note","color","start","seller","price","given_by","ask","handed"],where)
+		var chart := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"color":c.text(d,"color",where),"start":false,"seller":"","price":0,"given_by":"","ask":"","handed":""}
 		if chart.color and not (chart.color.begins_with("#") and chart.color.length()==7 and Color.html_is_valid(chart.color)):
 			c.say('%s: "color" should be a colour like "#6fa04a", not "%s".' % [where,chart.color])
 		elif Color(chart.color) in [Color.WHITE,Color.BLACK]:
@@ -2354,6 +2354,7 @@ static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> D
 			c.say('%s has a price but no seller.' % where)
 		if not chart.start:
 			chart.handed = c.fill(c.text(d,"handed",where),places,where)
+			chart.ask = c.fill(c.text(d,"ask",where),places,where)
 		out.charts[id] = chart
 	if source.get("charts") is Dictionary and not out.charts.values().any(func(chart): return chart.start):
 		c.say('charts: at least one needs "start": true, or a new traveller has nothing but fog.')
