@@ -4,12 +4,22 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## 0.108 · Who a game master is · 1 January 2027
+## 0.110 · Who a game master is · 1 January 2027
 
 ![A figure in a coat like the evening sky, with a gold light in one hand and a blue one in the other](art/evenfolk/figure.jpg)
 
 - **If your world has a game master, you will know them when you see them.** And you will see them come. Whoever wears that coat can do no more than you can, for now.
 - **There is nobody under the hood aboard ship either.** You could see a ball in there. It's gone.
+- **Host and players update together.** Travelers keep everything.
+
+## 0.109 · Who wants what · 1 January 2027
+
+![Key items beside the map, and the log at the lower left](art/interface/key-items.jpg)
+
+- **What you pick up for somebody has a page of its own now.** **K** opens Key items: what is in your pocket, whom it is for once they have told you, and who has asked you for something you have yet to find. What they said is there to read again.
+- **So has what you are lent:** Tarn’s rod, Linnet’s bow, Bram’s heavy hilt. At the bottom of the satchel it says how many you have.
+- **Four windows instead of one.** Character, satchel and key items are together. Abilities and ledger are another. The map and the travelers each have their own. Two of them fit side by side, and a third takes the place of the one that was open longest. Every key does what it did.
+- **The chat and the log are together at the lower left.** New lines show by themselves and fade. **Chat** and **Activity** open what has gone before, and the wheel turns it back.
 - **Host and players update together.** Travelers keep everything.
 
 ## After 0.107 · Steadier running · 1 January 2027

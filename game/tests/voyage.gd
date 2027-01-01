@@ -175,7 +175,7 @@ func claims():
 	var kept := Wardrobe.new()
 	kept.restore_record(bytes_to_var(var_to_bytes(copy.record())))
 	check(kept.body=="gamemaster" and kept.under=="human_m","the same after a night away")
-	# Before 0.108 they had the newcomers' hood on.
+	# Before 0.110 they had the newcomers' hood on.
 	var hooded: Dictionary = copy.record().duplicate(true)
 	hooded.body = "cloaked"
 	kept = Wardrobe.new()

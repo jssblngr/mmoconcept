@@ -3587,9 +3587,9 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
-## 0.108 · Who a game master is
+## 0.110 · Who a game master is
 
-Version 0.108.0, protocol 99, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0108--who-a-game-master-is)
+Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0110--who-a-game-master-is)
 
 **Mac route, three minutes, solo.**
 1. **Shift+F12** (perhaps fn+Shift+F12) **and Next body,** until the panel says you play as the game master. They are the last in the list. You come up out of the ground.
@@ -3611,6 +3611,28 @@ Version 0.108.0, protocol 99, archive 34, tile check `e8e5334dd43e`. [What was d
 - **Linux, Godot 4.7.2: 0 failures** here in route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, hooded, passing, voyage, chat, crowd, smooth, tone and dev_panel, and in `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`. GitHub runs these and all the rest for the branch.
 - **Another old fault of Tibb's,** which turned GitHub's tests red once. When somebody stood on the bend he was making for, near it was near enough, and from there he could cut through the corner of a wall. He looks out for that on all of his way now. `tests/tibb.gd` sets it up on purpose: 33 steps inside the wall before, none since.
 - **Not tried on a Mac.** How smoothly it runs there while the ground is open, and how it sounds, nobody knows yet.
+
+## 0.109 · Who wants what
+
+Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log)
+
+**Mac route, five minutes, alone (F5).**
+1. **Press K** in Pebblewick. There is nothing there, unless Tarn or Linnet has lent you something.
+2. **Ask Tarn for a rod,** on the West Pier, and press **K** again. Then **I**: the bottom of the satchel says so too.
+3. **Ask a few people whether they are missing anything.** Press **K**: each of them is there, with what they said. Pick one of the things up and look again.
+4. **Press M with key items open.** Both stay. Press **L**: which of them closes, and is it the one you expected?
+5. **Start a fight and watch the lower left.** Then click **Activity** and scroll.
+
+**Together, `Kettlewick.command`.** Speak to Thorn with Enter while Mara fights rats. Click **Chat**, then **Activity**.
+- *To judge:* do you miss the log where it was? Is the corner easy to read on the Air, and do the lines stay long enough? Do two windows cover too much of the middle? Does it bother you that a thing is fetched back after the second midnight?
+
+- **`tests/key_items.gd`:** every thing anybody can miss has a picture and a colour of its own; no name is given away before its owner has spoken; who wants it is known past midnight; a client shows what the server knows; the coal; each loan; as many as there can be at once fit on the page; every two windows side by side, and the third, at four sizes of screen; the chest beside the satchel; Esc and the System window.
+- **`tests/tidings.gd`** for the log alone, and **`tests/chat.gd`** for both together: what shows and for how long, that neither crowds out the other, the tabs, the wheel, a click through to the world, a fall told once, and room for two windows.
+- **The tests that used one window** now use the one their page is in: satchel, atlas, bar, select, stride, system, leaning and training.
+- **Expectations changed on purpose:** `tests/dev_panel.gd` said that K does nothing any more, because it was one of the old development keys. Now it looks that K opens the key items and nothing else, and that Shift+K and Ctrl+K still do nothing.
+- **Renders** at 1280 × 720 on Linux of every page, alone and together ([key items and the map](art/interface/key-items.jpg)).
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), 40 more around what changed, and `tools/life.sh`, `tools/shared.sh` and `tools/online.sh` with a server and two players. The rest runs on GitHub.
+- **Not tried on a Mac,** and nobody has played it.
 
 ## After 0.107 · Steadier running
 

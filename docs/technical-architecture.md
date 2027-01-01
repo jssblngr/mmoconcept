@@ -585,7 +585,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.60, the [guise](#060--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
-**Bodies.** `Wardrobe.BODIES` lists the painted figures, `cloaked` and, since 0.108, `gamemaster`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps those two out of a player's hands; only [admin.gd](../game/server/admin.gd) gives the second. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
+**Bodies.** `Wardrobe.BODIES` lists the painted figures, `cloaked` and, since 0.110, `gamemaster`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps those two out of a player's hands; only [admin.gd](../game/server/admin.gd) gives the second. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
 **A fault this found.** The sea bed is lowered in its shader, so the engine still judged it by its undisplaced box and dropped patches near the top of the picture. `ground.gd` now allows for it.
 
@@ -1132,7 +1132,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
-## 0.108 · Who a game master is
+## 0.110 · Who a game master is
 
 - **One more body,** `gamemaster`, at the end of `Wardrobe.BODIES`, so its place in the list goes on the wire like any other. `Wardrobe.MASTER` is who has it, `VEILED` is both who have no face, and `chosen` keeps both out of a player's hands. A save that has the plain hooded figure from `cloak` is read as the new one (`restore_record`).
 - **Both figures are sewn by [tools/cloaked.py](../tools/cloaked.py):** `sew`, `bake`, `paint`, `rig`, and the word `gamemaster` after it for the second. That one has a picture more, `gamemaster_glow.jpg`, of what shines by itself.
@@ -1142,6 +1142,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **When all of it is news** nobody comes: for a second and a half after one signs in, goes somewhere at once, or wakes from being a small light (`settle`).
 - **`Traveler.sunk`** is how far under the ground a figure still is. Whoever puts it where it stands takes that off. The view doesn't go down with it.
 - **The ground that opens** is a [shader](../game/art/passing.gdshader) on a box, which finds out from the depth picture what it lies on, as the Moon's ripples do. On the Low setting it isn't drawn, and the figure and the motes do without. Both are drawn once behind the loading screen ([firsts.gd](../game/firsts.gd)), so that the first arrival doesn't make the game stand still.
+
+## 0.109 · Windows, key items and the log
+
+- **[windows.gd](../game/windows.gd) keeps the four windows.** Each is a [satchel.gd](../game/satchel.gd) told which pages are its own. Only the one with the character has a mirror, only the map’s an atlas and only the ledger’s a chart. `of` finds the window of a page, `turn` opens or closes it, `arrange` stands them side by side from the right and closes the oldest when there is no room. `coast.panel` is still the one with the satchel.
+- **[key_items.gd](../game/key_items.gd) only reads:** the coal, `errands` ([needs.gd](../game/needs.gd)) and the marks among `visits`. It gives the same for solo play, the server and a client, and `tests/key_items.gd` compares them.
+- **`errands.asked` is sent to the client** with `held` and `helped`, without its days, and `tidy` keeps it past midnight for as long as the thing is held. That is the change to the protocol, now 100. It is nothing the traveler hasn’t been told in a conversation.
+- **A new thing in needs.json** wants a picture under "key " and its name in `PICTURES` ([vellum.gd](../game/vellum.gd)), and a colour there or in `TINTS`. The test says what is missing.
+- **A new loan** wants a line in `tools` of key_items.gd. A mark alone is seen nowhere.
+- **[tidings.gd](../game/tidings.gd) is the lower left corner:** both kinds of lines, the tabs and what has gone before. It hangs under [hud.gd](../game/hud.gd), so it is hidden and shown with the gauges. [hearth.gd](../game/hearth.gd) gives it what is said, and the field to type in.
+- **It takes the log from the encounter** it is shown: `log_event` counts `unread`, and every frame the corner takes as many from the end of `events`. That list still holds three, because it is also what the server sends.
 
 ## 0.107 · The rest of the map
 

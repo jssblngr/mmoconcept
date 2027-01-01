@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# The map page of the traveller's window (0.55): the concept painting of
+# The map, in a window of its own since 0.109 (0.55): the concept painting of
 # Penobay Reach under a fog that lifts, a part at a time, from the maps this
 # traveller owns (data/maps.json). A small gold marker shows where they stand
 # and which way they face, in fog or out of it. Nobody else is ever shown.
@@ -14,7 +14,6 @@ const FOLDER := "res://art/map/"
 const PAINTING := Vector2(832,1248)
 const WIDE := 540.0
 const HIGH := 612.0
-const OVER := WIDE-372.0        # how far it reaches past the window's other pages
 const HEAD := 50.0
 const FOOT := 66.0
 const VIEW := Rect2(10,HEAD,WIDE-20,HIGH-HEAD-FOOT)
@@ -98,7 +97,6 @@ static func surface(map,point: Vector2) -> Vector2:
 # ---------------------------------------------------------------- the page
 
 func _ready():
-	position = Vector2(-OVER,0)
 	size = Vector2(WIDE,HIGH)
 	mouse_force_pass_scroll_events = false
 	sheet.position = VIEW.position
@@ -116,9 +114,9 @@ func _ready():
 	mouse_exited.connect(func(): hover = Vector2(-1,-1); queue_redraw())
 	hide()
 
-# The other pages' tabs stay in reach at the top right.
+# The top is the window's, with the button that closes it.
 func _has_point(p: Vector2) -> bool:
-	return Rect2(Vector2.ZERO,size).has_point(p) and not (p.y<HEAD-4 and p.x>OVER)
+	return Rect2(Vector2.ZERO,size).has_point(p) and p.y>=HEAD-4
 
 # The painting is only read when somebody first looks at it.
 func prepare():

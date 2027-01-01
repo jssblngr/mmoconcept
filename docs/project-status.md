@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.108.0
+# Thrice Owed · POC 0.110.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.108 · Who a game master is · 1 January
+## 0.110 · Who a game master is · 1 January
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
 
-**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.110.0`, protocol 101, archive 34, tile check still `e8e5334dd43e`, on top of 0.109.
 
 ![Under the hood before and now](art/evenfolk/hood.jpg)
 
@@ -15,7 +15,21 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **[They are seen to come and go.](art/evenfolk/passing.jpg)** It gets dark about one spot, the ground opens on stars, and they rise out of it or sink into it.
 - **`cloak NAME`** in the server window gives the new figure now. The plain hooded one is only for newcomers aboard ship. Neither gives any powers.
 - **They are [the Evenfolk](lore.md#the-evenfolk).** The name is the creator's choice. The story behind it, that they gave back more than they ever borrowed, is a proposal, and nobody in the game speaks of them yet.
-- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0108--who-a-game-master-is) · [Tests](playtesting.md#0108--who-a-game-master-is)
+- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0110--who-a-game-master-is) · [Tests](playtesting.md#0110--who-a-game-master-is)
+
+## 0.109 · Who wants what · 1 January
+
+**Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.109.0`, protocol 100, archive 34, tile check still `e8e5334dd43e`, on top of 0.107 and the steadier running. No save changes.
+
+- **[Key items](art/interface/key-items.jpg) (K)** is the third tab beside the satchel. In your pocket, still to find, and your tools. Whose a thing is stays open until its owner has said that they miss it.
+- **Who wants a thing is remembered as long as you have it.** Until now that was forgotten at midnight, while the thing stayed.
+- **The rod was nowhere to be seen** because a loan is a mark on the traveler and no item. The same was true of the bow and the heavy hilt. All of them are on the page now.
+- **Four windows,** which stand side by side. Two fit on a 1280 wide screen and on the Air. The buttons at the lower right stand in the same groups.
+- **The log is with the chat** at the lower left, in solo play as well. Folded, both kinds show as they come. The tabs **Chat** and **Activity** each open the last 80 lines. Until now the log kept three.
+- **A friend’s fall** is told once on the screen, not twice.
+- [Choices, and what is still open](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log) · [Tests](playtesting.md#0109--who-wants-what)
 
 ## After 0.107 · Steadier running · 1 January
 

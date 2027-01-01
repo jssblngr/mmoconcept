@@ -1986,7 +1986,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 ## 1 January · Who a game master is
 
-*Version 0.108.0.*
+*Version 0.110.0.*
 
 **Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak. After that's completed, make a clone of the cloaked figure and spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity. We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc." And: "want to get fancy? Add a teleport in/out animation for when GMs arrive and depart."
 
@@ -2047,3 +2047,24 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **It doesn't help the server,** which has its own limit.
 
 **Proposed, not decided:** the nearest 40 to 60 as they are, and always giants, what is after you, friends, the fallen and whoever is selected. Everybody else as a simple figure with a few shared poses, all drawn in one go. Only while the computer falls behind. **What the Mac says decides** whether that is worth building, and how many stay as they are.
+
+## 1 January · Who wants what
+
+*Version 0.109.0.*
+
+**Creator direction.** What is picked up for somebody should be kept in a key items window, with who asked for what. Character and satchel together, abilities and ledger in a window of their own, the map in one, the travelers in one. The log down where the chat is, "maybe as a separate tab". And the borrowed rod was nowhere to be found.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Key items is a tab beside the satchel,** because both are about what one carries. It has a key of its own, **K**.
+- **It tells nobody what they haven’t heard.** A thing found before anybody spoke of it is "somebody’s". Ask people, and the page fills in.
+- **Who has asked for something still to be found is on it too,** with what they said and where they think it is. That is the half that was hardest to keep in mind.
+- **The coal from Sella is there,** with how it feels and what comes next in the words she uses. Nothing is counted.
+- **Loans are there as tools.** They weigh nothing and can’t be set down, so they don’t belong among the goods in the satchel, which says at the bottom how many there are. The number on the button counts only what is to be brought to somebody.
+- **The windows open side by side** instead of taking turns. So the map can lie beside who wants what. At 1280 wide two fit, and a third closes the one that was open longest. Esc closes them all.
+- **Two windows cover the middle of a small screen,** and the traveler with it. Somebody who wants to see where they run keeps one open. Windows that can be dragged about would be the next step, if this is felt as a lack.
+- **Folded, the corner shows the chat and the log together,** each line for a few seconds. With tabs alone, somebody reading the chat would miss "You are out of breath", and somebody in a fight would miss a friend. Neither can push the other out: the latest of each always has its place. Open, each has its own tab.
+- **Alone there is only Activity.**
+
+**Not decided.**
+- **A thing is still fetched back after the second midnight,** as before. With a page for it, that may feel like losing something. It could stay until it is brought back, or the page could say when it is old.
+- **Should what is handed over leave a trace,** such as a list of whom one has helped? It would be pleasant to have, and it would show a number that is kept hidden on purpose.

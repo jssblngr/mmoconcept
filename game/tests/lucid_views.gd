@@ -61,7 +61,7 @@ func orders():
 	tell.call("free",0.0,0.0)
 	scene.open_page("satchel")
 	await shot("orders-page")
-	scene.panel.hide()
+	scene.windows.close()
 	scene.system.open("keys")
 	await shot("keys")
 	scene.system.hide()
@@ -154,7 +154,7 @@ func run():
 	await shot("page-with")
 	net.select("Wren")
 	await shot("page-here")
-	scene.panel.hide()
+	scene.windows.close()
 	world.clock.hour = 0.5
 	scene.clock.hour = 0.5
 	await show_world()

@@ -874,6 +874,10 @@ func quest_hint() -> String:
 		return "Show Sella your ember, at the font"
 	if CALLED in visits:
 		return "Ask Sella about healing, at the font"
+	return coal_hint()
+
+# What to do with the coal in the pocket, for a Fighter who has one as well.
+func coal_hint() -> String:
 	var pocketed := coal_title()
 	if pocketed==Coal.DATA.coal[-1].title:
 		return "The coal is awake. Sella may know what it wants"
@@ -1382,7 +1386,7 @@ func view() -> Dictionary:
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"shot_cost":p.shot_cost,"spirit_max":p.spirit_max,"quick":p.quick,"ember":snappedf(p.ember,.01)}
 	var out := {"body":body,"geared":geared,"guise":shown_guise(),"blade":blade,"arms":arms,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
-		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
+		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys(),"asked":errands.asked.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"torch":Torch.WORDS[torch_stage()],"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 	if Moonlight.owns(self):
@@ -1423,7 +1427,7 @@ func restore_view(data: Dictionary):
 	# Only today's, and without its day: enough to know what still lies about.
 	errands = Needs.blank()
 	var done: Dictionary = data.get("errands",{})
-	for key in ["held","helped"]:
+	for key in ["held","helped","asked"]:
 		for id in done.get(key,[]):
 			errands[key][id] = Needs.HERE
 	coal_called = data.get("coal","")
@@ -1467,7 +1471,7 @@ func restore_record(data):
 	if data.get("version",1)<23:
 		blade = Weapons.PLAIN
 	arms = armoury(data.get("arms"),blade)
-	# Until 0.108 a game master had the newcomers' hood on, which no record says of anybody else.
+	# Until 0.110 a game master had the newcomers' hood on, which no record says of anybody else.
 	if body==HOODED:
 		body = MASTER
 	voyage = passage(data.get("voyage",{}))

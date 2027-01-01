@@ -671,7 +671,7 @@ It also gives something to people nobody brings along. Until now only somebody w
 
 ## The Evenfolk
 
-*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.108. **The name is decided.** The story, the rules and every line below are proposals.*
+*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.110. **The name is decided.** The story, the rules and every line below are proposals.*
 
 ![One of them in front and from behind: a hooded coat like an evening sky, with stars above and the last of the sun along the hem, one hand of gold light and one of blue, and three linked rings on the back](art/evenfolk/figure.jpg)
 
