@@ -2142,6 +2142,19 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Not decided.** Whether the other windows should be movable too. It is the same few lines for each, but every one that stands about covers a fight.
 
+## 1 January · Names that are spoken for
+
+*After 0.111, without a new version.*
+
+**Creator direction.** "should NPC names be restricted for players in character creation?" They were, with holes. Shown which, and what would be done about each: "Close the name gaps".
+
+- **Every word of a name is kept.** Only the first was, so Sergeant Lull kept "Sergeant" and left Lull to anybody.
+- **Kept now:** every resident, everybody aboard the Marigold, the creatures with a name, Pebblewick, and Gm and Gamemaster beside Admin and Moderator. They are read from `game/data`, so whoever is added there is kept without anybody thinking of it. A test fails if a new file of people is forgotten.
+- **Only the name itself.** Tarna is free though Tarn isn't. Keeping lookalikes too would annoy honest people and use up good short names.
+- **Nobody loses a name.** It is asked when a traveler is made, and at no other time. So somebody new in the game can turn out to share a name with a traveler who is there already: look before naming them.
+- **The host may still do as they please.** `import` doesn't ask.
+- **It no longer says "someone in town".** Some of them aren't, and it told a little too much.
+
 ## 1 January · Both hands
 
 *Version 0.113.0.*

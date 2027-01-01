@@ -16,6 +16,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Yours is waiting for you.** A rod or a bow you already had is in your satchel, or in your sea chest in the Copper Kettle if the satchel was full.
 - **Host and players update together.** Travelers keep everything.
 
+## After 0.111 · Names that are spoken for · 1 January 2027
+
+- **Nobody new can go by the name of somebody in the game.** That was so for most of the villagers. Now it is so for everybody, those aboard the Marigold as well, for the town, and for what a game master might be called.
+- **Whoever has such a name already keeps it.**
+- **Only the host has to update.**
+
 ## After 0.111 · A map to keep in sight · 1 January 2027
 
 ![The map, small and a little faint, in a corner while running](art/map/loose.jpg)

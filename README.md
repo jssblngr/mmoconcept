@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.113 · Both hands.** A fishing rod and a bow are things in your satchel, and take two hands. Bait, lures and arrows have a place of their own.
 
+**After 0.111 · Names that are spoken for.** Nobody new can go by the name of somebody in the game.
+
 **After 0.111 · A map to keep in sight.** Move the map where you like, make it smaller and let the world show through, and keep it open while you run.
 
 **0.111 · Who a game master is.** They have a figure of their own now, and you can see them come and go.
