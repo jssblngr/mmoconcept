@@ -46,7 +46,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 
 **Where to look.** On the [Actions page](https://github.com/jssblngr/mmoconcept/actions/workflows/tests.yml), or at the small mark beside a commit on GitHub: green is good, red is not, amber is still running. Open a red one and its first page says which test failed and what it said. What each test printed can be downloaded there for a week.
 
-**What is run,** in twelve groups side by side: every suite in `game/tests` that passes or fails, eighteen scripts in `tools` that play the real thing through, most with a server and two players, and the [native part](technical-architecture.md) against the scripts. It takes about ten minutes. When pictures, models or sounds have changed Godot has to import them first, which takes up to seven more.
+**What is run,** in twelve groups side by side: every suite in `game/tests` that passes or fails, the scripts in `tools` that play the real thing through, most with a server and two players, and the [native part](technical-architecture.md) against the scripts. It takes about ten minutes. When pictures, models or sounds have changed Godot has to import them first, which takes up to seven more.
 
 **What it can't say:** how anything looks, sounds or feels, whether it runs well, and anything about a Mac or Windows. Those still need eyes.
 
@@ -2843,6 +2843,46 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **What the land holds,** by reckoning: 26 km² and some 5,200 creatures. A hundred people in parties of four or five have about 1.2 km² to a party, with the next one some 500 m off. The world is large enough for 100. It is too large for ten.
 
 **Needs the Mac.** That nothing feels different, alone and on your own server.
+
+## A rented server, kept up and copied
+
+**Tools only, 1 January 2027.** Nothing in the game has changed, nor its version. [Why](decisions.md#1-january--a-server-that-stays-up), and [how to use them](host-guide.md#10-update-to-a-new-version).
+
+**`sh tools/hosting.sh`,** about four minutes, on Linux with Docker. GitHub runs it with the others. It puts up six pretend rented servers side by side, each Ubuntu 24.04 with systemd and SSH, and runs the real server on them:
+
+- **What changes nothing:** the newest is there already, an older one, one that doesn't exist, a damaged download, too little room, no backup to be had. The server only stops for the last of these, and comes back by itself.
+- **An update and back again:** everybody is still there, all of the program is new, and `undo` puts back the program and the world and sets aside what was done since.
+- **Three bad versions:** one that won't start, one that loses a traveler, one that falls over a few seconds after it came up. Each time the old one is back with everybody as they were, and says so.
+- **The copies:** fetched over real SSH, checked, never twice, a spoilt one again, and kept when the server throws its own away. The key can do nothing else: eleven things were tried with it. A server that names a file somewhere it shouldn't go gets nowhere.
+- **The world from a copy,** on the same server and on a new one after the first is lost. The new one is known to players' games again.
+
+**Tried by hand as well:** the real 0.106.0 from GitHub onto a bare server, half a minute. From that to a real 0.107.0 package with 12 travelers, with the connection cut while the server was closing: it went on and finished.
+
+**What the test found in the tools:** a server that had just crashed was waited for as if it still ran, so the world would not have been put back in time. And a crash from weeks ago would have counted against a good new version. Both are mended.
+
+**Not tried:** any real provider, a Mac, a world of more than 12 travelers, and Ubuntu 26.04 from start to end (single commands only).
+
+**On the Mac, once there is a server.**
+
+1. Double-click **Back Up Kettlewick.command** and type how you sign in to it, such as `ubuntu@ADDRESS`. It should say how many are new and that it will do so every night.
+2. Look in `KettlewickBackups` in your home folder.
+3. The next day, double-click it again. It should say "0 new", because the night has fetched them. If it finds new ones from before 3:40, the night didn't run: send `log.txt` from `~/Library/Application Support/Kettlewick Backups`.
+
+## A hundred people in 0.106
+
+**The published 0.106.0 server,** 1 January 2027, with real encrypted clients on the same computer: four 2.1 GHz Xeon cores, the same kind as [below](#room-for-many-hundreds). A step may take 16.7 ms.
+
+| People | Where | A step | Steps a second, of 60 | In 0.79 |
+| ---: | --- | ---: | ---: | ---: |
+| 6 | mixed | 2.2 ms | 60 | |
+| 30 | mixed | 5.4 ms | 60 | |
+| 100 | mixed | 14.8 ms | 59.3 | 11.7 ms |
+| 100 | one crowd | 11.0 ms | 60 | 7.9 ms |
+
+- **It holds a hundred on this core, with little to spare** when they are spread about. A step has grown by a quarter to a third since 0.79.
+- **Nobody was cut off,** and no script failed.
+- **Each hears** 5.5 kB a second spread about and 16 kB in the crowd. **Memory:** 505 MB.
+- **Not measured again:** more than a hundred, and any computer one could rent.
 
 ## Room for many hundreds
 

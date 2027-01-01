@@ -2,7 +2,7 @@
 
 What changed for players in each version, newest first. The [project status](project-status.md) has the full account of each one, with test routes and what is still unproven.
 
-Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
+Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.111.0](releases/0.111.0.md). Host and players need the same version.
 
 ## 0.112 · The Long Think · 1 January 2027
 
