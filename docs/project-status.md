@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** Maps that lift the fog, for the rest of the world: "we should spec out where to buy these", then "Build all six".
 
-**On the branch `claude/optimistic-galileo-v4gryq`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together,** and the published downloads are still 0.106.0. Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together,** and the published downloads are still 0.106.0. Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
 
 - **Six more maps to buy,** from [Mab, Aldous, Dov, Wynn, Tam and Marl](maps-for-sale.md), for 8 to 14 glints. With those of Ula and Orris, the fog can lift from nearly all that can be walked.
 - **The line under the map says who has the one you need.** It used to send everybody to Ula.
