@@ -2,7 +2,7 @@
 # conversation, the System window, a work, a fall. Images go to user://views/.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1300x600x24" \
 #     godot --audio-driver Dummy --rendering-method mobile --resolution 1300x600 -s tests/touch_views.gd -- touch
-# With points=1024 and 1024x768 it is an iPad. Name parts to draw only those: way walking orders thumb aim
+# With points=1024 and 1024x768 it is an iPad. Name parts to draw only those: way walking orders thumb aim aimstick
 # satchel abilities map character talk system fingers graphics work fallen
 extends SceneTree
 
@@ -95,6 +95,23 @@ func run():
 		scene._physics_process(1./60)
 		scene.present(Vector2.ZERO,1./60)
 	await shot("aim")
+	# The second finger with a stick of its own.
+	scene.fight.archery.lower()
+	scene.touch.fingers.erase(1)
+	scene.touch.apart = true
+	var other := room*Vector2(.8,.55)
+	second.position = other
+	root.push_input(second,true)
+	var aimed := InputEventScreenDrag.new()
+	aimed.index = 1
+	aimed.position = other+Vector2(24,-72)
+	root.push_input(aimed,true)
+	for i in 90:
+		scene._physics_process(1./60)
+		scene.present(Vector2.ZERO,1./60)
+	await create_timer(.2).timeout
+	await shot("aimstick")
+	scene.touch.apart = false
 	scene.fight.archery.lower()
 	scene.touch.fingers.clear()
 	scene.book.take_bow(false)

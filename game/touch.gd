@@ -10,7 +10,9 @@ extends Node
 #                                  lifted they coast, as they do on a Mac (docs/movement.md)
 #   a second finger on the ground  with a bow, the right button: stop, and aim at that finger.
 #                                  Lifted, it is let go, and whoever still pushes the stick
-#                                  runs on
+#                                  runs on. Or that finger has a stick too (apart), so that it
+#                                  is never over what is aimed at: which way it goes is where
+#                                  the arrow goes, the farther the farther
 #   two fingers put down together  nearer and farther, over the map too
 # Both by the creator, 31 December, the stick once it had been tried on a phone. A second finger may
 # also press anything, or tap somebody, while the first one steers.
@@ -20,7 +22,9 @@ extends Node
 
 const Earth = preload("res://earth.gd")
 const Archery = preload("res://archery.gd")
+const Profile = preload("res://client/profile.gd")
 const PAPER := Color("fff1cc")
+const GOLD := Color("e9c46a")
 const CHANGE := "        Q    "   # how a work says that there is something to change (making/fishing.gd)
 const TAP := 220             # milliseconds; longer than that is no tap any more,
 const SLIP := 16.0           # nor is going further than this
@@ -32,6 +36,7 @@ const PHONE := 393.0         # how high a phone is, in Apple's points, where nob
 const THROW := 48.0          # from its middle to its edge, in points. Farther out it comes along
 const REST := .14            # within so much of that they stand,
 const RUN := .8              # and from here on they run as fast as they can
+const DRAW := 72.0           # the same for the one that aims: longer, to aim more finely
 const FAR := 90.0            # how far off the ground is looked at, to tell which way that is
 const HANDS := .4            # farther apart than this, in widths of the screen, are two hands
 const NOWHERE := Vector2(-9999,-9999)
@@ -45,6 +50,7 @@ var coast
 var point := NOWHERE         # where the finger that points at a work is, or was last,
 var mark := NOWHERE          # the one that aims,
 var pressed := NOWHERE       # and the one that presses buttons
+var apart := false           # aim with a stick, and not at the finger. To compare (docs/ios.md)
 var fingers := {}            # index -> what it does (down)
 var large := 1.0             # how much larger things in the hand are drawn,
 var wide := 1.0              # and windows
@@ -75,8 +81,15 @@ func build(owner_coast):
 		aside.pressed.connect(func(): do_aside(i))
 		aside.hide()
 		add_child(aside)
+	var file := ConfigFile.new()
+	file.load(Profile.FILE)
+	apart = str(file.get_value("picture","apart",false))=="true"
 	get_window().size_changed.connect(arrange)
 	arrange()
+
+func set_apart(on: bool):
+	apart = on
+	coast.keep_setting("apart",on)
 
 # Fingers are not told of being lifted while another app is in front.
 func _notification(what):
@@ -163,7 +176,10 @@ func moved(i: int,at: Vector2,by: Vector2):
 				# Its middle follows a thumb that goes too far, so that turning back is
 				# never a long way.
 				finger.from = at-(at-finger.from).limit_length(throw_())
-		"aim": mark = at
+		"aim":
+			mark = at
+			if apart:
+				finger.from = at-(at-finger.from).limit_length(throw_(DRAW))
 		"pair":
 			var other: Dictionary = fingers.get(finger.other,{})
 			if other and before.distance_to(other.at)>1:
@@ -263,16 +279,18 @@ func heading() -> Vector2:
 		return Vector2.ZERO
 	var push: Vector2 = fingers[i].at-fingers[i].from
 	var strong := clampf(inverse_lerp(REST,RUN,push.length()/throw_()),0,1)
-	if strong==0:
-		return Vector2.ZERO
+	return along(push)*strong if strong>0 else Vector2.ZERO
+
+# The way over the ground that looks like that one on the screen.
+func along(push: Vector2) -> Vector2:
 	var way := Vector2(push.x,-push.y/sin(deg_to_rad(coast.motion.PITCH))).rotated(deg_to_rad(coast.turn()))
 	if coast.vista and coast.vista.lift>0:
 		# From high up the ground is seen at a flatter angle (vista.gd).
 		way = ground(coast.camera.unproject_position(coast.hero.position)+push.normalized()*FAR)
-	return way.normalized()*strong
+	return way.normalized()
 
-func throw_() -> float:
-	return THROW*get_viewport().get_visible_rect().size.y/points()
+func throw_(far:=THROW) -> float:
+	return far*get_viewport().get_visible_rect().size.y/points()
 
 # As a click. On a phone one beside an open window closes that first.
 func tap(at: Vector2):
@@ -316,9 +334,15 @@ func take_aim(at: Vector2) -> bool:
 func aims() -> bool:
 	return busy(["aim"])>=0 and coast.fight.archery.aiming
 
-# From the traveller to the ground under that finger, in metres.
+# From the traveller to where the arrow is to land, in metres: the ground under that finger,
+# or what its stick says. In the middle of it, or on the traveller, that is nowhere.
 func shot() -> Vector2:
-	return ground(mark)
+	if not apart:
+		return Vector2.ZERO if on_self(mark) else ground(mark)
+	var i := busy(["aim"])
+	var push: Vector2 = fingers[i].at-fingers[i].from if i>=0 else Vector2.ZERO
+	var part: float = push.length()/throw_(DRAW)
+	return along(push)*remap(minf(part,1),REST,1,Archery.NEAREST,Archery.FARTHEST) if part>REST else Vector2.ZERO
 
 func ground(at: Vector2) -> Vector2:
 	var from: Vector3 = coast.camera.project_ray_origin(at)
@@ -328,11 +352,10 @@ func ground(at: Vector2) -> Vector2:
 	return Vector2(there.x,-there.z)
 
 # How far a cursor would have to be pulled for that, in heights of the screen (archery.gd
-# point). On the traveller it is nothing, and nothing flies.
+# point). For nowhere it is nothing, and nothing flies.
 func pull() -> float:
-	if on_self(mark):
-		return 0.0
-	return lerpf(Archery.SLACK,Archery.FULL,clampf(inverse_lerp(Archery.NEAREST,Archery.FARTHEST,shot().length()),.01,1))
+	var far := shot().length()
+	return lerpf(Archery.SLACK,Archery.FULL,clampf(inverse_lerp(Archery.NEAREST,Archery.FARTHEST,far),.01,1)) if far>0 else 0.0
 
 # With a rod or a hammer in hand a finger only points, and the button does the rest.
 func at_work() -> bool:
@@ -565,15 +588,18 @@ static func lift(foot: float,keys: float) -> float:
 class Ring extends Control:
 	var touch
 	func _draw():
-		var i: int = touch.busy(["ground"])
-		if i<0:
-			return
-		var finger: Dictionary = touch.fingers[i]
-		var reach: float = touch.throw_()
+		for finger in touch.fingers.values():
+			if finger.does=="ground":
+				stick(finger,touch.throw_(),PAPER)
+			elif finger.does=="aim" and touch.apart and touch.aims():
+				stick(finger,touch.throw_(DRAW),GOLD)
+
+	func stick(finger: Dictionary,reach: float,tint: Color):
 		# Hardly seen for a tap.
 		var seen := clampf((Time.get_ticks_msec()-finger.since)/150.0,0,1)
 		draw_circle(finger.from,reach,Color(0,0,0,.14*seen))
-		draw_arc(finger.from,reach,0,TAU,64,Color(PAPER,.5*seen),2.5,true)
+		draw_arc(finger.from,reach,0,TAU,64,Color(tint,.5*seen),2.5,true)
 		var knob: Vector2 = finger.from+(finger.at-finger.from).limit_length(reach)
-		draw_circle(knob,reach*.42,Color(PAPER,.42*seen))
-		draw_arc(knob,reach*.42,0,TAU,40,Color(0,0,0,.3*seen),1.5,true)
+		var wide_: float = touch.throw_()*.42
+		draw_circle(knob,wide_,Color(tint,.42*seen))
+		draw_arc(knob,wide_,0,TAU,40,Color(0,0,0,.3*seen),1.5,true)

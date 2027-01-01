@@ -98,6 +98,7 @@ func run():
 	await from_above()
 	await alone()
 	await the_bow()
+	await the_bow_by_stick()
 	await both()
 	await buttons()
 	await windows()
@@ -334,6 +335,65 @@ func the_bow():
 	scene.refresh()
 	await still()
 	check(scene.dock.spare==[],"put away, nothing is counted")
+
+# The same with a stick for the second finger, so that it hides nothing (docs/ios.md).
+func the_bow_by_stick():
+	scene.book.take_bow(true)
+	scene.refresh()
+	touch.apart = true
+	var bow = scene.fight.archery
+	var room := root.get_visible_rect().size
+	var thumb := room*Vector2(.2,.6)
+	var other := room*Vector2(.78,.5)
+	var reach: float = touch.throw_(Touch.DRAW)
+	check(not touch.covered(thumb) and not touch.covered(other),"room for two thumbs")
+	var feet: Vector2 = scene.camera.unproject_position(scene.hero.position)
+	for i in 8:
+		var way := Vector2.from_angle(i*TAU/8)
+		var arrows: int = bow.arrows
+		bow.fill()
+		arrows = bow.arrows
+		scene.fight.player.balance = 100.0
+		var to := push(thumb,Vector2(1,0))
+		await wait(Touch.TOGETHER+60)
+		var going: Vector2 = scene.wanted()
+		finger(other,true,1)
+		check(bow.aiming,"the other thumb aims")
+		scene._physics_process(1./60)
+		check(bow.reach()==0,"at nothing, until it goes somewhere")
+		var fars := []
+		for part in [.35,.7,1.0]:
+			slide(other,other+way*reach*part,1)
+			for n in 110:
+				scene._physics_process(1./60)
+			fars.append(bow.reach())
+			var end: Vector2 = scene.fight.player.facing*bow.reach()
+			var lands: Vector2 = scene.camera.unproject_position(scene.hero.position+Vector3(end.x,0,-end.y))-feet
+			check(lands.normalized().dot(way)>.985,"%s goes %s on the screen" % [way,lands.normalized()])
+		check(fars[0]>=Bow.NEAREST and fars[0]<fars[1]-1 and fars[1]<fars[2]-1 and absf(fars[2]-Bow.FARTHEST)<.05,"the farther the farther, and no farther than it goes: %s" % [fars])
+		finger(other+way*reach,false,1)
+		check(not bow.aiming and bow.arrows==arrows-1,"lifted, it is loosed")
+		check(scene.following and scene.wanted().is_equal_approx(going),"and she runs on")
+		finger(to,false)
+		await still()
+	# Past its edge the middle comes along, and back in it nothing flies.
+	var left: int = bow.arrows
+	finger(thumb,true)
+	await wait(Touch.TOGETHER+60)
+	finger(other,true,1)
+	slide(other,other-Vector2(reach*2,0),1)
+	check(is_equal_approx(touch.fingers[1].from.x-touch.fingers[1].at.x,reach),"a thumb that goes too far takes it along")
+	for n in 110:
+		scene._physics_process(1./60)
+	slide(other-Vector2(reach*2,0),other-Vector2(reach,0),1)
+	scene._physics_process(1./60)
+	finger(other-Vector2(reach,0),false,1)
+	check(not bow.aiming and bow.arrows==left,"back in the middle, no arrow is spent")
+	finger(thumb,false)
+	touch.apart = false
+	scene.book.take_bow(false)
+	scene.refresh()
+	await still()
 
 func both():
 	var at := ground()

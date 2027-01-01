@@ -46,6 +46,8 @@ It packs the game, builds it, installs it and opens it. The first time the phone
 
 **Creator direction, 31 December,** after trying it on an iPhone 16 Plus: "a typical mobile movement joystick that appears under your thumb anywhere on the screen for the movement", with "a second finger down and archery points that that second finger". The first try, where they ran toward the finger as they do toward a cursor, "didn't translate as well as I would have liked", and is gone.
 
+**To compare, since 1 January:** System, Settings, *Aiming a bow* has **At finger**, as above, and **Stick**. With the stick the second finger goes down anywhere and is dragged: which way it goes is where the arrow goes on the screen, and how far it goes is how far the arrow does, from 2.5 metres to 9. Eased back to the middle, nothing is shot. So no finger is over what is aimed at, but the ring has to be steered onto it. It is 72 points to the edge, half as long again as the stick for running, to aim more finely. How long the drawing takes and what it costs are the same. Once the creator has tried both, one of them goes.
+
 **A tap never moves or shoots.** It is for people, windows and buttons, with either hand and on the run.
 
 **The stick's middle comes along** when a thumb goes past its edge, so that turning round is always a short way. It is 48 points to the edge, and full speed comes at four fifths of that. Prototype tuning, in [touch.gd](../game/touch.gd).
@@ -80,7 +82,7 @@ All three are in System, Graphics, on the phone as well.
 2. **How long the first start takes,** while the shaders are made.
 3. **How fast it is** in the square, in rain and in the hive, and after fifteen minutes, when the phone is warm. System, Settings, *Frame rate and position* shows it.
 4. **How the stick feels:** "works great!" (creator).
-5. **Whether a finger is in the way of the bow:** it is, a little, and the creator takes that as a fair trade.
+5. **Whether a finger is in the way of the bow:** it is, a little, and the creator takes that as a fair trade. Whether a stick is better is still to be tried.
 
 **Smallest experiment:** one evening, one phone, playing alone. Run about Pebblewick, speak to Linnet and borrow her bow, shoot the straw, kill a rat at the malt yard, open the map, fish from the pier. If that is fun, windows made for fingers are next. If it isn't, little is lost.
 

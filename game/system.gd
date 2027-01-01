@@ -72,7 +72,7 @@ const FINGERS := [
 	["A thumb anywhere","Push to run that way. A small push is a walk"],
 	["Lift your thumb","Coast to a stop. Back in the middle, you stop short"],
 	["Tap someone","Speak to them"],
-	["A second finger","With a bow, stop and aim at it. Lift it to loose"],
+	["A second finger","With a bow, stop and aim. Lift it to loose"],
 	["Two together","Nearer and farther, over the map too"],
 	["Your bar","Tap to use. With Abilities open, drag to change it"],
 	["Tap twice","Put on or take off, in your satchel"],
@@ -167,6 +167,7 @@ func act(pair: Array):
 		"level": coast.display.set_level(pair[1])
 		"view": coast.set_view(pair[1])
 		"readout": coast.set_readout(pair[1])
+		"apart": coast.touch.set_apart(pair[1])
 		"develop": coast.dev.toggle()
 		"lightning": coast.set_lightning(pair[1])
 		"travelers": coast.net.return_to_select()
@@ -264,9 +265,12 @@ func draw_settings():
 	draw_foot()
 
 func draw_touch(y: float):
+	caption("Fingers",LEFT,y-8,ACROSS)
+	row(y,"Aiming a bow","At your second finger, or with a stick under it")
+	choice(y,"apart",[[false,"At finger"],[true,"Stick"]],coast.touch.apart)
 	if not coast.dev.List.of(coast).is_empty():
-		row(y,"Development","Places, hours and weather to try")
-		button(Rect2(WIDE-LEFT-PICK,y+5,PICK-6,30),"develop",null,"Open the panel")
+		row(y+46,"Development","Places, hours and weather to try")
+		button(Rect2(WIDE-LEFT-PICK,y+51,PICK-6,30),"develop",null,"Open the panel")
 
 func draw_fingers():
 	var y := 84.0

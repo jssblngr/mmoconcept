@@ -8,7 +8,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Only on `claude/kind-keller-t3zvda`.** Tested on Linux. On the creator's Mac it was packed, and Xcode 27.3 built it unsigned, on 31 December. **It runs on the creator's iPhone 16 Plus** since the same day: "running better than I expected". Version, protocol and archive are unchanged, so a phone could join a server of 0.105.
 
-- **A stick under the thumb** has taken the place of running toward the finger, which "didn't translate as well as I would have liked". Tried on the phone by the creator: **"works great!"** Aiming the bow is "a little difficult because you can't see what's under your finger", which the creator takes as "a fair trade off".
+- **A stick under the thumb** has taken the place of running toward the finger, which "didn't translate as well as I would have liked". Tried on the phone by the creator: **"works great!"** Aiming the bow is "a little difficult because you can't see what's under your finger", which the creator takes as "a fair trade off". **To compare, not yet tried on a phone:** System, Settings, *Aiming a bow*, Stick.
 - **[How to put it on a phone, what fingers do, and what is given up](ios.md).** One script does it: `sh tools/ios.sh`.
 - **Try it in a window first:** double-click **Phone Kettlewick.command**.
 - **For the Mac as well:** in place of "20 arrows" there is a small arrow and the number over the satchel, while the bow is in hand.

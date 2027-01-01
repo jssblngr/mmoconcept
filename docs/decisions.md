@@ -1952,7 +1952,7 @@ They are gone from today's files. The Git history still has them.
 
 **Choices made in building it,** open to change.
 
-- **The arrow lands under the finger,** which hides what is aimed at. The creator, after trying it: "a fair trade off and can't think of a better system". With a mouse the string is pulled away from the cursor, and only the distance on the screen counts. The bow's reach, time and price are the same for both.
+- **The arrow lands under the finger,** which hides what is aimed at. The creator, after trying it: "a fair trade off and can't think of a better system". A stick for the second finger was proposed then, and is there to compare since 1 January ("yeah lets give it a go!"). One of the two is to go. With a mouse the string is pulled away from the cursor, and only the distance on the screen counts. The bow's reach, time and price are the same for both.
 - **Aiming with one finger was built first and taken out:** a drag away from the traveller, as with the mouse. With the creator's second finger, a first one always means "follow me".
 - **The stick keeps coast and brake apart,** as [the Mac does](movement.md): lifted, they coast. Back in the middle, they stop short.
 - **No running on without a thumb.** A click does that on a Mac. With a stick a tap would set people off by accident.
