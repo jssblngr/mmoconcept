@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "should NPC names be restricted for players in character creation?" Then: "Close the name gaps".
 
-**On the branch `claude/zen-heisenberg-zp9kng`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the server changes: no version, protocol, archive or tile check, and no save.
+**On `main` since 1 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. Only the server changes: no version, protocol, archive or tile check, and no save.
 
 - **Lull, Josune, the Marigold's people, the creatures with a name, Pebblewick, Gm and Gamemaster** can't be taken by a new traveler any more. The rest already couldn't.
 - **Read from the game's own files,** so new people are covered by themselves.
