@@ -59,7 +59,7 @@ For older routes and notes that still name the keys. Everything here is solo pla
 - **Every use is written into the server's log,** with who, what and when.
 - **What stays in the console:** accounts, invitations, passwords, backups, restoring and stopping the server.
 - **A small list to begin with:** say something to everybody, hour and weather, go to somebody or fetch them, put somebody back on their feet, get somebody unstuck, send somebody away. Giving experience or things comes last, if at all, because it touches everybody's saves.
-- **How a GM looks is there already:** `cloak NAME` in the server window gives them the hooded figure ([host guide](host-guide.md)). It gives no powers.
+- **How a GM looks is there already,** since 0.107 with a figure of their own: `cloak NAME` in the server window gives it ([host guide](host-guide.md)), and everybody near sees them come and go. It gives no powers. What they are in the world, and a name for them, is [proposed](lore.md#the-evenfolk).
 - **Play and work apart.** A GM who learns or wins something with these powers cheapens it for the others. Either the powers belong to a traveler of their own, or using one ends what could be learned for a while.
 
 **The smallest step to try it:** the panel is filled from a list already, and has a short list of its own on the private development server. Two or three commands could be tried there next, since that server is nobody's real world.

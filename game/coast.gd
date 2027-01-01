@@ -103,6 +103,7 @@ var sights       # archery_view.gd, a bow's line and everybody's arrows
 var furrows = preload("res://furrows.gd").new()     # solo: where a body was dragged
 var furrowed := []       # and what shows of it from here (furrows.gd about)
 var furrow_view          # furrow_view.gd. Not on the server.
+var passing              # passing.gd, how game masters come and go. Not on the server.
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
 var friend       # friend.gd, solo development only: the helper follows such a light
 var wood_show    # grafted_show.gd, solo development only: null unless the panel has begun it
@@ -346,6 +347,9 @@ func _ready():
 		furrow_view = preload("res://furrow_view.gd").new()
 		furrow_view.coast = self
 		add_child(furrow_view)
+		passing = preload("res://passing.gd").new()
+		passing.coast = self
+		add_child(passing)
 		drift = preload("res://wisp_view.gd").new()
 		drift.name = "Drift"
 		drift.coast = self
@@ -2012,6 +2016,8 @@ func present(travel: Vector2, dt: float):
 	if not net:
 		hero.borrow(Loan.shown(book))
 	Soak.into(hero,motion.point,travel!=Vector2.ZERO,dt,fight.player.health>0 and not aboard())
+	if passing:
+		passing.advance(dt)
 	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:
@@ -2055,6 +2061,7 @@ func sync_view():
 		spot.y += sea.footing(point,ground)-pool_view.depth(point)
 		if not aboard():
 			sea.wade(hero,point,ground)
+	spot.y -= hero.sunk
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	if drift:
 		spot.y -= drift.sunk()
@@ -2065,7 +2072,7 @@ func sync_view():
 	if jumped:
 		# Arriving, respawning or travelling: appear there rather than slide.
 		hero.reset_physics_interpolation()
-	place_camera(orders.view(hero.position))
+	place_camera(orders.view(hero.position+Vector3.UP*hero.sunk))
 	if sights:
 		sights.advance(fight,camera,zoom)
 

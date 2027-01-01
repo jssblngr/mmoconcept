@@ -1982,3 +1982,23 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A lucid comes along.**
 
 **What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+
+## 1 January · Who a game master is
+
+*Version 0.107.0.*
+
+**Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak. After that's completed, make a clone of the cloaked figure and spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity. We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc." And: "want to get fancy? Add a teleport in/out animation for when GMs arrive and depart."
+
+**Chosen for the prototype, not yet by the creator.**
+- **Nothing at all under the hood,** and no darker face. A face, however dark, is a ball again as soon as a lamp comes near. So there is a curtain behind the opening that no light falls on.
+- **The coat is an evening,** because that is the one hour when Sun, Moon and Earth are all there. Each hand has the light of one of them.
+- **Never white, and never a cone.** The first try was a pale coat with a tall pointed hood. In a picture it looked like a Klan robe, and was thrown away the same hour. The hood slouches now and the coat is dark, and both have to stay so.
+- **A look and no powers,** as before. Anybody the host chooses can have it. Nobody can choose it for themselves, aboard or by asking the server.
+- **The plain hooded figure is for newcomers only,** so that nobody takes one for the other. A traveler who was given it before is a game master in the new coat now.
+- **Coming and going can be seen by everybody within 40 metres:** signing in or out, going to a place on the list, and `cloak`. It is show only. The server has them there, or gone, at once, and they can be spoken to or hit from that moment.
+- **Whoever has just come somewhere themselves sees nobody else come,** or everybody who was standing there would seem to rise out of the ground.
+- **The sounds are one the game had,** the low ring of a lesson learned, played an octave deeper.
+
+**Proposed, in [the lore](lore.md#the-evenfolk):** they are the Evenfolk, who gave back more than they ever borrowed, so that Sun, Moon and Earth owe *them*. It turns the title of the game round. There are five other names beside it.
+
+**Not decided.** The name. Whether people in the game speak of them. Whether the look goes with real [powers](dev-panel.md#the-part-that-needs-a-decision-first) one day.

@@ -3546,6 +3546,30 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## 0.107 · Who a game master is
+
+Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0107--who-a-game-master-is)
+
+**Mac route, three minutes, solo.**
+1. **Shift+F12** (perhaps fn+Shift+F12) **and Next body,** until the panel says you play as the game master. They are the last in the list. You come up out of the ground.
+2. **Walk, stop and turn round.** Are the hands bright enough by day? Is it too much?
+3. **Go to a place…** and see yourself arrive there. Turn the sound on: there is a low ring.
+4. **Set the hour to night** on the same panel and walk again.
+5. **Next body** once more, and the evening folds up where you stand.
+6. **Look under the hood** of the plain one aboard ship, with a new traveler.
+
+**Mac route, three minutes, `Kettlewick.command`.** This is what the others see.
+1. **In Thorn's window, with Mara near, press Shift+F12 and Next body** until Thorn is a game master, the last in the list. Watch it in Mara's window. Once more, and Thorn is somebody else again.
+2. **As a game master, close Thorn's window,** and type 2 in the Terminal window to open it again. In Mara's window Thorn goes, and comes.
+3. **Go to a place…** with Thorn, and back to Pebblewick.
+- *To judge:* is it too long, at three seconds? Is it grand, or a bit much? Would it frighten somebody new? And does the game stay smooth while the ground is open?
+
+- **`tests/hooded.gd`,** a few seconds: nothing under either hood takes light or throws a shadow; only a game master's hands shine, and stop when the look comes off; motes stay where the hands were, and not across the land.
+- **`tests/passing.gd`,** a quarter of a minute, the real client on the real world: who was there already hasn't just come; they begin under the ground, only ever come up, and stand there after a second and a half; set down elsewhere, they go here and come there; signing out; the look given and taken; oneself, without the view going down; no more than six at once; nobody else has any of it; and nothing of it is left when the world goes.
+- **Pictures** of both figures from every side and under the hood, by day and by night, standing, walking, coming and going (`tests/hooded_views.gd`).
+- **Linux, Godot 4.7.2: 0 failures** in the seven gameplay suites, accounts, sharing, select, hooded, passing, voyage, guise, clothes, worn, born, cast, tone and the other suites nearest to it, and in `life.sh`, `shared.sh` and `online.sh`. GitHub runs all of them for the branch.
+- **Not tried on a Mac.** How smoothly it runs there while the ground is open, and how it sounds, nobody knows yet.
+
 ## 0.106 · Anywhere at once
 
 Version 0.106.0, protocol 97, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--anywhere-at-once) · [How it works](technical-architecture.md#0106--anywhere-at-once)

@@ -1433,6 +1433,9 @@ func overlay():
 
 # The light at a game master's hands (handlight.gd). Nobody else has any.
 var shining
+# How far under the ground they still are, m, when they come up out of it (passing.gd).
+# Whoever puts them where they stand takes it off.
+var sunk := 0.0
 
 # What they have borrowed, and whether they go on mending (loan.gd shown), or 0.
 var loan                     # borrowed.gd

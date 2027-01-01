@@ -13,6 +13,7 @@ uniform float clock = 0.;
 uniform vec3 deep = vec3(1., .5, .1);
 uniform vec3 pale = vec3(1., .8, .4);
 uniform float wide = .3;
+uniform float shows = 1.;      // less while the hand is not clear of the ground (passing.gd)
 varying float bright;
 varying float speck;
 
@@ -51,7 +52,8 @@ void fragment() {
 	vec3 air = mix(deep, pale, soft * .8) * core * 1.05;
 	float spark = smoothstep(1., .25, d) * bright;
 	ALBEDO = mix(air, mix(deep, pale, .8) * spark * 1.1, speck);
+	ALBEDO *= shows;
 	// By day light on light would not be seen: a little of what is behind it goes.
-	ALPHA = mix(core * .40, spark * .75, speck);
+	ALPHA = mix(core * .40, spark * .75, speck) * shows;
 	TONE_MELTED
 }

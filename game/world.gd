@@ -758,9 +758,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="use" and id==Dressing.ITEM:
 		if not Dressing.apply(g.book,g.threatened()):
 			return {}
+	elif verb=="body" and dev and key==Wardrobe.MASTER:
+		# As the host's own "cloak" gives it (server/admin.gd), to see it in two windows.
+		g.book.cloak(true)
 	elif verb=="body" and dev and Wardrobe.chosen(key) and key!=g.book.body:
 		# Who somebody is was settled aboard ship (0.58). Only a development
 		# server lets them change it here.
+		g.book.cloak(false)
 		g.book.guise = Wardrobe.Guise.carry(g.book.body,key,g.book.guise)
 		g.book.body = key
 		g.book.apply_training()

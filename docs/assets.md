@@ -21,7 +21,7 @@ The forge's eight sounds in `game/making/forge/` are original, written by `tools
 
 The lynx, gulon, beetle and newt (0.77) are original too, modelled and coloured in code by `tools/fauna/species.py` like the other animals. They use sounds the game already had, or none.
 
-The ship, everything aboard it, the dagger and the hooded traveller (0.58) are original. The ship is built in code by `game/voyage/ship.gd` from props and textures the project already had, the hooded traveller by `tools/cloaked.py`, and the sleep picture `game/art/landfall.jpg` is a picture of the game itself.
+The ship, everything aboard it, the dagger and the hooded traveller (0.58) are original. The ship is built in code by `game/voyage/ship.gd` from props and textures the project already had, the hooded traveller by `tools/cloaked.py`, which also makes the game master (0.107, original too, with no pictures from anywhere else), and the sleep picture `game/art/landfall.jpg` is a picture of the game itself.
 
 **Code, not an asset:** the server's optional library for big battles is built with [godot-rust](https://github.com/godot-rust/gdext) 0.5.6 (MPL 2.0, unchanged). None of it is in the repository. Cargo fetches it when somebody builds, and [the notices](../native/NOTICES.txt) go with the server package.
 

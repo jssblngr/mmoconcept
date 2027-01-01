@@ -671,7 +671,7 @@ It also gives something to people nobody brings along. Until now only somebody w
 
 ## The Evenfolk
 
-*What a game master is. Begun on 1 January 2027. The figure is [built](decisions.md#1-january--who-a-game-master-is) since 0.107. The name, the story, the rules and every line below are proposals.*
+*What a game master is. Begun on 1 January 2027. The figure, and how one is seen to come and go, are [built](decisions.md#1-january--who-a-game-master-is) since 0.107. The name, the story, the rules and every line below are proposals.*
 
 ![One of them in front and from behind: a hooded coat like an evening sky, with stars above and the last of the sun along the hem, one hand of gold light and one of blue, and three linked rings on the back](art/evenfolk/figure.jpg)
 
@@ -679,7 +679,7 @@ It also gives something to people nobody brings along. Until now only somebody w
 
 > "We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc."
 
-And for the figure: "spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity".
+And for the figure: "spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity". And then: "want to get fancy?  Add a teleport in/out animation for when GMs arrive and depart".
 
 ### Proposals
 
@@ -712,6 +712,10 @@ And for the figure: "spice it up some, maybe some with glow effects coming from 
 > She isn't the only one. It turns out there are people like that.
 
 **How they come and go**
+
+![Coming and going: it gets dark about one spot, the ground opens on stars, and they rise out of it or sink into it inside three linked rings of light](art/evenfolk/passing.jpg)
+
+*This much can be seen in the game:* it gets dark about one spot, whatever the hour. The ground there opens, and what is under it is the sky. The three rings draw in round them. They come up with the Sun's light and the Moon's winding round them, or go down and it shuts over them. A few motes stay in the air for a moment.
 
 | In play | In the story |
 | --- | --- |
@@ -782,7 +786,6 @@ And for the figure: "spice it up some, maybe some with glow effects coming from 
 A quick search found no game or book with a people called the Evenfolk. It wasn't a thorough one.
 
 **Ideas that follow from it,** smallest first. *Nothing of this is built.*
-- **Coming and going, seen.** The air goes to dusk for a breath, the ground gives, and there they are. Leaving, the evening folds up, and the motes from their hands hang about a moment longer. Today `cloak NAME` simply changes them.
 - **One or two of the lines above,** for the people who already talk about such things.
 - **A star that had gone out is back for as long as one of them is about.** Beside [the star of somebody who has departed](#decided), a scholar would have two things to keep apart.
 - **A dry cup at Mab's fire,** in the morning after one has been.
@@ -816,5 +819,5 @@ A quick search found no game or book with a people called the Evenfolk. It wasn'
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
 5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 6. **[The Fallow](#the-fallow):** the name, whether what settles depends on what you played, and Moll.
-7. **[The Evenfolk](#the-evenfolk):** the name, whether people in the game talk about them, and whether they should be seen to come and go.
+7. **[The Evenfolk](#the-evenfolk):** the name, and whether people in the game talk about them.
 8. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

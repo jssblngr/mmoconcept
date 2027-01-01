@@ -416,6 +416,8 @@ func follow():
 	var bearers := [coast.hero]
 	if coast.net and coast.net.get("others"):
 		bearers.append_array(coast.net.others.values())
+	if coast.passing:
+		bearers.append_array(coast.passing.figures())
 	var held := []
 	for actor in bearers:
 		if not is_instance_valid(actor) or not actor.torch or not actor.visible:

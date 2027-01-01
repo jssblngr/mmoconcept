@@ -196,7 +196,7 @@ by tools/lake_sounds.py. Nothing was recorded.
 
 ## Painted travellers
 
-The hooded traveller (cloaked) is original, made in Blender for this project. The other
+The hooded traveller (cloaked) and the game master are original, made in Blender for this project. The other
 fourteen characters in game/art/painted are the project's own, made from its own character
 sheets and hand meshes. TRELLIS.2 (Microsoft, MIT licence) produced the first shapes on a local
 machine. No third-party model or texture is included and no attribution is required.

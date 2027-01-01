@@ -153,9 +153,9 @@ static func named(coast):
 static func body(coast):
 	var next := beside(coast,1)
 	if coast.net:
-		# The server puts nobody under a hood because they ask (world.gd).
+		# A development server makes game masters too, but no newcomers (world.gd).
 		for by in range(2,Wardrobe.BODIES.size()):
-			if Wardrobe.chosen(next):
+			if Wardrobe.chosen(next) or next==Wardrobe.MASTER:
 				break
 			next = beside(coast,by)
 		coast.net.send("body","",next)

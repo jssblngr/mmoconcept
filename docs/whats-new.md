@@ -4,6 +4,14 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
+## 0.107 · Who a game master is · 1 January 2027
+
+![A figure in a coat like the evening sky, with a gold light in one hand and a blue one in the other](art/evenfolk/figure.jpg)
+
+- **If your world has a game master, you will know them when you see them.** And you will see them come. Whoever wears that coat can do no more than you can, for now.
+- **There is nobody under the hood aboard ship either.** You could see a ball in there. It's gone.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.106 · Anywhere at once · 1 January 2027
 
 - **For a playtest, your host can let everybody go anywhere at once.** Press **Shift+F12** and choose **Go to a place…**. On a Mac laptop it may be fn+Shift+F12. If nothing opens, your host has it turned off, as it is to begin with.

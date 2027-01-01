@@ -1,6 +1,21 @@
-# Thrice Owed · POC 0.106.0
+# Thrice Owed · POC 0.107.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.107 · Who a game master is · 1 January
+
+**Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
+
+**On the branch `claude/festive-ramanujan-gq46y3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.107.0`, protocol 98, archive 34, tile check still `e8e5334dd43e`, on top of 0.106.
+
+![Under the hood before and now](art/evenfolk/hood.jpg)
+
+- **There is nobody under the hood.** The ball is gone. What one sees there is dark at any hour, from any side.
+- **[A game master has a figure of their own.](art/evenfolk/figure.jpg)** A coat like the evening sky, a deeper hood with stars far back in it, three linked rings on the back, and light in both hands: the Sun's in the right, the Moon's in the left. Motes stay in the air where the hands have been. After dark it lights the ground a little.
+- **[They are seen to come and go.](art/evenfolk/passing.jpg)** It gets dark about one spot, the ground opens on stars, and they rise out of it or sink into it.
+- **`cloak NAME`** in the server window gives the new figure now. The plain hooded one is only for newcomers aboard ship. Neither gives any powers.
+- **What they are is written down as a proposal:** [the Evenfolk](lore.md#the-evenfolk), who gave back more than they ever borrowed. The name is open. Nobody in the game speaks of them yet.
+- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0107--who-a-game-master-is) · [Tests](playtesting.md#0107--who-a-game-master-is)
 
 ## 0.106 · Anywhere at once · 1 January
 

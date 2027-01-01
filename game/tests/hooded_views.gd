@@ -5,6 +5,7 @@
 #   close   on a plain stage: the whole figure from four sides, and under the hood from five
 #   town:H  in Pebblewick at hour H, both side by side, at play zoom and nearer
 #   walk:H  the traveller who is played, as each of them, at a walk
+#   pass:H  a game master who comes, and one who goes (passing.gd), at so many moments of it
 #   large   twice as large, and nothing on the screen but the world: for the documents
 extends SceneTree
 
@@ -32,6 +33,8 @@ func run():
 			await town(float(arg.get_slice(":",1)))
 		elif arg.begins_with("walk:"):
 			await walk(float(arg.get_slice(":",1)))
+		elif arg.begins_with("pass:"):
+			await passing(float(arg.get_slice(":",1)))
 	quit()
 
 func shoot(from: Viewport,label: String):
@@ -123,6 +126,52 @@ func walk(hour: float):
 			await process_frame
 		shoot(root,"walk_%02d_%s"%[int(hour),id])
 	scene.free()
+
+func passing(hour: float):
+	for coming in [true,false]:
+		var scene = await coast(hour)
+		scene.hud.hide()
+		scene.dock.hide()
+		scene.motion.point += Vector2(1.9,-2.5)
+		for i in 40:
+			scene.present(Vector2.ZERO,1.0/60)
+		if coming:
+			scene.play_as("gamemaster")
+			scene.fight.player.facing = Vector2(.3,-1).normalized()
+			scene.hero.rotation.y = -atan2(.3,-1)
+		else:
+			# Somebody stands by and watches.
+			var other = preload("res://companion.gd").new()
+			scene.add_child(other)
+			var there: Vector2 = scene.motion.point+Vector2(-1.9,-.3)
+			var row := []
+			row.resize(46)
+			row[0] = there
+			row[2] = Vector2(.5,-1).normalized()
+			row[26] = 0
+			other.setup("Farthing",row)
+			other.receive(row,0)
+			other.set_body("gamemaster")
+			other.state.facing = row[2]
+			other.position = Vector3(there.x,scene.motion.map.height(there,0),-there.y)
+			scene.fight.player.facing = Vector2(-1,-.2).normalized()
+			for i in 20:
+				other.pose(Vector2.ZERO,1.0/30,other.state)
+			scene.passing.goes(other,there)
+		RenderingServer.render_loop_enabled = false
+		var step := 0
+		for at in [.35,.75,1.0,1.3,1.6,2.1,2.7]:
+			while step<roundi(at*60):
+				step += 1
+				if step>=roundi(at*60)-2:
+					RenderingServer.render_loop_enabled = true
+				scene.zoom = 8
+				scene.present(Vector2.ZERO,1.0/60)
+				await process_frame
+			shoot(root,"%s_%02d_%03d"%["come" if coming else "go",int(hour),roundi(at*100)])
+			RenderingServer.render_loop_enabled = false
+		RenderingServer.render_loop_enabled = true
+		scene.free()
 
 func town(hour: float):
 	var scene = await coast(hour)

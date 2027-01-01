@@ -15,6 +15,7 @@ const Protocol = preload("res://protocol.gd")
 const Album = preload("res://album.gd")
 const Furrows = preload("res://furrows.gd")
 const Cave = preload("res://world/pieces/cave.gd")
+const Passing = preload("res://passing.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
 const FINAL := ["elsewhere","idle","kicked","disabled","logout","flood","protocol"]
@@ -525,6 +526,8 @@ func teardown_world():
 	for other in others.values():
 		other.queue_free()
 	others.clear()
+	if coast.passing:
+		coast.passing.clear()
 	unmade.clear()
 	selected = ""
 	if coast.murmurs:
@@ -727,14 +730,21 @@ func make_others():
 		actor.turn = others.size()
 		others[name_tag] = actor
 		actor.receive(data,about_tick)
+		if coast.passing:
+			coast.passing.greet(actor,data,"~" in name_tag)
 		if name_tag.ends_with("~"+who):
 			roster.refresh()
 
 func snapshot(frame: Array):
 	var f = coast.fight
+	var stood: Vector2 = f.motion.point
+	var a_light: bool = prediction.light!=null
 	if not prediction.accept(f,frame,who):
 		return
 	var row = frame[1][who]
+	# Seen from somewhere else, everybody is new, and nobody has come or gone.
+	if coast.passing and (not online or stood.distance_to(row[0])>Passing.LEAP or a_light or prediction.light):
+		coast.passing.settle()
 	timeout = 6
 	if coast.drift and row.size()>39:
 		coast.drift.earthy = row[39]
@@ -783,8 +793,9 @@ func snapshot(frame: Array):
 			coast.placed(coast.bundles.back())
 	coast.settle_finds(frame[10] if frame.size()>10 else {})
 	for name_tag in others.keys():
-		if not frame[1].has(name_tag):
-			others[name_tag].queue_free()
+		if not frame[1].has(name_tag) or Passing.elsewhere(others[name_tag].samples.back()[1],frame[1][name_tag],frame[0]-others[name_tag].samples.back()[0]):
+			if not (coast.passing and coast.passing.keep(others[name_tag],"~" in name_tag)):
+				others[name_tag].queue_free()
 			others.erase(name_tag)
 			if name_tag.ends_with("~"+who):
 				roster.refresh()

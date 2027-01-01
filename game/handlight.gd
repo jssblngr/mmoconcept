@@ -21,7 +21,7 @@ const SHINES := 1.05         # how strongly the thread, the stars and the hands 
 const HEIGHT := 1.05         # m above their feet: where the light they throw about them comes from
 
 var hands := []              # [what draws it, which bone, places], right and left
-var level := 1.0             # for lamps.gd
+var level := 1.0             # how bright all of it is, for lamps.gd too: more as they come and go (passing.gd)
 var _clock := 0.0
 var _since := 0.0
 
@@ -74,6 +74,8 @@ func advance(actor,dt: float):
 		look.set_shader_parameter("path",places)
 		look.set_shader_parameter("since",_since)
 		look.set_shader_parameter("clock",_clock)
+		# Or the ground would cut it off in a line as they come up through it.
+		look.set_shader_parameter("shows",smoothstep(0,1,clampf((now.y-global_position.y-actor.sunk)/WIDE,0,1)) if actor.sunk>0 else 1.0)
 	var cloth: StandardMaterial3D = bones.get_node("Outfit").get_surface_override_material(0)
 	if cloth:
-		cloth.emission_energy_multiplier = SHINES*(.90+.10*sin(_clock*TAU/BREATH))
+		cloth.emission_energy_multiplier = SHINES*level*(.90+.10*sin(_clock*TAU/BREATH))
