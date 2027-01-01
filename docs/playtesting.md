@@ -438,7 +438,7 @@ PACKAGE="/path/to/The Clearing Server 0.36.0 Linux x86_64" sh tools/online.sh
 
 | Suite | Covers |
 | --- | --- |
-| accounts | PBKDF2 against RFC vectors, lock, names, passwords, hashes, invitations, recovery, ownership, legacy import (paths with spaces, never claiming owned archives), admin commands, verified writes, backup, restore (refuses path escapes), pruning, settings, identity, UTF-8 and IPv6 limit keys |
+| accounts | PBKDF2 against RFC vectors, lock, names, passwords, hashes, invitations, recovery, ownership, legacy import (paths with spaces, never claiming owned archives), admin commands, verified writes, backup, restore (refuses path escapes), which backups stay however often it restarts, settings, identity, UTF-8 and IPv6 limit keys |
 | online.sh | A production-mode server and a raw-protocol client process. Checks plain UDP and wrong certificates refused, welcome without private data, version mismatch explained, hello required, oversized, mistyped and odd handshakes, prompt drop after refusal, oversized passwords, invitations (required, single use, expiry), weak or path-like names, case-insensitive uniqueness, identical messages for unknown accounts and wrong passwords, lockout and expiry, reserved names, creation, entry, snapshots, takeover, other accounts unable to enter or claim, bad messages ignored, names-only player list, flood kick, resume after loss, logout revoking tokens, forged tokens, address rate limit. Then a restart: account and traveler survive. Fails on any script error or a plaintext password in logs or files. 48 checks. |
 | shared.sh | Two client processes and a development server. Covers the staged hunt and expedition, clothing sync, care and rescue, reconnect, server restart and resume. |
 | sharing | Share and unshare, limits (which survive leaving and rejoining), no duplication, outgrown creatures, carried fractions, fall and rise notices, maturity, regions, sense delay and cooldown, toggle pattern and flood cap |
@@ -3672,6 +3672,23 @@ Version, protocol, archive and tile check as in 0.111. [What was decided](decisi
 - **On the code before,** the new `accounts` fails on every name that was free, and on nothing else.
 - **Linux, Godot 4.7.2, 0 failures, before and after:** the seven core suites, accounts, sharing, select, content, tibb, voyage, guise and wire. After only: online, life and shared. [GitHub's whole run](https://github.com/jssblngr/mmoconcept/actions/runs/53211416612) passed on `26cd7dc2`, as it had on the `main` it was made from.
 - **Not tried on a Mac,** and nobody has typed these names at the gate by hand.
+
+## After 0.111 · Backups that outlast a crash
+
+Version, protocol, archive and tile check as in 0.111. No change for players. [What is kept](host-guide.md#7-backups)
+
+**What was wrong.** A server makes a backup at every start and then kept only the newest 30. On Linux it starts again by itself after a crash, so one that fell over after every start filled all 30 within a quarter of an hour, and every good one from before was gone.
+
+**Tried on a real server,** killed with `kill -9` right after its backup, five times over, with `backup_keep=4` to be quicker and 20 good backups of the five days before:
+
+| | Good ones left, before | Now |
+| --- | ---: | ---: |
+| After 3 starts | 1 | 5 |
+| After 5 starts | none | 5, the last of each day |
+
+**`tests/accounts.gd`** has it with the usual 30: an hour of crashes, twelve days of them, a server that only ever had backups from its starts and was then off for a month, an afternoon of stopping and starting, and that a quiet server keeps what it always kept. Before the change four of these failed with nothing good left. With either half of the rule taken out it fails as well.
+
+**Linux, Godot 4.7.2, 0 failures:** accounts, steady, sharing, select, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), `online.sh`, `returning.sh`, `life.sh` and `shared.sh`. Everything else runs on GitHub. There is nothing to try on a Mac.
 
 ## After 0.111 · A map to keep in sight
 

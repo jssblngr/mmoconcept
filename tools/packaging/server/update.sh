@@ -165,7 +165,7 @@ change() {
             systemctl start clearing
             give_up "No backup could be made, so nothing has changed. Is the disk full?"
         fi
-        # Beside the server's own backups, of which only the newest thirty are kept.
+        # Beside the server's own backups, of which the older ones are thrown away in time.
         rm -rf "$before"
         mkdir -p "$before/program"
         # An empty world has nothing to put back.
