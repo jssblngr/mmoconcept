@@ -2,6 +2,18 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.106 · Steadier running · 1 January
+
+**Creator direction.** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels."
+
+**On the branch `claude/magical-newton-apk9a4`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. Version and protocol stay as they are, so whoever has the download of 0.106.0 can still come in.
+
+- **The engine's own smoothing of frame times is off.** On most displays it made one picture every few seconds move on by two.
+- **The server comes back to ticks it has missed,** and what waits for it from the time of loading is gone as soon as somebody stands still.
+- **The launchers no longer hold the picture to 60** beside the display's own clock.
+- **F3 says how often the server put you right,** so that the next such fault can be told apart by looking.
+- [What was measured, and a Mac route](playtesting.md#after-0106--steadier-running)
+
 ## 0.106 · Anywhere at once · 1 January
 
 **Creator direction.** "want to prep a current release for github to try with some friends", "including server", and "can we make it so any login can have the dev console to teleport also?"

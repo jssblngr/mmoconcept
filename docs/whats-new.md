@@ -4,6 +4,13 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
+## After 0.106 · Steadier running · 1 January 2027
+
+- **Running no longer jerks every few seconds.** On many screens one picture in a few hundred moved on too far. Nobody has tried it on a Mac yet.
+- **With friends, nobody is thrown back any more because the server stood still for a moment,** and what you do gets to the server a little sooner.
+- **F3 tells how often the server had to put you right.** If it still jerks, tell your host what it says.
+- **Nobody has to update for it.** Whoever does gets the steadier picture. The rest comes with the host's server.
+
 ## 0.106 · Anywhere at once · 1 January 2027
 
 - **For a playtest, your host can let everybody go anywhere at once.** Press **Shift+F12** and choose **Go to a place…**. On a Mac laptop it may be fn+Shift+F12. If nothing opens, your host has it turned off, as it is to begin with.

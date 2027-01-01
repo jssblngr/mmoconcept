@@ -730,10 +730,30 @@ func make_others():
 		if name_tag.ends_with("~"+who):
 			roster.refresh()
 
+# How often the server has put this traveller right of late, and by how much. Each is
+# seen as a small jerk, so F3 tells of them (coast.gd present). Going somewhere at once
+# is none.
+const FELT := .02
+const OF_LATE := 60000       # ms
+var corrected := []          # [when, metres]
+func heed_correction(by: float):
+	if online and by>FELT and by<=2.5:
+		corrected.append([Time.get_ticks_msec(),by])
+
+func reading() -> String:
+	var now := Time.get_ticks_msec()
+	while corrected and now-corrected[0][0]>OF_LATE:
+		corrected.pop_front()
+	var most := 0.0
+	for one in corrected:
+		most = maxf(most,one[1])
+	return "%d steps ahead of the server    Put right %d times in a minute%s" % [prediction.history.size(),corrected.size(),", by %d cm at most" % ceili(most*100) if corrected else ""]
+
 func snapshot(frame: Array):
 	var f = coast.fight
 	if not prediction.accept(f,frame,who):
 		return
+	heed_correction(prediction.correction)
 	var row = frame[1][who]
 	timeout = 6
 	if coast.drift and row.size()>39:

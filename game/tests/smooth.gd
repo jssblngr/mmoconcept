@@ -2,7 +2,8 @@
 # simulation, as on a Mac drawing 70-80 frames a second, and check that the
 # camera and the character move evenly every frame instead of pausing.
 # Then check the server against bursty input, as a 75 FPS client sends it:
-# walking straight must never need a correction.
+# walking straight must never need a correction. Nor when the server stands still for a
+# moment now and then (server/beat.gd).
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 75 -s tests/smooth.gd
 extends SceneTree
 
@@ -68,7 +69,11 @@ func run():
 	check(held==0,"no frame repeats the previous camera position")
 	check(low>mean*.6 and high<mean*1.4,"camera steps are even from frame to frame")
 	check(drift.max()-drift.min()<.002,"camera stays locked to the drawn character")
+	settings()
 	bursts()
+	stalls(true)
+	check(stalls(false)>=3,"which is seen where the server never comes back to it")
+	loading()
 	print("smooth failures: ",failures)
 	quit(failures)
 
@@ -104,3 +109,87 @@ func bursts():
 	check(start.distance_to(scene.fight.motion.point)>8,"walked during the burst check")
 	check(worst<.005,"straight walking needs no correction under bursty input")
 	check(a.simulated>=prediction.sequence-2 and a.simulated<=prediction.sequence,"server acknowledges the inputs it used")
+
+# The engine's own smoothing of frame times takes the display for a whole number of
+# pictures a second. Where that is not quite so, as at 59.9 or wherever fewer are drawn
+# than the display could show, one picture every few seconds moves on by two.
+func settings():
+	check(ProjectSettings.get_setting("application/run/delta_smoothing")==false,"frames move on by the time they took")
+	var launcher := FileAccess.get_file_as_string("res://../Kettlewick.command")
+	check(launcher=="" or not "--max-fps" in launcher,"and nothing but the display holds them back")
+
+# A server that stands still for 130 ms every second and a half, and a client that goes
+# on. The engine takes two ticks a frame at most and lets go of the rest (host.gd).
+const Beat = preload("res://server/beat.gd")
+func stalls(comes_back: bool) -> int:
+	var world = World.new(scene.motion)
+	world.join("Mara",2)
+	var a = world.people.Mara
+	a.fight.motion.point = scene.motion.START
+	var prediction = Prediction.new()
+	prediction.accept(scene.fight,world.snapshot(),"Mara")
+	prediction.correction = 0
+	var beat := Beat.new()
+	var jolts := 0
+	var worst := 0.0
+	var most := 0
+	const STILL := 8
+	for t in 480:
+		prediction.predict(scene.fight,Vector2.RIGHT if t/90%2==0 else Vector2.LEFT,true)
+		var now := roundi((t+.5)*Beat.TICK)
+		if comes_back:
+			world.late = beat.late(now)
+		world.steer(a,prediction.sequence,prediction.history.back()[1],true)
+		if t%90>=90-STILL:
+			continue
+		for n in 2 if t%90==0 and t>0 else 1:
+			beat.ran(now)
+			world.step()
+			tell(world,prediction)
+		if comes_back and beat.again(now,1000):
+			beat.ran(now)
+			world.step()
+			tell(world,prediction)
+		most = maxi(most,a.pending.size())
+		if prediction.correction>.01:
+			jolts += 1
+			worst = maxf(worst,prediction.correction)
+			prediction.correction = 0
+	print("a server that stands still now and then, %s: %d jolts, %.3f m at most, %d steps waiting at most" % ["and comes back to it" if comes_back else "and does not",jolts,worst,most])
+	if comes_back:
+		check(jolts==0,"nobody is put back for it (%d times)" % jolts)
+		check(a.pending.size()<=3 and beat.late(roundi(480.5*Beat.TICK))<=Beat.LETS,"and nothing is left waiting (%d)" % a.pending.size())
+		check(not beat.again(roundi(600*Beat.TICK),Beat.QUICK+1) and beat.late(roundi(6000*Beat.TICK))==Beat.MOST,"with too much to do it goes on slowly")
+	return jolts
+
+func tell(world,prediction):
+	if world.tick%3==0:
+		prediction.accept(scene.fight,world.snapshot(),"Mara")
+
+# A game that is still loading sends nothing for a while and then much at once. What waits
+# for it is gone again before anybody has taken a step, and no step is lost by it.
+func loading():
+	var world = World.new(scene.motion)
+	world.join("Mara",2)
+	var a = world.people.Mara
+	a.fight.motion.point = scene.motion.START
+	var prediction = Prediction.new()
+	prediction.accept(scene.fight,world.snapshot(),"Mara")
+	prediction.correction = 0
+	var worst := 0.0
+	var waited := 0
+	var gone := -1
+	for t in 150:
+		for n in 0 if t<20 else 8 if t==20 else 1:
+			var walks := t>=60
+			prediction.predict(scene.fight,Vector2.RIGHT,walks)
+			world.steer(a,prediction.sequence,Vector2.RIGHT,walks)
+		world.step()
+		tell(world,prediction)
+		waited = maxi(waited,a.pending.size())
+		if t==59:
+			gone = a.pending.size()
+		worst = maxf(worst,prediction.correction)
+	print("loading: %d steps waiting at most, %d when they set off, put right by %.4f m at most" % [waited,gone,worst])
+	check(gone<World.SPARE,"what came at once waits for nobody")
+	check(worst<.005 and prediction.sequence-a.simulated<=World.SPARE,"and no step is lost by it")
