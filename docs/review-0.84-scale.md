@@ -161,6 +161,8 @@ Regions don't help with this. A crowd in one square is in one region. In the ord
 
 The game is based in the United States, so these are American machines.
 
+*On 1 January 2027 we looked again for friends and up to a hundred, the first row: [which one to rent](host-guide.md#which-one-to-rent). The Hetzner machine is no longer the best value there. The other rows were not looked at again.*
+
 | At once | Server | A month | Setup |
 | --- | --- | ---: | ---: |
 | Friends, up to about 50 | [Hetzner cloud, CCX13](https://webhosting.today/2026/06/18/hetzners-price-increases-reached-209-the-30-headline-applied-to-a-different-tier/), Virginia or Oregon | $51 | – |

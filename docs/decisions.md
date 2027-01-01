@@ -2025,3 +2025,21 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **It doesn't help the server,** which has its own limit.
 
 **Proposed, not decided:** the nearest 40 to 60 as they are, and always giants, what is after you, friends, the fallen and whoever is selected. Everybody else as a simple figure with a few shared poses, all drawn in one go. Only while the computer falls behind. **What the Mac says decides** whether that is worth building, and how many stay as they are.
+
+## 1 January · A server that stays up
+
+**Creator direction.** "Want something scalable and usable for maybe 100 players? I'll realistically probably only get a few, but I feel like we may be at the point where having it persistent would help with testing and improving the game." Of what was offered: "Build update & backup".
+
+**Proposed, and the creator's to take:** a small rented server in Virginia to begin with, and a faster one by the hour if a hundred are expected. The world is one folder and can move. A name of one's own, so that its address never changes.
+
+**Why it is built so:**
+
+- **Going back puts the world back too.** An older version can't always read newer travelers, so the program alone would leave people outside. What was played since is set aside, never deleted.
+- **The new version is judged by what it does:** it listens, is still up eight seconds later, and has no fewer accounts and travelers. Otherwise nobody need be awake for the old one to return.
+- **Only published versions.** Players need exactly the server's version, and only those can be downloaded.
+- **The Mac fetches, the server doesn't send.** A server somebody has taken over then holds no key to the Mac, and can't delete the copies. It costs that the Mac has to be awake some time each day.
+- **No storage service.** That would be another account and another bill, and the copies hold password hashes.
+
+**Left for later:** small patches for players in place of 800 MB each time. Godot 4.7 can make them, and nobody has tried it with this game.
+
+**Before strangers are invited:** there is no way to silence or report anybody, a lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.

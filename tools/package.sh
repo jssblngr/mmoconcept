@@ -124,7 +124,7 @@ if [ "$only" != clients ]; then
         mkdir -p "$l"
         if [ "$arch" = x86_64 ]; then preset="Linux server"; else preset="Linux server arm64"; fi
         export_preset "$preset" "$l/clearing-server"
-        cp "$s/start.sh" "$s/stop.sh" "$s/admin.sh" "$s/install-linux.sh" "$s/clearing.service" "$l/"
+        cp "$s/start.sh" "$s/stop.sh" "$s/admin.sh" "$s/install-linux.sh" "$s/update.sh" "$s/copies.sh" "$s/clearing.service" "$l/"
         cp "$root/docs/host-guide.md" "$l/README.txt"
         if [ -f "$root/native/built/libmelee-linux-$arch.so" ]; then
             mkdir -p "$l/native"

@@ -2,6 +2,18 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.107 · A server that stays up · 1 January
+
+**Creator direction.** "I feel like we may be at the point where having it persistent would help with testing and improving the game." Something "usable for maybe 100 players", though "I'll realistically probably only get a few". Then: "Build update & backup".
+
+**Built and tested on Linux, not tried on a Mac or on a rented server.** Tools and the host guide only. Nothing in the game has changed, nor its version.
+
+- **`sudo /opt/clearing/update.sh`** puts the newest published version on a Linux server. If that doesn't come up or loses anybody, the old version and its world come back by themselves. `undo` goes back later. On a bare server it installs one.
+- **Back Up Kettlewick.command** has your Mac fetch the server's backups, at once and then every night. The key it uses can do nothing else on the server.
+- **The [host guide](host-guide.md#which-one-to-rent) has today's prices** and what each computer might hold. A hundred people [still fit](playtesting.md#a-hundred-people-in-0106), with less to spare than in 0.79.
+- **It waits for the next published version.** 0.106.0 doesn't let backups be fetched yet.
+- [What was tested, and a Mac route](playtesting.md#a-rented-server-kept-up-and-copied) · [Why it is so](decisions.md#1-january--a-server-that-stays-up)
+
 ## After 0.107 · Steadier running · 1 January
 
 **Creator direction.** "slight hiccups when running still. [...] Every few seconds, the screen jerks a few pixels."
@@ -2322,7 +2334,7 @@ One character rebuilt with painted colour, bump and baked shadow maps, a painted
 
 ## Decisions waiting for you
 
-1. **Where the world lives.** I recommend the smallest Linux VPS, roughly €6–7 a month, so the world stays up while your Mac sleeps. A free Oracle machine and home hosting are the alternatives. The trade-offs are in [host guide section 1](host-guide.md#1-where-to-run-it). Nothing has been bought or exposed.
+1. **Where the world lives.** I recommend a Linux VPS in Virginia for about $10 a month, so the world stays up while your Mac sleeps, and a name of your own for its address. The others are in [the host guide](host-guide.md#which-one-to-rent). Nothing has been bought or exposed.
 2. **Opening the port.** Allowing UDP 32732 on the VPS or router is the step that puts the world online. It is yours to take.
 
 ## Mac walkthrough
