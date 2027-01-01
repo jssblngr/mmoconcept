@@ -131,6 +131,9 @@ const MOON := Color("869fff")
 const LOST_REACH := 8.5
 const MOONLIT := [Vector3.ZERO,MOON,9.5,9.0,.03,0.0]
 const EGGS := [Vector3.ZERO,MOON,8.0,6.5,.03,0.0]
+# What a game master's two hands throw on the ground about them, gold and blue together
+# (handlight.gd): enough to be seen by, and much less than a torch.
+const HANDS := [Vector3.ZERO,Color("ffe3bd"),2.6,6.5,.03,0.0]
 # The eye: strength and reach under the open sky, and under rock.
 const EYE := Color("a9b8dc")
 const EYE_OPEN := [.70,8.0]
@@ -413,6 +416,8 @@ func follow():
 	var bearers := [coast.hero]
 	if coast.net and coast.net.get("others"):
 		bearers.append_array(coast.net.others.values())
+	if coast.passing:
+		bearers.append_array(coast.passing.figures())
 	var held := []
 	for actor in bearers:
 		if not is_instance_valid(actor) or not actor.torch or not actor.visible:
@@ -426,6 +431,10 @@ func follow():
 	for actor in bearers:
 		if is_instance_valid(actor) and actor.moon and actor.moon.level>0 and actor.visible:
 			held.append(cold(-actor.get_instance_id(),MOONLIT,actor.moon.reach,actor.moon.light_point(),actor.moon.level,actor==coast.hero))
+	for actor in bearers:
+		if is_instance_valid(actor) and actor.shining and actor.visible:
+			# By another number than the Moon's, which may stand on them as well.
+			held.append(cold(-actor.shining.get_instance_id(),HANDS,HANDS[3],actor.shining.light_point(),actor.shining.level,actor==coast.hero))
 	if coast.pool_view and coast.pool_view.glow>0:
 		held.append(cold(-coast.pool_view.get_instance_id(),EGGS,EGGS[3],coast.pool_view.light_point(),coast.pool_view.glow,false))
 	if coast.hearth_view and coast.hearth_view.glow>.02:

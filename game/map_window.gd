@@ -1,6 +1,6 @@
 extends "res://satchel.gd"
 
-# The map's window (after 0.110). It opens beside the others like any of them, until
+# The map's window (after 0.111). It opens beside the others like any of them, until
 # somebody takes it by the top and puts it somewhere, or pulls at an edge. From then
 # on it is loose: it stays where it was put, as large as it was made, and as faint as
 # the slider says, and nothing but M and its own cross closes it. Two clicks on the

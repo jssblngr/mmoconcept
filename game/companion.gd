@@ -89,6 +89,7 @@ var newest = null                # what they were last told to be,
 var late := 0.0                  # how many ticks ago,
 var shown_turn := 0              # and the turn they were last looked at for a picture
 var at_once := false
+var away := 0.0                  # s until they are to be seen, when somebody else stands there still (passing.gd)
 
 func move(coast,dt):
 	var last: int = samples.back()[0]
@@ -108,6 +109,9 @@ func move(coast,dt):
 	visible = place.distance_to(coast.motion.point)<35 and coast.motion.map.connected(point,storey,coast.motion.point,coast.motion.storey)
 	if coast.stream and coast.stream.hides(point):
 		visible = false
+	if away>0:
+		away -= dt
+		visible = false
 	if not visible:
 		owed = 0.0
 		walked = Vector2.ZERO
@@ -122,7 +126,7 @@ func move(coast,dt):
 	turn += 1
 	newest = row
 	late = elapsed
-	if lively or not posed or point!=before or turn%pace()==0:
+	if lively or not posed or point!=before or sunk>0 or turn%pace()==0:
 		var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
 		if coast.sea and storey==0:
 			var ground := spot.y
@@ -130,6 +134,7 @@ func move(coast,dt):
 			coast.sea.wade(self,point,ground)
 		if coast.doorway:
 			spot += coast.doorway.lift(point)
+		spot.y -= sunk
 		var jumped := position.distance_squared_to(spot)>2.25
 		position = spot
 		if jumped:

@@ -402,8 +402,9 @@ func run():
 	var actor = preload("res://companion.gd").new()
 	root.add_child(actor)
 	actor.wear_gear(true)
-	actor.set_body("cloaked")
-	check(not actor.in_gear(),"under a hood")
+	for id in ["cloaked","gamemaster"]:
+		actor.set_body(id)
+		check(not actor.in_gear(),"under a hood: "+id)
 	actor.free()
 	# What six cost at a run, in long cloaks and in their painted outfits. Told, not judged.
 	var figures := []

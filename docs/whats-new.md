@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The latest of those is [0.106.0](releases/0.106.0.md). Host and players need the same version.
 
-## After 0.110 · A map to keep in sight · 1 January 2027
+## After 0.111 · A map to keep in sight · 1 January 2027
 
 ![The map, small and a little faint, in a corner while running](art/map/loose.jpg)
 
@@ -13,6 +13,14 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Once you have moved it, it stays.** Esc, a conversation and other windows leave it alone. **M** closes it, and it comes back in the same place. Two clicks on the top put it back beside the others.
 - **It isn’t in your way.** The pointer steers over it, and a click on it goes to the world. Drag it, and you run on the way you were.
 - **Nobody has to update together.** Travelers keep everything.
+
+## 0.111 · Who a game master is · 1 January 2027
+
+![A figure in a coat like the evening sky, with a gold light in one hand and a blue one in the other](art/evenfolk/figure.jpg)
+
+- **A game master at work can wear a coat of their own now,** so you will know them when you see them. And you will see them come, and go.
+- **There is nobody under the hood aboard ship either.** You could see a ball in there. It's gone.
+- **Host and players update together.** Travelers keep everything.
 
 ## 0.110 · The game master's panel · 1 January 2027
 

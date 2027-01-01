@@ -1,19 +1,35 @@
-# Thrice Owed · POC 0.110.0
+# Thrice Owed · POC 0.111.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.110 · A map to keep in sight · 1 January
+## After 0.111 · A map to keep in sight · 1 January
 
 **Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
 
-**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.110, and no save changes.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.111, and no save changes.
 
 - **[The map](art/map/loose.jpg) opens beside the others as before,** until somebody takes it by the top or pulls at an edge. Then it is loose: it keeps its place, and only M and its cross close it.
 - **Any size** from 250 × 230 up to the whole screen, and from solid down to 15%.
 - **For steering it isn’t there.** The pointer steers over it, and a click or the bow’s button goes through to the world. Dragging it no longer stops you, docked or loose: you keep to your way.
 - **Kept on the computer,** for all travelers, in a corner on any screen if it was put in a corner.
 - **A map bought while it is open** lifts its fog there and then.
-- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0110--the-loose-map) · [Tests](playtesting.md#after-0110--a-map-to-keep-in-sight)
+- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0111--the-loose-map) · [Tests](playtesting.md#after-0111--a-map-to-keep-in-sight)
+
+## 0.111 · Who a game master is · 1 January
+
+**Creator direction.** "improve the cloaked figure. You can see the sphere face under the cloak. Make that darker under the cloak." Then "a clone of the cloaked figure and spice it up some", with "glow effects coming from the hands or something to set them apart as another entity", "some kind of lore about what game masters are inside the universe that explains how they come and go", and "a teleport in/out animation for when GMs arrive and depart".
+
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.111.0`, protocol 102, archive 34, tile check still `e8e5334dd43e`, on top of 0.110.
+
+![Under the hood before and now](art/evenfolk/hood.jpg)
+
+- **There is nobody under the hood.** The ball is gone. What one sees there is dark at any hour, from any side.
+- **[A game master has a figure of their own.](art/evenfolk/figure.jpg)** A coat like the evening sky, a deeper hood with stars far back in it, three linked rings on the back, and light in both hands: the Sun's in the right, the Moon's in the left. Motes stay in the air where the hands have been. After dark it lights the ground a little.
+- **[They are seen to come and go.](art/evenfolk/passing.jpg)** It gets dark about one spot, the ground opens on stars, and they rise out of it or sink into it.
+- **The cloak on a game master's own list,** and `cloak NAME` in the server window, give the new figure now. The plain hooded one is only for newcomers aboard ship. It is a look: what they can do is [0.110](#0110--the-game-masters-panel).
+- **Going unseen in it looks like leaving.** To everybody near, the ground takes them, and they come up again when they are seen again.
+- **They are [the Evenfolk](lore.md#the-evenfolk).** The name is the creator's choice. The story behind it, that they gave back more than they ever borrowed, is a proposal, and nobody in the game speaks of them yet.
+- [Choices, and what is still open](decisions.md#1-january--who-a-game-master-is) · [How it works](technical-architecture.md#0111--who-a-game-master-is) · [Tests](playtesting.md#0111--who-a-game-master-is)
 
 ## 0.110 · The game master's panel · 1 January
 

@@ -149,7 +149,7 @@ func passage(c: Conn):
 	await create_timer(.4).timeout
 	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_PICTURE).is_empty(),"and is told nothing of the world")
 	# Neither nobody, nor the hood, nor something else.
-	for body in ["cloaked","giant"]:
+	for body in ["cloaked","gamemaster","giant"]:
 		c.json(["land",body])
 		await create_timer(.2).timeout
 	c.json(["passage",7,"","zo",5,""])

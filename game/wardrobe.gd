@@ -39,11 +39,14 @@ const SAVE := "user://clearing-v1.json"
 # Cosmetic only: the server stores the choice and shows it to others but never
 # reads it for play. Append only: snapshots send a place in this list.
 const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f",
-	"zo_m","zo_f","thoom_m","thoom_f","fen_m","fen_f","cloaked"]
-# The hooded traveller is nobody's choice: it is who everyone is aboard ship
-# until they choose (voyage/voyage.gd), and the host may put it on a game
-# master (server/admin.gd cloak).
+	"zo_m","zo_f","thoom_m","thoom_f","fen_m","fen_f","cloaked","gamemaster"]
+# Two figures are nobody's choice, and nobody can tell who is in them. The hooded
+# traveller is who everyone is aboard ship until they choose (voyage/voyage.gd). The
+# other is a game master's (docs/lore.md), and only the host can put it on somebody
+# (server/admin.gd cloak).
 const HOODED := "cloaked"
+const MASTER := "gamemaster"
+const VEILED := [HOODED,MASTER]
 const PERSON := "human_m"
 # Before 0.58 travellers wore bodies made of pieces. Each becomes the painted
 # figure of the same people.
@@ -55,7 +58,7 @@ static func body_of(saved) -> String:
 
 # Everything a traveller may choose to be.
 static func chosen(id) -> bool:
-	return id is String and id in BODIES and id!=HOODED
+	return id is String and id in BODIES and id not in VEILED
 
 # The passage from the mainland (0.58): how far a new traveller has come. Empty
 # once ashore, and for everyone who arrived before there was a ship.
@@ -171,7 +174,7 @@ func free_both():
 		apply_training()
 		if fight:
 			Weapons.change(fight.player)
-# Who a hooded game master is underneath.
+# Who a game master is underneath.
 var under := ""
 # The colours and pattern chosen at the barber's mirror (0.60, guise.gd). Like
 # the body it is only a picture. It stays with them under a hood.
@@ -179,7 +182,7 @@ var guise: Array = Guise.plain(PERSON)
 
 # What others see of it.
 func shown_guise() -> Array:
-	return Guise.PLAIN if body==HOODED else guise
+	return Guise.PLAIN if body in VEILED else guise
 
 static func embark() -> Dictionary:
 	return {"stage":0,"sex":"","people":"","rats":0,"guise":Guise.PLAIN.duplicate()}
@@ -257,12 +260,13 @@ func sail_again() -> bool:
 	sailed = true
 	return true
 
+# What a game master looks like, over who they are, or off again. Only a look.
 func cloak(on: bool) -> bool:
-	if on==(body==HOODED):
+	if on==(body in VEILED):
 		return false
 	if on:
 		under = body
-		body = HOODED
+		body = MASTER
 	else:
 		body = under if chosen(under) else PERSON
 		under = ""
@@ -1472,6 +1476,9 @@ func restore_record(data):
 	if data.get("version",1)<23:
 		blade = Weapons.PLAIN
 	arms = armoury(data.get("arms"),blade)
+	# Until 0.111 a game master had the newcomers' hood on, which no record says of anybody else.
+	if body==HOODED:
+		body = MASTER
 	voyage = passage(data.get("voyage",{}))
 	sailed = data.get("sailed",false)
 	under = data.get("under","") if chosen(data.get("under")) else ""

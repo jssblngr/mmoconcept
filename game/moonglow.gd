@@ -52,10 +52,10 @@ func _init():
 	water.material_override.render_priority = -1
 	visible = false
 
-static func quads() -> ArrayMesh:
+static func quads(many := SPECKS+1) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in SPECKS+1:
+	for i in many:
 		for q in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,0),Vector2(1,1),Vector2(0,1)]:
 			st.set_uv(q)
 			st.set_uv2(Vector2(i,0))
