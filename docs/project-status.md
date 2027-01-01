@@ -2,6 +2,14 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.106 · How many can be drawn · 1 January
+
+**Creator direction.** To draw only the nearest so many once a fight grows too large. Measured first: "Add the Mac test".
+
+- **Battle Kettlewick.command has a third choice, `n`.** It draws everybody, the nearest 100, 60 and 40, then nobody, and says where the time of each picture goes. **Nothing in the game has changed,** nor its version.
+- **Needs the Mac,** about three minutes: [the route](playtesting.md#how-many-figures-a-computer-can-draw).
+- **What it decides:** whether simple figures for the rest of a crowd are worth building. [Why not simply leave them out](decisions.md#1-january--only-the-nearest-drawn)
+
 ## 0.106 · Anywhere at once · 1 January
 
 **Creator direction.** "want to prep a current release for github to try with some friends", "including server", and "can we make it so any login can have the dev console to teleport also?"

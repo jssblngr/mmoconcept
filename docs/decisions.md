@@ -1982,3 +1982,19 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A lucid comes along.**
 
 **What it does to the rule** that admin commands stay off the network: accounts, invitations, backups and stopping the server are still only in the server's own window. This is a request like any other, and the server decides. Whether there is ever a GM's list is as open as it was ([the proposal](dev-panel.md#the-part-that-needs-a-decision-first)).
+
+## 1 January · Only the nearest drawn
+
+**Creator direction.** "Beyond 100 players + 100 enemies when the game starts slowing markedly, can we implement a system that just causes excess players or creates to not render. That the game only renders the closer x amount of models closest to the player?" Then, offered a measurement first: "Add the Mac test".
+
+**Built:** [the measurement](playtesting.md#how-many-figures-a-computer-can-draw), and nothing in the game.
+
+**What speaks against leaving them out altogether,** tried in a copy of the game with 100 against 100:
+
+- **Enemies vanish in plain sight.** The whole fight fits on one screen, and the hounds go first because one's friends stand closer.
+- **They still bite and stand in the way.** What the graphics settings leave out must never change what anybody can see coming ([display.gd](../game/display.gd)).
+- **The nearest aren't always those who matter:** a giant, whatever is after you, whoever has fallen.
+- **Their torchlight, words and blows go with them,** and nobody can click on them.
+- **It doesn't help the server,** which has its own limit.
+
+**Proposed, not decided:** the nearest 40 to 60 as they are, and always giants, what is after you, friends, the fallen and whoever is selected. Everybody else as a simple figure with a few shared poses, all drawn in one go. Only while the computer falls behind. **What the Mac says decides** whether that is worth building, and how many stay as they are.
