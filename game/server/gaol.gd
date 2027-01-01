@@ -1,11 +1,18 @@
 extends RefCounted
 
-# Who is shut in the gaol at Fort Rostock, for how long, and where they go afterwards (0.112).
+# Who is kept in the gaol at Fort Rostock, for how long, and where they go afterwards (0.112).
 #
-# Server only. The host puts people here in the server's console (admin.gd jail, free and
-# jailed), and a game master from the list they have in the game (gm.gd). Nothing any other
-# client sends can. The open cells of the same house are for anybody to sit in. The shut ones have no gap in their walls (world/pieces/gaol.gd), so whoever is
-# in one comes out when the host or the clock lets them, and by no other way.
+# Server only. The host puts people here in the server's console (admin.gd jail, solitary,
+# free and jailed), and a game master from the list they have in the game (gm.gd). Nothing
+# any other client sends can.
+#
+# There are two ways to be kept. Behind bars somebody has the run of the four open cells and
+# the passage before them, with whoever else is there. Nothing locks, for anybody may sit
+# there: whoever has to stay is put back when they go past the gate (watch). In solitary they
+# are in a shut cell, which has no gap in its walls (world/pieces/gaol.gd), so they come out
+# when the host or the clock lets them, and by no other way.
+#
+# What the host decided only the host changes (by_host): gm.gd asks before it does anything.
 #
 # A sentence belongs to an account, or another traveller on it would do instead. It runs by
 # the clock on the wall, whether they are here or not. Each traveller is put back where they
@@ -14,23 +21,30 @@ extends RefCounted
 #
 # Kept in gaol.json in world-data (record).
 
-# The middle of the house, and the shut cells in its own metres, east and south of that.
+# The middle of the house, and the cells in its own metres, east and south of that.
 # tests/gaol.gd holds these to the house as it stands.
 const AT := Vector2(5489.8,4151.4)
 const HALF := Vector2(9.8,5.0)
 const WALLS := [-9.8,-7.25,-4.7,-2.15,.4]
 const BACK := 2.0
+const BARS := 3.1                     # where the guard room begins
+const CELLS := [-9.8,-6.575,-3.35,-.125,3.1]   # the open cells lie between these
 const STEP := Vector2(6.5,.35)        # inside the front door, for whoever has nowhere to go back to
 # Where the first in a cell stands, and then the others if there are more than cells.
 const PLACES := [Vector2(.28,3.55),Vector2(.28,2.70),Vector2(.28,4.35),Vector2(-.53,3.12),Vector2(-.53,3.95)]
+const BUNKS := [Vector2(2.1,-3.1),Vector2(1.5,-4.1),Vector2(2.6,-4.1),Vector2(1.5,-2.2),Vector2(2.6,-2.2)]   # the same in an open one, from its west side
 const USUAL := 30.0                   # minutes
 const MOST := 30*24*60.0
 const REMIND := 300                   # seconds between one word of how long it still is and the next
+const AGAIN := 10                     # and between two times they hear that the gate is not for them
 const WORDS := {
-	"in":"%s has put you in the gaol at Fort Rostock for %s.",
-	"why":"%s has put you in the gaol at Fort Rostock for %s: %s",
+	"in":"%s has put you %s at Fort Rostock for %s.",
+	"why":"%s has put you %s at Fort Rostock for %s: %s",
+	"bars":"behind bars in the gaol",
+	"alone":"in solitary in the gaol",
 	"host":"Your host",
 	"gm":"%s, a game master,",
+	"gate":"Not past the bars yet. %s to go.",
 	"still":"You are in the gaol at Fort Rostock. %s to go.",
 	"out":"Your time in the gaol is over. You are back where you were.",
 	"door":"Your time in the gaol is over. The way out is past the bars.",
@@ -43,11 +57,13 @@ const WORDS := {
 var home: WeakRef
 var world:
 	get: return home.get_ref() if home else null
-# account -> {"who", "from", "until" (seconds since 1970), "why", "cell", "by" (a game master, or "")}
+# account -> {"who", "from", "until" (seconds since 1970), "why", "barred" (or else in
+# solitary), "cell", "by" (a game master, or "" for the host)}
 var held := {}
 var back := {}         # traveller -> [east, north, storey, over ice]
 var changed := false
 var told := {}         # traveller -> when they last heard how long it still is
+var turned := {}       # traveller -> when they were last told so at the gate
 var ahead := 0.0       # for tests: how far the clock on the wall has been put on
 
 func _init(owner_world=null):
@@ -65,16 +81,25 @@ func left(owner: String) -> float:
 func holds(g) -> bool:
 	return not g.dream and left(g.book.owner)>0
 
-# In place of any they had. By the host, unless a game master is named.
-func jail(owner: String,who: String,minutes: float,why:="",by:="") -> int:
+# Whether it was the host who put them there, and not a game master.
+func by_host(owner: String) -> bool:
+	return left(owner)>0 and not held[owner].by
+
+static func manner(barred: bool) -> String:
+	return WORDS.bars if barred else WORDS.alone
+
+# In place of any they had. By the host, unless a game master is named. In solitary, unless
+# it is to be behind bars.
+func jail(owner: String,who: String,minutes: float,why:="",by:="",barred:=false) -> int:
 	var t := now()
-	var cell: int = held[owner].cell if held.has(owner) else emptiest()
-	held[owner] = {"who":who,"from":t,"until":t+clampf(minutes,1.0,MOST)*60,"why":why,"cell":cell,"by":by}
+	var cell: int = held[owner].cell if held.has(owner) and held[owner].barred==barred else emptiest(barred)
+	held[owner] = {"who":who,"from":t,"until":t+clampf(minutes,1.0,MOST)*60,"why":why,"barred":barred,"cell":cell,"by":by}
 	changed = true
 	var whose: String = WORDS.gm%by if by else WORDS.host
 	for g in here(owner):
 		told[g.who] = t
-		world.tell(g.who,WORDS.why%[whose,lasting(held[owner].until-t),why] if why else WORDS["in"]%[whose,lasting(held[owner].until-t)],true)
+		var said := [whose,manner(barred),lasting(held[owner].until-t)]
+		world.tell(g.who,WORDS.why%(said+[why]) if why else WORDS["in"]%said,true)
 		watch(g)
 	return cell
 
@@ -90,21 +115,21 @@ func release(owner: String) -> bool:
 func here(owner: String) -> Array:
 	return world.people.values().filter(func(g): return g.ear() and not g.dream and g.book.owner==owner) if world and owner else []
 
-# Everybody in the world who is shut in, by name.
-func names() -> Array:
+# Everybody in the world who is kept here, by name, or only those the host put here.
+func names(hosts:=false) -> Array:
 	if held.is_empty():
 		return []
-	var out: Array = world.people.values().filter(func(g): return g.ear() and holds(g)).map(func(g): return g.who)
+	var out: Array = world.people.values().filter(func(g): return g.ear() and holds(g) and (not hosts or by_host(g.book.owner))).map(func(g): return g.who)
 	out.sort()
 	return out
 
 # A cell of their own while there is one.
-func emptiest() -> int:
+func emptiest(barred:=false) -> int:
 	var many := []
-	many.resize(WALLS.size()-1)
+	many.resize((CELLS if barred else WALLS).size()-1)
 	many.fill(0)
 	for owner in held:
-		if left(owner)>0:
+		if left(owner)>0 and held[owner].barred==barred:
 			many[held[owner].cell] += 1
 	return many.find(many.min())
 
@@ -143,13 +168,19 @@ static func in_house(motion) -> bool:
 	var p := inside(motion.point)
 	return motion.storey==0 and absf(p.x)<=HALF.x and absf(p.y)<=HALF.y
 
-static func place(cell: int,which:=0) -> Vector2:
-	var p: Vector2 = Vector2((WALLS[cell]+WALLS[cell+1])*.5,0)+PLACES[which]
+# Past the bars, in an open cell or the passage.
+static func behind(motion) -> bool:
+	return in_house(motion) and inside(motion.point).x<BARS and cell_at(motion)<0
+
+static func place(cell: int,which:=0,barred:=false) -> Vector2:
+	var p: Vector2 = Vector2(CELLS[cell],0)+BUNKS[which] if barred else Vector2((WALLS[cell]+WALLS[cell+1])*.5,0)+PLACES[which]
 	return Vector2(AT.x+p.x,AT.y-p.y)
 
-# Nobody beyond the walls of the house hears what is said in a shut cell.
+# Nobody beyond the walls of the house hears what is said in a shut cell, nor by whoever is
+# kept behind the bars. A visitor there is heard like anybody else.
 func muffled(from,listener) -> bool:
-	return cell_at(from)>=0 and not in_house(listener)
+	var m = from.fight.motion
+	return (cell_at(m)>=0 or behind(m) and holds(from)) and not in_house(listener.fight.motion)
 
 # ------------------------------------------------------------ in and out
 
@@ -158,17 +189,23 @@ func muffled(from,listener) -> bool:
 func watch(g):
 	if g.dream or not g.ear() or g.fight.player.health<=0:
 		return
-	var cell := cell_at(g.fight.motion)
+	var m = g.fight.motion
+	var cell := cell_at(m)
 	var rest := left(g.book.owner)
 	if rest<=0:
 		if held.erase(g.book.owner):
 			changed = true
-		if cell>=0 and (not g.gm or back.has(g.who)):
+		if back.has(g.who) and (cell>=0 or behind(m)) or cell>=0 and not g.gm:
 			let_out(g)
 		elif back.erase(g.who):
 			changed = true       # out by some other way, and not to be sent there next time
 		return
-	if cell<0:
+	var barred: bool = held[g.book.owner].barred
+	if not (behind(m) if barred else cell>=0):
+		# Through the gate, if they were in there already and are not far.
+		if barred and cell<0 and back.has(g.who) and in_house(m) and now()-turned.get(g.who,0.0)>=AGAIN:
+			turned[g.who] = now()
+			world.tell(g.who,WORDS.gate%lasting(rest),true)
 		put_in(g)
 	if now()-told.get(g.who,0.0)>=REMIND:
 		told[g.who] = now()
@@ -181,10 +218,11 @@ func put_in(g):
 		changed = true
 	# Whoever walks with them in their sleep wakes up.
 	world.lucids.leave(g.who)
+	var barred: bool = held[g.book.owner].barred
 	var cell: int = held[g.book.owner].cell
-	var spot := place(cell)
-	for i in PLACES.size():
-		var p := place(cell,i)
+	var spot := place(cell,0,barred)
+	for i in (BUNKS if barred else PLACES).size():
+		var p := place(cell,i,barred)
 		if not world.neighbors(g).any(func(q): return q.distance_to(p)<m.BODY):
 			spot = p
 			break
@@ -207,6 +245,7 @@ func let_out(g):
 	g.halt()
 	g.dirty = true
 	told.erase(g.who)
+	turned.erase(g.who)
 	world.tell(g.who,WORDS.out if to else WORDS.door,true)
 
 # ------------------------------------------------------------ being kept
@@ -225,7 +264,9 @@ func restore(saved):
 	for owner in cells:
 		var s = cells[owner]
 		if s is Dictionary and ["from","until","cell"].all(func(k): return number(s.get(k))) and s.get("who") is String and s.get("why") is String:
-			held[owner] = {"who":s.who,"from":float(s.from),"until":minf(s.until,s.from+MOST*60),"why":s.why,"cell":clampi(int(s.cell),0,WALLS.size()-2),"by":s.by if s.get("by") is String else ""}
+			var barred: bool = s.get("barred") is bool and s.barred
+			held[owner] = {"who":s.who,"from":float(s.from),"until":minf(s.until,s.from+MOST*60),"why":s.why,"barred":barred,
+				"cell":clampi(int(s.cell),0,(CELLS if barred else WALLS).size()-2),"by":s.by if s.get("by") is String else ""}
 	var places: Dictionary = saved.get("back") if saved.get("back") is Dictionary else {}
 	for who in places:
 		var p = places[who]

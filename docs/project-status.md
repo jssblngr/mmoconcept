@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.112 · The Long Think · 1 January
 
-**Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players."
+**Creator direction.** "Add a prison to Fort Rostock. Should be large enough to house several players. Will need a few guards and a sectioned off area where the cells are. Also some solitary confinement cells where GMs will be able to send naughty players." Then, to the session that built the game master's panel, of "sending naughty players to solitary confinement or to a regular prison cell": "A regular prison cell might be set with a timer or something." A game master may do it for "up to 1 day".
 
 **On the branch `claude/ecstatic-dijkstra-vegrff`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.112.0`, protocol 103, archive 34, tile check `d86ef9b6f557`, on top of 0.111. No traveler's save changes.
 
@@ -14,8 +14,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Four cells with bars,** two bunks each. They never lock, so nobody can shut anybody in.
 - **Four cells with doors,** for one each. They have no way in or out on foot.
 - **Three keepers:** Gunda by the fire, Quill at the bars, Sorrel by the doors.
-- **A game master sends somebody there from their panel,** for 30 minutes, 2 hours or a day, and can let them out again. It asks first.
-- **The host can do it in the server's window,** up to 30 days and with a reason: `jail NAME [TIME] [reason]`, `free NAME` and `jailed` ([host guide](host-guide.md#sending-somebody-to-the-gaol)).
+- **Two ways to be kept.** Behind bars one has the run of the four open cells and the passage, with whoever else is there, and is put back on going past the gate. In solitary one is alone behind a door.
+- **[A game master](art/interface/gamemaster.jpg) sends somebody to either from their panel,** for 30 minutes, 2 hours or a day, and can let them out again. It asks first.
+- **The host can do it in the server's window,** up to 30 days and with a reason: `jail NAME [TIME] [reason]` for behind bars, `solitary NAME [TIME] [reason]`, `free NAME` and `jailed`. What the host decided no game master can change ([host guide](host-guide.md#sending-somebody-to-the-gaol)).
 - One cabin of the fort stands in the south-east corner now, and a cart has moved.
 - [Choices, and what is still open](decisions.md#1-january--the-long-think) · [How it works](technical-architecture.md#0112--the-gaol) · [Tests](playtesting.md#0112--the-long-think)
 

@@ -20,7 +20,7 @@ const Balance = preload("res://tests/balance.gd")
 const Fallow = preload("res://fallow.gd")
 const List = preload("res://dev_list.gd")
 const Gaol = preload("res://server/gaol.gd")
-const VERBS := [["unhurt","on"],["unseen","on"],["cloak",""],["hour",""],["time",""],["sky","storm"],["say","hello"],["up","Thorn"],["go","Thorn"],["fetch","Thorn"],["free","Thorn"],["send","0:3 Thorn"],["send","0:3 *"],["jail","30 Thorn"],["release","Thorn"],["away","Thorn"]]
+const VERBS := [["unhurt","on"],["unseen","on"],["cloak",""],["hour",""],["time",""],["sky","storm"],["say","hello"],["up","Thorn"],["go","Thorn"],["fetch","Thorn"],["free","Thorn"],["send","0:3 Thorn"],["send","0:3 *"],["jail","30 Thorn"],["solitary","30 Thorn"],["release","Thorn"],["away","Thorn"]]
 
 class Desk:
 	extends Host
@@ -183,7 +183,7 @@ func console():
 	check("a traveler of the account a-mara" in Admin.run(desk,vault,"gm Mara"),"a traveler's name says which account")
 	check("Write gm ACCOUNT" in Admin.run(desk,vault,"gm a-mara maybe"),"on or off")
 	check("is a game master now" in Admin.run(desk,vault,"gm a-mara"),"the console makes one")
-	var state := {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0,"gaol":[]}
+	var state := {"unhurt":false,"unseen":false,"cloak":false,"sky":"","hours":0,"gaol":[],"hosts":[]}
 	check(desk.told(11,Protocol.S_GM)==[state] and heard("Mara")==[Gm.LINES.made] and w.people.Mara.gm,"who is told at once")
 	check(desk.told(12,Protocol.S_GM).is_empty() and desk.told(13,Protocol.S_GM).is_empty(),"and nobody else")
 	check("already" in Admin.run(desk,vault,"gm a-mara") and Admin.run(desk,vault,"gm")=="Game masters: a-mara","it can be asked")
@@ -387,9 +387,14 @@ func gaoled():
 	w.notices.clear()
 	desk.sent.clear()
 	ask("Mara","jail","120 thorn")
+	check(Gaol.behind(thorn.fight.motion) and at("Mara")==stays and wrote("GM Mara (a-mara) · puts Thorn behind bars in the gaol for 2 hours"),"Thorn is behind the bars, and only Thorn: %s" % [desk.log])
+	check(heard("Thorn")==["Mara, a game master, has put you behind bars in the gaol at Fort Rostock for 2 hours."] and events("Mara").back()=="Thorn is behind bars in the gaol for 2 hours.","and both are told: %s" % [w.notices])
+	desk.log.clear()
+	w.notices.clear()
+	ask("Mara","solitary","120 thorn")
 	check(at("Thorn").is_equal_approx(Gaol.place(0)) and at("Mara")==stays,"Thorn is in a cell, and only Thorn")
-	check(heard("Thorn")==["Mara, a game master, has put you in the gaol at Fort Rostock for 2 hours."] and events("Mara").back()==Gm.LINES.jailed % ["Thorn","2 hours"],"who is told by whom and how long: %s" % [w.notices])
-	check(desk.log==["GM Mara (a-mara) · shuts Thorn in the gaol for 2 hours"],"it is written down: %s" % [desk.log])
+	check(heard("Thorn")==["Mara, a game master, has put you in solitary in the gaol at Fort Rostock for 2 hours."] and events("Mara").back()==Gm.LINES.jailed % ["Thorn",Gaol.WORDS.alone,"2 hours"],"who is told by whom and how long: %s" % [w.notices])
+	check(desk.log==["GM Mara (a-mara) · puts Thorn in solitary in the gaol for 2 hours"],"it is written down: %s" % [desk.log])
 	check(desk.told(11,Protocol.S_GM).back().gaol==["Thorn"] and desk.told(12,Protocol.S_GM).is_empty(),"her list says who is in there, and nobody else's")
 	check("by Mara" in Admin.run(desk,vault,"jailed"),"and the host's as well: "+Admin.run(desk,vault,"jailed"))
 	# No other of her powers takes them out by mistake.
@@ -418,7 +423,7 @@ func gaoled():
 	ask("Mara","release","Thorn")
 	check(events("Mara").back()==Gm.LINES.at_large % "Thorn","once")
 	# When the time is over her list knows without her asking.
-	ask("Mara","jail","30 Thorn")
+	ask("Mara","solitary","30 Thorn")
 	desk.gm.step()
 	w.gaol.ahead = 1801
 	for i in 61:
@@ -426,17 +431,42 @@ func gaoled():
 	desk.gm.step()
 	check(at("Thorn").distance_to(was)<1 and desk.told(11,Protocol.S_GM).back().gaol.is_empty(),"nor when it is over")
 	w.gaol.ahead = 0
+	# Who is down goes in once they are up, and she is told that.
+	thorn.fight.player.health = 0
+	ask("Mara","jail","30 Thorn")
+	check(events("Mara").back()==Gm.LINES.jailed_down % ["Thorn",Gaol.WORDS.bars,"30 minutes"] and not Gaol.behind(thorn.fight.motion),"not while they are down: "+str(events("Mara").back()))
+	ask("Mara","up","Thorn")
+	for i in 61:
+		w.step()
+	check(Gaol.behind(thorn.fight.motion),"and then they do")
+	ask("Mara","release","Thorn")
+	check(at("Thorn").distance_to(was)<1,"and out")
+	# What the host decided is the host's: no shorter, no longer, no other cell, and not out.
+	Admin.run(desk,vault,"solitary Thorn 30d worse")
+	var until: float = w.gaol.held[session("Thorn").account.id].until
+	desk.log.clear()
+	w.notices.clear()
+	for pair in [["jail","30 Thorn"],["solitary","1440 Thorn"],["release","Thorn"]]:
+		ask("Mara",pair[0],pair[1])
+		check(events("Mara").back()==Gm.LINES.hosts % "Thorn","%s: %s" % [pair[0],events("Mara").back()])
+	check(w.gaol.held[session("Thorn").account.id].until==until and Gaol.cell_at(thorn.fight.motion)==0 and desk.log.is_empty() and w.notices.is_empty(),"and Thorn stays as the host said")
+	desk.gm.step()
+	check(desk.told(11,Protocol.S_GM).back().hosts==["Thorn"] and desk.told(11,Protocol.S_GM).back().gaol==["Thorn"],"and her list knows whose it is")
+	Admin.run(desk,vault,"free Thorn")
+	desk.gm.step()
+	check(desk.told(11,Protocol.S_GM).back().hosts.is_empty() and at("Thorn").distance_to(was)<1,"until the host lets them out")
 	# Not herself, not another one, and nobody who isn't there.
 	Admin.run(desk,vault,"gm a-wren")
 	desk.log.clear()
 	w.notices.clear()
 	var before := [w.gaol.held.size(),at("Mara"),at("Wren")]
 	for pair in [["Mara",Gm.LINES.self],["Wren",Gm.LINES.peer % "Wren"],["Nemo",Gm.LINES.absent % "Nemo"],["",Gm.LINES.absent % "Nobody"]]:
-		ask("Mara","jail","30 "+pair[0])
-		check(events("Mara").back()==pair[1],"not “%s”: %s" % [pair[0],events("Mara").back()])
+		for verb in ["jail","solitary"]:
+			ask("Mara",verb,"30 "+pair[0])
+			check(events("Mara").back()==pair[1],"not “%s”: %s" % [pair[0],events("Mara").back()])
 	check(before==[w.gaol.held.size(),at("Mara"),at("Wren")] and desk.log.is_empty(),"and nothing comes of it")
 	# A game master the host has put there has no way out of their own, seen or unseen.
-	check("in the gaol" in Admin.run(desk,vault,"jail Wren 30 quarrelling"),"the host can")
+	check("in the gaol" in Admin.run(desk,vault,"solitary Wren 30 quarrelling"),"the host can")
 	rested()
 	for pair in [["release","Wren"],["go","Mara"],["free","Wren"],["send","0:3 Wren"],["unseen","on"]]:
 		ask("Wren",pair[0],pair[1])
@@ -448,7 +478,9 @@ func gaoled():
 	check(Gaol.cell_at(w.people.Wren.fight.motion)==0,"and they stay, unseen too")
 	ask("Wren","unseen","off")
 	ask("Mara","release","Wren")
-	check(Gaol.cell_at(w.people.Wren.fight.motion)<0,"another one can let them out")
+	check(Gaol.cell_at(w.people.Wren.fight.motion)==0,"nor does another one let them out")
+	Admin.run(desk,vault,"free Wren")
+	check(Gaol.cell_at(w.people.Wren.fight.motion)<0,"only the host")
 	Admin.run(desk,vault,"gm a-wren off")
 	w.people.Wren.book.spared = false
 	w.people.Wren.spared_until = 0

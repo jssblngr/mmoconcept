@@ -18,6 +18,7 @@ class Net:
 	var who := "Mara"
 	var selected := ""
 	var shares := {"names":["Mara","Thorn"]}
+	var solitary := false
 	var near := []
 	func near_me() -> Array: return near
 	func master(_verb: String,_what:=""): pass
@@ -62,6 +63,7 @@ func master():
 	await shot("master_pointed")
 	scene.dev.use("away")
 	await shot("master_asking")
+	scene.dev.use("solitary")
 	scene.dev.use("jail_hours")
 	await shot("master_gaol")
 	scene.net.gm.gaol = ["Thorn"]

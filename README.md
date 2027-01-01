@@ -13,7 +13,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.112 · The Long Think.** Fort Rostock has a gaol. Four cells stand open to anybody, and four are for whoever a game master sends there.
+**0.112 · The Long Think.** Fort Rostock has a gaol. Four cells stand open to anybody, and a game master can keep somebody behind their bars for a while, or alone in one of four others.
 
 **0.111 · Who a game master is.** They have a figure of their own now, and you can see them come and go.
 

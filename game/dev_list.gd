@@ -163,6 +163,8 @@ static func gm(coast) -> Array:
 	var near: Array = net.near_me()
 	var shut: bool = here and who in now.get("gaol",[])
 	var free: String = both if both else "%s is in the gaol." % who if shut else ""
+	var hosts: String = "Your host put %s in the gaol." % who if here and who in now.get("hosts",[]) else ""
+	var alone: bool = net.solitary
 	var columns := [[
 		["Yourself",[
 			[item("unhurt","Nothing hurts","Nothing can hurt you, and no creature minds you. Meanwhile you learn nothing, and what you bring down leaves nothing.",
@@ -193,8 +195,10 @@ static func gm(coast) -> Array:
 			[item("away","Send them away…","Signs %s out, for ten minutes at least." % name,net.master.bind("away",who),
 				{"no":them,"asks":"Send %s away? They are signed out at once and can come back in ten minutes." % name,"yes":"Send away","stay":"Let them be"})]]],
 		["The gaol at Fort Rostock: "+(who if who else "nobody yet"),[
-			[gaol(coast,"jail","30 minutes",0,them),gaol(coast,"jail_hours","2 hours",1,them),gaol(coast,"jail_day","A day",2,them)],
-			[item("release","Let them out","Lets %s out of the gaol, back to where they were. Otherwise they come out when their time is over." % name,net.master.bind("release",who),{"no":them if them else "" if shut else "%s is not in the gaol." % who})]]],
+			[item("bars","Behind bars","For the buttons below: the cells with bars. They can go about in there and talk with whoever else is there.",net.set.bind("solitary",false),{"on":not alone}),
+			item("solitary","In solitary","For the buttons below: alone in a shut cell.",net.set.bind("solitary",true),{"on":alone})],
+			[gaol(coast,"jail","30 minutes",0,them if them else hosts),gaol(coast,"jail_hours","2 hours",1,them if them else hosts),gaol(coast,"jail_day","A day",2,them if them else hosts)],
+			[item("release","Let them out","Lets %s out of the gaol, back to where they were. Otherwise they come out when their time is over." % name,net.master.bind("release",who),{"no":them if them else hosts if hosts else "" if shut else "%s is not in the gaol." % who})]]],
 		["Everybody near you: %d" % near.size(),[
 			[item("send_near","Send them all to a place…","Opens the list of places and sends %s to the one you press. You stay here. They are told who did it." % crowd(near),coast.open_landmarks.bind(Protocol.NEAR_ME),
 				{"no":up if up else "" if near else "Nobody is near you."})]]],
@@ -207,9 +211,11 @@ static func gm(coast) -> Array:
 static func gaol(coast,id: String,label: String,which: int,no: String) -> Dictionary:
 	var who: String = coast.net.selected if coast.net.selected else "them"
 	var long: String = label.to_lower()
-	return item(id,label,"Shuts %s in a cell for %s. They are told who did it, and lose nothing." % [who,long],
-		coast.net.master.bind("jail","%d %s" % [Protocol.GAOL[which],coast.net.selected]),
-		{"no":no,"asks":"Shut %s in the gaol for %s? It goes on while they are signed out." % [who,long],"yes":"Shut them in","stay":"Let them be"})
+	var alone: bool = coast.net.solitary
+	var how := "in solitary" if alone else "behind bars"
+	return item(id,label,"Puts %s %s for %s. They are told who did it, and lose nothing." % [who,how,long],
+		coast.net.master.bind("solitary" if alone else "jail","%d %s" % [Protocol.GAOL[which],coast.net.selected]),
+		{"no":no,"asks":"Put %s %s for %s? It goes on while they are signed out." % [who,how,long],"yes":"Put them in","stay":"Let them be"})
 
 # "Ash, Thorn and Wren", and no more than fit.
 static func crowd(names: Array) -> String:

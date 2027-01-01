@@ -893,7 +893,7 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		for listener in world.people.values():
 			if not listener.ear():
 				continue
-			if world.gaol.muffled(g.fight.motion,listener.fight.motion):
+			if world.gaol.muffled(g,listener):
 				continue
 			if hears(listener,g.fight.motion):
 				send(listener.ear(),Protocol.S_HEAR,[s.who,line])

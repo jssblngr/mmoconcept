@@ -3638,19 +3638,20 @@ Version 0.112.0, protocol 103, archive 34, tile check `d86ef9b6f557`. [What was 
 4. **Come back after dark.** Is there light enough inside?
 
 **With two, five minutes, `Kettlewick.command`.** In the Terminal window type 4, so that Mara is a game master.
-1. **In Mara's window press Shift+F12, choose Thorn,** and under **The gaol at Fort Rostock** press **30 minutes**. Does the question before it say enough?
-2. **In Thorn's window:** do they know what happened, who did it and for how long? Try to walk out, and say something.
-3. **Mara: Go to them.** She stands in the cell, hears Thorn, and can leave by **Go to a place…**
-4. **Let them out.** Thorn is back where they were.
+1. **In Mara's window press Shift+F12, choose Thorn,** and under **The gaol at Fort Rostock** press **30 minutes**, with **Behind bars** lit. Does the question before it say enough?
+2. **In Thorn's window:** do they know what happened, who did it and for how long? Walk about in there, then out at the gate. Is being put back clear, or does it look like a fault?
+3. **Mara: In solitary, 30 minutes.** Thorn tries to walk out, and says something.
+4. **Mara: Go to them.** She stands in the cell, hears Thorn, and can leave by **Go to a place…**
+5. **Let them out.** Thorn is back where they were.
 
-**On a real server** the same goes in its window: `jail NAME 2 testing`.
+**On a real server** the same goes in its window: `jail NAME 2 testing`, or `solitary NAME 2 testing`. Mara's buttons for that one are grey then.
 - Stand outside the door: you shouldn't hear them. Stand in the passage: you should.
 - After two minutes they should be back where they were by themselves.
 - *To judge:* is it a place to cool down, or only annoying? Is half an hour right when no time is given? Should a friend be able to visit, as now?
 
-- **`tests/gaol.gd`:** every open cell can be walked into and out of, and no shut one. The shut cells are where the server thinks they are. What counts as a length of time. Somebody is put in from wherever they stood, with cause and time told, and comes back there. Running at the walls in sixteen directions doesn't get them out, nor a teleport, a fall, changing places with somebody at the door, signing out, another traveler on the same account or a restart. More people than cells. Somebody who has fallen is fetched when they are up again. Whoever walked with them in their sleep wakes up. What is said inside isn't heard outside. A spoilt file counts as none. The three commands with the server running and stopped.
-- **`tests/gm.gd`:** a game master shuts somebody in and lets them out; who is told what, and what the log says; none of their other powers takes anybody out; a visit to a cell; not themselves, not another game master, not somebody who isn't there, and no other length of time; and one whom the host has shut in has no way out of their own, seen or unseen.
-- **`tests/dev_panel.gd`** has the four new buttons, and **`tools/gm.sh`** presses them with a real server and two clients. Thorn's tampered client asks to jail Mara, and nothing happens.
+- **`tests/gaol.gd`:** every open cell can be walked into and out of, and no shut one. The shut cells are where the server thinks they are. What counts as a length of time. Somebody is put in from wherever they stood, with cause and time told, and comes back there. Running at the walls in sixteen directions doesn't get them out, nor a teleport, a fall, changing places with somebody at the door, signing out, another traveler on the same account or a restart. More people than cells. Somebody who has fallen is fetched when they are up again. Whoever walked with them in their sleep wakes up. What is said inside isn't heard outside. A spoilt file counts as none. Behind bars: free to go about in the cells and the passage, put back past the gate and told so once, never as far as the front door; fetched again after a fall; from one kind to the other and back; a visitor left alone; nine at once without standing on each other. The four commands with the server running and stopped.
+- **`tests/gm.gd`:** a game master shuts somebody in and lets them out; who is told what, and what the log says; none of their other powers takes anybody out; a visit to a cell; not themselves, not another game master, not somebody who isn't there, and no other length of time; and one whom the host has shut in has no way out of their own, seen or unseen. Both kinds of cell, and a line of its own for somebody who is down. A game master can neither shorten, change nor end what the host decided.
+- **`tests/dev_panel.gd`** has the six new buttons, and **`tools/gm.sh`** presses them with a real server and two clients. Thorn walks out of the open cell and through the gate, gets three metres, and is put back; then into the wall of a shut one. Thorn's tampered client asks to jail Mara, and nothing happens.
 - **`tools/online.sh`** has the console's side over a real encrypted connection: a client that asks for `jail` and `free` gets nothing, and the host's command through the admin tool puts its traveler in and out while it stays connected.
 - **Looked at in renders on Linux:** the front by day and at dusk, the guard room, both kinds of cell.
 - **The [travel map](world-map.md) isn't drawn again.** A dot on it is 2.7 metres, the whole fort lies under its own marker, and the map leaves houses out of its outline. The ways and times are as they were.

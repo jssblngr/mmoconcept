@@ -36,7 +36,7 @@ func _initialize():
 func run():
 	feet = Motion.new()
 	feet.index_map()
-	for part in ["standing","walking","keepers","lengths","sent","sealed","company","leaving","nowhere","kept","orders","stopped"]:
+	for part in ["standing","walking","keepers","lengths","sent","barred","sealed","company","leaving","nowhere","kept","orders","stopped"]:
 		var began := Time.get_ticks_msec()
 		w = World.new(Motion.new(),"user://gaol-"+part)
 		w.habitat.only([])
@@ -67,7 +67,7 @@ func here(g) -> int:
 
 # The server's own numbers against the scene it was built from and the tile it stands on.
 func standing():
-	check(House.HALF==Gaol.HALF and House.SHUT==Gaol.WALLS and House.BACK==Gaol.BACK,"the server and the house agree about the cells")
+	check(House.HALF==Gaol.HALF and House.SHUT==Gaol.WALLS and House.BACK==Gaol.BACK and House.CELLS==Gaol.CELLS and House.BARS==Gaol.BARS,"the server and the house agree about the cells")
 	check(House.cells()>=3,"several shut cells")
 	var tile: Node = load("res://world/tiles/%d_%d.tscn" % [TILE.x,TILE.y]).instantiate()
 	var found := tile.find_children("RostockGaol","",true,false)
@@ -84,6 +84,14 @@ func standing():
 			check(feet.clear_spot(feet.point) and here_of(feet.point)==i,"there is room to stand at place %d of cell %d" % [k,i])
 			for other in k:
 				check(feet.point.distance_to(Gaol.place(i,other))>=feet.BODY,"and nobody stands on anybody")
+	for i in Gaol.CELLS.size()-1:
+		for k in Gaol.BUNKS.size():
+			feet.point = Gaol.place(i,k,true)
+			feet.storey = 0
+			var p := Gaol.inside(feet.point)
+			check(feet.clear_spot(feet.point) and Gaol.behind(feet) and p.x>House.CELLS[i] and p.x<House.CELLS[i+1] and p.y<House.FRONT,"there is room to stand at place %d of open cell %d" % [k,i])
+			for other in k:
+				check(feet.point.distance_to(Gaol.place(i,other,true))>=feet.BODY,"and nobody stands on anybody there")
 	feet.point = Gaol.place(0)
 	check(feet.map.height(Gaol.AT)>0 and absf(feet.map.height(Gaol.AT+Vector2(9,4))-feet.map.height(Gaol.AT-Vector2(9,4)))<.05,"on level ground")
 
@@ -182,9 +190,9 @@ func sent():
 	check(here(g)==0 and here(other)<0,"nor change places through the door")
 	# Voices.
 	other.fight.motion.point = YARD
-	check(w.gaol.muffled(g.fight.motion,other.fight.motion),"the yard doesn't hear them")
+	check(w.gaol.muffled(g,other),"the yard doesn't hear them")
 	other.fight.motion.point = Gaol.AT
-	check(not w.gaol.muffled(g.fight.motion,other.fight.motion) and not w.gaol.muffled(other.fight.motion,g.fight.motion),"but whoever is in the gaol does, and they hear everybody")
+	check(not w.gaol.muffled(g,other) and not w.gaol.muffled(other,g),"but whoever is in the gaol does, and they hear everybody")
 	# And then it is over.
 	w.notices.clear()
 	w.gaol.ahead = 10*60
@@ -197,6 +205,76 @@ func sent():
 	seconds(1.2)
 	check(here(g)<0 and g.fight.motion.point.distance_to(was)<1.0,"out when it is over, back where they were")
 	check(said("Mara","is over") and w.gaol.back.is_empty() and w.gaol.held.is_empty(),"and it is told, and forgotten")
+
+# Behind the bars: about in the open cells, and no further.
+func barred():
+	var g = come("Mara",YARD)
+	var guest = come("Thorn",Gaol.place(0,0,true))
+	var was: Vector2 = g.fight.motion.point
+	w.gaol.jail(g.book.owner,"Mara",30,"","",true)
+	var m = g.fight.motion
+	check(Gaol.behind(m) and here(g)<0 and m.point.distance_to(guest.fight.motion.point)>=m.BODY-.01,"in an open cell, beside whoever sits there: %s" % m.point)
+	check(said("Mara","put you behind bars in the gaol at Fort Rostock for 30 minutes"),"and is told so: %s" % [w.notices])
+	w.notices.clear()
+	# The passage, and each of the other cells.
+	for p in [Vector2(-4.0,.4),Gaol.inside(Gaol.place(2,0,true)),Vector2(2.9,.35)]:
+		m.point = Vector2(Gaol.AT.x+p.x,Gaol.AT.y-p.y)
+		var at: Vector2 = m.point
+		seconds(1.2)
+		check(m.point.distance_to(at)<.3 and w.notices.is_empty(),"free to be at %s" % p)
+	# Out at the gate, and back again, and told once in a while.
+	for i in 3:
+		m.point = Vector2(Gaol.AT.x+4.5,Gaol.AT.y-.35)
+		seconds(1.2)
+		check(Gaol.behind(m),"not past the gate")
+	check(w.notices.filter(func(n): return n[0]=="Mara" and "Not past the bars" in n[1]).size()==1,"and is told why, once: %s" % [w.notices])
+	# On foot, as far as a second's head start takes them.
+	m.point = Vector2(Gaol.AT.x+2.6,Gaol.AT.y-.35)
+	var far := -INF
+	for t in 240:
+		seq["Mara"] = seq.get("Mara",0)+1
+		w.steer(g,seq["Mara"],Vector2.RIGHT,true)
+		w.step()
+		far = maxf(far,Gaol.inside(m.point).x)
+	check(far<Gaol.HALF.x and far>Gaol.BARS,"never as far as the front door (%.1f m)" % far)
+	# No other way.
+	w.teleports = true
+	w.action(g,g.request+1,"goto","0:3","")
+	seconds(1.2)
+	check(Gaol.behind(m),"no landmark takes them out")
+	g.fight.player.health = 0
+	seconds(1.2)
+	w.action(g,g.request+1,"return","","")
+	check(not Gaol.behind(m),"a fall takes them to a font")
+	seconds(1.2)
+	check(Gaol.behind(m),"and from there they are fetched")
+	# Voices: theirs stay in the house, and a visitor's don't.
+	var yard = come("Wren",YARD+Vector2(4,0))
+	check(w.gaol.muffled(g,yard) and not w.gaol.muffled(guest,yard) and not w.gaol.muffled(g,guest),"nobody in the yard has to listen to them")
+	# From one kind to the other, and back.
+	w.gaol.jail(g.book.owner,"Mara",30)
+	check(here(g)>=0 and said("Mara","in solitary in the gaol"),"into solitary")
+	w.gaol.jail(g.book.owner,"Mara",30,"","",true)
+	check(here(g)<0 and Gaol.behind(m),"and out of it, to behind the bars")
+	# Kept like the other.
+	var again := Gaol.new(w)
+	again.restore(JSON.parse_string(JSON.stringify(w.gaol.record())))
+	check(again.held[g.book.owner].barred,"which kind it is survives the server")
+	again.restore({"held":{"old":{"who":"Old","why":"","from":1e9,"until":1e9+60,"cell":1}},"back":{}})
+	check(again.held.old.barred==false,"and one that doesn't say is solitary")
+	w.gaol.ahead = 1801
+	seconds(1.2)
+	check(m.point.distance_to(was)<1 and said("Mara","is over") and w.gaol.back.is_empty(),"and when it is over they are back where they were")
+	seconds(1.2)
+	check(Gaol.behind(guest.fight.motion) and not said("Thorn","gaol"),"a visitor is left alone all the while")
+	# More than there are cells.
+	var all := []
+	for i in 9:
+		var r = come("Rogue"+"abcdefghi"[i],YARD+Vector2(i%5*1.2,2+int(i/5)*1.2))
+		all.append(r)
+		w.gaol.jail(r.book.owner,r.who,60,"","",true)
+	for a in all:
+		check(Gaol.behind(a.fight.motion) and all.all(func(b): return a==b or a.fight.motion.point.distance_to(b.fight.motion.point)>=m.BODY-.01),"%s has a place of their own" % a.who)
 
 # Into every wall in turn, for as long as it takes, with the server's own feet.
 func sealed():
@@ -333,20 +411,23 @@ func orders():
 	host.started = true
 	check(w.join("Mara",5,vault.owners.Mara)=="","Mara is here")
 	var g = w.people.Mara
-	check("No such" in Admin.run(host,vault,"jail nobody") and "jail NAME" in Admin.run(host,vault,"jail"),"somebody has to be meant")
+	check("No such" in Admin.run(host,vault,"jail nobody") and "jail NAME" in Admin.run(host,vault,"jail") and "solitary NAME" in Admin.run(host,vault,"solitary"),"somebody has to be meant")
 	for bad in ["jail mara 2x","jail mara -5","jail mara 0"]:
 		check("How long" in Admin.run(host,vault,bad) and w.gaol.held.is_empty(),"%s is asked about" % bad)
 	check("30 days" in Admin.run(host,vault,"jail mara 40d") and w.gaol.held.is_empty(),"and for ever is refused")
-	var line: String = Admin.run(host,vault,"jail mara 2h shouting at people")
-	check("Mara (mara) is in the gaol for 2 hours, in cell 1" in line and here(g)==0 and said("Mara","2 hours: shouting at people"),"jail: "+line)
-	check("as soon as" in Admin.run(host,vault,"jail thorn"),"and one who is away later")
+	var line: String = Admin.run(host,vault,"jail mara 1h singing")
+	check("Mara (mara) is behind bars in the gaol for 60 minutes. It holds" in line and Gaol.behind(g.fight.motion) and said("Mara","60 minutes: singing"),"jail: "+line)
+	check("Mara (mara)  behind bars  60 minutes to go  singing" in Admin.run(host,vault,"jailed"),"and the list says which: "+Admin.run(host,vault,"jailed"))
+	line = Admin.run(host,vault,"solitary mara 2h shouting at people")
+	check("Mara (mara) is in solitary in the gaol for 2 hours, in cell 1" in line and here(g)==0 and said("Mara","2 hours: shouting at people"),"solitary: "+line)
+	check("as soon as" in Admin.run(host,vault,"solitary thorn"),"and one who is away later")
 	var list: String = Admin.run(host,vault,"jailed")
-	check("Mara (mara)  cell 1  2 hours to go  shouting at people" in list and "Thorn (thorn)  cell 2  30 minutes to go" in list,"who is in: "+list)
+	check("Mara (mara)  solitary, cell 1  2 hours to go  shouting at people" in list and "Thorn (thorn)  solitary, cell 2  30 minutes to go" in list,"who is in: "+list)
 	check(vault.gaol().held.size()==2,"on the disk at once")
 	check("isn't" not in Admin.run(host,vault,"free mara") and here(g)<0,"free")
 	check("isn't in the gaol" in Admin.run(host,vault,"free mara") and vault.gaol().held.size()==1,"and once is enough")
 	# Nothing a client says has any part in it.
-	for verb in ["jail","free","jailed","gaol"]:
+	for verb in ["jail","solitary","free","jailed","gaol"]:
 		w.action(g,g.request+1,verb,"Thorn","30")
 	check(w.gaol.held.size()==1 and here(g)<0,"and no traveller can do it")
 	host.world = null
@@ -357,7 +438,7 @@ func orders():
 func stopped():
 	var vault = Vault.new("user://gaol-vault")
 	check(vault.load_all()=="","the same world again")
-	check("as soon as" in Admin.run(null,vault,"jail mara 1d") and "Mara (mara)  cell 1  24 hours to go" in Admin.run(null,vault,"jailed"),"jail with the server stopped")
+	check("as soon as" in Admin.run(null,vault,"solitary mara 1d") and "Mara (mara)  solitary, cell 1  24 hours to go" in Admin.run(null,vault,"jailed"),"jail with the server stopped")
 	check("Thorn is free" in Admin.run(null,vault,"free thorn") and vault.gaol().held.size()==1,"and free")
 	w.gaol.restore(vault.gaol())
 	check(w.gaol.left(vault.owners.Mara)>86000,"and the server finds it when it starts")

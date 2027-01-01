@@ -612,12 +612,12 @@ func command(line: String):
 
 func sent_down(c: Conn,from: Vector2):
 	var at := func() -> Vector2: return place(c.of(Protocol.S_PICTURE).back(),"Ember")
-	for verb in ["jail","free"]:
+	for verb in ["jail","solitary","free"]:
 		c.json(["act",4.0,verb,"Ember","30"])
 		c.json([verb,"Ember","30"])
 	await wait(func(): return false,1.5)
 	check(at.call().distance_to(from)<5,"nobody is jailed by asking for it")
-	command("jail Ember 5 testing the door")
+	command("solitary Ember 5 testing the door")
 	await wait(func(): return at.call().distance_to(Gaol.place(0))<.5)
 	check(at.call().distance_to(Gaol.place(0))<.5,"the host sends somebody to a cell: %s" % at.call())
 	check(c.of(Protocol.S_NOTICE).any(func(n): return "5 minutes: testing the door" in str(n)),"and they are told for how long and why")

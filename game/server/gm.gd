@@ -9,7 +9,8 @@ extends RefCounted
 # written in the server's log with who did it and to whom. Accounts, invitations,
 # passwords, backups and stopping the server are not here and stay in the console.
 #
-# Nobody gets anything that lasts out of it, but for a day in the gaol at most (gaol.gd). While nothing can hurt them, and for a minute
+# Nobody gets anything that lasts out of it, but for a day in the gaol at most (gaol.gd), and
+# whoever the host has put there is the host's. While nothing can hurt them, and for a minute
 # after, they learn nothing and what they bring down leaves nothing (wardrobe.gd spared,
 # world.gd award). The sky and the hour go back by themselves once no GM has been about for
 # a while, and with the server.
@@ -49,7 +50,9 @@ const LINES := {
 	"stay":"Down, so still here: %s. Put them back on their feet first.",
 	"wait":"Only just moved, so still here: %s.",
 	"far":"That is as far as the day will go.",
-	"jailed":"%s is in the gaol for %s.",
+	"jailed":"%s is %s for %s.",
+	"jailed_down":"%s is down. Once they are up they are %s for %s.",
+	"hosts":"Your host put %s in the gaol. Only your host can change that.",
 	"let_out":"%s is out of the gaol.",
 	"at_large":"%s is not in the gaol.",
 	"shut":"%s is in the gaol. Let them out first.",
@@ -63,7 +66,7 @@ var usual := ""          # what held it before that, which a development server 
 var alone := 0
 var kept_out := {}       # account id -> unix time
 var lurking := {}        # account id -> true: unseen, and so again when they come back
-var shut_in := []        # who was in the gaol a second ago
+var shut_in := [[],[]]   # who was in the gaol a second ago, and who of them by the host
 
 func _init(of=null):
 	host = of
@@ -79,7 +82,7 @@ func state(s) -> Dictionary:
 	var g = host.world.people.get(s.who) if s.who else null
 	if not g or not may(s.account):
 		return {}
-	return {"unhurt":g.fight.invincible,"unseen":g.unseen>0,"cloak":g.book.body in g.book.VEILED,"sky":host.world.weather.held if holding else "","hours":hours,"gaol":host.world.gaol.names()}
+	return {"unhurt":g.fight.invincible,"unseen":g.unseen>0,"cloak":g.book.body in g.book.VEILED,"sky":host.world.weather.held if holding else "","hours":hours,"gaol":host.world.gaol.names(),"hosts":host.world.gaol.names(true)}
 
 func tell(s):
 	var now := state(s)
@@ -134,7 +137,7 @@ func ask(s,g,msg: Array):
 		"sky": did = sky(msg[2])
 		"say": did = say(s,g,msg[2])
 		"send": did = send(s,g,msg[2])
-		"jail": did = jail(s,g,msg[2])
+		"jail","solitary": did = jail(s,g,msg[2],msg[1]=="jail")
 		"release": did = release(g,msg[2].strip_edges().capitalize())
 		"up","go","fetch","free","away": did = somebody(s,g,msg[1],msg[2].strip_edges().capitalize())
 		_: host.strike(s)
@@ -381,10 +384,11 @@ func send_away(g,who: String) -> String:
 	host.release(s)
 	return "sends %s away for ten minutes" % who
 
-# Into the gaol at Fort Rostock (gaol.gd): "120 Thorn", for one of the lengths on the list
-# and no other. Who is down goes in once they are up. Not another game master, who would
-# only be a quarrel for the host to settle.
-func jail(s,g,text: String) -> String:
+# Into the gaol at Fort Rostock (gaol.gd), behind bars or in solitary: "120 Thorn", for one of
+# the lengths on the list and no other. Who is down goes in once they are up. Not another
+# game master, who would only be a quarrel for the host to settle, and not whom the host has
+# put there, or half an hour from here would make an end of a month.
+func jail(s,g,text: String,barred: bool) -> String:
 	var minutes: String = text.get_slice(" ",0)
 	if not Protocol.GAOL.any(func(n): return str(n)==minutes):
 		host.strike(s)
@@ -398,12 +402,15 @@ func jail(s,g,text: String) -> String:
 	if may(t.account):
 		return answer(g,LINES.peer % who)
 	var gaol = host.world.gaol
-	gaol.jail(t.account.id,who,int(minutes),"",g.who)
+	if gaol.by_host(t.account.id):
+		return answer(g,LINES.hosts % who)
+	gaol.jail(t.account.id,who,int(minutes),"",g.who,barred)
 	var long: String = Gaol.lasting(int(minutes)*60)
-	answer(g,LINES.jailed % [who,long])
-	return "shuts %s in the gaol for %s" % [who,long]
+	var them = host.world.people.get(who)
+	answer(g,(LINES.jailed_down if them and them.fight.player.health<=0 else LINES.jailed) % [who,Gaol.manner(barred),long])
+	return "puts %s %s for %s" % [who,Gaol.manner(barred),long]
 
-# Whoever put them there. Not themselves, if it was the host who did.
+# Whom any game master put there, but not whom the host did.
 func release(g,who: String) -> String:
 	if who==g.who:
 		return answer(g,LINES.self)
@@ -412,6 +419,8 @@ func release(g,who: String) -> String:
 		return answer(g,LINES.absent % (who if who else "Nobody"))
 	if host.world.gaol.left(t.account.id)<=0:
 		return answer(g,LINES.at_large % who)
+	if host.world.gaol.by_host(t.account.id):
+		return answer(g,LINES.hosts % who)
 	host.world.gaol.release(t.account.id)
 	answer(g,LINES.let_out % who)
 	return "lets %s out of the gaol" % who
@@ -432,7 +441,7 @@ func step():
 		if waits(id)==0:
 			kept_out.erase(id)
 	# Somebody's time may be over, or the host has seen to it: their lists say so as well.
-	var now: Array = world.gaol.names()
+	var now := [world.gaol.names(),world.gaol.names(true)]
 	if now!=shut_in:
 		shut_in = now
 		tell_all()

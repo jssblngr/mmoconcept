@@ -21,8 +21,10 @@ const HELP := """Commands
   disable ACCOUNT / enable ACCOUNT
   gm [ACCOUNT] [off]           Make an account a game master, or end that. Alone: who is one
   kick NAME                    Sign a traveler out (they can return)
-  jail NAME [TIME] [reason]    Shut a traveler in the gaol at Fort Rostock: 30 is minutes,
-                               2h hours, 3d days (30 minutes if you don't say, 30 days at most)
+  jail NAME [TIME] [reason]    Put a traveler behind bars in the gaol at Fort Rostock: 30 is
+                               minutes, 2h hours, 3d days (30 minutes if you don't say, 30 days
+                               at most). Others can sit there with them
+  solitary NAME [TIME] [reason]  The same, but alone in a shut cell
   free NAME                    Let them out again, back to where they were
   jailed                       Who is in the gaol, for how long and why
   say MESSAGE                  Notice to everyone online
@@ -196,9 +198,9 @@ static func run(host,vault,line: String) -> String:
 			host.close(s.peer,"kicked","Your host signed you out. You can return shortly.")
 			host.release(s)
 			return "Signed out "+who+"."
-		"jail":
+		"jail","solitary":
 			if rest.is_empty():
-				return "jail NAME [TIME] [reason], for example: jail Mara 2h shouting at people"
+				return "%s NAME [TIME] [reason], for example: %s Mara 2h shouting at people" % [verb,verb]
 			var who := rest[0].capitalize()
 			if not vault.owners.has(who):
 				return "No such traveler."
@@ -215,10 +217,11 @@ static func run(host,vault,line: String) -> String:
 				return "30 days at most. To keep somebody out for good: disable ACCOUNT."
 			var why := " ".join(reason).strip_edges().left(120)
 			var gaol = gaol_of(host,vault)
-			var cell: int = gaol.jail(vault.owners[who],who,minutes,why)
+			var barred := verb=="jail"
+			var cell: int = gaol.jail(vault.owners[who],who,minutes,why,"",barred)
 			if not kept_gaol(host,vault,gaol):
 				return "Could not save that."
-			var line_ := "%s (%s) is in the gaol for %s, in cell %d." % [who,vault.by_id.get(vault.owners[who],"?"),Gaol.lasting(gaol.left(vault.owners[who])),cell+1]
+			var line_ := "%s (%s) is %s for %s%s." % [who,vault.by_id.get(vault.owners[who],"?"),Gaol.manner(barred),Gaol.lasting(gaol.left(vault.owners[who])),"" if barred else ", in cell %d" % (cell+1)]
 			if live:
 				host.log_line("Gaol · "+line_+(" "+why if why else ""))
 			return line_+("" if live and gaol.here(vault.owners[who]) else " They go in as soon as they are in the world.")+" It holds for every traveler on the account."
@@ -241,7 +244,7 @@ static func run(host,vault,line: String) -> String:
 			for owner in gaol.held:
 				if gaol.left(owner)>0:
 					var s = gaol.held[owner]
-					lines.append("%s (%s)  cell %d  %s to go%s%s" % [s.who,vault.by_id.get(owner,"?"),s.cell+1,Gaol.lasting(gaol.left(owner)),"  by "+s.by if s.by else "","  "+s.why if s.why else ""])
+					lines.append("%s (%s)  %s  %s to go%s%s" % [s.who,vault.by_id.get(owner,"?"),"behind bars" if s.barred else "solitary, cell %d" % (s.cell+1),Gaol.lasting(gaol.left(owner)),"  by "+s.by if s.by else "","  "+s.why if s.why else ""])
 			return "\n".join(lines) if lines else "Nobody is in the gaol."
 		"say","broadcast":
 			if not live:

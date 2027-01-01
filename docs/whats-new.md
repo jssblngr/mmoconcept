@@ -10,7 +10,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 - **Fort Rostock has a gaol,** in the corner by the south gate. Look for the key over the door. Gunda, Quill and Sorrel keep it, and they have things to say.
 - **The four cells with bars are open to anybody,** two bunks in each. Nobody locks them.
-- **The four with doors are for whoever spoils it for the others.** A game master or your host can send them there, for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
+- **Whoever spoils it for the others can be sent there.** A game master or your host can keep them behind the bars, where they can go about and have company, or in solitary, alone behind a door. It is for half an hour up to a day, or longer if it is your host. They are told who did it and for how long. Afterwards they are back where they were.
 
 ## 0.111 · Who a game master is · 1 January 2027
 

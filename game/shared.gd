@@ -49,6 +49,7 @@ var selected := ""
 var shares := {"names":[],"out":[],"in":[],"friends":[]}
 var fallow := []             # which friends lie fallow (fallow.gd)
 var gm := {}                 # what a game master has switched on, or nothing for anybody else
+var solitary := false        # which kind of cell their list sends somebody to
 var picking := false         # the Travelers page is open to choose somebody for them
 var characters := {}
 var resolving := -1

@@ -254,7 +254,8 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `recover ACCOUNT` | One-time code your friend enters under Forgot password (24 hours) |
 | `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out. `enable` also lets somebody back in whom a game master has sent away. |
 | `kick NAME` | Sign a traveler out. They can return at once. |
-| `jail NAME [TIME] [reason]` | Shut a traveler in the gaol at Fort Rostock. [More below](#sending-somebody-to-the-gaol). |
+| `jail NAME [TIME] [reason]` | Put a traveler behind bars in the gaol at Fort Rostock. [More below](#sending-somebody-to-the-gaol). |
+| `solitary NAME [TIME] [reason]` | The same, but alone in a shut cell |
 | `free NAME` / `jailed` | Let them out again, or see who is in, for how long and why |
 | `say MESSAGE` | A notice to everyone online |
 | `weather` | The month, the sky, how cold it is and how much snow lies. It only tells; nothing changes the weather of a real world. |
@@ -293,7 +294,7 @@ A game master can help from inside the game, without your server's window. Make 
 3. In the game they press **Shift+F12** (on a Mac laptop perhaps fn+Shift+F12).
 4. `gm ACCOUNT off` ends it, at once as well. `gm` alone says who is one.
 
-**What they can do:** go anywhere, go to somebody or bring them, send somebody or everybody near to a place on the list, put somebody back on their feet, get somebody unstuck, send somebody away for ten minutes, [shut somebody in the gaol](#sending-somebody-to-the-gaol) for up to a day, say something to everybody, and change the hour and the sky for everybody. And nothing can hurt them, if they turn that on. [Every button](dev-panel.md#the-game-masters-list)
+**What they can do:** go anywhere, go to somebody or bring them, send somebody or everybody near to a place on the list, put somebody back on their feet, get somebody unstuck, send somebody away for ten minutes, [keep somebody in the gaol](#sending-somebody-to-the-gaol) for up to a day, say something to everybody, and change the hour and the sky for everybody. And nothing can hurt them, if they turn that on. [Every button](dev-panel.md#the-game-masters-list)
 
 **They can also go unseen,** and watch and listen without anybody knowing. The [player guide](player-guide.md#if-something-goes-wrong) tells players that this can happen. The log has when it begins and ends, and `who` in your window shows them as `unseen`.
 
@@ -309,13 +310,16 @@ journalctl -u clearing | grep "GM "
 
 ### Sending somebody to the gaol
 
-For a friend, or a friend of a friend, who spoils it for the others. Since 0.112 there are four cells at Fort Rostock that nobody can walk into or out of.
+For a friend, or a friend of a friend, who spoils it for the others. Since 0.112 Fort Rostock has a gaol, and there are two ways to be kept in it:
 
-**A game master** has it on their panel, under the name they have chosen: 30 minutes, 2 hours or a day, and **Let them out**. Only for somebody who is in the game, and not for another game master.
+- **Behind bars:** they can go about in the four open cells and the passage, and talk with whoever else is there. If they go out at the gate they are put back.
+- **In solitary:** alone in a cell that nobody can walk into or out of.
+
+**A game master** has it on their panel, under the name they have chosen: **Behind bars** or **In solitary**, then 30 minutes, 2 hours or a day, and **Let them out**. Only for somebody who is in the game, and not for another game master. Whom you have put there they can neither move nor let out.
 
 **You** can do it in the server's window or with the admin tool, for anybody and for longer:
 
-- `jail Mara` for half an hour. `jail Mara 45`, `jail Mara 2h` or `jail Mara 3d` for 45 minutes, two hours or three days. 30 days is the most.
+- `jail Mara` puts Mara behind bars for half an hour, and `solitary Mara` alone in a cell. `jail Mara 45`, `jail Mara 2h` or `jail Mara 3d` is for 45 minutes, two hours or three days, and the same goes for `solitary`. 30 days is the most.
 - **Whatever you write after that is shown to them,** so say what it is for: `jail Mara 2h shouting at people`.
 - `free Mara` lets them out at once, whoever put them there. `jailed` lists who is in, and which game master did it.
 
