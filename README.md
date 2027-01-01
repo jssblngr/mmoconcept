@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.109 · A map to keep in sight.** Move the map where you like, make it smaller and let the world show through, and keep it open while you run.
+
 **0.109 · Who wants what.** What you pick up for somebody has a page of its own, with who asked for it. The map, the travelers and the ledger have windows of their own, and the log sits with the chat.
 
 **After 0.107 · Steadier running.** Running no longer jerks every few seconds, and a server that stands still for a moment throws nobody back.

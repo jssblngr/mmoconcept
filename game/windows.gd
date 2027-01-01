@@ -5,23 +5,29 @@ extends RefCounted
 # with the pages that belong together:
 #   traveler   character, satchel and key items
 #   skills     abilities and ledger
-#   chart      the map
+#   chart      the map (map_window.gd)
 #   social     who is in the world (shared play)
 # They stand side by side: the first to open keeps the edge of the screen, the next
 # goes to its left, and when one closes the others move up. The gauges at the upper
 # left are never covered. If there is no room for one more, the one that has been open
 # longest closes, which on most screens leaves two.
+#
+# The map can be taken out of that row, to be kept in sight while running about. Then it
+# is loose, and no longer one of opened: nothing makes room for it or closes it but M
+# and its cross, and whatever asks whether anything is open isn't told of it.
 
 const Window_ = preload("res://satchel.gd")
+const MapWindow = preload("res://map_window.gd")
 const EDGE := 20.0           # from the edges of the screen
 const GAP := 8.0             # between two of them
 const GAUGES := 256.0        # what is kept clear at the left
 var traveler: Window_
 var skills := Window_.new(Window_.SKILLS)
-var chart := Window_.new(Window_.MAP)
+var chart := MapWindow.new()
 var social := Window_.new(Window_.SOCIAL)
 var all: Array[Window_] = []     # in the order of their buttons (dock.gd)
 var opened: Array[Window_] = []  # the one that has been open longest first
+var kept := false            # a loose map was in sight when everything was put away
 
 func _init(first: Window_):
 	traveler = first
@@ -30,12 +36,13 @@ func _init(first: Window_):
 		window.visibility_changed.connect(changed.bind(window))
 		# The sea chest makes the satchel wider.
 		window.turned.connect(arrange)
+	chart.loosened.connect(changed.bind(chart))
 
 func changed(window: Window_):
-	if window.visible and window not in opened:
-		opened.append(window)
-	elif not window.visible:
+	if not window.visible or window.loose:
 		opened.erase(window)
+	elif window not in opened:
+		opened.append(window)
 	arrange()
 
 func arrange():
@@ -62,7 +69,7 @@ func of(page: String) -> Window_:
 	return null
 
 func showing(page: String) -> bool:
-	return opened.any(func(window): return window.page==page)
+	return all.any(func(window): return window.visible and window.page==page)
 
 # The page showing closes its window. Any other opens, or is turned to.
 func turn(page: String):
@@ -78,6 +85,18 @@ func close():
 func any() -> bool:
 	return not opened.is_empty()
 
+# A loose map as well, for a view with nothing in it or no world behind it.
+func clear():
+	kept = kept or (chart.loose and chart.visible)
+	close()
+	chart.close()
+
+# And there it is again.
+func back():
+	if kept and chart.loose:
+		chart.open("map")
+	kept = false
+
 # ---------------------------------------------------------------- all of them at once
 
 func refresh(book):
@@ -85,8 +104,9 @@ func refresh(book):
 		window.refresh(book)
 
 func redraw():
-	for window in opened:
-		window.queue_redraw()
+	for window in all:
+		if window.visible:
+			window.queue_redraw()
 
 func typing() -> bool:
 	return social.typing()
@@ -98,10 +118,10 @@ func pointed() -> String:
 			return window.pointed()
 	return ""
 
-# Whether this spot of the screen is in one of them. The map is so large that somebody
-# who runs goes on steering over it.
+# Whether the pointer is busy in one of them at this spot of the screen. The map is so
+# large that somebody who runs goes on steering over it, unless they have hold of it.
 func over(at: Vector2) -> bool:
-	return opened.any(func(window): return window!=chart and window.get_global_rect().has_point(at))
+	return chart.busy() or opened.any(func(window): return window!=chart and window.get_global_rect().has_point(at))
 
 # How far to the right the rest of the screen is free.
 func edge() -> float:

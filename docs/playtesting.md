@@ -3587,6 +3587,27 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
 - **Not tried on a Mac.** No person has gone the way.
 
+## After 0.109 · A map to keep in sight
+
+Version, protocol, archive and tile check as in 0.109. [What was decided](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0109--the-loose-map)
+
+**Mac route, three minutes, alone (F5).**
+1. **Press M, and drag the map by its top** to the upper left, under the gauges. Pull its lower corner until it is small.
+2. **Move the slider** to about two thirds, and run to the North Farms with it open. Two fingers on the trackpad move the painting, and the wheel or a pinch zooms.
+3. **Steer across it, and click on it to stop.** Then drag the painting while you run.
+4. **Speak to somebody, press I, press Esc.** It should stay through all of it. Then **M** twice.
+5. **Make it large and faint,** and run with it over the middle of the screen.
+6. **Quit and start again.** It should open where it was.
+- *To judge:* is a click that goes through to the world what you expect, standing still as well? Is 15% faint enough? Do you ever lose it or close it by mistake?
+
+- **`tests/map_window.gd`,** with real mouse events sent through the viewport: taken by the top and by every edge, never off the screen and never too small for its buttons; the slider; what closes it and what doesn’t; steering over it, a course held while it is dragged, clicks and the bow’s button through it; F4, a lost connection, a map bought meanwhile; five shapes of screen; what is kept and what is not believed.
+- **Expectations changed on purpose:** `tests/atlas.gd` said that dragging the map stops you. Now you run on.
+- **Renders** at 1280 × 720 on Linux, in the row and loose, solid and faint ([one of them](art/map/loose.jpg)). `tests/atlas_views.gd` makes them again (`row`, `loose-corner`, `loose-large` and so on).
+- **Two starts of the real game, one after the other,** because a test writes nothing down: the second opens the map where the first left it, as large and as faint.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement and 13 more around what changed. Respawn, the rest and everything with two players run on GitHub.
+- **What it costs to leave it open:** about half a millisecond a picture in the scripts, on the Linux machine used here, with every map owned. What a graphics card makes of it was not measured.
+- **Not tried on a Mac,** and nobody has played it. Trackpad gestures in particular are untried.
+
 ## 0.109 · Who wants what
 
 Version 0.109.0, protocol 100, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--who-wants-what) · [How it works](technical-architecture.md#0109--windows-key-items-and-the-log)

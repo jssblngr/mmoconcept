@@ -2046,3 +2046,21 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not decided.**
 - **A thing is still fetched back after the second midnight,** as before. With a page for it, that may feel like losing something. It could stay until it is brought back, or the page could say when it is old.
 - **Should what is handed over leave a trace,** such as a list of whom one has helped? It would be pleasant to have, and it would show a number that is kept hidden on purpose.
+
+## 1 January · A map to keep in sight
+
+*After 0.109, without a new version.*
+
+**Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
+
+**Chosen for the prototype, not yet by the creator.**
+- **It is only loose once it has been moved.** Whoever just wants a look gets it beside the other windows, and Esc closes it, as before.
+- **Loose, Esc doesn’t close it.** Esc is how one stops here, so a map that went with it would be gone every few minutes.
+- **A click on a loose map goes to the world,** because it may cover the spot one wants to run to. Dragging moves the painting. Somebody who stands still and clicks on it starts running. If that is a nuisance, clicks could go through only once it is faint.
+- **Dragging doesn’t stop you any more.** Before, sliding the painting ended a run. Now it is like a satchel: you keep to your way while the pointer is busy.
+- **It lies under everything else,** so it can never cover an answer in a conversation.
+- **The traveler’s arrowhead doesn’t fade,** and the names fade less than the painting.
+- **Its three buttons come with the pointer** when it is loose.
+- **The painting is not to scale,** so it shows where one is and not how far it is. Small and close, that is more noticeable than on a large page.
+
+**Not decided.** Whether the other windows should be movable too. It is the same few lines for each, but every one that stands about covers a fight.

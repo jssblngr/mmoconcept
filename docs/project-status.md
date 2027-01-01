@@ -2,6 +2,19 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.109 · A map to keep in sight · 1 January
+
+**Creator direction.** "I’d also like the map to be moveable and resizable, and a slider to set transparency. Think the FFXIV map that some players leave on screen while moving around."
+
+**On a branch, for the creator to try.** Built and tested on Linux, not tried on a Mac. Version, protocol, archive and tile check as in 0.109, and no save changes.
+
+- **[The map](art/map/loose.jpg) opens beside the others as before,** until somebody takes it by the top or pulls at an edge. Then it is loose: it keeps its place, and only M and its cross close it.
+- **Any size** from 250 × 230 up to the whole screen, and from solid down to 15%.
+- **For steering it isn’t there.** The pointer steers over it, and a click or the bow’s button goes through to the world. Dragging it no longer stops you, docked or loose: you keep to your way.
+- **Kept on the computer,** for all travelers, in a corner on any screen if it was put in a corner.
+- **A map bought while it is open** lifts its fog there and then.
+- [Choices, and what is still open](decisions.md#1-january--a-map-to-keep-in-sight) · [How it works](technical-architecture.md#after-0109--the-loose-map) · [Tests](playtesting.md#after-0109--a-map-to-keep-in-sight)
+
 ## 0.109 · Who wants what · 1 January
 
 **Creator direction.** "The items you pick up disappear, so you need to remember what you picked up and who asked for what. They should be stored in a key items window." "Character and Satchel can probably stay together. Abilities and Ledger in their own separate window. Map is it’s own window. Travellers/Social becomes it’s own window." Then: "move the activity/combat log down to where the text/chat is, maybe as a separate tab", and "I don’t see the borrowed fishing rod in my inventory anywhere?"

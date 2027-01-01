@@ -1132,6 +1132,15 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## After 0.109 · The loose map
+
+- **[map_window.gd](../game/map_window.gd) is a satchel.gd with a place, a size and a strength of its own.** As long as `loose` is false, [windows.gd](../game/windows.gd) stands it in the row. `settle_at` makes it loose, and it is then no longer one of `opened`. So `any`, `edge` and `close` don’t know of it, and `showing` does.
+- **`clear` and `back`** put a loose map away with everything else and bring it back: F4, the crossing, a lost connection.
+- **Where it stands is a part of the free room** (`lies`), from 0 to 1 each way. It can’t be off the screen, and a corner stays a corner when the window changes. It is kept under `map` in client.cfg, and `read` believes no number that makes no sense.
+- **[atlas.gd](../game/atlas.gd) has the painting only** (`VIEW`, which goes by its size now), and the window everything around it. Where they overlap, two half-clear layers would make one that isn’t, so the window draws a frame with nothing in it.
+- **`pass_on` gives a click to `coast._unhandled_input`** as if the map weren’t there. It happens when the button is let go, because only then is it known to be no drag.
+- **`windows.over` is true while the map is in somebody’s hand** (`busy`), and `pointer` in coast.gd then holds the course, as over the satchel.
+
 ## 0.109 · Windows, key items and the log
 
 - **[windows.gd](../game/windows.gd) keeps the four windows.** Each is a [satchel.gd](../game/satchel.gd) told which pages are its own. Only the one with the character has a mirror, only the map’s an atlas and only the ledger’s a chart. `of` finds the window of a page, `turn` opens or closes it, `arrange` stands them side by side from the right and closes the oldest when there is no room. `coast.panel` is still the one with the satchel.

@@ -131,6 +131,8 @@ Finding your way
 **Your map (M)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
 
 - Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
+- **To keep it in sight while you run,** take it by the top and put it where you like, and pull at an edge or a corner to change its size. The slider at the top lets the world show through. From then on it stays when other windows open or you speak to somebody, and Esc leaves it alone. Press **M** to close it. It comes back where it was. Two clicks on the top put it back beside the other windows.
+- **Steer over it as if it weren’t there.** Once you have moved it, a click on it goes to the world as well. While you drag it, you run on the way you were.
 - You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.
 - Further out, each part has its own map, sold by somebody who lives at the edge of it. The line under the map says who, when you are near. They cost 8 to 14 glints. Some country has never been drawn.
 

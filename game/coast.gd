@@ -372,6 +372,8 @@ func _ready():
 		window.coast = self
 		add_child(window)
 		window.dismissed.connect(window.close)
+	# A map that was left open lies under whatever else opens.
+	move_child(windows.chart,talk.get_index())
 	panel.changed.connect(equip)
 	windows.skills.ledger_action.connect(manage_lesson)
 	panel.request_hold.connect(take_torch)
@@ -488,7 +490,7 @@ func sail(trip: Dictionary):
 	stop()
 	system.hide()
 	dev.hide()
-	windows.close()
+	windows.clear()
 	if landmarks:
 		landmarks.hide()
 	if forecast:
@@ -542,6 +544,7 @@ func disembark():
 		figure.set_body(book.body)
 		figure.set_guise(book.shown_guise())
 		figure.outfit_from(book)
+	windows.back()
 
 func mend_self():
 	if Coal.dark(book) and not windows.any() and not talk.visible and fight.player.health>0:
@@ -1158,6 +1161,7 @@ func visit(id: String):
 	arrive(found[0].stand)
 
 func survey(enabled: bool):
+	var was := surveying
 	surveying = enabled
 	hud.visible = not enabled and (not voyage or voyage.armed())
 	dock.visible = not enabled
@@ -1167,7 +1171,9 @@ func survey(enabled: bool):
 		talk.hide()
 		system.hide()
 		dev.hide()
-		windows.close()
+		windows.clear()
+	elif was:
+		windows.back()
 
 # Where this is, in words. Place names come from data/names.json; on the
 # tiles, region markers.
@@ -2334,6 +2340,12 @@ func manage_lesson(skill: String,verb: String):
 func open_page(page: String):
 	if page!="system" and (voyage or not windows.of(page)):
 		return
+	# A map that stands by itself comes and goes, and nothing else has to make way.
+	if page=="map" and windows.chart.loose and not surveying:
+		system.hide()
+		windows.turn(page)
+		return
+	var there: bool = page=="map" and surveying and windows.kept
 	survey(false)
 	if landmarks:
 		landmarks.hide()
@@ -2341,6 +2353,8 @@ func open_page(page: String):
 		forecast.hide()
 	talk.hide()
 	dev.hide()
+	if there:
+		return
 	if page=="system":
 		stop()
 		windows.close()

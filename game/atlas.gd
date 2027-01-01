@@ -5,6 +5,8 @@ extends "res://vellum.gd"
 # traveller owns (data/maps.json). A small gold marker shows where they stand
 # and which way they face, in fog or out of it. Nobody else is ever shown.
 #
+# The window can be put anywhere, made smaller and made faint (map_window.gd).
+#
 # The painting is not to scale. art/map/warp.json, written by
 # tools/atlas.py, says where each part of the built world lies on it.
 
@@ -16,7 +18,8 @@ const WIDE := 540.0
 const HIGH := 612.0
 const HEAD := 50.0
 const FOOT := 66.0
-const VIEW := Rect2(10,HEAD,WIDE-20,HIGH-HEAD-FOOT)
+const SHALLOW := 34.0           # in a small window there is only the name of the place
+const SHAKES := 5.0             # a click that moves less than this is no drag
 const CLOSEST := 2.6
 const NEAR := 1.05              # how it opens
 const LIFT := 3.2               # seconds for a new part to come out of the fog
@@ -36,6 +39,11 @@ var zoom := NEAR
 var middle := PAINTING*.5       # the spot on the painting shown at the centre
 var following := true           # keep the marker in the middle
 var dragging := false
+var went := Vector2.ZERO        # how far it has been dragged
+var moved := false
+var loose := false              # clicks go through to the world
+var strength := 1.0
+var looking := 0.0              # seconds more at a new part, before a loose map goes back to them
 var shown = null                # charts whose parts have been seen lifted
 var lifting := 1.0
 var hover := Vector2(-1,-1)
@@ -96,16 +104,32 @@ static func surface(map,point: Vector2) -> Vector2:
 
 # ---------------------------------------------------------------- the page
 
+var VIEW: Rect2:
+	get: return Rect2(10,HEAD,size.x-20,size.y-HEAD-(FOOT if roomy() else SHALLOW))
+
+func roomy() -> bool:
+	return size.x>=430 and size.y>=360
+
+func fit(to: Vector2):
+	size = to
+	for part in [sheet,pen]:
+		part.position = VIEW.position
+		part.size = VIEW.size
+	if painting:
+		settle()
+
+func fade(to: float):
+	strength = to
+	fog.set_shader_parameter("strength",strength)
+	queue_redraw()
+	pen.queue_redraw()
+
 func _ready():
-	size = Vector2(WIDE,HIGH)
+	fit(Vector2(WIDE,HIGH))
 	mouse_force_pass_scroll_events = false
-	sheet.position = VIEW.position
-	sheet.size = VIEW.size
 	sheet.clip_contents = true
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sheet)
-	pen.size = VIEW.size
-	pen.position = VIEW.position
 	pen.clip_contents = true
 	pen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pen)
@@ -114,9 +138,9 @@ func _ready():
 	mouse_exited.connect(func(): hover = Vector2(-1,-1); queue_redraw())
 	hide()
 
-# The top is the window's, with the button that closes it.
+# What is around the painting is the window's.
 func _has_point(p: Vector2) -> bool:
-	return Rect2(Vector2.ZERO,size).has_point(p) and p.y>=HEAD-4
+	return VIEW.has_point(p)
 
 # The painting is only read when somebody first looks at it.
 func prepare():
@@ -134,10 +158,12 @@ func prepare():
 	slanted.variation_transform = Transform2D(Vector2(1,.2),Vector2(0,1),Vector2.ZERO)
 
 # Told whenever the traveller changes, so only a map gained since then lifts
-# its fog before their eyes.
+# its fog before their eyes. A map left open shows it as soon as they have it.
 func know(book):
 	if shown==null and (not coast.net or book.viewing):
 		shown = book.owned_charts()
+	elif is_visible_in_tree() and shown!=null and shown!=book.owned_charts():
+		opened()
 
 func fresh() -> bool:
 	return shown!=null and coast.book.owned_charts().any(func(id): return id not in shown)
@@ -153,6 +179,7 @@ func opened():
 	following = lifting>=1
 	if not following:
 		middle = centre_of(owned.filter(func(id): return id not in before))
+	looking = 0.0 if following else LIFT+2
 	shown = owned
 	settle()
 
@@ -189,7 +216,7 @@ func traveller() -> Vector2:
 	return surface(coast.motion.map,p)
 
 func farthest() -> float:
-	return VIEW.size.y/PAINTING.y
+	return minf(VIEW.size.x/PAINTING.x,VIEW.size.y/PAINTING.y)
 
 # Keep the painting in the window, and centred when it is smaller than it.
 func settle():
@@ -212,11 +239,20 @@ func _process(dt):
 	if lifting<1:
 		lifting = minf(1,lifting+dt/LIFT)
 		fog.set_shader_parameter("lift",lifting)
+	if looking>0:
+		looking -= dt
+		if looking<=0 and loose:
+			following = true
 	settle()
 
 # ---------------------------------------------------------------- moving it about
 
 const BUTTONS := ["＋","－","me"]
+# On one that is kept in sight they would cover a good part of it, so there they
+# come with the pointer.
+func offers() -> bool:
+	return not loose or VIEW.has_point(hover)
+
 func button(i: int) -> Rect2:
 	return Rect2(VIEW.end.x-42,VIEW.end.y-126+40*i,34,34)
 
@@ -228,9 +264,10 @@ func magnify(by: float,at: Vector2):
 		middle = held-(at-VIEW.get_center())/zoom
 	settle()
 
+# Whoever runs keeps to their way meanwhile (coast.gd pointer).
 func drag(by: Vector2):
-	coast.stop()
 	following = false
+	looking = 0.0
 	middle -= by/zoom
 	settle()
 
@@ -238,13 +275,23 @@ func _gui_input(event):
 	if event is InputEventMouseMotion:
 		hover = event.position
 		if dragging:
-			drag(event.relative)
+			went += event.relative
+			if moved:
+				drag(event.relative)
+			elif went.length()>=SHAKES:
+				moved = true
+				drag(went)
 		var live: bool = range(3).any(func(i): return button(i).has_point(hover))
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if live else Control.CURSOR_DRAG if VIEW.has_point(hover) else Control.CURSOR_ARROW
 		queue_redraw()
 	elif event is InputEventMouseButton:
 		if event.button_index==MOUSE_BUTTON_LEFT:
+			var clicked: bool = dragging and not moved and not event.pressed
 			dragging = false
+			if clicked and loose:
+				var click: InputEventMouseButton = event.duplicate()
+				click.pressed = true
+				pass_on(click,self)
 			if event.pressed:
 				for i in 3:
 					if button(i).has_point(event.position):
@@ -252,6 +299,11 @@ func _gui_input(event):
 						accept_event()
 						return
 				dragging = VIEW.has_point(event.position)
+				went = Vector2.ZERO
+				moved = false
+		elif event.button_index==MOUSE_BUTTON_RIGHT:
+			if loose:
+				pass_on(event,self)
 		elif event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP:
 			magnify(pow(1.12,event.factor if event.factor else 1.0),event.position)
 		elif event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
@@ -262,6 +314,10 @@ func _gui_input(event):
 		# Two fingers on a trackpad.
 		drag(-event.delta*33)
 	accept_event()
+
+# A click that the world should have, from where it was made.
+func pass_on(event: InputEventMouseButton,on: Control):
+	coast._unhandled_input(event.xformed_by(on.get_global_transform()))
 
 func press_button(i: int):
 	if i==2:
@@ -280,12 +336,22 @@ func _get_tooltip(at: Vector2) -> String:
 # ---------------------------------------------------------------- drawing
 
 func _draw():
-	draw_rect(VIEW,Color("0b1414"))
+	# Beside the painting, where there is more window than that.
+	var lies := Rect2(on_view(Vector2.ZERO)+VIEW.position,PAINTING*zoom).intersection(VIEW)
+	for bare in [Rect2(VIEW.position,Vector2(lies.position.x-VIEW.position.x,VIEW.size.y)),Rect2(lies.end.x,VIEW.position.y,VIEW.end.x-lies.end.x,VIEW.size.y),
+			Rect2(lies.position.x,VIEW.position.y,lies.size.x,lies.position.y-VIEW.position.y),Rect2(lies.position.x,lies.end.y,lies.size.x,VIEW.end.y-lies.end.y)]:
+		if bare.has_area():
+			draw_rect(bare,Color(DARK,strength))
 	var y := VIEW.end.y
-	draw_line(Vector2(10,y),Vector2(WIDE-10,y),Color("615638"),1)
-	glyph("map",Vector2(27,y+22),20,GOLD)
-	words(coast.whereabouts(),Vector2(46,y+28),WIDE-60,16,PAPER)
-	snug(fog_line(),Vector2(46,y+48),WIDE-60,13,MUTED)
+	draw_line(Vector2(10,y),Vector2(size.x-10,y),Color("615638",strength),1)
+	edging = 1-strength
+	if roomy():
+		glyph("map",Vector2(27,y+22),20,GOLD)
+		words(coast.whereabouts(),Vector2(46,y+28),size.x-60,16,PAPER)
+		snug(fog_line(),Vector2(46,y+48),size.x-60,13,MUTED)
+	else:
+		snug(coast.whereabouts(),Vector2(16,y+22),size.x-32,14,PAPER)
+	edging = 0.0
 
 # What to say about the fog. Out where no map reaches, nobody has one to sell.
 func fog_note() -> String:
@@ -317,6 +383,8 @@ func draw_sheet():
 	sheet.draw_texture_rect(painting,Rect2(on_view(Vector2.ZERO),PAINTING*zoom),false)
 
 func draw_pen():
+	# The names fade less than the painting. You don't fade at all.
+	var inked := lerpf(.6,1,strength)
 	for label in Content.data("maps").labels:
 		if not coast.book.has_chart(label.chart):
 			continue
@@ -328,11 +396,11 @@ func draw_pen():
 		var wide: float = font.get_string_size(label.words,HORIZONTAL_ALIGNMENT_LEFT,-1,points).x
 		pen.draw_set_transform(on_view(label.at),deg_to_rad(label.turn))
 		var from := Vector2(-wide*.5,points*.34)
-		pen.draw_string_outline(font,from,label.words,HORIZONTAL_ALIGNMENT_LEFT,-1,points,roundi(points*.42),Color(CREAM,.8*come))
-		pen.draw_string(font,from,label.words,HORIZONTAL_ALIGNMENT_LEFT,-1,points,Color(DEEP if label.water else SEPIA,come))
+		pen.draw_string_outline(font,from,label.words,HORIZONTAL_ALIGNMENT_LEFT,-1,points,roundi(points*.42),Color(CREAM,.8*come*inked))
+		pen.draw_string(font,from,label.words,HORIZONTAL_ALIGNMENT_LEFT,-1,points,Color(DEEP if label.water else SEPIA,come*inked))
 	pen.draw_set_transform(Vector2.ZERO)
 	draw_marker()
-	for i in 3:
+	for i in 3 if offers() else 0:
 		var rect := button(i)
 		rect.position -= VIEW.position
 		var hot := button(i).has_point(hover)
