@@ -3637,7 +3637,9 @@ Version, protocol, archive and tile check as in 0.111. [What was decided](decisi
 
 - **`tests/accounts.gd`:** who is kept and who is free, every name in `game/data` against the list, and a traveler from before who has such a name still gets in.
 - **`tests/online.gd`:** a real server refuses "lull", "GM" and "Pebblewick".
-- **Not run yet.** The results will stand here.
+- **On the code before,** the new `accounts` fails on every name that was free, and on nothing else.
+- **Linux, Godot 4.7.2, 0 failures, before and after:** the seven core suites, accounts, sharing, select, content, tibb, voyage, guise and wire. After only: online, life and shared. [GitHub's whole run](https://github.com/jssblngr/mmoconcept/actions/runs/53211416612) passed on `26cd7dc2`, as it had on the `main` it was made from.
+- **Not tried on a Mac,** and nobody has typed these names at the gate by hand.
 
 ## After 0.111 · A map to keep in sight
 
