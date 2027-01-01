@@ -258,8 +258,11 @@ def place(prop, marker, land, water):
     p("buildings/blockhouse", x+27, n+27, 0, 1.12, "RostockKeep")
     p("buildings/smithy", x+31, n+5, -20, 1.3, "RostockForge")
     p("buildings/tavern", x-22, n+27, 8, 1.6, "RostockHall")
-    for e,m,yaw in [(7,31.5,0),(-35,-13,70),(33,-16,-74),(-21,-30,14),(16,-30,-10)]:
+    for e,m,yaw in [(7,31.5,0),(-35,-13,70),(33,-16,-74),(25.2,-32.4,16),(16,-30,-10)]:
         p("buildings/cabin_log", x+e, n+m, yaw, 1.4)
+    # The gaol (0.108), in the quiet corner by the south gate. It stands square to the
+    # world: server/gaol.gd and tests/gaol.gd count on the cells being where they are.
+    p("buildings/gaol", x-30.2, n-28.6, 0, 1., "RostockGaol")
     p("village/archery_range", x+23, n-20, -90, .9)
     p("village/anvil_bench", x+22, n+3, 20, 1.2)
     p("village/grindstone", x+22, n+7, 0, 1.2)
@@ -280,7 +283,7 @@ def place(prop, marker, land, water):
     timber(x+34, n-31, 2, 0)
     p("wood/axe_b", x-26, n+13.6, 40, 1.5, walk_through=True)
     p("wood/stump_a", x-25.4, n+13, 0, 1.)
-    for e,m,yaw in [(27,-3,20),(-28,-24,100)]:
+    for e,m,yaw in [(27,-3,20),(-27,-19,96)]:
         p("village/cart", x+e, n+m, yaw, 1.4)
     for k,(e,m) in enumerate([(29,-5.5),(30.2,-4.4),(-30,-1.5),(-31.2,-.4),(-30,.9),(5,26),(6.2,27),(-37,24)]):
         p("goods/barrel_"+"ab"[k%2], x+e, n+m, k*50, 1.2)
@@ -305,6 +308,9 @@ def place(prop, marker, land, water):
     someone("quartermaster","Oswin",x-12,n+9.5)
     someone("fortshield","Brin",x+42,n+6.8)
     someone("fortbow","Hale",x+3,n-16)
+    someone("gaoler","Gaoler",x-24.7,n-25.35)
+    someone("gaolbars","Bars",x-25.95,n-30.5)
+    someone("gaolward","Ward",x-32.35,n-29.8)
 
     # ================================================================ TAMARAK
     # Stilts and boardwalks on an island of peat between the lake and the river.

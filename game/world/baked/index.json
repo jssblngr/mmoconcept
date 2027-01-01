@@ -58868,7 +58868,7 @@
 			"variant": "grey_heron: 3, night_heron: 1"
 		}
 	],
-	"digest": "e8e5334dd43e60b50c5ed2e0f994bc357701f0548cc313fc6fb1af14eb651475",
+	"digest": "1272ce793f5a0339f77b4870679d82e9a61a32b243067770b8626e38db7be956",
 	"extent": [
 		384.0,
 		960.0,
@@ -61770,6 +61770,42 @@
 			],
 			"name": "Hale",
 			"resident": "fortbow",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5495.3,
+				4154.65
+			],
+			"name": "Gaoler",
+			"resident": "gaoler",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5494.05,
+				4149.5
+			],
+			"name": "Bars",
+			"resident": "gaolbars",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5487.65,
+				4150.2
+			],
+			"name": "Ward",
+			"resident": "gaolward",
 			"tile": [
 				28,
 				21

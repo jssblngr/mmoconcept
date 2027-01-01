@@ -383,6 +383,37 @@
 				"What’s the drill?": "Shield, spear, bow, in that order, and nobody runs after anything. Things that run away from us are generally going to fetch something."
 			}
 		},
+		"gaoler": {
+			"title": "Gunda  ·  Gaoler",
+			"look": {"body": "dwarf_f", "face": 5, "cloth": {"outer": "3c4a4e", "under": "8d8168", "third": "4f3626"}},
+			"hello": "Sign in, or get signed in. It’s the same book.",
+			"topics": {
+				"What is this place?": "The gaol. The plans have it down as Detention, Other Ranks. The fort calls it the Long Think.",
+				"Who ends up in here?": "Singing after the gate’s shut, mostly. One lad sold the same boar twice. The barred cells don’t even lock. They’re good lads. They’d only be hurt.",
+				"And the shut cells?": "Those aren’t mine. I come in of a morning, and there’s somebody behind the door, and a slip of paper saying how long. It’s from higher up than the sergeant. I don’t ask how high. I see that they’re fed.",
+				"There’s a key missing.": "There’s a peg with no key on it. That’s different. A missing key I’d have to report."
+			}
+		},
+		"gaolbars": {
+			"title": "Quill  ·  At the bars",
+			"look": {"body": "fen_f", "face": 2, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
+			"kit": "spear",
+			"hello": "Go on through. It’s coming back out that I watch.",
+			"topics": {
+				"Has anyone ever escaped?": "One. Eleven weeks, with a spoon. He came up under the stove in there. We gave him a hot dinner, since he was stopping.",
+				"What’s in that box?": "What folk had on them. A trumpet. A duck on wheels. Seven spoons. You’ll notice it’s all stone underfoot now."
+			}
+		},
+		"gaolward": {
+			"title": "Sorrel  ·  The quiet end",
+			"look": {"body": "elf_m", "face": 5, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
+			"kit": "shield",
+			"hello": "Quietly, please. They’re thinking. That’s the idea, anyway.",
+			"topics": {
+				"Who’s in there?": "I’m not to say. I’m not to listen, either. So if you heard singing, I didn’t.",
+				"When do they come out?": "When the paper says. You’re rude to people, you sit here a while, you go back to where you were and you’re less rude to people. It isn’t complicated. We’ve had some in four times."
+			}
+		},
 		"tollcaptain": {
 			"title": "Edda  ·  Captain of the toll",
 			"look": {"body": "zo_f", "face": 1, "hair": 20, "cloth": {"outer": "682722", "under": "b29774", "third": "2c2724"}},

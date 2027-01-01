@@ -43,6 +43,7 @@ const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const Lucid = preload("res://server/lucid.gd")
 const Fallows = preload("res://server/fallow.gd")
+const Gaol = preload("res://server/gaol.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Wisp = preload("res://wisp.gd")
@@ -63,6 +64,7 @@ var storage: String
 var sharing = Sharing.new(self)
 var lucids = Lucid.new(self)     # friends who walk along in their sleep
 var fallow = Fallows.new(self)   # and those nobody can dream of (fallow.gd)
+var gaol = Gaol.new(self)        # who is shut in at Fort Rostock (gaol.gd)
 var draw
 # [character name, line] for the host to deliver to that character only.
 var notices := []
@@ -768,6 +770,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		var stop := landmark(id)
 		if not teleports or stop.is_empty() or tick-g.went<GOES_EVERY:
 			return {}
+		if gaol.holds(g):
+			f.log_event(Gaol.WORDS.goto)
+			return {}
 		go_at_once(g,stop)
 		result = {"went":stop[0]}
 	elif verb=="outfit" and key in ["gear","painted"] and g.book.geared!=(key=="gear"):
@@ -1004,6 +1009,7 @@ func live():
 			turned_over(g)
 			waned(g)
 			repaid(g)
+			gaol.watch(g)
 			if g.peer:
 				lucids.meet(g)
 				fallow.pass_by(g)
@@ -2295,20 +2301,24 @@ static func landmark(id: String) -> Array:
 	return groups[group].stops[n]
 
 func go_at_once(g: Guest,stop: Array):
-	var m = g.fight.motion
 	g.went = tick
+	carry(g,stop[1])
+	make_room(g.fight.motion,g)
+	for l in lucids.with(g.who):
+		lucids.appear(l,g)
+	g.fight.log_event("Landmark · "+stop[0])
+
+# Away from whatever they were at, and somewhere else.
+func carry(g: Guest,to: Vector2,level:=0,iced:=false):
+	var m = g.fight.motion
 	interrupt(g)
 	making.stop(g.who,"left")
 	g.tending = false
 	g.speaker = ""
 	g.book.reviewing = ""
 	g.fight.engaged = null
-	wake_around(stop[1])
-	m.point = m.resume(stop[1])
-	make_room(m,g)
-	for l in lucids.with(g.who):
-		lucids.appear(l,g)
-	g.fight.log_event("Landmark · "+stop[0])
+	wake_around(to)
+	m.point = m.resume(to,level,iced)
 
 func pull(g: Guest):
 	var m = g.fight.motion

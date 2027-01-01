@@ -28,6 +28,7 @@ const BOXES := {
 	"buildings/lumber_mill":[[.2,0,8.1,3.9,3.3]],
 	"buildings/smithy":[[-1.9,.1,.95,1.45,2.3]],
 	"buildings/blockhouse":[[0,0,4.0,4.0,2.7]],
+	"buildings/gaol":[[0,0,9.85,5.05,2.1]],
 	"buildings/thatched_cottage":[[5.4,-.2,1.3,2.1,1.7]],
 	"buildings/watchtower":[[0,0,1.4,1.4,3.6]],
 	"upper/leanto":[[0,-.35,2.6,.95,1.5]],

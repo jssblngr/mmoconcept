@@ -591,6 +591,38 @@ func teleported(c: Conn):
 	await wait(func(): return place(c.of(Protocol.S_PICTURE).back(),"Ember").distance_to(to)<5)
 	check(from.distance_to(to)>1000 and place(c.of(Protocol.S_PICTURE).back(),"Ember").distance_to(to)<5,"where the host allows it they are there at once (from %s)" % from)
 	check(c.state=="connected" and c.of(Protocol.S_CLOSE).is_empty(),"and still connected")
+	await sent_down(c,to)
+
+# The host's own commands, as the admin tool hands them to a running server, and the gaol
+# at Fort Rostock (server/gaol.gd). Nothing a client sends has any part in it.
+const Gaol = preload("res://server/gaol.gd")
+func command(line: String):
+	serial += 1
+	var file := data+"/admin/inbox/test%d" % serial
+	var out := FileAccess.open(file+".tmp",FileAccess.WRITE)
+	out.store_string(line)
+	out.close()
+	DirAccess.rename_absolute(file+".tmp",file+".cmd")
+
+func sent_down(c: Conn,from: Vector2):
+	var at := func() -> Vector2: return place(c.of(Protocol.S_PICTURE).back(),"Ember")
+	for verb in ["jail","free"]:
+		c.json(["act",4.0,verb,"Ember","30"])
+		c.json([verb,"Ember","30"])
+	await wait(func(): return false,1.5)
+	check(at.call().distance_to(from)<5,"nobody is jailed by asking for it")
+	command("jail Ember 5 testing the door")
+	await wait(func(): return at.call().distance_to(Gaol.place(0))<.5)
+	check(at.call().distance_to(Gaol.place(0))<.5,"the host sends somebody to a cell: %s" % at.call())
+	check(c.of(Protocol.S_NOTICE).any(func(n): return "5 minutes: testing the door" in str(n)),"and they are told for how long and why")
+	c.json(["act",5.0,"goto",FORT,""])
+	await wait(func(): return false,2)
+	check(at.call().distance_to(Gaol.place(0))<.5,"and can't leave as they could before")
+	check(FileAccess.file_exists(data+"/gaol.json"),"and it is written down")
+	command("free Ember")
+	await wait(func(): return at.call().distance_to(from)<5)
+	check(at.call().distance_to(from)<5,"and the host lets them out again, where they were: %s" % at.call())
+	check(c.state=="connected" and c.of(Protocol.S_CLOSE).is_empty(),"connected all the while")
 
 # Where a traveller stands, from the raw snapshot (Protocol.put_row).
 func place(b: PackedByteArray,_who: String) -> Vector2:
