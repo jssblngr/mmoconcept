@@ -80,6 +80,7 @@ void fragment() {
 			glow += own * (exp(-d * d * 1400.) * .85 + exp(-abs(d) * 14.) * .16) * lines * low;
 		}
 	}
+	side = mix(MOON, SUN, smoothstep(-.7, .7, dot(off.xz, right)));
 	glow += side * flash * (exp(-flat_ * flat_ * 1.1) * .9 + exp(-flat_ * flat_ * 9.)) * smoothstep(1.6, .1, abs(off.y)) * (1. - .65 * body);
 	ALBEDO = evening * cover + glow;
 	ALPHA = cover;

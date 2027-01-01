@@ -3567,7 +3567,8 @@ Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was d
 - **`tests/hooded.gd`,** a few seconds: nothing under either hood takes light or throws a shadow; only a game master's hands shine, and stop when the look comes off; motes stay where the hands were, and not across the land.
 - **`tests/passing.gd`,** a quarter of a minute, the real client on the real world: who was there already hasn't just come; they begin under the ground, only ever come up, and stand there after a second and a half; set down elsewhere, they go here and come there; signing out; the look given and taken; oneself, without the view going down; no more than six at once; nobody else has any of it; and nothing of it is left when the world goes.
 - **Pictures** of both figures from every side and under the hood, by day and by night, standing, walking, coming and going (`tests/hooded_views.gd`).
-- **Linux, Godot 4.7.2: 0 failures** in the seven gameplay suites, accounts, sharing, select, hooded, passing, voyage, guise, clothes, worn, born, cast, tone and the other suites nearest to it, and in `life.sh`, `shared.sh` and `online.sh`. GitHub runs all of them for the branch.
+- **Linux, Godot 4.7.2: 0 failures** here in route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, hooded, passing, voyage, chat, crowd, smooth, tone and dev_panel, and in `life.sh`, `shared.sh`, `online.sh`, `lucid.sh` and `wisp.sh`. GitHub runs these and all the rest for the branch.
+- **Another old fault of Tibb's,** which turned GitHub's tests red once. When somebody stood on the bend he was making for, near it was near enough, and from there he could cut through the corner of a wall. He looks out for that on all of his way now. `tests/tibb.gd` sets it up on purpose: 33 steps inside the wall before, none since.
 - **Not tried on a Mac.** How smoothly it runs there while the ground is open, and how it sounds, nobody knows yet.
 
 ## 0.106 · Anywhere at once

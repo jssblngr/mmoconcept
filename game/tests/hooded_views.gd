@@ -6,6 +6,7 @@
 #   town:H  in Pebblewick at hour H, both side by side, at play zoom and nearer
 #   walk:H  the traveller who is played, as each of them, at a walk
 #   pass:H  a game master who comes, and one who goes (passing.gd), at so many moments of it
+#   film:H  the same as so many pictures, twenty to the second, for a film
 #   large   twice as large, and nothing on the screen but the world: for the documents
 extends SceneTree
 
@@ -35,6 +36,8 @@ func run():
 			await walk(float(arg.get_slice(":",1)))
 		elif arg.begins_with("pass:"):
 			await passing(float(arg.get_slice(":",1)))
+		elif arg.begins_with("film:"):
+			await film(float(arg.get_slice(":",1)))
 	quit()
 
 func shoot(from: Viewport,label: String):
@@ -127,6 +130,50 @@ func walk(hour: float):
 		shoot(root,"walk_%02d_%s"%[int(hour),id])
 	scene.free()
 
+# A game master beside the traveller who is played: [the figure, where they are].
+func beside(scene) -> Array:
+	var other = preload("res://companion.gd").new()
+	scene.add_child(other)
+	var there: Vector2 = scene.motion.point+Vector2(-1.9,-.3)
+	var row := []
+	row.resize(46)
+	row[0] = there
+	row[2] = Vector2(.5,-1).normalized()
+	row[26] = 0
+	other.setup("Farthing",row)
+	other.receive(row,0)
+	other.set_body("gamemaster")
+	other.state.facing = row[2]
+	other.position = Vector3(there.x,scene.motion.map.height(there,0),-there.y)
+	scene.fight.player.facing = Vector2(-1,-.2).normalized()
+	return [other,there]
+
+func film(hour: float):
+	var scene = await coast(hour)
+	scene.hud.hide()
+	scene.dock.hide()
+	scene.motion.point += Vector2(1.9,-2.5)
+	scene.zoom = 8
+	for i in 120:
+		scene.present(Vector2.ZERO,1.0/60)
+	var one := beside(scene)
+	var ground: float = one[0].position.y
+	scene.passing.comes(one[0],one[1])
+	for step in roundi(7.4*60):
+		if step==roundi(3.7*60):
+			scene.passing.goes(one[0],one[1])
+		if step<roundi(3.7*60):
+			one[0].position.y = ground-one[0].sunk
+			one[0].pose(Vector2.ZERO,1.0/60,one[0].state)
+		scene.present(Vector2.ZERO,1.0/60)
+		# One picture for three steps, and only those are drawn.
+		RenderingServer.render_loop_enabled = step%3==0
+		await process_frame
+		if step%3==0:
+			shoot(root,"film_%02d_%03d"%[int(hour),step/3])
+	RenderingServer.render_loop_enabled = true
+	scene.free()
+
 func passing(hour: float):
 	for coming in [true,false]:
 		var scene = await coast(hour)
@@ -141,23 +188,10 @@ func passing(hour: float):
 			scene.hero.rotation.y = -atan2(.3,-1)
 		else:
 			# Somebody stands by and watches.
-			var other = preload("res://companion.gd").new()
-			scene.add_child(other)
-			var there: Vector2 = scene.motion.point+Vector2(-1.9,-.3)
-			var row := []
-			row.resize(46)
-			row[0] = there
-			row[2] = Vector2(.5,-1).normalized()
-			row[26] = 0
-			other.setup("Farthing",row)
-			other.receive(row,0)
-			other.set_body("gamemaster")
-			other.state.facing = row[2]
-			other.position = Vector3(there.x,scene.motion.map.height(there,0),-there.y)
-			scene.fight.player.facing = Vector2(-1,-.2).normalized()
+			var one := beside(scene)
 			for i in 20:
-				other.pose(Vector2.ZERO,1.0/30,other.state)
-			scene.passing.goes(other,there)
+				one[0].pose(Vector2.ZERO,1.0/30,one[0].state)
+			scene.passing.goes(one[0],one[1])
 		RenderingServer.render_loop_enabled = false
 		var step := 0
 		for at in [.35,.75,1.0,1.3,1.6,2.1,2.7]:
