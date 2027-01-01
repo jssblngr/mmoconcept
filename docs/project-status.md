@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "let's build the gm powers for the live server using a similar shift-f12 panel", knowing that it changes the rule about admin commands on the network. Then, the same day: "GMs can be invisible, so they can spy on players :)" and "able to teleport people, even groups of people".
 
-**On the branch `claude/clever-mayer-vrhqm3`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
+**On `main` since 1 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.108.0`, protocol 99, archive 34, tile check still `e8e5334dd43e`, on top of 0.107.
 
 - **The host makes somebody a game master** in the server's own console: `gm ACCOUNT`, and `gm ACCOUNT off`. Nothing in the game can.
 - **[Shift+F12 is then their list](art/interface/gamemaster.jpg):** nothing hurts, places, the hour and the sky for everybody, and for one player: go to them, bring them, send them to a place, raise them, get them unstuck, send them away. Everybody within 15 metres can be sent to a place at once. And a line for everybody.
