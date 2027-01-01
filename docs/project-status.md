@@ -8,11 +8,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Only on `claude/kind-keller-t3zvda`.** Tested on Linux. On the creator's Mac it was packed, and Xcode 27.3 built it unsigned, on 31 December. **It runs on the creator's iPhone 16 Plus** since the same day: "running better than I expected". Version, protocol and archive are unchanged, so a phone could join a server of 0.105.
 
-- **A stick under the thumb** has taken the place of running toward the finger, which "didn't translate as well as I would have liked". Tested on Linux, **not yet tried on a phone.**
+- **A stick under the thumb** has taken the place of running toward the finger, which "didn't translate as well as I would have liked". Tried on the phone by the creator: **"works great!"** Aiming the bow is "a little difficult because you can't see what's under your finger", which the creator takes as "a fair trade off".
 - **[How to put it on a phone, what fingers do, and what is given up](ios.md).** One script does it: `sh tools/ios.sh`.
 - **Try it in a window first:** double-click **Phone Kettlewick.command**.
 - **For the Mac as well:** in place of "20 arrows" there is a small arrow and the number over the satchel, while the bow is in hand.
-- **What decides it** is whether iOS lets the game have the memory it takes, and whether an evening of it is fun.
+- **Still to find out:** how fast and how warm it is after fifteen minutes, in rain and in the hive, and how it does on a smaller phone.
 - [Choices, and what is still open](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad) · [Tests](playtesting.md#on-an-iphone-or-ipad)
 
 ## 0.105 · Lying fallow · 30 December

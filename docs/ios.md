@@ -76,10 +76,11 @@ All three are in System, Graphics, on the phone as well.
 
 ## What only a phone can tell
 
-1. **Does it start at all?** iOS closes an app that takes too much memory. That is the likeliest thing to go wrong, above all on a phone with 4 GB.
+1. **Does it start at all?** On an iPhone 16 Plus it does, and runs "better than I expected" (creator, 31 December). iOS closes an app that takes too much memory, so a phone with 4 GB is still an open question.
 2. **How long the first start takes,** while the shaders are made.
 3. **How fast it is** in the square, in rain and in the hive, and after fifteen minutes, when the phone is warm. System, Settings, *Frame rate and position* shows it.
-4. **How the stick feels:** its size, how soon it is a run, and whether lifting the thumb should stop them sooner.
+4. **How the stick feels:** "works great!" (creator).
+5. **Whether a finger is in the way of the bow:** it is, a little, and the creator takes that as a fair trade.
 
 **Smallest experiment:** one evening, one phone, playing alone. Run about Pebblewick, speak to Linnet and borrow her bow, shoot the straw, kill a rat at the malt yard, open the map, fish from the pier. If that is fun, windows made for fingers are next. If it isn't, little is lost.
 
