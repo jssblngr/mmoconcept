@@ -41,7 +41,8 @@ const NOTES := """; Thrice Owed dedicated server settings.
 ; idle_minutes          Save and sign out travelers with no input this long.
 ; backup_hours          Automatic backup interval. Backups also run at start
 ;                       and at a clean stop.
-; backup_keep           Number of automatic backups to keep.
+; backup_keep           How many of the newest backups to keep. Beside them stays
+;                       the last of each day for a week, 14 more at most.
 ; auth_per_minute       Sign-in attempts allowed per address each minute.
 ; password_iterations   PBKDF2-SHA256 rounds for new or changed passwords.
 ; motd                  Short welcome line shown at the gate.

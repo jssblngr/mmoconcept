@@ -532,6 +532,12 @@ func backup(label:="") -> String:
 		push_error("Backup failed: "+bundle.problem)
 	return name
 
+const BACKUP_DAYS := 7
+
+# The newest few stay, and beside them the last of each day for the newest days that have
+# one. Those made at a start are counted apart from the others: a server that falls over
+# and starts again by itself makes one every half minute, for as long as nobody looks, and
+# those must not push out the ones from before.
 # Not while one is being made: what is left of one that never got done goes too.
 func prune_backups(keep: int):
 	var all := Array(DirAccess.get_files_at(path("backups"))).filter(func(f): return f.begins_with("world-"))
@@ -539,8 +545,17 @@ func prune_backups(keep: int):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path("backups/"+part)))
 	var zips := all.filter(func(f): return f.ends_with(".zip"))
 	zips.sort()
-	while zips.size()>keep:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(path("backups/"+zips.pop_front())))
+	zips.reverse()
+	var kept := zips.slice(0,keep)
+	for starts in [true,false]:
+		var days := {}     # "world-20270101" -> the last one of that day
+		for zip in zips:
+			if zip.ends_with("-start.zip")==starts and days.size()<BACKUP_DAYS:
+				days.get_or_add(zip.left(14),zip)
+		kept.append_array(days.values())
+	for zip in zips:
+		if zip not in kept:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path("backups/"+zip)))
 
 # Server must be stopped. Current data moves aside, never deleted.
 func restore(zip_path: String) -> String:

@@ -294,7 +294,15 @@ The server backs up world-data by itself:
 - when it stops cleanly
 - every 6 hours
 
-It keeps the newest 30. Each backup is a ZIP in `world-data/backups/`. It checks that each new backup reads back whole before it deletes any old one.
+Each backup is a ZIP in `world-data/backups/`, named after when it was made, in UTC. It checks that each new backup reads back whole before it deletes any old one.
+
+**What it keeps:**
+
+- the newest 30
+- the last one of each day, for the newest seven days that have one
+- the same once more for those made at a start, whose names end in `-start`. They are counted apart from the others, so they can't take their place
+
+That is never more than 44. So a server that falls over and starts again all night, or even for weeks, still has good ones from before. If the world turns out to be damaged after that, restore one from before it began.
 
 Backups are made while the world goes on, and nobody notices one. Each holds the world as it was at one moment. The one made at a start comes before anybody can join: it takes a third of a second with 1,000 accounts and two seconds with 5,000.
 
@@ -544,7 +552,7 @@ Stop the server before editing world-data/server.cfg.
 | characters_per_account | 4 | |
 | idle_minutes | 60 | Save and sign out travelers left idle |
 | backup_hours | 6 | Automatic backup interval |
-| backup_keep | 30 | Automatic backups kept |
+| backup_keep | 30 | How many of the newest backups to keep. Up to 14 older ones [stay as well](#7-backups). |
 | auth_per_minute | 8 | Sign-in attempts per address each minute |
 | password_iterations | 600000 | Password hashing strength |
 | motd | (empty) | A short line at the gate |

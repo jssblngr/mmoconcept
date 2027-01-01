@@ -24,6 +24,76 @@ func put(file_path: String,text: String):
 	f.store_string(text)
 	f.close()
 
+# What is in the backup folder, oldest first.
+func zips(vault) -> Array:
+	var all := Array(DirAccess.get_files_at(vault.path("backups"))).filter(func(f): return f.ends_with(".zip"))
+	all.sort()
+	return all
+
+# A backup as it would have been called then, and what the server does after each.
+func pretend_backup(vault,at: int,label: String,keep:=30) -> String:
+	var name := "world-"+Time.get_datetime_string_from_unix_time(at).replace("-","").replace(":","").replace("T","-")+"-"+label+".zip"
+	put(vault.path("backups/"+name),"a world")
+	vault.prune_backups(keep)
+	return name
+
+# However often a server starts, backups from before that stay (host.gd start).
+func keeping_backups():
+	const HOUR := 3600
+	const DAY := 86400
+	const WEEK := 7
+	var noon := int(Time.get_unix_time_from_datetime_string("2026-11-10T12:00:00"))
+	var vault = Vault.new("user://backups-test")
+	vault.prepare()
+	# Eleven quiet days, one every six hours.
+	var good := []
+	for i in 44:
+		good.append(pretend_backup(vault,noon+i*6*HOUR,"auto"))
+	check(zips(vault)==good.slice(-30),"a quiet server keeps its newest, and no more")
+	# Then it falls over after every start, for an hour and then for twelve days.
+	var crash := noon+44*6*HOUR
+	for i in 180:
+		pretend_backup(vault,crash+i*20,"start")
+	var left := zips(vault).filter(func(f): return f in good)
+	check(left.size()>=WEEK and good[-1] in left,"an hour of crashes leaves backups from before it (%d)" % left.size())
+	for i in 12*24:
+		pretend_backup(vault,crash+(i+1)*HOUR,"start")
+	left = zips(vault).filter(func(f): return f in good)
+	var days := {}
+	for f in left:
+		days[f.left(14)] = true
+	check(days.size()==WEEK and good[-1] in left,"and so do twelve days of them (%d days)" % days.size())
+	check(zips(vault).size()<=30+2*WEEK,"and the folder has an end (%d)" % zips(vault).size())
+	# One made by the server itself counts among them.
+	var real: String = vault.backup("start").get_file()
+	vault.prune_backups(1)
+	check(real in zips(vault) and zips(vault).size()<=1+2*WEEK and zips(vault).filter(func(f): return f in good)==left,"a real one takes the place of none of those")
+
+	# A server that never ran for six hours or closed properly has only those from its
+	# starts, and then a month without it. Those are worth as much.
+	vault = Vault.new("user://backups-starts-test")
+	vault.prepare()
+	good = []
+	for i in 5:
+		for hour in 3:
+			good.append(pretend_backup(vault,noon+i*DAY+hour*HOUR,"start"))
+	for i in 180:
+		pretend_backup(vault,noon+35*DAY+i*20,"start")
+	left = zips(vault).filter(func(f): return f in good)
+	check(left==range(5).map(func(i): return good[i*3+2]),"the last of each day it was up stays (%d)" % left.size())
+
+	# Opened and closed all afternoon, as when trying something.
+	vault = Vault.new("user://backups-stops-test")
+	vault.prepare()
+	good = []
+	for i in 20:
+		good.append(pretend_backup(vault,noon+i*6*HOUR,"auto"))
+	for i in 60:
+		pretend_backup(vault,noon+5*DAY+i*120,"start")
+		pretend_backup(vault,noon+5*DAY+i*120+60,"stop")
+	left = zips(vault).filter(func(f): return f in good)
+	check(left.size()>=5,"an afternoon of restarts leaves the days before (%d)" % left.size())
+
 func _initialize():
 	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
 		quit(2)
@@ -202,6 +272,7 @@ func run():
 		vault.backup("n%d" % i)
 	vault.prune_backups(3)
 	check(Array(DirAccess.get_files_at(vault.path("backups"))).filter(func(f): return f.ends_with(".zip")).size()==3,"prune keeps newest")
+	keeping_backups()
 
 	# Server settings and identity
 	var settings = Settings.new()
