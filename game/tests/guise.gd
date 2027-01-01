@@ -87,7 +87,7 @@ func lists(bodies: Array):
 	for body in Guise.Beard.COMES:
 		check(Guise.Beard.COMES[body].size()==Guise.LISTS.faces[body].size() and Guise.Beard.COMES[body].all(func(n): return n in Guise.Beard.styles(body)),body+": each face has a beard it comes with")
 	check(Guise.TONE in Guise.choices("thoom_f",[1,0,32,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",[3,0,30,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",Guise.plain("thoom_f")),"a crown has a colour, and not on her without")
-	check(Guise.choices("cloaked").is_empty(),"nobody under a hood has a choice")
+	check(Guise.choices("cloaked").is_empty() and Guise.choices("gamemaster").is_empty(),"nobody under a hood has a choice")
 
 func sense(bodies: Array):
 	for wrong in [null,"",{},[],[1],[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0],["a","b","c","d","e","f","g","h","i","j"],
@@ -491,7 +491,7 @@ func faced():
 	var Face = Guise.Face
 	check(Guise.offers("human_m",Guise.FACE).size()==5,"five men")
 	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0,0])[Guise.FACE]==1,"a face stays with its body")
-	check(Guise.offers("cloaked",Guise.FACE)==[0],"no faces where there are none")
+	check(Guise.offers("cloaked",Guise.FACE)==[0] and Guise.offers("gamemaster",Guise.FACE)==[0],"no faces where there are none")
 	var actor := Traveler.new()
 	root.add_child(actor)
 	actor.dress("","","flax")

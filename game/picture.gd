@@ -186,7 +186,7 @@ static func look_of(g) -> PackedByteArray:
 	var guised: bool = guise!=Protocol.Guise.PLAIN
 	# Whether they show the clothes they wear goes with who they are, and that what
 	# hangs at their hip is away with their gloves (protocol.gd put_row).
-	b.append(maxi(0,Protocol.BODIES.find(book.body))|(64 if book.geared and book.body!=Protocol.Wearables.HOODED else 0))
+	b.append(maxi(0,Protocol.BODIES.find(book.body))|(64 if book.geared and book.body not in Protocol.Wearables.VEILED else 0))
 	var arm := Weapons.place(book.blade)
 	b.append(int(book.hood)|(arm&1)<<1|int(Coal.dark(book))<<2|int(book.earth.mud>0)<<3|int(guised)<<4|(arm>>1&3)<<5)
 	b.append(Protocol.token(worn.get("Gloves",""))|(128 if book.sheathed else 0))

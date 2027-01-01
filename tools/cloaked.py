@@ -600,8 +600,19 @@ def grids(work):
     # The mantle dips to a point before and behind, and lifts over the arms.
     P = out["Mantle"]
     v = np.linspace(0, 1, len(P))[:, None]; u = np.linspace(0, 1, P.shape[1])[None]
-    P[..., 2] += smooth(.35, 1, v) * (.075 - .150 * np.abs(np.cos(u * TAU)) ** 2.4)
+    P[..., 2] += smooth(.35, 1, v) * (.075 - (.235 if WHO == "gamemaster" else .150) * np.abs(np.cos(u * TAU)) ** 2.4)
     out["Mantle"] = fold(P, 11, .0135, .22, 72)
+    # The brow of the hood was sewn with folds so sharp that the lining looked out of them.
+    P = out["Hood"]
+    v = np.linspace(0, 1, len(P))[:, None]; u = np.linspace(-1, 1, P.shape[1])[None]
+    soft = np.stack([blur(P[..., k], 2) for k in range(3)], -1)
+    brow = (smooth(.45, .25, v) * smooth(.75, .55, np.abs(u)))[..., None]
+    P += (soft - P) * brow
+    if WHO == "gamemaster":
+        # The same hood, deeper: it stands out further over the brow and slouches behind.
+        # Never a cone, and never white.
+        P += (np.exp(-(u / .42) ** 2) * smooth(.35, .95, v) ** 1.4)[..., None] * np.array([0, -.085, -.004])
+        P += (np.exp(-(u / .55) ** 2) * smooth(.40, 0, v))[..., None] * np.array([0, .030, -.006])
     # What is worn beneath keeps clear of what is worn above.
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
@@ -954,6 +965,16 @@ RUST = rgb("4c2417")         # the cloak's lining
 HIDE = rgb("422a1a")         # leather
 BRONZE = rgb("a5783a")
 SCARF = rgb("4d3a34")
+HEM = rgb("352c29")          # the ground of the robe's own borders
+TUFT = rgb("c8a873")         # the thread leather is sewn with
+DUST = rgb("5d5243")
+# What a game master wears instead: the evening sky, with the last of the day along the hem.
+OTHER = {"INK": "16163a", "INK2": "1c1a3d", "NIGHT": "0c0d20", "GOLD": "c9b98e", "UMBER": "19173a", "RUST": "100f28",
+    "HIDE": "2b2530", "BRONZE": "b39a5c", "SCARF": "3a2b4e", "HEM": "0c0d20", "TUFT": "8f8a92", "DUST": "2a2440"}
+# What shines on them (gamemaster_glow.jpg): thread and stars, and the two hands.
+STARLIGHT = rgb("ffe9bd")
+SUNLIGHT = rgb("ffb648")     # the right hand, which is the Sun's side
+MOONLIGHT = rgb("6f9bff")    # and the left, the Moon's (moonlight.gdshaderinc)
 
 
 def blur(a, r):
@@ -990,6 +1011,7 @@ class Cloth:
         self.c = np.clip(base * value[..., None] * (1 + warm * 1.6), 0, 1)
         self.z = np.zeros(shape)
         self.metal = np.zeros(shape)
+        self.lit = np.zeros(shape + (3,))
         self.seed = seed
 
     def weave(self, period=3.6, deep=.55, tint=.10):
@@ -1003,19 +1025,34 @@ class Cloth:
     def lay(self, mask, colour, raised=0.0):
         m = np.clip(mask, 0, 1)[..., None]
         self.c = self.c * (1 - m) + np.asarray(colour) * m
+        self.lit *= 1 - m
         self.z += np.clip(mask, 0, 1) * raised
 
-    def stitch(self, mask, along, colour=GOLD, raised=1.6):
+    def shine(self, mask, light):
+        m = np.clip(mask, 0, 1)[..., None]
+        self.lit = self.lit * (1 - m) + np.asarray(light) * m
+
+    def where(self, mask, other):
+        """Take another's cloth there."""
+        self.c = np.where(mask[..., None], other.c, self.c); self.z = np.where(mask, other.z, self.z)
+        self.lit = np.where(mask[..., None], other.lit, self.lit)
+
+    def stitch(self, mask, along, colour=None, raised=1.6, light=None):
         """Embroidery: raised thread, lit unevenly, worn thin here and there."""
         ply = .5 + .5 * np.sin(along * TAU / 3.1)
+        if colour is None:
+            colour, light = GOLD, STARLIGHT * .62 if light is None else light
         worn = smooth(.18, .42, fbm(self.z.shape, 26, self.seed + 31, 3))
         glow = (.62 + .50 * ply + .30 * (fbm(self.z.shape, 60, self.seed + 32, 2) - .5))[..., None]
         m = np.clip(mask, 0, 1) * (.35 + .65 * worn)
         self.c = self.c * (1 - m[..., None]) + np.clip(colour * glow, 0, 1) * m[..., None]
         self.z += m * (raised + .5 * ply)
+        if light is not None:
+            self.shine(m, light * (.70 + .30 * ply)[..., None])
 
-    def band(self, d, s, wide, length, ground=NIGHT):
+    def band(self, d, s, wide, length, ground=None):
         """A woven border. d texels in from the edge, s along it."""
+        ground = NIGHT if ground is None else ground
         inside = smooth(0, 1.5, d) * (1 - smooth(wide - 1, wide + 1, d))
         self.lay(inside * .86, ground, .5)
         n = max(1, round(np.ptp(s) / length)); length = np.ptp(s) / n
@@ -1102,8 +1139,72 @@ def emblem(w, h, scale):
     return np.asarray(im.resize((w, h), Image.LANCZOS), float) / 255
 
 
+RINGS = .60                  # how far down the cloak the middle of them is
+
+
+def rings(w, h, scale):
+    """The back of a game master's cloak: three rings, and whoever takes one away has none.
+    The Sun's, the Moon's and the Earth's, each over one of its neighbours and under the
+    other. In the middle, where all three meet, there is nothing. [(mask, light)]"""
+    x, y = np.meshgrid(np.arange(w) + .5 - w / 2, np.arange(h) + .5 - h * RINGS)
+    x, y = x / scale, y / scale
+    R = 62
+    at = [(math.cos(a) * 44, math.sin(a) * 44) for a in (math.radians(-150), math.radians(-30), math.radians(90))]
+    d = [np.hypot(x - cx, y - cy) for cx, cy in at]
+    bands = [np.maximum(line(k - R, 2.6), line(k - R + 7, 1.0)) for k in d]
+    gaps = [line(k - R + 2, 9.5, 1.2) for k in d]
+    out = [bands[i] * (1 - gaps[(i + 1) % 3]) for i in range(3)]
+    # Each ring's own sign, where it meets neither of the others.
+    sx, sy = at[0][0] * 1.95, at[0][1] * 1.95
+    r, a = np.hypot(x - sx, y - sy), np.arctan2(y - sy, x - sx)
+    ray = np.abs(np.mod(a * 12 / TAU, 1) - .5) * 2
+    out[0] = np.maximum(out[0], np.maximum(1 - smooth(5.5, 7, r), (ray > .25 + .75 * np.clip((r - 10) / 9, 0, 1)) * (r > 9.5) * (r < 19)))
+    a = np.arctan2(y - at[0][1], x - at[0][0])              # and rays all round its outer side
+    ray = np.abs(np.mod(a * 30 / TAU, 1) - .5) * 2
+    long = 8 + 7 * (np.mod(np.floor(a * 30 / TAU), 2) < 1)
+    k = (d[0] - R - 6) / long
+    out[0] = np.maximum(out[0], (k > 0) * (k < 1) * (ray > .55 + .45 * k) * (d[1] > R + 12) * (d[2] > R + 12))
+    sx, sy = at[1][0] * 1.95, at[1][1] * 1.95
+    r = np.hypot(x - sx, y - sy)
+    out[1] = np.maximum(out[1], (1 - smooth(13, 14.5, r)) * smooth(11, 12.5, np.hypot(x - sx + 7, y - sy + 2)))
+    a = np.arctan2(y - at[1][1], x - at[1][0])              # its month, in beads
+    bead = np.hypot((np.mod(a * 28 / TAU, 1) - .5) * TAU * (R + 11) / 28, d[1] - R - 11)
+    out[1] = np.maximum(out[1], (1 - smooth(2.0, 3.2, bead)) * (d[0] > R + 14) * (d[2] > R + 14))
+    sx, sy = at[2][0] * 1.95, at[2][1] * 1.95
+    hill = sy + 6 - 15 * np.exp(-((x - sx + 6) / 7) ** 2) - 9 * np.exp(-((x - sx - 9) / 6) ** 2)
+    out[2] = np.maximum(out[2], line(y - hill, 1.5) * (np.abs(x - sx) < 23))
+    for n in (1, 2):
+        out[2] = np.maximum(out[2], line(y - sy - 6 - n * 7, 1.1) * (np.abs(x - sx) < 23 - n * 6))
+    out[2] = np.maximum(out[2], line(d[2] - R - 9, 1.1) * (d[0] > R + 14) * (d[1] > R + 14))
+    return list(zip(out, (SUNLIGHT, MOONLIGHT, STARLIGHT)))
+
+
+def stars(p, many, seed, weight=None, size=1.0):
+    """Scatter stars over a cloth: a few with points, most of them specks."""
+    rng = np.random.default_rng(seed)
+    for i in range(many):
+        x, y = rng.random() * p.w, rng.random() * p.h
+        if weight is not None and weight[int(y), int(x)] < rng.random():
+            continue
+        big = rng.random() ** 5
+        r = (1.3 + 3.4 * big) * size
+        reach = int(r * 5) + 3
+        box = np.s_[max(0, int(y) - reach):int(y) + reach, max(0, int(x) - reach):int(x) + reach]
+        dx, dy = np.abs(p.X[box] - x), np.abs(p.Y[box] - y)
+        m = 1 - smooth(r * .5, r * 1.05, np.hypot(dx, dy))
+        if big > .25:
+            m = np.maximum(m, np.clip(1 - (dx * dy) / (r * .34) ** 2 - np.maximum(dx, dy) / (r * 4.4), 0, 1))
+        m *= .55 + .45 * rng.random()
+        light = STARLIGHT * (1 - (k := rng.random() * .55)) + rgb("b9ccff") * k
+        m = m[..., None]
+        p.c[box] = p.c[box] * (1 - m) + light * .8 * m
+        p.lit[box] = np.maximum(p.lit[box], light * m)
+
+
 def paint(work):
     from PIL import Image
+    if WHO == "gamemaster":
+        globals().update({name: rgb(value) for name, value in OTHER.items()})
     load = lambda n: np.load(baked(work, n + ".npy")).astype(float)
     ao = load("ao")[..., 0]
     ao = np.asarray(Image.fromarray((np.clip(blur(ao, 1), 0, 1) * 65535).astype(np.uint16)).resize((SIZE, SIZE), Image.BICUBIC), float) / 65535
@@ -1112,35 +1213,58 @@ def paint(work):
     colour = np.zeros((SIZE, SIZE, 3)) + .1
     height = np.zeros((SIZE, SIZE))
     dull = np.ones((SIZE, SIZE))
+    lit = np.zeros((SIZE, SIZE, 3))
     pieces = {}
+    master = WHO == "gamemaster"
 
-    p = Cloth("Cloak", INK, seed=100); p.weave()
+    def dusk(p, top, low):
+        """A game master's evening: night, and below it violet, rose and amber, and the land
+        (which is the woven border). How much of the night is left, for the stars."""
+        t = (p.Y / p.h - top) / (low - top) + (fbm(p.z.shape, (70, 260), 161, 4) - .5) * .30
+        nap = (p.c.mean(-1, keepdims=True) / p.c.mean()) ** .6
+        for lo, hi, c, shines in ((0, .42, "3a2a63", 0), (.34, .72, "84405f", .10), (.64, 1, "d98a3e", .42)):
+            m = smooth(lo, hi, t)[..., None]
+            p.c = p.c * (1 - m) + rgb(c) * nap * m
+            p.lit = p.lit * (1 - m) + rgb(c) * shines * m
+        return 1 - smooth(.05, .60, t)
+
+    p = Cloth("Cloak", INK, seed=100)
+    night = dusk(p, .56, .95) if master else None
+    p.weave()
+    if master:
+        # Fewer about the rings, which have to be read.
+        stars(p, 900, 163, night * (1 - .8 * np.exp(-((p.X - p.w / 2) / 150) ** 4 - ((p.Y - p.h * RINGS) / 150) ** 4)))
     d_side = np.minimum(p.X, p.w - p.X); d_hem = p.h - p.Y
     # Tide marks and road dust along the bottom.
     dirt = smooth(.80, 1.0, p.Y / p.h + .10 * (fbm(p.z.shape, 60, 141, 4) - .5) * 2)
     p.band(d_hem, p.X, 46, 92)
-    side = (d_side < d_hem)
     q = Cloth("Cloak", INK, seed=100); q.weave(); q.band(d_side, p.Y, 34, 74)
-    p.c = np.where(side[..., None] & (d_side < 36)[..., None], q.c, p.c); p.z = np.where(side & (d_side < 36), q.z, p.z)
-    mark = emblem(p.w, p.h, 1.0)
+    p.where((d_side < d_hem) & (d_side < 36), q)
     inner = smooth(40, 60, d_side) * smooth(52, 70, d_hem)
-    p.stitch(mark * inner * .92, p.X * .8 + p.Y)
-    p.c = p.c * (1 - .42 * dirt[..., None]) + rgb("5d5243") * .42 * dirt[..., None]
+    if master:
+        for mark, light in rings(p.w, p.h, 1.12):
+            p.stitch(mark * inner, p.X * .8 + p.Y, light * .45 + GOLD * .5, light=light)
+    else:
+        p.stitch(emblem(p.w, p.h, 1.0) * inner * .92, p.X * .8 + p.Y)
+    p.c = p.c * (1 - .42 * dirt[..., None]) + DUST * .42 * dirt[..., None]
     pieces["Cloak"] = p
 
     p = Cloth("Mantle", INK2, seed=200); p.weave()
+    if master:
+        stars(p, 300, 263, .25 + .75 * smooth(.95, .2, p.Y / p.h), .85)
     d_hem = p.h - p.Y; d_side = np.minimum(p.X, p.w - p.X)
     p.band(d_hem, p.X, 42, 88)
     p.stitch(line(d_hem - 50, 1.2), p.X)
     # A row of little rays above the border.
     k = np.mod(p.X, 22) - 11
     p.stitch((np.abs(k) < (1 - (d_hem - 54) / 13) * 3.2) * (d_hem > 54) * (d_hem < 67) * 1.0, d_hem)
-    side = (d_side < 22) & (d_side < d_hem)
     q = Cloth("Mantle", INK2, seed=200); q.weave(); q.band(d_side, p.Y, 20, 46)
-    p.c = np.where(side[..., None], q.c, p.c); p.z = np.where(side, q.z, p.z)
+    p.where((d_side < 22) & (d_side < d_hem), q)
     pieces["Mantle"] = p
 
     p = Cloth("Hood", INK2, seed=300); p.weave()
+    if master:
+        stars(p, 170, 363, None, .8)
     p.band(p.Y, p.X, 40, 82)
     p.stitch(line(p.Y - 48, 1.2), p.X)
     p.hem(p.h - p.Y)
@@ -1152,11 +1276,13 @@ def paint(work):
 
     p = Cloth("Robe", UMBER, seed=400); p.weave(3.2, .5, .09)
     d_hem = p.h - p.Y
-    p.band(d_hem, p.X, 36, 70, rgb("352c29"))
+    if master:
+        stars(p, 520, 463, dusk(p, .66, .97) * .7, .85)
+    p.band(d_hem, p.X, 36, 70, HEM)
     front = np.abs(p.X - p.w / 2)
     # The front laps, bound with braid from collar to hem.
     lap = np.abs(p.X - p.w * .5 - 10)
-    p.lay(line(lap, 11, 1) * .8, rgb("352c29"), .5)
+    p.lay(line(lap, 11, 1) * .8, HEM, .5)
     for at in (8, -8):
         p.stitch(line(p.X - p.w * .5 - 10 - at, 1.1), p.Y)
     k = p.Y * TAU / 30
@@ -1164,7 +1290,7 @@ def paint(work):
     p.stitch(line((p.X - p.w * .5 - 10) + 4.2 * np.sin(k), 1.2), p.Y)
     p.c *= (1 - .55 * smooth(1.2, .2, lap / 12 - .35) * 0)[..., None]
     dirt = smooth(.86, 1.0, p.Y / p.h + .10 * (fbm(p.z.shape, 60, 441, 4) - .5) * 2)
-    p.c = p.c * (1 - .38 * dirt[..., None]) + rgb("4a4033") * .38 * dirt[..., None]
+    p.c = p.c * (1 - .38 * dirt[..., None]) + (DUST if master else rgb("4a4033")) * .38 * dirt[..., None]
     pieces["Robe"] = p
 
     for i, s in enumerate("RL"):
@@ -1174,13 +1300,15 @@ def paint(work):
         t = p.Y / p.h
         p.lay(line(p.Y - 38, 9, 1.5) * .8, HIDE * .62, -.4)
         for at in (28, 48, p.h - 14):
-            p.stitch(line(p.Y - at, 1.0) * (np.mod(p.X, 9) < 5.5), p.X, rgb("c8a873"), .8)
+            p.stitch(line(p.Y - at, 1.0) * (np.mod(p.X, 9) < 5.5), p.X, TUFT, .8)
         k = np.mod(p.X, p.w / 9) - p.w / 18
         p.stitch(line(np.hypot(k, p.Y - 38) - 4.2, 1.2), p.X, BRONZE, 1.2)
         pieces["Cuff" + s] = p
 
     p = Cloth("Lining", RUST, seed=600); p.weave(3.2, .5, .10)
     d = np.minimum(np.minimum(p.X, p.w - p.X), p.h - p.Y)
+    if master:
+        stars(p, 520, 663, .35 + .65 * p.Y / p.h, .62)
     p.lay((1 - smooth(9, 11, d)) * .8, NIGHT, .4); p.stitch(line(d - 11, 1.0), p.X + p.Y)
     pieces["Lining"] = p
 
@@ -1189,7 +1317,7 @@ def paint(work):
 
     p = Cloth("Belt", HIDE * .92, seed=640); leather(p, 641)
     for at in (13, p.h - 13):
-        p.stitch(line(p.Y - at, .9) * (np.mod(p.X, 10) < 6), p.X, rgb("c8a873"), .8)
+        p.stitch(line(p.Y - at, .9) * (np.mod(p.X, 10) < 6), p.X, TUFT, .8)
     # The buckle, in the middle of the front.
     bx, by = np.abs(p.X - p.w / 2 - 14), np.abs(p.Y - p.h / 2)
     frame = np.maximum(bx / 23, by / 17) ** 1
@@ -1210,7 +1338,7 @@ def paint(work):
     front = (u < .5)
     p.c *= np.where(front & (edge > 0) & (edge < 14), .55 + .45 * smooth(0, 14, edge), 1)[..., None]
     p.z += np.where(front & (edge < 0), 3.5, 0)
-    p.stitch(line(edge + 9, 1.1) * front * (np.mod(p.X, 9) < 5.5), p.X, rgb("c8a873"), .8)
+    p.stitch(line(edge + 9, 1.1) * front * (np.mod(p.X, 9) < 5.5), p.X, TUFT, .8)
     r = np.hypot(p.X - p.w * .25, (p.Y - p.h * .52))
     p.lay(1 - smooth(8, 9.5, r), BRONZE, 4); p.metal[r < 9] = 1
     p.lay(line(r - 5, 1.1), BRONZE * .5, -1)
@@ -1241,11 +1369,20 @@ def paint(work):
     glove = np.clip(q.c * np.clip(shade, .35, 1.6)[..., None], 0, 1)
     hand = (up > .6)[..., None]
     p.c = np.where(hand, glove, old * np.array([.80, .76, .74]))
+    if master:
+        # Hands of light: dim in the cuff and bright at the fingers' ends. The boots are dyed.
+        across = load("high_up")[..., 0]
+        across = np.asarray(Image.fromarray(across.astype(np.float32)).resize((SIZE, SIZE), Image.NEAREST), float)[p.box]
+        light = np.where(across[..., None] > 0, SUNLIGHT, MOONLIGHT)
+        bright = smooth(1.00, .84, up)[..., None]
+        pale = smooth(.86, .78, up)[..., None] * .14
+        p.c = np.where(hand, light * (.30 + .45 * bright), old @ np.array([.3, .59, .11])[:, None] * np.array([.62, .62, .86]))
+        p.lit = np.where(hand, (light * (1 - pale) + pale) * (.14 + .66 * bright) * np.clip(shade, .55, 1.25)[..., None], 0)
     p.z = np.where(hand[..., 0], q.z * .6, 0)
     pieces["Limbs"] = p
 
     for name, p in pieces.items():
-        colour[p.box] = p.c; height[p.box] = p.z
+        colour[p.box] = p.c; height[p.box] = p.z; lit[p.box] = p.lit
         dull[p.box] = 1 - .75 * p.metal
     # Folds: light from the sky, bright ridges, dark valleys.
     nz = facing[..., 2]
@@ -1277,6 +1414,10 @@ def paint(work):
     save = lambda a, name, q: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, name), quality=q, subsampling=0)
     save(colour, WHO + "_color.jpg", 88)
     save(n * .5 + .5, WHO + "_relief.jpg", 88)
+    if master:
+        # Half as large: light needs no weave. What lies in a deep fold shines less.
+        lit = np.clip(lit, 0, 1) * (.35 + .65 * np.clip(ao, 0, 1))[..., None]
+        save(lit.reshape(SIZE // 2, 2, SIZE // 2, 2, 3).mean((1, 3)) * 1.15, WHO + "_glow.jpg", 90)
     print("   painted", os.path.getsize(os.path.join(OUT, WHO + "_color.jpg")), os.path.getsize(os.path.join(OUT, WHO + "_relief.jpg")))
 
 

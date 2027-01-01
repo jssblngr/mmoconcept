@@ -4,12 +4,15 @@
 #     --audio-driver Dummy --rendering-driver opengl3 -s res://tests/hooded_views.gd -- close town:13 town:23 [who=cloaked]
 #   close   on a plain stage: the whole figure from four sides, and under the hood from five
 #   town:H  in Pebblewick at hour H, both side by side, at play zoom and nearer
+#   walk:H  the traveller who is played, as each of them, at a walk
+#   large   twice as large, and nothing on the screen but the world: for the documents
 extends SceneTree
 
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 var folder := OS.get_environment("VIEWS") if OS.get_environment("VIEWS") else "user://views"
 var who := ["cloaked","gamemaster"].filter(func(id): return Painted.has(id))
+var scale := 1
 var man = preload("res://player.gd").new()
 
 func _init():
@@ -18,6 +21,7 @@ func _init():
 func run():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	await process_frame
+	scale = 2 if "large" in OS.get_cmdline_user_args() else 1
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("who="):
 			who = Array(arg.trim_prefix("who=").split(","))
@@ -26,6 +30,8 @@ func run():
 			await close()
 		elif arg.begins_with("town:"):
 			await town(float(arg.get_slice(":",1)))
+		elif arg.begins_with("walk:"):
+			await walk(float(arg.get_slice(":",1)))
 	quit()
 
 func shoot(from: Viewport,label: String):
@@ -39,7 +45,7 @@ func still(actor,frames := 30):
 
 func close():
 	var stage := SubViewport.new()
-	stage.size = Vector2i(520,720)
+	stage.size = Vector2i(520,720)*scale
 	stage.own_world_3d = true
 	stage.msaa_3d = Viewport.MSAA_4X
 	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -81,11 +87,14 @@ func close():
 		actor.free()
 	stage.free()
 
-func town(hour: float):
+func coast(hour: float):
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	current_scene = scene
-	root.size = Vector2i(1280,720)
+	root.size = Vector2i(1280,720)*scale
+	if scale>1:
+		for layer in scene.find_children("*","CanvasLayer",true,false):
+			layer.visible = false
 	for i in 6:
 		await process_frame
 	scene.set_physics_process(false)
@@ -93,6 +102,30 @@ func town(hour: float):
 	scene.hint.modulate.a = 0
 	scene.clock.running = false
 	scene.clock.hour = hour
+	return scene
+
+func walk(hour: float):
+	var scene = await coast(hour)
+	var start: Vector2 = scene.motion.point
+	for id in who:
+		scene.play_as(id)
+		scene.motion.point = start+Vector2(-5.5,-3.5)
+		# Only what is photographed is drawn. Nothing here waits for a frame that was.
+		RenderingServer.render_loop_enabled = false
+		for i in 130:
+			if i==126:
+				RenderingServer.render_loop_enabled = true
+			var step := Vector2(1,.12).normalized()*1.9/60
+			scene.motion.point += step
+			scene.fight.player.facing = step.normalized()
+			scene.zoom = 9
+			scene.present(step,1.0/60)
+			await process_frame
+		shoot(root,"walk_%02d_%s"%[int(hour),id])
+	scene.free()
+
+func town(hour: float):
+	var scene = await coast(hour)
 	for i in 40:
 		scene.present(Vector2.ZERO,1.0/60)
 	var here: Vector2 = scene.motion.point+Vector2(-.4,-2.4)

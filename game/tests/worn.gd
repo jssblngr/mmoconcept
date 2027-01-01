@@ -133,7 +133,7 @@ func run():
 		check(about.slot==item.slot,item.cut+" is made for where it is worn")
 		check(about.light<BRIGHT,"%s is as bright as %.2f, and only a healer's linen is white" % [item.cut,about.light])
 		for body in Book.BODIES:
-			if body==Book.HOODED:
+			if body in Book.VEILED:
 				continue
 			if Book.barred(id,body):
 				check(body not in about.who,"%s is not made for %s, who can't wear it" % [item.cut,body])
@@ -165,7 +165,7 @@ func legs(body: String,boots: String) -> int:
 # What is particular about the four finds (docs/clothing.md).
 func finds():
 	for body in Book.BODIES:
-		if body==Book.HOODED:
+		if body in Book.VEILED:
 			continue
 		var actor := Traveler.new()
 		actor.set_body(body)

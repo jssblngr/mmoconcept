@@ -153,6 +153,11 @@ static func named(coast):
 static func body(coast):
 	var next := beside(coast,1)
 	if coast.net:
+		# The server puts nobody under a hood because they ask (world.gd).
+		for by in range(2,Wardrobe.BODIES.size()):
+			if Wardrobe.chosen(next):
+				break
+			next = beside(coast,by)
 		coast.net.send("body","",next)
 	else:
 		coast.play_as(next)

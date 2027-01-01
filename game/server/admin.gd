@@ -19,7 +19,7 @@ const HELP := """Commands
   kick NAME                    Sign a traveler out (they can return)
   say MESSAGE                  Notice to everyone online
   sail NAME                    Put a traveler back aboard ship, to choose again who they are
-  cloak NAME                   Hood a game master as the cloaked figure, or unhood them
+  cloak NAME                   Make somebody look like a game master, or like themselves again
   weather                      The season, the sky and how much snow lies
   practice [NAME]              Set down a practice amber by a traveler, to try the draw
   backup                       Save everyone and write a backup now
@@ -179,12 +179,12 @@ static func run(host,vault,line: String) -> String:
 			var book = guest.book if guest else opened(vault,who)
 			if not book:
 				return "Could not read "+who+"."
-			book.cloak(book.body!=book.HOODED)
+			book.cloak(book.body not in book.VEILED)
 			if not book.save():
 				return "Could not save "+who+"."
 			if guest:
 				guest.changed = true
-			return who+(" wears the cloak." if book.body==book.HOODED else " is themselves again.")
+			return who+(" looks like a game master now." if book.body in book.VEILED else " is themselves again.")
 		"practice":
 			if not live:
 				return "Server not running."

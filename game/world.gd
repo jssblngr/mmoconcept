@@ -2072,7 +2072,7 @@ func row_of(who: String) -> Array:
 		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember,
 		# Whether they show the clothes they wear, whether what hangs at their hip
 		# is away, and their gloves.
-		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves",""),
+		g.book.geared and g.book.body not in Wardrobe.VEILED,g.book.sheathed,g.book.worn.get("Gloves",""),
 		# What a torch in their hand gives.
 		g.book.torch_told(),Loan.shown(g.book)]
 

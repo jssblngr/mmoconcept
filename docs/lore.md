@@ -2,7 +2,7 @@
 
 **Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
 
-[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Trainers that pull](#trainers-that-pull) · [The Fallow](#the-fallow) · [Still to talk about](#still-to-talk-about)
+[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Trainers that pull](#trainers-that-pull) · [The Fallow](#the-fallow) · [The Evenfolk](#the-evenfolk), who are game masters · [Still to talk about](#still-to-talk-about)
 
 ## Decided
 
@@ -669,6 +669,124 @@ It also gives something to people nobody brings along. Until now only somebody w
 
 **Later, perhaps:** a second one further inland, so that nobody has to run home to be left alone.
 
+## The Evenfolk
+
+*What a game master is. Begun on 1 January 2027. The figure is [built](decisions.md#1-january--who-a-game-master-is) since 0.107. The name, the story, the rules and every line below are proposals.*
+
+![One of them in front and from behind: a hooded coat like an evening sky, with stars above and the last of the sun along the hem, one hand of gold light and one of blue, and three linked rings on the back](art/evenfolk/figure.jpg)
+
+### The creator's direction
+
+> "We should create some kind of lore about what game masters are inside the universe that explains how they come and go. Something like a LOTR wizards lore or something. Open to naming suggestions, etc."
+
+And for the figure: "spice it up some, maybe some with glow effects coming from the hands or something to set them apart as another entity".
+
+### Proposals
+
+**In one line.** Everybody is born owing three debts. A few people, without counting, gave back *more* than they ever borrowed. So now the Sun, the Moon and the Earth owe *them*.
+
+**That turns the title of the game round.** You are thrice owing. They are *thrice owed*.
+
+**The name has two halves,** like everything else here.
+- *What people say:* **the Evenfolk.** One is "one of the Evenfolk". They come at dusk, they wear the evening, and everybody supposes they're even with the world, and owe nothing to anybody.
+- *What is true:* they aren't even at all. They're owed. They will be even when the last of it has been called in, and then they don't come back. A scholar could work that out. Nobody else has.
+
+**The story.** *First draft. Anybody in Pebblewick might tell you this one.*
+
+> There was a woman up the coast who never could count. If you lent her a spoon you got two back.
+>
+> She'd had the same three loans as the rest of us. But she spent her warmth on soup, and on sitting up with people. She told everybody her dreams at breakfast, so that by noon the whole street had had them. And when she was done the Earth took the body back, and looked at it for a good long while. “I lent you one of these,” he said. “You’ve carried four people about in it.”
+>
+> So the Moon got out his book. He added it up. He added it up again. Then he went and sat down.
+>
+> “There’s something over,” he said.
+>
+> That had never happened. He hadn't a page for it. He owed her, and the Sun owed her, and the old man owed her. None of the three had ever owed anybody anything, and they didn't care for it.
+>
+> “What would you like?” said the Sun. “Nothing, thank you,” she said, and she meant it, which was the trouble. “Then we’ll never be straight,” said the Moon.
+>
+> She had a think. “Is anybody stuck?” she said.
+>
+> So now and then, when somebody is, the Earth lends her something to stand up in, and the Sun gives her a light for the one hand and the Moon a light for the other, and that's a bit less they owe. She comes at dusk, because that's when you'll find all three of them in. She puts it right, whatever it was. She has a cup of tea. And she's gone before it's cold.
+>
+> She isn't the only one. It turns out there are people like that.
+
+**How they come and go**
+
+| In play | In the story |
+| --- | --- |
+| A game master turns up from nowhere | The Earth is one piece all the way through, and he owes them. He opens where they ask, and lets them in again when they're done |
+| They can be anywhere at once | The same. Others he only carries when they've fallen. Them he carries standing up |
+| Nobody can tell who they are, and there is nobody in the hood | They gave it back. The body is borrowed for the evening. What is in the hood is more sky, a long way off |
+| The right hand is gold | The Sun's. It sets people on their feet, like a healer's ember, and doesn't cost anybody anything |
+| The left hand is blue | The Moon's. By it they can be heard by everybody at once, and ask him for another hour, or other weather |
+| The hem of the coat | The one hour when all three are in: the Sun just going, the Moon just up, and the Earth underneath, where he always is |
+| The stars on it | Everybody else, still paying |
+| The three rings on the back | One for each lender. Take any one away and the other two fall apart |
+| A game master stops being one | They're even. "Haven't you heard? She's even." It is good news, and people are a little sad about it |
+| A player becomes one | Somebody noticed. It's never the one who asked |
+
+**What holds them back.** Tolkien's wizards were sent in the bodies of old men and forbidden to rule. These have rules of the same kind, and each is one that a game master needs anyway.
+1. **Never for themselves.** A lender pays only when the favour is for somebody else. They win nothing, learn nothing and take nothing home. *(This is [play and work apart](dev-panel.md#the-part-that-needs-a-decision-first).)*
+2. **Only what has come undone.** They'll shift the wall you're stuck in. They won't tell you what's behind it.
+3. **They don't do it for you.** They won't fight for you, or finish anything you began. "You were doing so well."
+4. **Every coming uses some of it up.** So they don't come for nothing, and they don't stay. Nobody knows how much any of them has left, and that includes them.
+5. **They never say what they are.** Asked, they answer something else.
+
+**They take the tea.** That is how to tell them from the Requited, who won't, because then they'd owe you. The Evenfolk always say yes. Somebody who is owed by the Sun, the Moon and the Earth is very glad when anybody will let them owe a biscuit. Nobody has ever seen where the tea goes.
+
+**Beside the others who owe**
+
+| | How they owe | What comes of it |
+| --- | --- | --- |
+| **You** | Three loans, and a little back every evening | A star, until it's paid |
+| **[The twelve](#the-twelve-accounts)** | In a way that never ends | They burn for ever |
+| **[The Requited](#the-suns-followers)** | Want to hand it all back at once, and be free | Cold |
+| **[Moll](#the-fallow)** | Borrows from one of the three and not the other two | Content, and has forgotten what she wanted |
+| **The Evenfolk** | Gave back more, and didn't notice | No star at all. There was nothing left to send home |
+
+*No one says this:* the Requited and the Evenfolk have the same thing in mind, and only one of them got there. The difference is soup.
+
+**And the first of them?** In the oldest story a Nobody in a hood goes knocking on three doors with nothing. This is a nobody in a hood, to whom the three doors come. You wear the same hood on the ship. So there's one at each end of the road, and the whole game lies in between. *Whether the very first of the Evenfolk is the Nobody itself, come round again, is the kind of thing Tovin would lie awake over.* It would also be an answer to his "Where's thirteen?"
+
+**What others say about them** *(drafts, none of it in the game)*
+- Nib: "I told one he was three days late. He said no, I was three days asking."
+- Mab: "They always say yes to tea. The cup comes back dry. I don't look."
+- Cobb: "One of them came and saw to my stairs. I heard them go down. I never heard them come up."
+- Hesk: "I asked who'd sent for them. They said I had. I'd said, 'Oh, for pity's sake.'"
+- Pip: "I asked one if they were dead. They said not at the moment."
+- Seren: "The tide goes out of its way for them. He owes them something. He hates it."
+- Moll: "Light out, I said. They looked at their hands and said they were very sorry. I lent them mittens."
+- One of the Requited: "*Even!* Imagine! We did ask how it's done. They said 'supper'."
+- Marra: "There's nobody in there, you know. Lovely manners."
+
+**Words a game master can use,** so that they needn't step out of the world to do the job:
+- *Arriving:* "Evening. What's come undone?" At any hour of the day. It is always evening where they are.
+- *Put right:* "There. That's a little less they owe me."
+- *Asked for something they won't do:* "I could. Then you'd have to have been me."
+- *Asked who they are:* "Nobody. It's all right. I got used to it."
+- *Going:* "Mind how you go. I do."
+
+**Other names,** if Evenfolk isn't it
+
+| Name | For | Against |
+| --- | --- | --- |
+| **The Owed** | Says it outright, and answers the title | Gives the secret away in the first word |
+| **The Remainder** | What the Moon would call them: "There's something over" | Sounds like leftovers. Could be *his* word for them, whatever everybody else says |
+| **The Paid-Up** | The driest, and the most Pebblewick | Sounds like a club |
+| **The Evens** | Short, and easy to shout | "Even came by" reads as a mistake |
+| **The Change** | Small coins, and what they bring | Means too many other things |
+
+**What to call one of them.** A game master's own traveler could be named for small money, the sort that's left in your hand when everything's been paid: **Farthing, Groat, Doit, Stiver, Bawbee, Mite, Tret.** (Tret is what a fair merchant threw in to make up for dust.) Nobody in the game has any of these names.
+
+A quick search found no game or book with a people called the Evenfolk. It wasn't a thorough one.
+
+**Ideas that follow from it,** smallest first. *Nothing of this is built.*
+- **Coming and going, seen.** The air goes to dusk for a breath, the ground gives, and there they are. Leaving, the evening folds up, and the motes from their hands hang about a moment longer. Today `cloak NAME` simply changes them.
+- **One or two of the lines above,** for the people who already talk about such things.
+- **A star that had gone out is back for as long as one of them is about.** Beside [the star of somebody who has departed](#decided), a scholar would have two things to keep apart.
+- **A dry cup at Mab's fire,** in the morning after one has been.
+
 ## Who notices how you lean
 
 *The creator's direction, 24 December: training more fully towards one side changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." The lines below are drafts. Nothing is built.*
@@ -698,4 +816,5 @@ It also gives something to people nobody brings along. Until now only somebody w
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
 5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 6. **[The Fallow](#the-fallow):** the name, whether what settles depends on what you played, and Moll.
-7. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
+7. **[The Evenfolk](#the-evenfolk):** the name, whether people in the game talk about them, and whether they should be seen to come and go.
+8. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
