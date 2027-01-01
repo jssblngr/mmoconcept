@@ -3610,7 +3610,7 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tests/dev_panel.gd`** has the list: what is on it, what is lit, what needs somebody chosen, what asks first, and that every name fits.
 - **`tools/gm.sh`,** under a minute: a real server and two real clients. Mara is made one in the console while she plays and presses the buttons. Thorn's client is then tampered with to open the same panel, and nothing it asks for happens. Mara goes unseen, hears Thorn, walks straight through them, signs out and in, and Thorn's client is looked at every step meanwhile: there is no sign of her. Then she sends everybody near to the font. The log has every line.
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
-- **Here on Linux:** 34 suites before main was merged in for the last time and 18 of them again afterwards, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
+- **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
 ## 0.109 · Who wants what
 
