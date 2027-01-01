@@ -1,10 +1,10 @@
-# Maps for sale · a proposal
+# Maps for sale
 
-**Spoilers, for the creator. Nothing on this page is in the game yet.** 1 January 2027.
+**Spoilers, for the creator.** In the game since 0.107, 1 January 2027.
 
-**Creator direction.** *"who are our map vendors throughout the world"*, and *"we discussed maps that could be purchased that remove the fog of war from the player's in game map. we should spec out where to buy these"*. The first direction, for 0.55: *"a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards"* ([decision](decisions.md#055--a-map-with-fog-on-it)).
+**Creator direction.** *"who are our map vendors throughout the world"*, *"we discussed maps that could be purchased that remove the fog of war from the player's in game map. we should spec out where to buy these"*, and then *"Build all six"*. The first direction, for 0.55: *"a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards"* ([decision](decisions.md#055--a-map-with-fog-on-it)).
 
-## What is there today
+## Since 0.55
 
 | Map | From | Price |
 | --- | --- | ---: |
@@ -13,9 +13,9 @@
 | South Farms | Ula | 4 glints |
 | North Beach, with Moonpool | Ula | 8 glints |
 
-**Ula is the only person in the world who sells maps.** Tamarak, Cedarhearth, Fort Rostock, the Southern Forest and everything north of Cedarhearth can be walked, but lie in fog for good.
+Until 0.107 Ula was the only person in the world who sold maps. Tamarak, Cedarhearth, Fort Rostock, the Southern Forest and everything north of Cedarhearth could be walked, but lay in fog for good.
 
-## The proposal
+## The six new ones
 
 [![Six new maps, where each is sold, and what it shows](art/maps-for-sale.jpg)](art/maps-for-sale.jpg)
 
@@ -24,7 +24,7 @@
 | | Map | Sold by | Why them | Shows | Price |
 | ---: | --- | --- | --- | --- | ---: |
 | 1 | Map of the East Road | **Mab**, at the halfway fire | "I keep the kettle on for people who've just realised how far it is." The fog begins at the fire | Chum's Toll, the mill, Fort Rostock | 8 |
-| 2 | Map of the Timber Road | **Aldous**, at Saint Jonn's Bridge | Is already asked the way to Cedarhearth | Cedarhearth, the logging camp, Talon Bend, Keg Lake | 10 |
+| 2 | Map of Cedarhearth | **Aldous**, at Saint Jonn's Bridge | Is already asked the way to Cedarhearth | Cedarhearth, the logging camp, Talon Bend, Keg Lake | 10 |
 | 3 | Map of the Marsh | **Dov**, at the edge of Tamarak | Stands at the western edge, where you come in | Tamarak, the Cattail Shallows, the Low Meads | 10 |
 | 4 | Map of the Southern Forest | **Wynn**, by the charcoal fire | Draws it in charcoal | The forest, as far as it is built | 12 |
 | 5 | Map from the Tower | **Tam**, at Cedarhearth's tower | Looks at it all day | The North Moor, the north wood, the Notch, Crosswind, the Bald Downs, the Jam | 14 |
@@ -38,46 +38,43 @@ By the drop rates of today, and selling everything: 8 glints are about 11 hounds
 
 ### Left in fog on purpose
 
-- **The deep woods past Fort Rostock.** They are left off every map already. Oswin could have a line about it: "A map? I've a list. It's people who went to draw one."
+- **The deep woods past Fort Rostock.** They are left off every map already. Ask Oswin for one: "A map? I've a list. It's people who went to draw one."
 - **Smuggler's Rest and Ebbrock.** Hidden places are on no map and no sign.
 - **The crack into the hive and the hidden way at the ford.** No map gives a hint of them.
 - **Old Marrow.** Wynn's map shows the forest and says nothing about a bear.
 
-### Draft words
+### What they say
+
+*Drafts, in the game as they stand. Change them in [maps.json](../game/data/maps.json).*
 
 | Map | Under its name in the shop | As it changes hands |
 | --- | --- | --- |
 | East Road | From the halfway fire to the gate of Fort Rostock. | "There's the bar at Chum's Toll, there's the mill, there's Fort Rostock. The brown ring is this kettle. You're in it." |
-| Timber Road | Cedarhearth, the logging camp and the first two lakes. | "That's the way to Cedarhearth, and the camp past it. Jonn's own, copied fair. He'd marked it all as 'straight on'." |
+| Cedarhearth | The way up, the logging camp and two lakes. | "That's the way to Cedarhearth, and the camp past it. Jonn's own, copied fair. He'd marked it all as 'straight on'." |
 | Marsh | Tamarak, the shallows and the Low Meads. | "It's the marsh as the eels have it. The pale parts hold you. The dark parts I left dark." |
 | Southern Forest | Drawn in charcoal. Don't rub it. | "That's the wood, and the smudge is my thumb. I can't be drawing everything that moves in there." |
-| Tower | The moor, the north wood and the lakes, as far as Tam can see. | "That's everything I can see from up there. Where it stops, I'd have to stand on the rail." |
+| Tower | The moor, the north wood and the lakes. | "That's everything I can see from up there. Where it stops, I'd have to stand on the rail." |
 | Longreach | Sinners Refuge and the long lake. Folded by another hand. | "It was somebody's. They got here, so they didn't need it." |
 
-## Tried on a scratch copy
+## How people find out
 
-[![The map under M with all ten, the East Road alone, and the far north](art/maps-for-sale-tried.jpg)](art/maps-for-sale-tried.jpg)
+[![The map under M: all ten, the marsh and the forest, and the far north](art/map/far.jpg)](art/map/far.jpg)
 
-*Linux, 1 January, in a copy that was thrown away. Not tried in shared play, nor on a Mac.*
+- **The line under the map names whoever has the map you need.** At Chum's Toll it is Mab, in the Southern Forest it is Wynn. Until now it said Ula everywhere.
+- **It never names somebody in country you have yet to see.** It speaks of the part you stand in, or of a map that is sold there. If you have those, it says only that the rest is fog.
+- **Ula can be asked who draws the rest:** "Whoever lives at the edge of it. I only draw where I've been lost. Ask the last person before the road goes strange."
 
-- **All six sell with no new code.** Each refuses somebody who is too poor, sells once, and can't be bought from the wrong person. The fog lifts where it should.
-- **Five checks in `tests/atlas.gd` fail,** as they should: they say that Fort Rostock, Cedarhearth and Tamarak have no map. They would be rewritten to expect the new ones.
-- **The shop pages themselves weren't looked at.**
+[The six shop windows](art/map/sellers.jpg).
 
-**What building it takes:**
-1. Six entries and their names in [maps.json](../game/data/maps.json), and six areas on `regions.png`.
-2. **One small change in code.** The line under the map sends everybody to Ula, even in Sinners Refuge. It should name whoever sells the part you stand in.
-3. The checks above, the [player guide](player-guide.md), and a new version, because host and players need the same data. Old saves keep the maps they have.
+**The painting under M isn't to scale,** and it is roughest in the far north. Sinners Refuge isn't drawn on it at all, so only its name shows.
 
-**The painting under M isn't to scale,** and it is roughest in the far north. Sinners Refuge isn't drawn on it at all, so only its name would show.
+## What to watch for
 
-## The smallest experiment
+- **Do people buy before they set out, or after they get lost?** If nobody misses a map until they are lost, the price is wrong or the seller stands in the wrong place.
+- **Does anybody ask a friend where a map came from?**
 
-**Build the first two, the East Road and the Timber Road,** and watch a few friends play. Do they buy before they set out, or after they get lost? Does anybody ask where a map came from? If nobody misses a map until they are lost, the price is wrong or the seller stands in the wrong place, and four more would have the same fault.
+## Chosen for the prototype, not yet by the creator
 
-## For the creator to decide
-
-1. **Who sells them.** *Proposed:* the six above. The other way is that Ula sells all of them. That is simpler to find, but then nobody has a reason to look for a map anywhere else.
-2. **The prices.** *Proposed:* 8 to 14, rising with the distance.
-3. **Whether Sinners Refuge is on a map.** *Proposed:* yes, because signposts name it already. But only from Marl, so that nobody sees it before they have been there.
-4. **Maps as pay.** The first direction also names quest rewards. Today only Orris can give one. Another giver needs a little code, and a job to give it for.
+1. **The sellers, the prices and the words** above were proposed here and built as they stood.
+2. **Sinners Refuge is on a map,** because signposts name it already. But only on Marl's, so that nobody sees it there before they have been.
+3. **Nobody new gives a map as pay.** The first direction also names quest rewards. Today only Orris gives one. Another giver needs a little code, and a job to give it for.

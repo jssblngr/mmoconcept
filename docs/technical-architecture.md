@@ -1132,6 +1132,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Tests press it** with `scene.dev.use("lesson")`. What asks first waits for `sure()`.
 - **`make_way`** in coast.gd closes whatever is open, for the panel, the list of places and the weather.
 
+## 0.107 · The rest of the map
+
+- **Six more entries in [maps.json](../game/data/maps.json), and six more colours on `regions.png`.** Selling, paying, saving and the fog are as they were in [0.55](#055--the-map-and-the-signposts). [atlas.py](../tools/atlas.py) keeps the corners of each part (`FAR`), and lays the new ones only on what no map had.
+- **`fog_line` in [atlas.gd](../game/atlas.gd)** puts the words under the map together. `wanting` finds the map: that of the part you stand in, or else one whose seller stands in the same part. Each map says for itself who has it (`ask`).
+- **It is the client's own picture** of where residents stand and which maps are owned. The server is asked nothing new, and no message changed. The protocol went up only because both ends need the same maps.
+
 ## 0.106 · Anywhere at once
 
 - **`teleport` in server.cfg** ([settings.gd](../game/server/settings.gd)) sets `teleports` on the world, as a development server does by itself. The welcome says so, and [dev_list.gd](../game/dev_list.gd) then puts the list of places on the panel. That only shows or hides a button.

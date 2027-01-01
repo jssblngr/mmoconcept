@@ -146,6 +146,7 @@
 			"topics": {
 				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers.",
 				"How do you make a map?": "I walk until I’m lost, then I go home and draw the last place I was sure of. The rest is fog, and I leave it as fog. A map that guesses is a story. I sell stories too, but not to people with boots on.",
+				"Who draws the rest?": "Whoever lives at the edge of it. I only draw where I’ve been lost. Ask the last person before the road goes strange.",
 				"The northern lagoon": "There were two flat stones on the shore once, a long run apart. They did something, if two people agreed on it. Nobody had in years. Then a gale had them."
 			}
 		},
@@ -316,7 +317,8 @@
 			"topics": {
 				"Why four blockhouses?": "So that every wall has two of them looking along it. The top floor leans out so you can see your own feet, and whatever is chewing on them.",
 				"Quiet posting?": "I had one of those once. Lovely. Nobody to blame for anything.",
-				"Who’s on that list?": "I’ve forty on the list who went out that way. I haven’t crossed them off. It’s bad for the paper."
+				"Who’s on that list?": "I’ve forty on the list who went out that way. I haven’t crossed them off. It’s bad for the paper.",
+				"Have you a map of the woods?": "A map? I’ve a list. It’s people who went to draw one."
 			}
 		},
 		"boatwright": {

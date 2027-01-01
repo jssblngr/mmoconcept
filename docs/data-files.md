@@ -194,10 +194,12 @@ Since 0.48 **landmarks.json** is the list that **Go to a place…** on the devel
 
 Since 0.55 **maps.json** holds the parts of the world map a traveller can own.
 
-- **`charts`** — one entry per map: `title`, a short `note`, the `color` it has in `game/art/map/regions.png`, and `handed`, what is said as it changes hands. One of them has `"start": true`. The others have either a `seller` and a `price`, or `given_by`, the resident whose pay it comes with (only Orris pays anyone so far).
+- **`charts`** — one entry per map: `title`, a short `note`, the `color` it has in `game/art/map/regions.png`, `handed`, what is said as it changes hands, and `ask`, the line under the map that says who has it. One of them has `"start": true`. The others have either a `seller` and a `price`, or `given_by`, the resident whose pay it comes with (only Orris pays anyone so far).
 - **`labels`** — names written on the map: a `place` from names.json, `at` in pixels on the painting, and the `chart` it appears with.
 
-**To change what a map uncovers,** repaint `game/art/map/regions.png` in that map’s colour with a hard-edged brush. Anything in no map’s colour stays fog.
+**To change what a map uncovers,** repaint `game/art/map/regions.png` in that map’s colour with a hard-edged brush. Anything in no map’s colour stays fog. `python3 tools/atlas.py --regions` draws the whole picture again from the corners in that file, so if you repaint by hand, don’t run it.
+
+**To add a map,** give it an entry with a colour of its own, paint its part in that colour, and write at least one name on it. Any resident can sell it. Nothing else needs changing but the version, because host and players need the same file.
 
 **To move the land under the marker,** change the pairs of points in `tools/atlas.py` (metres east and north, then the pixel on the painting) and run it with Python. It leaves your `regions.png` alone. `tests/atlas.gd` says if the land folds over itself or a label is on the wrong map.
 
