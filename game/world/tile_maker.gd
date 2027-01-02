@@ -37,6 +37,7 @@ var _wanted: Array[String] = [] # models being loaded for it
 var _held := []                 # and those that are, so that they stay
 var _stands := []
 var _caves := []
+var _taken := false
 
 func _init(stream_: Node3D,key_: Vector2i,path_: String):
 	stream = stream_
@@ -97,6 +98,10 @@ func send(what: Callable):
 		return
 	_task = WorkerThreadPool.add_task(what.bind(_job),true,"tile")
 
+# Whether it is still reading the ground (ahead.gd).
+func reads() -> bool:
+	return not _taken and not _todo.is_empty()
+
 # Whether the other core is through. In a hurry, waits until it is.
 func settled() -> bool:
 	if _task<0:
@@ -142,6 +147,7 @@ static func set_out(job: Dictionary):
 func take_in() -> int:
 	if not settled():
 		return WAIT
+	_taken = true
 	if _job.tile:
 		_job.tile = map.adopt(_job.tile,_job.around)
 		if _job.has("edges"):

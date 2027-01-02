@@ -67,6 +67,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
 | `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0115--nobody-cuts-a-corner), the test is stricter, and a day has a number |
+| `tibb`, 2 January | Red by luck on a branch: too far from home for a tenth of his nights. One set of three days in fifty is like that | [His days have a number](#after-0117--what-stands-across-an-edge) |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -3795,9 +3796,61 @@ Version 0.118.0, protocol 109, archive 36, tile check `d86ef9b6f557`. [The spec]
 - **Before the change,** on `main` as it was at 0.115.1: 20 suites with the seven gameplay ones among them, and `life.sh`, `shared.sh`, `online.sh`, `gm.sh` and `born.sh`. All passed.
 - **The first version,** with the keys in the bar's place: 23 suites and `tools/emotes.sh` here, and everything there is on [GitHub](#tests-that-run-by-themselves). 0 failures.
 - **With the panel, 0.116.1 and the common dress, Linux, Godot 4.7.2, 0 failures:** emotes, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, picture, chat, wire, cast, tools, dev_panel, system, chunking, gm, bar, content, amulet, satchel, refuge, key_items, map_window, stride, clothes, worn, guise, hair, tidings and respawn. And with a server: emotes, life, gm, born, shared and online.
-- **Then [holding on](#0117--holding-on) was joined in,** which took the version this had, so it is 0.118.0. All of it runs again on [GitHub](#tests-that-run-by-themselves) as it is now, and it goes to `main` only when everything there has passed. Who mends somebody puts an end to an emote, and whose hand only rests on a friend who is well does not.
+- **Then [holding on](#0117--holding-on) was joined in,** which took the version this had, so it is 0.118.0. All of that passed on [GitHub](#tests-that-run-by-themselves). [What stands across an edge](#after-0117--what-stands-across-an-edge) came after it, and everything runs there once more with that. Who mends somebody puts an end to an emote, and whose hand only rests on a friend who is well does not.
 - **What it costs:** somebody who dances or sits takes 0.12 ms of a frame more than somebody who stands, on this Linux machine. Twenty at once would be 2.5 ms. Nobody has seen twenty at once.
 - **Not tried on a Mac.**
+
+## After 0.117 · What stands across an edge
+
+Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)
+
+**Mac route, three minutes, alone (F5).** There is little to see. What Linux can't tell is whether it runs as smoothly as before.
+1. **Shift+F12, Go to a place…, Sinners Refuge,** under The Upper Lakes. Run off at once. Does it catch in the first seconds?
+2. **Go in at the Overdue,** some 45 m to the north-east. The edge of a tile runs right through it. Walk round the table at its western end and along the dresser: you slide past both and never stand in them. So does Nance.
+3. **Run along the lake for two minutes.** A tile's edge comes every 192 m. Is it as smooth as it was?
+
+**What was wrong.** In solo play a tile was laid out for walking only when somebody asked about a place inside it. What stood on it and reached over its edge wasn't there until then. 1,443 things on 507 of the 1,302 tiles do reach over, by up to 8.74 m (a house at Sinners Refuge).
+
+**Confirmed in the solo game,** with the code as it was:
+
+| | Without a screen | In the drawn game |
+| --- | --- | --- |
+| A traveller, steered across the edge at the Overdue | 0.415 m into something | Saved by luck: the grass lays out what is within 60 m of them, some 26 ms after they come |
+| Residents, on all 58 ways of Sinners Refuge | 6 lead through something, Nance from her table to the dresser by 0.871 m | 6 of 708 walks, Nance by 0.86 m and Fenn by 0.50. They walk while the traveller is up to 110 m away, and the grass only reaches 60 |
+| The same now | 0.000 m, and 0 of 58 | 0 of 708 |
+
+So whoever plays alone could see a resident walk through a corner from across the village, and hardly ever do it themselves.
+
+**What is done.**
+- **Nobody can miss it any more.** Before a place is looked over for the first time, every tile within 12 m of it is laid out. That holds for solo play, residents, creatures, arrows, and the server too.
+- **And it is ready beforehand.** The nine tiles round the traveller are read and sorted on another processor core, one at a time, the nearest first ([ahead.gd](../game/world/ahead.gd)). They are there 0.1 to 0.2 seconds after arriving anywhere.
+- **Laying out a tile got cheaper,** because the sorting is done once and not for each who walks there.
+
+**What it costs,** on Linux at 2.1 GHz, twice each on a quiet computer, before and after:
+
+| | Before | After |
+| --- | --- | --- |
+| A step on open ground | 3.15 to 3.27 µs | 3.19 to 3.27 µs |
+| A step between the houses of Pebblewick | 9.11 to 9.34 µs | 9.12 to 9.23 µs |
+| A step beside an edge | 3.38 to 3.40 µs | 3.34 to 3.39 µs |
+| A step in the Overdue | 16.58 to 16.65 µs | 16.19 to 16.38 µs |
+| Laying out a tile that has been read, on the main thread: middle, and worst of all | 0.60 and 4.9 ms | 0.17 and 1.45 ms |
+| The same in the running game | | 0.29 and 0.59 ms |
+| Reading a tile, working out what blocks, and now sorting it: middle, and worst of all | 4.6 and 13.4 ms, on the main thread unless the picture had read it | 5.5 and 16.8 ms, on another core |
+| Nine tiles at once, as the server does when somebody arrives: middle, and worst | 55 to 56 and 94 ms | 57 and 94 ms |
+| The heaviest step of a solo run over several edges | 1.92 to 2.20 ms | 1.81 to 1.87 ms |
+| Looking whether anything is missing, each frame | | 0.015 ms, 0.09 at worst |
+| Memory after that run, with 16 tiles laid out before and 33 after | 414 MB | 419 MB |
+
+- **New, `tests/edges.gd`,** half a minute, 446 checks. Nothing on any tile reaches further than is allowed for. 415 walks toward what reaches over an edge, all over the map, each by somebody who has just come and by somebody who knows it all: the first gets no deeper into anything than the second. The solo game: the traveller at the Overdue, and the residents' ways there. Running over two edges without one tile laid out in a step. Arriving beside an edge. A neighbour that comes while a tile is being read. A tile that can't be read. **On the code as it was it fails 397 times:** 389 of the walks, the worst by 1.022 m, the traveller at the Overdue, four of Nance's ways, and the rest because the tiles aren't ready. (It had 442 checks then.)
+- **Does it notice?** Four mistakes were made on purpose, one at a time: not looking over the edge, not reading ahead, looking only 6 m over the edge, and forgetting a neighbour that came meanwhile. Each failed it.
+- **`tests/folk.gd` no longer lays everything out beforehand.** It had to, and that hid this fault.
+- **On several cores,** with the picture's tiles and the ground's read in turn: 700 m walked three times, 0 failures, and every tile's lists as if made alone. Taking tiles in and out again leaves the same as starting afresh, over 2,640 cells.
+- **Before the change, on 0.115, Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), crossings, workshop, plots, tibb, reach, smooth, expedition, relief, folk, care, leaks, walls, tiles and ways, `life.sh`, and with a server and two players `shared.sh` and `tibb.sh`.
+- **After it, joined with 0.116, 0 failures:** the same again but crossings, workshop and relief, which passed with the change on 0.115. Also edges, banks, cabin, chunking, danger, doorway, haul, hive, roofs, stride, weather and wisp, and `online.sh`, `fallow.sh` and `snow.sh`. [GitHub](#tests-that-run-by-themselves) ran everything there is. Only `tibb` was red, by luck. Joined with 0.117 the quick ones again, here, and everything there.
+- **Why `tibb` was red:** he was more than 45 m from home for a tenth of his nights, and the dice of his three days were thrown anew each time. With numbered dice he walks the very same way with the code from before this change, and of 52 sets of days that code fails one too. In that one he changes his mind on his way home, twice, and goes all the way back to the end of the pier. The days have a number now, as in `tests/folk.gd`. Whether a child may be out there at midnight once in some 150 nights is the creator's to say. Nothing about him was changed.
+- **Left alone:** where two tiles meet on a shore, a few of the circles along the water are only known if the neighbour was read first: 1,472 of 244,176, on 393 tiles. It goes by the order in which they come, on the server too. Nobody gets into the water by it. They stop there where they would otherwise slide along. It is older than this.
+- **Not tried on a Mac.** Not measured: a full server.
 
 ## 0.117 · Holding on
 
@@ -3916,7 +3969,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 
 **Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
 
-- **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, by the Overdue at (6143.2, 9651.9): Nance, and a traveller as well, walk 30 cm deep through something that stops them once the next tile is there. The server always has the tiles round a traveller. It is older than this.
+- **Left alone then, and put right since:** in solo play what stands across a tile's edge wasn't there until something touched that tile ([after 0.117](#after-0117--what-stands-across-an-edge)).
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
 
