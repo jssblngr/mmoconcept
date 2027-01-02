@@ -42,7 +42,7 @@ None is taken from a real person or a photograph. Number 1 of each body is the p
 | `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, jowls, slack neck, long ears, age spots, wiry white brows |
 | `human_m_4` | Roguish | The man of the painting, about 35 | Broad jaw, short straight nose, thick low brows, two days' beard, an easy half smile. Short brown ringlets with a lock over the brow |
 | `human_m_5` | Stalwart | From the southern islands, about 50 | Big and broad, a wide nose, heavy jaw, calm eyes, long loose black hair |
-| `human_m_6` | Earnest | Of South Asian forebears, about 19 | Slight and large-eyed, soft brows, a narrow chin, black waves. He is trying very hard to get it right |
+| `human_m_6` | Earnest | Of South Asian forebears, about 19 | Slight and large-eyed, soft brows, a narrow chin, black hair swept back. He is trying very hard to get it right |
 | `human_m_7` | Gallant | From the hot coast, about 40 | A long face and a nose to cut a headwind with, strong dark brows, a close beard shadow, one corner of the mouth up |
 | `human_m_8` | Fatherly | Of West African forebears, past 70 | Broad and lined, white at brow and crown, full lips, bags under warm eyes. Half the harbour calls him uncle |
 | `human_f_1` | Poised | The woman of the painting, about 30 | Strong level brows, high cheekbones with sun on them, full lips, a steady look, tight dark coils |
@@ -51,8 +51,8 @@ None is taken from a real person or a photograph. Number 1 of each body is the p
 | `human_f_4` | Knowing | From southern Asia, about 52 | Fine arched brows, long straight nose, shadowed eyes, one corner of the mouth up, greying hair in a low knot |
 | `human_f_5` | Unbowed | An elder of the high plains, past 70 | Broad cheekbones, folded lids over bags, deep lines, a strong mouth but kind eyes, long white hair |
 | `human_f_6` | Impish | Of East Asian forebears, about 20 | A small round chin, quick dark eyes, a short nose, black hair. Whatever it was, she did it |
-| `human_f_7` | Salty | A skipper from the western fishing ports, about 45 | Salt-red and freckled, a square jaw, sea-green eyes with the first lines round them, reddish hair |
-| `human_f_8` | Gracious | Of East African forebears, past 60 | Long and fine-boned, a high forehead, large calm eyes, silver coming into the hair |
+| `human_f_7` | Salty | A skipper from the western fishing ports, about 45 | Salt-red and freckled, a square jaw, sea-green eyes with the first lines round them, a red plait over one shoulder |
+| `human_f_8` | Gracious | Of East African forebears, past 60 | Long and fine-boned, a high forehead, large calm eyes, silver plaits round her head |
 | `halfling_m_1` | Merry | The man of the painting, about 50 | A fine big nose, deep laughing cheeks, tufted brows, russet curls |
 | `halfling_m_2` | Freckled | Ginger, not yet 25 | Freckled all over, snub nose, green eyes, ears he hasn't grown into |
 | `halfling_m_3` | Hearty | Of African forebears, about 40 | Heavy and round, broad cheeks, a great smile, short coils |
@@ -107,8 +107,8 @@ None is taken from a real person or a photograph. Number 1 of each body is the p
 | `elf_m_4` | Patient | Of South Asian forebears, about 50 | Broader than most Elves, a big curved nose, heavy brows, dark waves going grey |
 | `elf_m_5` | Restless | From the far north, about 35 | Freckles, a nose that was broken once, blue eyes, copper hair with shaved sides |
 | `elf_m_6` | Dreamy | From the dry western valleys, about 25 | A wide smooth brow, sleepy dark eyes, full lips, long black hair |
-| `elf_m_7` | Sombre | Of West African forebears, past 80 | Hollow-cheeked and grave, deep-set eyes, white brows and hair |
-| `elf_m_8` | Genteel | From the green south, about 60 | Raised brows over heavy lids, a fine curved nose, green eyes, grey waves |
+| `elf_m_7` | Sombre | Of West African forebears, past 80 | Hollow-cheeked and grave, deep-set eyes, white brows, long white hair half up |
+| `elf_m_8` | Genteel | From the green south, about 60 | Raised brows over heavy lids, a fine curved nose, green eyes, ash-grey hair swept back |
 | `zo_f_1` | Assured | The woman of the painting, about 40 | Sweeping dark brows, high cheekbones, a strong jaw, a level look and a slight smile |
 | `zo_f_2` | Ruddy | A northerner, about 20 | Freckled to the crown, green eyes, a turned-up nose, copper plaits, laughing |
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
