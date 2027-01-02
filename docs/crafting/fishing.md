@@ -172,7 +172,7 @@ What is left over stays in the satchel. *Selling by the so many began in 0.84.1,
 | Hunting, 50 ranks | 20 to 59 |
 | Hunting, 200 ranks | 33 to 108 |
 
-From 0.84.1 until then it was 30 to 35 in the first hour and 70 to 74 for somebody skilled. Before that, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
+From 0.84.1 to 0.116.0 it was 30 to 35 in the first hour and 70 to 74 for somebody skilled. Before that, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
 
 One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.12 to 0.15 ms a tick.
 
