@@ -12,12 +12,13 @@ const Face = preload("res://face.gd")
 const SHEET := "res://art/painted/wear.jpg"
 # The skull of each body as every new face has it, at rest and in metres: across, how high
 # the crown is, front to back, and half as wide and half as deep as it is at the brow. No
-# two Minou have the same.
+# two Minou have the same. Never measure across the ears: a Halfling's start 6 cm below the
+# crown and are 2 cm further out.
 const SKULL := {
 	"human_m": [.007,1.787,-.010,.084,.094], "human_f": [.001,1.760,-.046,.068,.085],
 	"elf_m": [.0,1.880,-.068,.075,.092], "elf_f": [.0,1.831,-.053,.066,.085],
 	"dwarf_m": [.0,1.391,-.029,.092,.101], "dwarf_f": [.009,1.366,.0,.077,.098],
-	"halfling_m": [.013,1.109,-.008,.088,.095], "halfling_f": [.008,1.059,-.025,.084,.089],
+	"halfling_m": [.013,1.109,-.008,.070,.095], "halfling_f": [.008,1.059,-.019,.073,.083],
 	"zo_m": [.0,2.136,-.002,.101,.113], "zo_f": [.0,2.109,-.042,.096,.103],
 	# Their eyes are high, so theirs are the skulls lifted 3 cm: a hat sits up between the ears.
 	"fen_m_1": [.004,1.826,-.047,.082,.108], "fen_m_2": [.005,1.827,-.044,.080,.104], "fen_m_3": [.004,1.825,-.043,.091,.102],
@@ -40,13 +41,13 @@ const HATS := {
 		[.0,-.018,"steel",STEEL,1.05],[.30,-.014,"steel",STEEL,1.05],[.62,.0,"steel",STEEL,1.0],[.84,.020,"steel",STEEL,1.0],[.96,.042,"steel",STEEL,.96],[1.0,.054,"steel",STEEL,.92],
 		[1.035,.055,"steel",DARK,1.0],[1.04,.072,"steel",DARK,1.0],[1.01,.074,"steel",STEEL,.7],
 		[1.15,.080,"steel",STEEL,1.0],[1.34,.092,"steel",STEEL,1.04],[1.48,.104,"steel",STEEL,1.12],[1.495,.110,"steel",DARK,1.2],[1.46,.110,"steel",DARK,.6],[1.15,.090,"steel",STEEL,.42],[1.0,.082,"steel",STEEL,.35]]},
-	"straw": {"rim": .072, "tilt": .12, "sides": 26, "rings": [
+	"straw": {"rim": .072, "tilt": .12, "sides": 28, "rings": [
 		[.0,-.034,"straw",null,1.05],[.45,-.032,"straw",null,1.05],[.80,-.020,"straw",null,1.0],[.97,.010,"straw",null,.98],[1.02,.050,"straw",null,.92],
 		[1.05,.051,"cloth","band",1.0],[1.06,.076,"cloth","band",.9],[1.04,.078,"straw",null,.75],
 		[1.30,.078,"straw",null,1.0],[1.72,.086,"straw",null,1.05],[2.08,.104,"straw",null,1.08],[2.10,.108,"straw",null,.8],[1.70,.092,"straw",null,.5],[1.0,.084,"straw",null,.36]]},
-	"cap": {"rim": .080, "tilt": .20, "sides": 24, "rings": [
-		[.0,-.040,"knit",null,1.05],[.34,-.038,"knit",null,1.05],[.70,-.022,"knit",null,1.0],[.94,.006,"knit",null,1.0],[1.02,.040,"knit",null,.92],
-		[1.03,.042,"knit",null,.6],[1.15,.046,"knit",null,1.08],[1.18,.064,"knit",null,1.05],[1.14,.082,"knit",null,.95],[1.0,.084,"knit",null,.5]]},
+	"cap": {"rim": .080, "tilt": .12, "sides": 24, "rings": [
+		[.0,-.030,"knit",null,1.05],[.34,-.028,"knit",null,1.05],[.70,-.012,"knit",null,1.0],[.92,.014,"knit",null,1.0],[1.0,.046,"knit",null,.92],
+		[1.01,.048,"knit",null,.6],[1.10,.052,"knit",null,1.08],[1.13,.070,"knit",null,1.05],[1.09,.090,"knit",null,.95],[.97,.094,"knit",null,.6],[.86,.086,"knit",null,.35]]},
 	"felt": {"rim": .070, "tilt": .12, "sides": 32, "droop": .030, "turned": .062, "rings": [
 		[.0,.004,"cloth",null,1.08],[.36,.0,"cloth",null,1.05],[.66,.004,"cloth",null,1.0],[.86,.018,"cloth",null,.98],[.97,.040,"cloth",null,.92],[1.01,.060,"cloth",null,.84],
 		[1.03,.064,"cloth","band",.9],[1.03,.071,"cloth","band",.8],[1.02,.073,"cloth",null,.70],
@@ -58,8 +59,9 @@ const HATS := {
 }
 # A Minou's brow is high and their ears are where the crown goes: a narrower brim, pushed
 # further back, or it hides their eyes from above. A Halfling's hat is a size smaller. How
-# wide the brim is, how much further back it sits, and how much higher.
-const FIT := {"fen": [.56,.27,.004], "halfling": [.80,.07,.010]}
+# wide the brim is, how much further back it sits, how much higher, and how much wider what
+# is worn over the hair has to be, to go round a Halfling's ears.
+const FIT := {"fen": [.56,.27,.004], "halfling": [.90,.07,.010,.016]}
 static var _made := {}
 static var _paint: ShaderMaterial
 
@@ -116,13 +118,22 @@ static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array) -> Arr
 	var middle := Vector3(bone[0],bone[1]-.05,bone[2])
 	var lean := Transform3D(Basis(Vector3.RIGHT,hat.tilt+fit[1]),middle)*Transform3D(Basis.IDENTITY,-middle)
 	var around := Vector2(bone[3]+ROOM,bone[4]+ROOM)
+	if hat.get("over",false) and fit.size()>3:
+		around.x += fit[3]
 	var droop: float = hat.get("droop",0.0)
 	var turned_up: float = hat.get("turned",0.0)
+	# How far down its square of the sheet a ring is, and which way that is going.
 	var down := 0.0
+	var onward := 1.0
 	for i in rings.size():
 		var ring: Array = rings[i]
 		if i>0:
-			down += Vector2((ring[0]-rings[i-1][0])*around.y,ring[1]-rings[i-1][1]).length()
+			# At the end of the square it turns back, and always at a ring. Halfway between two,
+			# the little that is left of the square would be drawn out over all of the gap.
+			var on := Vector2((ring[0]-rings[i-1][0])*around.y,ring[1]-rings[i-1][1]).length()/.13
+			if down+on*onward>1.0 or down+on*onward<0.0:
+				onward = -onward
+			down += on*onward
 		var own = ring[3]
 		var tint: Color = own if own is Color else Color(colours[1] if own is String and colours.size()>1 else colours[0] if colours else "8a7a60")
 		for s in sides+1:
@@ -134,9 +145,10 @@ static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array) -> Arr
 			# Its brim is turned up behind, and soft in front.
 			var sag: float = -turned_up*brim*2.0*smoothstep(-.35,.95,cos(way))+droop*(brim*2.0*(.55+.45*sin(way*2.0+.8)+.35*sin(way*3.0-1.1))+(.22*sin(way*2.0-.6) if ring[0]>.3 and ring[0]<1.0 else 0.0))
 			batch.set_color(Color(tint.r,tint.g,tint.b)*(ring[4]*.5))
-			# Twice round the square and back, so that no seam shows.
-			var u := absf(fposmod(s*4.0/sides,2.0)-1.0)
-			batch.set_uv((STUFF[ring[2]]+Vector2(.02+.96*u,.02+.96*absf(fposmod(down/.13,2.0)-1.0)))*.5)
+			# Twice round the square and back, so that no seam shows. Towards the crown there is
+			# less of it to go round, so it narrows in four gores, as a knitter takes in stitches.
+			var u := .5+(absf(fposmod(s*4.0/sides,2.0)-1.0)-.5)*minf(ring[0],1.0)
+			batch.set_uv((STUFF[ring[2]]+Vector2(.02+.96*u,.98-.96*down))*.5)
 			batch.set_smooth_group(0)
 			batch.add_vertex(lean*Vector3(bone[0]+out.x,bone[1]+ROOM+fit[2]-ring[1]-sag,bone[2]+out.y))
 	for i in rings.size()-1:
