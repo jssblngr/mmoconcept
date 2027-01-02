@@ -3767,9 +3767,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.121 · Five more for each people
+## 0.122 · Five more for each people
 
-Version 0.121.0 and protocol 112: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
+Version 0.122.0 and protocol 113: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
 
 **Mac route, ten minutes alone** (F5).
 1. **Plash's mirror, as a Dwarf man.** The five new ones are the last in the row. Try Bristle and War plait. Do the pictures still fit the page, and can you tell them apart?
@@ -3789,7 +3789,7 @@ Version 0.121.0 and protocol 112: host and players update together. Archive 36 a
 - **Looked at in pictures:** every new style on both bodies, from the front, the side and behind, in dark and light hair. What hangs, over a shirt, plate, a tabard, mail and the painted cloak. Running, swinging, hooded and under a helm. The mirror, as a Human, a Dwarf, a Knott and a Frosk.
 - **Not seen:** anything on a Mac, and the frame rate there.
 
-## 0.121 · Hair like hair
+## 0.122 · Hair like hair
 
 Only looks. [What was made](art/looks/hair/README.md#hair-by-hair)
 
@@ -3807,6 +3807,29 @@ Only looks. [What was made](art/looks/hair/README.md#hair-by-hair)
 - **`tests/clothes.gd` asks for loose hair to lie all the way down on plate,** and plaits part of the way. **`tests/hair.gd`** also checks that every hair says which way it runs, in both places it is written. 3,144 checks.
 - **Looked at in pictures:** every style on every body from the front, three-quarters, the side and behind. Long hair and plaits over a shirt, a coat, a cloak, mail, plate and a tabard. Running, swinging, hooded and under a helm. At the size of play. All ten pages of the mirror.
 - **Not seen:** anything on a Mac. It draws hair another way than Linux does here, and the gloss most of all. Frame rate in a crowd.
+
+## 0.121 · Hooked in the ring
+
+Version 0.121.0, protocol 112, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)
+
+**Mac route, five minutes, alone (F5).** F3 shows the coordinates.
+1. **Get a rod from Tarn,** on the West Pier by day, about (1300, 3927), or in the tavern after seven. Go to the beach just north of it, about (1315, 3944). **E** at the water, point at it, **E** to cast.
+2. **The first bite.** Leave the cursor out at the float. Do you see at once what the ring wants? Is filling it too long, too short, or right?
+3. **The first arrow.** Is your cursor where it should be? That was the thing to put right.
+4. **Ten fish.** Can you tell up from up and right without thinking? A little harder than before, or too much?
+5. **Rest the cursor on yourself** while you wait. The fish hooks itself. Restful, or too easy?
+6. **Click by mistake,** with a fish on. Nothing should happen. Then **Esc**, which should stop it.
+7. **Turn the view** and catch one more. Then one with the arrow keys, and one on a trackpad.
+8. **A bigger one,** if you are ready for it: an eel after dark, or a pollock off the end of the pier at high water.
+
+- **`tests/fishing.gd`:** the ring fills, runs back, and waits for whoever is in it; E doesn't hook; every kind is landed by so many right answers, no two the same running, and all eight ways come up; the way across, the next way to it, or nothing at all loses every kind; and in the game itself, in each of the three views, that all eight arrows mean what they show, for the cursor with 20 degrees to spare on either side and for the arrow keys, that the fish goes where the arrow points, that a click walks nobody off, and a mackerel from cast to satchel.
+- **Simulated anglers** now have a cursor that takes time to get somewhere, and two of them go round in circles, fast and at a crawl. Those caught every fish at first. They now catch nothing, and about one in eleven.
+- **Before the change,** on `main` as it was: fishing, hands, edges, combat, hunt, replay, route, settlement, tools, traveler and respawn. 11 of 11.
+- **After it, Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, fishing, hands, tools, chunking, content, accounts, sharing, select, wire, amulet, dev_panel, refuge, upper_marks, mayor, muse, water, lake_animals, edges, forge, bar, stride and system. With a server and two players: fishing (also with `NETEM="80 25 0.03"`), life, shared, online, hands and forge.
+- **Then `main` was joined in twice,** with [0.119.0](#0119--there-was-a-whole-hill) and [0.120.0](#0120--three-more-of-everybody), which took the versions this had, so it is 0.121.0. After the first the seven gameplay suites and 20 more were run again, and fishing, life, shared, online and hands with a server. After the second, which changed only looks, those seven and 14 more, and the same five with a server. 0 failures. Everything runs on [GitHub](#tests-that-run-by-themselves) as well.
+- **Found while checking:** Tarn still told everybody who borrowed a rod to press E again. They now say what the ring is for, in the five lines their window has room for.
+- **Looked at:** the ring and all eight arrows from each view, two by day and one by night (`tests/fishing_views.gd -- ring arrows`), and a film of a mackerel from cast to satchel with a real cursor.
+- **Not tried on a Mac,** nor by anybody's hand.
 
 ## 0.120 · Three more of everybody
 

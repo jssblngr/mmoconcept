@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.121.0
+# Thrice Owed · POC 0.122.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.121 · Five more for each people · 2 January
+## 0.122 · Five more for each people · 2 January
 
 **Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
 
-On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made again](#0121--hair-like-hair--2-january). Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.120.
+On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made again](#0122--hair-like-hair--2-january). Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121.
 
 ![One picture of each](art/looks/hair/five-more.jpg)
 
@@ -17,9 +17,9 @@ On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made aga
 - **Why a version:** an older game or server comes to no harm from the new numbers, but it puts the face's own hair in their place, and a choice made there would be lost without a word.
 - **On all eight faces.** The three later ones of every body were looked at in it too.
 - **Beards moved to the mirror's second page,** because sixteen hairstyles and a Dwarf's beards no longer fitted on one.
-- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0121--five-more-for-each-people)
+- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0122--five-more-for-each-people)
 
-## 0.121 · Hair like hair · 2 January
+## 0.122 · Hair like hair · 2 January
 
 **Creator direction.** "I'd like for you to improve the overall quality of hair - particularly the long hair styles. They still seem very low quality, blocky, etc. Lets make them much more hair-like. Also the first female halfling hair, the curly hair w/ the headband underneath, doesn't work or look right at all."
 
@@ -33,7 +33,23 @@ On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not t
 - **Curls are springs, plaits go over and under, locs are round.** The creator, of the flat curls in an early test: "this one from your test sheet does not look good at all :)"
 - **The Kerchief is right:** a band over the hairline, a fringe before it and the curls behind.
 - **The price:** hair is 4,800 triangles on average where it was 2,600, all of them drawn at any distance, as before. A whole traveller is at most about 29,700, and a townsperson with a beard and a spear 31,900: the test for them allowed 30,000 and allows 32,000 now. **The M1 Air has to say whether a crowd still runs smoothly.**
-- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0121--hair-like-hair)
+- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0122--hair-like-hair)
+
+## 0.121 · Hooked in the ring · 2 January
+
+**Creator direction.** "once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off." So a ring on the character that fills "over a second or so" in place of E, and "an 8 way direction minigame", "just marginally more challenging".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112. Archive 36 and tile check `d86ef9b6f557` as in 0.120.0. Nothing about a traveller is saved differently.
+
+![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
+
+- **A bite is hooked by holding the cursor on yourself,** in a ring that fills in 0.9 seconds. The server fills it.
+- **The fish pulls one of eight ways,** drawn by lot, never the same twice running. It goes where the arrow points.
+- **Each pull stays open about half a second longer.** Without that a slow simulated player lost a third of the fish. Now it lands 89 in a hundred, and it was 94 with left and right. Whoever watches still lands all.
+- **Stirring in circles** landed everything at first. An answer now has to be held for a fifth of a second.
+- **Fishing pays somewhat less,** because every fish takes a few seconds longer: 11 to 16 glints in a newcomer’s first hour, where it was 15 to 17.
+- **To watch on a Mac:** whether the ring is understood at once, and whether slantwise can be told from straight, above all on a trackpad.
+- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0121--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0121--hooked-in-the-ring)
 
 ## 0.120 · Three more of everybody · 2 January
 

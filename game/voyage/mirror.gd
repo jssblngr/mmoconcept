@@ -24,7 +24,7 @@ const SWATCH := 30.0
 const GAP := 5.0
 const PORTRAIT := 58.0
 # Two pages, when there is more to choose than one holds. The arrow keys run on
-# from the last of one to the first of the next. Beards were on the first until it had more hairstyles than room (0.121).
+# from the last of one to the first of the next. Beards were on the first until it had more hairstyles than room (0.122).
 const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.ORNAMENT],[Guise.BEARD,Guise.BEARD_TONE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 # A Minou and a Frosk man have no hair to choose, so everything fits on one.
 const BARE_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]

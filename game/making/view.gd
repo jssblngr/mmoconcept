@@ -36,6 +36,11 @@ func pressed():
 func steer(heading: Vector2,_offset: Vector2) -> Vector2:
 	return heading
 
+# Whether the cursor is what they play with just now, so that a click, which would
+# set them walking, is only a click. Esc still stops them.
+func pointing() -> bool:
+	return false
+
 # The thing a pose names, to put in somebody's right fist: the grip at the
 # origin, the working end along -z. Null leaves the hand empty.
 func tool(_name: String) -> Node3D:
