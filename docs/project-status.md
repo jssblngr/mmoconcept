@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "build everything you identified", of [the review below](#after-0120--a-review-of-the-first-hundred-hours--2-january). And of the slate in the inn: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It isn't built.
 
-**On the branch `claude/blissful-meitner-pfksgt`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121. Older saves open as they are.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121. Older saves open as they are.
 
 ![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
 

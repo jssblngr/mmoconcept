@@ -3800,7 +3800,7 @@ Version 0.122.0, protocol 113, archive 36, tile check `d86ef9b6f557`. Spoilers. 
 
 **Here on Linux.** With everything in: beckon, ailing, hearsay, supper, barley, content, picture, wire, wisp, strays, folk, coach, care, grip, cast, chunking, key_items, atlas, needs, ember, refuge, weapons, teachers, fishing, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, chat and gm, with `tools/life.sh`, `shared.sh` and `online.sh`: all pass. Before the small light also respawn, training, satchel, tidings, earth, mayor, moonstone, loan, tibb, halfway and leaks. "Before" is GitHub's full run on `main`, which was green. `accounts` failed once on the way and was right: in these files a `name` is somebody's, whom no player may be called after, and the light is nobody. It has a `title` now.
 
-**Again with the fishing ring of 0.121 merged in:** fishing, chunking, content, picture, wire, ailing, beckon, supper, key_items, route, accounts, sharing and select, all pass. GitHub runs the rest after the push.
+**Again with the fishing ring of 0.121 merged in:** fishing, chunking, content, picture, wire, ailing, beckon, supper, key_items, route, accounts, sharing and select, all pass. GitHub's full run then had one failure, in `tools/wisp.sh`, where two real players expected one light in the village and there are two now. The test asks the same of the fallen player's light as before, and no longer takes the village's own for it.
 
 ## 0.121 · Hooked in the ring
 
