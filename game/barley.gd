@@ -12,7 +12,7 @@ extends RefCounted
 # never sent. That they were asked and thanked are marks among the visits, which the
 # client has, for the key items.
 #
-# Afterwards Corrie wonders what they do down there (0.121). Whoever has stood on one of the
+# Afterwards Corrie wonders what they do down there (0.122). Whoever has stood on one of the
 # floors, however they got there, can say what colour it is, and is thanked for each of them
 # once. Where they have stood is known from where they have walked (walks.gd). And last there is
 # the one at the bottom: everybody who had a real part in her end is thanked for it once, as often
@@ -109,7 +109,7 @@ static func stood(book) -> Array:
 						out.append(region)
 	return out
 
-# Whether they have had a part in the end of the one at the bottom. Before 0.121 that was only
+# Whether they have had a part in the end of the one at the bottom. Before 0.122 that was only
 # written down where at least three were there, for the friends who walk in their sleep
 # (server/lucid.gd DEED). It counts as well.
 const STOOD := "stood_"

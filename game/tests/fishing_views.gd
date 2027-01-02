@@ -1,8 +1,9 @@
 # Renders of fishing gear (docs/crafting/fishing.md): Tarn's window with the ash rod
-# for sale, Nib buying fish, and what they say of somebody's fishing, and both rods in the hand. Look
+# for sale, Nib buying fish, and what they say of somebody's fishing, both rods in the hand, the ring
+# that hooks a fish and the arrows that say where it pulls, by day and by night. Look
 # at them, there is nothing here to pass. Needs xvfb.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" \
-#     godot --audio-driver Dummy --fixed-fps 60 --resolution 1280x720 -s tests/fishing_views.gd [-- rods | shop | nib | hooks]
+#     godot --audio-driver Dummy --fixed-fps 60 --resolution 1280x720 -s tests/fishing_views.gd [-- rods | shop | nib | hooks | ring | arrows]
 # Images go to user://views/.
 extends SceneTree
 
@@ -92,6 +93,8 @@ func run():
 		await wait(20)
 		await shot("satchel")
 		scene.panel.toggle()
+	if wanted.is_empty() or "ring" in wanted or "arrows" in wanted:
+		await fight(wanted)
 	if wanted.is_empty() or "rods" in wanted:
 		for rod in ["willow","ash"]:
 			if rod=="ash":
@@ -105,3 +108,45 @@ func run():
 			await wait(50)
 			await shot("rod-"+rod)
 	quit()
+
+# A line out from the beach, in each view: the ring empty, filling and full, and every arrow.
+func fight(wanted: Array):
+	const Fish = preload("res://making/fishing_fish.gd")
+	var size: Vector2 = root.get_visible_rect().size
+	var w = scene.making.works.west_water
+	for row in [[12.0,18,1],[12.0,11,0],[23.0,22,2]]:
+		scene.clock.hour = row[0]
+		scene.zoom = row[1]
+		scene.set_view(row[2])
+		scene.arrive(Vector2(1315,3944))
+		await wait(40)
+		scene.interact()
+		await wait(60)
+		var line = w.lines.values()[0]
+		line.to = Vector2(1307,3944)
+		w.splash(line)
+		line.fish = w.shoal.filter(func(f): return f.kind=="mackerel")[0]
+		line.fish.arrive(line.to,line.to)
+		line.fish.state = Fish.TAKING
+		line.wait = 0
+		line.left = 0
+		var name_ := "%d-view%d" % [int(row[0]),row[2]]
+		root.warp_mouse(size*Vector2(.3,.4))
+		await wait(40)
+		if wanted.is_empty() or "ring" in wanted:
+			await shot("ring-%s-empty" % name_)
+		root.warp_mouse(size*.5+Vector2(6,-4))
+		await wait(38)
+		if wanted.is_empty() or "ring" in wanted:
+			await shot("ring-%s-filling" % name_)
+		await wait(30)
+		# It took, and then each way it can pull.
+		for pull in range(1,9):
+			line.pull = pull
+			line.time = 9.0
+			line.done = mini(pull-1,line.needs)
+			await wait(40)
+			if wanted.is_empty() or "arrows" in wanted:
+				await shot("arrow-%s-%d" % [name_,pull])
+		scene.work("leave")
+		await wait(30)

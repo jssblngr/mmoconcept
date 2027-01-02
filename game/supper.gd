@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What somebody would like for their supper (0.121, data/supper.json): a fish, and a
+# What somebody would like for their supper (0.122, data/supper.json): a fish, and a
 # particular one. They say so in passing, to whoever comes by first thing.
 #
 # Nobody is given a task. Whoever has such a fish on them can hand it over, whether they

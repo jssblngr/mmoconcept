@@ -104,7 +104,7 @@ func owning():
 	check(Services.offers(b,"host").is_empty(),"Orris has no map for a stranger")
 	Services.answer(b,"host","map",true)
 	check(not b.has_chart("north_farms"),"and asking does not help")
-	# What anybody can ask him at any time (barley.gd), and any innkeeper (0.121, hearsay.gd).
+	# What anybody can ask him at any time (barley.gd), and any innkeeper (0.122, hearsay.gd).
 	var always := preload("res://barley.gd").offers(b,"host")+[[Hearsay.ASK,Hearsay.DATA.question]]
 	b.rats = 3
 	said = Services.answer(b,"host","pay",true)

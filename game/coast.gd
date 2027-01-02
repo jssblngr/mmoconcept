@@ -907,7 +907,9 @@ func _unhandled_input(event):
 						stop()
 						converse(id)
 						return
-				steer(not following and (fight.player.health>0 or drift.out()))
+				# A fish on the line is played with the cursor, and nobody walks off by a click.
+				if following or not stage.pointing():
+					steer(not following and (fight.player.health>0 or drift.out()))
 			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
@@ -2162,7 +2164,7 @@ func present(travel: Vector2, dt: float):
 			info.text += "    Above the land around %.1f m" % vista.prominence
 		if net and net.has_method("reading"):
 			info.text += "\n"+net.reading()
-	# A newcomer's first direction stays until it has been of use (0.121): until they have
+	# A newcomer's first direction stays until it has been of use (0.122): until they have
 	# something to learn from, or have learned it. Nothing else they are told is as needed.
 	var lost: bool = book.profession=="Traveller" and not book.learned() and not book.quest_hint()
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25) or lost) and (lost or not following) and not windows.any() and not talk.visible and not system.visible and fight.player.health>0

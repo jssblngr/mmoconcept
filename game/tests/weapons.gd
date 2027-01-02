@@ -231,7 +231,7 @@ func shop():
 		check(Services.reply(b,who,"Short",true).message==sold[who].short and b.arms==["Dagger"] and b.glints==had,"one glint short, at %s" % who)
 		check(Services.reply(b,"quay","Short",true).get("message","")!=sold[who].thanks and b.arms==["Dagger"],"and Tarn has none")
 		b.glints += 1
-		# Linnet says first what it is and what it isn't (0.121). Said once, and nothing is paid.
+		# Linnet says first what it is and what it isn't (0.122). Said once, and nothing is paid.
 		if sold[who].first:
 			check(Services.reply(b,who,"Short",true).message==sold[who].first and b.arms==["Dagger"] and b.glints==had+1,"%s says what it is good for" % who)
 		check((sold[who].first!="")==(who=="fletcher"),"which Linnet does, at more than twice the price")

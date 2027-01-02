@@ -1,6 +1,6 @@
 extends RefCounted
 
-# "Heard anything?" (0.121, data/hearsay.json). Whoever keeps an inn, a fire or a store has
+# "Heard anything?" (0.122, data/hearsay.json). Whoever keeps an inn, a fire or a store has
 # heard something from somebody who came through.
 #
 # They tell of a place where this traveller has never been, or of somebody they have never

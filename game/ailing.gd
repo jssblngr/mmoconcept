@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Who has hurt themselves today (0.121, data/ailing.json). A Healer who plays alone had
+# Who has hurt themselves today (0.122, data/ailing.json). A Healer who plays alone had
 # nobody to mend but Sella's sore hand and Barrow, and so learned next to nothing
 # (docs/review-0.120-hundred-hours.md). Now somebody in the village is always hurt, and so is
 # somebody further off.

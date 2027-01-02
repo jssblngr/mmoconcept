@@ -1,4 +1,4 @@
-# What somebody would like for their supper (0.121, supper.gd): who and which fish, said once in
+# What somebody would like for their supper (0.122, supper.gd): who and which fish, said once in
 # passing, brought by anybody who has one, thanked for and nothing more, over with the day, and
 # kept on the key items of whoever has a rod. And a newcomer's first direction, which stays
 # until it has been of use (coast.gd).

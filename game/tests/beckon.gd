@@ -1,4 +1,4 @@
-# The small light in the village that fetches a Healer to whoever is hurt (0.121, beckon.gd):
+# The small light in the village that fetches a Healer to whoever is hurt (0.122, beckon.gd):
 # when it is there, what it looks like to everybody and who can ask it, that it can be left be,
 # and how it leads: a few steps ahead, never out of sight, still when they are still, back at
 # their side when they go wrong, and all the way to each of them. Online and in solo play.

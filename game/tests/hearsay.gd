@@ -1,4 +1,4 @@
-# "Heard anything?" (0.121, hearsay.gd): who can be asked, that they tell of somewhere new and
+# "Heard anything?" (0.122, hearsay.gd): who can be asked, that they tell of somewhere new and
 # never of what would be the death of anybody, once a day each, what is kept of it, and that
 # whoever gets there finds out what was meant, once, and is given nothing for it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/hearsay.gd

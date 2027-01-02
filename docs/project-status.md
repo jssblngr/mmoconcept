@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.121.0
+# Thrice Owed · POC 0.122.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.121 · Heard anything? · 2 January
+## 0.122 · Heard anything? · 2 January
 
 **Creator direction.** "build everything you identified", of [the review below](#after-0120--a-review-of-the-first-hundred-hours--2-january). And of the slate in the inn: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It isn't built.
 
-**On the branch `claude/blissful-meitner-pfksgt`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.120. Older saves open as they are.
+**On the branch `claude/blissful-meitner-pfksgt`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121. Older saves open as they are.
 
 ![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
 
@@ -17,17 +17,33 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Four small things:** the first direction stays until it has been of use, Tarn asks about the purse, two people a day would like a particular fish, and Linnet says the short sword is quicker and no stronger.
 - **No marker, no count, no list of tasks.** What was done before counts where the game remembers it: floors you have stood on, and the Queen if at least three of you were there.
 - **For the creator to say:** whether one lesson a day is right for a Healer alone, and whether any of this feels like a theme park.
-- [Choices](decisions.md#2-january--heard-anything) · [How it works](technical-architecture.md#0121--hurt-hearsay-and-supper) · [Tests and a Mac route](playtesting.md#0121--heard-anything)
+- [Choices](decisions.md#2-january--heard-anything) · [How it works](technical-architecture.md#0122--hurt-hearsay-and-supper) · [Tests and a Mac route](playtesting.md#0122--heard-anything)
 
 ## After 0.120 · A review of the first hundred hours · 2 January
 
-**Requested by the creator,** of two more reports by ChatGPT. A page to read. What it proposed is built in [0.121](#0121--heard-anything--2-january), all but the slate.
+**Requested by the creator,** of two more reports by ChatGPT. A page to read. What it proposed is built in [0.122](#0122--heard-anything--2-january), all but the slate.
 
 - **Agreed:** people come back to try something differently or because somebody is waiting. Most of the report's first list was built in 0.119.
 - **Not agreed:** fishing. The big fish isn't too far off, it is too near. After some 8 to 18 hours at the pier nothing is left, and Tarn doesn't even know that you saw the purse.
 - **Worst off:** the Healer alone.
 - **Proposed first:** four small things, then somebody who is hurt each day.
 - [The review](review-0.120-hundred-hours.md), with four questions for the creator
+
+## 0.121 · Hooked in the ring · 2 January
+
+**Creator direction.** "once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off." So a ring on the character that fills "over a second or so" in place of E, and "an 8 way direction minigame", "just marginally more challenging".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112. Archive 36 and tile check `d86ef9b6f557` as in 0.120.0. Nothing about a traveller is saved differently.
+
+![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
+
+- **A bite is hooked by holding the cursor on yourself,** in a ring that fills in 0.9 seconds. The server fills it.
+- **The fish pulls one of eight ways,** drawn by lot, never the same twice running. It goes where the arrow points.
+- **Each pull stays open about half a second longer.** Without that a slow simulated player lost a third of the fish. Now it lands 89 in a hundred, and it was 94 with left and right. Whoever watches still lands all.
+- **Stirring in circles** landed everything at first. An answer now has to be held for a fifth of a second.
+- **Fishing pays somewhat less,** because every fish takes a few seconds longer: 11 to 16 glints in a newcomer’s first hour, where it was 15 to 17.
+- **To watch on a Mac:** whether the ring is understood at once, and whether slantwise can be told from straight, above all on a trackpad.
+- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0121--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0121--hooked-in-the-ring)
 
 ## 0.120 · Three more of everybody · 2 January
 
@@ -75,7 +91,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## After 0.118 · A review of goals · 2 January
 
-**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), and the floors, the Queen, the rumours and the hurt in [0.121](#0121--heard-anything--2-january). The rest is undecided.
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), and the floors, the Queen, the rumours and the hurt in [0.122](#0122--heard-anything--2-january). The rest is undecided.
 
 - **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
 - **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.

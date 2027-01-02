@@ -1,5 +1,5 @@
 {
-	"about": "What somebody would like for their supper (0.121, supper.gd): one fish, said in passing and paid for in thanks. tables: each day of the world one person from each table would like one, the same for everybody, and each of them in turn. fish is an id from items.json. says is what they say about it the first time somebody comes by that day, give what the traveller says who has one with them, thanks the answer. Only whoever has a rod finds it among their key items. No numbers in digits.",
+	"about": "What somebody would like for their supper (0.122, supper.gd): one fish, said in passing and paid for in thanks. tables: each day of the world one person from each table would like one, the same for everybody, and each of them in turn. fish is an id from items.json. says is what they say about it the first time somebody comes by that day, give what the traveller says who has one with them, thanks the answer. Only whoever has a rod finds it among their key items. No numbers in digits.",
 	"tables": [
 		[
 			{"who": "host", "fish": "eel", "says": "I’m making a pie. All I’m short of is what goes in it. An eel would do. They’re up the river after dark, if you don’t mind being argued with.", "give": "I’ve brought you an eel.", "thanks": "Look at that. It’s still cross. There’ll be a slice behind the bar with your name on it. Not for long. I know myself."},

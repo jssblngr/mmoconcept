@@ -6,7 +6,7 @@ The creator also passed on a review of the first evening by ChatGPT, written at 
 
 **Built the same day, in 0.119:** [the grumbling](#1-the-grumbling), [Corrie's first job](#2-thin-them-out) and the small repairs [in the table below](#the-other-review-item-by-item), all but the one about practice going to waste, where the creator kept the rule and asked for a clear word in the log. The creator: "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." [What was chosen on the way](decisions.md#2-january--there-was-a-whole-hill)
 
-**Built in 0.121:** [the floors](#3-whats-down-there), [the Queen](#4-the-queen-once), and A and B of [what else](#what-else-best-first). [What was chosen on the way](decisions.md#2-january--heard-anything)
+**Built in 0.122:** [the floors](#3-whats-down-there), [the Queen](#4-the-queen-once), and A and B of [what else](#what-else-best-first). [What was chosen on the way](decisions.md#2-january--heard-anything)
 
 **Everything else here is a proposal still,** and the page is left as it was written. Spoilers: don't link this page from the player guide. "Redjaws" are the red ones of the hive, as the files call them.
 

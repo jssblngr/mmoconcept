@@ -237,7 +237,7 @@ func _initialize():
 	caught(hint_problems,['data/hints.json','"first_steps" is missing'],"missing hint")
 	caught(hint_problems,['hint "frist_steps"','Did you mean "first_steps"'],"misspelt hint")
 
-	# What people would like, who is hurt, and what innkeepers have heard (0.121).
+	# What people would like, who is hurt, and what innkeepers have heard (0.122).
 	var supper := raw("supper")
 	supper.tables[0][0].fish = "eeel"
 	supper.tables[0][1].who = "bonesettr"

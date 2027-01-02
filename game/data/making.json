@@ -2,7 +2,7 @@
 	"about": "Where things are made and how each activity is tuned (docs/crafting/hands.md). A kind is one activity, making/<kind>.gd and making/<kind>_view.gd. reach is how near someone begins, leash how far off counts as walking away, sight how far it is seen, all in metres. Each work has at [east, north], stand [east, north] where a person can stand to begin, and tuning that changes the kind's for this place alone. Work ids are never reused.",
 	"kinds": {
 		"fishing": {
-			"about": "Fishing (docs/crafting/fishing.md). Places are [east, north], distances metres, times seconds, weights pounds. near and far: the shortest and longest cast. soaks: how many metres farther off fish notice the bait for every second it lies there. stays: how long the float is under. lull: the shortest and longest breath between pulls. shows: how long a catch is held up. Under kinds: pulls is how many right answers bring it in, window how long each stays open, misses how many lose it, level how good somebody has to be for an even fight (0 to 100), next what Tarn says to whoever isn’t ready for it, ready what they are told once they are, senses how far off it notices bait, comes how fast it swims to it. Under skill (game/angling.gd): slope and step are how fast fish teach, reach how far above somebody a fish can be before the borrowed rod can’t hold it, eases how far below for one pull fewer, least the fewest pulls, ready how much of the line a fair fight may use, fades how far below for next to nothing to learn, lost what a lost fish teaches beside a landed one. Under stock: n is how many when hours, tide and rising suit it, always how many otherwise.",
+			"about": "Fishing (docs/crafting/fishing.md). Places are [east, north], distances metres, times seconds, weights pounds. near and far: the shortest and longest cast. soaks: how many metres farther off fish notice the bait for every second it lies there. stays: how long the float is under while the cursor is somewhere else. fills: how long the cursor has to be on themselves to hook it. lull: the shortest and longest breath between pulls. shows: how long a catch is held up. Under kinds: pulls is how many right answers bring it in, window how long each stays open, misses how many lose it, level how good somebody has to be for an even fight (0 to 100), next what Tarn says to whoever isn’t ready for it, ready what they are told once they are, senses how far off it notices bait, comes how fast it swims to it. Under skill (game/angling.gd): slope and step are how fast fish teach, reach how far above somebody a fish can be before the borrowed rod can’t hold it, eases how far below for one pull fewer, least the fewest pulls, ready how much of the line a fair fight may use, fades how far below for next to nothing to learn, lost what a lost fish teaches beside a landed one. Under stock: n is how many when hours, tide and rising suit it, always how many otherwise.",
 			"reach": 1.0,
 			"leash": 9.0,
 			"sight": 48.0,
@@ -14,7 +14,8 @@
 				"far": 13.0,
 				"calls": 6,
 				"soaks": 4.0,
-				"stays": 2.2,
+				"stays": 2.6,
+				"fills": 0.9,
 				"lull": [0.35, 0.7],
 				"shows": 1.6,
 				"lair": 8.5,
@@ -65,7 +66,7 @@
 						"pounds": [0.8, 2.4],
 						"level": 0,
 						"pulls": 4,
-						"window": 1.8,
+						"window": 2.25,
 						"misses": 3,
 						"senses": 5.5,
 						"comes": 1.3,
@@ -80,7 +81,7 @@
 						"pounds": [0.6, 1.6],
 						"level": 3,
 						"pulls": 4,
-						"window": 1.4,
+						"window": 1.85,
 						"misses": 3,
 						"senses": 8.0,
 						"comes": 3.0,
@@ -95,7 +96,7 @@
 						"pounds": [1.0, 3.0],
 						"level": 8,
 						"pulls": 5,
-						"window": 1.7,
+						"window": 2.15,
 						"misses": 3,
 						"senses": 5.0,
 						"comes": 1.6,
@@ -112,7 +113,7 @@
 						"ready": "You feel ready for a pollock.",
 						"level": 45,
 						"pulls": 7,
-						"window": 1.4,
+						"window": 1.85,
 						"misses": 3,
 						"senses": 6.0,
 						"comes": 2.2,
@@ -129,7 +130,7 @@
 						"ready": "You feel ready for a brook trout.",
 						"level": 20,
 						"pulls": 5,
-						"window": 1.35,
+						"window": 1.8,
 						"misses": 3,
 						"senses": 3.6,
 						"comes": 1.5,
@@ -146,7 +147,7 @@
 						"ready": "You feel ready for an eel.",
 						"level": 30,
 						"pulls": 6,
-						"window": 1.6,
+						"window": 2.05,
 						"misses": 3,
 						"senses": 6.0,
 						"comes": 1.4,
@@ -163,7 +164,7 @@
 						"ready": "You feel ready for Old Arrears. It may not feel ready for you.",
 						"level": 85,
 						"pulls": 14,
-						"window": 1.2,
+						"window": 1.8,
 						"misses": 4,
 						"senses": 0,
 						"comes": 1.5,
@@ -228,10 +229,10 @@
 							{"kind": "old", "n": 1, "hours": [[16.5, 9]], "roam": 2.5, "homes": [[5571, 10362]]}
 						],
 						"kinds": {
-							"trout": {"title": "landlocked salmon", "item": "landlocked_salmon", "pounds": [1.4, 5.5], "next": "There’s salmon in the lakes, they say. Silver, and in a temper.", "ready": "You feel ready for a landlocked salmon.", "level": 36, "pulls": 6, "window": 1.25, "misses": 3, "senses": 5.0, "comes": 2.2, "idles": 0.5, "shows": [4, 8], "hides": [2, 4], "rises": true},
-							"eel": {"title": "cusk", "item": "cusk", "pounds": [1.5, 6.0], "next": "There’s a thing called a cusk in the lakes. Nobody’s ever pleased to see one.", "ready": "You feel ready for a cusk.", "level": 28, "pulls": 5, "window": 1.8, "misses": 3, "senses": 6.0, "comes": 1.1, "idles": 0.2, "shows": [2, 4], "hides": [4, 8], "rises": false},
-							"pollock": {"title": "togue", "item": "togue", "pounds": [5.0, 19.0], "next": "Togue lie deep up there. They’re older than the boats.", "ready": "You feel ready for a togue.", "level": 58, "pulls": 9, "window": 1.4, "misses": 3, "senses": 6.0, "comes": 1.6, "idles": 0.25, "shows": [2, 4], "hides": [5, 10], "rises": false},
-							"old": {"title": "Old Interest", "item": "", "pounds": [61, 88], "next": "Everybody’s had Old Interest on the line. Ask them how big. It was less, last year.", "ready": "You feel ready for Old Interest. So does everybody, once.", "level": 100, "pulls": 15, "window": 0.95, "misses": 1, "senses": 0, "comes": 1.5, "idles": 0.3, "shows": [5, 9], "hides": [9, 18], "rises": true, "quiet": true, "goes": "You let go. It was never the sort of thing one keeps.", "lands": "It has other people’s hooks all down one side, like medals. It has got bigger while you were looking."}
+							"trout": {"title": "landlocked salmon", "item": "landlocked_salmon", "pounds": [1.4, 5.5], "next": "There’s salmon in the lakes, they say. Silver, and in a temper.", "ready": "You feel ready for a landlocked salmon.", "level": 36, "pulls": 6, "window": 1.7, "misses": 3, "senses": 5.0, "comes": 2.2, "idles": 0.5, "shows": [4, 8], "hides": [2, 4], "rises": true},
+							"eel": {"title": "cusk", "item": "cusk", "pounds": [1.5, 6.0], "next": "There’s a thing called a cusk in the lakes. Nobody’s ever pleased to see one.", "ready": "You feel ready for a cusk.", "level": 28, "pulls": 5, "window": 2.25, "misses": 3, "senses": 6.0, "comes": 1.1, "idles": 0.2, "shows": [2, 4], "hides": [4, 8], "rises": false},
+							"pollock": {"title": "togue", "item": "togue", "pounds": [5.0, 19.0], "next": "Togue lie deep up there. They’re older than the boats.", "ready": "You feel ready for a togue.", "level": 58, "pulls": 9, "window": 1.85, "misses": 3, "senses": 6.0, "comes": 1.6, "idles": 0.25, "shows": [2, 4], "hides": [5, 10], "rises": false},
+							"old": {"title": "Old Interest", "item": "", "pounds": [61, 88], "next": "Everybody’s had Old Interest on the line. Ask them how big. It was less, last year.", "ready": "You feel ready for Old Interest. So does everybody, once.", "level": 100, "pulls": 15, "window": 1.4, "misses": 1, "senses": 0, "comes": 1.5, "idles": 0.3, "shows": [5, 9], "hides": [9, 18], "rises": true, "quiet": true, "goes": "You let go. It was never the sort of thing one keeps.", "lands": "It has other people’s hooks all down one side, like medals. It has got bigger while you were looking."}
 						}
 					}
 				}

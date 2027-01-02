@@ -1,4 +1,4 @@
-# Who has hurt themselves today (0.121, ailing.gd): the same for everybody, two of them, each in
+# Who has hurt themselves today (0.122, ailing.gd): the same for everybody, two of them, each in
 # turn, somebody a Healer can lay hands on, mended by a real hand in a real world, thanked once
 # a day and no more, and hurt again for the next Healer.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/ailing.gd

@@ -1192,7 +1192,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
-## 0.121 · Hurt, hearsay and supper
+## 0.122 · Hurt, hearsay and supper
 
 Three more files of rules made like [barley.gd](../game/barley.gd), each with its words and numbers in a data file of the same name. All of it is decided where the record lives: on the server online, in solo play by the game. Nothing is drawn by lot while playing. Who it is today follows from the day of the world alone (`Supper.drawn`), so it is the same for everybody and needs no message.
 
@@ -1206,6 +1206,18 @@ Three more files of rules made like [barley.gd](../game/barley.gd), each with it
 - **The floors** are read from the squares of the map somebody has walked (`walks.tiles`). Nothing new is saved for them, and floors seen in older versions count.
 - **The Queen** marks everybody who took part as she falls, in `award`: who kept at it ([draw.gd](../game/server/draw.gd) `took_part`), and whoever it taught something. The older mark of [lucid.gd](../game/server/lucid.gd) for three or more counts as well (`had_part`).
 - **What fits in the box.** When a teacher is hurt or missing something, what they teach waits until another time, and so does the reminder of the shrine (`greet` in [services.gd](../game/services.gd)). Nothing else gives way: Sella's word that an ember is dark is always said.
+
+## 0.121 · Eight ways to pull
+
+All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [fishing_view.gd](../game/making/fishing_view.gd) (the picture, and what the cursor means). [How it plays](crafting/fishing.md)
+
+- **The ring is the server's.** `take()` fills `line.ring` while the heading a client sends is shorter than `CENTRE`, and runs it back when it isn't. The time a bite stays open (`stays`) stands still meanwhile, so nobody loses a fish with the ring half full. Only the glow is the client's own, so it lights up without waiting.
+- **The view says where the cursor is.** During a bite and a fight `steer()` sends nothing but zero (in the ring) or a whole step one way. Otherwise a cursor at the rim of the ring, as drawn, and the middle, as the rules have it, would be two different places.
+- **A pull is a way in the world,** 1 to 8, anticlockwise from east, 0 for a lull. `course()` gives its direction. The camera can be turned by 0, 30 or 45 degrees, so each screen turns the arrow by the nearest eighth (`turned()`), and turns what the cursor says back again. Arrow and fish agree within 15 degrees, and two people side by side with different views see the same fish go the same way.
+- **An answer is held:** `HOLD` seconds within `NEARLY` of the way (32 degrees, so neighbours overlap a little), without moving more than `STEADY` (13 degrees) from where it was when it began. A cursor that only goes round passes every way in turn and answers none.
+- **Never the same way twice running,** because the cursor would be there already.
+- **A click is the work’s while it needs the cursor.** `pointing()` in [view.gd](../game/making/view.gd) is false for everything else. While it is true, [coast.gd](../game/coast.gd) doesn't let a left click set off walking. Esc and a click while walking do what they always did.
+- **Over the wire** the side, two bits, became the pull, four. `mine()` has the ring as a third value. That is why the protocol is 112.
 
 ## 0.120 · Three more faces for everybody
 

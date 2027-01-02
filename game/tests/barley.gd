@@ -1,7 +1,7 @@
 # The hill that used to be barley (0.119, barley.gd), and the small repairs made with it: who
 # can be asked, what counts, what Corrie says and gives, what is saved and what is never sent,
 # who hears of it, and the coal, the glass, Bram and the inn. And what Corrie wonders
-# afterwards (0.121): the floors below, and the one at the bottom.
+# afterwards (0.122): the floors below, and the one at the bottom.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/barley.gd
 extends SceneTree
 

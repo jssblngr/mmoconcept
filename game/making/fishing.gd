@@ -3,8 +3,9 @@ extends "res://making/work.gd"
 # Fishing (docs/crafting/fishing.md). One work is a whole stretch of water:
 # its banks and decks, the fish that live there and everybody with a line out.
 #
-# E casts, the float goes under, E hooks it. Then the fish pulls left or right
-# and the angler answers the same way, a few times, until it is out.
+# E casts, and the float goes under. The cursor held on themselves for a moment
+# hooks it, so that every fight begins from the middle. Then the fish pulls one
+# of eight ways, and the angler answers the same way, a few times, until it is out.
 #
 # What is on the hook decides who comes, and how soon. Bread is always there and
 # costs nothing. Bait and lures are goods in the satchel. Q changes them, and so
@@ -28,13 +29,11 @@ const FIGHT := 3
 const HOLDING := 4           # the fish is out, for everyone to see
 
 # What the angler is told in a few words while they fish (mine).
-enum {QUIET,BITE,ON,LEFT,RIGHT,GOOD,MISSED,THIEF,STRONG,HEAVY,FRAYS}
+enum {QUIET,BITE,ON,GOOD,MISSED,THIEF,STRONG,HEAVY,FRAYS}
 const WORDS := {
 	QUIET:"",
-	BITE:"Bite!",
+	BITE:"Bite! Cursor in the ring",
 	ON:"It’s on! Follow the arrows",
-	LEFT:"Left!",
-	RIGHT:"Right!",
 	GOOD:"Good!",
 	MISSED:"Missed it. The line’s fraying",
 	THIEF:"Something enormous wants your fish",
@@ -43,9 +42,13 @@ const WORDS := {
 	FRAYS:"Good! But the line’s going",
 }
 
-const HOLD := .12            # seconds on the right side that make an answer
-const LEAN := .3             # how far aside the cursor has to be
-const SWING := 2.0           # metres it darts to either side
+const WAYS := 8              # how many ways a fish can pull, evenly all round
+const HOLD := .2             # seconds the right way that make an answer,
+const STEADY := .975         # and held there, within 13 degrees: a cursor that only goes round and round answers nothing
+const LEAN := .3             # how far off the cursor has to be
+const NEARLY := .85          # and how near the right way: within 32 degrees, so two arrows side by side overlap a little
+const CENTRE := .2           # a cursor that is on themselves pulls no harder than this
+const SWING := 2.0           # metres it darts
 const TELLS := .25           # wear at a pull from which they are told that a fish is strong
 
 class Line:
@@ -65,13 +68,15 @@ class Line:
 	var wait := 0.0
 	var left := 0            # trembles still to come
 	var dips := 0            # and how many there were, counted
-	var open := 0.0          # seconds E will still hook it
+	var open := 0.0          # seconds it will still wait for the cursor
+	var ring := 0.0          # how long the cursor has been on them, 1 when that hooks it
 	var sink := 0.0          # the float: 0 upright, 1 under
 	# The fight.
-	var side := 0            # -1 it pulls left, 1 right, 0 a lull
+	var pull := 0            # which way it pulls: 1 to 8 (course), 0 in a lull
 	var last := 1
 	var time := 0.0          # seconds left of this pull, or this lull
-	var held := 0.0          # seconds they have answered it
+	var held := 0.0          # seconds they have answered it,
+	var aim := Vector2.ZERO  # and the way they pointed as they began to
 	var done := 0            # pulls answered
 	var needs := 1           # and how many bring it in
 	var strain := 0.0        # what the line has taken: 1 for a missed pull, and wear for one answered
@@ -189,8 +194,6 @@ func says(hand) -> String:
 	match line.phase:
 		READY: return "Cast" if choices(hand).size()<2 else "Cast, with %s        Q    Change" % told(line)
 		WAITING:
-			if line.open>0:
-				return "Hook it"
 			return "" if line.fish else "Reel in"
 	return ""
 
@@ -204,8 +207,7 @@ func press(hand):
 				cast(line)
 		WAITING:
 			if line.open>0:
-				used(line,"eaten")
-				hooked(line,line.fish)
+				hand.say("Hold your cursor on yourself to hook it.")
 			elif line.fish and line.fish.state==Fish.TAKING:
 				hand.say("Not yet. Wait until the float goes under.")
 			elif not line.fish and line.clock>1.0:
@@ -296,7 +298,8 @@ func go(line: Line,phase: int):
 	line.clock = 0
 	line.sink = 0
 	line.open = 0
-	line.side = 0
+	line.ring = 0
+	line.pull = 0
 	line.word = QUIET
 	if phase in [READY,FLYING]:
 		line.fish = null
@@ -365,12 +368,21 @@ func come(line: Line,dt: float):
 		# What it came for it doesn't look at twice.
 		line.left = 0 if draws(line,fish.kind)>1 else rng.randi_range(0,2)
 
-# It noses the float, which trembles. Then the float goes under and stays there.
+# It noses the float, which trembles. Then the float goes under and stays there
+# until they have had the cursor on themselves for a moment. While it is there
+# the fish waits, and when it slips off the ring runs back as it filled.
 func take(line: Line,dt: float):
 	var fish = line.fish
 	fish.spot = fish.spot.move_toward(line.spot,2.5*dt)
 	if line.open>0:
 		line.sink = move_toward(line.sink,1,dt*8)
+		if centred(line.hand.heading):
+			line.ring += dt/tuning.fills
+			if line.ring>=1:
+				used(line,"eaten")
+				hooked(line,fish)
+			return
+		line.ring = maxf(0,line.ring-dt/tuning.fills)
 		line.open -= dt
 		if line.open<=0:
 			line.hand.say("Too late. It let go of the hook.")
@@ -378,6 +390,7 @@ func take(line: Line,dt: float):
 			fish.flee(line.hand.point,rng.randf_range(10,18))
 			line.fish = null
 			line.lonely = 0
+			line.ring = 0
 			line.word = QUIET
 		return
 	line.wait -= dt
@@ -394,6 +407,7 @@ func take(line: Line,dt: float):
 
 func hooked(line: Line,fish):
 	go(line,FIGHT)
+	line.ring = 1            # full, for as long as it is on
 	line.fish = fish
 	line.from = line.spot if water(line.spot) else line.to
 	line.spot = line.from
@@ -412,7 +426,7 @@ func hooked(line: Line,fish):
 	line.limit = odds.limit
 	line.beyond = odds.beyond
 	line.time = 1.8 if line.beyond else 1.1
-	line.last = 1 if rng.randf()<.5 else -1
+	line.last = rng.randi_range(1,WAYS)
 	line.word = HEAVY if line.beyond else STRONG if line.wear>=TELLS else ON
 
 func lose(line: Line,said: String):
@@ -425,26 +439,35 @@ func lose(line: Line,said: String):
 
 # ------------------------------------------------------------- the fight
 
-# Which way they are pulling: the cursor to the left or right of them on their
-# own screen, or an arrow key (fishing_view.gd steer).
-static func answer(heading: Vector2) -> int:
-	return 0 if absf(heading.x)<LEAN else int(signf(heading.x))
+# The way of a pull in the world: 1 is east, 3 north, 5 west, 7 south, and the even
+# ones between. Everybody sees the fish go there. Whoever has it on sees an arrow
+# beside them that way on their own screen, however it is turned (fishing_view.gd).
+static func course(pull: int) -> Vector2:
+	return Vector2.from_angle((pull-1)*TAU/WAYS) if pull else Vector2.ZERO
+
+# Whether they answer it: the cursor off that way, or the arrow keys.
+static func answers(heading: Vector2,pull: int) -> bool:
+	return pull>0 and heading.length()>=LEAN and heading.normalized().dot(course(pull))>=NEARLY
+
+# Whether the cursor is on themselves.
+static func centred(heading: Vector2) -> bool:
+	return heading.length()<=CENTRE
 
 func fight(line: Line,dt: float):
 	var hand = line.hand
 	var fish = line.fish
 	hand.turn(line.spot-hand.point)
 	line.time -= dt
-	if line.side==0:
+	if line.pull==0:
 		if line.time<=0:
-			# Mostly the other way from last time, and now and then not.
-			line.side = -line.last if rng.randf()<.75 else line.last
-			line.last = line.side
+			# Any way but the last one, or the cursor would be there already.
+			line.pull = 1+posmod(line.last-1+rng.randi_range(1,WAYS-1),WAYS)
+			line.last = line.pull
 			line.time = hand.patience(fish.spec.window)
 			line.held = 0
-			line.word = LEFT if line.side<0 else RIGHT
+			line.word = QUIET
 	else:
-		line.held = line.held+dt if answer(hand.heading)==line.side else 0.0
+		hold(line,hand.heading,dt)
 		if line.held>=HOLD:
 			line.done += 1
 			line.word = GOOD if line.wear<TELLS else FRAYS
@@ -461,15 +484,26 @@ func fight(line: Line,dt: float):
 			lose(line,parted(line))
 			teach(hand,fish.spec,tuning.skill.lost*line.done/line.needs)
 			return
-	# Nearer with every pull answered, and off to one side while it pulls.
+	# Nearer with every pull answered, and off its own way while it pulls, as far as there is water.
 	var goal: Vector2 = line.from.lerp(line.to,float(line.done)/line.needs)
+	var off := course(line.pull)
 	var aside := 0.0
-	while line.side and aside<SWING and water(goal+Vector2(line.side*(aside+.4),0)):
+	while line.pull and aside<SWING and water(goal+off*(aside+.4)):
 		aside += .4
-	goal.x += line.side*aside
-	line.spot = line.spot.lerp(goal,1-exp(-dt*(5.0 if line.side else 2.5)))
+	goal += off*aside
+	line.spot = line.spot.lerp(goal,1-exp(-dt*(5.0 if line.pull else 2.5)))
 	fish.spot = line.spot
-	fish.face(Vector2(line.side,0) if line.side else line.spot-hand.point,9*dt)
+	fish.face(off if line.pull else line.spot-hand.point,9*dt)
+
+func hold(line: Line,heading: Vector2,dt: float):
+	if not answers(heading,line.pull):
+		line.held = 0
+		return
+	var aim := heading.normalized()
+	if line.held<=0 or aim.dot(line.aim)<STEADY:
+		line.held = 0
+		line.aim = aim
+	line.held += dt
 
 # Why it is gone, in words.
 func parted(line: Line) -> String:
@@ -494,7 +528,7 @@ func teach(hand,spec: Dictionary,share:=1.0):
 		hand.say(said)
 
 func lull(line: Line):
-	line.side = 0
+	line.pull = 0
 	line.splashes += 1
 	line.time = rng.randf_range(tuning.lull[0],tuning.lull[1])
 
@@ -674,7 +708,7 @@ func thieve(dt: float):
 # A line is two values: where its end is, which glides, and everything else in
 # one whole number, a few bits each, so that a pier full of people still fits
 # in a message. read() takes it apart again for the view and for tests.
-const PACKED := [["slot",3],["phase",3],["side",2],["angle",6],["size",4],["kind",3],["dips",3],["splashes",3],["done",4],["needs",4],["strain",4],["sink",4],["hook",2]]
+const PACKED := [["slot",3],["phase",3],["pull",4],["angle",6],["size",4],["kind",3],["dips",3],["splashes",3],["done",4],["needs",4],["strain",4],["sink",4],["hook",2]]
 const KINDS := ["chub","mackerel","flounder","pollock","trout","eel","old"]
 const SHAPES := {"eel":1,"flounder":2,"old":3}
 const NEAR := Vector2(25.6,51.2)       # metres either side of the work a fish can be shown
@@ -685,7 +719,7 @@ func shown() -> Array:
 		var fish = line.fish
 		var on: bool = fish!=null and line.phase>=FIGHT
 		out_.append(line.spot)
-		out_.append(pack({"slot":line.slot,"phase":line.phase,"side":line.side+1,
+		out_.append(pack({"slot":line.slot,"phase":line.phase,"pull":line.pull,
 			"angle":turn_bits(fish.way,64) if on else 0,"size":roundi(fish.size()*15) if on else 0,
 			"kind":KINDS.find(fish.kind) if on and line.phase==HOLDING else NOTHING,
 			"dips":line.dips%8,"splashes":line.splashes%8,"done":mini(line.done,15),"needs":mini(line.needs,15),
@@ -735,7 +769,6 @@ static func read(shown_: Array,at_: Vector2) -> Dictionary:
 				line[field[0]] = bits & ((1<<field[1])-1)
 				bits >>= field[1]
 			line.way = Vector2.from_angle(line.angle*TAU/64)
-			line.side -= 1
 			line.size /= 15.0
 			line.sink /= 15.0
 			line.strain /= 15.0
@@ -752,7 +785,7 @@ static func read(shown_: Array,at_: Vector2) -> Dictionary:
 
 func mine(hand) -> Array:
 	var line: Line = lines.get(hand)
-	return [line.slot,line.word] if line else []
+	return [line.slot,line.word,line.ring] if line else []
 
 # The rod's name says which rod and whose line it is, so the view can start the line at the
 # right tip without being told a name.
@@ -768,11 +801,11 @@ func pose(hand) -> Array:
 		FLYING: return [rod,lerpf(1.0,.4,clampf(line.clock*2.5,0,1)),lerpf(0.0,.7,clampf(line.clock*2.5,0,1))]
 		WAITING: return [rod,.3,.55]
 		HOLDING: return [rod,.75,.35]
-	return [rod,.65 if line.side else .5,.38]
+	return [rod,.65 if line.pull else .5,.38]
 
 static func problems(tuning_: Dictionary) -> Array:
 	var wrong := []
-	for key in ["near","far","soaks","calls","stays","shows","lair","mouthful"]:
+	for key in ["near","far","soaks","calls","stays","fills","shows","lair","mouthful"]:
 		if not tuning_.get(key) is float and not tuning_.get(key) is int:
 			wrong.append('tuning "%s" should be a number.' % key)
 	for kind_ in KINDS:

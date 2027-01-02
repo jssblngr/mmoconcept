@@ -3,7 +3,7 @@ extends RefCounted
 # What a traveller has on them that is no goods (0.109): the coal from Sella
 # (coal.gd), and whatever they have picked up or fetched for somebody in Pebblewick
 # (needs.gd), with who wants it. Who has asked them for something they have yet to
-# find. What they have only heard of (0.121, hearsay.gd). And Bram's hilt, which goes on a
+# find. What they have only heard of (0.122, hearsay.gd). And Bram's hilt, which goes on a
 # weapon and is no thing by itself. The Key items page (satchel.gd) has all four. A rod and a bow are in the satchel (0.113, tools.gd).
 #
 # It only reads what is kept elsewhere, and is the same for solo play and for a

@@ -1,6 +1,6 @@
 extends RefCounted
 
-# A small light in Pebblewick that wants something (0.121, data/ailing.json light). While
+# A small light in Pebblewick that wants something (0.122, data/ailing.json light). While
 # somebody in the village is hurt (ailing.gd) it drifts about the font, and looks like anybody
 # who has fallen and got up as a light (wisp.gd). A Healer whose ember burns can ask what it
 # wants, and follow it or leave it be. It leads them to whoever it is, stops over them, and
