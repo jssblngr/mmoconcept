@@ -2323,3 +2323,17 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
 
 **Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, whether Nib should pay less for fish, and whether everybody should begin with ten spaces now that the next pack is so far away.
+
+## 2 January · A common dress
+
+*After 0.116, without a new version.*
+
+**Creator direction.** "a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**Chosen for the prototype, not yet by the creator.**
+- **It takes the place of the shirt,** and trousers or a skirt stay on under it, unseen. A place of its own would have meant a fourteenth in every save, for one garment. That she keeps her trousers on also means that nobody has to find room in the satchel to put on a dress.
+- **The neck ends just above the linen band round the chest.** There is no skin under that band on any of the seven. Lower means new bodies, painted and fitted again, and it is the one thing here that can't be changed cheaply.
+- **Only looks,** like all plain clothes. What it is made from, six linen and three thread, is [a proposal](crafting/equipment-list.md#clothing).
+- **For women only,** as the skirts are.
+
+**Left for the creator:** whether the neck is low enough, and how players come by it. Tarn could sell it, or a tailor make it once there is tailoring.

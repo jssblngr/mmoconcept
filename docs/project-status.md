@@ -2,6 +2,20 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.116 · A common dress · 2 January
+
+**Creator direction.** "I'd like you to build a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**On `claude/loving-ptolemy-hjo3oj`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.116, no save, and nobody has to update together.
+
+![The common dress on all seven women: undyed, and in madder and woad](art/clothing/dress.jpg)
+
+- **One dress, fitted to all seven women.** To the ankles, sleeves to above the elbow, a round low neck, gathered at the waist. Undyed, in madder and in woad.
+- **It is worn where a shirt is.** Trousers or a skirt stay on, and aren't seen until she takes it off.
+- **Nobody can come by it yet.** When and how is the creator's to say. To try it, solo: **Shift+F12**, **All clothes**, then the character page.
+- **The hide boots everybody starts in no longer come through a long skirt at a run.** They always had, and nobody had noted it.
+- [Choices, and what is still open](decisions.md#2-january--a-common-dress) · [How it looks and its flaws](clothing.md#the-common-dress) · [Tests and a Mac route](playtesting.md#after-0116--a-common-dress)
+
 ## 0.116 · A moon for everybody · 2 January
 
 **Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".

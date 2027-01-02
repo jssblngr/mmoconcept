@@ -3764,6 +3764,25 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.116 · A common dress
+
+Looks only, no new version. [What was decided](decisions.md#2-january--a-common-dress) · [Known flaws](clothing.md#the-common-dress)
+
+**Mac route, five minutes,** alone (F5), with a woman of any people.
+1. **Shift+F12, All clothes.** Then the character page (**C**), **Shirt**, and the Common dress. Is the neck low enough, and the skirt the right length?
+2. **The same in madder and in woad.**
+3. **Run, turn, stop.** Does the skirt move like cloth? Is it a bother that a foot shows behind?
+4. **Put on a mantle,** and look at the neck in its opening. Then draw the sword and swing.
+5. **Take the dress off.** The trousers are still on.
+- *If there is time:* a Frosk, a Dwarf and a Minou. They are furthest from the body it was painted on.
+
+- **`tests/worn.gd`, 3,808 checks:** on all seven the dress ends at the ankles, nothing on the legs is drawn with it and all of it is back afterwards, boots and wraps end at its hem, and no man can put it on. Undyed it is darker than a healer's linen by half.
+- **The hide boots** were found coming through it at a run, and through the long skirt too, which was older. Both are put right, and the test looks for it now.
+- **Looked at in pictures:** all seven from three sides, running, and in the long ember cloak. Swinging a sword, in every other cloak and the sun tabard, and in leather boots, gloves and wraps, on two to four of them. In the village at noon, at play zoom.
+- **The fine shirt and both skirts** come out of the tools exactly as before, on the bodies that were built again.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), worn, clothes, content, satchel, wire, guise, hair, picture, `tools/life.sh` and `tools/shared.sh`. Before the change: GitHub's full run on `main`.
+- **Not tried on a Mac.**
+
 ## 0.116 · A moon for everybody
 
 Version 0.116.0. Protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.1. [What was decided](decisions.md#2-january--a-moon-for-everybody)
