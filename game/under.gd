@@ -11,6 +11,7 @@ const FOLDER := "res://art/painted/under/"
 const BAREFOOT := ["halfling_m","halfling_f","thoom_m","thoom_f"]   # On feet of the figure's own, whatever they own.
 const NEAR := .042         # How far from the neck a head takes on its colour, on somebody of 1.80 m.
 const DEEP := .09          # The most a bare body draws in under a cloak, which was cut to go over a shirt.
+const BOOT := .25          # No boot is as high as this share of a figure.
 const PARTS := 60          # one garment's step in the picture of parts
 static var _cut := {}
 static var _seams := {}
@@ -42,12 +43,17 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 	# a pair of the body's own is worn instead. Their feet are part of those trousers' figure.
 	var hose: bool = off and gear[1]!=""
 	var gone := off|2 if off else 0
+	# The figure's own boots come through a long skirt or a dress at a run. Only what stands out below it is drawn.
+	var hem := 0.0
+	if off and gear[2]!="" and body not in BAREFOOT:
+		hem = Worn.low(body,worn)
+		hem = hem if hem<BOOT*load("res://painted.gd").of(body).height else 0.0
 	# Another face puts the whole figure back, so this is seen to every time.
 	if gone or skeleton.get_meta("bare",0)!=gone:
 		skeleton.set_meta("bare",gone)
-		dress(skeleton,body,gone)
+		dress(skeleton,body,gone,hem)
 	if off:
-		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose,gear[3]>0,worn.values())
+		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose,gear[3]>0,worn.values(),hem>0.0)
 	if made(body):
 		Worn.wear(skeleton,body,worn,gear)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
@@ -78,10 +84,10 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 				for part in ["skin_was","own_skin"]:
 					skin.set_shader_parameter("face_"+part,paint_.get_shader_parameter(part))
 
-static func dress(skeleton: Skeleton3D,body: String,off: int):
+static func dress(skeleton: Skeleton3D,body: String,off: int,hem := 0.0):
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	var whole := Face.headless(body+"_gear",skeleton.get_meta("painted_mesh"))
-	outfit.mesh = without(body,whole,off) if off else whole
+	outfit.mesh = without(body,whole,off,hem) if off else whole
 	if off==0:
 		Face.drop(skeleton,"Under")
 	elif not skeleton.has_node("Under"):
@@ -92,8 +98,8 @@ static func dress(skeleton: Skeleton3D,body: String,off: int):
 # A corner's second UV has the garments that hide it, in eighths, and what it is, in eighths too:
 # skin, shorts, trousers, the ends of those that go into boots, or the clean edge of a boot or of
 # the tunic, which are torn where the figure's trousers lay on them.
-static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: bool,worn := []) -> ArrayMesh:
-	var key := [body,"under",off,hose,cloaked]+worn
+static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: bool,worn := [],hemmed := false) -> ArrayMesh:
+	var key := [body,"under",off,hose,cloaked,hemmed]+worn
 	var had := kept(key)
 	if had:
 		return had
@@ -110,7 +116,7 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 		if sort==1:
 			seen = 0 if hose else seen
 		elif sort>=4:
-			seen = ~off
+			seen = ~off&(~4 if hemmed else ~0)
 		elif sort>=2:
 			# With boots on, the end of a leg goes into them.
 			seen = 0 if not hose or (sort==3 and off&4) else seen|2
@@ -305,11 +311,12 @@ static func rebuilt(whole: ArrayMesh,arrays: Array) -> ArrayMesh:
 	return out
 
 # The clothed figure without some of its garments, shared by everybody who has the same off.
-static func without(body: String,whole: ArrayMesh,off: int) -> ArrayMesh:
-	return part(body+"_gear_parts",body,whole,off,func(mark): return mark==0 or not off&(1<<(roundi(mark/float(PARTS))-1)))
+# hem: how low a long skirt or a dress hangs over the boots, or 0.
+static func without(body: String,whole: ArrayMesh,off: int,hem := 0.0) -> ArrayMesh:
+	return part(body+"_gear_parts",body,whole,off,func(mark): return mark==0 or not off&(1<<(roundi(mark/float(PARTS))-1)),hem)
 
-static func part(marks: String,name: String,whole: ArrayMesh,off: int,stays: Callable) -> ArrayMesh:
-	var key := [name,off]
+static func part(marks: String,name: String,whole: ArrayMesh,off: int,stays: Callable,hem := 0.0) -> ArrayMesh:
+	var key := [name,off,hem]
 	var had := kept(key)
 	if had:
 		return had
@@ -320,10 +327,15 @@ static func part(marks: String,name: String,whole: ArrayMesh,off: int,stays: Cal
 	var arrays := whole.surface_get_arrays(0)
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var middles := middles_of(name,arrays,wide)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var boots := range(256).map(func(mark): return hem>0.0 and roundi(mark/float(PARTS))==3)
+	hem += .036
 	var left := PackedInt32Array()
 	left.resize(index.size())
 	var n := 0
 	for t in middles.size():
+		if boots[from[middles[t]]] and minf(at[index[t*3]].y,minf(at[index[t*3+1]].y,at[index[t*3+2]].y))>hem:
+			continue
 		if answer[from[middles[t]]]:
 			left[n] = index[t*3]
 			left[n+1] = index[t*3+1]

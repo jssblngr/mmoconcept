@@ -2498,6 +2498,7 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 **Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
 
 **Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.
+
 ## 0.48 · The open frontier
 
 **Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. Then merged with 0.47 and checked again as a whole. [Status](project-status.md) · [How it works](technical-architecture.md#048--the-open-frontier).
@@ -3782,6 +3783,24 @@ Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.
 - **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, giving, raising, coach, loan, lucid, facing, ember, blows, balance, picture, wire, smooth, canoe, voyage, wisp, daze, display, named, amulet, gm, fishing, chunking, select, accounts, sharing and shared. With `tools/life.sh`, and with a real server and players `shared.sh`, `online.sh`, `lucid.sh`, `coach.sh` and `ember.sh`. Most of it ran before 0.116.1 was joined in, and chunking, grip, care, combat, settlement and fishing again after. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
 - **Not tried on a Mac,** and nobody has played it with a hand of their own.
+
+## After 0.116.1 · A common dress
+
+Looks only, no new version. [What was decided](decisions.md#2-january--a-common-dress) · [Known flaws](clothing.md#the-common-dress)
+
+**Mac route, five minutes,** alone (F5), with a woman of any people.
+1. **Shift+F12, All clothes.** Then the character page (**C**), **Shirt**, and the Common dress. Is the neck low enough, and the skirt the right length?
+2. **The same in madder and in woad.**
+3. **Run, turn, stop.** Does the skirt move like cloth? Is it a bother that a foot shows behind?
+4. **Put on a mantle,** and look at the neck in its opening. Then draw the sword and swing.
+5. **Take the dress off.** The trousers are still on.
+- *If there is time:* a Frosk, a Dwarf and a Minou. They are furthest from the body it was painted on.
+
+- **`tests/worn.gd`, 3,808 checks:** on all seven the dress ends at the ankles, nothing on the legs is drawn with it and all of it is back afterwards, boots and wraps end at its hem, and no man can put it on. Undyed it is darker than a healer's linen by half.
+- **The hide boots** were found coming through it at a run, and through the long skirt too, which was older. Both are put right, and the test looks for it now.
+- **Looked at in pictures:** all seven from three sides, running, and in the long ember cloak. Swinging a sword, in every other cloak and the sun tabard, and in leather boots, gloves and wraps, on two to four of them. In the village at noon, at play zoom.
+- **The fine shirt and both skirts** come out of the tools exactly as before, on the bodies that were built again.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), worn, clothes, content, satchel, wire, guise, hair, picture, `tools/life.sh` and `tools/shared.sh`. Before the change: GitHub's full run on `main`.
 
 ## 0.116.1 · Half for fish
 

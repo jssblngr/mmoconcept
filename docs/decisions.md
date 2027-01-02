@@ -2339,6 +2339,20 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Left for the creator:** whether fish should be good for something besides glints. Cooking would give them a use, and then the price matters less.
 
+## 2 January · A common dress
+
+*After 0.116.1, without a new version.*
+
+**Creator direction.** "a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**Chosen for the prototype, not yet by the creator.**
+- **It takes the place of the shirt,** and trousers or a skirt stay on under it, unseen. A place of its own would have meant a fourteenth in every save, for one garment. That she keeps her trousers on also means that nobody has to find room in the satchel to put on a dress.
+- **The neck ends just above the linen band round the chest.** There is no skin under that band on any of the seven. Lower means new bodies, painted and fitted again, and it is the one thing here that can't be changed cheaply.
+- **Only looks,** like all plain clothes. What it is made from, six linen and three thread, is [a proposal](crafting/equipment-list.md#clothing).
+- **For women only,** as the skirts are.
+
+**Left for the creator:** whether the neck is low enough, and how players come by it. Tarn could sell it, or a tailor make it once there is tailoring.
+
 ## 2 January · Holding on
 
 *Version 0.117.0.*

@@ -63,7 +63,7 @@ def write():
     out = ["# All equipment", "",
            "*Everything to wear, hold or carry things in. Written by `python3 tools/equipment.py` from [equipment.json](equipment.json) and [catalogue.json](catalogue.json). Change those, not this page. **Spoilers.** [The plan behind it](../equipment.md) · [Weapons](weapons.md) · [Necklaces and rings](named.md) · [Everything else](catalogue.md)*", "",
            "*Work* is everybody's time together, gathering included. *Depth* is how far somebody has to be in the craft. **Where, when and from whom is the creator's to say,** so the last column is empty but for what is on sale already.", "",
-           "**Model:** *made* is a garment that fits everybody and can be tried on in solo play with **U**. *Built* is in the game. *Planned* is only written down.", ""]
+           "**Model:** *made* is a garment that fits everybody and can be tried on in solo play with **All clothes** on the development panel (**Shift+F12**). *Built* is in the game. *Planned* is only written down.", ""]
     for s in E["sets"]:
         out += ["## " + s["title"], "", s["note"], ""]
         for name, what in s.get("pictures", {}).items():

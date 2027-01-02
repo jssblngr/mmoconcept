@@ -15,6 +15,20 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **To watch on a Mac:** whether it holds too much, and whether the fighter minds a healer who is always there. In the simulation one who keeps stepping about landed up to 14% fewer blows.
 - [Choices and numbers](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on) · [Tests and a Mac route](playtesting.md#0117--holding-on)
 
+## After 0.116.1 · A common dress · 2 January
+
+**Creator direction.** "I'd like you to build a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.116.1, no save, and nobody has to update together.
+
+![The common dress on all seven women: undyed, and in madder and woad](art/clothing/dress.jpg)
+
+- **One dress, fitted to all seven women.** To the ankles, sleeves to above the elbow, a round low neck, gathered at the waist. Undyed, in madder and in woad.
+- **It is worn where a shirt is.** Trousers or a skirt stay on, and aren't seen until she takes it off.
+- **Nobody can come by it yet.** When and how is the creator's to say. To try it, solo: **Shift+F12**, **All clothes**, then the character page.
+- **The hide boots everybody starts in no longer come through a long skirt at a run.** They always had, and nobody had noted it.
+- [Choices, and what is still open](decisions.md#2-january--a-common-dress) · [How it looks and its flaws](clothing.md#the-common-dress) · [Tests and a Mac route](playtesting.md#after-01161--a-common-dress)
+
 ## 0.116.1 · Half for fish · 2 January
 
 **Creator direction.** "lower what Nib pays for fish".
