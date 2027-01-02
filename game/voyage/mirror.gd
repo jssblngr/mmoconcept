@@ -24,8 +24,8 @@ const SWATCH := 30.0
 const GAP := 5.0
 const PORTRAIT := 58.0
 # Two pages, when there is more to choose than one holds. The arrow keys run on
-# from the last of one to the first of the next.
-const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.ORNAMENT,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
+# from the last of one to the first of the next. Beards were on the first until it had more hairstyles than room (0.120).
+const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.ORNAMENT],[Guise.BEARD,Guise.BEARD_TONE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 # A Minou and a Frosk man have no hair to choose, so everything fits on one.
 const BARE_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 const TOP := 126.0            # where the choices begin
@@ -191,10 +191,10 @@ func beard_shown() -> bool:
 
 func page_title(which: Array) -> String:
 	if Guise.SKIN in which:
-		return "Skin and eyes"
+		return "Beard, skin and eyes" if Guise.BEARD in which else "Skin and eyes"
 	var top: String = {"thoom":"crown"}.get(Guise.people(body),"hair")
 	if Guise.FACE in which:
-		return "Face, hair and beard" if Guise.BEARD in which else "Face and "+top
+		return "Face and "+top
 	return top.capitalize()
 
 func choose(field: int,value: int):

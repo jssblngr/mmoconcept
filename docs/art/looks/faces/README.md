@@ -262,7 +262,7 @@ The three kinds are families, not ranks, trades or places.
 
 ### Crowns, for the women
 
-![Five crowns on five faces](thoom_f-crowns.jpg)
+![Ten crowns on five faces](thoom_f-crowns.jpg)
 
 They hang on a head as hairstyles do, on any of the five faces, and take the numbers of the fins the Thoom had. With no colour chosen they match the hide.
 
@@ -274,6 +274,11 @@ They hang on a head as hairstyles do, on any of the five faces, and take the num
 | 33 | Spines | **Brow fringe:** soft points of skin from eye to eye | 1,456 |
 | 34 | Swept back | **Short horns.** Feisty arrives with them | 400 |
 | 35 | new | **Curled horns,** round like a ram's, with gold tips | 1,044 |
+| 67 | new in 0.120 | **Antlers,** three tines off a beam over each eye, all tipped with gold | 1,200 |
+| 68 | | **Bulrushes:** three stalks over each eye with a plump gold head. They nod as she walks | 1,344 |
+| 69 | | **Fronds** behind the eyes, soft and fine like a newt's gills | 2,328 |
+| 70 | | **Thorns** over the back of the head from eye to eye, tipped with gold | 1,440 |
+| 71 | | **Water lilies,** one open over each eye | 2,832 |
 
 The men are offered none. The server refuses one on them.
 

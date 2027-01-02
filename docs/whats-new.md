@@ -4,6 +4,23 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.120 · Five more for each people · 2 January 2027
+
+![The new hairstyles and crowns, one picture each](art/looks/hair/five-more.jpg)
+
+- **Twenty-five new hairstyles,** five for each people with hair, for its men and its women alike. Each people has its own, and nobody else has those.
+- **Human:** Page cut, Half knot, Side parting, Ridge plait and Sea-blown.
+- **Alder:** High tail, Falling plait, Heron knot, Temple cords and Feathered.
+- **Dwarf:** War plait, Bristle, Ringed tail, Twin ridges and Rivets.
+- **Halfling:** Heaped curls, Long spirals, Bramble tail, Stub plaits and Haystack.
+- **Knott:** Standing tail, Ram coils, Ring of stones, Bound locs and Rope twists. Their crowns stay bare.
+- **Five new crowns for the Frosk women:** Antlers, Bulrushes, Fronds, Thorns and Water lilies.
+- **Flowers, combs, ribbons and beads** go in the new hair too, where there is somewhere to put them.
+- **A Dwarf man’s plaits lie on his back.** The Forge plaits used to vanish into his collar.
+- **Beards are on the mirror’s second page,** with skin and eyes. The first was full, and the pictures of hair stay large this way.
+- **You keep the hair you have.** The new ones are in Plash’s mirror.
+- **Host and players update together.** Travelers keep everything.
+
 ## After 0.119 · Hair like hair · 2 January 2027
 
 ![Before, and now](art/looks/hair/before-and-after.jpg)

@@ -249,9 +249,10 @@ def fine_plaits(g):
     if not g.full:          # a Knott's begin along the front of it and the rim of the bare crown as well
         m = np.abs(az) > 113; e = np.arange(float(g.top_line(58)) + .010, min(line(58) - .006, .128), .0170); w = np.arange(72., 150, 13.); az = np.concatenate([az[m]] + [np.concatenate([np.full(len(e), sd * 57.), sd * w]) for sd in (1., -1.)]); r = np.concatenate([r[m]] + [np.concatenate([e * s, (g.top_line(w) + .006) * s])] * 2); P0 = g.at(az, r); dist = np.linalg.norm(P0 - goal, axis=1)
     def go(p, a, rho, d, N): f = unit(goal - p); over = (step(.055, -.02, (p[:, 2] - g.h.C[2]) / s) * step(76, 40, np.abs(a)))[:, None]; return f * (1 - over) + np.stack([-(p[:, 0] - g.h.C[0]) / s * 1.2, 0 * d, 0 * d + 1.], -1) * over
+    first = len(g.parts)
     for q in g.comb_out(az, r, go, np.minimum(dist * 1.05 + .02 * s, .36 * s), steps=22, keep=.2):
-        q = over_ears(g, stop(g, q, goal, .016 * s)); P, N = g.frame(q[:, 0], q[:, 1]); g.tube(P + N * .001 * s, ([0, .08, .8, 1.], [.0030 * s, .0080 * s, .0080 * s, .006 * s]), "plait", sides=4 if g.full else 3, segs=max(int(len(q) / 3.6), 3), normal=N, even=False, every=.20 * s, shade=g.rng.uniform(.94, 1.06), squash=.62)
-    c = goal + n * .012 * s; binding(g, c, n, .021 * s, .020 * s); g.mark("knot", c, n, n, .021 * s); side = unit(np.cross(np.array([0, 1., 0]), n)) if abs(n[1]) < .95 else np.array([1., 0, 0]); fwd = np.cross(n, side)
+        q = over_ears(g, stop(g, q, goal, .016 * s)); P, N = g.frame(q[:, 0], q[:, 1]); g.tube(P + N * .001 * s, ([0, .08, .8, 1.], [.0030 * s, .0080 * s, .0080 * s, .006 * s]), "plait", sides=4, segs=max(int(len(q) / 3.6), 3), normal=N, even=False, every=.20 * s, shade=g.rng.uniform(.94, 1.06), squash=.62)
+    g.stays_round(first); c = goal + n * .012 * s; binding(g, c, n, .021 * s, .020 * s); g.mark("knot", c, n, n, .021 * s); side = unit(np.cross(np.array([0, 1., 0]), n)) if abs(n[1]) < .95 else np.array([1., 0, 0]); fwd = np.cross(n, side)
     # And the fall: up out of the tie, over, and down behind and to the sides.
     m = 19
     for i in range(m):

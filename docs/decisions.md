@@ -2467,3 +2467,19 @@ The creator wanted hair that looks like hair, the long styles first. [What was m
 - **A townsperson may be 32,000 triangles,** not 30,000. Three are over the old limit: Seren, Rook and Ansel. Thinner hair on them was the other way.
 - **No simpler hair at a distance yet.** Godot makes some by itself but never finds them good enough to use. That was so before as well.
 - **The same numbers and names.** Nobody's traveller changes hairstyle.
+
+## 2 January · Five more for each people
+
+The creator: "add another five hairstyles per race". [What was made](art/looks/hair/README.md#five-more-for-each-people)
+
+**How it was read, and not yet confirmed.** Five for each people and not for each body: its men and women choose from the same five. And each people its own five, rather than five that everybody gets.
+
+**Implemented choices, open to change.**
+
+- **They belong to somebody.** Dwarves clip their sides and ring their plaits with gold, Halflings do whatever curls will let them, the Alder never cut theirs short without leaving feathers, the Humans wear what stays out of the way at a plough or on a pier, and the Knott work round their bare crown.
+- **The Knott crown stays bare in all five,** because nobody else has one.
+- **The Frosk get crowns,** since they have no hair. Nothing that runs along the middle of the head: those fins were taken off on purpose on 24 December. The men have none until the creator says so.
+- **Beards moved to the mirror's second page.** A Dwarf man now has sixteen hairstyles and the most beards, and the two no longer fit together. Smaller pictures were the other way, and at 43 dots one can't tell them apart.
+- **A version and a protocol number of its own.** Nothing breaks without them, but an older server would take a new style off again without saying so.
+- **Nothing was made heavier to fit this in.** Each piece is held to 9,000 triangles and a townsperson to 32,000, as before.
+- **The repository pays for it:** 21 MB of files, on top of 62. That is the real cost of more hair, and a reason to be choosy next time.

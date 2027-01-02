@@ -49,9 +49,10 @@ func go():
 		glass.add_child(s)
 		s.geared = w.has("wear")
 		if s.geared:
-			s.set_guise(Array(w.guise).map(func(n): return int(n)))
+			# Clothes first, as in the game: a face put on before them brings the cloth of its painted cloak along.
 			s.dress(w.wear[0],"",w.wear[1],w.wear[2],w.wear[3] if w.wear.size()>3 else "")
 			s.arm("")
+			s.set_guise(Array(w.guise).map(func(n): return int(n)))
 		else:
 			s.dress("","","flax")
 			s.arm("")

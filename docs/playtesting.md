@@ -3767,6 +3767,27 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.120 · Five more for each people
+
+Version 0.120.0 and protocol 111: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
+
+**Mac route, ten minutes alone** (F5).
+1. **Plash's mirror, as a Dwarf man.** The five new ones are the last in the row. Try Bristle and War plait. Do the pictures still fit the page, and can you tell them apart?
+2. **Twin ridges, then the old Forge plaits,** and walk about in a shirt. The plaits should lie on his back and not sink into the collar.
+3. **A Halfling with Stub plaits.** Run and stop. Too silly, or silly enough?
+4. **A Knott with Ram coils, then Standing tail.** Look from in front at the usual zoom.
+5. **An Alder woman with Falling plait or Temple cords,** hood up and down, and in a cloak.
+6. **A Frosk woman's five new crowns.** Bulrushes should nod as she walks.
+7. **Put a poppy, a comb or a ribbon** in one of the new styles.
+8. **Which of them would you never choose?** That is the most useful thing to know.
+
+- **On Linux with Godot 4.7.2,** 0 failures here: the seven gameplay suites and `tools/life.sh`, before and after, and hair (4,424 checks), guise (22,000), clothes, worn, cast, crowd, hooded, folk, character_studio, chunking, voyage and select after. GitHub runs everything else, playing together included.
+- **The tests caught four things on the way:** a Temple cords of 9,432 triangles, where 9,000 is the most. Fine plaits squashed at the rim of a Knott's crown. The Dwarf man's first mirror page running off the end, which is why beards are on the second now. And each style's ornaments, which the mirror and the gate must agree on.
+- **`tests/guise.gd` expects nineteen hairstyles for each woman,** where it expected fourteen, and looks at every page of the mirror with every kind of beard, where it looked at the first.
+- **An older version was tried with the new numbers:** nothing breaks. It shows and keeps the hair the face came with.
+- **Looked at in pictures:** every new style on both bodies, from the front, the side and behind, in dark and light hair. What hangs, over a shirt, plate, a tabard, mail and the painted cloak. Running, swinging, hooded and under a helm. The mirror, as a Human, a Dwarf, a Knott and a Frosk.
+- **Not seen:** anything on a Mac, and the frame rate there.
+
 ## After 0.119 · Hair like hair
 
 Only looks: version 0.119.0, protocol 110, archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#hair-by-hair)

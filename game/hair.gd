@@ -13,7 +13,7 @@ const PIECES := "res://art/painted/hair/"
 const NO_CREST := 30             # The bald figure and nothing on it.
 const MADDER := Color(.46,.090,.075)     # A headscarf nobody has dyed, as hair.gdshader has it.
 const SCARF := 36                # Cloth: the hair colour chosen dyes that, and the hair stays its own.
-const CRESTS := [31,32,33,34,35]     # Crowns, not hair: painted on a sheet of their own.
+const CRESTS := [31,32,33,34,35,67,68,69,70,71]     # Crowns, not hair: painted on a sheet of their own.
 
 # Append only: the number is what is saved. bodies are offered it. faces are bodies
 # that are not, but have a new face that comes with it.
@@ -54,12 +54,43 @@ const STYLES := {
 	39: {"title": "Shield knot", "length": "medium", "bodies": ["dwarf_f"]},
 	40: {"title": "Ear coils", "length": "medium", "bodies": ["dwarf_f"]},
 	41: {"title": "Cairn", "length": "medium", "bodies": ["zo_f"]},
+	# Five for each people, its men and its women.
+	42: {"title": "Page cut", "length": "medium", "bodies": ["human_m", "human_f"]},
+	43: {"title": "Half knot", "length": "medium", "bodies": ["human_m", "human_f"]},
+	44: {"title": "Side parting", "length": "short", "bodies": ["human_m", "human_f"]},
+	45: {"title": "Ridge plait", "length": "long", "bodies": ["human_m", "human_f"]},
+	46: {"title": "Sea-blown", "length": "medium", "bodies": ["human_m", "human_f"]},
+	47: {"title": "High tail", "length": "long", "bodies": ["elf_m", "elf_f"]},
+	48: {"title": "Falling plait", "length": "long", "bodies": ["elf_m", "elf_f"]},
+	49: {"title": "Heron knot", "length": "medium", "bodies": ["elf_m", "elf_f"]},
+	50: {"title": "Temple cords", "length": "long", "bodies": ["elf_m", "elf_f"]},
+	51: {"title": "Feathered", "length": "medium", "bodies": ["elf_m", "elf_f"]},
+	52: {"title": "War plait", "length": "long", "bodies": ["dwarf_m", "dwarf_f"]},
+	53: {"title": "Bristle", "length": "short", "bodies": ["dwarf_m", "dwarf_f"]},
+	54: {"title": "Ringed tail", "length": "long", "bodies": ["dwarf_m", "dwarf_f"]},
+	55: {"title": "Twin ridges", "length": "long", "bodies": ["dwarf_m", "dwarf_f"]},
+	56: {"title": "Rivets", "length": "medium", "bodies": ["dwarf_m", "dwarf_f"]},
+	57: {"title": "Heaped curls", "length": "short", "bodies": ["halfling_m", "halfling_f"]},
+	58: {"title": "Long spirals", "length": "long", "bodies": ["halfling_m", "halfling_f"]},
+	59: {"title": "Bramble tail", "length": "medium", "bodies": ["halfling_m", "halfling_f"]},
+	60: {"title": "Stub plaits", "length": "medium", "bodies": ["halfling_m", "halfling_f"]},
+	61: {"title": "Haystack", "length": "medium", "bodies": ["halfling_m", "halfling_f"]},
+	62: {"title": "Standing tail", "length": "long", "bodies": ["zo_m", "zo_f"]},
+	63: {"title": "Ram coils", "length": "medium", "bodies": ["zo_m", "zo_f"]},
+	64: {"title": "Ring of stones", "length": "short", "bodies": ["zo_m", "zo_f"]},
+	65: {"title": "Bound locs", "length": "long", "bodies": ["zo_m", "zo_f"]},
+	66: {"title": "Rope twists", "length": "medium", "bodies": ["zo_m", "zo_f"]},
 	30: {"title": "No crown", "length": "none", "bodies": ["thoom_f"]},
 	31: {"title": "Pearls", "length": "short", "bodies": ["thoom_f"]},
 	32: {"title": "Tall horns", "length": "medium", "bodies": ["thoom_f"]},
 	33: {"title": "Brow fringe", "length": "short", "bodies": ["thoom_f"]},
 	34: {"title": "Short horns", "length": "short", "bodies": ["thoom_f"]},
 	35: {"title": "Curled horns", "length": "medium", "bodies": ["thoom_f"]},
+	67: {"title": "Antlers", "length": "medium", "bodies": ["thoom_f"]},
+	68: {"title": "Bulrushes", "length": "medium", "bodies": ["thoom_f"]},
+	69: {"title": "Fronds", "length": "medium", "bodies": ["thoom_f"]},
+	70: {"title": "Thorns", "length": "short", "bodies": ["thoom_f"]},
+	71: {"title": "Water lilies", "length": "short", "bodies": ["thoom_f"]},
 }
 
 # Each figure's own hair colour, as its painting has it: what tint gives "as painted".
@@ -275,8 +306,13 @@ static func tuck(rig: Skeleton3D, away: bool):
 const STANDS_OFF := {"plate_chest":.6,"requited_chest":.6,"sun_tabard":.5}
 # Those are plaited or tied: TIED in tools/looks/hair_shirt.py, and the ones that hang. They come down in
 # front, under what stands off there. Loose hair lies down the back, further off the cloth, and goes all the way.
-const TIED := [8,13,14,17,20,24,29,38,41]
+const TIED := [8,13,14,17,20,24,29,38,41,45,47,49,52,54,55,62,65]
 const ON_A_CLOAK := .5
+
+# Whether a style comes only part of the way down over what stands off the shoulders. Not on a Dwarf man: his
+# collars come up to his ears, and a plait laid over a shirt there stands further out than over his painted cloak.
+static func holds_off(body: String,style: int) -> bool:
+	return style in TIED and body!="dwarf_m"
 
 # Long hair was laid on the thick cloak each figure is painted in. In clothes it is laid on the shirt
 # instead (tools/looks/hair_shirt.py): without that a plait stood out in the air where the painted
@@ -295,7 +331,8 @@ static func on_shirt(rig: Skeleton3D) -> float:
 		return 0.0
 	var least := ON_A_CLOAK if gear[3]!=0 else 1.0
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
-	if hair==null or not hair.get_meta("cut",["",0])[1] in TIED:
+	var cut: Array = hair.get_meta("cut",["",0]) if hair else ["",0]
+	if not holds_off(cut[0],cut[1]):
 		return least
 	for piece in rig.get_children():
 		if piece.has_meta("item"):

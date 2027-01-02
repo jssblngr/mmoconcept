@@ -10,13 +10,14 @@ import sys
 from hair_groom import *
 from hair_styles import *
 from hair_styles_women import *
+from hair_styles_peoples import *
 
 CLEAR = .013         # Loose hair lies this far off the cloth.
 SEEN = .004          # Metres. A style of which nothing moves further than that is left alone.
 
 CLINGS = 30.         # How hard a plait is drawn in to what it lies on: its own weight is 16 to 30.
 FREE = {29}          # Hung from the crown, many together: each drawn in by itself they would tangle.
-TIED = {8, 9, 12, 13, 14, 15, 17, 20, 24, 25, 27, 29, 38, 39, 40, 41}          # Drawn close to a knot, a tail or plaits. Only what hangs from that goes another way.
+TIED = {8, 9, 12, 13, 14, 15, 17, 20, 24, 25, 27, 29, 38, 39, 40, 41, 45, 47, 49, 52, 53, 54, 55, 56, 57, 59, 60, 62, 63, 64, 65}          # Drawn close to a knot, a tail or plaits. Only what hangs from that goes another way.
 HANGS = .30          # A tail reaches this far down a head, and what is drawn up from the nape does not.
 
 

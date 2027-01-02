@@ -62,7 +62,7 @@ def main(body, which):
     if "crowns" in which:           # the women's: once hair.gd offers them
         near = dict(wide=1.9, up=.46)
         rows = []
-        for h, name in ((32, "Tall horns: Imperious comes with these"), (34, "Short horns: Feisty comes with these"), (35, "Curled horns"), (33, "Brow fringe"), (31, "Pearls"), (30, "None")):
+        for h, name in ((32, "Tall horns: Imperious comes with these"), (34, "Short horns: Feisty comes with these"), (35, "Curled horns"), (33, "Brow fringe"), (31, "Pearls"), (67, "Antlers"), (68, "Bulrushes"), (69, "Fronds"), (70, "Thorns"), (71, "Water lilies"), (30, "None")):
             shots = [dict(body=body, guise=[f, 0, h] + [0] * 6, turn=t, pitch=p, **near) for t, p in ((180, 0), (212, 35)) for f in range(1, n)]
             rows.append((name, shoot(shots, 2 * (n - 1), C)))
         board(OUT / (body + "-crowns.jpg"), "Crowns for the Frosk women, in the colour of the hide they are on", (names[1:] + [""] * (n - 1)), rows)

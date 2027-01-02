@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.119.0
+# Thrice Owed · POC 0.120.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.120 · Five more for each people · 2 January
+
+**Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
+
+On `claude/marigold-fifty-hairstyles`, not on `main`. It is built on [the hair made again](#after-0119--hair-like-hair--2-january), so that and what it stands on come along. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119.
+
+![One picture of each](art/looks/hair/five-more.jpg)
+
+- **How it was read:** five new styles for each people, its own, the same five for its men and its women. That is 25 styles and 50 pieces. The creator has not confirmed this reading.
+- **Five crowns for the Frosk women** besides, which is a suggestion. The Frosk men still have none: **a question for the creator.**
+- **A Dwarf man's plaits no longer sink into his collar,** the old Forge plaits included.
+- **The price:** 21 MB more in the repository, 83 where the hair was 62. The new pieces have 5,300 triangles on average and 8,950 at most, which is no more than the heaviest before, and a townsperson may still be 32,000.
+- **Why a version:** an older game or server comes to no harm from the new numbers, but it puts the face's own hair in their place, and a choice made there would be lost without a word.
+- **Beards moved to the mirror's second page,** because sixteen hairstyles and a Dwarf's beards no longer fitted on one.
+- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0120--five-more-for-each-people)
 
 ## After 0.119 · Hair like hair · 2 January
 

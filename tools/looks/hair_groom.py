@@ -84,7 +84,7 @@ class Groom:
         ys = lo[1] + cell * np.arange(n[1]); az = np.arange(0, 360, 2.); a = np.radians(az)
         R = np.zeros((n[1], len(az)))
         for i, y in enumerate(ys):
-            if y > h.C[1] - .10 * s: continue
+            if y > h.C[1] - (.02 if self.shirted else .10) * s: continue          # on a Dwarf man a collar comes as high as his ears
             o = h.axis(np.array(y)); o[2] = min(o[2], h.C[2] + h.lean * .20 * s)
             for j, t in enumerate(a):
                 d = np.array([np.sin(t), 0, -np.cos(t)]); hit = self.tree.ray_cast(Vector(o + d * .6), Vector(-d), .6)
@@ -392,13 +392,13 @@ class Groom:
         C = np.stack([np.interp(at, L, pts[:, k]) for k in range(3)], 1); N = np.stack([np.interp(at, L, face[:, k]) for k in range(3)], 1)
         D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); N = unit(np.cross(B, D))
         rad = radius * np.ones(segs + 1) if np.isscalar(radius) else np.interp(t, *radius)
-        x, y, pw, ph_ = SHEET[strip]; v = begin + at / (every or total); half = sides // 2
+        x, y, pw, ph_ = SHEET[strip]; v = begin + at / (every or total); x, pw = (x + 5, pw - 10) if strip == "cord" else (x, pw)          # seen small, the cloth beside it on the sheet would show along its underside
         V, U, Q, S, T = [], [], [], [], []
         def around(i, vv):
             for k in range(sides + 1):
-                an = np.pi * k / half; q = -B[i] * np.cos(an) + N[i] * np.sin(an) * squash
+                an = 2 * np.pi * k / sides; q = -B[i] * np.cos(an) + N[i] * np.sin(an) * squash
                 V.append(C[i] + q * rad[i]); Q.append(unit(-B[i] * np.cos(an) + N[i] * np.sin(an))); S.append(t[i])
-                U.append(((x + 1 + (pw - 2) * (1 - abs(k / half - 1))) / SHEET_SIZE, (y + 1 + (ph_ - 2) * vv) / SHEET_SIZE))
+                U.append(((x + 1 + (pw - 2) * (1 - abs(2 * k / sides - 1))) / SHEET_SIZE, (y + 1 + (ph_ - 2) * vv) / SHEET_SIZE))
         for i in range(segs):
             v0 = v[i] % 1; v1 = v0 + v[i + 1] - v[i]
             if v1 > 1.0001:                      # the picture ran out: start it again, whole leaves at a time
