@@ -14,6 +14,7 @@ const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Residents = preload("res://residents.gd")
+const Barley = preload("res://barley.gd")
 const HILT := "weighted_hilt"    # Bram's mark (services.gd)
 const COAL := "coal"
 const KEY := "key "          # before the thing, for its picture (vellum.gd PICTURES)
@@ -55,6 +56,11 @@ static func wanted(book,day: int) -> Array:
 		if book.errands.asked.has(id) and not Needs.helped(book,id,day) and not Needs.holds(book,id):
 			var need: Dictionary = all[id]
 			out.append(entry(need,id,called(id)+" is missing it",quoted(need.tell+(" "+need.place[2] if need.has("place") else ""))))
+	# And what Corrie only says where one can hear (barley.gd). Never how many are left.
+	if Barley.asked(book):
+		var keeper: String = Barley.DATA.keeper
+		out.append({"id":"barley","title":Barley.DATA.wish,"who":keeper,"line":"For "+called(keeper),"note":quoted(Barley.DATA.begin),
+			"picture":"grain","tint":Color("f6c269")})
 	return out
 
 # What they have been lent that lies in no satchel.

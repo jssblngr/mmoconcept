@@ -64,7 +64,7 @@ One brief for each guild session, in the suggested order. Each says what is sett
 
 ## 3. Cooking
 
-**Pebblewick, the Salt and Lantern · the craft everyone meets**
+**Pebblewick, the Copper Kettle · the craft everyone meets**
 
 - **The feel.** Generous and social. Several people can add to one pot, order matters, and it can be tasted. The result belongs to whoever is at the fire.
 - **Others rely on it for** beeswax, tallow, lamp oil, strong spirit, vinegar and honey. Without salt and fat there is no leather, and without spirits no lacquer.

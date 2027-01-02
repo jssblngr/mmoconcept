@@ -24,7 +24,7 @@
 		"care": "Go and put your hand in his lap. He likes to know who’s about."
 	},
 	"words": {
-		"ask": ["He’ll want something for it.", "He’ll want a good deal more this time.", "You’re deep in his debt already. Go to ground anyway?"],
+		"ask": ["He’ll want something for it, but never what you know already.", "He’ll want a good deal more this time.", "You’re deep in his debt already. Go to ground anyway?"],
 		"yes": "E    Go to ground",
 		"no": "Esc    Not yet",
 		"offer": "E    Go to ground",

@@ -269,6 +269,8 @@ In Pebblewick
 
 People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is under **Key items** (K), beside your satchel: what it is, whom it is for once they have told you, and who is still waiting for something. Tomorrow it will be something else.
 
+Some people have a trouble that doesn't go away overnight. Nobody will send you anywhere. But you can ask whether there is anything you can do, and what you have done already counts.
+
 The lighthouse stands on the bluff northwest of the town. Follow the signpost from the North Beach road. Anybody may go up. It is a good many stairs, and at the top the view turns with you as you walk round the rail.
 
 Walk northeast from the font to Orris. Approach the tavern straight on and keep steering through the porch. The roof lifts out of your view, and the carpet leads to the other door. Everyone shares the same room. Each person sees the roof open independently.
@@ -318,7 +320,7 @@ Your friend hears the heartbeat too, softly. If it is you who hears it, somebody
 
 ### Lessons
 
-Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
+Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. The log says so, and where there is more to be had. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
 
 Playing alone, the ledger has a second page, **Where you lean**. It shows which way your training is taking you. It is for looking at and changes nothing. Ask people what they are, and what they tell you appears there.
 

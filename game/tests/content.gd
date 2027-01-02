@@ -227,7 +227,9 @@ func _initialize():
 
 	# Hints for new travellers: every one the game shows, place names filled.
 	for id in Content.NEEDED.hints:
-		check(Content.hint(id)!="" and not "{" in Content.hint(id),"hint "+id)
+		# Two of them are filled in as they are said (wardrobe.gd warn_exhausted).
+		var line: String = Content.hint(id).replace("{skill}","").replace("{teacher}","") if id=="experience_lost" or id.begins_with("materials_") else Content.hint(id)
+		check(line!="" and not "{" in line and not "<" in line,"hint "+id)
 	var hints := raw("hints")
 	hints.hints.erase("first_steps")
 	hints.hints["frist_steps"] = "Walk to {the_wel}."

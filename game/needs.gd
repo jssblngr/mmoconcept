@@ -128,6 +128,11 @@ static func open(book,id: String,day: int) -> Dictionary:
 static func holds(book,id: String) -> bool:
 	return book.errands.held.keys().any(func(thing): return need_by(thing)[0]==id if need_by(thing) else false)
 
+# Whether there is anybody today whom they could still help.
+static func anybody_left(book,day: int) -> bool:
+	var quiet: String = DATA.get("quiet",{}).get("resident","")
+	return today(day).keys().any(func(id): return not helped(book,id,day)) or quiet!="" and not helped(book,quiet,day)
+
 # What lies about for this traveller to see: [[id, need]].
 static func lying(book,day: int) -> Array:
 	var out := []

@@ -92,7 +92,7 @@ func words():
 	for n in 5:
 		said.append(Earth.ask(book,NOON))
 		Earth.owe(book,NOON)
-	check(said==["He’ll want something for it.","He’ll want a good deal more this time.","You’re deep in his debt already. Go to ground anyway?","You’re deep in his debt already. Go to ground anyway?","You’re deep in his debt already. Go to ground anyway?"],"said before %s" % [said])
+	check(said==["He’ll want something for it, but never what you know already.","He’ll want a good deal more this time.","You’re deep in his debt already. Go to ground anyway?","You’re deep in his debt already. Go to ground anyway?","You’re deep in his debt already. Go to ground anyway?"],"said before %s" % [said])
 	for key in Earth.WORDS:
 		for line in Earth.WORDS[key] if Earth.WORDS[key] is Array else [Earth.WORDS[key]]:
 			check(not digits.search(line) and not "depart" in line.to_lower() and not "font" in line.to_lower(),line)

@@ -3767,9 +3767,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.119 · Three more of everybody
+## 0.120 · Three more of everybody
 
-Version 0.119.0, protocol 110, archive 36, tile check `d86ef9b6f557`. [Who they are](art/looks/faces/README.md#who-they-are) · [What was decided](decisions.md#2-january--eight-faces)
+Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they are](art/looks/faces/README.md#who-they-are) · [What was decided](decisions.md#2-january--eight-faces)
 
 **Mac route, ten minutes,** alone (F5).
 1. **Start a new traveler and go to the mirror.** Take each people in turn, man and woman, and look at the last three faces. Are they people you would play? Is anybody too much like one of the first five?
@@ -3781,7 +3781,7 @@ Version 0.119.0, protocol 110, archive 36, tile check `d86ef9b6f557`. [Who they 
 
 @@RESULTS@@
 
-## After 0.118 · A new shirt, and faces for the Alder men
+## After 0.119 · A new shirt, and faces for the Alder men
 
 Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)
 
@@ -3799,6 +3799,33 @@ Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The
 - **`tests/worn.gd` and `tests/clothes.gd` were changed with it:** a plain dye is a garment of its own now, so it no longer comes off to the painted tunic. New: the shirt goes into a skirt and out again, hair lies on a shirt and half-way on a cloak, and no hand is in the cloth. That last one fails without the change.
 - **Looked at in pictures:** all fourteen in the new shirt from the front and behind, still and running. Every neck in several shirts, and under two cloaks. All seven women in both skirts. Plaits and loose hair over the shirt, three cloaks, plate and a tabard. Hands standing, walking, running, with a sword and a torch, on the Frosk and the Halfling woman.
 - **With [the emotes](#0118--how-do-you-feel):** the old shirt was drawn up into spikes at the Human woman's hip when she raised an arm. This one isn't. Wave, no, cheer, clap and sit were looked at on eight bodies, and close up on the Human and the Frosk woman.
+
+## 0.119 · There was a whole hill
+
+Version 0.119.0, protocol 110, archive 36, tile check `d86ef9b6f557`. Spoilers. [What was decided](decisions.md#2-january--there-was-a-whole-hill)
+
+**Mac route, ten minutes alone** (F5). Solo play has no beta bonus, which is as it should be here.
+1. **Stand about by the Copper Kettle for two minutes.** Do you hear about the barley? Is it funny the second time? Look at the signs on the way: is it the Copper Kettle on all of them, and on the map (M)?
+2. **Talk to Orris and ask what happened to the barley.** Would you know where to go, or that you shouldn't yet?
+3. **Go to Corrie,** at the hole north of the farms (Shift+F12, Go to a place…, **The mouth**), and ask whether there is anything you can do. Then press **K**. Is it clear enough what would help, without a number?
+4. **Fight a dozen of the red ones.** Ask Corrie how it goes after one, after five and after ten. Does it feel like a quest log, or like somebody counting?
+5. **Tell Corrie.** Is the thanks worth the trip? Then go home and talk to Orris, Nib, Hale and Maud.
+6. **With a new traveler:** help five people, then ask Sella about healing. One more should wake the coal the same day.
+7. **After dark, take the coal to Cobb.** Does what he says make you wait, or go and do something else?
+8. **Use up a set of training materials** (L), and kill one thing more. Is it clear what happened and what to do?
+
+**With a friend:** fight them together and see that Corrie thanks you both. Does anybody mention it by name afterwards?
+
+**The question to ask new players,** after their first evening: "What were you going to do next?"
+
+- **`tests/barley.gd`,** six seconds: who can be asked, and what they say at 10, 40 and 320 ranks; that only redjaws count, only those that still teach, never for a game master whom nothing hurts, and for both who fight together; that what was done before asking counts; that the thanks are exactly one lesson in 24 states of somebody's lessons (none under way, under way, nearly over, over, with the amulet, in debt to the Earth, at 0, 3, 40 and 120 ranks) and the books agree after each; that it comes once; gossip, remarks and the key items; saves, seven spoiled ones among them; that a client is never told the count; the coal on 30 days; Cobb's night; Bram's rat; the inn's name in every data file; and solo play with its window.
+- **`tests/training.gd`** has what the log says when a set runs out and when experience is lost for it: with and without something else in the ledger, for a skill that is mastered, and with the amulet, which loses nothing.
+- **Found by it while building:** Bram would have said "one more rat" to somebody who had the practice and only hadn't begun a lesson.
+- **Expectations changed on purpose:** `ember` (what Cobb says at night has how long it lasts in it), `earth` (what is said before going to ground), `atlas` (Orris always has the barley to be asked about, where he had nothing left once he had paid; GitHub found this one) and `chunking` (the version).
+- **Before the change,** on a copy of `3138c6fb`: route, combat, traveler, hunt, replay, settlement, respawn, ember, needs, voyage, training and `life.sh` here, and everything on [GitHub](#tests-that-run-by-themselves). 0 failures.
+- **After it, Linux, Godot 4.7.2, 0 failures:** barley, content, chunking, key_items, ember, needs, training, signs, voyage, born, earth, wire, amulet, gm, strays, fallow, named, sunfire, route, combat, traveler, hunt, replay, settlement, refuge, toll, halfway, hive, haul, loan, moonlight, satchel, tidings and folk. And with a server: life, shared and online. Everything else, `respawn` among it, runs on [GitHub](#tests-that-run-by-themselves).
+- **Looked at** in pictures of the real windows: Orris, Corrie before and after, and the key items. There the line under the title ran off the card, so it is shorter now.
+- **Not tried on a Mac,** and nobody has played it. Whether twelve is the right number is a guess from what they teach.
 
 ## 0.118 · How do you feel?
 
