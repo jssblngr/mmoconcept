@@ -3782,7 +3782,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 - **A day has a number.** `godot --headless -s tests/folk.gd -- 8` is another day than the usual 7. Setting the dice wasn't enough: everybody had thrown them once before, and who has the first turn in a step went by who had come there first, days ago. `Folk.load_dice` sees to all three.
 - **The test is stricter than it was.** It allows 2 mm where it allowed 10, looks at every step of whoever walks, walks all 236 ways between spots at 60 steps a second, and compares `clear_way` with a look every 5 mm on 600 legs. Tibb's own rule allowed 20 mm, twice what the test did, so he could have turned it red by himself. Both are the same now.
 
-**All 236 ways, walked before and after.** At 60 steps a second 8 of them led into something, at 15 steps 3. Now none does, not by a tenth of a millimetre. Apart from the test, `clear_way` was compared with a look every millimetre on some 8,700 legs, in crowded places, in the mayor's house and the lighthouse, by the sea, and in deep winter on a lake and along its shore. They never disagreed. Forty-three other days in Pebblewick were clean at every step.
+**All 236 ways, walked before and after.** At 60 steps a second 8 of them led into something, at 15 steps 3. Now none does, not by a tenth of a millimetre. Apart from the test, `clear_way` was compared with a look every millimetre on some 8,700 legs, in crowded places, in the mayor's house and the lighthouse, by the sea, and in deep winter on a lake and along its shore. They never disagreed. Forty-three whole days in Pebblewick were clean at every step.
 
 **What it costs,** measured twice on a quiet computer, before and after:
 
@@ -3800,6 +3800,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 - **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, where somebody walked through a wall of the Overdue. The server always has the tiles round a traveller. It is older than this and concerns travellers as well.
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
+
 ## 0.115 · The last big download
 
 Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.114. [What was decided](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [For hosts](host-guide.md#how-players-follow)
