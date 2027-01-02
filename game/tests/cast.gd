@@ -201,7 +201,8 @@ func how_they_are_made(aboard: Dictionary):
 					var index = part.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX]
 					triangles += (index.size() if index else part.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX].size())/3
 		most = maxi(most,triangles)
-		check(triangles<30000,"%s has %d triangles" % [id,triangles])
+		# 30,000 until hair was made of narrow locks (2 January). Long hair, a full beard and a spear come to most.
+		check(triangles<32000,"%s has %d triangles" % [id,triangles])
 		var hatted: bool = look.cloth.has("hat") or Residents.PEOPLE.has(id) and Residents.PEOPLE[id].has("kit")
 		check(bones.has_node("Headgear")==hatted,id+" has a hat only if they should")
 		check(bones.has_node("Apron")==look.cloth.has("apron"),id+" has an apron only if they should")

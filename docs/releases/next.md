@@ -15,6 +15,7 @@ somebody will notice when they play, in plain words. Leave out what only we can 
 - **Somebody is hurt every day,** and any Healer can mend them. Watch for a small light near the font.
 - **Ask an innkeeper: “Heard anything?”** They know of places you haven’t been.
 - **Pebblewick grumbles about its barley,** and somebody further north could do with a hand. Once you have helped, Corrie has a question for you.
+- **All hair is new,** lock by lock, with twenty-five more hairstyles and five crowns for the Frosk women.
 - **Forty-two new faces,** eight to choose from for every people. New travelers meet them in the mirror aboard the Marigold. The Alder men look better, and the plain shirt is new.
 - **Mantles and capes are no longer for sale.** If you have one, it is yours to keep. Vey pays you ten glints for the secret of Iri’s red instead.
 - **Larger packs are something to save up for:** 200 glints for the canvas pack, 800 and four hound hides for the hide pack. The one you have stays as it is.

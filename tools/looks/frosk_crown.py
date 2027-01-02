@@ -1,10 +1,15 @@
-"""The crowns a Frosk woman may choose, on any of her heads: python3 frosk_crown.py [paint] [31 32 33 34 35]
+"""The crowns a Frosk woman may choose, on any of her heads: python3 frosk_crown.py [paint] [31 32 33 34 35 67 68 69 70 71]
 
   31  pearls: a row of round bumps from brow to nape, and a small one over each eye
   32  tall horns, with pale gold tips. Imperious comes with them
   33  a brow fringe: soft points of skin from eye to eye
   34  short horns. Feisty comes with them
   35  curled horns, back and round like a ram's, with pale gold tips
+  67  antlers, a tine for every year, tipped with gold
+  68  bulrushes: three stalks over each eye with a plump gold head, that nod as she walks
+  69  fronds behind the eyes, soft and fine like a newt's gills
+  70  thorns over the back of the head from eye to eye, tipped with gold
+  71  a water lily over each eye, gold in the middle
   30  none (game/hair.gd)
 
 Creator decision, 24 December: crowns are for the women only. They take the places of the fins the Thoom had, and hang on a
@@ -334,7 +339,98 @@ def fringe(rng):
     return c
 
 
-PIECES = {31: pearls, 32: tall, 33: fringe, 34: short, 35: curled}
+def antlers(rng):
+    c = Piece()
+    # A young stag's: one beam over each eye, and three tines off it, every one tipped with gold.
+    beam = [(-.006, -.018, .000), (.004, .008, .004), (.026, .032, .016), (.046, .058, .020), (.050, .088, .010), (.044, .112, -.006)]
+    both(c, (72, -50), beam, [(0, .0200), (.14, .0142), (.30, .0104), (.60, .0082), (.85, .0050), (.95, .0028), (1, .0005)], 18, sides=9, flat=.92, gold=14)
+    for at, tip, thick in ((.26, (.020, .070, -.022), .0076), (.50, (.082, .078, .020), .0070), (.70, (.028, .106, .034), .0060)):
+        a = curve(beam, 60)[int(at * 59)]
+        b = np.array(tip)
+        both(c, (72, -50), [a, a + (b - a) * .45 + [.002, -.004, 0], b], [(0, thick), (.5, thick * .70), (.85, thick * .36), (1, .0005)], 8, sides=7, gold=5)
+    return c
+
+
+def bulrushes(rng):
+    c = Piece()
+    # Three stalks over each eye, and on each a plump head like a reed mace: they nod as she walks.
+    for root, tip, l in (((70, -150), (-.012, .078, .022), 1.), ((78, -60), (.016, .112, .010), 1.), ((66, -20), (.056, .080, .026), 1.)):
+        tip = np.array(tip) * l
+        path = curve([(0, -.012, 0), (0, .006, .001), tip * [.35, .48, .35], tip * [.68, .78, .68], tip], 15)
+        k = np.linspace(0, 1, 15)
+        w = np.interp(k, [0, .10, .24, .60, .655, .70, .78, .88, .94, 1], [.0120, .0074, .0040, .0032, .0034, .0084, .0100, .0094, .0060, .0005])
+        for s in (1, -1):
+            tube(c, ("lid", s) + root, path * [s, 1, 1], w, sides=8, gold=10, sway=.55)
+    return c
+
+
+def fronds(rng):
+    c = Piece()
+    # Three soft plumes behind each eye, like a newt's gills: a stem, and fine points down either side of it.
+    for root, tip, l in (((58, -88), (.022, .078, .044), 1.), ((30, -84), (.062, .046, .052), 1.06), ((2, -80), (.070, .002, .046), .92)):
+        tip = np.array(tip) * l
+        stem = curve([(-.004, -.010, -.004), tip * .10, tip * .5 + [0, .012, .006], tip], 12)
+        for s in (1, -1):
+            tube(c, ("lid", s) + root, stem * [s, 1, 1], np.interp(np.linspace(0, 1, 12), [0, .2, .7, 1], [.0098, .0066, .0042, .0006]), sides=6, skin=True, sway=.5)
+        ahead = unit(tip)
+        aside = unit(np.cross(ahead, unit(np.cross(ahead, [0, 1., -.6]))))
+        for j, k in enumerate(np.linspace(.20, .92, 8)):
+            a = np.array([np.interp(k, np.linspace(0, 1, 12), stem[:, i]) for i in range(3)])
+            for w in (1, -1):
+                long = .034 * l * np.sin(np.pi * (.22 + .66 * k)) * rng.uniform(.92, 1.08)
+                b = a + (aside * w * .80 + ahead * .62) * long
+                path = np.array([a, a + (b - a) * .5 + ahead * -.002, b + ahead * .004])
+                for s in (1, -1):
+                    tube(c, ("lid", s) + root, path * [s, 1, 1], [.0038, .0030, .0004], sides=4, flat=.6, skin=True, sway=.5 + .3 * k)
+    return c
+
+
+def thorns(rng):
+    c = Piece()
+    # Over the back of the head from eye to eye, as some toads and lizards have them: the longest in the middle, and all a little swept back.
+    for x in np.linspace(-.064, .064, 9):
+        k = abs(x) / .064
+        l = (.056 - .022 * k) * rng.uniform(.97, 1.03)
+        path = np.stack([np.linspace(0, 1, 11) * x * .42, -.012 + (l + .012) * np.linspace(0, 1, 11), .55 * l * np.linspace(0, 1, 11) ** 1.7], 1)
+        tube(c, ("middle", .50 - .10 * k, x), path, np.interp(np.linspace(0, 1, 11), [0, .25, .6, .88, 1], [.0150, .0112, .0068, .0030, .0005]) * (1.05 - .25 * k), sides=8, flat=.86, gold=7, local=False)
+    return c
+
+
+def lily(rng):
+    c = Piece()
+    # A water lily open over each eye: two rounds of broad pointed petals, and gold in the middle of it.
+    for count, tilt, l, w, first in ((8, 78, .060, .0215, 0.), (6, 44, .050, .0180, .5)):
+        for j in range(count):
+            a = 2 * np.pi * (j + first) / count
+            out = np.array([np.cos(a), 0, np.sin(a)])
+            t = np.linspace(0, 1, 7)
+            lean = np.radians(tilt) * (1 - .45 * t)          # cupped: out at first, and up again at the tip
+            step_ = (out * np.sin(lean)[:, None] + [0, 1, 0] * np.cos(lean)[:, None]) * l / 6
+            path = np.array([0, .001, 0]) + out * .006 + np.concatenate([[np.zeros(3)], np.cumsum(step_[1:], 0)])
+            wide = np.interp(t, [0, .22, .5, .8, 1], [.45, .88, 1., .55, .03]) * w * rng.uniform(.95, 1.05)
+            for s in (1, -1):
+                petal(c, ("lid", s, 74, -30), path * [s, 1, 1], wide, out * [s, 1, 1])
+    for s in (1, -1):
+        tube(c, ("lid", s, 74, -30), [(0, -.014, 0), (0, .003, 0), (0, .016, 0), (0, .023, 0), (0, .025, 0)], [.0160, .0135, .0120, .0078, .0005], sides=9, gold=1)
+    return c
+
+
+def petal(c, root, path, wide, out, thick=.0016):
+    """A broad petal along a path, hollow on its inner side, seen from both. out: the way it leans from the middle."""
+    n, across = len(path), 5
+    ahead = unit(np.gradient(path, axis=0))
+    side = unit(np.cross(ahead, out))
+    face = unit(np.cross(side, ahead))
+    u = np.linspace(-1, 1, across)
+    for which in (1, -1):
+        off = np.concatenate([path[i] + side[i] * (u * wide[i])[:, None] - face[i] * ((1 - u ** 2) * wide[i] * .30 - .5 * thick * which)[:, None] for i in range(n)])
+        way = np.concatenate([face[i] * which + side[i] * (u * .5 * -which)[:, None] * -1 for i in range(n)])
+        tri = [t for i in range(n - 1) for k in range(across - 1) for t in ([i * across + k, i * across + k + 1, (i + 1) * across + k + 1], [i * across + k, (i + 1) * across + k + 1, (i + 1) * across + k])]
+        t = np.repeat(np.linspace(0, 1, n), across)
+        c.add(root, off, way, tri, np.c_[np.tile(.5 + .46 * u, n), t], np.interp(t, [0, .3, 1], [.62, .95, 1.30]) * (1 if which > 0 else .92), sway=.12 * t, local=True, tile=HORN)
+
+
+PIECES = {31: pearls, 32: tall, 33: fringe, 34: short, 35: curled, 67: antlers, 68: bulrushes, 69: fronds, 70: thorns, 71: lily}
 
 
 def paint():

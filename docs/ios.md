@@ -101,7 +101,7 @@ All three are in System, Graphics, on the phone as well.
 4. **How the stick feels:** "works great!" (creator).
 5. **Whether a finger is in the way of the bow:** it is, a little, and the creator takes that as a fair trade. Whether a stick is better is still to be tried.
 
-**Smallest experiment now:** [one evening with what is new](playtesting.md#after-0122--one-button-for-a-release), over the cable. Then TestFlight.
+**Smallest experiment now:** [one evening with what is new](playtesting.md#after-0123--one-button-for-a-release), over the cable. Then TestFlight.
 
 ## Known gaps
 

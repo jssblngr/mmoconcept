@@ -10,17 +10,20 @@ import sys
 from hair_groom import *
 from hair_styles import *
 from hair_styles_women import *
+from hair_styles_peoples import *
 
+CLEAR = .013         # Loose hair lies this far off the cloth.
 SEEN = .004          # Metres. A style of which nothing moves further than that is left alone.
 
 CLINGS = 30.         # How hard a plait is drawn in to what it lies on: its own weight is 16 to 30.
-TIED = {8, 9, 12, 13, 14, 15, 17, 20, 24, 25, 27, 29, 38, 39, 40, 41}          # Drawn close to a knot, a tail or plaits. Only what hangs from that goes another way.
+FREE = {29}          # Hung from the crown, many together: each drawn in by itself they would tangle.
+TIED = {8, 9, 12, 13, 14, 15, 17, 20, 24, 25, 27, 29, 38, 39, 40, 41, 45, 47, 49, 52, 53, 54, 55, 56, 57, 59, 60, 62, 63, 64, 65}          # Drawn close to a knot, a tail or plaits. Only what hangs from that goes another way.
 HANGS = .30          # A tail reaches this far down a head, and what is drawn up from the nape does not.
 
 
 class OverShirt(Groom):
     """The same head, with what they wear round its neck in place of the painted clothes."""
-    shirted = True; head_to = .245
+    shirted = True; head_to = .245; free = False
 
     def __init__(self, body, seed, told, head):
         from mathutils.bvhtree import BVHTree
@@ -35,7 +38,7 @@ class OverShirt(Groom):
 
     def hang(self, start, first, length, clear=.012, weight=40., pull=None, steps=30, stiff=1.):
         """A plait brought forward keeps to the shoulder it goes over, and bends over it softly."""
-        if pull is None: return super().hang(start, first, length, clear, weight, pull, steps, stiff)
+        if pull is None or self.free: return super().hang(start, first, length, clear, weight, pull, steps, stiff)
         s = self.size; near = lambda p: self.near(p)[:2]
         def drawn_in(p, d):
             gap, n = near(p); return np.asarray(pull(p, d)) - n * CLINGS * step(clear * s, clear * s + .035, gap) * step(.03 * s, .08 * s, d)
@@ -52,8 +55,22 @@ class OverShirt(Groom):
 
 def laid(g, style):
     """The style on this head: places, triangles, ways, and where it all goes on an even skull."""
-    g.full |= style in FULL; STYLES[style](g); V, T, N, *_ = g.gathered(); even = g.evened(V, *g.h.flat(V))
+    g.full |= style in FULL; g.free = style in FREE; STYLES[style](g); V, T, N, *_ = g.gathered(); even = g.evened(V, *g.h.flat(V))
     return V, T, N, 0 if even is None else even
+
+
+def together(a, b, V, V2, N, N2):
+    """Loose hair goes over a shoulder as one: each corner by what those round it go, and then clear of the cloth. Laid lock by
+    lock, neighbours on a broad shoulder each found another way over it, and crossed."""
+    s = a.size; far, i = cKDTree(V).query(V, k=90); w = np.exp(-(far / (.022 * s)) ** 2 / 2); w = (w / w.sum(1, keepdims=True))[..., None]; D, Q = V2 - V, N2 - N
+    for _ in range(3): D, Q = (D[i] * w).sum(1), (Q[i] * w).sum(1)
+    for _ in range(3):
+        out = np.zeros_like(D)
+        for k in np.nonzero((np.linalg.norm(D, axis=1) > .0003) | (V[:, 1] < a.h.C[1] - .10 * s))[0]:
+            gap, n, _q = b.near(V[k] + D[k])
+            if gap < CLEAR * s: out[k] = n * (CLEAR * s - gap)
+        D = D + out * .6 + (out[i] * w).sum(1) * .6
+    return V + D, unit(N + Q)
 
 
 def moved(body, style, told):
@@ -63,6 +80,7 @@ def moved(body, style, told):
     s = told["hair"][str(style)]; far, i = cKDTree(np.array(s["own"]).reshape(-1, 3)).query(h.back(V)); assert far.max() < .004, "hair_shirt.gd saw another piece than this"
     at, turn = np.array(s["at"]).reshape(-1, 3)[i], np.linalg.inv(np.array(s["turn"]).reshape(-1, 3, 3)[i])
     w = np.ones((len(V), 1))
+    if style not in TIED: V2, N2 = together(a, b, V, V2, N, N2)
     if style in TIED:
         rho = h.flat(V)[1] / a.size; starts = np.cumsum([0] + [len(p[0]) for p in a.parts]); hangs = [rho[i:j].max() > HANGS for i, j in zip(starts[:-1], starts[1:])]
         for first, last, *_ in a.whole: hangs[first:last] = [True] * (last - first)
