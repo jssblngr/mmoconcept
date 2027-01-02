@@ -431,6 +431,9 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 			all[slot] = ""
 		if Worn.cut(all[slot],painted):
 			pieces[slot] = all[slot]
+	if Worn.long(all.Shirt,painted):  # Trousers or a skirt stay on under a dress, but would only come through it.
+		all.Pants = ""
+		pieces.erase("Pants")
 	head = all.Head
 	skeleton.set_meta("worn",pieces)
 	tuck_head()

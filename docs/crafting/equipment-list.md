@@ -12,6 +12,8 @@ Anybody can own these. They are looks only, but for the quilted coat.
 
 ![The fine shirt](../art/clothing/fine-shirt.jpg)
 
+![The common dress](../art/clothing/dress.jpg)
+
 ![Both skirts](../art/clothing/skirts.jpg)
 
 ![Quilted coat, felt hat and ankle wraps](../art/clothing/clothes.jpg)
@@ -21,6 +23,7 @@ Anybody can own these. They are looks only, but for the quilted coat.
 | **Fine shirt** · takes dye<br/>A button-down with a collar. Creator's wish | Shirt | Everyone | Tailoring, Hand | 3 linen, 2 thread and cord, 2 horn scales | 35 min | made | |
 | **Short skirt** · takes dye<br/>Ends just above the knees. Creator's wish | Pants | Women | Tailoring, Hand | 2 wool cloth, 1 thread and cord, ½ horn scales | 22 min | made | |
 | **Long skirt** · takes dye<br/>To the ankles. Creator's wish | Pants | Women | Tailoring, Hand | 4 wool cloth, 2 thread and cord, ½ horn scales | 38 min | made | |
+| **Common dress** · takes dye<br/>To the ankles, short sleeves, a low neck. Nothing worn on the legs is seen with it. Creator's wish | Shirt | Women | Tailoring, Hand | 6 linen, 3 thread and cord | 54 min | made | |
 | **Quilted coat** · takes dye<br/>What goes under metal, worn by itself. The one bit of protection anybody can work toward in a month | Shirt | Everyone | Tailoring, Hand | 6 padding, 4 linen, 4 thread and cord, 1 straps and grips | 2.0 h | made | |
 | **Felt hat** · takes dye<br/>A broad brim against rain and opinions | Head | No Minou, no Frosk | Tailoring, Anybody | 4 raw wool, 1 lye soap | 20 min | made | |
 | **Ankle wraps** · takes dye<br/>Linen wound round the shins, the feet left free. So that Halflings and Frosk have something for that place too | Boots | Everyone | Tailoring, Anybody | 1 linen, 1 thread and cord | 11 min | made | |

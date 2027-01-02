@@ -4,7 +4,7 @@ extends SceneTree
 #   xvfb-run -a godot --audio-driver Dummy --rendering-driver opengl3 -s tests/emotes_views.gd -- out=emotes.png
 # bodies=human_f,zo_m  emotes=wave,bow  times=.3,.6,.9 (seconds into it, a column each; or the best moment of it)
 # view=near or play (the game's own camera)  turn=25 degrees round from the front  with=sword,stone,torch,bow
-# cell=240 pixels a picture  on=sit or dance, to be at that meanwhile  run=1 over a run  worn=dusk, a cloak  across=6, so many pictures in a row
+# cell=240 pixels a picture  on=sit or dance, to be at that meanwhile  run=1 over a run  worn=dusk, a cloak  shirt=common_dress  across=6, so many pictures in a row
 # look=ashore, as somebody is who has just landed: the first new face and their own plain clothes. look=varied
 # draws lots for faces, hair and clothes (seed=1). Nobody can have the painted heads any more: look=painted.
 const Traveler = preload("res://traveler.gd")
@@ -32,7 +32,7 @@ func clothe(actor,body: String,ask: Dictionary,dice: RandomNumberGenerator):
 	var varied: bool = ask.look=="varied"
 	actor.set_guise(Guise.chance(body,dice) if varied else Guise.plain(body))
 	actor.wear_gear(true)
-	var shirt: String = SHIRTS[dice.randi()%SHIRTS.size()] if varied else book.worn.Shirt
+	var shirt: String = ask.shirt if ask.shirt else SHIRTS[dice.randi()%SHIRTS.size()] if varied else book.worn.Shirt
 	var pants: String = PANTS[dice.randi()%PANTS.size()] if varied else book.worn.Pants
 	var mantle: String = ask.worn if ask.worn else MANTLES[dice.randi()%MANTLES.size()] if varied else ""
 	if not armed:
@@ -42,7 +42,7 @@ func clothe(actor,body: String,ask: Dictionary,dice: RandomNumberGenerator):
 
 func go():
 	await process_frame
-	var ask := {"bodies":"","emotes":"","times":"","view":"near","turn":"25","with":"","cell":"240","out":"emotes.png","on":"","run":"","worn":"","across":"","look":"ashore","seed":"1"}
+	var ask := {"bodies":"","emotes":"","times":"","view":"near","turn":"25","with":"","cell":"240","out":"emotes.png","on":"","run":"","worn":"","across":"","look":"ashore","seed":"1","shirt":""}
 	for word in OS.get_cmdline_user_args():
 		ask[word.get_slice("=",0)] = word.get_slice("=",1)
 	var bodies: Array = Array(ask.bodies.split(",",false)) if ask.bodies else Painted.CAST.keys().filter(func(id): return id not in ["cloaked","gamemaster"])
