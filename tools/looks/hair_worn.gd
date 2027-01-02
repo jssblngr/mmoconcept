@@ -46,8 +46,8 @@ func go():
 		var man = preload("res://player.gd").new()
 		var s := Traveler.new()
 		s.set_body(body)
+		s.geared = w.has("wear")          # before it is in the scene: after, clothes hang on the painted figure, whose head is elsewhere
 		glass.add_child(s)
-		s.geared = w.has("wear")
 		if s.geared:
 			# Clothes first, as in the game: a face put on before them brings the cloth of its painted cloak along.
 			s.dress(w.wear[0],"",w.wear[1],w.wear[2],w.wear[3] if w.wear.size()>3 else "")
