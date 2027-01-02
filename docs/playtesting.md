@@ -3771,17 +3771,23 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 
 Protocol 117, archive 37, version 0.125.0 as before. [What was decided](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning)
 
-**Mac route, fifteen minutes, alone (F5).** Copy `clearing-v1.json` first: an older version can't open it once it has been saved here. Shift+F12 opens the development panel, which has places and ranks.
-1. **As a Fighter without an ember,** talk to Tovin. Is it clear what you would need?
-2. **With an ember** (the panel lights one), talk to him again. Are the red edges and *Wears away what you know* plain enough? Ask for Mending. Would you have understood what you are about to do?
-3. **Say no,** then ask again and say yes. Open the ledger (**L**) and press **Train** on Mending. Read both lines at the bottom. Then *Train anyway*.
-4. **Look at the ledger while it goes on,** with a set of Force in it too, and at the book at the lower right. Hover over the book.
-5. **Earn a few lessons,** by hunting or from the panel. Does the log say what has gone, at the right time? Too often?
-6. **Train Force again.** Everything red should be gone.
-7. **Heal somebody** with that ember, or look at it in your hand by night. Is it as useless as you meant?
-8. **As a Healer,** the same with Orla or Brunna. After ten or twenty lessons: do you miss your Spirit? Do you hit any better?
-9. **With a friend's lucid,** online: a Fighter who brings a Healer, and a Healer who brings a Fighter. Is there ever a moment in which you wish you had learned the other thing yourself?
-10. **In company,** if somebody is about: a Healer and a Fighter who began to heal, side by side on the same friend.
+**Mac route, fifteen minutes, alone (F5).** Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first: an older version can't open it once it has been saved here. Shift+F12 opens the development panel. It has *Go to a place…*, *Learn a lesson* and *Learn ten*, for whatever you are training. Those are yours for good.
+
+*As a Healer, which needs nothing else:*
+1. **Talk to Orla.** Are the red edges and *Wears away what you know* plain enough? Ask for Force. Would you have understood what you are about to do?
+2. **Say no,** then ask again and say yes. Open the ledger (**L**) and press **Train** on Force. Read both lines at the bottom. Then *Train anyway*.
+3. **Look at the ledger while it goes on,** with a set of Mending in it too, and at the book at the lower right. Hover over the book.
+4. **Learn a lesson** three or four times, then *Learn ten*. Does the log say what has gone, at the right time? Too often?
+5. **Mend somebody and hit something.** Do you miss your Spirit? Do you hit any better? It should be worse for the one and hardly better for the other.
+6. **Train Mending again.** Everything red should be gone.
+
+*As a Fighter:*
+1. **Without an ember,** talk to Tovin. Is it clear what you would need?
+2. **With one,** if your traveler has it: look at it in your hand by night, and mend somebody. Is it as useless as you meant? Then ask Tovin for Mending, as above.
+
+*Online, with friends:*
+1. **With a friend's lucid:** a Fighter who brings a Healer, and a Healer who brings a Fighter. Is there ever a moment in which you wish you had learned the other thing yourself?
+2. **In company:** a Healer, and a Fighter who began to heal, side by side on the same friend.
 
 - **`tests/turning.gd`:** how far apart lessons are and what each costs; that nobody forgets anything at home; turning all the way round, both ways; to and fro three hundred times; that nobody who turned is ahead of somebody who always was; forty lives of anything in any order, adding up and opening again after every step; how bright an ember is for whom; a Healer who learns to fight; the amulet, Ommet and thanks; old saves, and saves somebody has changed; what a client hears; the warning, and every way past it; and an ember that is only a glow.
 - **`tests/turning_views.gd`** draws the teachers and the ledger.
