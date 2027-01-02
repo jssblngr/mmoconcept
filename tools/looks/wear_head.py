@@ -15,18 +15,30 @@ from face_bodies import BODIES as FACES
 from lib import A
 
 
-def drawn(path):
-    """Places of the first mesh of a .glb with HoodTuck all the way, the same made even, and triangles."""
+def opened(path):
+    """What a .glb says of itself, and how to read a list of numbers in it."""
     data = path.read_bytes()
     size = struct.unpack("<I", data[12:16])[0]
     doc, base = json.loads(data[20:20 + size]), 28 + size
 
+    def read(a, view, kind, n):
+        v, t = doc["bufferViews"][view["bufferView"]], {5126: "<f4", 5123: "<u2", 5125: "<u4"}[kind]
+        return np.frombuffer(data, t, a["count"] * n, base + v.get("byteOffset", 0) + view.get("byteOffset", 0)).reshape(-1, n)
+
     def rows(i):
         a = doc["accessors"][i]
-        v = doc["bufferViews"][a["bufferView"]]
-        t = {5126: "<f4", 5123: "<u2", 5125: "<u4"}[a["componentType"]]
         n = {"SCALAR": 1, "VEC3": 3}[a["type"]]
-        return np.frombuffer(data, t, a["count"] * n, base + v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, n).astype(float)
+        out = read(a, a, a["componentType"], n).astype(float) if "bufferView" in a else np.zeros((a["count"], n))
+        if "sparse" in a:          # A shape in which little moves says only what does (hair_shirt.py).
+            few = a["sparse"]
+            out[read(few, few["indices"], few["indices"]["componentType"], 1)[:, 0]] = read(few, few["values"], a["componentType"], n)
+        return out
+    return doc, rows
+
+
+def drawn(path):
+    """Places of the first mesh of a .glb with HoodTuck all the way, the same made even, and triangles."""
+    doc, rows = opened(path)
     m = doc["meshes"][0]
     p = m["primitives"][0]
     names = m.get("extras", {}).get("targetNames", [])

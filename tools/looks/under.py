@@ -58,17 +58,16 @@ TWIST = ([-.3, -.1, 0, .1, .25, .4, .5, .6, .75, .9, 1, 1.08],
 
 # A body stands by where the chins of its faces are, and all that is worn was cut to it. The Alder men have had other jaws since
 # (docs/art/looks/faces/README.md), so how high the chin was and how far forward is kept: only his neck is another, not his hips.
-# The Dwarf man's lips were taken for his chin (chin), 5 cm too high, and his shoulders, collars and armour stand by that.
-STOOD = {"elf_m": (1.6563, -.1276), "dwarf_m": (1.2390940209991101, -.11695421696332908)}
-
-
-# Whose chin hangs in front of his chest, no higher than his shoulders. His neck goes on up inside the jaw to where it was taken to
-# end (STOOD), and his heads end lower down, where their own throats go into the skin (under_neck.sunk).
-SUNK = {"dwarf_m"}
+STOOD = {"elf_m": (1.6563, -.1276)}
 
 
 # Whose neck goes on up past where the painted one ends, into the painting's jaw, and is given plain skin there (calmed).
 CALM = {"elf_m"}
+
+
+# A chin is what stands out half as far again as the neck is wide, and a Dwarf man's neck is too thick for that: his lips were taken for
+# it once, 5 cm too high. His face was cut off there, and his shoulders stood at his ears. His stands out further than this.
+THICK = {"dwarf_m": .11}
 
 
 def chin(body):
@@ -82,8 +81,7 @@ def chin(body):
     clouds = [thick(*under_neck.head_of(body, f)[:2], 12) for f in range(1, 6)]
     for q in clouds:
         along, turn, reach, _ = around(q, np.array([x, 0, z]), np.array([0, 1., 0]), np.array([0, 0, -1.]))
-        # A chin stands out half as far again as the neck is wide. Not from the Dwarf man's, which is too thick for that.
-        low.append(np.percentile(along[(abs(turn) < 12) & (reach > (.13 * k if body in SUNK else wide * 1.5)) & (along > high - .06 * k)], 1))
+        low.append(np.percentile(along[(abs(turn) < 12) & (reach > (THICK[body] * k if body in THICK else wide * 1.5)) & (along > high - .06 * k)], 1))
     low = np.median(low)
     for q in clouds:
         i = (abs(q[:, 0] - x) < .02 * k) & (q[:, 1] > low + .005 * k) & (q[:, 1] < low + .035 * k)
@@ -451,15 +449,12 @@ def assemble(body, fit, new, stand_only=False):
             tail_["painted"] = tail_["p"]
             palms.append(tail_)
     else:
-        heads = under_neck.Heads(body, STOOD[body][0] if body in SUNK else low, x, z, k)
+        heads = under_neck.Heads(body, low, x, z, k)
     # How far a shin was led to its foot: the trousers go along.
     led = cKDTree(fit.p), (skin.p[:len(stood)] - stood) * (an.arm < .3)[:, None]
     skin.many = len(skin.p)
     p, tris, corner, w, rings, seam, line, ends = under_neck.join(skin.p, skin.tris, skin.corner, len(skin.uvs), skin.w, names.index("Head"), names.index("Chest"), skin.arm, heads, heads.pit if beast else float(fit.up(P.at["pit"])), k)
     skin.grown(ends)
-    made = line
-    if body in SUNK:
-        seam, line = under_neck.sunk(body, p, tris, w[:, names.index("Head")], skin.arm, rings, names.index("Head"), heads, seam, line)
     painted, arm, own, sheet = skin.painted, skin.arm, skin.own, skin.uvs
     # The linen, cut in the painted stance and moved with the skin.
     tailor = under_cloth.Tailor(fit)
@@ -656,9 +651,8 @@ def assemble(body, fit, new, stand_only=False):
     flag = np.repeat(np.stack([bits / 8, np.array([0, 1, 2, 0, 3, 4, 5])[layer] / 8], 1), 3, 0)
     # For the shader to give it the colour of the one face that is worn: which way round, and how much. And the sheen of the
     # hands, near them.
-    own_skin = (arm < .3) * (part_ == 0) * np.isin(np.arange(len(p)), tris[layer == 0])
     turn, share = near_line(seen, heads, line)
-    share, still = share * own_skin, near_line(seen, heads, made)[1] * own_skin
+    share = share * (arm < .3) * (part_ == 0) * np.isin(np.arange(len(p)), tris[layer == 0])
     # Under a cloak it draws in: how much, in the rest of the eighth.
     bare = np.isin(np.arange(len(p)), tris[(layer == 0) | (layer == 3)])
     in_ = np.zeros(len(p))
@@ -674,7 +668,7 @@ def assemble(body, fit, new, stand_only=False):
     round_ = np.hypot(p[:, 0] - x, p[:, 2] - z)
     most = np.minimum(most, .088 * k + (.16 * round_ - .088 * k) * smooth(pit - .035 * k, pit + .015 * k, p[:, 1]) * smooth(.12 * k, .085 * k, round_))
     lost = np.zeros(len(p), bool)
-    in_[bare], lost[bare] = cloaked(body, p[bare], normal[bare], np.searchsorted(np.nonzero(bare)[0], tris[(layer == 0) | (layer == 3)]), k, smooth(.15, .55, still[bare]), most[bare])
+    in_[bare], lost[bare] = cloaked(body, p[bare], normal[bare], np.searchsorted(np.nonzero(bare)[0], tris[(layer == 0) | (layer == 3)]), k, smooth(.15, .55, share[bare]), most[bare])
     # And the linen under a long back.
     low = np.isin(np.arange(len(p)), tris[(layer == 1) | (layer == 2)])
     in_[low] = cloaked(body, p[low], normal[low], np.searchsorted(np.nonzero(low)[0], tris[(layer == 1) | (layer == 2)]), k, np.zeros(low.sum()), most[low], ("fall_long", "fall_tails"))[0]
