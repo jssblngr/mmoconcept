@@ -191,6 +191,16 @@ func ended():
 	check(mara.mood.stays==0,"and a blow of her own")
 	mara.fight.player.cooldown = 0
 	sit.call()
+	mara.fight.motion.point += Vector2(1,0)
+	w.step()
+	check(mara.mood.stays==0,"and somebody who changes places with her")
+	sit.call()
+	# The line drops, and they are back before anybody has missed them.
+	mara.peer = 0
+	w.join("Mara",9)
+	check(w.people.Mara.mood.stays==0,"and who comes back is on their feet")
+	mara = w.people.Mara
+	sit.call()
 	mara.fight.player.health = 0
 	w.step()
 	check(mara.mood.stays==0,"and a fall")

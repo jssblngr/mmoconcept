@@ -36,6 +36,7 @@ const NEAR := 16.0           # metres at which one is done to somebody, and read
 const PAUSE := 60            # ticks from one to the next, on the server
 const PATIENCE := 1.15       # and seconds on a client, a little longer, so that none is asked for in vain
 const LATE := 15             # ticks for the last steps before one to come in
+const MOVED := .5            # metres, and nobody sits there any more
 const STRUCK := .45          # seconds that a swing takes, of the time until the next
 
 # The place of one, from 1, by its name or by another word for it. 0: there is none.
@@ -84,6 +85,7 @@ class Mood:
 	var toward := 0           # whom it was for, by number, or 0
 	var when := -1000         # on which tick
 	var news := false         # it has changed since everybody was told
+	var at := Vector2.ZERO    # and where they sat down
 
 	# As it is in a row, from there on (protocol.gd put_row).
 	func told() -> Array:
@@ -133,6 +135,12 @@ static func sees(g,other) -> bool:
 	return not other.unseen and g.fight.motion.shares_space(other.fight.motion) and g.fight.motion.point.distance_to(other.fight.motion.point)<=NEAR
 
 # Each tick, while they go on with something (world.gd walk). What they steered before
-# they sat down may still be on its way.
+# they sat down may still be on its way. After that, whoever is somewhere else has got up:
+# a friend may have changed places with them.
 static func goes_on(world,g) -> bool:
-	return (not g.active or world.tick-g.mood.when<LATE) and not broken(g.fight.player) and not g.fight.archery.aiming and not world.making.busy(g.who)
+	var here: Vector2 = g.fight.motion.point
+	if world.tick-g.mood.when<LATE:
+		g.mood.at = here
+	elif g.active or here.distance_to(g.mood.at)>MOVED:
+		return false
+	return not broken(g.fight.player) and not g.fight.archery.aiming and not world.making.busy(g.who)

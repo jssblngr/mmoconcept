@@ -876,6 +876,7 @@ func snapshot(frame: Array):
 		previous = f.motion.point
 		coast.hero.rotation.y = -atan2(row[2].x,row[2].y)
 		coast.hero.fallen = 1 if row[3]<=0 else 0
+		coast.hero.feel(0)
 		coast.hero.dye(who)
 		coast.panel.actor.dye(who)
 		coast.panel.who = who

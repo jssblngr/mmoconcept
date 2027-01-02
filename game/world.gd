@@ -548,6 +548,8 @@ func join(who: String,peer: int,owner:="",unseen:=false) -> String:
 		Amulet.greet(g.book)
 	g.who = who
 	g.peer = peer
+	# Their own client has them on their feet.
+	g.mood.rise()
 	g.reader = Picture.Reader.new()
 	g.request = 0
 	g.sequence = 0
