@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.119.0
+# Thrice Owed · POC 0.120.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.119 · Hooked in the ring · 2 January
+## 0.120 · Hooked in the ring · 2 January
 
 **Creator direction.** "once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off." So a ring on the character that fills "over a second or so" in place of E, and "an 8 way direction minigame", "just marginally more challenging".
 
-**On the branch `claude/beautiful-mccarthy-0hb769`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110. Archive 36 and tile check `d86ef9b6f557` as in 0.118.0. Nothing about a traveller is saved differently.
+**On the branch `claude/beautiful-mccarthy-0hb769`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111. Archive 36 and tile check `d86ef9b6f557` as in 0.119.0. Nothing about a traveller is saved differently.
 
 ![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
 
@@ -16,7 +16,31 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Stirring in circles** landed everything at first. An answer now has to be held for a fifth of a second.
 - **Fishing pays somewhat less,** because every fish takes a few seconds longer: 11 to 16 glints in a newcomer’s first hour, where it was 15 to 17.
 - **To watch on a Mac:** whether the ring is understood at once, and whether slantwise can be told from straight, above all on a trackpad.
-- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0119--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0119--hooked-in-the-ring)
+- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0120--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0120--hooked-in-the-ring)
+
+## 0.119 · There was a whole hill · 2 January
+
+**Creator direction.** "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." These are the first steps of [the review below](#after-0118--a-review-of-goals--2-january).
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118.
+
+- **The village grumbles** about the barley it no longer gets: Nib, Orris, Hale and Maud, to you and to each other. Nobody names the hive.
+- **Orris can be asked.** Below 35 ranks he says to stay away. From 35 he says where Corrie stands.
+- **Corrie would like a dozen fewer.** Any redjaw that still teaches you counts, asked or not. The thanks are one lesson's worth of experience, once, which the amulet doesn't multiply and nothing can swallow. People hear of it by name.
+- **No marker and no count.** Ask how it goes and you get an answer in words. The key items (K) say who wants it.
+- **The inn is the Copper Kettle** everywhere, and nine more small things from the review are put right.
+- **When your training materials run out the log says so,** who has more and whether to look in the ledger, and again each time experience is lost for it. That it is lost stays, at the creator's word.
+- [Choices](decisions.md#2-january--there-was-a-whole-hill) · [How it works](technical-architecture.md#0119--the-lost-barley) · [Tests and a Mac route](playtesting.md#0119--there-was-a-whole-hill)
+
+## After 0.118 · A review of goals · 2 January
+
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), the rest is undecided.
+
+- **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
+- **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.
+- **A review of the first evening by ChatGPT,** passed on by the creator as things to look at, was checked point by point. Ten small things in it are still true.
+- **The beta's amulet hides the first evening.** With it one rat is the first lesson and two mill rats are enough for Varn, so newcomers should be watched without it.
+- [The review](review-0.118-goals.md), with four questions for the creator
 
 ## 0.118 · How do you feel? · 2 January
 

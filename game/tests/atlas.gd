@@ -103,16 +103,18 @@ func owning():
 	check(Services.offers(b,"host").is_empty(),"Orris has no map for a stranger")
 	Services.answer(b,"host","map",true)
 	check(not b.has_chart("north_farms"),"and asking does not help")
+	# What anybody can ask him at any time (barley.gd).
+	var barley := preload("res://barley.gd").offers(b,"host")
 	b.rats = 3
 	said = Services.answer(b,"host","pay",true)
 	check(b.paid and b.glints==12 and b.has_chart("north_farms") and "North Farms" in said.message,"paid, with a map (%s)" % said.message)
-	check(said.offers.is_empty(),"nothing more to ask him")
+	check(said.offers==barley,"nothing more to ask him, but about the barley (0.119): %s" % [said.offers])
 	# Paid before there were maps.
 	b = fresh()
 	b.paid = true
 	check(Services.offers(b,"host")==[["map",Services.ASK_MAP]],"someone paid long ago can ask")
 	said = Services.answer(b,"host","map",true)
-	check(b.has_chart("north_farms") and b.glints==0 and said.offers.is_empty(),"and gets it once")
+	check(b.has_chart("north_farms") and b.glints==0 and said.offers==barley,"and gets it once")
 
 # 0.107: the rest of the Reach, each part from somebody who lives at the edge of it.
 func far():

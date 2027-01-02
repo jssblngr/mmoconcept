@@ -117,7 +117,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 | Pier, skill 28, only just able to hold a pollock | 17 | −68 | −58 |
 | Pier, skill 45 | 26 | −76 | 17 |
 
-*Measured again in 0.119, by the new and slow bot. In 0.116.1 bread brought 15, 25, 29, 26 and 33, and a lure 23, 25, −71 and 39.*
+*Measured again in 0.120, by the new and slow bot. In 0.116.1 bread brought 15, 25, 29, 26 and 33, and a lure 23, 25, −71 and 39.*
 
 **Dearer bait didn’t make fishing pay less,** because bread is free. It made bait a way to spend glints on learning. What Nib pays (`lots`) did, in 0.116.1. A lure is worth its glint now only to somebody who loses very few. Since the ring the slow bot is better off with bread everywhere.
 

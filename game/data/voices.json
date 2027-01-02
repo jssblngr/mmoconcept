@@ -261,6 +261,7 @@
 			"any": [
 				"Copper’s hot, floor’s swept, and the rats are only visiting. What more could you want?",
 				"Somebody carved a boat into my second-best table. It’s a good boat. I’ve put the price up.",
+				"It’s a thin ale this week. Less barley, more opinion.",
 				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one.",
 				"Chum told me his father was a prince. He told Vey a prince’s cousin. It gets further away every time."
 			],
@@ -285,6 +286,7 @@
 			"any": [
 				"Barley’s up, silk’s down, and brass is whatever I say it is this morning.",
 				"I weigh everything twice. Once for the customer and once so I can sleep.",
+				"Barley’s up again. There’s a hill in {ryebarrow} that used to be barley. Now it’s got a doorstep.",
 				"Ah, a full satchel. My favourite kind of friend."
 			],
 			"dawn": [
@@ -379,6 +381,7 @@
 			"any": [
 				"You again. Which bit?",
 				"I’ve set more elbows than I’ve had hot dinners. I would like it to be the other way round.",
+				"Six bites this week, all at the same height. What’s as tall as a knee and comes from the north?",
 				"Don’t shrug at me. I can hear your shoulder from here."
 			],
 			"dawn": [
@@ -424,6 +427,7 @@
 			"any": [
 				"You’re still tidy. Come back when you’ve been useful.",
 				"The trick isn’t being hit. The trick is choosing who is.",
+				"The red ones up north don’t dodge either. I’d have liked to train them.",
 				"I used to dodge. Then I noticed who was standing behind me."
 			],
 			"dawn": [
@@ -1513,8 +1517,8 @@
 		"fallow": ["Round he goes.", "Somebody’s rolled over. Good for them.", "Seven boots. Somebody hopped.", "It can’t have been important."],
 		"keeper": ["It’s too easy. That’s what’s wrong with it.", "Up. Down. Up. Forty years.", "I’ll just do a few more logs.", "Somebody’s paying."],
 		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
-		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
-		"factor": ["There’s one field in {sorrelmead} they never sow. I’ve stopped asking.", "Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],
+		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere.", "It’s meant to be that colour. It isn’t, but it’s meant to be."],
+		"factor": ["There’s one field in {sorrelmead} they never sow. I’ve stopped asking.", "Carry the two. No. Drop the two.", "Barley, barley, that’s not barley.", "A whole hill of it, there was."],
 		"loom": ["Beetles. It has to be beetles.", "Who hemmed this? Oh. I did."],
 		"reed": ["Not yet. A little longer in the salt.", "There it goes again."],
 		"warden": ["You weren’t there yesterday.", "Move if you like. I’ve written it down."],
@@ -1733,6 +1737,16 @@
 		{"lines": [["host", "This one’s on the house, Varn."], ["hollow", "I’ll owe you."], ["host", "You owe me a door."]]},
 		{"lines": [["hollow", "And THEN the mossback sat down."], ["factor", "On you?"], ["hollow", "Mostly."]]},
 		{"lines": [["bonesetter", "Let me set that elbow."], ["hollow", "Not Agatha."], ["bonesetter", "It’s an elbow, Varn."]]},
+		{"lines": [
+			["host", "Is this all the barley?"],
+			["factor", "That’s all the barley."],
+			["host", "There was a whole hill."],
+			["factor", "There’s still a hill."]
+		]},
+		{"lines": [
+			["bonesetter", "All at the same height, these bites."],
+			["drillmaster", "Then they were IN STEP. I can’t fault that."]
+		]},
 		{"lines": [
 			["host", "Another?"],
 			["factor", "Is it my barley?"],
@@ -1957,6 +1971,11 @@
 		{"when": ["dusk", "night"], "lines": [["nance", "Somebody seen to the fence?"], ["josune", "It’s done."], ["nance", "Did they want anything?"], ["josune", "I didn’t like to ask."]]}
 	],
 	"news": {
+		"field": [
+			"{who} was up at the hill that used to be barley. Corrie says they don’t match now. Corrie was smiling, so I didn’t like to ask.",
+			"Did you hear? {who} has made the red ones late for supper. A dozen of them, and for good.",
+			"There’s talk of sowing again, up at Corrie’s. That’s {who}’s doing. It’s only talk. But it’s nice talk."
+		],
 		"joined": [
 			"{who} is a Fighter now. Varn has told everyone twice.",
 			"Did you hear? Varn took {who} into his guild. Be kind. The first week is all bruises.",

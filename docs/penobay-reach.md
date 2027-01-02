@@ -28,7 +28,7 @@
 A small, organic coastal fishing village (~10–12 structures, replacing Tallowquay's dense city blocks):
 - **West Pier & Shore:** Where arriving Travellers step ashore; fishing boats and drying racks.
 - **Village Green, Spring & Font:** Central social hub with clear paths north, east, and south.
-- **The Salt and Lantern (Inn/Tavern):** Gathering hall and hearth of the **Cooking Guild**.
+- **The Copper Kettle (Inn/Tavern):** Gathering hall and hearth of the **Cooking Guild**.
 - **Unofficial Mayor's House:** The biggest house in Pebblewick. Chum sleeps in its hall and is the mayor only as a joke, since the village has none *(creator direction, 24 December; he is in the game from 0.67)*. The notice board is still an idea.
 - **Adventurer Tents:** Campfire and canvas tents where newly arriving Travellers sleep and pick up early Traveller training.
 - **Starter Fighter's Yard & Healer's Moonstone Shrine:** Core guild training yards beside the green.
@@ -46,7 +46,7 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 
 | Settlement | Location & Character | Crafting Guilds | Combat / Healer Disciplines *(Proposed Placement)* |
 | --- | --- | --- | --- |
-| **Pebblewick** | West coast fishing village | **Cooking** *(Salt and Lantern)* | **Traveller** basics, **Core Fighter**, **Core Healer** |
+| **Pebblewick** | West coast fishing village | **Cooking** *(Copper Kettle)* | **Traveller** basics, **Core Fighter**, **Core Healer** |
 | **Cedarhearth** | Northern highlands **west of Saint Jonn's River**; clearcut hills, stumps, watchtower, ancient stone ring, and a riverside log-floating camp on its eastern slope | **Lumberjack / Woodworking** *(combined)* | **Strider** *(hills/terrain/flanks)*, **Outrider** *(scouts)*, **Ley-Keeper** *(near stone ring)* |
 | **Tamarak** | Southern reedy marsh; 4 thatched stilt huts linked by boardwalks, with a broad **Southern Forest** stretching south of the marsh | **Alchemy**, **Leatherworking**, **Tailoring** | **Wayfarer** *(wilderness healer)*, **Breaker** *(heavy hunters)* |
 | **Fort Rostock** | Central river-crossing palisaded outpost—**"the front"** before the real monster danger, ringed closely by **The Blackspruce** | **Blacksmithing** *(frontier arms & armour)* | **Anchor** *(line-holders)*, **Lifecaller** *(close-range rescuers)*, **Skald** *(frontline support)* |

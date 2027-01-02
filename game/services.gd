@@ -15,6 +15,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Refuge = preload("res://refuge.gd")
+const Barley = preload("res://barley.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
@@ -133,6 +134,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		message = Training.COURSES[id].lines.refuse
 	if id==Training.CHAMPION.resident:
 		message = encourage(book)
+	# One rat short of the first lesson (0.119): said out loud, since nothing else does.
+	if id==BRAM and id in book.visits and one_short(book):
+		message = Content.hint("bram_close")
 	if id=="care" and book.profession=="Traveller":
 		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Train with Bram, and Varn will make a Fighter of you. Healers begin with me." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
 		if Coal.lit(book):
@@ -182,7 +186,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
 			var noticed := Lean.notice(book,id) if context.get("chart",false) and not missed else ""
-			var called := Refuge.hail(book,id,chance) if not missed and not noticed else ""
+			var called := Refuge.hail(book,id,chance)+Barley.hail(book,id,context,chance) if not missed and not noticed else ""
 			message = missed if missed else noticed if noticed else called if called else Voices.greeting(book,id,message,context,chance)
 		var brought := Moonlight.brought(book,id,context)
 		if brought:
@@ -196,6 +200,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			remark = Named.remark(book,id)
 		if not remark and known:
 			remark = Fallow.remark(book,id)
+		if not remark and known:
+			remark = Barley.remark(book,id)
 		if remark:
 			message = remark
 	if scolding:
@@ -217,13 +223,21 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		message = smoke
 	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":"","dearer":more}
 
+# Whether one more rat would finish their very first lesson.
+const BRAM := "master"
+static func one_short(book) -> bool:
+	if book.practice<=0 or book.practice>=Training.threshold(1):
+		return false
+	var one: int = book.gain_for(Encounter.FORMS.rat)*(book.early if Wardrobe.Amulet.helps(book) else 1)
+	return book.practice+one>=Training.threshold(1)
+
 # What the fort asks on top while Barrow doesn't come (haul.gd). Nobody anywhere is paid
 # more because of it.
 static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)+Tools.offers(book,id)
+	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)+Barley.offers(book,id)+Tools.offers(book,id)
 	if id==SENDER and book.could_cross(context.get("births",false)):
 		var words: Dictionary = Training.PEOPLES.crossing
 		if book.reviewing==CROSS:
@@ -451,6 +465,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return told
 	if Refuge.ours(key):
 		return Refuge.answer(book,id,key)
+	if Barley.ours(key):
+		return Barley.answer(book,id,key)
 	if key==Sunfire.KEY:
 		var what := Sunfire.answer(book,id,key)
 		return {"message":what,"review":""} if what else {}
@@ -483,10 +499,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.message = told_
 		return result
 	if Coal.keeps(id) and Coal.carried(book) and key in ["glass","how"]:
-		result.merge(Coal.ask_keeper(book,key,context.get("glass","")))
+		result.merge(Coal.ask_keeper(book,key,context.get("glass",""),context.get("hour",-1.0)))
 	elif path and key==path and book.profession=="Traveller":
 		if key=="Healer" and not Coal.lit(book):
-			var told := Coal.ask_sella(book)
+			var told := Coal.ask_sella(book,context.get("day",Coal.NO_DAY))
 			result.review = "trial"
 			result.message = told.message
 			if told.log:
@@ -502,7 +518,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		if key=="low" and book.has_ember():
 			result.message = Coal.DATA.sella.low
 		elif key=="coal" and not book.has_ember():
-			var told := Coal.ask_sella(book)
+			var told := Coal.ask_sella(book,context.get("day",Coal.NO_DAY))
 			result.message = told.message
 			if told.log:
 				fight.log_event(told.log)

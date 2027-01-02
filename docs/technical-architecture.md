@@ -1192,7 +1192,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
-## 0.119 · Eight ways to pull
+## 0.120 · Eight ways to pull
 
 All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [fishing_view.gd](../game/making/fishing_view.gd) (the picture, and what the cursor means). [How it plays](crafting/fishing.md)
 
@@ -1202,7 +1202,17 @@ All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [f
 - **An answer is held:** `HOLD` seconds within `NEARLY` of the way (32 degrees, so neighbours overlap a little), without moving more than `STEADY` (13 degrees) from where it was when it began. A cursor that only goes round passes every way in turn and answers none.
 - **Never the same way twice running,** because the cursor would be there already.
 - **A click is the work’s while it needs the cursor.** `pointing()` in [view.gd](../game/making/view.gd) is false for everything else. While it is true, [coast.gd](../game/coast.gd) doesn't let a left click set off walking. Esc and a click while walking do what they always did.
-- **Over the wire** the side, two bits, became the pull, four. `mine()` has the ring as a third value. That is why the protocol is 110.
+- **Over the wire** the side, two bits, became the pull, four. `mine()` has the ring as a third value. That is why the protocol is 111.
+
+## 0.119 · The lost barley
+
+[barley.gd](../game/barley.gd) has the rules and [barley.json](../game/data/barley.json) every word and number. It is made like [refuge.gd](../game/refuge.gd): `offers` says what can be asked, `answer` answers, `remark` is what others say of it once, `hail` how Corrie greets.
+
+- **The questions come from the server** with everything else somebody can be asked (`Services.errands`), so no client knows of them beforehand. An answer counts only if the question was on offer.
+- **Counting** is in `learn` in [wardrobe.gd](../game/wardrobe.gd), which solo play and the server share. `hill` is saved when it isn't nought, read back between 0 and `many`, and never sent. That somebody asked or was thanked are marks among `visits`, which clients have anyway. So the archive number stays.
+- **`thank()`** pays. It doesn't go through `absorb`, because that multiplies with the amulet and throws away what no lesson takes. What fits goes into the lessons under way and the rest into the reserve. `settle` is the part both share: what the Earth is owed.
+- **`Toll`** counts what fell today, for everybody, in the world's memory. A restart forgets it.
+- **Sella's coal** asks `errands.helped` for today (`so_far` in [coal.gd](../game/coal.gd)).
 
 ## 0.118 · Emotes
 

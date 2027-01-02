@@ -15,10 +15,11 @@ A creature stops teaching as you outgrow it. "Good until" is where it teaches a 
 | granary rat | 10 ranks | 17 | 14 | 20 |
 | barn rat, doe | 19 | 27 | 23 | 37 |
 | field hare | 25 | 36 | 31 | 45 |
-| **mill rat** | **29** | **42** | **42** | **63** |
+| **mill rat** (by ranks alone, below) | **58** | **60** | **58** | **60** |
 | shingle crab | 39 | 55 | 53 | 74 |
 | pond newt | 42 | 62 | 59 | 82 |
-| **vicious rat**, dor beetle | **49** | **68** | **65** | **96** |
+| dor beetle | 49 | 68 | 65 | 96 |
+| **vicious rat** (by ranks alone, below) | **78** | **80** | **78** | **80** |
 | old jack hare | 55 | 78 | 81 | 108 |
 | reed stoat | 81 | 107 | 115 | 149 |
 | bristleback | 101 | 133 | 136 | 184 |
@@ -37,7 +38,9 @@ A creature stops teaching as you outgrow it. "Good until" is where it teaches a 
 | old tusker, ash hound | 719 | 946 | 984 | over 1,200 |
 | black wolf, cow moose, midnight beetle | 831 | 1,104 | 1,134 | over 1,200 |
 
-So: **granary rats for the first few minutes, mill rats to about 30 ranks, vicious rats to about 50.** The biting rats pay well for as long as they last (44 and 69 experience for a newcomer, against 25 for a stoat) and are back within twenty seconds. The gap was what else there was. Within 420 m only 28 creatures that bite were a fair fight for a newcomer, eight of them those rats, among twice as many deer, hares and grouse that ran away. The first fields now fill it.
+The two biting rats are the exception. They go by ranks alone, whatever the ranks are in (`training_ranks` in `creatures.json`), and teach in full until the last five: a mill rat all it can to 55 ranks and nothing from 60, a vicious rat to 75 and nothing from 80. *(Put right in 0.119. This table had them on the ordinary curve.)*
+
+So: **granary rats for the first few minutes, mill rats to 55 ranks, vicious rats to 75.** The biting rats pay well for as long as they last (44 and 69 experience for a newcomer, against 25 for a stoat) and are back within twenty seconds. The gap was what else there was. Within 420 m only 28 creatures that bite were a fair fight for a newcomer, eight of them those rats, among twice as many deer, hares and grouse that ran away. The first fields now fill it.
 
 ## What to hunt, by ranks
 

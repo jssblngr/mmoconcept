@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge","barley"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand","Tool",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","amulet_given","amulet_on","amulet_by","amulet_reminder","amulet_saved","not_now","no_boots","no_hats","not_your_cut","no_bow","no_rod","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","amulet_given","amulet_on","amulet_by","amulet_reminder","amulet_saved","materials_out","experience_lost","materials_more","materials_more_switch","materials_last","materials_last_switch","bram_close","not_now","no_boots","no_hats","not_your_cut","no_bow","no_rod","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -223,6 +223,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"sunfire": return build_sunfire(c,source)
 		"upper": return build_upper(c,source)
 		"refuge": return build_refuge(c,source,raw("residents",sources))
+		"barley": return build_barley(c,source,raw("residents",sources),raw("creatures",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -472,14 +473,15 @@ static func build_names(c: Checker,source: Dictionary) -> Dictionary:
 # Lines that guide new travellers, keyed by id, with place names filled in.
 static func build_hints(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","hints"],"the file")
-	var places := section(names,"places")
+	var places := section(names,"places").duplicate()
+	places.merge({"skill":"<skill>","teacher":"<teacher>"})     # said by wardrobe.gd warn_exhausted
 	var lines: Dictionary = c.texts(source,"hints","the file")
 	var out := {}
 	for id in lines:
 		if id not in NEEDED.hints:
 			c.say('hint "%s" is not one the game shows.%s' % [id,c.guess(id,NEEDED.hints)])
 			continue
-		out[id] = c.fill(lines[id],places,'hint "%s"' % id)
+		out[id] = c.fill(lines[id],places,'hint "%s"' % id).replace("<skill>","{skill}").replace("<teacher>","{teacher}")
 	if source.get("hints") is Dictionary:
 		for id in NEEDED.hints:
 			if not lines.has(id):
@@ -760,7 +762,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
+const NEWS := {"field":["who"],"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
@@ -986,17 +988,21 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		out.coal.append({"title":c.text(step,"title",where),"feels":c.fill(c.text(step,"feels",where),places,where)})
 	var sella: Dictionary = c.group(source,"sella","the file")
 	var fighter := ["asks_fighter","gives_fighter","grow","grown","asks_low","low"]
-	c.only(sella,["gives","waits","ready","spring","lit","terms","dark"]+fighter,"sella")
-	for key in ["gives","ready","spring","lit","terms","dark"]+fighter:
+	c.only(sella,["gives","knows","handed","waits","ready","spring","lit","terms","dark"]+fighter,"sella")
+	for key in ["gives","knows","handed","ready","spring","lit","terms","dark"]+fighter:
 		out.sella[key] = c.fill(c.text(sella,key,"sella"),places,"sella")
 	out.sella["waits"] = c.lines(sella,"waits","sella",LINE,places)
 	if out.sella.waits.size()!=out.enough:
 		c.say('sella: "waits" should have %d lines, one for each step before the coal is awake.' % out.enough)
 	var keeper: Dictionary = c.group(source,"keeper","the file")
 	var said := ["warm","chilly","golden","dark","how","told","ask","cold","night","cloud","busy","yes"]
-	c.only(keeper,said+["resident","calls"],"keeper")
+	c.only(keeper,said+["resident","calls","wait"],"keeper")
+	var words := places.duplicate()
+	words["wait"] = "<wait>"
 	for key in said+["resident"]:
-		out.keeper[key] = c.fill(c.text(keeper,key,"keeper"),places,"keeper")
+		out.keeper[key] = c.fill(c.text(keeper,key,"keeper"),words if key=="night" else places,"keeper").replace("<wait>","{wait}")
+	# From so many minutes on, how long it is until morning.
+	out.keeper["wait"] = build_steps(c,keeper,"wait","keeper")
 	if residents is Dictionary and not known.has(out.keeper.resident):
 		c.say('keeper: there is no resident "%s" in residents.json.%s' % [out.keeper.resident,c.guess(out.keeper.resident,known.keys())])
 	for group in [out.sella,out.keeper]:
@@ -1182,6 +1188,67 @@ static func build_refuge(c: Checker,source: Dictionary,residents) -> Dictionary:
 		out.errand.steps.append({"to":c.text(step,"to","errand step"),"say":c.text(step,"say","errand step"),"answer":c.text(step,"answer","errand step")})
 	if out.errand.steps.is_empty():
 		c.say("errand: there should be at least one step.")
+	return out
+
+# [from how many on, words] pairs, the first from 0 and each further than the last.
+static func build_steps(c: Checker,source: Dictionary,key: String,where: String) -> Array:
+	var out := []
+	for step in source.get(key) if source.get(key) is Array else []:
+		if not step is Array or step.size()!=2 or not step[0] is float or not step[1] is String or step[1]=="":
+			c.say('%s: each of "%s" should be like [4, "words"].' % [where,key])
+			continue
+		if step[0]<=out.back()[0] if out else step[0]!=0:
+			c.say('%s: "%s" should begin at 0 and go up.' % [where,key])
+		if digits.search(step[1]):
+			c.say('%s: "%s" should not show numbers.' % [where,step[1]])
+		out.append([step[0],step[1]])
+	if out.is_empty():
+		c.say('%s: "%s" should have at least one step, like [0, "words"].' % [where,key])
+		out.append([0.0,""])
+	return out
+
+# The hill that used to be barley (barley.gd).
+static func build_barley(c: Checker,source: Dictionary,residents,creatures) -> Dictionary:
+	var said := ["offer","begin","deep","how","lower","tell","thanks","learned","enough","wish"]
+	c.only(source,["about","keeper","kind","many","above","busy","waits","after","fewer","gossip","remarks"]+said,"the file")
+	var known := section(residents,"residents")
+	var someone := func(id):
+		if residents is Dictionary and not known.has(id):
+			c.say('there is no resident "%s" in residents.json.%s' % [id,c.guess(str(id),known.keys())])
+	var out := {"keeper":c.text(source,"keeper","the file"),"kind":c.text(source,"kind","the file"),"above":c.text(source,"above","the file"),
+		"many":maxi(1,c.whole(source,"many","the file",1)),"busy":maxi(1,c.whole(source,"busy","the file",1)),"waits":build_steps(c,source,"waits","the file"),"remarks":[]}
+	someone.call(out.keeper)
+	var kinds := section(creatures,"creatures")
+	if creatures is Dictionary and not section(kinds.get(out.kind,{}),"variants").has(out.above):
+		c.say('above: creatures.json has no "%s" among the variants of "%s".' % [out.above,out.kind])
+	if out.waits.back()[0]>=out.many:
+		c.say('waits: nobody hears the last of them. It should begin below "many", which is %d.' % out.many)
+	for key in said:
+		out[key] = c.text(source,key,"the file")
+	for key in ["after","fewer"]:
+		out[key] = c.lines(source,key,"the file",LINE,{})
+	var gossip: Dictionary = c.group(source,"gossip","the file")
+	c.only(gossip,["who","ready","ask","far","near","since"],"gossip")
+	out["gossip"] = {"ready":c.whole(gossip,"ready","gossip",0)}
+	for key in ["who","ask","far","near","since"]:
+		out.gossip[key] = c.text(gossip,key,"gossip")
+	someone.call(out.gossip.who)
+	for r in source.get("remarks") if source.get("remarks") is Array else []:
+		if not r is Dictionary:
+			c.say("each of the remarks should be a group in { }.")
+			continue
+		c.only(r,["who","line"],"remarks")
+		var one := {"who":c.text(r,"who","remarks"),"line":c.text(r,"line","remarks")}
+		someone.call(one.who)
+		if out.remarks.any(func(other): return other.who==one.who):
+			c.say('remarks: "%s" is there twice. Each of them says one thing.' % one.who)
+		out.remarks.append(one)
+	# waits and lower may be said together.
+	for line in said.map(func(key): return out[key])+[out.gossip.far,out.gossip.near,out.gossip.since]+out.waits.map(func(step): return step[1]+" "+out.lower)+out.remarks.map(func(r): return r.line):
+		if digits.search(line):
+			c.say('"%s…" should not show numbers.' % line.left(24))
+		if line.length()>LINE+10:
+			c.say('"%s…" is too long to be read. Keep it under %d letters.' % [line.left(24),LINE])
 	return out
 
 # The Sun's fire that a Fighter takes to the kneeling company (sunfire.gd). Spoilers.

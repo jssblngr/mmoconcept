@@ -92,6 +92,7 @@ const Dressing = preload("res://dressing.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Haul = preload("res://haul.gd")
 const Named = preload("res://named.gd")
+const Barley = preload("res://barley.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
@@ -147,6 +148,7 @@ var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
 var named := Named.new()     # solo only: online the server keeps count
+var hill := Barley.Toll.new()     # solo only: how many of the red ones have fallen today (barley.gd)
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The passage from the mainland (0.58, voyage/voyage.gd): while a new traveller
 # is aboard ship it stands in for everything below. Never on the server.
@@ -2523,8 +2525,9 @@ func reward(kind: Dictionary, point: Vector2):
 	var part := named.fell(kind.get("id",""),book.gain_for(kind)>0,today())
 	if named.changed and get_tree().current_scene==self:
 		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
+	hill.fell(kind,today())
 	if book.learn(kind)>0 and not book.exhausted:
-		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
+		fight.log_event(Content.hint("satchel_choose_path")+"." if first else "You learn from the hunt.")
 	windows.redraw()
 	var items := book.spoils(kind)
 	persist()
@@ -2910,7 +2913,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),"fewer":hill.so_far(today()),
 		# The chart in the ledger (lean.gd) is on trial, and only here.
 		"chart":net==null}
 

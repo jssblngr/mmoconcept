@@ -108,7 +108,7 @@ Then `godot -- --work=green_bell` starts solo play beside it. That is all.
 - **What a person sees is old**: about 0.13 s of smoothing plus their connection. Judge a press with `hand.patience()`.
 - **Send little.** A work should stay under 200 bytes, and one over 700 logs an error. A float costs 5 bytes, a vector 9, a small `int` 2. `PackedFloat32Array` costs 4 a number. Dictionaries can't be sent.
 - **Solids are for things at rest.** They take hold about a second after `solids()` changes, on the same tick for everyone. Name the log as soon as its fall is certain. If it would cut off more than two square metres of ground it is not made solid at all, and people step over it. Residents don't walk round solids, so keep works off their paths.
-- **What the cursor means is the view’s to say.** `steer(heading,offset)` turns where it is into the heading your rules get. While the cursor is needed for your work alone, have `pointing()` say so (since 0.119): then a stray left click doesn't set off walking. Esc always stops.
+- **What the cursor means is the view’s to say.** `steer(heading,offset)` turns where it is into the heading your rules get. While the cursor is needed for your work alone, have `pointing()` say so (since 0.120): then a stray left click doesn't set off walking. Esc always stops.
 - **E belongs to the work while they are at it**, whoever strolls by. Before that, piles and residents come first.
 - **Balance is saved** four times a second while it changes, as in a fight.
 - **Numbers from JSON are floats.** `static func problems(tuning) -> Array` in your rules checks your own tuning, and the game won't start on a mistake.
