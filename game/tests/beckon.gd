@@ -184,11 +184,13 @@ func whom():
 		g.book.profession = how[0]
 		if how[1]:
 			g.book.visits.append(Coal.LIT)
+		g.book.apply_training()
 		check(g.book.has_ember()==how[1] and not light().may("Mara",g.book,w.today()),"%s can’t" % how[2])
 		act(g,"follow")
 		check(light().who=="","and it goes with nobody of the kind")
 		g.book.visits.erase(Coal.LIT)
 	g.book.profession = "Healer"
+	g.book.apply_training()
 	g.book.dark = true
 	act(g,"follow")
 	check(light().who=="","nor does it want a Healer whose ember is out")

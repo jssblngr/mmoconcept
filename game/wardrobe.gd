@@ -1252,6 +1252,18 @@ func absorb(gain: int) -> int:
 		go_on()
 	return study(gain*early,true)
 
+# What they learned in their sleep (server/lucid.gd). Nobody forgets anything asleep, when
+# they can't see it or stop it: for a lesson that wears away what they know it is saved, and
+# goes into it with the first thing they learn awake, if that is still what they train.
+func dreamt(gain: int) -> int:
+	if not focus or Turning.takes(self,focus)[0]==Turning.NONE:
+		return absorb(gain)
+	var at := focus
+	focus = ""
+	var got := absorb(gain)
+	focus = at
+	return got
+
 # Thanks for something done once (barley.gd): what their next lesson takes. The Earth has
 # his share of it as of everything, but the amulet makes no more of it, and what has no
 # lesson to go into waits for one, even if a set has just run out. Returns what is theirs.
@@ -1319,8 +1331,8 @@ func study(gain: int,steady:=false) -> int:
 	var studied := focus
 	if prior<level(focus):
 		apply_training()
-		if gone:
-			steady_on()
+		# A lesson from the other side can leave room for less before a whole rank has gone.
+		steady_on()
 		if level(focus)==end and steady and go_on():
 			if fight:
 				fight.log_event("%s lesson completed. Next: %s." % [Training.title(studied),Training.title(focus)] if focus!=studied else Training.title(studied)+" lesson completed.")

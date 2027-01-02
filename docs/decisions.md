@@ -2704,6 +2704,7 @@ Chosen for the prototype:
 - **Nobody who learns at home notices anything.** Fighters fight and Healers heal exactly as before, to the last number. Only Mab's lessons weigh differently on an ember: a Healer with a few of Keeping watch is a little brighter than before, one with more of them than of healing a little dimmer.
 - **What everybody may learn never pulls and never fades,** Endurance included. On paper Houndlore was to cost a Healer something. Then a Healer would have lost their Houndlore for training Mending, at home.
 - **The gifts go by what you have learned, and no longer by the word.** Quick Spirit, cheap care for oneself and deep raises are a healer's, the surer hand, quicker Balance and cheaper swings a fighter's. Otherwise a Fighter who turned would have kept theirs, and been better at both.
+- **A Fighter's lessons count for a fifth to somebody who is no fighter.** The bots found this one. First ranks give the most, so a Healer with three in ten of their ranks in fighting brought home 5,900 an hour from the sows, and a Fighter with all of theirs 6,100. Now it is 700. Nobody who learns at home feels it.
 - **The word still counts for six ranks,** so that one lesson turns nobody round, and somebody new is what they said.
 - **An ember that is only a glow does nothing else either:** it lights nobody's, keeps nothing off in the Blackspruce, and no fallen farmer waits for it. Each of those would have been a reason for every Fighter to carry one.
 - **A Fighter without an ember is sent away by the Healers' teachers.** They would have forgotten how to fight for something they can't use.
@@ -2718,7 +2719,8 @@ Chosen for the prototype:
 | forget first and go to Ommet after, with little left to take a share of | he takes his share of what is kept as well |
 | put Mending beside Force in the ledger and let the amulet take turns | it never begins by itself what would cost something |
 | take a lesson in one and keep the other's gifts | both go by the same share, and together they are never much |
+| take only the first few ranks from every Fighters' teacher, which give the most | they count for a fifth until most of what somebody knows is fighting |
 | live on Mab's lessons, which cost nothing | they make a glow and nobody's Spirit hurry |
 | ask the server for the lesson without hearing the warning | the server asks, and only takes the answer that comes straight after |
 
-**Left for the creator.** Whether a quarter at half and half is right. Whether Fighters who took Mab's lessons for their ember should get those back. Whether the teachers should say it in other words. And whether the outermost, Brunna and Oda, should take only those who already stand near them.
+**Left for the creator.** [Whether Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone). Whether a quarter at half and half is right. Whether Fighters who took Mab's lessons for their ember should get those back. Whether the teachers should say it in other words. And whether the outermost, Brunna and Oda, should take only those who already stand near them.

@@ -1202,6 +1202,7 @@ What somebody forgets for a lesson from the other side. Protocol 117, archive 37
 - **It has to add up.** Lessons, `reserve` and `kept` together are `practice`. [archive.gd](../game/archive.gd) refuses a save in which they aren't. `tests/turning.gd` does forty lives of anything in any order and looks after every step.
 - **A set moves along.** A paid rank uses up no materials, and a forgotten one makes none (`go_along`, `drop`).
 - **How much of each somebody is:** `given(share)`. `bright` takes Mab's lessons half and half, `crafts` leaves them out. `apply` blends the recovery, the hand, the cost of a swing, the Spirit and the care for oneself by `crafts`, where it used to ask for the profession.
+- **`grasped`** weighs what the Fighters' teachers taught by the second of `crafts`, from `grasp` up to all of it, before anything is made of the ranks. So how much somebody can hold may fall with a lesson that took no whole rank, and `steady_on` runs after each.
 - **An ember that `shines`** ([care.gd](../game/care.gd)) is bright enough to raise by. The Blackspruce, another's coal and the fallen farmers ask for that, and no longer only whether one is lit.
 - **The warning is the server's.** `lesson` in [services.gd](../game/services.gd) keeps the question in `reviewing` and takes only the answer that follows it.
 - **A client knows what wears at what, and not how much.** A row of the ledger is `[skill, teacher, band, how hard, [names]]`. Everything the ledger, the dock and a teacher show comes from that and from a third word on an offer.

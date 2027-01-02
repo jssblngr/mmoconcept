@@ -2113,9 +2113,9 @@ const TURNING_WORDS := ["wears","wears_little","forgets","fading","stop","marked
 const WARNED := 140           # letters of a teacher's own before what it costs
 static func build_turning(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"turning","the file")
-	c.only(d,["about","rate","vow","from","to","glimmer","little","words"],"turning")
+	c.only(d,["about","rate","vow","from","to","glimmer","grasp","little","words"],"turning")
 	var out := {"rate":c.number(d,"rate","turning",0.0,10.0),"vow":c.number(d,"vow","turning",0.1,100.0),"from":c.number(d,"from","turning",0.0,1.0),
-		"to":c.number(d,"to","turning",0.0,1.0),"glimmer":c.number(d,"glimmer","turning",0.0,0.5),"little":c.number(d,"little","turning",0.0,10.0),"words":{}}
+		"to":c.number(d,"to","turning",0.0,1.0),"glimmer":c.number(d,"glimmer","turning",0.0,0.5),"grasp":c.number(d,"grasp","turning",0.0,1.0),"little":c.number(d,"little","turning",0.0,10.0),"words":{}}
 	if out.from>=out.to:
 		c.say("turning: from should be less than to.")
 	var words: Dictionary = c.group(d,"words","turning")

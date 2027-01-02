@@ -226,7 +226,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 - Seven peoples, each as a woman or a man.
 - Steering is fighting: press into a creature to swing, and mind your balance.
-- Stay a Traveller, or pledge as a Fighter or a Healer for good.
+- Stay a Traveller, or pledge as a Fighter or a Healer. You can turn round later, and forget as you go.
 - Twenty-four skills from thirteen teachers. Some are easy to find.
 - A borrowed bow, a satchel with a limit, and a map you fill in.
 

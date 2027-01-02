@@ -213,7 +213,7 @@ func small(m,t):
 	var T = t.book.Training
 	t.book.profession = "Fighter"
 	t.book.visits.append(Coal.LIT)
-	t.book.lessons.merge({"Force":T.threshold(40),"Tending":T.threshold(40)},true)
+	t.book.lessons.merge({"Force":T.threshold(40),"Mending":T.threshold(40),"Kindling":T.threshold(30)},true)
 	t.book.practice = 0
 	for skill in t.book.lessons:
 		t.book.practice += t.book.lessons[skill]

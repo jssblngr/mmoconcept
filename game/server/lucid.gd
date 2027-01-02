@@ -211,7 +211,7 @@ func record_of(who: String):
 	if not book.restore(world.path_for(who)) or book.fresh:
 		return null
 	book.file = ""
-	book.absorb(int(asleep.get(who,{}).get("gain",0)))
+	book.dreamt(int(asleep.get(who,{}).get("gain",0)))
 	return book
 
 # Whether they come along with an ember in their hand or a sword: by what they have
@@ -401,7 +401,7 @@ func remember(g):
 	world.tell(g.who,world.Sharing.MARK+line("crowd" if note.get("more",false) else "dreamt",g.who,{"with":note["with"]}))
 	g.dirty = Fallow.mark(g.book,Fallow.DREAMT) or g.dirty
 	if note.gain>0:
-		g.book.absorb(note.gain)
+		g.book.dreamt(note.gain)
 		g.changed = true
 		g.dirty = true
 		world.checkpoint(g)
@@ -543,7 +543,7 @@ func share(earner: String,kind: Dictionary,gain: int,kept: int) -> int:
 		d.carry = minf(owed-units,1.0)
 		if units>0:
 			kept -= units
-			d.real.absorb(units)
+			d.real.dreamt(units)
 			note.gain += units
 			note.today += units
 	return kept

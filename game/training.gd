@@ -344,6 +344,18 @@ static func crafts(role: String,held: Dictionary) -> Array:
 	var part := share(role,heals,fights)
 	return [given(part),given(1-part)]
 
+# What the Fighters' teachers taught counts only as far as somebody is a fighter, as healing
+# does by how bright an ember burns. Every first lesson gives the most, so a Healer with a
+# few of them would hit nearly as hard as a Fighter with all. Mab's lessons count in full.
+static func grasped(held: Dictionary,part: float) -> Dictionary:
+	if part>=1:
+		return held
+	var out := held.duplicate()
+	for skill in held:
+		if skill in FIGHTING:
+			out[skill] = held[skill]*lerpf(TURNING.grasp,1.0,part)
+	return out
+
 # ------------------------------------------------------------ what pulls (turning.gd)
 
 # Whether a lesson belongs to one side. What everybody may learn from the first day, or from
@@ -422,15 +434,15 @@ static func apply(p,role: String,xp: Dictionary,born:={}):
 		total += held[key]
 	var growth := float(total)/(100+total)
 	var e := RANKS
-	var learned := effective(held)
+	# How much of a healer they are, and how much of a fighter.
+	var on := crafts(role,held)
+	var learned := effective(grasped(held,on[1]))
 	var at := with_birth(learned,born)
 	p.vitality = 100+lean(e.Endurance.health,e.Endurance.health_limit,at.Endurance)+e.Fury.health*minf(at.get("Fury",0.0),cap("Fury"))
 	p.health = minf(p.health,p.vitality)
 	p.capacity = 100+lean(e.Poise.balance,e.Poise.balance_limit,at.Poise)
 	p.recovery = p.REGEN+lean(e.Footwork.balance_per_second,e.Footwork.balance_per_second_limit,at.Footwork)
 	p.swing_cost = p.COST
-	# How much of a healer they are, and how much of a fighter.
-	var on := crafts(role,held)
 	p.recovery += on[1]*(3+4*growth)
 	p.swing_cost += on[0]*(1+4*growth)-on[1]*2
 	p.shot_cost = p.swing_cost

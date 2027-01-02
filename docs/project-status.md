@@ -15,10 +15,10 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The lock is gone.** Every teacher of Fighters teaches Healers, and the other way round. A Fighter needs an ember first.
 - **It costs what you were.** A lesson in the far corner wears away one and a third old ranks, spread over all that lies far off, the furthest fastest. What everybody may learn, and Endurance, costs nothing and never fades. [The rule and the sums](lore.md#as-built)
 - **An ember is next to useless until most of what you know is healing.** At half and half it burns at a little under a quarter and raises nobody. A Fighter of 208 ranks takes 50 lessons for a glow, 69 to raise somebody and 133 to be a healer.
-- **A Healer who learns to fight gives up their ember for it.** After 60 lessons a Healer of 180 has two thirds of their healing left, an ember at about a quarter, and hardly any of a Fighter's gifts yet.
+- **A Healer who learns to fight gives up their ember for it.** After 60 lessons a Healer of 180 has two thirds of their healing left, an ember at about a quarter, and blows that gain less than a third of what a Fighter's do. What Fighters' teachers teach counts for a fifth until somebody is a fighter.
 - **Nobody is surprised by it:** the teacher says what it takes and asks, the ledger marks it in red and asks again, what is fading says so, and the log tells when some has gone.
 - **Who notices at once:** Fighters whose ember lived on Mab's lessons. It is hardly more than a glimmer now.
-- **For the creator to say:** whether a quarter at half and half is right, whether those Fighters should get Mab's lessons back, and how the teachers put it.
+- **For the creator to say:** whether [Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone), whether a quarter at half and half is right, whether those Fighters should get Mab's lessons back, and how the teachers put it.
 - [Choices, and the ways round it that are closed](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning) · [Tests and a Mac route](playtesting.md#after-0125--you-cant-be-both) · [Measured with bots](teachers.md#three-embers-or-two-fighters-and-a-healer)
 
 ## After 0.125 · What people say of the four · 2 January

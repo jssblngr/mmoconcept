@@ -334,15 +334,24 @@ func healers_who_fight():
 	var fighter := made("Fighter",FIGHTER)
 	var whole: float = b.fight.player.ember
 	var f = fighter.fight.player
+	var blow: float = b.fight.player.bonus_hit
 	for n in range(1,61):
 		learn(b,least(b,EARTH))
+		check(b.fight.player.bonus_hit>=blow-1e-6,"no lesson in fighting makes a Healer hit softer")
+		blow = b.fight.player.bonus_hit
 		if n in [20,40,60]:
 			var p = b.fight.player
-			print("A Healer after %d lessons in fighting: healing %d, fighting %d, ember %.2f, hand %.1f (a Fighter's %.1f), Balance back %.1f (%.1f), a swing %.1f (%.1f)" % [n,sides(b)[0],sides(b)[1],p.ember,p.hand,f.hand,p.recovery,f.recovery,p.swing_cost,f.swing_cost])
+			print("A Healer after %d lessons in fighting: healing %d, fighting %d, ember %.2f, hand %.1f (a Fighter's %.1f), Balance back %.1f (%.1f), a swing %.1f (%.1f), extra harm %.2f (%.2f)" % [n,sides(b)[0],sides(b)[1],p.ember,p.hand,f.hand,p.recovery,f.recovery,p.swing_cost,f.swing_cost,p.bonus_hit,f.bonus_hit])
 	var p = b.fight.player
 	check(p.ember<.5*whole,"sixty lessons put out half their ember (%.2f)" % p.ember)
 	check(p.hand<f.hand-1 and p.recovery<f.recovery-3 and p.swing_cost>f.swing_cost,"and they are still no Fighter")
 	check(Training.crafts("Healer",Training.levels(b.lessons))[1]<.5,"nor half of one")
+	# The first lessons give the most, so a few of Orla's would be nearly as good as all.
+	# They count for a fifth until somebody is a fighter (Training.grasped).
+	var few := made("Healer",HEALER.merged({"Force":20,"Vanguard":12,"Aim":14,"Poise":14}))
+	var on: float = Training.crafts("Healer",Training.levels(few.lessons))[1]
+	check(on<.1 and few.fight.player.bonus_hit<.5*f.bonus_hit and few.fight.player.capacity<f.capacity-10,"a Healer with sixty ranks of it hits less than half as much harder as a Fighter does (%.2f, %.2f)" % [few.fight.player.bonus_hit,f.bonus_hit])
+	check(Training.grasped(FIGHTER,1.0)==FIGHTER and Training.grasped(HEALER.merged({"Watch":30}),0.0)==HEALER.merged({"Watch":30}),"where a Fighter has all of theirs, and a Healer all that Mab and their own teachers taught")
 	# What a Fighter has for the word alone they have when they are one.
 	while sides(b)[0]>0:
 		learn(b,least(b,EARTH))

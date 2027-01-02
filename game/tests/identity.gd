@@ -74,7 +74,7 @@ func run():
 	var fighter = w.people.Fighter.fight.player
 	var healer = w.people.Healer.fight.player
 	check(fighter.recovery>healer.recovery and fighter.swing_cost<healer.swing_cost,"sustain")
-	w.people.Healer.book.lessons.Poise = 202000
+	w.people.Healer.book.lessons.Mending = 202000
 	w.people.Healer.book.apply_training()
 	check(is_equal_approx(healer.swing_cost,34),"growing tradeoff")
 	# Solo, including full v2 ledger and real Sella collision.

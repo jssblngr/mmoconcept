@@ -4,6 +4,7 @@ const Book = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Amulet = preload("res://amulet.gd")
+const Coal = preload("res://coal.gd")
 var failures := 0
 
 func check(ok,label):
@@ -310,6 +311,11 @@ func crammed():
 				var b := Book.new()
 				b.bind(Encounter.new())
 				b.profession = role
+				# Nobody has to forget anything here: they know only what they are taught. A
+				# Fighter needs an ember for a Healers' teacher (tests/turning.gd).
+				if b.barehanded(id):
+					check(not b.collect(id,skill) in ["",null] and skill not in b.materials,"%s gives a Fighter without an ember nothing" % id)
+					b.visits.append(Coal.LIT)
 				if skill=="Vanguard":
 					b.lessons["Fitness"] = Training.threshold(Training.FITNESS_CAP)
 					b.practice = b.lessons.Fitness
