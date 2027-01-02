@@ -88,6 +88,8 @@ const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
+const Ailing = preload("res://ailing.gd")
+const Hearsay = preload("res://hearsay.gd")
 const Dressing = preload("res://dressing.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Haul = preload("res://haul.gd")
@@ -147,6 +149,7 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
+var ailing       # ailing.gd, whoever has hurt themselves today. Likewise
 var named := Named.new()     # solo only: online the server keeps count
 var hill := Barley.Toll.new()     # solo only: how many of the red ones have fallen today (barley.gd)
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
@@ -223,6 +226,7 @@ func _ready():
 		if not net:
 			coach = Coach.new(fight,folk,weather)
 			fight.ward = coach
+			ailing = Ailing.new(folk,motion)
 			if get_tree().current_scene==self:
 				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
 				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
@@ -1288,6 +1292,11 @@ func beside() -> Array:
 		out.append(fight.care.at-here)
 	elif fight.care.equipped(book):
 		var hurt: Array = net.prediction.hurt(motion,Grip.NEAR) if net else patients().filter(func(one): return one.player.health<one.player.vitality and one.motion.point.distance_to(here)<Grip.NEAR and motion.shares_space(one.motion)).map(func(one): return one.motion.point)
+		# And whoever lives here and has hurt themselves (ailing.gd), or Barrow.
+		if net and motion.storey==0:
+			for id in Residents.near(here,Grip.NEAR):
+				if Residents.PEOPLE[id].get("hurt",false):
+					hurt.append(Residents.PEOPLE[id].place)
 		for p: Vector2 in hurt:
 			out.append(p-here)
 	return out
@@ -1457,6 +1466,10 @@ func weathered():
 		fight.log_event(over[1])
 	if Services.grounded(book,World.WEATHER_TICKS*World.DT,motion.velocity.length()>.1 or fight.engaged!=null or stage.at_it) or over[0]:
 		persist()
+	var heard := Hearsay.found(book,motion.point) if fight.player.health>0 else ""
+	if heard:
+		fight.log_event(heard)
+		persist()
 	if not Moonlight.idle(book):
 		if Moonlight.pass_by(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
 			persist()
@@ -1557,6 +1570,15 @@ func live(dt: float):
 	coach.step(dt,clock.day,near,held)
 	if coach.fight:
 		Loan.grow(coach.fight,dt)
+	ailing.step(dt,clock.day,near,held)
+	for bed in ailing.bodies():
+		Loan.grow(bed.fight,dt)
+	for one in ailing.well:
+		if one[1]:
+			Ailing.teach(book,one[0].row,today())
+			refresh()
+			persist()
+	ailing.well.clear()
 	if coach.changed and get_tree().current_scene==self:
 		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
@@ -1619,10 +1641,10 @@ func settle_folk(rows: Array):
 		person.walking = r[3]
 		person.solid = r[4]
 		person["seated"] = r.size()>5 and r[5]
+		person["hurt"] = r.size()>7 and r[7]
+		person["mending"] = r.size()>8 and r[8]
 		if person.drives:
 			person["fallen"] = r.size()>6 and r[6]
-			person["hurt"] = r.size()>7 and r[7]
-			person["mending"] = r.size()>8 and r[8]
 			if r[4]:
 				motion.bodies.append_array(Haul.bulk(r[1],r[2],person.fallen))
 		elif r[4]:
@@ -1946,7 +1968,7 @@ func hurt_helper():
 
 # Whom a Healer can press into in solo play.
 func patients() -> Array:
-	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
+	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(ailing.bodies().map(func(b): return b.fight) if ailing else [])+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
@@ -2135,7 +2157,10 @@ func present(travel: Vector2, dt: float):
 			info.text += "    Above the land around %.1f m" % vista.prominence
 		if net and net.has_method("reading"):
 			info.text += "\n"+net.reading()
-	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not windows.any() and not talk.visible and not system.visible and fight.player.health>0
+	# A newcomer's first direction stays until it has been of use (0.121): until they have
+	# something to learn from, or have learned it. Nothing else they are told is as needed.
+	var lost: bool = book.profession=="Traveller" and not book.learned() and not book.quest_hint()
+	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25) or lost) and (lost or not following) and not windows.any() and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
 		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion"+("   ·   The Spirit notch marks a light rescue" if fight.player.raise_depth>0 else "") if book.stone else "Hold your ember to offer care"
@@ -2402,6 +2427,9 @@ func tend(heading: Vector2,active: bool,dt: float):
 	if patient and fight.care.raised and coach and patient==coach.fight:
 		coach.teach("",book)
 		dirty = true
+	if ailing:
+		for bed in ailing.bodies():
+			ailing.given(bed,"",fight.care.last_amount if bed.fight==patient else fight.care.shared_care.get(bed.fight.get_instance_id(),0.0))
 
 func persist():
 	save_clock = 0
@@ -2524,6 +2552,7 @@ func reward(kind: Dictionary, point: Vector2):
 	if named.changed and get_tree().current_scene==self:
 		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
 	hill.fell(kind,today())
+	book.Barley.slew(book,kind)
 	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event(Content.hint("satchel_choose_path")+"." if first else "You learn from the hunt.")
 	windows.redraw()
@@ -2911,7 +2940,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),"fewer":hill.so_far(today()),
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),"fewer":hill.so_far(today()),"ailing":ailing.report(clock.day) if ailing else {},"gone":not net and book.Barley.gone(fight.roster),
 		# The chart in the ledger (lean.gd) is on trial, and only here.
 		"chart":net==null}
 

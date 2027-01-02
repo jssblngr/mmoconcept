@@ -11,6 +11,12 @@ extends RefCounted
 # Everything is decided where the record lives. hill, how many it has been, is saved and
 # never sent. That they were asked and thanked are marks among the visits, which the
 # client has, for the key items.
+#
+# Afterwards Corrie wonders what they do down there (0.121). Whoever has stood on one of the
+# floors, however they got there, can say what colour it is, and is thanked for each of them
+# once. Where they have stood is known from where they have walked (walks.gd). And last there is
+# the one at the bottom: everybody who had a real part in her end is thanked for it once, as often
+# as she comes back. While she is gone Corrie has a row sown, and the ale is better.
 
 const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
@@ -18,6 +24,10 @@ const KEY := "barley "          # before what they say, in the answers
 const ASKED := "barley_asked"
 const THANKED := "barley_thanked"
 const SAID := "barley_said_"    # and who has said something about it
+const CURIOUS := "barley_curious" # asked what they do down there
+const FLOOR := "barley_floor_"  # and which of the floors they have told of
+const SLEW := "barley_bottom"   # had a part in the end of the one at the bottom, and
+const TOLD := "barley_told"     # has said so
 static var DATA: Dictionary = Content.data("barley")
 
 static func ours(key: String) -> bool:
@@ -51,11 +61,69 @@ static func past_the_door(book) -> bool:
 static func offers(book,id: String) -> Array:
 	if id==DATA.gossip.who:
 		return [[KEY+"what",DATA.gossip.ask]]
-	if id!=DATA.keeper or thanked(book):
+	if id!=DATA.keeper:
 		return []
-	if enough(book):
-		return [[KEY+"tell",DATA.tell]]
-	return [[KEY+"how",DATA.how]] if asked(book) else [[KEY+"help",DATA.offer]]
+	var out := []
+	if not thanked(book):
+		out.append([KEY+"tell",DATA.tell] if enough(book) else [KEY+"how",DATA.how] if asked(book) else [KEY+"help",DATA.offer])
+	var floor_ := to_tell(book)
+	if floor_:
+		out.append([KEY+"floor "+floor_.id,floor_.say])
+	elif thanked(book) and CURIOUS not in book.visits and not all_told(book):
+		out.append([KEY+"below",DATA.floors.ask])
+	if SLEW in book.visits and TOLD not in book.visits:
+		out.append([KEY+"bottom",DATA.bottom.say])
+	return out
+
+# The uppermost floor they have stood on and not told of, or nothing.
+static func to_tell(book) -> Dictionary:
+	var left: Array = DATA.floors.each.filter(func(f): return FLOOR+f.id not in book.visits)
+	if left.is_empty():
+		return {}
+	var been := stood(book)
+	for f in left:
+		if f.region in been:
+			return f
+	return {}
+
+static func all_told(book) -> bool:
+	return DATA.floors.each.all(func(f): return FLOOR+f.id in book.visits)
+
+# The regions under the ground in which they have set foot. They lie far out to the east of
+# everything else (world/doorway.gd), so only those squares are looked at.
+const UNDER := 12000.0
+static func stood(book) -> Array:
+	var out := []
+	var map = book.fight.motion.map if book.fight else null
+	if not map:
+		return out
+	var walks = book.walks
+	for tile: Vector2i in walks.tiles:
+		if tile.x*walks.TILE<UNDER:
+			continue
+		for y in walks.ACROSS:
+			for x in walks.ACROSS:
+				if walks.tiles[tile]>>(y*walks.ACROSS+x)&1:
+					var region: String = map.region_at((Vector2(tile*walks.ACROSS+Vector2i(x,y))+Vector2(.5,.5))*walks.SIDE)
+					if region not in out:
+						out.append(region)
+	return out
+
+# The one at the bottom has fallen, and this traveller had a part in it. Whether it is news.
+static func slew(book,kind: Dictionary) -> bool:
+	if kind.get("id","")!=DATA.bottom.kind or book.spared or SLEW in book.visits:
+		return false
+	book.visits.append(SLEW)
+	return true
+
+# Whether somebody is greeted differently while she is gone, so that the world needs to look.
+static func minds(id: String) -> bool:
+	return id in [DATA.keeper,DATA.gossip.who]
+
+# Whether she is dead just now. The dead stay in the list until they are back, however far
+# everybody is from there (encounter.gd waken).
+static func gone(roster) -> bool:
+	return roster.list.any(func(s): return s.health<=0 and s.definition.id==DATA.bottom.kind)
 
 static func answer(book,id: String,key: String) -> Dictionary:
 	if not offers(book,id).any(func(o): return o[0]==key):
@@ -80,15 +148,36 @@ static func answer(book,id: String,key: String) -> Dictionary:
 			said = DATA.thanks
 			book.fight.log_event(DATA.learned)
 			book.thank()
+		"below":
+			book.visits.append(CURIOUS)
+			said = DATA.floors.begin
+		"bottom":
+			book.visits.append(TOLD)
+			said = DATA.bottom.answer
+			book.fight.log_event(DATA.bottom.learned)
+			for i in DATA.bottom.thanks:
+				book.thank()
+	if key.begins_with(KEY+"floor "):
+		var floor_ := to_tell(book)
+		book.visits.append(FLOOR+floor_.id)
+		said = floor_.answer
+		book.fight.log_event(DATA.floors.learned)
+		book.thank()
 	return {"message":said,"review":""}
 
 # How the keeper greets somebody they know: by what sort of day it has been, or by what
 # this one has done. "" for the usual.
 static func hail(book,id: String,context: Dictionary,rng: RandomNumberGenerator) -> String:
+	if context.get("gone",false) and minds(id):
+		return preload("res://voices.gd").pick(book,id,DATA.bottom.sown if id==DATA.keeper else DATA.bottom.ale,rng)
 	if id!=DATA.keeper:
 		return ""
 	var lines: Array = DATA.fewer if context.get("fewer",0)>=DATA.busy else DATA.after if thanked(book) and rng.randf()<.5 else []
 	return preload("res://voices.gd").pick(book,id,lines,rng) if lines else ""
+
+# Whether Corrie is still waiting to hear what colour it is down there.
+static func curious(book) -> bool:
+	return CURIOUS in book.visits and not all_told(book)
 
 # What others say of it to whoever did it, each once.
 static func remark(book,who: String) -> String:

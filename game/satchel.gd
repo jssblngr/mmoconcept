@@ -945,7 +945,8 @@ func draw_keys():
 	var mine := KeyItems.carried(book)
 	var asked := KeyItems.wanted(book,coast.today())
 	var tools := KeyItems.tools(book)
-	var every := mine+asked+tools
+	var heard := KeyItems.heard(book)
+	var every := mine+asked+heard+tools
 	if every.is_empty():
 		glyph("keys",Vector2(WIDE*.5,210),54,Color("6d6549"))
 		title("Nothing in your pocket",268,18,GOLD,0,int(WIDE))
@@ -953,7 +954,7 @@ func draw_keys():
 		title("who asked for it, and what you’ve been lent.",314,14,MUTED,0,int(WIDE))
 		return
 	var foot := Rect2(LEFT,HIGH-18-PAD,ACROSS,PAD)
-	var groups := [[mine,"In your pocket",1],[asked,"Still wanted",1],[tools,"Your tools",2]].filter(func(group): return not group[0].is_empty())
+	var groups := [[mine,"In your pocket",1],[asked,"Still wanted",1],[heard,"Something you heard",1],[tools,"Your tools",2]].filter(func(group): return not group[0].is_empty())
 	# However many there are, all of them show: two to a row when it gets crowded.
 	var room := foot.position.y-58-30*groups.size()
 	var deep := func() -> float: return minf(ROW,floorf(room/groups.reduce(func(sum,group): return sum+ceili(float(group[0].size())/group[2]),0)))
@@ -981,7 +982,7 @@ func draw_keys():
 		if rect.has_point(hover):
 			shown = rects[rect]
 	for rect in rects:
-		draw_key_item(rect,rects[rect],rects[rect]==shown,rects[rect] not in asked)
+		draw_key_item(rect,rects[rect],rects[rect]==shown,rects[rect] not in asked and rects[rect] not in heard)
 	frame(foot,Color("0c1a18"),Color("5d5637"))
 	key_picture(shown,foot.position+Vector2(28,28),34)
 	words(shown.title,foot.position+Vector2(54,24),ACROSS-64,16,PAPER)

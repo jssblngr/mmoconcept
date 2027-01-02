@@ -231,6 +231,10 @@ func shop():
 		check(Services.reply(b,who,"Short",true).message==sold[who].short and b.arms==["Dagger"] and b.glints==had,"one glint short, at %s" % who)
 		check(Services.reply(b,"quay","Short",true).get("message","")!=sold[who].thanks and b.arms==["Dagger"],"and Tarn has none")
 		b.glints += 1
+		# Linnet says first what it is and what it isn't (0.121). Said once, and nothing is paid.
+		if sold[who].first:
+			check(Services.reply(b,who,"Short",true).message==sold[who].first and b.arms==["Dagger"] and b.glints==had+1,"%s says what it is good for" % who)
+		check((sold[who].first!="")==(who=="fletcher"),"which Linnet does, at more than twice the price")
 		check(Services.reply(b,who,"Short",true).message==sold[who].thanks and b.arms==["Dagger","Short"] and b.glints==0,"bought from %s" % who)
 		var p = b.fight.player
 		check(b.wielded()=="Short" and p.force==.75 and p.interval==.65 and is_equal_approx(p.drawing,.3) and not p.heavy,"and in hand, quickly")

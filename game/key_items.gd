@@ -3,8 +3,8 @@ extends RefCounted
 # What a traveller has on them that is no goods (0.109): the coal from Sella
 # (coal.gd), and whatever they have picked up or fetched for somebody in Pebblewick
 # (needs.gd), with who wants it. Who has asked them for something they have yet to
-# find. And Bram's hilt, which goes on a weapon and is no thing by itself. The Key items
-# page (satchel.gd) has all three. A rod and a bow are in the satchel (0.113, tools.gd).
+# find. What they have only heard of (0.121, hearsay.gd). And Bram's hilt, which goes on a
+# weapon and is no thing by itself. The Key items page (satchel.gd) has all four. A rod and a bow are in the satchel (0.113, tools.gd).
 #
 # It only reads what is kept elsewhere, and is the same for solo play and for a
 # client. Nobody is told here what they haven't heard: until its owner has said that
@@ -15,6 +15,10 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Residents = preload("res://residents.gd")
 const Barley = preload("res://barley.gd")
+const Supper = preload("res://supper.gd")
+const Ailing = preload("res://ailing.gd")
+const Hearsay = preload("res://hearsay.gd")
+const Angling = preload("res://angling.gd")
 const HILT := "weighted_hilt"    # Bram's mark (services.gd)
 const COAL := "coal"
 const KEY := "key "          # before the thing, for its picture (vellum.gd PICTURES)
@@ -61,7 +65,25 @@ static func wanted(book,day: int) -> Array:
 		var keeper: String = Barley.DATA.keeper
 		out.append({"id":"barley","title":Barley.DATA.wish,"who":keeper,"line":"For "+called(keeper),"note":quoted(Barley.DATA.begin),
 			"picture":"grain","tint":Color("f6c269")})
+	if Barley.curious(book):
+		var keeper: String = Barley.DATA.keeper
+		out.append({"id":"floors","title":Barley.DATA.floors.wish,"who":keeper,"line":"For "+called(keeper),"note":quoted(Barley.DATA.floors.begin),
+			"picture":"note","tint":Color("f6c269")})
+	# Whom a Healer has heard of, and what somebody would like for supper, for whoever fishes.
+	for pair in Ailing.wanted(book,day):
+		out.append({"id":"ailing "+pair[0],"title":Ailing.filled(Ailing.DATA.wish,pair[1]),"who":pair[0],"line":called(pair[0])+" could do with a Healer","note":quoted(pair[1].says),
+			"picture":"aid","tint":Color("e7ddc4")})
+	if Angling.has_rod(book):
+		for pair in Supper.wanted(book,day):
+			var fish: String = pair[1].fish
+			out.append({"id":"supper "+pair[0],"title":Content.data("items").items[fish].title,"who":pair[0],"line":called(pair[0])+" would like one","note":quoted(pair[1].says),
+				"picture":fish,"tint":Color(Content.data("items").items[fish].color).lightened(.25)})
 	return out
+
+# The last few things they have been told of and not seen for themselves (hearsay.gd).
+static func heard(book) -> Array:
+	return Hearsay.wanted(book).map(func(pair): return {"id":"hearsay "+pair[0].id,"title":pair[0].title,"who":pair[1],"line":"So says "+called(pair[1]),"note":quoted(pair[0].says[pair[1]]),
+		"picture":"where","tint":Color("b9c9d6")})
 
 # What they have been lent that lies in no satchel.
 static func tools(book) -> Array:

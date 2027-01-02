@@ -1,0 +1,188 @@
+{
+	"about": "Who has hurt themselves today (0.121, ailing.gd), so that a Healer always has somebody to mend. tables: each day of the world one person from each table, the same for everybody, and each of them in turn. They sit where they are and say so. Any Healer can mend them as they would a friend. teller is who sends a Healer to the one from the first table, with word. says is for everybody, asks comes after it for a Healer. mutters, mended and again are said aloud: again when it goes once more, rests of a day later, so that there is something left for the next Healer. vitality is their Health and left the part of it they still have. gave is how much Health somebody has to have put in to be thanked. thanks is for the log: one lesson’s worth, at most once a day for each Healer. No numbers in digits.",
+	"teller": "care",
+	"vitality": 100,
+	"left": 0.4,
+	"rests": 0.12,
+	"gave": 8,
+	"thanks": "You learn something from {who}’s {what}.",
+	"wish": "{who}’s {what}",
+	"tables": [
+		[
+			{
+				"who": "drillmaster",
+				"what": "foot",
+				"says": "I dropped the grindstone. It’s fine. I CAUGHT it. With my foot.",
+				"asks": "You could look at it. If you’re passing. You’re passing.",
+				"mutters": ["It’s only a foot. I’ve another."],
+				"mended": "Ha! It BENDS! Look at it bend!",
+				"again": "Ow! No. I kicked the rail. I was showing somebody.",
+				"word": "Hale’s dropped the grindstone on a foot, and told everybody it doesn’t hurt. I could hear it not hurting from here."
+			},
+			{
+				"who": "factor",
+				"what": "thumb",
+				"says": "I had my thumb on the scales. It’s an expression. It’s also what happened.",
+				"asks": "It’s my counting thumb. I’m no good to anybody past four. Would you?",
+				"mutters": ["Four. Four. It keeps coming out at four."],
+				"mended": "One, two, three, four, five. All there. I’d have noticed.",
+				"again": "It was the same scales. It was the same thumb.",
+				"word": "Nib’s had a thumb under the big weight. It’s being held up so that people will ask."
+			},
+			{
+				"who": "host",
+				"what": "hand",
+				"says": "The copper’s hot. I say so every day. I’d my hand on it when I said it today.",
+				"asks": "You don’t happen to do hands?",
+				"mutters": ["It’s hot. I did say it was hot."],
+				"mended": "Look at that. I could polish something. I won’t.",
+				"again": "I only went to see if it was still hot.",
+				"word": "Orris has burned his hand on the kettle. He’s been carrying stools about with his elbows."
+			},
+			{
+				"who": "bonesetter",
+				"what": "elbow",
+				"says": "Don’t. I know. A bonesetter with an elbow out. I’ve heard them all since breakfast, and I made up most of them.",
+				"asks": "I can’t reach it. That’s the whole trouble with elbows. You do it.",
+				"mutters": ["Don’t say it. I can hear you not saying it."],
+				"mended": "There. I’d have done it just the same. Slower.",
+				"again": "I was only showing somebody how it happened.",
+				"word": "Maud’s put an elbow out and can’t get at it to put it back in. Be kind. Don’t be funny."
+			},
+			{
+				"who": "quay",
+				"what": "palm",
+				"says": "I’ve sewn myself to a sail. I’m off it now. Most of me.",
+				"asks": "It’s the palm. Mind, it’s had salt in it.",
+				"mutters": ["It went in one side and out the other. Good needle."],
+				"mended": "That’s neat work. I can’t even see the stitch.",
+				"again": "Same needle. I’d only just forgiven it.",
+				"word": "Tarn’s had a needle through the hand again. There’s a sail down there with a very surprised look on it."
+			},
+			{
+				"who": "loom",
+				"what": "thumb",
+				"says": "I cut a lovely straight line this morning. It only went on a little too long.",
+				"asks": "If you could close it? I’d do it myself, but I’d want to put a hem on.",
+				"mutters": ["It was such a good line, up to there."],
+				"mended": "Not even a seam. How do you DO that?",
+				"again": "I wanted to see if they were still sharp.",
+				"word": "Vey’s been at the scissors before breakfast. There’s a thumb in it."
+			},
+			{
+				"who": "guard",
+				"what": "knee",
+				"says": "Somebody swept my feet from under me. In my own drill! I was so proud of them, until I landed.",
+				"asks": "It’s the knee. I’ve people coming. Could you?",
+				"mutters": ["Good sweep. Lovely sweep. Ow."],
+				"mended": "It holds! Right. Where’s that pupil?",
+				"again": "It was the same pupil. I’m still proud.",
+				"word": "Kest’s knee has gone, over in the yard. One of the new ones did it. They’re both being very brave."
+			},
+			{
+				"who": "fletcher",
+				"what": "foot",
+				"says": "You remember Gerald? Gerald came home. I was standing on the spot.",
+				"asks": "He didn’t mean it. Could you see to the foot, and not say anything to him?",
+				"mutters": ["He’s very sorry. Aren’t you, Gerald?"],
+				"mended": "There. No hard feelings, Gerald.",
+				"again": "That was Maude. They talk, you know.",
+				"word": "Linnet’s been hit by an arrow. One of her own. She’d like it known that it wasn’t his fault."
+			},
+			{
+				"who": "master",
+				"what": "back",
+				"says": "Years I’ve been telling people to bend their knees. This morning I picked up a log.",
+				"asks": "Don’t tell the yard. Just put a hand there. Left a bit. There.",
+				"mutters": ["I’m not stuck. I’m resting, like this."],
+				"mended": "Ah. There I am. I’d missed me.",
+				"again": "There was another log.",
+				"word": "Bram’s back has gone. He’s sitting very straight, and hoping nobody asks why."
+			},
+			{
+				"who": "captain",
+				"what": "shoulder",
+				"says": "It’s nothing. I’ve drilled with worse. I’ve drilled with this since dawn, and it’s getting worse.",
+				"asks": "You’re a Healer. Heal. That’s an order. … Please.",
+				"mutters": ["I am sitting down on purpose."],
+				"mended": "Good. You will tell nobody.",
+				"again": "I don’t favour one side. So now it’s the other.",
+				"word": "Orla’s hurt a shoulder and says it’s nothing. That’s how I know. She’s been saluting with the wrong arm."
+			}
+		],
+		[
+			{
+				"who": "sawyer",
+				"what": "hand",
+				"says": "I’ve found out where one of those trees went. It’s in my hand.",
+				"asks": "It’s a good long one. I’d like it back, after.",
+				"mutters": ["It’s only a splinter. It’s only a big one."],
+				"mended": "That’s spruce, that is. I knew it wasn’t pine.",
+				"again": "Same plank. I was putting it back."
+			},
+			{
+				"who": "alewife",
+				"what": "wrist",
+				"says": "I always put a hand in to see if it’s boiling. It always is.",
+				"asks": "It’s only the wrist. Would you mind?",
+				"mutters": ["Hot. Hot. Hot. It’s very good, though."],
+				"mended": "Oh, that’s lovely. Sit down, this one’s on me.",
+				"again": "I only wanted to know if it was ready."
+			},
+			{
+				"who": "eelcatcher",
+				"what": "hand",
+				"says": "It bit me. I don’t blame it. I’ve been doing it to them for years.",
+				"asks": "It’s still more or less hand-shaped. Could you make it more so?",
+				"mutters": ["Fair’s fair. Ow. But fair’s fair."],
+				"mended": "That’ll hold an eel. It’s all I ask of it.",
+				"again": "We had a misunderstanding. It was dark."
+			},
+			{
+				"who": "millwright",
+				"what": "finger",
+				"says": "I count my fingers every evening. They’re all here. It’s only that one of them’s flatter.",
+				"asks": "Just the flat one. Leave the others, they’re working.",
+				"mutters": ["They’re all here. That’s the main thing."],
+				"mended": "ALL HERE! And all of them round!",
+				"again": "I was counting them. I’d stopped looking at the saw."
+			},
+			{
+				"who": "quartermaster",
+				"what": "foot",
+				"says": "One barrel, salt pork. Received on foot. I wrote it down before I shouted.",
+				"asks": "Would you sign for it? The foot, I mean. After.",
+				"mutters": ["Barrel, one. Foot, one. Too close together."],
+				"mended": "One foot, returned in good order. I’ll file that.",
+				"again": "There were two barrels. I’d forgotten the other."
+			},
+			{
+				"who": "armourer",
+				"what": "hand",
+				"says": "I tell everybody to hold the cool end. Some days it’s changed its mind.",
+				"asks": "Give me a cold hand. No, a warm one. Whatever it is you people do.",
+				"mutters": ["Cool end. Cool end. That wasn’t the cool end."],
+				"mended": "That’s good work. I’d put my stamp on that.",
+				"again": "It’s turned round again."
+			},
+			{
+				"who": "warden",
+				"what": "shin",
+				"says": "There’s a fence out there. I found it with my shin. I didn’t build it.",
+				"asks": "If you’ve a moment for a shin, I’ll tell you where not to walk.",
+				"mutters": ["I know that fence wasn’t there. My leg knew it first."],
+				"mended": "Good. Now I can go and see who did build it.",
+				"again": "It’s moved. I found it again."
+			},
+			{
+				"who": "nance",
+				"what": "thumb",
+				"says": "I was cutting the carrot. We only had the one, and it rolled.",
+				"asks": "It’s only a thumb. But it’s the one I hold the bowl with.",
+				"mutters": ["Nobody mind me. It’s barley, it’s meant to be red."],
+				"mended": "There! Now, who hasn’t eaten?",
+				"again": "Then it was the onion’s turn."
+			}
+		]
+	]
+}

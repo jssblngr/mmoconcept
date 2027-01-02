@@ -511,6 +511,7 @@ func land(line: Line):
 		hand.say(fish.spec.lands)
 		if not fish.spec.get("quiet",false):      # Tarn only speaks of his own
 			hand.tell("landed",{"who":hand.who,"fish":fish.spec.title})
+			hand.recall(Angling.SEEN)
 	else:
 		hand.say("%s. %s" % [named(fish).left(1).to_upper()+named(fish).substr(1),weight(fish)])
 	teach(hand,fish.spec)

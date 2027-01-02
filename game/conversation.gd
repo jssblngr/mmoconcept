@@ -11,6 +11,7 @@ const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Hearsay = preload("res://hearsay.gd")
 const Angling = preload("res://angling.gd")
 const Tools = preload("res://tools.gd")
 const Neighbors = preload("res://neighbors.gd")
@@ -228,7 +229,7 @@ func groups() -> Array:
 		if offer[0].begins_with(Tools.BACK):
 			last.append(row("plain",offer[0],offer[1]))
 			continue
-		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]) or Wardrobe.Barley.ours(offer[0]):
+		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]) or Wardrobe.Barley.ours(offer[0]) or Hearsay.ours(offer[0]):
 			asks.append(row("plain",offer[0],offer[1]))
 			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")
