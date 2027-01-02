@@ -67,7 +67,7 @@ None is taken from a real person or a photograph. Number 1 of each body is the p
 | `halfling_f_4` | Kindly | East Asian grandmother, about 75 | Every line of it from smiling, white hair in a low knot |
 | `halfling_f_5` | Bold | Dark and proud, about 30 | Strong dark brows, a long nose, large brown eyes, black waves |
 | `halfling_f_6` | Cheeky | Of South Asian forebears, about 22 | Bright brown eyes, dimples, black brows, and the jam was like that already |
-| `halfling_f_7` | Cosy | Broad and comfortable, about 50 | Full pink cheeks, a soft chin, hazel eyes, a closed smile, brown hair |
+| `halfling_f_7` | Cosy | Broad and comfortable, about 50 | Full pink cheeks, a soft chin, hazel eyes, a closed smile, a crown of honey-coloured plaits |
 | `halfling_f_8` | Spry | Of East African forebears, near 80 | Small as a wren: high cheekbones, deep smile lines, silver brows and hair |
 | `dwarf_f_1` | Steady | The woman of the painting, about 40 | Square jaw, ruddy freckled cheeks, a dry smile, copper forge plaits |
 | `dwarf_f_2` | Hearty | Of African forebears, about 30 | High round cheeks, a wide warm smile, coils |
