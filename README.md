@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.115 · The last big download.** The game fetches newer versions by itself, usually a few MB in place of 800. You need this download once more for that.
 
+**After 0.114 · Glass on the run.** Windows left open turn to glass while you run, and you steer straight across them. And the rats below deck can be heard.
+
 **0.114 · A piece of the moon.** For a closed beta: a Moonstone amulet with which everything teaches you far more, for as long as the test lasts.
 
 **0.113 · Both hands.** A fishing rod and a bow are things in your satchel, and take two hands. Bait, lures and arrows have a place of their own.

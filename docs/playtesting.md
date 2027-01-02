@@ -3783,6 +3783,27 @@ Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.
 - **Windows, Mac and Linux downloads hold the same 16,421 files,** compared byte for byte in the published 0.113.0. That is why one update does for all three.
 - **Not tried:** a Mac, Windows, and fetching from GitHub itself by the game, which needs the first release with an update.
 
+## After 0.114 · Glass on the run
+
+Version, protocol, archive and tile check as in 0.114. [What was decided](decisions.md#2-january--glass-on-the-run) · [How it works](technical-architecture.md#after-0114--glass-on-the-run)
+
+**Mac route, five minutes.**
+1. **Alone (F5), press I and M,** and run about with both open. Steer to the right, under the satchel. Do you see enough of the world, and still enough of the map? Is the change from solid to glass gentle on the eyes?
+2. **Click on something in the satchel while running.** You stop, and nothing else happens. Click again.
+3. **Fight something with the satchel open,** the pointer on it, and press your numbers.
+4. **Shift+F12, Sail in again,** then **Skip a step** seven times. The picture should stand perfectly still.
+5. **With your server and a new traveler,** go as far as the rats. Do you hear them?
+- *To judge:* do you miss using the satchel on the run?
+
+**Feedback this came from,** the creator on the Mac, 2 January: the rats are silent, the picture shakes and gives a headache, and running stops steering over open windows.
+
+- **The rats, found:** the ears went by being in the shared world, and nobody at sea is. `tests/voyage.gd` had always heard them, because it plays alone. **`tools/born.sh`** has a real client catch one aboard a real server now. Before the change it heard 0 blows, 0 squeals and no steps.
+- **`tests/stride.gd`, an expectation changed on purpose:** it said that the pointer on the satchel holds the course. Now it steers through it, a real click on its cross ends the run and doesn't close it, the second of two quick clicks is spare, the next one closes it, the bar is left alone, and mending works on the run and not standing. In a conversation the course still holds.
+- **`tests/voyage.gd`** looks that the picture doesn't move from falling asleep to waking. Two renders four seconds apart are the same but for the words.
+- **Renders** at 1280 × 720 on Linux, solid and glass: satchel, character, both pages of the ledger, and the map with its slider at full and low ([two of them](art/interface/glass.jpg)). The first showed the painting of the map still solid, right over the traveler. `tests/interface_views.gd` makes `keys-map-running`.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), stride, voyage, map_window, satchel, bar, key_items, select, content, atlas, system, blows, tools, archery, care, training, indoors, thunder, clothes, canoe, leaks, dev_panel, splash and `audio/trace.gd`, and with a server and two players `born.sh`, `life.sh` and `shared.sh`. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
+
 ## 0.114 · A piece of the moon
 
 Version 0.114.0, protocol 105, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--a-piece-of-the-moon) · [How it works](technical-architecture.md#0114--the-moonstone-amulet) · [How to run a beta](host-guide.md#a-closed-beta)
@@ -3901,14 +3922,14 @@ Version, protocol, archive and tile check as in 0.107. [What was decided](decisi
 **Mac route, two minutes, solo.**
 1. **Shift+F12, Sail in again.** You choose again who you are. What you have and know stays.
 2. **Skip a step,** in the same panel, seven times. The last one is the sleep.
-3. **Watch it to the end,** in the window and in full screen. *To judge:* is there time enough to look? Is the slow drift pleasant, or would you rather it stood still? Is the writing easy to read?
+3. **Watch it to the end,** in the window and in full screen. *To judge:* is there time enough to look? Is the writing easy to read? (The slow drift gave the creator a headache. It [stands still](#after-0114--glass-on-the-run) now.)
 4. **Up on deck, to the captain.** "When do we land?" is gone, and "Where does she go now?" is there.
 
 - **`tests/voyage.gd`** has the captain both ways: before bed she is asked when they land and not where she goes, and in port the other way round, with the answer.
 - **Looked at in renders on Linux,** at 1280 × 720, 1280 × 800 and 1720 × 720, with all three lines up. Nothing is cut off on the first two. On the wide one the top of the mainmast is.
 - **`tests/voyage_views.gd`** no longer ran, because its travellers lacked the colours chosen at the barber's mirror, and runs again. `asleep=3,8` takes the picture while they sleep.
 - **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
-- **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show.
+- **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show. *The creator's did: it shook.*
 
 ## 0.107 · The rest of the map
 

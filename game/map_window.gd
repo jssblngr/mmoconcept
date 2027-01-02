@@ -51,6 +51,11 @@ func let_be():
 	held = ""
 	atlas.dragging = false
 
+# In the row it is glass like the others while they run, if the slider hasn't made it
+# fainter than that already. Loose, only the slider counts.
+func sheer() -> float:
+	return minf(1,SHEER/strength)
+
 # Something of it is in hand.
 func busy() -> bool:
 	return visible and (held!="" or atlas.dragging)
@@ -170,7 +175,8 @@ func _gui_input(event):
 		queue_redraw()
 	elif event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			take(event.position,event.double_click)
+			if not spare(event):
+				take(event.position,event.double_click)
 		elif held:
 			held = ""
 			keep()

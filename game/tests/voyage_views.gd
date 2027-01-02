@@ -108,7 +108,7 @@ func sleep(scene: Node,moments: Array,out: String):
 		for i in 2: await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(out.path_join("asleep_%s.png" % at))
-		print("Rendered %.1f s asleep, %.3f nearer" % [v.nap.get_total_elapsed_time(),v.painting.scale.x-1.0])
+		print("Rendered %.1f s asleep" % v.nap.get_total_elapsed_time())
 
 func pass_time(seconds: float):
 	for i in roundi(seconds*20):

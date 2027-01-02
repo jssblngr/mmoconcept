@@ -513,6 +513,13 @@ func solo():
 	scene.interact()
 	pick("sleep","the bunk")
 	check(v.busy,"asleep")
+	var picture: Rect2 = v.painting.get_global_rect()
+	var stirred := false
+	for i in 4000:
+		if not v.busy: break
+		stirred = stirred or v.painting.get_global_rect()!=picture
+		await process_frame
+	check(not stirred,"and the picture stands still")
 	await settled("the night")
 	check(v.hour==scene.clock.hour,"at whatever hour it is ashore")
 	check(v.stage()==Voyage.PORT and v.ported() and v.plan.at==Plan.IN_PORT and v.room()=="cabin","awake in port")

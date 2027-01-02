@@ -1155,7 +1155,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Where it stands is a part of the free room** (`lies`), from 0 to 1 each way. It can’t be off the screen, and a corner stays a corner when the window changes. It is kept under `map` in client.cfg, and `read` believes no number that makes no sense.
 - **[atlas.gd](../game/atlas.gd) has the painting only** (`VIEW`, which goes by its size now), and the window everything around it. Where they overlap, two half-clear layers would make one that isn’t, so the window draws a frame with nothing in it.
 - **`pass_on` gives a click to `coast._unhandled_input`** as if the map weren’t there. It happens when the button is let go, because only then is it known to be no drag.
-- **`windows.over` is true while the map is in somebody’s hand** (`busy`), and `pointer` in coast.gd then holds the course, as over the satchel.
+- **`windows.busy` is true while the map is in somebody’s hand,** and `pointer` in coast.gd then holds the course, as in a conversation.
 
 ## 0.111 · Who a game master is
 
@@ -1203,6 +1203,12 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 **What an update can't change:** Godot itself, `project.godot` (only its version is read from the pack), and `start.gd` and `start.tscn`, because those have run before a pack is there. `update.py` notices and writes why, and the gate sends people to the download page. **So leave those four alone without need.** An autoload, an input action or a class of rendering setting in `project.godot` costs every player 800 MB.
 
 **What goes in.** Everything whose source Git says has changed, with what Godot made of it, and whatever refers to it by a path that has a new name. It reads the finished pack again and fails the release if something in it is not as it should be.
+
+## After 0.114 · Glass on the run
+
+- **`give_way` in [satchel.gd](../game/satchel.gd)** looks every frame whether `coast.following` is on. If so the window takes no part in the pointer, and nothing inside it does (`mouse_behavior_recursive`), so a click or the wheel goes to whatever lies beneath and in the end to `coast._unhandled_input`. `modulate` makes it faint. A loose map is left out.
+- **A shader that writes `COLOR` forgets `modulate`.** The fog on the map and the ground of the chart in the ledger take it along themselves now (`left`). A new one in a window has to as well, or that part stays solid, and the traveler may be right behind it.
+- **The ears ask `about()`** ([soundscape.gd](../game/audio/soundscape.gd)): in the world, or aboard. `net.online` alone is false for the whole crossing, because whoever is at sea isn't in the shared world yet.
 
 ## 0.114 · The Moonstone amulet
 

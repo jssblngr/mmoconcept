@@ -89,6 +89,10 @@ func run():
 	net.hear("Mara","I did. Now whose was it?")
 	scene.fight.log_event("You defeat the granary rat.")
 	await shot("keys-map")
+	# Left open on the run, they are glass.
+	scene.following = true
+	await shot("keys-map-running")
+	scene.following = false
 	scene.hud.tidings.turn("log")
 	await shot("activity")
 	scene.hud.tidings.turn("log")

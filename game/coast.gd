@@ -554,10 +554,13 @@ func disembark():
 	windows.back()
 
 func mend_self():
-	if Coal.dark(book) and not windows.any() and not talk.visible and fight.player.health>0:
+	# Not with a page to read. On the run the pages are glass, and may stay open. To
+	# leave off again is always possible.
+	var reading: bool = not fight.care.self_active and (talk.visible or windows.any() and not following)
+	if Coal.dark(book) and not reading and fight.player.health>0:
 		fight.log_event(Coal.DATA.again.cold)
 		return
-	if not fight.care.equipped(book) or windows.any() or talk.visible or fight.player.health>=fight.player.vitality:
+	if not fight.care.equipped(book) or reading or fight.player.health>=fight.player.vitality:
 		return
 	var enabled: bool = not fight.care.self_active
 	tending = false
@@ -1239,10 +1242,11 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 func cursor() -> Vector2:
 	return get_viewport().get_mouse_position()
 
-# Where the cursor steers from. Over an open page or a conversation it is
-# picking something there, not pointing the way: whoever runs holds the course
-# they were on GLANCE ticks before it got there, which is about when it set
-# off. The map reaches almost to the middle of the screen, and still steers.
+# Where the cursor steers from. In a conversation it is picking something, not
+# pointing the way: whoever runs holds the course they were on GLANCE ticks
+# before it got there, which is about when it set off. So they do while they
+# have hold of the map. The windows are glass while running, and it steers
+# through them (windows.gd).
 const GLANCE := 20
 var trail: Array[Vector2] = []
 
@@ -1259,7 +1263,7 @@ func pointer() -> Vector2:
 	return at
 
 func over_window(at: Vector2) -> bool:
-	if windows.over(at):
+	if windows.busy():
 		return true
 	for window in [talk,dev,voyage.parley if voyage else null]:
 		if window and window.visible and window.get_global_rect().has_point(at):

@@ -73,9 +73,10 @@ func shown(id: String) -> bool:
 	return id!="" and Deeds.has(coast,id)
 
 # While one of these pages is open the bar can be changed. Otherwise a slip of
-# the hand could take something off it in a fight.
+# the hand could take something off it in a fight. Nor on the run, when the page is
+# only left open and can't be used.
 func arranging() -> bool:
-	return coast.windows.showing("abilities") or coast.windows.showing("satchel")
+	return not coast.following and (coast.windows.showing("abilities") or coast.windows.showing("satchel"))
 
 # ---------------------------------------------------------------- using it
 
