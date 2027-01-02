@@ -2,6 +2,18 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.125 · Google Play · 2 January
+
+**Creator direction.** Of TestFlight and the release button: "can we implement the same thing on google play and setup a test app there also?"
+
+**Built and tested on Linux. No Android phone has run it, and Google has been sent nothing.** Version and protocol are as in 0.125, so nobody has to update for it.
+
+- **The game builds for Android,** as one app of 953 MB for 64-bit phones with Android 10 or newer. The fingers are the iPhone's. The phone's own way back does what Esc does. [On an Android phone](android.md)
+- **The release button builds it too,** and sends it to Google Play's internal testing once GitHub has the keys. Until then it says so, and everything else goes on.
+- **The iPhone's page at Apple exists** since 2 January, with Limited Access: only the creator sees it, and it stays that way.
+- **Next, with the creator:** the page in Play Console, where free or paid is theirs to say, the key made on their Mac, and the first build given to Google by hand. [The steps](releasing.md#google-play-once)
+- [Choices](decisions.md#2-january--one-button-for-a-release) · [How it works](technical-architecture.md#on-an-android-phone-or-tablet) · [Tests](playtesting.md#after-0125--google-play)
+
 ## After 0.125 · The Dwarf man's shoulders and his chin · 2 January
 
 **Creator direction.** Of a picture of him in the sun tabard: "see his mouth area where clothing/armor clips through". Then: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".
