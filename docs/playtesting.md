@@ -3782,7 +3782,7 @@ Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [Wha
 6. **The sun tabard on two or three others,** over the plain shirt and the fine one. Do the straps lie on the shoulder?
 7. **Long hair:** Waves, Locs, Forge plaits and Twin ridges, over the shirt, over plate and in a cloak.
 
-**Here on Linux,** Godot 4.7.2. All 20 suites I ran passed after the change (clothes, hair, guise, poses, worn, route, combat, traveler, hunt, replay, settlement, respawn, cast, crowd, hooded, folk, character_studio, voyage, select, picture), and so did `tools/life.sh` and `tools/shared.sh`. Nobody has seen it on a Mac yet.
+**Here on Linux,** Godot 4.7.2, all pass with the beards, the straps and `main` as it was that afternoon joined in: the seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, and clothes, hair, guise, beards, worn, poses, emotes, picture, chunking, cast, crowd, hooded, folk, character_studio, voyage, select, grafted_seen and content. The rest runs on GitHub. Nobody has seen it on a Mac yet.
 
 **Four checks are new,** beside `beards`. `clothes` wants every face of every body to keep its jaw: with the old Dwarf man it failed for all eight of his, which had lost 16 to 27 % of it, where the other 104 lose 5 % at the most. It also wants no shoulder higher than the end of the head. `worn` wants nothing worn to stand inside a chin, and a tabard's straps on the shoulder: on the old ones that fails twelve times.
 
