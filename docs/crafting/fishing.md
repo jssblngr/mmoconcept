@@ -77,7 +77,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 | On the hook | Brings | Costs | Is gone when |
 | --- | --- | --- | --- |
 | **Bread** | Whoever is nearest | Nothing, always there | Never |
-| **Bait** | What lives on the bottom: flounder, eels | 1 glint for 20 | A fish takes it, hooked or not |
+| **Bait** | What lives on the bottom: flounder, eels | 10 glints for 20 (1 until 0.115.1) | A fish takes it, hooked or not |
 | **Lure** | What hunts: trout, pollock | 1 glint | A fish gets away with it. Land every one and it lasts for ever |
 
 - **Q changes it,** at the water, before a cast. The words at the foot of the screen say what is on and how many are left: *E Cast, with bait (12 left) · Q Change*. Somebody with neither sees only *Cast*, as before.
@@ -99,11 +99,15 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 
 | Glints in an hour, what was used up taken off | Bread | Bait | Lure |
 | --- | ---: | ---: | ---: |
-| Beach, skill 5 | 30 | 26 | *Tarn won't sell one yet* |
-| River by day, skill 20 | 50 | 33 | 52 |
-| River at night, skill 30 | 59 | 44 | 57 |
-| Pier, skill 28, only just able to hold a pollock | 52 | 33 | −49 |
-| Pier, skill 45 | 66 | 40 | 78 |
+| Beach, skill 5 | 30 | −68 | *Tarn won't sell one yet* |
+| River by day, skill 20 | 50 | −41 | 52 |
+| River at night, skill 30 | 59 | −44 | 57 |
+| Pier, skill 28, only just able to hold a pollock | 52 | −59 | −49 |
+| Pier, skill 45 | 66 | −65 | 78 |
+
+*Bait measured again on 2 January, at ten glints for twenty: it was 26, 33, 44, 33 and 40. Bread came out as before.*
+
+**Dearer bait doesn’t make fishing pay less,** because bread is free and earns what it always did. It makes bait a way to spend glints on learning. What would lower the income is what Nib pays (`lots`), or how often fish bite.
 
 **A lure is a gamble with a fish you can only just hold.** At skill 28 the slow bot lost 31 lures to pollock in twenty minutes. A person would stop after two. It isn't a trap, because the line reddens and Tarn says what a lost line costs, but it is the first thing to ask after a playtest. *One run each, so a few fish either way are chance.*
 
@@ -183,6 +187,6 @@ Solo, F5, about ten minutes. F3 shows the coordinates.
 2. **The beach** just north of the pier, about (1315, 3944). Catch a few mackerel. Everything there can be landed from the first day.
 3. **The end of the pier at high water** (three o'clock, day or night). Hook a pollock. Is it clear at once that it is too strong? Is losing it a reason to come back, or only annoying?
 4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 10 glints, buy it and look at it in your hands.
-5. **Buy bait** from Tarn, 1 glint for twenty. Back at the beach press **E** to begin and **Q** once: the words should say *with bait (20 left)* and the cap of the float turn green. Do flounder come now instead of mackerel?
+5. **Buy bait** from Tarn, 10 glints for twenty. Back at the beach press **E** to begin and **Q** once: the words should say *with bait (20 left)* and the cap of the float turn green. Do flounder come now instead of mackerel?
 6. **Ask for a lure.** As a beginner you should be refused, kindly. Once you are ready for trout, take one to Aroo's River by day. Does losing it sting too much, or is that what makes it a lure?
 7. After a quarter of an hour a line should say you are ready for a brook trout. Too soon, too late, or about right?

@@ -6,12 +6,34 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
 
-**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Version `0.116.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.
+**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
 
 - **During a closed beta everybody has the Moonstone amulet,** new travelers from their first step ashore and older ones the next time they sign in. Nobody gets two.
 - **It works for a Traveller as for anybody else,** also before they have a teacher: then what they learn is saved.
-- **It is the first version players' games fetch by themselves,** so it is also the first real trial of [0.115](#0115--the-last-big-download--2-january) on a Mac.
+- **Published, it is the first version players' games fetch by themselves,** so it is also the first real trial of [0.115](#0115--the-last-big-download--2-january) on a Mac.
 - [The decision](decisions.md#2-january--a-moon-for-everybody) · [Tests and a route](playtesting.md#0116--a-moon-for-everybody)
+
+## 0.115.1 · What things cost · 2 January
+
+**Creator direction.** "The mantle should represent something important, not just handed out so easily. Same with the capes." "We will spec to include them for specific factions or groups." Ten glints for the madder shirt and the oat pants, fifteen for the surf boots, ten for twenty bait, "maybe 200" for the canvas pack and "maybe 800" for the hide pack.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.115.1`, protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.
+
+- **Nobody sells or gives away a mantle or a cape.** Whoever has one keeps it. Vey has nothing for sale now, and Ula only maps.
+- **Vey pays ten glints for the secret of Iri’s red,** where she gave the Ember mantle. That is a stand-in, not the creator's.
+- **Nobody is sold what their people can’t wear.** Halflings and Frosk used to pay for boots and find out afterwards.
+- **A pack is a long way off now.** At what a newcomer's hunting brings, 10 to 35 glints an hour without a pause, the canvas pack is 6 to 20 hours and the hide pack 23 to 80.
+- [Choices, and what is still open](decisions.md#2-january--what-things-cost) · [Tests and a Mac route](playtesting.md#01151--what-things-cost)
+
+## After 0.115 · Nobody cuts a corner · 2 January
+
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. Only how residents walk changes, on the server and in solo play: version, protocol, archive and tile check as in 0.115, no save, and nobody has to update together.
+
+- **Residents no longer brush through corners.** The guard did in Pebblewick, about one day in 400, and some people at Sinners Refuge did every time. That turned GitHub's tests red by luck.
+- **A day in `tests/folk.gd` has a number** and is the same every time, so what goes wrong can be looked at again.
+- **It costs the server no more than before.**
+- **Still open:** in solo play something across the edge of a map tile may not stop anybody until that tile has been touched.
+- [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look) · [Tests](playtesting.md#after-0115--nobody-cuts-a-corner)
 
 ## 0.115 · The last big download · 2 January
 

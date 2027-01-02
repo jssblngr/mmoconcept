@@ -243,6 +243,8 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 **Residents.** [folk.gd](../game/folk.gd) runs where the world is decided: the server, or solo play. It reads [routines.json](../game/data/routines.json), finds a walk over a few steps so no single step stalls, and moves residents as solid bodies. Clients only draw what they are told ([neighbors.gd](../game/neighbors.gd)).
 
+**Nobody cuts a corner** (after 0.115). Every leg of a walk has been asked with `clear_way` in [motion.gd](../game/motion.gd), which takes each circle and wall near it once and says exactly whether the way touches it. That is cheaper than looking every few centimetres. `clear_spot` is for a place, `clear_way` for the way between two that are clear. A walker comes to every bend (`there`, 2 mm) and keeps to the line (`onward`). Don't use `is_equal_approx` for places: out here it forgives centimetres. For a test that can be repeated, `folk.load_dice(number)` and not `folk.rng.seed`.
+
 **Words.** [voices.gd](../game/voices.gd) picks from [voices.json](../game/data/voices.json) by hour, health, acquaintance and recent events held in memory by [world.gd](../game/world.gd). What a traveller has heard is kept for the session only.
 
 **Open questions.** [muse.gd](../game/muse.gd) sends one HTTPS request per question from the server, with limits per traveller and per day. Answers are plain words, at most 220 characters. Any failure becomes a shrug.

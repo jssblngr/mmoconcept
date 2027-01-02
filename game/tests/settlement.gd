@@ -49,13 +49,12 @@ func run():
 	check(b.restore(path) and b.glints==21,"complete pending transaction")
 	check(not b.trade("factor","crown") and not b.trade("loom","tide"),"reject duplicate gear")
 	check(b.trade("factor","silk") and b.glints==25 and b.bag.silk==1,"sell single unit")
-	b.visits.append("pattern")
-	check(b.trade("reed","dusk") and not b.trade("reed","dusk") and b.glints==16,"unique cut in bag")
-	check(not b.trade("factor","dusk") and not b.trade("reed","silk") and b.glints==16,"no cross-shop sales")
-	check(b.change("dusk",false) and not b.change("dusk",false) and not b.trade("reed","dusk"),"equipped once")
+	check(b.trade("quay","rust") and not b.trade("quay","rust") and b.glints==15,"unique cut in bag")
+	check(not b.trade("factor","rust") and not b.trade("quay","silk") and b.glints==15,"no cross-shop sales")
+	check(b.change("rust",false) and not b.change("rust",false) and not b.trade("quay","rust"),"equipped once")
 	check(b.save(),"save after recovery")
 	var fresh := Book.new()
-	check(fresh.restore(path) and fresh.worn.Mantle=="dusk" and fresh.glints==16 and fresh.bag.silk==1,"atomic trade result")
+	check(fresh.restore(path) and fresh.worn.Shirt=="rust" and fresh.worn.Mantle=="tide" and fresh.glints==15 and fresh.bag.silk==1,"atomic trade result")
 	for id in scene.Residents.PEOPLE:
 		if scene.Residents.PEOPLE[id].apart:
 			continue
@@ -65,8 +64,8 @@ func run():
 		scene.converse(id)
 		check(scene.talk.visible and scene.talk.speaker==id,"meet "+id)
 		m.point = m.START+Vector2(12,0)
-		scene.respond("fern")
-		check(not scene.talk.visible and b.glints==16,"out of range")
+		scene.respond("oat")
+		check(not scene.talk.visible and b.glints==15,"out of range")
 	check(scene.Residents.nearest(scene.Residents.PEOPLE.master.place+Vector2(.8,1.95))=="master","closest speaker")
 	b.rolls.seed = 527
 	for kind in [Encounter.FORMS.rat,Encounter.FORMS.bristleback]:

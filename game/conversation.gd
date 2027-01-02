@@ -524,8 +524,8 @@ func ware(r: Dictionary,rect: Rect2):
 		refused = "Belt full" if book.has_enough(r.key) else ""
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):
 		refused = "Owned"
-	elif thing.slot=="Mantle" and "pattern" not in book.visits:
-		refused = "Carriers only"
+	elif Wardrobe.barred(r.key,book.body):
+		refused = "Won’t fit you"
 	var spot := Rect2(rect.position+Vector2(26,4),Vector2(38,38))
 	frame(spot,DARK,Color("5d5637"))
 	if chart:

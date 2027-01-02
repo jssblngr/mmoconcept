@@ -28,7 +28,6 @@ const PACE := 1.45
 const SOLID := .52
 const WATCHED := 110.0     # with nobody this near they simply arrive
 const STEP := .75          # path grid
-const AROUND := [Vector2i(-1,-1),Vector2i(0,-1),Vector2i(1,-1),Vector2i(-1,0),Vector2i(1,0),Vector2i(-1,1),Vector2i(0,1),Vector2i(1,1)]
 const EFFORT := 24         # grid posts examined each tick, for everyone together
 const GIVE_UP := 12000
 const LOOK := 9             # posts ahead to try walking straight to
@@ -44,6 +43,7 @@ const GLANCE := .5          # seconds between two looks at who is near,
 const GLANCES := 4.0      # or this far
 const TURNS := 40           # at most so many begin another part of their day in one step, unseen
 const BAFFLED := 6.0        # seconds without getting nearer before another way is sought
+const HAIR := .002           # metres that are nothing: a coordinate is only so exact
 const AWAY := Vector2(-100000,-100000)
 
 static var ROUTINES: Dictionary = Content.data("routines")
@@ -116,7 +116,6 @@ func _init(map):
 		life.id = id
 		life.person = Residents.PEOPLE[id]
 		life.hours = ROUTINES.get("residents",{}).get(id,[])
-		life.quiet = rng.randf_range(8.0,40.0)
 		lives[id] = life
 		for part in life.hours:
 			for name in part.spots:
@@ -124,7 +123,20 @@ func _init(map):
 					users[name] = []
 				if id not in users[name]:
 					users[name].append(id)
+	hush()
 	home()
+
+func hush():
+	for life in lives.values():
+		life.quiet = rng.randf_range(8.0,40.0)
+
+# The same days again, for tests. The dice alone won't do: everybody has thrown them
+# once by now, for how long they keep quiet, and whose turn it is first in a step goes
+# by who came to a place first.
+func load_dice(number: int):
+	rng.seed = number
+	hush()
+	Residents.line_up()
 
 # Somebody has just come down the gangway. Tarn, if he is anywhere about the
 # pier, goes to meet them and sends them to the mayor, with no details.
@@ -586,7 +598,7 @@ func walk(life: Life,people: Array,dt: float) -> bool:
 	if strays(life):
 		return stray_on(life,people,dt)
 	var target: Vector2 = life.path[life.leg]
-	var next: Vector2 = person.place.move_toward(target,PACE*dt)
+	var next := onward(life,target,dt)
 	if next!=person.place:
 		person.heading = person.place.direction_to(target)
 	if life.waiting<PATIENCE:
@@ -601,13 +613,26 @@ func walk(life: Life,people: Array,dt: float) -> bool:
 			life.waiting = 0.0
 	person.walking = true
 	Residents.put(life.id,next)
-	if next.is_equal_approx(target):
+	if there(next,target):
 		life.leg += 1
 		if life.leg>=life.path.size():
 			settle(life,next,person.heading)
 			person.heading = face_at(life)
 			life.rest = stay(life)
 	return false
+
+# The next step toward the bend ahead, on the very line from the last one. Going on from
+# where the last step ended isn't the same: that is rounded, by a millimetre at Sinners
+# Refuge, and the same error at every step of two centimetres bends a line by several.
+func onward(life: Life,target: Vector2,dt: float) -> Vector2:
+	var here: Vector2 = life.person.place
+	var left := here.distance_to(target)-PACE*dt
+	if left<=0:
+		return target
+	var bend: Vector2 = life.path[life.leg-1] if life.leg>0 else life.began
+	var next := target+target.direction_to(bend)*left
+	# Unless they are beside it, round somebody.
+	return next if next.distance_to(here)<PACE*dt+HAIR else here.move_toward(target,PACE*dt)
 
 # As walk, but round anyone in the way instead of waiting for them, and with
 # stops for no reason.
@@ -622,7 +647,7 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 			return false
 	var target: Vector2 = life.path[life.leg]
 	var last := life.leg==life.path.size()-1
-	var next: Vector2 = person.place.move_toward(target,PACE*dt)
+	var next := onward(life,target,dt)
 	var beside := people.filter(func(p): return p.distance_squared_to(person.place)<9.0)
 	if beside and life.waiting<PATIENCE:
 		# Somebody is standing on the very place: near enough will do.
@@ -668,7 +693,7 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 		person.heading = person.place.direction_to(next)
 	person.walking = true
 	Residents.put(life.id,next)
-	if next.is_equal_approx(target):
+	if there(next,target):
 		life.leg += 1
 		life.nearest = INF
 		life.off = false
@@ -681,10 +706,15 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 				life.rest = minf(life.rest,3.0)
 	return false
 
-# Whether that is inside something, and not just at its edge by a hair, where a way that
-# was looked at step by step may lead.
+# Whether they have come to a bend. Not is_equal_approx: that forgives more the further
+# east and north one is, some centimetres by now, and whoever turns that early cuts
+# the corner the bend is there for.
+static func there(p: Vector2,target: Vector2) -> bool:
+	return p.distance_squared_to(target)<HAIR*HAIR
+
+# Whether that is inside something, and not just at its edge by rounding.
 func within(p: Vector2) -> bool:
-	return not motion.clear_spot(p,0) and not range(8).any(func(k): return motion.clear_spot(p+Vector2.from_angle(k*TAU/8)*.02,0))
+	return not motion.clear_spot(p,0) and not range(8).any(func(k): return motion.clear_spot(p+Vector2.from_angle(k*TAU/8)*HAIR,0))
 
 # The next step toward target that comes no nearer to anybody than it must.
 # Keeps to the side it began with. The same place again if there is none.
@@ -731,7 +761,6 @@ class Search:
 	var next := 0
 	var path := PackedVector2Array()
 	var known := {}       # places looked at, in half steps from the goal
-	var again := false    # to be looked for once more, knowing better
 	var part := []        # the two spots it is a way between, to be kept
 	var straight := false # with no care for lanes, which takes far less looking
 
@@ -751,13 +780,6 @@ func seek() -> bool:
 	var state := 1
 	if search.found:
 		if not straighten(search):
-			return false
-		if search.again:
-			var next := begin(search.id,search.start,search.goal)
-			next.known = search.known
-			next.part = search.part
-			next.straight = true
-			search = next
 			return false
 	else:
 		state = advance(search,EFFORT)
@@ -809,8 +831,6 @@ func advance(s: Search,effort: int) -> int:
 		if post==Vector2i.ZERO:
 			return 1
 		var here := s.goal+Vector2(post)*STEP
-		# A way that is kept is worth looking at closely where it is tight.
-		var tight := s.straight and AROUND.any(func(d): return not seen_open(s,post*2+d))
 		for dx in [-1,0,1]:
 			for dy in [-1,0,1]:
 				var next := post+Vector2i(dx,dy)
@@ -819,10 +839,10 @@ func advance(s: Search,effort: int) -> int:
 				var p := s.goal+Vector2(next)*STEP
 				if not seen_open(s,next*2) or not seen_open(s,post+next):
 					continue
-				if tight and not clear_line(here,p):
-					continue
 				var total: float = s.cost[post]+here.distance_to(p)*(1.0 if s.straight else footing(p))
-				if total<s.cost.get(next,INF):
+				# Halfway being open says nothing about the corner just past it. Asked last,
+				# because it takes longest.
+				if total<s.cost.get(next,INF) and motion.clear_way(here,p):
 					s.cost[next] = total
 					s.from[next] = post
 					push(s.heap,[total+p.distance_to(s.goal)*1.1,next])
@@ -835,7 +855,8 @@ func seen_open(s: Search,halves: Vector2i) -> bool:
 	return s.known[halves]
 
 # The way found, straightened where it is already open unless that would
-# leave the lane. One leg each call, so a long walk never costs a frame.
+# leave the lane. From one post to the next it is always open: advance asked.
+# One leg each call, so a long walk never costs a frame.
 func straighten(s: Search) -> bool:
 	if s.posts.is_empty():
 		s.posts = [s.goal]
@@ -852,11 +873,6 @@ func straighten(s: Search) -> bool:
 		if (s.straight or effort_of(s.here,s.posts[j])<=effort_along(s.here,s.posts,i,j)*1.03) and clear_line(s.here,s.posts[j]):
 			reach = j
 			break
-	if s.straight and reach==i and i>0 and not clear_line(s.here,s.posts[i]):
-		# Something thin stands between two places looked at. Not this way, then.
-		s.known[Vector2i(((s.here-s.goal)/STEP).round())+Vector2i(((s.posts[i]-s.goal)/STEP).round())] = false
-		s.again = true
-		return true
 	s.here = s.posts[reach]
 	s.path.append(s.here)
 	s.next = reach+1
@@ -893,11 +909,12 @@ func open_at(p: Vector2) -> bool:
 	return true
 
 func clear_line(a: Vector2,b: Vector2) -> bool:
-	var n := maxi(1,ceili(a.distance_to(b)/.12))
-	for i in range(1,n+1):
-		if not motion.clear_spot(a.lerp(b,float(i)/n),0):
-			return false
-	return true
+	if not motion.clear_spot(b,0):
+		return false
+	# Whoever is inside something already may step out of it.
+	if not motion.clear_spot(a,0):
+		a = a.move_toward(b,.12)
+	return motion.clear_way(a,b)
 
 static func push(heap: Array,item: Array):
 	heap.append(item)

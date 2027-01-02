@@ -138,7 +138,7 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==6 and coast.hero.body=="elf_m" and coast.book.bag.has(Archery.LOAN) and not coast.fight.archery.bow,"resume after restart")
+			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==4 and coast.hero.body=="elf_m" and coast.book.bag.has(Archery.LOAN) and not coast.fight.archery.bow,"resume after restart")
 		else:
 			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<coast.fight.player.spirit_max and coast.fight.player.health<coast.fight.player.vitality and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
@@ -189,12 +189,13 @@ func run():
 		coast.interact()
 		coast.respond("pay")
 		await until(func():return coast.book.glints==7,"inn wages")
-		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"loom"))<.3,"shop")
-		coast.converse("loom")
+		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"factor"))<.3,"shop")
+		coast.converse("factor")
 		sent = Time.get_ticks_usec()
-		coast.respond("fern")
-		await until(func():return coast.book.bag.has("fern"),"purchase")
+		coast.respond("crown")
+		await until(func():return coast.book.bag.has("crown") and coast.book.glints==2,"purchase")
 		print("Purchase to ledger us ",Time.get_ticks_usec()-sent)
+		await until(func():return coast.book.bag.has("fern"),"a mantle from before")
 		net.send("wear","fern","on")
 		net.send("wear","hood","on")
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"master"))<.3,"fence")
@@ -208,7 +209,7 @@ func run():
 		await until(func():return coast.book.bag.has("grain"),"gather")
 		coast.converse("factor")
 		coast.respond("grain")
-		await until(func():return coast.book.glints==6,"sale")
+		await until(func():return coast.book.glints==4,"sale")
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<.3,"well")
 		coast.converse("care")
 		coast.respond("aid")
@@ -454,14 +455,17 @@ func stage_hunt():
 	w.people.Thorn.fight.motion.point = m.resume(WAIT)
 	m.point = beside(m,"host")
 	await until(func():return a.book.paid,"paid")
-	a.book.visits.append("pattern")
-	m.point = beside(m,"loom")
+	m.point = beside(m,"factor")
+	await until(func():return a.book.bag.has("crown"),"bought")
+	# Nobody sells a mantle (0.115.1). This one is from before.
+	a.book.add("fern")
+	a.changed = true
 	await until(func():return a.book.worn.Mantle=="fern","dressed")
 	m.point = beside(m,"master")
 	await until(func():return a.book.focus=="Renewal","enrolled")
 	m.point = beside(m,"factor")
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
-	await until(func():return a.book.glints==6,"paid for grain")
+	await until(func():return a.book.glints==4,"paid for grain")
 	m.point = beside(m,"care")
 	a.fight.player.health = a.fight.player.vitality-7
 	w.people.Thorn.fight.motion.point = m.resume(WAIT)

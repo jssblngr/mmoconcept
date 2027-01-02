@@ -26,6 +26,7 @@ static var PRICES: Dictionary = GOODS.prices
 static var LOTS: Dictionary = GOODS.lots
 static var PARCELS: Dictionary = GOODS.parcels   # and what a shop hands over so many of at once
 static var FIRST_PAY: int = GOODS.first_pay
+static var ERRAND_PAY: int = GOODS.errand_pay
 # What travellers carry things in, and how many of one good share a space.
 static var BAGS: Dictionary = GOODS.bags
 static var STACK: int = GOODS.stack
@@ -833,7 +834,8 @@ func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
 		glints += worth(id,count)
 		spend(id,count)
 		return true
-	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:
+	# Nobody is sold what their people can't wear: it can't be brought back or passed on.
+	if barred(id,body):
 		return false
 	var price: int = STOCK.get(who,{}).get(id,-1)
 	if price>=0:

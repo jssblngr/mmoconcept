@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.116 · A moon for everybody.** During a closed beta everybody has the Moonstone amulet from the start, those who stay Travellers too.
 
+**0.115.1 · What things cost.** Mantles and capes are no longer for sale, and larger packs are something to save up for. Nobody is sold boots they can't wear.
+
 **0.115 · The last big download.** The game fetches newer versions by itself, usually a few MB in place of 800. You need this download once more for that.
 
 **After 0.114 · Glass on the run.** Windows left open turn to glass while you run, and you steer straight across them. And the rats below deck can be heard.
