@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Lets update that branch and merge, and build an smooth update system for all platforms when we decide to pull a release." And of version numbers: "currently every small feature PR gets a v0.x increment. Open to your input here". For the phone: "activity and emotes window should move further left if it can. also need to have the chat window in the client".
 
-**On `main` since 2 January.** Built and tested on Linux. **Not tried on a Mac or a phone since, and nothing has been published or sent to Apple.** Version and protocol are as in 0.124, so nobody has to update for it.
+**On `main` since 2 January.** Built and tested on Linux. GitHub has rehearsed a whole release, and its Mac built the iPhone version, unsigned. **Not tried on the creator's Mac or phone since, and nothing has been published or sent to Apple.** Version and protocol are as in 0.124, so nobody has to update for it.
 
 - **The iPhone version is part of the game now,** with everything since 0.107: the newer windows, the emotes, tools in the hands, the ring for fishing. [What fingers do](ios.md)
 - **Chat on a phone** has a button to open it, beside Activity and Emotes, and one to speak. All of them begin in line with Health and Balance. The camera gets its room inside the panels.
