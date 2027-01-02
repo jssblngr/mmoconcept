@@ -4,11 +4,22 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
-## After 0.123 · On a phone · 2 January 2027
+## After 0.124 · On a phone · 2 January 2027
 
 - **There is an iPhone and iPad version.** A stick appears under your thumb wherever you put it down, and a second finger aims the bow. It plays alone or in the same world as everybody else. Friends will get it through TestFlight, with one of the next releases.
 - **Small fixes no longer part people.** When only the last number of a version differs, old and new can play together, and your game fetches the fix when it can.
 - **Nobody has to update for this.**
+
+## 0.124 · A hand in the barley · 2 January 2027
+
+![Dunstan has gone down in his barley, and his light has fetched a Healer](art/healing/fallen-farmer.jpg)
+
+- **Ten new people work the land round Pebblewick:** six farmers, north and south of it, and four hunters in the woods. They have opinions about turnips.
+- **Farmers and hunters fall, at no set time.** Their small light comes to the font to fetch a Healer. Press **E** beside it, follow it, and raise whoever it leads you to as you would a friend.
+- **There is one for every Healer.** The more Healers are waiting, the sooner somebody falls, and each has a light of their own. Six can lie there at once.
+- **One a day each.** After that the lights want another Healer, until the next day of the world. Two Healers who raise somebody together have both had theirs.
+- **Nobody you need gets hurt any more.** Teachers, sellers and innkeepers stay on their feet.
+- **If nobody comes, the neighbours do.** Nobody lies there for ever.
 
 ## 0.123 · Five more for each people · 2 January 2027
 
@@ -43,7 +54,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
 
-- **Somebody is always hurt.** Every day two people have hurt themselves, one in Pebblewick and one further off. They sit down and say so, and any Healer can mend them as they would a friend. There is something to learn from it once a day. Sella knows who it is.
+- **Somebody is always hurt** (since 0.124 it goes [another way](#0124--a-hand-in-the-barley--2-january-2027)). Every day two people have hurt themselves, one in Pebblewick and one further off. They sit down and say so, and any Healer can mend them as they would a friend. There is something to learn from it once a day. Sella knows who it is.
 - **A small light near the font.** It looks like anybody who has fallen and got up as one. But if you are a Healer and your ember burns, you can ask what it wants (**E**), and follow it or leave it be. It goes ahead to whoever is hurt, stops when you stop, and comes back for you if you go the wrong way.
 - **Ask an innkeeper: “Heard anything?”** Six of them have heard of places you haven’t been and people you haven’t met, and tell you one thing a day each. Nobody asks you to go. The last few are kept among your key items (K).
 - **Corrie wonders what it is like down there,** once you have helped up above. Looking is enough.

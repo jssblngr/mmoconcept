@@ -184,7 +184,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
 		# Whoever is missing something has that on their mind first (needs.gd).
-		# Before that, whoever is hurt (ailing.gd), and after it what they would like for supper.
+		# Before that, whoever has been hurt (ailing.gd), and after it what they would like for supper.
 		var missed := Ailing.on_their_mind(book,id,context)
 		if not missed and context.has("day"):
 			missed = Needs.on_their_mind(book,id,context.day,chance)
@@ -207,6 +207,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = brought
 	else:
 		book.visits.append(id)
+		var tale := Ailing.tale(book,id,context)
+		if tale:
+			message = tale
 	var scolding := Moonlight.scolding(book,id,context)
 	if not scolding and message!=Content.hint("mayor_approved"):
 		var remark := Earth.remark(book,id,known)

@@ -65,22 +65,22 @@ Never put the key anywhere else: not in the repository, not in a chat. Whoever h
 
 ## What the numbers mean
 
-**Proposed, for the creator to decide.** So far every change that reached `main` took a number of its own, and host and players had to match it exactly. From 0.115 to 0.123 that was eleven numbers, all on 2 January, and only the first of them was ever published.
+**Proposed, for the creator to decide.** So far every change that reached `main` took a number of its own, and host and players had to match it exactly. From 0.115 to 0.124 that was twelve numbers, all on 2 January, and only the first of them was ever published.
 
 The proposal: **the number belongs to the release, and the button raises it.**
 
 | | When | Who has to update |
 | --- | --- | --- |
-| **0.124.0** | A release: whatever has gathered on `main` | Everybody, together |
-| **0.124.1** | A fix for what is out, without new rules or new land | Nobody has to. Old and new play together |
+| **0.125.0** | A release: whatever has gathered on `main` | Everybody, together |
+| **0.125.1** | A fix for what is out, without new rules or new land | Nobody has to. Old and new play together |
 | **1.0.0** | The day it opens to strangers | |
 
-- **What is made in between takes no number.** In What's new it stands under "After 0.123 · its name", as some already do.
+- **What is made in between takes no number.** In What's new it stands under "After 0.124 · its name", as some already do.
 - **`PROTOCOL` still goes up** whenever both ends have to agree on something new. Nobody sees it, and it is what keeps an F5 from a newer `main` out of the live world.
 - **A fix is refused** by the button if the protocol or the land has changed.
 
-The button works either way. If a change has raised the number by hand, as 0.123.0 was, the release takes that one.
+The button works either way. If a change has raised the number by hand, as 0.124.0 was, the release takes that one.
 
 ## How it is made
 
-[release.yml](../.github/workflows/release.yml) is the button. [release.py](../tools/release.py) chooses the number and writes the notes from [form.md](releases/form.md) and next.md; `python3 tools/release.py next --look` says what it would do. [package.sh](../tools/package.sh) makes the downloads, [update.py](../tools/packaging/update.py) the small update, [ios.sh](../tools/ios.sh) the iPhone's. `sh tools/releasing.sh` tests the numbering. More in the [architecture](technical-architecture.md#after-0123--releases).
+[release.yml](../.github/workflows/release.yml) is the button. [release.py](../tools/release.py) chooses the number and writes the notes from [form.md](releases/form.md) and next.md; `python3 tools/release.py next --look` says what it would do. [package.sh](../tools/package.sh) makes the downloads, [update.py](../tools/packaging/update.py) the small update, [ios.sh](../tools/ios.sh) the iPhone's. `sh tools/releasing.sh` tests the numbering. More in the [architecture](technical-architecture.md#after-0124--releases).

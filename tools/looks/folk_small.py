@@ -1,14 +1,16 @@
 """Smaller pictures for the residents.
 
     python3 tools/looks/folk_small.py        # game/art/painted/folk, everything, 20 s
+    python3 tools/looks/folk_small.py human_m_8 zo_f_6    # only these faces, for somebody new
 
-There are 47 residents and no two have the same head, so they would hold three hundred megabytes of
+There are 79 residents and no two have the same head, so they would hold three hundred megabytes of
 pictures between them. They are never seen larger than a figure in the street, or a portrait of 82 dots,
 so each has the same pictures at half the size, which is a quarter of the room. A person's head goes
 without its relief, which nobody could see from there. garb.gd puts them on.
 Run this again after a face, a figure or a pattern is made anew. Needs Pillow and NumPy.
 """
 import re
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -69,6 +71,8 @@ def main():
     for file in sorted((HERE / "faces").glob("*.*")):
         if re.fullmatch(r"\w+_[mf]_\d+_color\.jpg|\w+_[mf]_\d+_look\.png|(thoom|fen)_[mf]_(\d_relief|face_\w+)\.jpg", file.name):
             jobs.append(("faces/" + file.name, 512))
+    if sys.argv[1:]:
+        jobs = [j for j in jobs if any(Path(j[0]).name.startswith(face + "_") for face in sys.argv[1:])]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda j: half(*j), jobs))
     print(len(jobs), "pictures,", round(sum(f.stat().st_size for f in OUT.glob("*.[jp][pn]g")) / 1e6, 1), "MB")
