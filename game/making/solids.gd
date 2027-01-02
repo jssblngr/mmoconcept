@@ -7,7 +7,7 @@ extends RefCounted
 # The server and solo play keep one of these in hands.gd, a client one in its
 # prediction, filled from S_WORK.
 
-const Motion = preload("res://motion.gd")
+const Map = preload("res://world/map.gd")
 const NOTICE := 30           # ticks: longer than a slow connection there and back
 
 var shapes := {}             # work -> [[from tick, circles], ...], oldest first
@@ -79,5 +79,5 @@ func _grid(tick: int) -> Dictionary:
 			if s[0]<=tick:
 				now = s[1]
 		for o in now:
-			Motion.index_into(o,out)
+			Map.spread(o,out)
 	return out
