@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
 
-**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0** until the tag `v0.116.0` is pushed. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
 
 - **During a closed beta everybody has the Moonstone amulet,** new travelers from their first step ashore and older ones the next time they sign in. Nobody gets two.
 - **It works for a Traveller as for anybody else,** also before they have a teacher: then what they learn is saved.
