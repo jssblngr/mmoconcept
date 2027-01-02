@@ -30,6 +30,12 @@ var chosen := ""
 var account_title := ""
 var limit := 4
 
+# Where a phone gets a newer game from: nothing is ever fetched by the game there.
+static func shop_of(system: String) -> Dictionary:
+	if system=="Android":
+		return {"name":"Google Play","by":"Google","link":"https://play.google.com/store/apps/details?id=org.mmoconcept.kettlewick"}
+	return {"name":"TestFlight","by":"Apple","link":"itms-beta://"}
+
 func build(owner_net):
 	net = owner_net
 	layer = 5
@@ -403,10 +409,11 @@ func show_update():
 			stack.add_child(button("Go back to "+u.to,func(): u.fetch(),true))
 			row([leave])
 		"store":
-			say("The server has moved on to %s, and your game is still at %s. Get the new one in TestFlight, with Update beside the game. If it isn’t there yet, Apple is still looking at it: try again in a while." % [u.to,mine])
-			stack.add_child(button("Open TestFlight",func():
-				if OS.shell_open("itms-beta://")!=OK:
-					say("Open TestFlight yourself, from the Home Screen. Update stands beside Thrice Owed there."),true))
+			var shop := shop_of(OS.get_name())
+			say("The server has moved on to %s, and your game is still at %s. Get the new one in %s, with Update beside the game. If it isn’t there yet, %s is still looking at it: try again in a while." % [u.to,mine,shop.name,shop.by])
+			stack.add_child(button("Open "+shop.name,func():
+				if OS.shell_open(shop.link)!=OK:
+					say("Open %s yourself, from the Home Screen. Update stands beside Thrice Owed there." % shop.name),true))
 			row([leave])
 		"same":
 			say("The server and your game are both called %s, but one of them is newer than what was published. Ask your host about it." % mine,true)

@@ -95,6 +95,7 @@ static func here() -> bool:
 func build(owner_coast):
 	coast = owner_coast
 	name = "Touch"
+	get_tree().quit_on_go_back = false
 	Input.emulate_mouse_from_touch = false
 	Input.emulate_touch_from_mouse = not OS.has_feature("mobile")
 	ring.touch = self
@@ -124,12 +125,21 @@ func set_apart(on: bool):
 	apart = on
 	coast.keep_setting("apart",on)
 
-# Fingers are not told of being lifted while another app is in front.
+# Fingers are not told of being lifted while another app is in front. And Android has a way
+# back, a button or a swipe, which would close the game. Here it does what Esc does.
 func _notification(what):
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
 		fingers.clear()
+	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		for down in [true,false]:
+			var key := InputEventKey.new()
+			key.keycode = KEY_ESCAPE
+			key.physical_keycode = KEY_ESCAPE
+			key.pressed = down
+			Input.parse_input_event(key)
 
 func _exit_tree():
+	get_tree().quit_on_go_back = true
 	Input.emulate_mouse_from_touch = true
 	Input.emulate_touch_from_mouse = false
 

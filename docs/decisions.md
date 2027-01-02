@@ -2509,6 +2509,8 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **Everything is built before anything is published,** except that the phone goes its own way at the end. Apple having a bad day shouldn't keep the others waiting.
 - **Only the last number may differ.** The server also compares the lists of people and things, because those go over the wire as places in a list.
 - **Apple is told that the encryption needs no papers.** At first nothing answered that for the creator. Then: "you have my permission to use your recommendation regarding the encryption question". [The reasons, and when it stops being true](releasing.md#what-apple-is-told-about-encryption).
+- **Android goes the same way,** since the creator asked on the same day: "can we implement the same thing on google play and setup a test app there also?" Through Google's internal testing, for the same reasons as TestFlight. It is built on GitHub, and needs no Mac. [Google's part, once](releasing.md#google-play-once)
+- **The key that signs for Google never goes into the repository,** and is made on the creator's Mac. GitHub gets a copy only if the button is to send by itself.
 
 **Creator decision: only a release raises the version.** "I agree with the version numbers change." [What the numbers mean](releasing.md#what-the-numbers-mean). What is made in between takes none, and stands under "After 0.124" with a name. [AGENTS.md](../AGENTS.md) says so to everybody who works here.
 

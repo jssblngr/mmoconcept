@@ -1207,8 +1207,8 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 [Making a release](releasing.md) is for whoever presses the button. This is how it holds together.
 
-- **[release.yml](../.github/workflows/release.yml)** has five jobs. `number` runs [release.py](../tools/release.py) and pushes its commit to `main`. `tests` is [tests.yml](../.github/workflows/tests.yml), called as it is. `desktop` packages, and makes the Xcode project on Linux, because Godot's part needs no Mac. `phone` has nothing left to do but Xcode. `publish` comes last. All of them build one commit, which goes from job to job as a bundle, so a rehearsal can have one that is on no branch.
-- **Apple's key** is in an environment of its own, `release`, which only `main` may use. The step that has it runs nothing but `ios.sh`.
+- **[release.yml](../.github/workflows/release.yml)** has six jobs. `number` runs [release.py](../tools/release.py) and pushes its commit to `main`. `tests` is [tests.yml](../.github/workflows/tests.yml), called as it is. `desktop` packages, and makes the Xcode project on Linux, because Godot's part needs no Mac. `phone` has nothing left to do but Xcode. `android` needs no Mac and does all of its own. `publish` comes last. All of them build one commit, which goes from job to job as a bundle, so a rehearsal can have one that is on no branch.
+- **Apple's key, and Google's,** are in an environment of their own, `release`, which only `main` may use. The steps that have them run nothing but `ios.sh` and `android.sh`, and Android's is built before, in a step without.
 - **Who may play together:** `like` in [host.gd](../game/server/host.gd) lets in the same version, or one whose last number differs (`together` in [protocol.gd](../game/protocol.gd)) if it counts residents and items alike (`lists`). The protocol and the map have to be the same in any case. A client from before this sends no `lists`, and is held to the exact version.
 - **Updates nobody needs:** the welcome says which version the server runs. If that is a later fix, `meet` in [updates.gd](../game/client/updates.gd) is called with `must` off: it fetches it if there is one, and otherwise says nothing and lets them in.
 - **On a phone** `meet` ends in `store`, and [gate.gd](../game/client/gate.gd) shows where to get it. It never fetches anything.
@@ -1374,6 +1374,17 @@ Nothing new runs in the game. A face is a number in the [guise](#060--looks), a 
 - **The counter by the satchel** ([dock.gd](../game/dock.gd)) asks the weapon in hand what it uses up (`spare` in archery.gd: a picture and a number). Something that is thrown one day answers for itself there.
 - **`low_priority_thread_ratio.ios`** is what the Mac has, for [the same reason](#063--tiles-made-on-another-core): the renderer is the same Metal one.
 - **The export** needs a team to be named and leaves an Xcode project (`export_project_only`). The preset names an impossible one, `0000000000`, and [ios.sh](../tools/ios.sh) tells xcodebuild the real one.
+
+## On an Android phone or tablet
+
+Everything [above](#on-an-iphone-or-ipad) about fingers holds here too. What is Android's own:
+
+- **[android.sh](../tools/android.sh) builds it** with Gradle, because an app bundle can't be made otherwise. Godot lays out its template in `game/android/build`, which Git ignores and the script removes again: it holds the game once more. The pictures for the icon are beside it, in `game/android`.
+- **The game goes into an install-time asset pack,** which is how Godot's template has it. So the app proper stays small, and the size that counts is Google's for a pack.
+- **`version/code`** has to rise with every build. The script writes the minutes since 2026 into the preset while it builds, and puts the preset back however it ends.
+- **[play.py](../tools/packaging/play.py)** sends it with nothing but Python and openssl. An edit at Google is all or nothing: the commit is its last step.
+- **The way back** arrives as `NOTIFICATION_WM_GO_BACK_REQUEST`. [touch.gd](../game/touch.gd) makes an Esc of it, so every window knows it already.
+- **The melee extension** isn't built for it, as for iOS. The script's own way is used.
 
 ## 0.107 · The rest of the map
 

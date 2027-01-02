@@ -6,7 +6,7 @@
 
 ## If you play already
 
-**Your game fetches this by itself** once your server has it, closes, and opens again. That has worked since 0.115.0. Now and then it can't, and then it says so and opens this page for you. On an iPhone or iPad it comes through TestFlight.
+**Your game fetches this by itself** once your server has it, closes, and opens again. That has worked since 0.115.0. Now and then it can't, and then it says so and opens this page for you. On an iPhone or iPad it comes through TestFlight, on Android through Google Play.
 
 ## To play for the first time
 

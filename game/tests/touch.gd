@@ -461,6 +461,14 @@ func buttons():
 	tap(gear)
 	await frames()
 	check(scene.system.visible,"the cog opens the System window")
+	# Android's way back: it closes what is open, and never the game.
+	check(not quit_on_go_back,"the way back doesn't close the game")
+	scene.touch.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(not scene.system.visible,"it closes the window that is open")
+	scene.touch.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	check(scene.system.visible,"and with nothing open it leads to the System window, as Esc does")
 	scene.system.hide()
 	await still()
 

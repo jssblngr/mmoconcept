@@ -448,7 +448,7 @@ If something goes wrong
 | … isn’t answering at … | The host may have stopped the server, or the address changed. Check with your host. |
 | The server has moved on, and so does your game | Nothing. It fetches what is new, closes, and opens again by itself. If it doesn’t open, open it as you always do. |
 | The server runs …, and your game is already at … | The server has gone back a version. Choose **Go back to …**, and your game goes with it. It comes forward again the same way. |
-| The server has moved on to …, with a button for TestFlight | On an iPhone or iPad. Choose **Open TestFlight**, then **Update** beside Thrice Owed. If it isn’t there yet, Apple is still looking at it: try again in a while. |
+| The server has moved on to …, with a button for TestFlight or Google Play | On a phone or tablet. Choose the button, then **Update** beside Thrice Owed. If it isn’t there yet, Apple or Google is still looking at it: try again in a while. |
 | The server still runs …, and your game is newer | Ask your host to update the server. Until then you can’t play there with this download. |
 | This time too much has changed to fetch it piece by piece | Choose **Open the download page** and get the whole game once more, about 800 MB. This is rare. |
 | Your game couldn’t start with the update | It has gone back to the version you installed. Choose **Try again**, and if that doesn’t help, **Open the download page**. |

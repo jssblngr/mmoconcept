@@ -1,5 +1,7 @@
 # On an iPhone or iPad
 
+*[On Android](android.md) it is the same game, with the same fingers.*
+
 **Creator direction, 31 December.** "want to build an ios client as a proof of concept? may need to make some small sacrifices on resolution or lighting, but probably not much." And: "i think the controls would translate well to mobile".
 
 **Part of the game since 2 January.** It began as a proof of concept on 31 December, and the creator has played that on an iPhone 16 Plus. What has come to `main` since then, newer windows, chat, emotes and fishing with the ring, was fitted to fingers and tested on Linux. **That version hasn't been on a phone yet.** A phone and a Mac can be in the same world.
