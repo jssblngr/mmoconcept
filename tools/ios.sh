@@ -197,8 +197,14 @@ PLIST
     if ! xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist dist/ios/send.plist \
             -exportPath dist/ios/sent "$@" >dist/ios/send.log 2>&1; then
         said dist/ios/send.log
-        echo "It didn't get to Apple. All of it is in dist/ios/send.log. The first time the game needs its"
-        echo "own page in App Store Connect, for org.mmoconcept.kettlewick (docs/ios.md, TestFlight)."
+        echo "It didn't get to Apple. All of it is in dist/ios/send.log."
+        if grep -q "Failed to Use Accounts\|User interaction is not allowed" dist/ios/send.log; then
+            echo "Xcode couldn't use your Apple account. Run this in Terminal on the Mac itself: the keychain gives"
+            echo "the account to nobody from afar. If it says so there too, sign in again in Xcode, Settings, Accounts."
+        else
+            echo "The first time the game needs its own page in App Store Connect, for"
+            echo "org.mmoconcept.kettlewick (docs/releasing.md)."
+        fi
         exit 1
     fi
     echo "Sent: $version ($build). Apple looks it over, usually for some minutes, and then it is in TestFlight."

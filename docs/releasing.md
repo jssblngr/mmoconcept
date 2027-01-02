@@ -2,7 +2,7 @@
 
 For the creator. Nothing here happens by itself: a release is made when you press the button, and not before.
 
-**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. **Not tried yet:** signing, sending to Apple, and publishing.
+**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. A second rehearsal the same day built Android's as well. The iPhone's has been signed on the creator's Mac. **Not tried yet:** sending to Apple or Google, and publishing.
 
 ## The button
 
@@ -47,6 +47,8 @@ TestFlight needs three things from you. Until then the button leaves the phone o
 ```bash
 sh tools/ios.sh testflight
 ```
+
+Type it in Terminal on the Mac itself. Claude can build and sign from a session in the cloud, as on 2 January, but not send: the keychain doesn't give Xcode's account to anybody from afar.
 
 **From GitHub,** so that the button does it. In App Store Connect: Users and Access, Integrations, App Store Connect API, **+**. Try the role App Manager first. If the log then says that it may not sign, it needs Admin. The key can be downloaded once. Then on GitHub: Settings, Environments, New environment, `release`. Under Deployment branches choose **Selected branches** and add `main`, so that nothing else can use the key. Add to it:
 
