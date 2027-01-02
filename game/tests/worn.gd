@@ -9,6 +9,7 @@ const Protocol = preload("res://protocol.gd")
 const Traveler = preload("res://traveler.gd")
 const Worn = preload("res://worn.gd")
 const Guise = preload("res://guise.gd")
+const Under = preload("res://under.gd")
 const Vellum = preload("res://vellum.gd")
 const MOST := 9000           # triangles in one garment
 const BRIGHT := .60          # A healer's linen is about .95. Noon makes .63 look just as white (25 December), and .49 plainly isn't.
@@ -66,6 +67,42 @@ func neck(mesh: Mesh,top: float) -> int:
 		many += int(minf(places[index[i]].y,minf(places[index[i+1]].y,places[index[i+2]].y))>top-.03)
 	return many
 
+# How many triangles of something worn lie wholly inside the chin. Out of sight while they stand still, they come through it at a
+# run (tools/looks/wear_jaw.py): the Dwarf man had 35 to 80 of them in everything with a collar, and has up to 10, the others none.
+# Measured against the nearest of it: a chin in squares of five degrees and five millimetres.
+func in_chin(rig: Skeleton3D,body: String,arrays: Array) -> int:
+	var by: Dictionary = Under.seam(body)
+	var head: MeshInstance3D = rig.get_node("Face")
+	var seats: Array = Under.seat(rig,head.skin)
+	var made := head.mesh.surface_get_arrays(0)
+	var chin := {}
+	for i in made[Mesh.ARRAY_INDEX]:
+		var spot := round_neck(made[Mesh.ARRAY_VERTEX][i]+seats[1],by)
+		if spot:
+			var key := Vector2i(spot[0],spot[1])
+			chin[key] = minf(chin.get(key,9.0),spot[2])
+	var places: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var many := 0
+	for i in range(0,index.size(),3):
+		var deep := 0
+		for k in 3:
+			var spot := round_neck(places[index[i+k]],by)
+			deep += int(not spot.is_empty() and spot[2]<chin.get(Vector2i(spot[0],spot[1]),0.0)-.004*by.size)
+		many += int(deep==3)
+	return many
+
+# Which of those squares a place in front is in, and how far out. Only above where the head begins.
+func round_neck(at: Vector3,by: Dictionary) -> Array:
+	var way := Vector2(at.x-by.x,at.z-by.z)
+	if way.y>-.7*way.length() or at.y>by.line[36]+.11*by.size:
+		return []
+	var far := way.length()
+	way /= far
+	if at.y<Under.round_it(by.line,way)+.012*by.size:
+		return []
+	return [floori(rad_to_deg(way.angle())/5.0),floori(at.y/(.005*by.size)),far]
+
 # By item, on one body: the piece, its bones, its seams, and what it hides.
 func fitted(id: String,body: String,folder: String):
 	var name := "%s on %s" % [id,body]
@@ -106,6 +143,9 @@ func fitted(id: String,body: String,folder: String):
 			var top: float = bare.get_aabb().end.y
 			var share := neck(under.mesh,top)/maxf(neck(bare,top),1)
 			check(share>.6,"%s leaves the neck: %.2f of it" % [name,share])
+		if slot=="Shirt" and under:
+			var inside := in_chin(actor.skeleton,body,arrays)
+			check(inside<20,"%s has nothing inside their chin: %d triangles" % [name,inside])
 		# Beside everything else they might wear, and in a cloak.
 		on.merge({"Mantle":"ember","Shirt":"flax","Pants":"oat","Boots":"hide"},true)
 		on[slot] = id
