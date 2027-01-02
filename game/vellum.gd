@@ -76,7 +76,7 @@ const PICTURES := {
 	"venison":"food/meat","antler":"creatures/deer","fox_pelt":"creatures/fox","feather":"materials/feather","tusk":"creatures/bristleback",
 	"bear_hide":"materials/hide","wolf_pelt":"creatures/wolf","seal_oil":"tools/remedy","toad_gland":"creatures/frog",
 	"lynx_pelt":"materials/hide","gulon_pelt":"materials/hide","beetle_horn":"materials/shell","newt_skin":"creatures/eel",
-	"wisplight":"materials/pearl","old_claw":"own/claw","marrows_claw":"own/claw-cord","bandage":"care/bandage",
+	"wisplight":"materials/pearl","old_claw":"own/claw","marrows_claw":"own/claw-cord","moonstone_amulet":"own/amulet","bandage":"care/bandage",
 	"glints":"goods/glints","stone":"own/ember","still":"own/crescent","kindle":"own/kindle","flourish":"own/flourish","sword":"goods/sword","knife":"tools/knife","maul":"tools/hammer","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow","Kindling":"skills/flow",
@@ -134,9 +134,12 @@ static func lit(color: Color) -> Color:
 	var glow := color.get_luminance()
 	return color.lerp(Color.WHITE,(.34-glow)*.9) if glow<.34 else color
 
+func hue(id: String) -> Color:
+	return Color(Wardrobe.ITEMS[id].color)
+
 func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
 	if Wardrobe.ITEMS.has(id):
-		var tint := lit(Color(Wardrobe.ITEMS[id].color))
+		var tint := lit(hue(id))
 		tint.a = fade
 		if Wardrobe.Tools.kit(id)==Wardrobe.Tools.BOW:
 			draw_bow(center,across*.8,tint)

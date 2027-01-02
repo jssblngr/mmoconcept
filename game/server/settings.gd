@@ -19,9 +19,11 @@ const DEFAULTS := {
 	"backup_keep":30,
 	"auth_per_minute":8,
 	"password_iterations":600000,
+	"beta_bonus":1,
 	"motd":"",
 	"teleport":false,
 }
+const MOST_BONUS := 100
 const NOTES := """; Thrice Owed dedicated server settings.
 ; Stop the server before editing. Lines starting with ; are comments.
 ;
@@ -45,6 +47,10 @@ const NOTES := """; Thrice Owed dedicated server settings.
 ;                       the last of each day for a week, 14 more at most.
 ; auth_per_minute       Sign-in attempts allowed per address each minute.
 ; password_iterations   PBKDF2-SHA256 rounds for new or changed passwords.
+; beta_bonus            For a closed beta: how many times over everything teaches
+;                       whoever wears the moonstone amulet. 25 is about a week to the
+;                       high end. 1 switches it off, and then the amulet is only a
+;                       keepsake and nobody new gets one.
 ; motd                  Short welcome line shown at the gate.
 ; teleport              true lets everybody go anywhere at once, from a list
 ;                       of places under Shift+F12. For playtests: the list
@@ -76,6 +82,8 @@ func load_from(path: String,overrides:={}) -> String:
 		return "server.cfg: auth_per_minute must be between 1 and 1000."
 	if values.password_iterations<10000 or values.password_iterations>5000000:
 		return "server.cfg: password_iterations must be between 10000 and 5000000."
+	if values.beta_bonus<1 or values.beta_bonus>MOST_BONUS:
+		return "server.cfg: beta_bonus must be between 1 and %d." % MOST_BONUS
 	if values.max_players<1 or values.max_players>1000 or values.max_connections<values.max_players or values.max_connections>2000:
 		return "server.cfg: use 1–1000 max_players and at least as many max_connections (up to 2000)."
 	if values.doors<0 or values.doors>Protocol.MOST_DOORS:

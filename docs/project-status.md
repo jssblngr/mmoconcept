@@ -1,6 +1,20 @@
-# Thrice Owed · POC 0.113.0
+# Thrice Owed · POC 0.114.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.114 · A piece of the moon · 2 January
+
+**Creator direction.** For the closed beta: "I'd like to be able to progress to high end within a few days or a week", by a piece of jewellery with "huge exp bonuses". And: "testers do not keep their ranks when the beta ends, and ranks may reset several times throughout the closed beta also in order to test things. After closed beta, they retain their necklace but it no longer gives a bonus." Then, of what it should be: "a small chunk of moon", named Moonstone Amulet.
+
+**On the branch `claude/charming-hypatia-909zvi`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.114.0`, protocol 105, archive 36, tile check `d86ef9b6f557`, on top of 0.113. **Once 0.114 has saved a traveler, older versions can't open them.**
+
+![The amulet in the satchel, during the beta and afterwards](art/interface/amulet.jpg)
+
+- **A Moonstone amulet,** worn at the neck. Everybody with a path gets one, once, while the beta lasts. With it on everything teaches many times over, nothing learned is lost, and when a set of lessons runs out it goes on to whatever in the ledger they know least.
+- **Off until a host turns it on:** `beta_bonus=25` in `server.cfg`. Back at 1 the amulet is a keepsake, plain stone and no longer blue, and nobody new gets one. It does nothing in solo play.
+- **`reset-ranks NAME` or `reset-ranks everyone`,** for the host alone. Ranks go, everything else stays, and a backup is made before the second.
+- **How fast that is:** bots in mixed company reached 500 ranks in 9 to 11 hours of play and 1,000 in 27 to 37, with the rules of 0.102. [The review](review-0.99-beta.md) has the rest, and what it means for groups and for people alone.
+- [Choices, and what is still open](decisions.md#2-january--a-piece-of-the-moon) · [How it works](technical-architecture.md#0114--the-moonstone-amulet) · [Tests and a Mac route](playtesting.md#0114--a-piece-of-the-moon) · [How to run a beta](host-guide.md#a-closed-beta)
 
 ## 0.113 · Both hands · 1 January
 

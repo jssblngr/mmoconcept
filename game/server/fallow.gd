@@ -9,6 +9,7 @@ extends RefCounted
 # long they have lain, and signing in and out makes no difference.
 
 const Fallow = preload("res://fallow.gd")
+const Amulet = preload("res://amulet.gd")
 const DAY := 86400.0
 const BRIEF := 60.0          # seconds: less is a lost connection, and nobody has slept
 
@@ -52,7 +53,12 @@ func settled(rest: float,book,slept: float) -> int:
 func leave(g):
 	if g.dream:
 		return
+	# With a moonstone amulet on, what settles is many times as much when they wake, as
+	# everything is (amulet.gd). So here it counts as what it was before that.
 	var done: int = maxi(0,g.book.practice-since.get(g.who,g.book.practice))
+	if Amulet.helps(g.book):
+		@warning_ignore("integer_division")
+		done /= g.book.early
 	since[g.who] = g.book.practice
 	var here: bool = Fallow.holds(g.fight.motion) and g.fight.player.health>0
 	if done==0 and not here and not notes.has(g.who):
@@ -76,7 +82,7 @@ func wake(g):
 		# With nothing in training there is nothing for it to go into, and it waits.
 		var kept: int = g.book.absorb(gain) if gain>0 else 0
 		if kept>0:
-			note.rest -= kept
+			note.rest = maxf(0.0,note.rest-mini(kept,gain))
 			g.changed = true
 			g.dirty = true
 			world.checkpoint(g)
@@ -99,6 +105,14 @@ func pass_by(g):
 		g.fight.log_event(said)
 		g.changed = true
 		g.dirty = true
+
+# Their host has taken back their ranks (server/admin.gd): nothing of that settles any more.
+# Whoever lies here goes on lying here. Also for the file, while no world is running.
+static func emptied(kept,who: String) -> bool:
+	if not kept is Dictionary or not kept.get(who) is Dictionary or not kept[who].get("rest"):
+		return false
+	kept[who]["rest"] = 0.0
+	return true
 
 func forget(who: String):
 	moved = lies(who) or moved

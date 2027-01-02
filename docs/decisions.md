@@ -2211,3 +2211,27 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - Whether eight spaces are still right to begin with. A rod, a bow, bait and a lure fill four. If that is a nuisance, two more at the start is the smallest remedy.
 - Whether a bought rod can be given to a friend. Like a garment, it can’t be set down yet.
 - Whether the axe at the felling and the forge’s hammer should be things too. They are there where they are used, and nobody has to bring them.
+
+## 2 January · A piece of the moon
+
+*Version 0.114.0. The bonus was built on 29 December and waited on a branch of its own, as a brass luggage tag.*
+
+**Creator direction, 29 December.** "I'd like to be able to progress to high end within a few days or a week during the closed beta phase." By "a special closed beta piece of equipment", "jewelry or something that gives huge exp bonuses". To [the review](review-0.99-beta.md): "testers do not keep their ranks when the beta ends, and ranks may reset several times throughout the closed beta also in order to test things. After closed beta, they retain their necklace but it no longer gives a bonus."
+
+**Creator direction, 2 January.** The luggage tag was "kinda meh". Instead "a small chunk of moon", with the description "that it came from a piece of the moon, given to those who were there when the dream took its first shape". "Still a necklace." Its name is **Moonstone Amulet,** "a subtle nod to clan lord in a way also".
+
+**So growth over years stays as it is.** Only the beta is quick, and nobody begins the real game ahead of anybody else.
+
+**Chosen for the prototype, not yet by the creator,** except for the picture.
+- **25 times.** It is one line in the host's settings.
+- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be.
+- **Blue for as long as it works, plain stone afterwards.** The creator, of the second drawing: "i don't like the craters". Of the third, with round ones, in both colours: "love it". Blue is the Moon's colour. What it says about itself is true during the beta and after, so it stays the same.
+- **It goes on to the skill they know least** when a set runs out. Without that somebody who never opens the ledger would need five times as long. Taking a set out of the ledger is how one says no.
+- **Going to ground costs what it always did,** and sharing passes on the usual amount.
+- **A reset takes ranks and nothing else.** They stay a Fighter or a Healer. The errand for borrowing stays done, but borrowing has to be learned again at 500 ranks.
+- **Crafts are left alone,** by the amulet and by a reset.
+- **Nobody can give it away,** or late arrivals would be handed one that says they were there.
+
+**Not the Healer's moonstone.** That was what Healers carried in the hand before the [ember](icons-and-textures.md), and it stays in reserve. If it ever comes back, the two need different names.
+
+**Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.

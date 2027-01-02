@@ -175,6 +175,9 @@ func start(args):
 	world.named.falls = World.Named.read(vault.named())
 	world.lucids.restore(vault.lucids())
 	world.gaol.restore(vault.gaol())
+	world.early = settings.values.beta_bonus
+	if world.early>1:
+		log_line("Closed beta · the moonstone amulet teaches %d times as much (beta_bonus)" % world.early)
 	log_line("Weather · "+world.weather.describe())
 	if settings.values.teleport:
 		log_line("Everybody may go anywhere at once (teleport in server.cfg).")

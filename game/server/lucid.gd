@@ -402,6 +402,22 @@ func remember(g):
 	note.merge({"gain":0,"with":"","more":false},true)
 	changed = true
 
+# Their host has taken back their ranks: nobody dreams of them as they were, and what
+# they learned by it goes too. When and with whom it was stays.
+func unlearn(who: String):
+	for l in out.values():
+		if l.dream.who==who:
+			part(l,"goes")
+	changed = emptied(asleep,who) or changed
+	changed = world.fallow.emptied(world.fallow.notes,who) or changed
+
+# Whether there was anything. Also for the file, while no world is running (admin.gd).
+static func emptied(notes,who: String) -> bool:
+	if not notes is Dictionary or not notes.get(who) is Dictionary or not notes[who].get("gain"):
+		return false
+	notes[who]["gain"] = 0
+	return true
+
 # ------------------------------------------------------------ a tick
 
 func advance():

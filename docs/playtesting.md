@@ -3763,6 +3763,30 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.114 · A piece of the moon
+
+Version 0.114.0, protocol 105, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--a-piece-of-the-moon) · [How it works](technical-architecture.md#0114--the-moonstone-amulet) · [How to run a beta](host-guide.md#a-closed-beta)
+
+**Mac route, ten minutes, with a server.** Try it on a copy of world-data, or a new one.
+1. **Put `beta_bonus=25`** under `[server]` in `server.cfg`, start the server, and come in with a new traveler.
+2. **Train with Bram,** then see Varn at the yard gate and become a Fighter. The amulet is round your neck. Is what you are told clear?
+3. **I, then the amulet.** Read its card. Does the picture look like a piece of the moon? Take it off and put it on.
+4. **Get lessons from Kest and Orla,** press L and train one. Hunt for five minutes. Do the lessons come at a pace that is fun, or do they rush past you?
+5. **Watch the ledger** go on to another skill by itself. Do you mind?
+6. **Stop the server, `reset-ranks everyone`, start it again.** You are still a Fighter, with your things, and without a rank.
+7. **Stop it, put `beta_bonus=1`, start it again.** The amulet is plain stone now. Is that how a keepsake should look?
+
+**Only people can judge:** whether a week of this feels like a game or like a rush, and whether the numbers hold. After two and a half hours in a group of three with the amulet on, everybody should have about 200 to 250 ranks.
+
+- **New suite,** `tests/amulet.gd`: who gets one and when, that it is multiplied once, after a debt and only while worn, twelve lives of random hunting with nothing lost and every save opening again, that nobody can pass it on, what a client is told, both ways of `reset-ranks`, among them a file that can't be read, which is left as it was, somebody who learns asleep, and somebody who sleeps in the Fallow.
+- **New with a real server and client,** `tools/amulet.sh`: a pledge to Varn, the satchel and the ledger by their own buttons, the host taking ranks back while they play and after the server has stopped, and the same world once the beta is over.
+- **Found by reading, when it met what had been built since:** what settles in the Fallow was multiplied twice, and ranks taken back could return from there. Both are put right, and the suite has them.
+- **The old test for it clicked in a window that no longer listens:** the ledger has had its own since 0.109. It clicks there now.
+- **Found by measuring, on 29 December:** the first build renewed the set in training for ever. A bot that never opened its ledger needed 45 hours to 500 ranks, not 9. That is why it goes on to another skill now.
+- **Seen in pictures:** the amulet's card in all three states, the ledger, and the character page. `tests/amulet_views.gd` makes them. Its description is longer than any other, and would have been cut off on the character page. It goes in two lines now.
+- **Before and after, Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), accounts, sharing, select, fallow, lucid, named and tools, each on 0.113 and on this. On this also amulet, worn, picture and chunking, and with a server and players `amulet.sh`, `life.sh`, `shared.sh`, `online.sh` and `fallow.sh`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac,** and nobody has played with it.
+
 ## 0.113 · Both hands
 
 Version 0.113.0, protocol 104, archive 35, tile check `d86ef9b6f557`. [What was decided](decisions.md#1-january--both-hands) · [How it works](technical-architecture.md#0113--tools)

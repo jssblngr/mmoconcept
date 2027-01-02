@@ -187,8 +187,9 @@ static func valid_account(d) -> bool:
 # ---------------------------------------------------------------- names
 
 # Kept from travelers besides the names in the game: whoever runs it, what the server is
-# called unless the host says otherwise, and the town's ids.
-const KEPT := ["admin","server","host","system","moderator","gm","gamemaster","kettlewick","gullcross","tallowquay"]
+# called unless the host says otherwise, the town's ids, and the word for all of them
+# (admin.gd reset-ranks).
+const KEPT := ["admin","server","host","system","moderator","gm","gamemaster","everyone","kettlewick","gullcross","tallowquay"]
 
 static func canonical(account: String) -> String:
 	return account.strip_edges().to_lower()

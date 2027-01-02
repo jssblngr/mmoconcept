@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.113.0. The server uses protocol 104 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 35 from now on, so **back up world-data first**: 0.111 and earlier cannot read a traveler saved by 0.113. Keep your world-data folder when updating.
+Update players and host together to 0.114.0. The server uses protocol 105 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -150,17 +150,17 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.113.0/`, which Git ignores:
+That writes these files to `dist/0.114.0/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| ThriceOwed-0.113.0-Windows.zip | Players on Windows (x86-64) |
-| ThriceOwed-0.113.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| ThriceOwed-0.113.0-Linux-x86_64.zip | Players on Linux (x86-64) |
-| ThriceOwedServer-0.113.0-Linux-x86_64.zip | Most VPS plans |
-| ThriceOwedServer-0.113.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
-| ThriceOwedServer-0.113.0-Windows.zip | A Windows PC server |
-| ThriceOwedServer-0.113.0-Mac.zip | A Mac server |
+| ThriceOwed-0.114.0-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.114.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.114.0-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.114.0-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.114.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| ThriceOwedServer-0.114.0-Windows.zip | A Windows PC server |
+| ThriceOwedServer-0.114.0-Mac.zip | A Mac server |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -452,6 +452,8 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
+The 0.114.0 build uses protocol 105, so the server and every player must update together. Travelers are saved in a new form (36), so **make a backup first:** an older version can’t read them. Land is as in 0.113. Nothing needs setting up, unless you want to run [a closed beta](#a-closed-beta).
+
 The 0.113.0 build uses protocol 104, so the server and every player must update together. Travelers are saved in a new form (35), so **make a backup first:** an older version can’t read them. Borrowed rods and bows turn into things in the satchel, or in the sea chest when it is full. Land is as in 0.112, and nothing needs setting up.
 
 The 0.112.0 build uses protocol 103, so the server and every player must update together. The land has changed in one place, at Fort Rostock, and the tile check with it: it is `d86ef9b6f557` now. Saves are as in 0.111. Who is in the gaol is kept in a new file, `gaol.json` in world-data. It appears the first time you send somebody there, and is in the backups. Nothing needs setting up.
@@ -471,6 +473,8 @@ The 0.105.0 build uses protocol 96, so the server and every player must update t
 The 0.104.0 build uses protocol 95, so the server and every player must update together. A friend's lucid stays a few minutes after the friend has signed in. Travelers, land and world-data are as in 0.103, and nothing needs setting up.
 
 The 0.103.0 build uses protocol 94, so the server and every player must update together. What changed is for solo play. Travelers and land are as in 0.102, and nothing needs setting up.
+
+The 0.103.0 build uses protocol 94 and traveler archive 35, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Once 0.103 has saved a traveler, older versions can't open them. The land is as in 0.100. Nothing needs setting up, unless you want to run [a closed beta](#a-closed-beta).
 
 The 0.102.0 build uses protocol 93, so the server and every player must update together. Travelers and land are as in 0.100. Friends who are signed out can walk along in their sleep now. World-data gets one more small file for it, `lucid.json`: who has travelled with whom, and what sleepers have learned. Backups include it. Without it nobody loses more than that. Nothing needs setting up.
 
@@ -649,7 +653,41 @@ Stop the server before editing world-data/server.cfg.
 | backup_keep | 30 | How many of the newest backups to keep. Up to 14 older ones [stay as well](#7-backups). |
 | auth_per_minute | 8 | Sign-in attempts per address each minute |
 | password_iterations | 600000 | Password hashing strength |
+| beta_bonus | 1 | For [a closed beta](#a-closed-beta): how many times over everything teaches whoever wears the Moonstone amulet, up to 100. 1 is off. |
 | motd | (empty) | A short line at the gate |
+
+### A closed beta
+
+Testers are given a Moonstone amulet, and with it on they learn many times as fast. Ranks are only lent: you take them back whenever you like. **Tell your testers both before they begin.** The game tells them only that the amulet works while the test lasts.
+
+**To begin**
+1. Stop the server.
+2. Open `world-data/server.cfg` and put `beta_bonus=25` under `[server]`. A file from before 0.114 has no such line, so add it.
+3. Start the server. It says "Closed beta · the moonstone amulet teaches 25 times as much".
+
+Travelers who are a Fighter or a Healer find the amulet round their neck the next time they come in. Everybody else gets it when they choose. With 25, about 500 ranks take 9 to 11 hours of play and 1,000 take 27 to 37 ([measured with bots](review-0.99-beta.md#how-long-it-takes)). Is it too slow or too fast? Change the number the same way. Nobody needs a new version.
+
+**To take the ranks back**, as often as you like
+1. Stop the server.
+2. In the admin tool: `reset-ranks everyone`. It writes a backup first and says where.
+3. Start the server.
+
+`reset-ranks NAME` does it for one traveler, also while the server runs.
+
+| They lose | They keep |
+| --- | --- |
+| Every rank, lessons begun, experience saved or owed, what they learned as somebody's lucid, and what has yet to settle in the Fallow | Name, looks, people, and being a Fighter or a Healer |
+| Their sets of lessons | Belongings, glints, sea chest, maps, what they know of the land |
+| Borrowing from the Sun or the Moon, until they have the ranks for it again | What they have done for people, and their skill at crafts |
+| | The Moonstone amulet |
+
+Somebody who wants to begin as a newcomer makes a new traveler. To see everybody start from nothing, amulet and all, keep the server's folder and begin with a new one.
+
+**To end it**
+1. Stop the server.
+2. `reset-ranks everyone`.
+3. Put `beta_bonus=1` in `server.cfg`.
+4. Start the server. Testers still have the amulet. It is plain stone now, says "A keepsake" and does nothing, and nobody new gets one.
 
 ### More than 100 people
 

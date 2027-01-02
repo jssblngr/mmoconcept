@@ -11,6 +11,9 @@ const Protocol = preload("res://protocol.gd")
 const Gaol = preload("res://server/gaol.gd")
 # Not an answer: there will be one when it is done (host.gd answer).
 const WHEN_DONE := "(when it is done)"
+const Lucid = preload("res://server/lucid.gd")
+const LyingFallow = preload("res://server/fallow.gd")
+const EVERYONE := "Everyone"
 const HELP := """Commands
   status                       Who is online and server details
   invite [uses] [days] [note]  Make an invitation code (default 1 use, 7 days)
@@ -29,6 +32,8 @@ const HELP := """Commands
   jailed                       Who is in the gaol, for how long and why
   say MESSAGE                  Notice to everyone online
   sail NAME                    Put a traveler back aboard ship, to choose again who they are
+  reset-ranks NAME             Take back every rank of one traveler. The rest stays theirs
+  reset-ranks everyone         The same for all of them (server stopped, backs up first)
   cloak NAME                   Make somebody look like a game master, or like themselves again
   weather                      The season, the sky and how much snow lies
   practice [NAME]              Set down a practice amber by a traveler, to try the draw
@@ -62,6 +67,56 @@ static func split_words(line: String) -> PackedStringArray:
 
 static func quote(text: String) -> String:
 	return '"'+text+'"' if " " in text else text
+
+# So that a traveller's record can be opened: whoever plays them is signed out, and
+# told why. Returns what stands in the way, or "".
+static func ashore(host,who: String,words: String) -> String:
+	if host.by_character.has(who):
+		var s = host.sessions[host.by_character[who]]
+		host.close(s.peer,"kicked",words)
+		host.release(s)
+	return who+" is still in danger where they left. Try again in a moment." if host.world.people.has(who) else ""
+
+static func at_sea(host,who: String) -> bool:
+	return host.sessions.values().any(func(s): return s.passenger and s.passenger.who==who)
+
+# Every traveller's ranks (wardrobe.gd forget_ranks), and first of all a backup.
+static func forget_all(vault) -> String:
+	var kept: String = vault.backup("ranks")
+	if not kept:
+		return "Backup failed. Nobody’s ranks were touched."
+	var done := 0
+	var none := 0
+	var closed := []
+	var reached := []
+	for who in vault.owners:
+		var book = opened(vault,who)
+		if not book:
+			closed.append(who)
+			continue
+		var some: bool = book.forget_ranks()
+		if some and not book.save():
+			closed.append(who)
+			continue
+		reached.append(who)
+		done += int(some)
+		none += int(not some)
+	if not wake_empty(vault,reached):
+		return "What they learned asleep could not be taken back. Try again. Everything as it was: "+vault.path(kept)
+	var lines := ["Without ranks again: %d. Had none: %d." % [done,none],"Everything as it was: "+vault.path(kept)]
+	if closed:
+		lines.append("Could not be read or saved, and keep theirs: "+", ".join(closed))
+	return "\n".join(lines)
+
+# What they learned while a friend dreamt of them, and what has yet to settle in the
+# Fallow, wait in a file of their own (server/lucid.gd), and would come back with them.
+static func wake_empty(vault,names: Array) -> bool:
+	var kept = vault.lucids()
+	var some := false
+	for who in names:
+		some = kept is Dictionary and Lucid.emptied(kept.get("asleep"),who) or some
+		some = kept is Dictionary and LyingFallow.emptied(kept.get("fallow"),who) or some
+	return not some or vault.keep_lucids(kept)
 
 # A traveller's own record, while nobody is playing them.
 static func opened(vault,who: String):
@@ -258,19 +313,39 @@ static func run(host,vault,line: String) -> String:
 			if not vault.owners.has(who):
 				return "No such traveler."
 			if live:
-				if host.by_character.has(who):
-					var s = host.sessions[host.by_character[who]]
-					host.close(s.peer,"kicked","Your host has found you a berth on the Marigold. Come back in to choose again who you are.")
-					host.release(s)
-				if host.world.people.has(who):
-					return who+" is still in danger where they left. Try again in a moment."
-				for s in host.sessions.values():
-					if s.passenger and s.passenger.who==who:
-						return who+" is aboard already."
+				var no := ashore(host,who,"Your host has found you a berth on the Marigold. Come back in to choose again who you are.")
+				if no:
+					return no
+				if at_sea(host,who):
+					return who+" is aboard already."
 			var book = opened(vault,who)
 			if not book or not book.sail_again():
 				return who+" is aboard already." if book else "Could not read "+who+"."
 			return who+" is aboard, in port, and can choose again." if book.save() else "Could not save "+who+"."
+		"reset-ranks":
+			var who := rest[0].capitalize() if rest.size()==1 else ""
+			if who==EVERYONE:
+				return "Stop the server first, then run it from the admin tool." if live else forget_all(vault)
+			if not vault.owners.has(who):
+				return "No such traveler. Say reset-ranks NAME, or reset-ranks everyone."
+			if live:
+				var no := ashore(host,who,"Your host has taken back your ranks. You can return at once.")
+				if no:
+					return no
+				if at_sea(host,who):
+					return who+" is at sea and has no ranks yet."
+			var book = opened(vault,who)
+			if not book:
+				return "Could not read "+who+"."
+			var some: bool = book.forget_ranks()
+			if some and not book.save():
+				return "Could not save "+who+"."
+			if live:
+				host.world.lucids.unlearn(who)
+				host.keep_sky(true)
+			elif not wake_empty(vault,[who]):
+				return "What "+who+" learned asleep could not be taken back. Try again."
+			return who+(" begins again without ranks." if some else " had no ranks.")
 		"cloak":
 			var who := rest[0].capitalize() if rest else ""
 			if not vault.owners.has(who):

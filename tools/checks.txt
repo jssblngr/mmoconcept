@@ -12,6 +12,7 @@ run draw 20 -- client name=Mara
 run passing 15 -- client name=Mara
 run select 5 -- client name=Mara
 
+run amulet 45
 run balance 105
 run barrow 45
 run born 12
@@ -43,6 +44,7 @@ run worn 60
 run tall_tales 60
 run torches 30
 
+together amulet 40
 together born 58
 together chest 18
 together coach 17

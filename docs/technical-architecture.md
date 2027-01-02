@@ -1186,6 +1186,19 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.114 · The Moonstone amulet
+
+[amulet.gd](../game/amulet.gd) says who gets it and whether it helps. The number is `beta_bonus` in the server's settings, which the host hands to the world and the world to each traveller's record as they come in (`book.early`). It is never saved. A client is told `early: true` in its view if it works at all, and never how much. Solo play never sets it.
+
+- **All that is learned comes through `absorb`** in [wardrobe.gd](../game/wardrobe.gd). A debt is paid first, at the usual rate. With the amulet on the rest is multiplied and goes to `study(…, true)`, which begins the next set when one is done (`go_on`) and saves what has nowhere to go. A share is worked out before that, by the one who gives it, so it is multiplied once at most, for whoever gets it.
+- **Sets keep their usual size.** Larger ones would have to stay for ever, because the archive refuses a set that is larger than its teacher gives.
+- **`forget_ranks`** takes everything that is or came from ranks. The host's `reset-ranks` calls it on the file of somebody nobody is playing: one is signed out first, and for everyone the server has to be stopped.
+- **Archive 36** has nothing new in it. An older game would take a traveller with an item it doesn't know for spoilt, and reach for the copy before.
+- **What a lucid's friend learns** waits in `lucid.json`, at the usual rate, and goes through `absorb` when they come in. So it is multiplied then, if they have the amulet on. `reset-ranks` empties it too (`emptied`), and whoever was dreaming of them stops.
+- **What settles in the Fallow** is a part of what was learned awake, and goes through `absorb` as well. So [fallow.gd](../game/server/fallow.gd) counts what was learned with the amulet on as what it was before that, and it is multiplied once. What has yet to settle is emptied by `reset-ranks`, and they go on lying there.
+- **Its colour** is `hue` in [vellum.gd](../game/vellum.gd), which the satchel answers for itself: `SPENT` once it does nothing.
+- **A card in the satchel can say more.** What doesn't fit in a line at a size one can read goes in two (`remark` in [satchel.gd](../game/satchel.gd)).
+
 ## 0.113 · Tools
 
 - **[tools.gd](../game/tools.gd) has the rules** for things that take both hands. In [items.json](../game/data/items.json) such a thing has the slot `Tool` and a `kit`, what it is for (`rod`, `bow`). `lent` is who lends it, and `back` what they say when it comes home. content.gd checks all of it. `rods` there has only the price, the seller and what the better one forgives.
@@ -1194,7 +1207,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **A work can want a tool** (`tool(hand)` in [work.gd](../game/making/work.gd)). [hands.gd](../game/making/hands.gd) takes it out at the start and ends the work when something else is in the hands. `tied()` is for works that want none: there the weapon and the torch stay where they are, as before.
 - **A client asks with `tool`** (an item, `on` or `off`), which is in place of `bow`, and with `use` for what goes on the hook. Anything that isn’t a tool, isn’t in the satchel or is already so does nothing. `wear` and `drop` refuse a tool.
 - **Others see it** in the last byte of their row, its place in `Tools.ALL` from 1. In a picture it shares a byte with three other bits, so there can be 31. Drawn by [angler.gd](../game/angler.gd) and `show_tool` in [traveler.gd](../game/traveler.gd).
-- **Archive 35.** `Tools.from_marks` turns the marks `rod`, `ash_rod` and `training_bow` into the things, once. An older game would take whoever has one for spoilt, so there is no way back but a backup. The luggage tag’s branch, which isn’t on `main`, calls its saves 35 too, with the marks still in them, so marks are turned whatever the version says. If that branch is merged it takes 36.
+- **Archive 35.** `Tools.from_marks` turns the marks `rod`, `ash_rod` and `training_bow` into the things, once. An older game would take whoever has one for spoilt, so there is no way back but a backup. The bonus item of the closed beta was first built on a branch whose saves are called 35 too, with the marks still in them. So marks are turned whatever the version says.
 
 ## 0.109 · Windows, key items and the log
 

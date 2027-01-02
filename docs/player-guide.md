@@ -324,6 +324,8 @@ The game never shows numbers for your training. Ask a teacher **How am I doing?*
 
 It is said that somewhere off the paths someone can take out everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
 
+**During a closed beta** you are given a Moonstone amulet when you become a Fighter or a Healer. Wear it (**I**, then **Wear**), and everything teaches you far more. Nothing you learn is lost, and when a set of lessons runs out you go on with whatever in your ledger you know least. Take out what you don't want taught. Your ranks are only lent: your host can take them back during the beta, and does when it ends. Everything else is yours, the amulet too, but then it is only a keepsake, and no longer blue. You can't give it away.
+
 Fishing and making
 ------------------
 

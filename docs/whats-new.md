@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.114 · A piece of the moon · 2 January 2027
+
+![The Moonstone amulet in the satchel: blue during the beta, and plain stone as a keepsake](art/interface/amulet.jpg)
+
+- **A closed beta can begin.** While it lasts, everybody who becomes a Fighter or a Healer is given a Moonstone amulet. It is a piece of the moon, and was given to those who were there when the dream took its first shape. Wear it, and everything teaches you far more.
+- **Nothing you learn is lost while you have it on.** When a set of lessons runs out, you go on with whatever in your ledger you know least. Take out what you don’t want taught.
+- **Ranks are only lent during a beta.** Your host may take them back at any time, and does at the end. You keep your traveler, everything you own, and the amulet. After that it is a keepsake.
+- **You can see which it is.** It is blue for as long as it works, and plain stone afterwards.
+- **It is for shared worlds,** and only where the host has turned it on.
+- **Host and players update together.** Copy your saves first: older versions can’t open a traveler saved by this one.
+
 ## 0.113 · Both hands · 1 January 2027
 
 ![Tarn’s rod in the satchel, in both hands on the character page, and what is on its hook](art/interface/tools.jpg)
