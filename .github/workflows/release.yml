@@ -13,6 +13,8 @@
 # same and keeps it all to itself: nothing on main, nothing at Apple, nothing published.
 name: Release
 on:
+  push:    # only to rehearse it once, before it goes to main
+    branches: [claude/practical-hypatia-cnm2c4]
   workflow_dispatch:
     inputs:
       kind:
