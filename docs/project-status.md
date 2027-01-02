@@ -2,6 +2,20 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.124 · Long beards on clothes · 2 January
+
+**Creator direction.** "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
+
+**Not on `main` yet.** On `claude/bold-dijkstra-7x7zd5`, with `main` as it is joined in. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.124, and nobody has to update for it.
+
+![Canny and Jovial, before and now](art/looks/beards/on-the-tabard-before.jpg)
+
+- **Every long beard is whole** on the sun tabard, standing and with the head bent, and so are they on plate, mail, shirts and cloaks. Bent heads had lost them in those too.
+- **The cause:** they were laid on the painted figure. In clothes the head stands further back over the chest.
+- **The Zo and the Halfling man** had the same with their Long beards, and have it mended.
+- **For the creator to say:** in a cloak the beard now lies over the strap and the brooch, where the strap cut across it.
+- [Choices](decisions.md#2-january--long-beards-on-clothes) · [How a beard lies](art/looks/beards/README.md#how-it-hangs-together) · [Tests and a Mac route](playtesting.md#after-0124--long-beards-on-clothes)
+
 ## After 0.124 · One button for a release · 2 January
 
 **Creator direction.** "Lets update that branch and merge, and build an smooth update system for all platforms when we decide to pull a release." And of version numbers: "currently every small feature PR gets a v0.x increment. Open to your input here". For the phone: "activity and emotes window should move further left if it can. also need to have the chat window in the client".
@@ -81,7 +95,6 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Corrie asks about the hive's four floors,** after the first job. To have stood there is enough. One lesson's worth each. After the fourth Corrie speaks of the one who lays the eggs. Whoever had a part in her end can say so, for three lessons' worth. While she is dead Corrie sows a row and Orris opens the good barrel.
 - **Four small things:** the first direction stays until it has been of use, Tarn asks about the purse, two people a day would like a particular fish, and Linnet says the short sword is quicker and no stronger.
 - **No marker, no count, no list of tasks.** What was done before counts where the game remembers it: floors you have stood on, and the Queen if at least three of you were there.
-- **Since then, not on `main` yet:** long beards lie whole on the sun tabard, and on plate, mail, shirts and cloaks with the head bent. Looks only, no new version. On `claude/bold-dijkstra-7x7zd5`. [What it was](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#long-beards-on-clothes)
 - **For the creator to say:** whether one lesson a day is right for a Healer alone, and whether any of this feels like a theme park.
 - [Choices](decisions.md#2-january--heard-anything) · [How it works](technical-architecture.md#0122--hurt-hearsay-and-supper) · [Tests and a Mac route](playtesting.md#0122--heard-anything)
 

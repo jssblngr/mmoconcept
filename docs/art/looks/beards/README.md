@@ -10,7 +10,7 @@ Nine for the men of five peoples, counting Clean-shaven and Stubble. Six more th
 
 ![On the sun tabard: the eight Dwarves with the beards they come with, standing and with the head bent](on-the-tabard.jpg)
 
-*On the sun tabard, 2 January, with the mended mouth and the new hair of two other branches joined in. [Before and after](on-the-tabard-before.jpg).*
+*On the sun tabard, 2 January. [Before and after](on-the-tabard-before.jpg).*
 
 Also: [the Dwarves as they come, beside the painted one](arrive.jpg), [on the move](moving.jpg), [as small as in play](play-size.jpg), [in all eighteen colours on the palest and darkest skin](colours.jpg), [in the mirror](mirror.jpg).
 
