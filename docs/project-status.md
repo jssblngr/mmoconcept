@@ -2,6 +2,16 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.115 · Nobody cuts a corner · 2 January
+
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. Only how residents walk changes, on the server and in solo play: version, protocol, archive and tile check as in 0.115, no save, and nobody has to update together.
+
+- **Residents no longer brush through corners.** The guard did in Pebblewick, about one day in 400, and some people at Sinners Refuge did every time. That turned GitHub's tests red by luck.
+- **A day in `tests/folk.gd` has a number** and is the same every time, so what goes wrong can be looked at again.
+- **It costs the server no more than before.**
+- **Still open:** in solo play something across the edge of a map tile may not stop anybody until that tile has been touched.
+- [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look) · [Tests](playtesting.md#after-0115--nobody-cuts-a-corner)
+
 ## 0.115 · The last big download · 2 January
 
 **Creator direction.** "the clients should auto update now correct?" They didn't. Then: "Build auto updates". And, of the server: "we probably don't need to maintain the mac or windows servers now."
