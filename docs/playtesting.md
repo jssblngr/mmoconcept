@@ -3787,6 +3787,8 @@ Protocol 118, archive 37, tile check `e5a53a0fd4b9`, version 0.125.0 as before. 
 - **`tests/wire.gd`:** what somebody has read is in no message to them.
 - **`tools/books.sh`,** a quarter of a minute: a real server and two real clients. Mara reads one to the end and another halfway. Thorn's client claims all twenty without going anywhere. In the saves afterwards stands one book, in Mara's.
 - **`tests/books_views.gd`** draws every opening.
+- **What ran:** everything on GitHub, all thirteen jobs green on `a63c31c9`, which has *Two new child faces* in it as well. Here on Linux 36 suites, the seven among them, and `tools/life.sh`, `online.sh`, `shared.sh` and `books.sh`. Every hiding place was looked at in a picture.
+- **Not tried:** on a Mac or a phone, and by anybody who didn't know where to look.
 
 ## After 0.125 · Two new child faces
 

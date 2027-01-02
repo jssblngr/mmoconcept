@@ -26,7 +26,7 @@ def place(prop, marker, land):
              land.elevation(e,n)+up if y is None else y, {"book":which,**extras})
 
     # ------------------------------------------------ the Fallow
-    # On the floor by the two who are always asleep there, and where the roots come in.
+    # On the floor by the two who are always asleep there, and by the wall just inside the way in.
     fe,fn = FALLOW[:2]
     book("the_pocket", fe+7.75, fn+9.05, 14, y=8.07)
     book("salmon_over_the_roof", fe-10.7, fn+1.8, -22, y=8.41)

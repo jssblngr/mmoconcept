@@ -536,7 +536,7 @@ So the game [keeps it](technical-architecture.md#after-0125--books-left-lying-ab
 | --- | --- | --- |
 | *The Pocket* | The Fallow, on the floor at the head of a bed that is always taken | Nobody says who sleeps there. Whoever reads it may have a guess |
 | *A Salmon Over the Roof* | The Fallow, beside the other one who never wakes | Somebody was reading it to them |
-| *The First Peas* | The Fallow, where the roots come through the wall | It was put down by somebody working under a garden |
+| *The First Peas* | The Fallow, against the wall just inside the way in | It is about a garden, and this is under one |
 | *The Little Sinner and the Moon* | Fort Rostock, half under the bunk in the third open cell | A children's book, in a gaol |
 | *The Third Survey* | Fort Rostock, on a crate behind Oswin's stall | He keeps the lists |
 | *Against the Grain* | Fort Rostock, on a table in the hall | The account of a party that went in and came back. This is the room people come back to |
