@@ -15,6 +15,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Blows, costs and how fast wounds close are as they were.**
 - **Host and players update together.** Travelers keep everything.
 
+## 0.116.1 · Half for fish · 2 January 2027
+
+- **Fish fetch half of what they did,** from Nib and from Marl. Ten chub, mackerel or flounder make a glint, six trout, eels or cusk, four pollock or salmon, and two togue.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.116 · A moon for everybody · 2 January 2027
 
 - **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. You no longer have to become a Fighter or a Healer for it, because staying a Traveller is a way to play too.

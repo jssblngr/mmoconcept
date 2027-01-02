@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing".
 
-**On its branch, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 107. Archive 36 and tile check `d86ef9b6f557` as in 0.116.
+**On its branch, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1.
 
 - **A hand on a friend stays there** while they step about and while the healer points somewhat to one side. A slip of less than 0.4 seconds costs nothing.
 - **Pointing right at a friend mends them.** Until now it meant standing still beside them.
@@ -14,6 +14,16 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Made-up players with shaky hands** mend 57 to 100% of the time beside three creatures, where it was 0 to 91%.
 - **To watch on a Mac:** whether it holds too much, and whether the fighter minds a healer who is always there. In the simulation one who keeps stepping about landed up to 14% fewer blows.
 - [Choices and numbers](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on) · [Tests and a Mac route](playtesting.md#0117--holding-on)
+
+## 0.116.1 · Half for fish · 2 January
+
+**Creator direction.** "lower what Nib pays for fish".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.116.1`, protocol 107, archive 36 and tile check `d86ef9b6f557` as in 0.116.
+
+- **Fish fetch half.** Ten small ones for a glint, where it was five. An hour of fishing without a pause brings 15 to 33 glints, where it was 30 to 66. A newcomer's hunting brings 10 to 35.
+- **Half is a stand-in,** because the creator named no number. It is `lots` in items.json.
+- [Choices, and what is still open](decisions.md#2-january--half-for-fish) · [Tests and a Mac route](playtesting.md#01161--half-for-fish)
 
 ## 0.116 · A moon for everybody · 2 January
 

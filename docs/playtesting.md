@@ -3766,7 +3766,7 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 
 ## 0.117 · Holding on
 
-Version 0.117.0, protocol 107. Archive 36 and tile check `d86ef9b6f557` as in 0.116. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)
+Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)
 
 **Mac route, ten minutes,** alone (F5) and then with somebody.
 1. **Three hurt friends.** Press **Shift+F12**, and **Borrowing** under To try, twice. You are a healer, and three friends stand before you. Run up to one and point right at them. Does it begin by itself, as you would expect?
@@ -3780,8 +3780,21 @@ Version 0.117.0, protocol 107. Archive 36 and tile check `d86ef9b6f557` as in 0.
 - **`tests/grip.gd`, new, under a minute.** A creature: 35° to either side for four seconds and never off it, away at 75°, the middle stops, and a run past its side costs no speed. A friend: 50° to the side goes on mending and 80° doesn't; somebody who moves about at two metres a second is mended nine tenths of the time; a quarter of a second apart costs nothing and 0.6 seconds begins anew; click, middle and turning away end it; on somebody well the hand stays, and the next wound waits as long as the first; the next patient has to be meant; and round a creature to somebody hurt. A client 100 ms away beside a friend who walks off is put right by 13 cm at most. In the real scene the pointer right on a friend mends them, from all four sides.
 - **No expectation was changed,** but for the version numbers in `tests/chunking.gd`. `tests/care.gd` and the seeded fights in `tests/replay.gd` pass as they stood.
 - **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
-- **Linux, Godot 4.7.2, 0 failures:** LINUXLIST
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, giving, raising, coach, loan, lucid, facing, ember, blows, balance, picture, wire, smooth, canoe, voyage, wisp, daze, display, named, amulet, gm, fishing, chunking, select, accounts, sharing and shared. With `tools/life.sh`, and with a real server and players `shared.sh`, `online.sh`, `lucid.sh`, `coach.sh` and `ember.sh`. Most of it ran before 0.116.1 was joined in, and chunking, grip, care, combat, settlement and fishing again after. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
 - **Not tried on a Mac,** and nobody has played it with a hand of their own.
+
+## 0.116.1 · Half for fish
+
+Version 0.116.1, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+
+**Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
+
+- **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
+- **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
+- **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
+- **Render** at 1280 × 720 on Linux: both pages of what Nib buys, with too few, just enough and some left over.
+- **Linux, Godot 4.7.2, 0 failures:** before 0.116.0 was joined in, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), fishing, refuge, satchel, content, chunking, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The joined version runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
 
 ## 0.116 · A moon for everybody
 

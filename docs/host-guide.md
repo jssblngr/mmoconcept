@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.117.0. Everybody needs the 0.115.0 download or a later one, once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 107 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
+Update players and host together to 0.117.0. Everybody needs the 0.115.0 download or a later one, once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 108 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -415,7 +415,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and attaches them to a new release. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.117.0 build uses protocol 107, so the server and every player must update together. Saves and land are as in 0.116. Nothing needs setting up. What changes is how steering holds to whoever one presses on, which the server and the players' games have to work out alike.
+The 0.117.0 build uses protocol 108, so the server and every player must update together. Saves and land are as in 0.116.1. Nothing needs setting up. What changes is how steering holds to whoever one presses on, which the server and the players' games have to work out alike.
+
+The 0.116.1 build uses protocol 107, so the server and every player must update together. Land and saves are as in 0.116.0. Fish fetch half of what they did, and nothing needs setting up.
 
 The 0.116.0 build uses protocol 106, so the server and every player must update together. Saves and land are as in 0.114. Nothing needs setting up. During [a closed beta](#a-closed-beta) everybody has the amulet now, and whoever has none gets it the next time they sign in.
 
