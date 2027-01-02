@@ -3764,7 +3764,7 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## After 0.116 · A common dress
+## After 0.116.1 · A common dress
 
 Looks only, no new version. [What was decided](decisions.md#2-january--a-common-dress) · [Known flaws](clothing.md#the-common-dress)
 
@@ -3781,6 +3781,18 @@ Looks only, no new version. [What was decided](decisions.md#2-january--a-common-
 - **Looked at in pictures:** all seven from three sides, running, and in the long ember cloak. Swinging a sword, in every other cloak and the sun tabard, and in leather boots, gloves and wraps, on two to four of them. In the village at noon, at play zoom.
 - **The fine shirt and both skirts** come out of the tools exactly as before, on the bodies that were built again.
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), worn, clothes, content, satchel, wire, guise, hair, picture, `tools/life.sh` and `tools/shared.sh`. Before the change: GitHub's full run on `main`.
+
+## 0.116.1 · Half for fish
+
+Version 0.116.1, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+
+**Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
+
+- **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
+- **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
+- **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
+- **Render** at 1280 × 720 on Linux: both pages of what Nib buys, with too few, just enough and some left over.
+- **Linux, Godot 4.7.2, 0 failures:** before 0.116.0 was joined in, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), fishing, refuge, satchel, content, chunking, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The joined version runs on [GitHub](#tests-that-run-by-themselves).
 - **Not tried on a Mac.**
 
 ## 0.116 · A moon for everybody

@@ -112,8 +112,11 @@ func trade(b):
 	say(b,"marl","all silk")
 	check(b.glints==22 and not b.bag.has("silk"),"for all of it")
 	check(say(b,"marl","silk").message==Refuge.DATA.buys.none,"and not for nothing")
-	check(b.trade("marl","chub",5) and not b.trade("marl","chub",2) and b.glints==23,"fish by the lot")
-	check(not b.trade("nance","chub",5),"nobody else buys")
+	var lot := Book.lot("chub")
+	b.bag.chub = lot+2
+	check(b.trade("marl","chub",lot) and not b.trade("marl","chub",2) and b.glints==23,"fish by the lot")
+	b.bag.chub = lot
+	check(not b.trade("nance","chub",lot),"nobody else buys")
 	check(b.trade("marl","bandage") and b.glints==20,"at the fort's price")
 
 func people(scene):
