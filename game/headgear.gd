@@ -28,6 +28,8 @@ const SKULL := {
 	"fen_f_4": [.006,1.771,.002,.098,.097], "fen_f_5": [.005,1.775,-.007,.077,.107],
 	"fen_f_6": [.006,1.772,.004,.093,.095], "fen_f_7": [.006,1.773,-.005,.089,.105], "fen_f_8": [.005,1.772,-.005,.076,.107],
 }
+const LEVELS := 5         # at which a head is measured for a band
+const THICK := .07        # of a band: this much of what its rings say
 const ROOM := .019        # between skin and hat: hair needs .013 of it (tests/hair.gd)
 # Which square of the sheet each stuff is painted in.
 const STUFF := {"steel": Vector2(0,0), "straw": Vector2(1,0), "knit": Vector2(0,1), "cloth": Vector2(1,1)}
@@ -52,16 +54,18 @@ const HATS := {
 		[.0,.004,"cloth",null,1.08],[.36,.0,"cloth",null,1.05],[.66,.004,"cloth",null,1.0],[.86,.018,"cloth",null,.98],[.97,.040,"cloth",null,.92],[1.01,.060,"cloth",null,.84],
 		[1.03,.064,"cloth","band",.9],[1.03,.071,"cloth","band",.8],[1.02,.073,"cloth",null,.70],
 		[1.13,.076,"cloth",null,.92],[1.30,.078,"cloth",null,1.02],[1.48,.080,"cloth",null,1.12],[1.49,.085,"cloth",null,.85],[1.30,.086,"cloth",null,.62],[1.0,.083,"cloth",null,.42]]},
-	# Worn over the hair, which stays as it is. Leather between two wires, as the
-	# bristle circlet is.
+	# A band, drawn tight round the head it is on (girth): against the skin of the forehead,
+	# and over the hair, which is pressed down beneath it and nowhere else. Leather between
+	# two wires, as the bristle circlet is. Its rings say how thick it is, not how wide.
 	"circlet": {"rim": .092, "tilt": .10, "sides": 40, "over": true, "rings": [
-		[.94,.082,"cloth","band",.6],[1.0,.082,"cloth","band",1.4],[1.005,.087,"cloth","band",1.3],[.985,.088,"cloth",null,1.0],[.99,.104,"cloth",null,1.05],[1.01,.105,"cloth","band",1.4],[1.005,.110,"cloth","band",1.3],[.94,.111,"cloth","band",.5]]},
+		[.94,.082,"cloth","band",.6],[1.0,.082,"cloth","band",1.4],[1.005,.087,"cloth","band",1.3],[.985,.088,"cloth",null,1.0],[.995,.096,"cloth",null,1.05],[.99,.104,"cloth",null,1.05],[1.01,.105,"cloth","band",1.4],[1.005,.110,"cloth","band",1.3],[.94,.111,"cloth","band",.5]]},
 }
 # A Minou's brow is high and their ears are where the crown goes: a narrower brim, pushed
 # further back, or it hides their eyes from above. A Halfling's hat is a size smaller. How
-# wide the brim is, how much further back it sits, how much higher, and how much wider what
-# is worn over the hair has to be, to go round a Halfling's ears.
-const FIT := {"fen": [.56,.27,.004], "halfling": [.90,.07,.010,.016]}
+# wide the brim is, how much further back it sits, and how much higher.
+const FIT := {"fen": [.56,.27,.004], "halfling": [.90,.07,.010]}
+# The same for a band: a Halfling's has to pass above their ears, so it sits high and level.
+const BAND_FIT := {"fen": [1.0,.27,.004], "halfling": [1.0,-.05,.032]}
 static var _made := {}
 static var _paint: ShaderMaterial
 
@@ -84,11 +88,17 @@ static func wear(skeleton: Skeleton3D,body: String,hat: String,colours := []) ->
 	skeleton.add_child(seat)
 	seat.bone_name = "Head"
 	var piece := MeshInstance3D.new()
-	piece.mesh = made(bone,hat,colours,FIT.get(body.get_slice("_",0),[1.0,.0,.0]))
+	var over: bool = HATS[hat].get("over",false)
+	var fit: Array = (BAND_FIT if over else FIT).get(body.get_slice("_",0),[1.0,.0,.0])
+	if over:
+		press(skeleton,bone,HATS[hat],fit)
+		piece.mesh = turned(bone,HATS[hat],colours,fit,girth(skeleton,bone,HATS[hat],fit))
+	else:
+		piece.mesh = made(bone,hat,colours,fit)
 	seat.add_child(piece)
 	piece.transform = skeleton.get_bone_global_rest(skeleton.find_bone("Head")).affine_inverse()
 	piece.layers = skeleton.get_node("Outfit").layers
-	if not HATS[hat].get("over",false):
+	if not over:
 		draw_in(skeleton,bone[1]-HATS[hat].rim)
 	return piece
 
@@ -109,17 +119,19 @@ static func made(bone: Array,hat: String,colours: Array,fit := [1.0,.0,.0]) -> A
 	_made[key] = weakref(out)
 	return out
 
-static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array) -> ArrayMesh:
+# How a hat leans: pushed back with the skull, about the brow.
+static func leaning(bone: Array,hat: Dictionary,fit: Array) -> Transform3D:
+	var middle := Vector3(bone[0],bone[1]-.05,bone[2])
+	return Transform3D(Basis(Vector3.RIGHT,hat.tilt+fit[1]),middle)*Transform3D(Basis.IDENTITY,-middle)
+
+# girths: for a band, how far out the head is on every side, from its upper edge to its lower.
+static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array,girths := []) -> ArrayMesh:
 	var batch := SurfaceTool.new()
 	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var sides: int = hat.sides
 	var rings: Array = hat.rings
-	# The skull is pushed back with the hat, about the brow.
-	var middle := Vector3(bone[0],bone[1]-.05,bone[2])
-	var lean := Transform3D(Basis(Vector3.RIGHT,hat.tilt+fit[1]),middle)*Transform3D(Basis.IDENTITY,-middle)
+	var lean := leaning(bone,hat,fit)
 	var around := Vector2(bone[3]+ROOM,bone[4]+ROOM)
-	if hat.get("over",false) and fit.size()>3:
-		around.x += fit[3]
 	var droop: float = hat.get("droop",0.0)
 	var turned_up: float = hat.get("turned",0.0)
 	# How far down its square of the sheet a ring is, and which way that is going.
@@ -141,6 +153,10 @@ static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array) -> Arr
 			# Past the skull a brim is as wide all round, not as long as the head is.
 			var brim: float = maxf(ring[0]-1.0,0.0)*fit[0]
 			var out: Vector2 = Vector2(sin(way),cos(way))*(minf(ring[0],1.0)*around+Vector2.ONE*brim*(around.x+around.y)*.5)
+			if girths:
+				var along := inverse_lerp(rings[0][1],rings[-1][1],ring[1])*(girths.size()-1)
+				var above := mini(int(along),girths.size()-2)
+				out = Vector2(sin(way),cos(way))*(lerpf(girths[above][s%sides],girths[above+1][s%sides],along-above)+(ring[0]-rings[0][0])*THICK)
 			# An old felt has gone soft: it sags here and lifts there.
 			# Its brim is turned up behind, and soft in front.
 			var sag: float = -turned_up*brim*2.0*smoothstep(-.35,.95,cos(way))+droop*(brim*2.0*(.55+.45*sin(way*2.0+.8)+.35*sin(way*3.0-1.1))+(.22*sin(way*2.0-.6) if ring[0]>.3 and ring[0]<1.0 else 0.0))
@@ -160,6 +176,88 @@ static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array) -> Arr
 	batch.generate_normals()
 	batch.set_material(paint())
 	return batch.commit()
+
+# How far out a head and the hair pressed to it are, on every side, at a few heights from a
+# band's upper edge to its lower: the outline of both with every hollow bridged, as something drawn tight would have it.
+static func girth(skeleton: Skeleton3D,bone: Array,hat: Dictionary,fit: Array,parts := ["Face","Hair","FaceHair"]) -> Array:
+	var level := leaning(bone,hat,fit).affine_inverse()
+	var out := []
+	for step in LEVELS:
+		var high: float = bone[1]+ROOM+fit[2]-lerpf(hat.rings[0][1],hat.rings[-1][1],step/(LEVELS-1.0))
+		var outline := PackedVector2Array()
+		for part in parts:
+			var piece: MeshInstance3D = skeleton.get_node_or_null(part)
+			if piece:
+				# Their ears are no part of it. It goes behind or above them.
+				outline.append_array(cut(piece,skeleton,level,high,Vector2(bone[0],bone[2]),bone[3]+.006 if part=="Face" else 1.0))
+		outline = Geometry2D.convex_hull(outline)
+		var far := PackedFloat32Array()
+		for s in hat.sides:
+			var way: float = s*TAU/hat.sides
+			var aim := Vector2(sin(way),cos(way))
+			var reach := 0.0
+			for i in outline.size()-1:
+				var hit = Geometry2D.segment_intersects_segment(Vector2.ZERO,aim,outline[i],outline[i+1])
+				if hit!=null:
+					reach = maxf(reach,hit.length())
+			far.append(reach if reach>0.0 else bone[3]+ROOM)
+		out.append(far)
+	return out
+
+# Where a level plane goes through something on the head, seen from above and from its middle.
+static func cut(piece: MeshInstance3D,skeleton: Skeleton3D,level: Transform3D,high: float,middle: Vector2,wide: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var to := level*at_rest(piece,skeleton)
+	for surface in piece.mesh.get_surface_count():
+		var arrays := piece.mesh.surface_get_arrays(surface)
+		var points: PackedVector3Array = to*pressed(piece,surface,arrays)
+		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] else PackedInt32Array(range(points.size()))
+		for i in index.size():
+			var a := points[index[i]]
+			var b := points[index[i+1 if i%3<2 else i-2]]
+			if (a.y<high)!=(b.y<high):
+				var on := a.lerp(b,(high-a.y)/(b.y-a.y))
+				if absf(on.x-middle.x)<wide:
+					out.append(Vector2(on.x,on.z)-middle)
+	return out
+
+# A hairstyle hangs a little askew from the head, to match the face (Face.fitted).
+static func at_rest(piece: MeshInstance3D,skeleton: Skeleton3D) -> Transform3D:
+	for i in piece.skin.get_bind_count():
+		if piece.skin.get_bind_name(i)=="Head":
+			return skeleton.get_bone_global_rest(skeleton.find_bone("Head"))*piece.skin.get_bind_pose(i)
+	return Transform3D.IDENTITY
+
+# Hair as it lies with its first shape on, if it is.
+static func pressed(piece: MeshInstance3D,surface: int,arrays: Array) -> PackedVector3Array:
+	var rest: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if not piece.mesh.has_meta("band"):
+		return rest
+	var place: PackedVector3Array = piece.mesh.surface_get_blend_shape_arrays(surface)[0][Mesh.ARRAY_VERTEX]
+	if piece.mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED:
+		return place
+	for i in rest.size():
+		rest[i] += place[i]
+	return rest
+
+# Hair drawn in beneath a band, and as it was above and below. What lies on the skin already
+# stays there: drawn in further it would be under it, and the scalp bare.
+static func press(skeleton: Skeleton3D,bone: Array,hat: Dictionary,fit: Array):
+	var hair: MeshInstance3D = skeleton.get_node_or_null("Hair")
+	if hair==null or hair.mesh.get_blend_shape_count()==0 or hair.mesh.has_meta("band"):
+		return
+	var to := leaning(bone,hat,fit).affine_inverse()*at_rest(hair,skeleton)
+	var middle: float = bone[1]+ROOM+fit[2]-(hat.rings[0][1]+hat.rings[-1][1])*.5
+	var skin: PackedFloat32Array = girth(skeleton,bone,hat,fit,["Face"])[LEVELS/2]
+	hair.mesh = reshaped(hair.mesh,func(p):
+		var at: Vector3 = to*p
+		var out := Vector2(at.x-bone[0],at.z-bone[2])
+		var side := posmod(roundi(atan2(out.x,out.y)/TAU*skin.size()),skin.size())
+		var off := absf(at.y-middle)
+		# Right behind the band nobody sees the skin.
+		return (1.0-smoothstep(.016,.026,off))*lerpf(1.0,smoothstep(.002,.007,out.length()-skin[side]),smoothstep(.011,.016,off)))
+	hair.mesh.set_meta("band",true)
+	hair.set_blend_shape_value(0,1.0)
 
 # The hair goes under, down to the rim and no further. The shape a hood uses draws in the
 # whole head of it, which leaves the nape ragged when there is no hood to hide it: this is
@@ -183,6 +281,13 @@ static func under(whole: ArrayMesh,rim: float) -> ArrayMesh:
 	var kept: WeakRef = _made.get(key)
 	if kept and kept.get_ref():
 		return kept.get_ref()
+	var out := reshaped(whole,func(p): return smoothstep(rim-.042,rim-.006,p.y))
+	out.set_meta("rim",rim)
+	_made[key] = weakref(out)
+	return out
+
+# The same hair, drawn in by its first shape only as much as share says for each place.
+static func reshaped(whole: ArrayMesh,share: Callable) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	out.blend_shape_mode = whole.blend_shape_mode
 	for i in whole.get_blend_shape_count():
@@ -196,7 +301,7 @@ static func under(whole: ArrayMesh,rim: float) -> ArrayMesh:
 		var face: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var turn: PackedVector3Array = shapes[0][Mesh.ARRAY_NORMAL]
 		for i in rest.size():
-			var much := smoothstep(rim-.042,rim-.006,rest[i].y)
+			var much: float = share.call(rest[i])
 			if much<1.0:
 				place[i] = rest[i].lerp(place[i],much) if absolute else place[i]*much
 				if turn.size()==face.size():
@@ -207,6 +312,4 @@ static func under(whole: ArrayMesh,rim: float) -> ArrayMesh:
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes,{},
 			whole.surface_get_format(surface)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
 		out.surface_set_material(surface,whole.surface_get_material(surface))
-	out.set_meta("rim",rim)
-	_made[key] = weakref(out)
 	return out
