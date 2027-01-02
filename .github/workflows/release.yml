@@ -188,7 +188,6 @@ jobs:
           APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
           APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
           TEAM: ${{ secrets.APPLE_TEAM }}
-          EXEMPT: ${{ vars.APPLE_EXEMPT }}
         run: |
           if [ -z "$APPLE_KEY" ]; then
             echo "::warning::GitHub has no key for App Store Connect, so the iPhone got nothing. On your Mac: sh tools/ios.sh testflight. Or give it one: docs/releasing.md."
