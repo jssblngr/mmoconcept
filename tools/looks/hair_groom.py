@@ -12,7 +12,7 @@ import numpy as np
 from scipy import ndimage
 
 from hair_bald import *
-from hair_paint import SHEET, SIZE as SHEET_SIZE
+from hair_strands import SHEET, SIZE as SHEET_SIZE
 
 CACHE = Path("/tmp")
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
@@ -84,7 +84,7 @@ class Groom:
         ys = lo[1] + cell * np.arange(n[1]); az = np.arange(0, 360, 2.); a = np.radians(az)
         R = np.zeros((n[1], len(az)))
         for i, y in enumerate(ys):
-            if y > h.C[1] - .10 * s: continue
+            if y > h.C[1] - (.02 if self.shirted else .10) * s: continue          # on a Dwarf man a collar comes as high as his ears
             o = h.axis(np.array(y)); o[2] = min(o[2], h.C[2] + h.lean * .20 * s)
             for j, t in enumerate(a):
                 d = np.array([np.sin(t), 0, -np.cos(t)]); hit = self.tree.ray_cast(Vector(o + d * .6), Vector(-d), .6)
@@ -216,10 +216,11 @@ class Groom:
     # ---- the outer form
     RA, RR = 180, 200           # its map: every 2 degrees, every 4 mm (on a human head)
 
-    def form(self, lift=.010, cling=.22, clear=.010, ears=True, smooth=1.6, below=None):
+    def form(self, lift=.010, cling=.22, clear=.010, ears=True, smooth=1.6, snug=False):
         """The shape the hair makes as a whole. lift: how far it stands off the skull, a number or
         lift(az, rho) with rho as on a human head. Under the ears it hangs plumb, drawing in by
-        cling, until it meets the shoulders, and lies on them clear of the cloth."""
+        cling, until it meets the shoulders, and lies on them clear of the cloth. snug: it keeps to the
+        hollow of the nape, as hair does that is drawn up from it."""
         if not hasattr(self, "hull_at"): self.hull()
         h, s = self.h, self.size
         az = -180 + 2. * np.arange(self.RA); rho = (np.arange(self.RR) + .5) * .004
@@ -232,7 +233,7 @@ class Groom:
         for q in reach:
             i = np.clip((o + d * q - lo) / cell, 0, n - 1.001); inside = ndimage.map_coordinates(sd, [i[..., 0], i[..., 1], i[..., 2]], order=1) < 0
             cloth = np.where(inside & (R > .19), q, cloth)
-        if clear < 0: cloth = np.zeros(A.shape); clear = 0.          # short hair takes no notice of the clothes
+        if clear < 0 or snug: cloth = np.zeros(A.shape); clear = 0.          # short hair takes no notice of the clothes, nor what is drawn up
         else: cloth = np.maximum(cloth, self.folds() - clear * s + .013 * s)
         if ears and "ear" in h.spec:
             e = h.spec["ear"]
@@ -251,7 +252,7 @@ class Groom:
         low = R > .10; E = np.where(low, np.maximum(soft, ndimage.gaussian_filter(pad(base), (1., 1.4), mode="nearest")[:, 12:-12]), soft)
         # No hard bend where it meets the shoulders.
         ease = ndimage.gaussian_filter(np.pad(pad(E), ((0, 20), (0, 0)), mode="edge"), (8., 2.), mode="nearest")[:-20, 12:-12]
-        k = step(.13, .18, R); E = E * (1 - k) + np.maximum(E, ease) * k
+        k = step(.13, .18, R) * (not snug); E = E * (1 - k) + np.maximum(E, ease) * k
         E[0] = E[0].mean(); self.E, self.base = E, base
         return self
 
@@ -302,9 +303,13 @@ class Groom:
         twice has to come out with the same corners, so the second time (hair_shirt.py) this gives the first time's answer."""
         self.said = getattr(self, "said", []) + [n]; return n
 
-    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0., brow=72, beside=None):
+    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0., brow=72, beside=None, every=.043, widest=.076, seam=False, root=.0012, front=False, leave=None):
         """Cards along combed paths. off: how far outside (or, negative, inside) the form this ring lies.
-        tilt lays each card's one edge over its neighbour, like tiles, so they never cut through."""
+        tilt lays each card's one edge over its neighbour, like tiles, so they never cut through.
+        every: no longer than this between two bends, over the head. root: how far off the skin it begins: .0012 is
+        under the close dark layer, out of which it then comes. front: hold is for the brow alone.
+        leave: how fast it may come down over the face from the hairline, for what it has run, in its first three centimetres. seam: it grows along the middle of
+        the head, and begins on that line."""
         s = self.size
         # Every lock of a ring bends at the same places, so neighbours stay clear of each other.
         needs = []
@@ -316,7 +321,7 @@ class Groom:
             # No narrower than it takes to reach the next lock on either side (beside: which those are), where they spread apart.
             even = np.linspace(0, 1, 24); pts = np.array([[np.interp(even, L / L[-1], C[:, c]) for c in range(3)] for C, L in ((C, np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))])) for C in (self.at(p[:, 0], p[:, 1]) for p in paths))]).transpose(0, 2, 1)
             near = np.linalg.norm(pts[:, None, :, None] - pts[None, :, None, :], axis=-1).min(3); near[np.arange(len(pts)), np.arange(len(pts))] = 9
-            far = np.array([max((near[k, q] for q in qs), key=np.max) if qs else 0 * even for k, qs in enumerate(beside)]); spans = np.clip(ndimage.gaussian_filter1d(far, 1.5, axis=1, mode="nearest") * 1.12, 0, .076 * s)
+            far = np.array([max((near[k, q] for q in qs), key=np.max) if qs else 0 * even for k, qs in enumerate(beside)]); spans = np.clip(ndimage.gaussian_filter1d(far, 1.5, axis=1, mode="nearest") * 1.12, 0, widest * s)
         if meet:
             # Each card as wide as the gap to its neighbours needs, all along: no scalp between.
             even = np.linspace(0, 1, 24); pts = []
@@ -338,7 +343,7 @@ class Groom:
                 v = np.maximum.accumulate(path[:, 1] / s if along is None else along(path[:, 0], path[:, 1] / s)); v = v + np.arange(len(v)) * 1e-7
                 lv = [q for q in levels if v[0] + .006 < q < v[-1] - .012]; t = np.concatenate([[0], np.interp(lv, v, L / total), [1]])
                 # A lock that runs round the head crosses few levels: bend it often enough all the same.
-                t = np.concatenate([np.linspace(p_, q_, max(int(np.ceil((q_ - p_) * total / (.043 * s))) if p_ * total < .17 * s else 1, 1), endpoint=False) for p_, q_ in zip(t[:-1], t[1:])] + [[1]])
+                t = np.concatenate([np.linspace(p_, q_, max(int(np.ceil((q_ - p_) * total / (every * s))) if p_ * total < .20 * s else 1, 1), endpoint=False) for p_, q_ in zip(t[:-1], t[1:])] + [[1]])
             n_ = self.again(len(t)); t = t if n_ == len(t) else np.interp(np.linspace(0, 1, n_), np.linspace(0, 1, len(t)), t); segs = len(t) - 1; az = np.interp(t * total, L, np.degrees(np.unwrap(np.radians(path[:, 0])))); rho = np.interp(t * total, L, path[:, 1])
             C, N = self.frame(az, rho); D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); w = w0 * (np.ones(segs + 1) if taper is None else np.interp(t, *taper))
             if spans is not None: w = np.maximum(w, np.interp(t, even, spans[k]) * step(.85, .55, t)) if beside is not None else np.interp(t, even, spans[k])
@@ -348,19 +353,26 @@ class Groom:
             chord = np.zeros(segs + 1); seg = np.linalg.norm(np.diff(C, axis=0), axis=1); turn = np.linalg.norm(np.diff(N, axis=0), axis=1) * np.sign(((np.diff(N, axis=0)) * np.diff(C, axis=0)).sum(1))
             sag = seg * turn / 8; chord[:-1] += sag * .5; chord[1:] += sag * .5; C = C + N * chord[:, None]
             sk = self.h.solid(az, np.minimum(rho, DEEP - .003), sample(self.r, az, np.minimum(rho, DEEP - .003))); deep = np.linalg.norm(C - sk, axis=1)
-            rise = step(0, emerge * s, t * total); o_ = -deep + .0012 * s + (o + deep) * rise
+            rise = step(0, emerge * s, t * total); low = pick_(root) * s; o_ = -deep + low + (o + deep + (.0012 * s - low)) * rise
             if lifts is not None: o_ = o_ + np.array([lifts(q * total / s) for q in t]) * s
             curl = self.rng.normal(0, 1) * loose * s
             V, U, Q, S, T = [], [], [], [], []
             for i in range(segs + 1):
                 for a in np.linspace(-1, 1, wide):
-                    e = C[i] + B[i] * a * w[i] / 2; ea, er, _ = self.h.flat(e)
+                    e = C[i] + B[i] * a * w[i] / 2
+                    if seam and i < 2: z_ = unit(np.cross(N[i], [1., 0, 0])); e = e * (i * .5) + (C[i] + z_ * np.sign(z_ @ B[i]) * a * max(w[i], .030 * s) / 2) * (1 - i * .5)
+                    ea, er, _ = self.h.flat(e)
                     if rim is not None and i == 0:      # begin along the hairline, not square across it
                         er = float(np.clip(self.line(ea) - rim * s, er - .022 * s, er + .022 * s))
+                    if leave is not None and t[i] * total < .034 * s:          # narrower, until it does
+                        for f in (1., .9, .8, .7, .6, .5, .42):
+                            ea, er, _ = self.h.flat(C[i] + (e - C[i]) * f)
+                            if er <= self.line(ea) - .0015 * s + leave * t[i] * total and (self.full or er >= float(self.top_line(ea)) * s - .001 * s): break
                     if crown is not None and i == 0 and not self.full:      # or along the edge of a bald crown
                         er = float(np.clip((float(self.top_line(ea)) + crown) * s, er - .030 * s, er + .030 * s))
                     if hold is not None and abs(ea) < brow:      # drawn-back hair never strays over the brow, or the ear
                         er = float(min(er, (self.line(ea) if abs(ea) < 72 else min(self.line(ea + q) for q in (-7, 0, 7))) - hold * s))
+                    elif hold is not None and not front: er = float(min(er, max(self.line(ea) - hold * s, rho[i])))          # nor, at the nape, hangs below where it grows
                     p = self.at(ea, er) + N[i] * chord[i] if rho[i] > .012 * s else e
                     V.append(p + N[i] * (o_[i] + (pick_(tilt) * a * w[i] / 2 + (1 - a * a) * bulge * w[i]) * rise[i] + curl * t[i] ** 2))
                     U.append(((x + 1 + (pw - 2) * ((-a if flip else a) * .5 + .5)) / SHEET_SIZE, (y + 1 + (ph_ - 2) * (cover[0] + (cover[1] - cover[0]) * t[i])) / SHEET_SIZE)); Q.append(unit(N[i] + B[i] * a * .45)); S.append(t[i])
@@ -380,13 +392,13 @@ class Groom:
         C = np.stack([np.interp(at, L, pts[:, k]) for k in range(3)], 1); N = np.stack([np.interp(at, L, face[:, k]) for k in range(3)], 1)
         D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); N = unit(np.cross(B, D))
         rad = radius * np.ones(segs + 1) if np.isscalar(radius) else np.interp(t, *radius)
-        x, y, pw, ph_ = SHEET[strip]; v = begin + at / (every or total); half = sides // 2
+        x, y, pw, ph_ = SHEET[strip]; v = begin + at / (every or total); x, pw = (x + 5, pw - 10) if strip == "cord" else (x, pw)          # seen small, the cloth beside it on the sheet would show along its underside
         V, U, Q, S, T = [], [], [], [], []
         def around(i, vv):
             for k in range(sides + 1):
-                an = np.pi * k / half; q = -B[i] * np.cos(an) + N[i] * np.sin(an) * squash
+                an = 2 * np.pi * k / sides; q = -B[i] * np.cos(an) + N[i] * np.sin(an) * squash
                 V.append(C[i] + q * rad[i]); Q.append(unit(-B[i] * np.cos(an) + N[i] * np.sin(an))); S.append(t[i])
-                U.append(((x + 1 + (pw - 2) * (1 - abs(k / half - 1))) / SHEET_SIZE, (y + 1 + (ph_ - 2) * vv) / SHEET_SIZE))
+                U.append(((x + 1 + (pw - 2) * (1 - abs(2 * k / sides - 1))) / SHEET_SIZE, (y + 1 + (ph_ - 2) * vv) / SHEET_SIZE))
         for i in range(segs):
             v0 = v[i] % 1; v1 = v0 + v[i + 1] - v[i]
             if v1 > 1.0001:                      # the picture ran out: start it again, whole leaves at a time
@@ -401,7 +413,9 @@ class Groom:
         """A close skin of hair over the whole scalp, faded out along the hairline.
         region(az, rho) can take some of it away again."""
         V, U, Q, F, T = [], [], [], [], []
-        x, y, pw, ph_ = SHEET[tile]
+        x, y, pw, ph_ = SHEET[tile]; cols = -(-cols // 6) * 6
+        # Not to the very edge of the picture: seen small, its neighbours on the sheet would show there as lines.
+        x, y, pw, ph_ = x + pw * .05, y + ph_ * .05, pw * .90, ph_ * .90
         def quad(corners, uv, keep):
             n = len(V)
             for (a, r), q in zip(corners, uv):
@@ -423,15 +437,16 @@ class Groom:
         for i in range(cols):
             a0, a1 = (-180 + 360 * i / cols, -180 + 360 * (i + 1) / cols) if self.full else (46 + 268 * i / cols, 46 + 268 * (i + 1) / cols)
             t_ = (first, first) if self.full else (float(self.top_line(a0)), float(self.top_line(a1)))
-            per = 3; u0, u1 = (i % per) / per, (i % per + 1) / per
+            per = 3; u0, u1 = (1 - abs(q / per % 2 - 1) for q in (i, i + 1))          # there and back
             e0, e1 = self.line(a0) - inset, self.line(a1) - inset
             for j in range(rows):
                 t0, t1 = j / rows, (j + 1) / rows
                 r = lambda e, t, f: f + (max(e, f + .001) - f) * t
                 q = [(a0, r(e0, t0, t_[0])), (a0, r(e0, t1, t_[0])), (a1, r(e1, t1, t_[1])), (a1, r(e1, t0, t_[1]))]
                 mid = first + (max((e0 + e1) / 2, first + .001) - first) * (t0 + t1) / 2
-                base = np.floor((mid - first) / patch) * patch + first
-                uv = [(u, np.clip((rr - base) / patch, 0, 1)) for u, (_, rr) in zip((u0, u0, u1, u1), q)]
+                # Every other sheet is the other way up, so that no line shows where two of them meet.
+                n_ = int(np.floor((mid - first) / patch)); base = n_ * patch + first
+                uv = [(u, v if n_ % 2 == 0 else 1 - v) for u, v in ((u, np.clip((rr - base) / patch, 0, 1)) for u, (_, rr) in zip((u0, u0, u1, u1), q))]
                 f = [keep(a, b) for a, b in q]
                 if max(f) <= 0: continue
                 quad(q, uv, keep)
@@ -521,6 +536,10 @@ class Groom:
             for i in range(len(p) - 1):
                 for k in range(n - 1): a = i * n + k; T += [[a, a + 1, a + n], [a + 1, a + n + 1, a + n]]
             self.add(V, T, Q, U, shade=np.full(len(V), shade), fade=np.array(F), sway=np.zeros(len(V))); self.close[len(self.parts) - 1] = False
+
+    def stays_round(self, first):
+        """Every part from this one on keeps its shape at the rim of a bare crown, where locks are pressed down (settle)."""
+        self.round = getattr(self, "round", set()) | set(range(first, len(self.parts)))
 
     def settle(self, V, low=.0022):
         """Down on to the skin toward the rim of a bare crown, so that hair seems to grow there and not to start."""
@@ -618,7 +637,7 @@ class Groom:
         V, T, N, U, S, F, M, Y = np.vstack(V), np.vstack(T), unit(np.vstack(N)), np.vstack(U), np.concatenate(S), np.concatenate(F), np.concatenate(M), np.concatenate(Y)
         h = self.h
         if "crown" in h.spec and not self.full:
-            lies = np.concatenate([np.full(len(p[0]), {None: 2, True: 1, False: 0}[self.close.get(k)]) for k, p in enumerate(self.parts)])[:, None]; V = np.where(lies == 2, self.settle(V), np.where(lies == 1, self.settle(V, .0012), V))
+            lies = np.concatenate([np.full(len(p[0]), 0 if k in getattr(self, "round", ()) else {None: 2, True: 1, False: 0}[self.close.get(k)]) for k, p in enumerate(self.parts)])[:, None]; V = np.where(lies == 2, self.settle(V), np.where(lies == 1, self.settle(V, .0012), V))
         # Light as on a head of hair, not on so many paper strips.
         c = V - np.where(V[:, 1:2] > h.C[1], h.C[None], h.axis(np.minimum(V[:, 1], h.C[1])))
         whole = unit(c)
@@ -645,6 +664,11 @@ class Groom:
                 if q[0] is not None: hit += w * (1 - q[3] / .05 * .6)
             open_[i] = 1 - hit / max(tot, 1e-6)
         lit = 1 - self.hollow * (1 - np.clip(open_ * 1.25, 0, 1)) ** 1.1
+        if hasattr(self, "least_lit"):          # a lock one can see after all, through a gap in those over it, is not as dark as if one couldn't
+            way = unit(O[T].sum(1)); seen = np.zeros(len(T), bool)
+            for b in ((1/3, 1/3, 1/3), (.7, .15, .15), (.15, .7, .15), (.15, .15, .7), (.46, .46, .08), (.08, .46, .46), (.46, .08, .46)):          # where two cross, only a corner of it may show
+                P_ = (V[T] * np.array(b)[None, :, None]).sum(1); seen |= np.array([tree.ray_cast(Vector(m + w * .0004), Vector(w), .06)[0] is None for m, w in zip(P_, way)])
+            i = np.unique(T[seen]); lit[i] = np.maximum(lit[i], self.least_lit)
         # The painters' light: a soft band round the head where hair turns over, deeper below.
         az, rho, rad = h.flat(V); s = self.size
         band = np.exp(-((rho / s - .078) / .038) ** 2); up = np.clip(N[:, 1], -1, 1)
@@ -673,7 +697,7 @@ class Groom:
             WT[i] = np.stack([np.interp(t, u, even[:, q]) for q in range(nb)], 1); Y[i] = free * ((t - rests) / (at[-1] - rests)).clip(0) ** 1.5          # and swings as one
         tuck = self.tucked(V, az, rho, rad)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
-        write_piece(h, V, T, N, U, WT, col, tuck, path, self.evened(V, az, rho, rad))
+        write_piece(h, V, T, N, U, WT, col, tuck, path, self.evened(V, az, rho, rad), runs(V, T, N, U))
         return dict(tris=len(T), verts=len(V), kb=path.stat().st_size / 1024, top=self.h.back(V)[:, 1].max(), low=V[:, 1].min())
 
     def level(self):
@@ -746,7 +770,21 @@ class Groom:
         return near * (1 - gone) + self.h.solid(az, r2, base - .007) * gone - V
 
 
-def write_piece(h, V, T, N, U, W, col, tuck, path, even=None):
+def runs(V, T, N, U):
+    """Which way the hair runs at each point: the way the sheet runs down there."""
+    a, b, c = V[T].transpose(1, 0, 2); u, v, w = U[T].transpose(1, 0, 2); d1, d2 = b - a, c - a; s1, s2 = (v - u), (w - u); det = s1[:, 0] * s2[:, 1] - s2[:, 0] * s1[:, 1]
+    down = (d2 * s1[:, :1] - d1 * s2[:, :1]) * np.sign(det)[:, None]; down = unit(down) * np.linalg.norm(np.cross(d1, d2), axis=1, keepdims=True); out = np.zeros_like(V)
+    for k in range(3): np.add.at(out, T[:, k], down)
+    out = out - N * (out * N).sum(1, keepdims=True); bad = np.linalg.norm(out, axis=1) < 1e-12; out[bad] = np.cross(N[bad], [1., .2, .1]); return unit(out)
+
+
+def folded(d):
+    """A direction as two numbers from 0 to 1: the ball folded out to a square. hair.gdshader folds it back."""
+    d = d / np.abs(d).sum(1, keepdims=True); flat = d[:, :2].copy(); low = d[:, 2] < 0
+    flat[low] = ((1 - np.abs(d[:, 1::-1])) * np.where(d[:, :2] < 0, -1., 1.))[low]; return flat * .5 + .5
+
+
+def write_piece(h, V, T, N, U, W, col, tuck, path, even=None, along=None):
     """glTF: one mesh on the figure's skeleton, vertex colour for the shader, a tuck for hoods and,
     where the painted skull is lopsided, how it lies on the even one of a new face."""
     src = (ART / (h.body + ".glb")).read_bytes(); n = struct.unpack("<I", src[12:16])[0]
@@ -761,15 +799,22 @@ def write_piece(h, V, T, N, U, W, col, tuck, path, even=None):
     out = bytearray(); views, accs = [], []
     def add(arr, kind, comp, target=None, norm=False, bounds=False):
         while len(out) % 4: out.append(0)
-        views.append({"buffer": 0, "byteOffset": len(out), "byteLength": arr.nbytes, **({"target": target} if target else {})}); out.extend(arr.tobytes())
+        row = arr.itemsize * (arr.shape[1] if arr.ndim > 1 else 1); wide = row + -row % 4 if target == 34962 else row; data = arr.tobytes() if wide == row else np.hstack([arr, np.zeros((len(arr), (wide - row) // arr.itemsize), arr.dtype)]).tobytes()
+        views.append({"buffer": 0, "byteOffset": len(out), "byteLength": len(data), **({"byteStride": wide} if wide != row else {}), **({"target": target} if target else {})}); out.extend(data)
         accs.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(arr), "type": kind, **({"normalized": True} if norm else {}),
                      **({"min": [float(x) for x in arr.min(0)], "max": [float(x) for x in arr.max(0)]} if bounds else {})}); return len(accs) - 1
-    n8 = np.zeros((len(N), 4), "i1"); n8[:, :3] = np.round(N * 127)
     V, N, tuck = h.back(V), h.way(N), h.way(tuck) * h.scale
-    at = {"POSITION": add(V.astype("<f4"), "VEC3", 5126, 34962, bounds=True), "NORMAL": add(N.astype("<f4"), "VEC3", 5126, 34962), "TEXCOORD_0": add(U.astype("<f4"), "VEC2", 5126, 34962),
+    # Hair has a great many points, so each is written small: a direction in bytes, a place on the sheet and a tuck in
+    # two-byte steps (a thirtieth of a millimetre). A crest, which has few, is written in full.
+    small = along is not None; byte = lambda m: np.round(np.clip(m, -1, 1) * 127).astype("i1"); word = lambda m: np.round(np.clip(m, -1, 1) * 32767).astype("<i2")
+    way = lambda m: add(byte(m), "VEC%d" % m.shape[1], 5120, 34962, norm=True) if small else add(m.astype("<f4"), "VEC%d" % m.shape[1], 5126, 34962)
+    move = lambda m: add(word(m), "VEC3", 5122, 34962, norm=True) if small else add(m.astype("<f4"), "VEC3", 5126, 34962, bounds=True)
+    at = {"POSITION": add(V.astype("<f4"), "VEC3", 5126, 34962, bounds=True), "NORMAL": way(N), "TEXCOORD_0": add(np.round(np.clip(U, 0, 1) * 65535).astype("<u2"), "VEC2", 5123, 34962, norm=True) if small else add(U.astype("<f4"), "VEC2", 5126, 34962),
           "COLOR_0": add(np.round(col * 255).astype("u1"), "VEC4", 5121, 34962, norm=True), "JOINTS_0": add(jj.astype("u1"), "VEC4", 5121, 34962), "WEIGHTS_0": add(w8.astype("u1"), "VEC4", 5121, 34962, norm=True)}
-    prim = {"attributes": at, "indices": add(T.reshape(-1).astype("<u2"), "SCALAR", 5123, 34963), "targets": [{"POSITION": add(tuck.astype("<f4"), "VEC3", 5126, 34962, bounds=True)}]}
-    if even is not None: prim["targets"].append({"POSITION": add((h.way(even) * h.scale).astype("<f4"), "VEC3", 5126, 34962, bounds=True)})
+    if small: at["TEXCOORD_1"] = add(np.round(folded(h.way(along)) * 65535).astype("<u2"), "VEC2", 5123, 34962, norm=True)          # the same again, for the renderer that loses it
+    if small: at["TANGENT"] = way(np.concatenate([h.way(along), np.ones((len(V), 1))], 1))          # not across it, as is usual, but along: hair.gdshader
+    prim = {"attributes": at, "indices": add(T.reshape(-1).astype("<u2"), "SCALAR", 5123, 34963), "targets": [{"POSITION": move(tuck)}]}
+    if even is not None: prim["targets"].append({"POSITION": move(h.way(even) * h.scale)})
     joints = [{"name": names[i], "translation": [0, 0, 0]} for i in used]
     # Bones by name only: the game binds the piece to the figure's own skeleton.
     rest = [np.linalg.inv(ibm[i].reshape(4, 4).T) for i in used]
@@ -777,7 +822,7 @@ def write_piece(h, V, T, N, U, W, col, tuck, path, even=None):
     nodes = joints + [{"name": "Traveler", "children": list(range(len(joints)))}, {"name": "Hair", "mesh": 0, "skin": 0}]
     doc = {"asset": {"version": "2.0", "generator": "tools/looks/hair_groom.py"}, "scene": 0, "scenes": [{"nodes": [len(joints), len(joints) + 1]}], "nodes": nodes,
            "meshes": [{"name": "Hair", "primitives": [prim], "extras": {"targetNames": ["HoodTuck", "Even"][:len(prim["targets"])]}, "weights": [0] * len(prim["targets"])}],
-           "skins": [{"joints": list(range(len(joints))), "inverseBindMatrices": add(ibm[used], "MAT4", 5126)}], "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(out)}]}
+           "skins": [{"joints": list(range(len(joints))), "inverseBindMatrices": add(ibm[used], "MAT4", 5126)}], "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(out)}], **({"extensionsUsed": ["KHR_mesh_quantization"]} if small else {})}
     while len(out) % 4: out.append(0)
     j = json.dumps(doc, separators=(",", ":")).encode(); j += b" " * (-len(j) % 4)
     path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(out)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(out), b"BIN\0") + bytes(out))

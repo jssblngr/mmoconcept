@@ -325,6 +325,11 @@ They hang on a head as hairstyles do, on any of their faces, and take the number
 | 33 | Spines | **Brow fringe:** soft points of skin from eye to eye | 1,456 |
 | 34 | Swept back | **Short horns.** Feisty arrives with them | 400 |
 | 35 | new | **Curled horns,** round like a ram's, with gold tips. Generous arrives with them | 1,044 |
+| 67 | new in 0.122 | **Antlers,** three tines off a beam over each eye, all tipped with gold | 1,200 |
+| 68 | | **Bulrushes:** three stalks over each eye with a plump gold head. They nod as she walks | 1,344 |
+| 69 | | **Fronds** behind the eyes, soft and fine like a newt's gills | 2,328 |
+| 70 | | **Thorns** over the back of the head from eye to eye, tipped with gold | 1,440 |
+| 71 | | **Water lilies,** one open over each eye | 2,832 |
 
 The men are offered none. The server refuses one on them.
 

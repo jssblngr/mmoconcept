@@ -350,7 +350,7 @@ func run():
 					var cloaked: MeshInstance3D = actor.skeleton.get_node("Hair")
 					check(lies<0 or is_equal_approx(cloaked.get_blend_shape_value(lies),Hair.ON_A_CLOAK),"%s %s lies on a cloak" % [body,Hair.STYLES[value].title])
 					actor.dress("","","plate_chest","slate","hide")
-					check(lies<0 or is_equal_approx(actor.skeleton.get_node("Hair").get_blend_shape_value(lies),Hair.STANDS_OFF.plate_chest),"%s %s lies on plate" % [body,Hair.STYLES[value].title])
+					check(lies<0 or is_equal_approx(actor.skeleton.get_node("Hair").get_blend_shape_value(lies),Hair.STANDS_OFF.plate_chest if Hair.holds_off(body,value) else 1.0),"%s %s lies on plate" % [body,Hair.STYLES[value].title])
 					actor.dress("","","flax","slate","hide")
 					rig = actor.skeleton
 		for cut in cuts:

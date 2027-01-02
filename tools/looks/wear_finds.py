@@ -540,7 +540,7 @@ def finish_wraps(g, m):
 
 # ---------------------------------------------------------------- the Bishop's pin
 
-CROPPED = 1, 4, 14, 21, 22                               # Hair too short to hold a pin (hair.gd STYLES): a cord round the head does.
+CROPPED = 1, 4, 14, 21, 22, 44, 52, 53, 57                         # Hair too short to hold a pin (hair.gd STYLES): a cord round the head does.
 SHAFT = .0052
 
 

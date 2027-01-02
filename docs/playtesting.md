@@ -3767,6 +3767,47 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.122 · Five more for each people
+
+Version 0.122.0 and protocol 113: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
+
+**Mac route, ten minutes alone** (F5).
+1. **Plash's mirror, as a Dwarf man.** The five new ones are the last in the row. Try Bristle and War plait. Do the pictures still fit the page, and can you tell them apart?
+2. **Twin ridges, then the old Forge plaits,** and walk about in a shirt. The plaits should lie on his back and not sink into the collar.
+3. **A Halfling with Stub plaits.** Run and stop. Too silly, or silly enough?
+4. **A Knott with Ram coils, then Standing tail.** Look from in front at the usual zoom.
+5. **An Alder woman with Falling plait or Temple cords,** hood up and down, and in a cloak.
+6. **A Frosk woman's five new crowns.** Bulrushes should nod as she walks.
+7. **Put a poppy, a comb or a ribbon** in one of the new styles.
+8. **Which of them would you never choose?** That is the most useful thing to know.
+
+- **On Linux with Godot 4.7.2,** 0 failures here: the seven gameplay suites and `tools/life.sh`, before and after, and hair (4,424 checks), guise (22,000), clothes, worn, cast, crowd, hooded, folk, character_studio, chunking, voyage and select after. GitHub runs everything else, playing together included.
+- **The tests caught four things on the way:** a Temple cords of 9,432 triangles, where 9,000 is the most. Fine plaits squashed at the rim of a Knott's crown. The Dwarf man's first mirror page running off the end, which is why beards are on the second now. And each style's ornaments, which the mirror and the gate must agree on.
+- **`tests/guise.gd` expects nineteen hairstyles for each woman,** where it expected fourteen, and looks at every page of the mirror with every kind of beard, where it looked at the first.
+- **Together with the eight faces of 0.120:** the hair each of the thirty later faces came with, and all twenty-five new styles on each of them, were looked at from the front and the side. They sit as they do on the first five. The mirror's pictures of faces and beards, and the boards of them, are taken again with this hair.
+- **An older version was tried with the new numbers:** nothing breaks. It shows and keeps the hair the face came with.
+- **Looked at in pictures:** every new style on both bodies, from the front, the side and behind, in dark and light hair. What hangs, over a shirt, plate, a tabard, mail and the painted cloak. Running, swinging, hooded and under a helm. The mirror, as a Human, a Dwarf, a Knott and a Frosk.
+- **Not seen:** anything on a Mac, and the frame rate there.
+
+## 0.122 · Hair like hair
+
+Only looks. [What was made](art/looks/hair/README.md#hair-by-hair)
+
+**Mac route, five minutes alone** (F5).
+1. **Your own traveller first.** Zoom in and turn round slowly. Does it look like hair? Does the shine move with you?
+2. **Plash's mirror.** Try Long and loose, Loose waves and Tight coils. Then a Halfling woman with the Kerchief, which is what her first face comes with.
+3. **Run, turn hard and stop,** with long hair. Does it stay on the shoulders? Does anything come through the cloak?
+4. **Raise the hood and lower it.**
+5. **Stand where there are most people** and watch the frame rate (F8, if you like numbers). Hair has nearly twice the triangles it had, and this is the one thing Linux can't tell.
+6. **Zoom right out.** Can you still tell who has which hair?
+
+- **On Linux with Godot 4.7.2,** [GitHub's full run](https://github.com/jssblngr/mmoconcept/actions/runs/53278111308) is green: every suite and playing together. Here as well, 0 failures: the seven gameplay suites, hair, guise, clothes, worn, cast, crowd, hooded, folk, tibb, character_studio, water, voyage and select, and `tools/life.sh`. Before the change: GitHub's full run on `main`.
+- **`crowd` went red on the way, and was right.** The Frosk crowns have a shader of their own now, and nobody wore it behind the loading screen, so the first Frosk in sight would have cost a hitch. One does now (`firsts.gd`).
+- **`tests/cast.gd` allows a townsperson 32,000 triangles,** where it allowed 30,000. Seren, Rook and Ansel need it. That is a choice, and not a fault put right: [why](decisions.md#2-january--hair-like-hair).
+- **`tests/clothes.gd` asks for loose hair to lie all the way down on plate,** and plaits part of the way. **`tests/hair.gd`** also checks that every hair says which way it runs, in both places it is written. 3,144 checks.
+- **Looked at in pictures:** every style on every body from the front, three-quarters, the side and behind. Long hair and plaits over a shirt, a coat, a cloak, mail, plate and a tabard. Running, swinging, hooded and under a helm. At the size of play. All ten pages of the mirror.
+- **Not seen:** anything on a Mac. It draws hair another way than Linux does here, and the gloss most of all. Frame rate in a crowd.
+
 ## 0.121 · Hooked in the ring
 
 Version 0.121.0, protocol 112, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)

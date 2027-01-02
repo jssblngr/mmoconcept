@@ -1,6 +1,39 @@
-# Thrice Owed · POC 0.121.0
+# Thrice Owed · POC 0.122.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.122 · Five more for each people · 2 January
+
+**Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
+
+On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made again](#0122--hair-like-hair--2-january). Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121.
+
+![One picture of each](art/looks/hair/five-more.jpg)
+
+- **How it was read:** five new styles for each people, its own, the same five for its men and its women. That is 25 styles and 50 pieces. The creator has not confirmed this reading.
+- **Five crowns for the Frosk women** besides, which is a suggestion. The Frosk men still have none: **a question for the creator.**
+- **A Dwarf man's plaits no longer sink into his collar,** the old Forge plaits included.
+- **The price:** 21 MB more in the repository, 83 where the hair was 62. The new pieces have 5,300 triangles on average and 8,950 at most, which is no more than the heaviest before, and a townsperson may still be 32,000.
+- **Why a version:** an older game or server comes to no harm from the new numbers, but it puts the face's own hair in their place, and a choice made there would be lost without a word.
+- **On all eight faces.** The three later ones of every body were looked at in it too.
+- **Beards moved to the mirror's second page,** because sixteen hairstyles and a Dwarf's beards no longer fitted on one.
+- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0122--five-more-for-each-people)
+
+## 0.122 · Hair like hair · 2 January
+
+**Creator direction.** "I'd like for you to improve the overall quality of hair - particularly the long hair styles. They still seem very low quality, blocky, etc. Lets make them much more hair-like. Also the first female halfling hair, the curly hair w/ the headband underneath, doesn't work or look right at all."
+
+On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not tried on a Mac. Only looks change, and it would have needed no version of its own.
+
+![Before, and now](art/looks/hair/before-and-after.jpg)
+
+- **All 118 pieces are made again,** on all ten haired bodies, and the hair of Chum and Tibb. The list, the numbers and what is saved are as they were. The Frosk crowns are untouched.
+- **Long hair is about two hundred narrow locks** in place of some eighty broad strips. They fan out from the crown, turn over the head, go over a shoulder together and end in points. Over mail, plate and a tabard too.
+- **Gloss runs across the hairs,** a band that moves as they turn.
+- **Curls are springs, plaits go over and under, locs are round.** The creator, of the flat curls in an early test: "this one from your test sheet does not look good at all :)"
+- **The Kerchief is right:** a band over the hairline, a fringe before it and the curls behind.
+- **The price:** hair is 4,800 triangles on average where it was 2,600, all of them drawn at any distance, as before. A whole traveller is at most about 29,700, and a townsperson with a beard and a spear 31,900: the test for them allowed 30,000 and allows 32,000 now. **The M1 Air has to say whether a crowd still runs smoothly.**
+- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0122--hair-like-hair)
 
 ## 0.121 · Hooked in the ring · 2 January
 
