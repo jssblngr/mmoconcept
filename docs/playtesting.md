@@ -3773,7 +3773,11 @@ Version 0.116.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.
 3. **Stay a Traveller for a while.** Hunt before you have been to any teacher, then go to Bram. What you learned was saved.
 - *To judge:* is the beginning too fast now to be any fun?
 
-RESULTS
+- **`tests/amulet.gd`, an expectation changed on purpose:** it said that nobody new has one. Now whoever is new has it on, it works before they have a path or a teacher, the pledge doesn't give another, and a Traveller from before finds theirs on coming in. Six lives of random hunting are a Traveller's now. Nothing they learned is lost, and every save opens again. **`tools/amulet.sh`** has the same with a real server and player.
+- **On a real server:** a Traveller saved without an amulet came back to one, somebody new had it on the quay, and somebody who hadn't come back yet had none. A picture of what a newcomer is told: two lines, lower left, which stay under Activity.
+- **The published 0.115.0 game on Linux** was in the world with a Traveller who had no amulet when its server went to 0.116.0. It fetched 0.4 MB, closed, opened again, and 24 seconds later the traveler was back with the amulet on. The releases page was a pretend one.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing, select, amulet, chunking, fallow, lucid, training, care, voyage and `tools/life.sh`. Before the change: GitHub's full run on 0.115.0.
+- **Not tried on a Mac.**
 
 ## 0.115 · The last big download
 
