@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Of the first pictures: "some of those necks are way messed up." They were the ones [the next section](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january) mends, so this is built on top of it, and the three new Alder men got the jaw and the neck the first five got there.
 
-**On the branch `claude/laughing-planck-3w89x2`,** not on `main` yet. It has everything in it that `main` has. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119. Older saves open as they are.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119. Older saves open as they are.
 
 ![Forty-two new faces](art/looks/faces/later.jpg)
 
