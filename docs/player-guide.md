@@ -98,7 +98,8 @@ The same pages open from the buttons at the lower right. They are in four window
 **Keys don't stop you.** You can open a page, pick something up or speak to somebody while running. A click stops you, and so does Esc when nothing is open. Resting, starting a piece of work and the System window stop you too, because you do those standing.
 
 - **In a conversation,** click to stop and stay. If you run on instead, it closes by itself after a few steps. Clicking on somebody stops you and speaks to them.
-- **With the pointer on an open page or a conversation,** you keep going the way you were. Move it off and it steers again. The map is the exception: the pointer steers over it too.
+- **Windows you leave open turn to glass while you run.** You see the world through them, and the pointer steers across them. To use something in one, click to stop, and then click on it.
+- **With the pointer on a conversation,** you keep going the way you were. Move it off and it steers again.
 
 **System** (Esc, or the cog at the lower right) has three pages. **Settings** holds sound, volume, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. **Graphics** is described below. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
 

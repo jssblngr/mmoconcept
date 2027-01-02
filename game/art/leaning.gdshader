@@ -12,6 +12,11 @@ uniform vec4 gold : source_color;
 uniform vec4 night : source_color;
 uniform vec4 mist : source_color;
 uniform float clear = 0.;                 // how much the fog has thinned (lean.gd)
+varying float left;                       // of the whole window, which is glass on the run (satchel.gd)
+
+void vertex() {
+	left = COLOR.a;
+}
 
 float speck(vec2 p) {
 	p = fract(p * vec2(.1031, .1030));
@@ -53,5 +58,5 @@ void fragment() {
 	thick = max(thick, 0.);
 	float full = thick + solid * (1. - thick);
 	vec3 pale = mist.rgb * mix(.74, 1.08, wisps);
-	COLOR = vec4((pale * thick + ground * solid * (1. - thick)) / max(full, .001), full);
+	COLOR = vec4((pale * thick + ground * solid * (1. - thick)) / max(full, .001), full * left);
 }

@@ -59,6 +59,17 @@ func run():
 	print("Stride: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
 
+# A real press of the button, which finds its own way to whatever takes it.
+func press(at: Vector2,twice:=false):
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	event.double_click = twice
+	event.position = at
+	event.global_position = at
+	game.at = at
+	root.push_input(event,true)
+
 # ------------------------------------------------------------ the scene
 
 # Flat out to the west from the open ground, the pointer well ahead.
@@ -141,6 +152,20 @@ func talking():
 	key(KEY_E)
 	check(game.talk.visible and game.talk.speaker=="factor","E speaks to somebody")
 	running("in passing")
+	# In a conversation the pointer is busy, and the way you were going holds.
+	var from: Vector2 = game.at
+	var words: Vector2 = game.talk.get_global_rect().get_center()
+	for i in 8:
+		game.at = from.lerp(words,(i+1)/8.0)
+		go(1)
+	check(game.talk.visible and game.over_window(game.at),"the pointer is on what they say")
+	go(6)
+	running("and you are still going the way you were")
+	off()
+	Residents.put("factor",game.motion.point+Vector2(-2.2,1.3))
+	key(KEY_E)
+	key(KEY_E)
+	check(game.talk.visible,"once more")
 	var ticks := 0
 	while game.talk.visible and ticks<600:
 		go(1)
@@ -172,24 +197,56 @@ func talking():
 	check(not game.talk.visible,"E ends it")
 	Residents.put("factor",home)
 
-# The pointer in a window is busy there. The way you were going holds.
+# A window left open is glass on the run (satchel.gd give_way): seen, steered and
+# clicked through. The first click ends the run, and only then is it solid again.
 func pointing():
 	off()
 	key(KEY_I)
-	var aim: Vector2 = game.at
-	var bag: Vector2 = game.panel.get_global_rect().get_center()
-	for i in 12:
-		game.at = aim.lerp(bag,(i+1)/12.0)
-		go(1)
-	check(game.over_window(game.at),"the pointer is on the satchel")
-	go(12)
-	running("and you are still going the way you were")
-	game.at = size*.5-west()*size.y*.3
-	check(not game.over_window(game.at),"back in the open")
-	go(25)
-	check(game.motion.velocity.normalized().dot(Vector2.RIGHT)>.99,"it steers again")
+	var bag: Rect2 = game.panel.get_global_rect()
+	var aim := bag.get_center()
+	game.panel._process(1)
+	game.at = aim
+	check(bag.has_point(game.at) and not game.over_window(game.at),"the pointer is on the satchel, and not busy there")
+	go(40)
+	check(game.following and game.motion.velocity.normalized().dot(game.screen_heading(aim-size*.5,size.y).normalized())>.99,"it steers through it (%s)" % game.motion.velocity)
+	check(is_equal_approx(game.panel.modulate.a,game.panel.SHEER) and game.panel.get_mouse_filter_with_override()==Control.MOUSE_FILTER_IGNORE,"which the world shows through")
+	check(not game.bar.arranging() and game.windows.pointed()=="","and nothing happens to the bar")
+	var cross: Vector2 = bag.position+game.panel.CLOSE.get_center()
+	press(cross)
+	check(game.panel.visible and not game.following,"a click on its cross ends the run, and no more")
+	for i in 3:
+		game.panel._process(.1)
+	check(game.panel.modulate.a==1.0 and game.bar.arranging(),"standing, it is solid, and the bar can be changed")
+	press(cross,true)
+	check(game.panel.visible and not game.following,"the second of two quick clicks is spare")
+	press(cross)
+	check(not game.panel.visible and not game.following,"the next one closes it")
+	# It doesn't come solid and then fade when it is opened on the run.
+	off()
+	game.panel._process(DT)
 	key(KEY_I)
-	# The map is too large for that, and steers as it always has.
+	check(game.panel.visible and is_equal_approx(game.panel.modulate.a,game.panel.SHEER),"opened on the run, it is glass at once")
+	# A page left open is no reason not to mend yourself. To read one is.
+	var book = game.book
+	var was := [book.profession,book.stone,game.fight.player.health,game.fight.player.ember]
+	book.profession = "Healer"
+	book.stone = true
+	game.fight.player.health = 50
+	game.fight.player.ember = 100
+	check(game.fight.care.equipped(book),"a Healer with their stone out")
+	game.mend_self()
+	check(game.fight.care.self_active,"mends on the run with the satchel open")
+	game.steer(false)
+	game.mend_self()
+	check(not game.fight.care.self_active,"can leave off again after stopping")
+	game.mend_self()
+	check(not game.fight.care.self_active,"and not while standing and reading")
+	book.profession = was[0]
+	book.stone = was[1]
+	game.fight.player.health = was[2]
+	game.fight.player.ember = was[3]
+	key(KEY_I)
+	# The map as well.
 	off()
 	key(KEY_M)
 	game.at = size*.5-west()*size.y*.3

@@ -54,6 +54,14 @@ const EMBER := Color("ffd98a")
 var own := TRAVELER          # its pages
 var breadth := WIDE
 var loose := false           # it stands by itself, out of the row (map_window.gd)
+# While they run it is a pane of glass (creator, 2 January): the world shows through,
+# and the pointer steers and clicks through it. A click ends the run, as anywhere, and
+# then it is solid and can be used. It goes by whether they are running and not by how
+# fast, or it would flicker at every tree they run into.
+const SHEER := .5            # how much of it is left to see
+const FADES := .25           # seconds
+var glass := false
+var fresh := false           # solid again, and nobody has clicked on it yet
 var page := "character"
 var book
 var coast                    # for the Abilities page: what is in hand, and the bar
@@ -236,7 +244,28 @@ func settle():
 func typing() -> bool:
 	return visible and guest!=null and page=="travelers" and guest.typing()
 
+func give_way(on: bool,dt: float):
+	if on!=glass:
+		glass = on
+		fresh = not on
+		mouse_behavior_recursive = MOUSE_BEHAVIOR_DISABLED if on else MOUSE_BEHAVIOR_INHERITED
+		hover = Vector2(-1,-1) if on else get_local_mouse_position()
+		turning = false
+		queue_redraw()
+	var to := sheer() if glass else 1.0
+	modulate.a = move_toward(modulate.a,to,dt/FADES) if visible else to
+
+# Two quick clicks to stop are one too many, and the second does nothing here.
+func spare(press: InputEventMouseButton) -> bool:
+	var first := fresh
+	fresh = false
+	return first and press.double_click
+
+func sheer() -> float:
+	return SHEER
+
 func _process(dt):
+	give_way(coast!=null and coast.following and not loose,dt)
 	# An arrow is gone, or what was on the hook.
 	if visible and page in ["character","satchel"] and ammo()!=loaded:
 		loaded = ammo()          # also when there is no place for it any more
@@ -320,6 +349,8 @@ func _gui_input(event):
 		return
 	if not event.pressed:
 		turning = false
+		return
+	if spare(event):
 		return
 	var p: Vector2 = event.position
 	if CLOSE.has_point(p):

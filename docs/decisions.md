@@ -873,7 +873,7 @@ These names had a quick search each, not a trademark check. Players read them no
 
 - **A click is what stops you.** While a conversation is open, the first click stops you and leaves it open, and the next closes it. Clicking on somebody stops you and speaks to them, so there are two ways to talk: **E** in passing, a click to stay.
 - **A conversation reaches 6 metres,** not 3. At a full run you are past somebody in under a second, too short to read a line. Now it lasts a little over a second. You still have to be within 2.65 metres to begin one.
-- **The pointer on an open page doesn't steer.** Otherwise pointing at a shirt would send you running at your satchel, which is a good reason to have stopped you before. You hold the course you were on a third of a second before the pointer got there, about when it set off. The map reaches almost to the middle of the screen, so there it still steers.
+- **The pointer on an open page doesn't steer.** Otherwise pointing at a shirt would send you running at your satchel, which is a good reason to have stopped you before. You hold the course you were on a third of a second before the pointer got there, about when it set off. The map reaches almost to the middle of the screen, so there it still steers. *Changed by the creator [on 2 January 2027](#2-january--glass-on-the-run): it steers over every window, and only a conversation holds your course.*
 - **Esc does one thing at a time:** it closes what is open, then stops you, then opens System. It used to close and stop at once.
 - **Still standing:** resting, having your wounds tended, starting a work, the System window, full screen.
 - **V too.** The view turns under you and you go on the same way across the screen, which is a new way across the land.
@@ -2032,6 +2032,8 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **No title on it.** "Thrice Owed" could stand there, as a film shows its name after the first scene. The place where you land stands there now. *To decide.*
 - **In port the captain is asked something else,** not less: where she goes now. Her answer is new, and the creator hasn't read it.
 
+- **The view drew slowly nearer to the land while one slept.** *The creator, on 2 January: "a shaking to it. it gave me a headache. Just make it static". It stands still.*
+
 ## 1 January · Only the nearest drawn
 
 **Creator direction.** "Beyond 100 players + 100 enemies when the game starts slowing markedly, can we implement a system that just causes excess players or creates to not render. That the game only renders the closer x amount of models closest to the player?" Then, offered a measurement first: "Add the Mac test".
@@ -2235,3 +2237,26 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not the Healer's moonstone.** That was what Healers carried in the hand before the [ember](icons-and-textures.md), and it stays in reserve. If it ever comes back, the two need different names.
 
 **Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.
+
+## 2 January · Glass on the run
+
+*After 0.114, without a new version.*
+
+**Creator direction.** "if leaving certain panels open, but I'm actively running, the running + cursor should continue over those panels. Also maybe while actively moving, those panels become translucent? And solid if I'm not running and clicking on them? Push back if my ideas aren't sound or that it will raise other issues".
+
+**It is sound, and simpler than what there was.** Until now whoever had the pointer on the satchel kept to the way they were going, so that things in it could be used on the run. That was a choice made here in 0.59.1, not the creator's. One rule is easier to learn than two: on the run a window is glass, and standing it is a window.
+
+**What it costs.** Nothing in a window can be used on the run. What one needs there is on the bar.
+
+**What else it would have raised, and what was done.**
+- **It goes by whether one is running, not by how fast.** Every tree and every fight brings one to a halt for a moment, and the windows would flicker. They take a quarter of a second to change.
+- **A number pressed over the satchel puts that thing on the bar.** On the run that would happen by accident, in the middle of a fight. It doesn't any more, and the bar can't be rearranged there either.
+- **Mending oneself was refused with a window open.** On the run it isn't now. Standing it still is.
+- **Two quick clicks to stop** would have put something on or off with the second. That one does nothing.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Half is left to see.** `SHEER` in [satchel.gd](../game/satchel.gd) is the number.
+- **The map beside the others is glass too.** One that has been put somewhere by hand is not: it has its own slider, and can be dragged on the run as before.
+- **A conversation stays solid and holds your course.** Somebody is waiting for an answer, and it closes by itself after 6 metres.
+- **The development list stays solid as well,** because its buttons are for pressing on the run.
+

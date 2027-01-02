@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.114 · Glass on the run · 2 January 2027
+
+![The map and the satchel, standing and running](art/interface/glass.jpg)
+
+- **Leave your windows open and run.** They turn to glass: you see the world through them, and you steer straight across them. Click to stop, and they are solid again.
+- **To use something in a window, stop first.** The first click stops you, the next one is for the window. On the run there is your bar.
+- **A Healer can mend themselves with a window open,** as long as they are running.
+- **The picture while you sleep aboard the Marigold stands still.**
+- **You can hear the rats below deck in a shared world,** and your blade, and your own steps.
+- **Nobody has to update together.** Travelers keep everything.
+
 ## 0.114 · A piece of the moon · 2 January 2027
 
 ![The Moonstone amulet in the satchel: blue during the beta, and plain stone as a keepsake](art/interface/amulet.jpg)

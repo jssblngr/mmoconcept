@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.114 · Glass on the run.** Windows left open turn to glass while you run, and you steer straight across them. And the rats below deck can be heard.
+
 **0.114 · A piece of the moon.** For a closed beta: a Moonstone amulet with which everything teaches you far more, for as long as the test lasts.
 
 **0.113 · Both hands.** A fishing rod and a bow are things in your satchel, and take two hands. Bait, lures and arrows have a place of their own.

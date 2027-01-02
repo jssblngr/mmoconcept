@@ -2,6 +2,21 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.114 · Glass on the run · 2 January
+
+**Creator direction.** "the rats below deck don't make sounds when you attack them". "The marigold splash screen when you sleep has a shaking to it. it gave me a headache. Just make it static :)" And: "if leaving certain panels open, but I'm actively running, the running + cursor should continue over those panels. Also maybe while actively moving, those panels become translucent? And solid if I'm not running and clicking on them?", with "Push back if my ideas aren't sound".
+
+**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the game itself changes: version, protocol, archive and tile check as in 0.114, no save, and nobody has to update together.
+
+![The map and the satchel, standing and running](art/interface/glass.jpg)
+
+- **Windows left open are glass while you run.** The world shows through, and the pointer steers and clicks through them. A click stops you, as anywhere. Then they are solid, and the next click is for what is in them.
+- **The price:** nothing in the satchel can be used on the run any more without stopping first. The bar and its numbers can.
+- **Three things that stood in the way of leaving them open are gone.** A number pressed on the run no longer puts what the pointer is on into that place of the bar. The bar can't be rearranged on the run. And a Healer can mend themselves with a window open.
+- **The picture while you sleep stands still.**
+- **Aboard ship there is something to hear in shared play.** There was nothing at all, no rats, no blade and no steps, and F8, F1 and F2 did nothing. Alone it was always right.
+- [Choices, and what is still open](decisions.md#2-january--glass-on-the-run) · [How it works](technical-architecture.md#after-0114--glass-on-the-run) · [Tests and a Mac route](playtesting.md#after-0114--glass-on-the-run)
+
 ## 0.114 · A piece of the moon · 2 January
 
 **Creator direction.** For the closed beta: "I'd like to be able to progress to high end within a few days or a week", by a piece of jewellery with "huge exp bonuses". And: "testers do not keep their ranks when the beta ends, and ranks may reset several times throughout the closed beta also in order to test things. After closed beta, they retain their necklace but it no longer gives a bonus." Then, of what it should be: "a small chunk of moon", named Moonstone Amulet.
@@ -164,7 +179,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 ![As it is in the game](art/passage/asleep.jpg)
 
 - **A painting in place of a picture of the game.** She is under way by moonlight with only the captain awake, and the lighthouse and Pebblewick are ahead. [How it was made, and what is in it](art/passage/landfall/README.md).
-- **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view draws very slowly nearer to the land. The sleep takes a second and a half longer, so that there is time to look.
+- **It is shown at full strength,** where the old one was dimmed by a third for the words. They stand lower now, on dark water, and the view drew very slowly nearer to the land, until [2 January](#after-0114--glass-on-the-run--2-january). The sleep takes a second and a half longer, so that there is time to look.
 - **It is in memory only while somebody is aboard.** The old one was there for everybody, always.
 - **The captain's questions** are in three lists: always, at sea, in port. In port she can be asked where she goes now. Nobody else aboard had the same trouble.
 - [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)

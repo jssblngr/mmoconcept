@@ -15,6 +15,8 @@ extends RefCounted
 # The map can be taken out of that row, to be kept in sight while running about. Then it
 # is loose, and no longer one of opened: nothing makes room for it or closes it but M
 # and its cross, and whatever asks whether anything is open isn't told of it.
+#
+# Those in the row can be left open on the run as well. They are glass then.
 
 const Window_ = preload("res://satchel.gd")
 const MapWindow = preload("res://map_window.gd")
@@ -118,10 +120,10 @@ func pointed() -> String:
 			return window.pointed()
 	return ""
 
-# Whether the pointer is busy in one of them at this spot of the screen. The map is so
-# large that somebody who runs goes on steering over it, unless they have hold of it.
-func over(at: Vector2) -> bool:
-	return chart.busy() or opened.any(func(window): return window!=chart and window.get_global_rect().has_point(at))
+# Whether the pointer has hold of a loose map, the one thing here that can be worked while
+# running. All the others are glass then (satchel.gd give_way), and it steers through them.
+func busy() -> bool:
+	return chart.busy()
 
 # How far to the right the rest of the screen is free.
 func edge() -> float:
