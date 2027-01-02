@@ -111,8 +111,8 @@ func fitted(id: String,body: String,folder: String):
 		on[slot] = id
 		actor.dress(on.Mantle,on.Head,on.Shirt,on.Pants,on.Boots,false,false,on.Gloves)
 		check(actor.skeleton.has_node("Worn"+slot),name+" with all the rest")
-		on = {"Mantle":"","Head":"","Shirt":"flax","Pants":"","Boots":"","Gloves":""}
-		actor.dress("","","flax","","",false,false,"")
+		# A plain shirt is a garment like the rest.
+		actor.dress("","","" if slot=="Shirt" else "flax","","",false,false,"")
 		check(not actor.skeleton.has_node("Worn"+slot),name+" comes off")
 	check(Worn.hides(id,body).get_size()==Vector2i(1024,1024),name+" says what it hides")
 	actor.free()
@@ -145,9 +145,12 @@ func run():
 	for id in Book.ITEMS:
 		if Book.ITEMS[id].has("dye"):
 			var c := Color(Book.ITEMS[id].dye)
-			check(c.r*.299+c.g*.587+c.b*.114<BRIGHT,id+" is no white dye")
+			# The healer's own is, and nobody else may wear it (rules).
+			check((c.r*.299+c.g*.587+c.b*.114<BRIGHT)==(id!="white"),id+" is no white dye, unless it is the healer's linen")
 	gowns()
 	finds()
+	tucked()
+	hands()
 	rules()
 	print("Worn: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
@@ -200,6 +203,44 @@ func finds():
 			check(many[0]>many[1],"a cord for cropped hair, none for long: %s" % [many])
 		actor.free()
 
+# How low a shirt hangs in the middle. A Frosk's sleeves hang lower than that.
+func front_hem(mesh: ArrayMesh) -> float:
+	var arrays := mesh.surface_get_arrays(0)
+	var low := 9.0
+	for i in arrays[Mesh.ARRAY_INDEX]:
+		var p: Vector3 = arrays[Mesh.ARRAY_VERTEX][i]
+		if absf(p.x)<.05:
+			low = minf(low,p.y)
+	return low
+
+# A plain shirt goes inside the band of a skirt, and comes out again with it (docs/clothing.md).
+func tucked():
+	for body in Book.BODIES:
+		if body in Book.VEILED:
+			continue
+		var actor := Traveler.new()
+		actor.set_body(body)
+		actor.geared = true
+		root.add_child(actor)
+		actor.set_guise(Guise.plain(body))
+		actor.dress("","","flax","slate","",false,false,"")
+		var out: MeshInstance3D = actor.skeleton.get_node("WornShirt")
+		var low := front_hem(out.mesh)
+		check(not out.get_meta("file").ends_with("_tucked"),body+" has it over trousers")
+		for skirt in ["skirt_long","skirt_short"]:
+			if Book.barred(skirt,body) or not Worn.cut(skirt,body):
+				continue
+			actor.dress("","","flax",skirt,"",false,false,"")
+			var shirt: MeshInstance3D = actor.skeleton.get_node("WornShirt")
+			var band: AABB = actor.skeleton.get_node("WornPants").mesh.get_aabb()
+			check(shirt.get_meta("file").ends_with("_tucked") and front_hem(shirt.mesh)>low+.03,"%s has it in %s" % [body,skirt])
+			check(front_hem(shirt.mesh)<band.end.y and torn(shirt.mesh.surface_get_arrays(0))==0,"%s has no gap above %s" % [body,skirt])
+			actor.dress("","","fine_shirt",skirt,"",false,false,"")
+			check(not actor.skeleton.get_node("WornShirt").get_meta("file").ends_with("_tucked"),"%s wears another shirt over %s" % [body,skirt])
+			actor.dress("","","flax","slate","",false,false,"")
+			check(not actor.skeleton.get_node("WornShirt").get_meta("file").ends_with("_tucked"),"%s has it out again after %s" % [body,skirt])
+		actor.free()
+
 func corners(piece: MeshInstance3D) -> int:
 	return piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 
@@ -244,7 +285,81 @@ func gowns():
 	b.bag["common_dress"] = 1
 	check(not b.change("common_dress",false) and b.worn.Shirt!="common_dress","a dress is for women")
 
+# How much of each hand, left and right, is inside what hangs on the hips, as somebody stands now. tools/looks/hands_aside.gd asks too.
+static func in_cloth(actor: Node3D) -> Array:
+	var rig: Skeleton3D = actor.skeleton
+	var wide := {}  # How far out the cloth is, by height and by how far forward.
+	for slot in ["WornPants","WornShirt"]:
+		if rig.has_node(slot):
+			for p in stood(rig.get_node(slot),rig,false):
+				var at := Vector3i(roundi(p.y/.02),roundi(p.z/.025),signi(roundi(p.x*1e5)))
+				wide[at] = maxf(wide.get(at,0.0),absf(p.x))
+	var inside := [0.0,0.0]
+	var all := [0,0]
+	for p in stood(rig.get_node("Under"),rig,true):
+		var side := int(p.x>0)
+		var out := 0.0
+		for y in [-1,0,1]:
+			for z in [-1,0,1]:
+				out = maxf(out,wide.get(Vector3i(roundi(p.y/.02)+y,roundi(p.z/.025)+z,signi(roundi(p.x*1e5))),0.0))
+		all[side] += 1
+		inside[side] += float(out>absf(p.x))
+	return [inside[0]/maxi(all[0],1),inside[1]/maxi(all[1],1)]
+
+# Where the corners of a piece are as somebody stands now: those of the hands, or all but those of the arms.
+static func stood(piece: MeshInstance3D,rig: Skeleton3D,hands: bool) -> Array:
+	var arrays := piece.mesh.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var n := bones.size()/at.size()
+	var moves := []
+	var counts := []
+	for i in piece.skin.get_bind_count():
+		var bone := piece.skin.get_bind_bone(i)
+		bone = bone if bone>=0 else rig.find_bone(piece.skin.get_bind_name(i))
+		moves.append(rig.get_bone_global_pose(bone)*piece.skin.get_bind_pose(i))
+		var part := rig.get_bone_name(bone).left(-1).rstrip("0123456789")
+		counts.append(float(part in (["Hand","Thumb","Index","Middle","Ring","Little"] if hands else ["Arm","Elbow","Roll","Hand"])))
+	var drawn := {}
+	for i in arrays[Mesh.ARRAY_INDEX]:
+		drawn[i] = true
+	var out := []
+	for i in drawn:
+		var share := 0.0
+		var p := Vector3.ZERO
+		for k in n:
+			share += weights[i*n+k]*counts[bones[i*n+k]]
+			p += weights[i*n+k]*(moves[bones[i*n+k]]*at[i])
+		if share>.9 if hands else share<.4:
+			out.append(p)
+	return out
+
+# Hands hang outside what is on the hips. The creator found a Frosk's left one inside her skirt.
+func hands():
+	var still = preload("res://player.gd").new()
+	for body in Book.BODIES:
+		if body in Book.VEILED:
+			continue
+		var actor := Traveler.new()
+		actor.set_body(body)
+		actor.geared = true
+		root.add_child(actor)
+		actor.set_guise(Guise.plain(body))
+		for outfit in [["flax","slate"],["fine_shirt","slate"],["quilted_coat","slate"],["flax","skirt_short"],["flax","skirt_long"],["common_dress",""]]:
+			if Book.barred(outfit[0],body) or outfit[1]!="" and Book.barred(outfit[1],body):
+				continue
+			actor.dress("","",outfit[0],outfit[1],"",false,false,"")
+			for i in 5:
+				actor.pose(Vector2.ZERO,1.0/60,still,false)
+			var inside := in_cloth(actor)
+			check(inside.max()<.06,"both hands of %s are outside %s: %s" % [body," and ".join(outfit),inside])
+		actor.free()
+
 func rules():
+	var healers := Book.new()
+	healers.bag["white"] = 1
+	check(healers.profession!="Healer" and not healers.change("white",false) and healers.worn.Shirt!="white","a healer's linen is a healer's")
 	# Who can wear what.
 	check(Book.barred("hide","halfling_f")!="" and Book.barred("surf","thoom_m")!="" and Book.barred("hide","fen_m")=="","no boots on Halflings and Frosk")
 	check(Book.barred("crown","fen_f")=="" and Book.barred("crown","thoom_f")=="","a circlet is no hat")

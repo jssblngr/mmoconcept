@@ -16,6 +16,7 @@ var present := PackedByteArray()
 var shown := {}                  # place in the roster -> tick
 var fresh := {}                  # names told of since the last frame -> every how many rounds
 var newest := -1
+var own := -1                    # this client's traveller's number
 var middle := Vector2i.ZERO      # the square this client's traveller is in
 var paces: Array = Picture.PACES[0]
 
@@ -27,6 +28,17 @@ func clear():
 	fresh.clear()
 	present.fill(0)
 	newest = -1
+
+# Whose number that is, "" for nobody one knows of.
+func called(number: int,who: String) -> String:
+	return who if number==own and number>=0 else looks[number][0] if looks.has(number) else ""
+
+# And the number of somebody by name, or -1.
+func number_of(who: String) -> int:
+	for number in looks:
+		if looks[number][0]==who and people.has(number):
+			return number
+	return -1
 
 func learn(bytes: PackedByteArray):
 	var s := StreamPeerBuffer.new()
@@ -69,6 +81,7 @@ func take(bytes: PackedByteArray,places: Dictionary,who: String) -> Array:
 	if main:
 		newest = tick
 		mine = s.get_u16()
+		own = mine
 		s.get_u8()
 		row = Protocol.get_row(s,places)
 		middle = Vector2i((row[0]/Picture.SQUARE).floor())
@@ -174,7 +187,7 @@ func read_block(s: StreamPeerBuffer,tick: int,mine: int):
 
 static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 	var row := []
-	row.resize(47)
+	row.resize(48)
 	row[0] = base+Vector2(s.get_u16(),s.get_u16())/Picture.GRAIN
 	row[1] = Vector2.ZERO
 	row[2] = Picture.way_of(s.get_u16())
@@ -242,7 +255,7 @@ static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 
 static func read_look(s: StreamPeerBuffer) -> Array:
 	var row := []
-	row.resize(46)
+	row.resize(48)
 	for k in [9,10,15,21,22,23,27,28]:
 		var n := s.get_u8()
 		row[k] = Protocol.STRINGS[n] if n<Protocol.STRINGS.size() else ""
@@ -265,10 +278,11 @@ static func read_look(s: StreamPeerBuffer) -> Array:
 		for i in Protocol.Guise.FIELDS.size():
 			numbers.append(s.get_u8())
 		row[34] = Protocol.Guise.tidy(row[25],numbers)
+	row[47] = [s.get_u8(),s.get_u8(),s.get_u8(),s.get_u16()] if marks&128 else []
 	row[44] = Protocol.torch_from(s.get_u8()) if Protocol.TORCH in [row[27],row[28]] else 0.0
 	return row
 
-const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39,41,42,43,44]
+const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39,41,42,43,44,47]
 static func put_on(row: Array,look: Array):
 	for k in LOOK:
 		row[k] = look[k]

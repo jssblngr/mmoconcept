@@ -124,7 +124,7 @@ def sculpt(name, lines, c):
     h += (.016 + .02 * old) * noise(c, 1.5, 21, 2) * f + .008 * noise(c, .55, 22, 2)
     if old > .3:
         h += .012 * old * noise(c * [1, .55, 1], .32, 23, 3) * step(-y, -1, 6)
-    return h, np.maximum(d1, d2)
+    return h, np.maximum(d1, d2) * MEN[name].get("inked", 1)
 
 
 def grain(name, c, d):

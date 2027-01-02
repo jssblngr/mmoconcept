@@ -360,7 +360,7 @@ func sun_and_cloud():
 		stand(b,Vector2(1440,3930))
 		meet(g,"keeper")
 		var no := act(g,"answer","keeper","glass")
-		check(no.message==Coal.DATA.keeper.night and glass.asked=="","and the keeper says so")
+		check(no.message==Coal.DATA.keeper.night.format({"wait":Coal.till_morning(w.clock.hour)}) and not "{" in no.message and glass.asked=="","and the keeper says so")
 	# Under an ordinary sky the clouds pass. How long is the wait?
 	var weather = w.weather
 	var blocked := 0

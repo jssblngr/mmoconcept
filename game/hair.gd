@@ -269,6 +269,57 @@ static func tuck(rig: Skeleton3D, away: bool):
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
 	if hair:
 		hair.set_blend_shape_value(0,1.0 if away else 0.0)
+	drape(rig)
+
+# By item: how much of the way hair hangs down to where it would lie on a shirt (on_shirt()).
+const STANDS_OFF := {"plate_chest":.6,"requited_chest":.6,"sun_tabard":.5}
+const ON_A_CLOAK := .5
+
+# Long hair was laid on the thick cloak each figure is painted in. In clothes it is laid on the shirt
+# instead (tools/looks/hair_shirt.py): without that a plait stood out in the air where the painted
+# cloak had been. Called for every change of hair, hood and clothes.
+static func drape(rig: Skeleton3D):
+	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
+	var shape := hair.find_blend_shape_by_name("Shirt") if hair else -1
+	if shape>=0:
+		hair.set_blend_shape_value(shape,0.0 if rig.get_meta("hooded",false) else on_shirt(rig))
+
+# How much of the way down to a shirt hair hangs: only part of it over a cloak, or over what stands
+# off the shoulders further than a shirt does, or a plait would go in under that.
+static func on_shirt(rig: Skeleton3D) -> float:
+	var gear: Array = rig.get_meta("gear",[])
+	if gear.is_empty():
+		return 0.0
+	var least := ON_A_CLOAK if gear[3]!=0 else 1.0
+	for piece in rig.get_children():
+		if piece.has_meta("item"):
+			least = minf(least,STANDS_OFF.get(piece.get_meta("item"),1.0))
+	return least
+
+# How far each corner of a piece goes for that, from where it is on this skull: two lists, only
+# of those that go anywhere or lie within reach of one of these points.
+static func moves(hair: MeshInstance3D,near: Array,reach: float) -> Array:
+	var shape := hair.find_blend_shape_by_name("Shirt")
+	if shape<0:
+		return [[],[]]
+	var level := hair.find_blend_shape_by_name("Even")
+	var at: PackedVector3Array = hair.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var shapes := hair.mesh.surface_get_blend_shape_arrays(0)
+	var whole: bool = hair.mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED
+	var to: PackedVector3Array = shapes[shape][Mesh.ARRAY_VERTEX]
+	var flat: PackedVector3Array = shapes[level][Mesh.ARRAY_VERTEX] if level>=0 and hair.get_blend_shape_value(level)>0.0 else PackedVector3Array()
+	var box := AABB(near[0],Vector3.ZERO)
+	for p in near:
+		box = box.expand(p)
+	box = box.grow(reach)
+	var from := []
+	var by := []
+	for i in at.size():
+		var p := at[i] if not flat else flat[i] if whole else at[i]+flat[i]
+		if box.has_point(p):
+			from.append(p)
+			by.append(to[i]-at[i] if whole else to[i])
+	return [from,by]
 
 # Loose ends lag behind the head, once a frame after the clip is sampled. travel is
 # the step taken in the world, as drape_cloth.gd has it. One spring for the whole

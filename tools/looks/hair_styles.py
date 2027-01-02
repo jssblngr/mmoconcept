@@ -515,7 +515,7 @@ def braid(g, pts, radius, N=None, shade=1., sway=0., squash=.85, period=4.5, per
     """Hair plaited, and not a picture of it: three strands that go over and under one another along a line. radius: a number
     or (ts, values). period: how long it takes a strand to come back to its side, in radii. per: how many bends it has in that."""
     L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]); total = L[-1]; face = g.facing(pts) if N is None else np.broadcast_to(N, pts.shape); rad = lambda t: radius * np.ones(np.shape(t)) if np.isscalar(radius) else np.interp(t, *radius)
-    u = np.linspace(0, 1, 400); turns = np.concatenate([[0], np.cumsum(total / 399 / (period * (rad(u)[1:] + rad(u)[:-1]) / 2))]); n = max(int(np.ceil(turns[-1] * per)), 6); t = np.interp(np.linspace(0, turns[-1], n + 1), turns, u); ph = np.interp(t, u, turns)
+    u = np.linspace(0, 1, 400); turns = np.concatenate([[0], np.cumsum(total / 399 / (period * (rad(u)[1:] + rad(u)[:-1]) / 2))]); n = g.again(max(int(np.ceil(turns[-1] * per)), 6)); t = np.interp(np.linspace(0, turns[-1], n + 1), turns, u); ph = np.interp(t, u, turns)
     at = lambda M: np.stack([np.interp(t * total, L, M[:, k]) for k in range(3)], 1)
     C, F = at(pts), unit(at(face)); D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, F)); F = unit(np.cross(B, D)); r = rad(t); x, y, pw, ph_ = SHEET["slick"]; first = g.rng.random() / 3
     around = np.pi * 2 * np.arange(sides) / sides + np.pi / 2
@@ -539,7 +539,7 @@ def rope(g, pts, radius, strip="plait", begin=.84, tie="cord", tip=.045, shade=1
     g.mark("end", pts[cut], g.facing(pts)[cut] if N is None else N[cut], pts[cut] - pts[cut - 2], radius * .74)
     with carried(g, pts, sway, rests=rests):
         if strip == "plait": braid(g, q, ([0, .10, .55, 1.], [radius * begin, radius * 1.06, radius, radius * .66]), N=nn, shade=shade, squash=squash + .10, sway=sway, sides=sides - 1)
-        else: g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or max(int(L / s / .030), 5), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
+        else: g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or g.again(max(int(L / s / .030), 5)), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
         if tip:
             end = pts[cut:]; binding(g, pts[cut], pts[cut] - pts[cut - 2], radius * .74, .016 * s, "bead" if bead else tie)
             run = np.stack([np.interp(np.linspace(0, 1, 7), np.linspace(0, 1, len(end)), end[:, k]) for k in range(3)], 1) if len(end) > 2 else np.array([pts[cut] + (pts[cut] - pts[cut - 2]) * t for t in np.linspace(0, 1, 7)])
@@ -620,7 +620,7 @@ def side_braid(g, start, to, radius=.0065, lift=.004, sag=.3, segs=14, every=.17
 
 def half_up(g):
     """Long and loose, with a braid from each temple meeting behind in a cord."""
-    s = g.size; under(g); draping(g, .50, wander=.12, odds=STRAIGHT, rows=((.72, .046, -.0095, 2, .052, DEEP_FALLS), (.34, .030, -.0040, 3, .040, FALLS), (None, .0205, .0, 3, .034, FALLS))); g.E = g.E + .002 * s
+    s = g.size; under(g); draping(g, .50, wander=.12, odds=STRAIGHT, fine=.75, rows=((.72, .046, -.0095, 2, .052, DEEP_FALLS), (.34, .030, -.0040, 3, .040, FALLS), (None, .0205, .0, 3, .034, FALLS))); g.E = g.E + .002 * s
     for side in (1., -1.):
         for a, r in ((38, .072), (56, .098)): end, n = side_braid(g, (side * a, r), (side * 178, .098), radius=.0068, segs=11)
     n = g.out(180., .1 * s)[0]; q = g.comb_out([180.], [.098 * s], lambda p, a, rho, d, N: np.stack([-(p[:, 0] - g.h.C[0]) / s * 9, 0 * a - 1, 0 * a], -1), np.array([.26 * s]), steps=26)[0]; line, up = g.frame(q[:, 0], q[:, 1]); line = line + up * .0075 * s
@@ -653,7 +653,7 @@ def short_curls(g):
 def curl(g, C, N, radius=.0065, width=.0115, pitch=.027, turn=1., begin=0., strip=None, shade=1., sway=.25, per=7, root=.25, tip=.85, slack=0.):
     """One curl: a ribbon of hair wound round a line C that it rests on, N the way out from the head. per: how many bends in
     each turn of it. Its inner side lies in its own shadow. slack: how much wider it opens toward the end."""
-    s = g.size; L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); n = max(int(round(L[-1] / (pitch * s) * per)), 4); t = np.linspace(0, 1, n + 1)
+    s = g.size; L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); n = g.again(max(int(round(L[-1] / (pitch * s) * per)), 4)); t = np.linspace(0, 1, n + 1)
     at = lambda M: np.stack([np.interp(t * L[-1], L, M[:, k]) for k in range(3)], 1)
     c, out = at(C), unit(at(N)); D = unit(np.gradient(c, axis=0)); X = unit(out - (out * D).sum(1, keepdims=True) * D); Y = np.cross(D, X); an = turn * t * L[-1] / (pitch * s) * 2 * np.pi + begin
     r = radius * s * np.interp(t, [0, .22, .8, 1.], [root, 1., 1. + slack * .7, tip + slack]); R = X * np.cos(an)[:, None] + Y * np.sin(an)[:, None]; P = c + R * r[:, None] + X * (r * .85)[:, None]

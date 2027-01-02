@@ -17,6 +17,7 @@ var streak: Node3D
 var selected := false
 var ring: MeshInstance3D
 var shot := -1              # the last of their arrows seen to leave (archery.gd)
+var felt := -1              # and of what they did to show how they feel (feelings.gd)
 
 func setup(who,row,me:=""):
 	point = row[0]
@@ -114,6 +115,8 @@ func move(coast,dt):
 		away -= dt
 		visible = false
 	if not visible:
+		felt = -1
+		heard = null
 		owed = 0.0
 		walked = Vector2.ZERO
 		return
@@ -121,6 +124,8 @@ func move(coast,dt):
 		heard = row
 		if row.size()>=33:
 			follow_shot(coast,row[32],storey)
+		if row.size()>47:
+			coast.feelings.heed(self,row[47],name_tag)
 	walked += point-before
 	owed += dt
 	Soak.into(self,point,point!=before,dt)

@@ -29,6 +29,8 @@
 	],
 	"sella": {
 		"gives": "Hold out your left hand. It’s only coal. It won’t light, everybody tries. Keep it on you, and be some use to people here. They’re forever losing things. It notices.",
+		"knows": "Hold out your left hand. It’s only coal. Oh. It’s not as cold as it was. Who have you been helping? No, don’t tell me. Go on as you are. It notices.",
+		"handed": "Sella gives you a black coal.",
 		"waits": [
 			"Still cold? So would you be. Go about the town and ask who’s missing what. Nothing grand. It doesn’t care for grand.",
 			"It’s thinking about it. Go on as you are. Anybody will do. They don’t have to deserve it.",
@@ -57,7 +59,8 @@
 		"told": "How should I know? One goes up and walks the brass ring, and keeps the shiny bit in front. One stands in the warm spot down here, and when it wanders off, they go after it. Ridiculous.",
 		"ask": "Would you hold the glass for me?",
 		"cold": "On that? I’ve tried it on cold coal. Twice. It just lies there. It wants waking up first, they say. I don’t know who they are.",
-		"night": "It doesn’t do that at night. At night it only shines. Come back when it’s eating. By day, when you can see your own feet.",
+		"night": "It doesn’t do that at night. At night it only shines. Come back when it’s eating. That’s {wait} from now. There’s a line on the floor up there, in brass, if you like lines.",
+		"wait": [[0, "a few minutes"], [8, "ten minutes"], [15, "twenty minutes"], [25, "half an hour"], [38, "three quarters of an hour"]],
 		"cloud": "I’ll hold it. But that’s cloud up there, and it won’t eat cloud. Fussy. A fire would burn anything. Wait down here.",
 		"busy": "There’s somebody up there with it already. Good. Let them. My knees are having a lovely time.",
 		"yes": "I’ll hold it. I’m not saying I agree with it. I’ve a rope. Stand in the warm spot, and when it wanders, go after it. It’s quicker if you bring somebody. I’m old.",

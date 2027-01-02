@@ -6,6 +6,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Refuge = preload("res://refuge.gd")
+const Barley = preload("res://barley.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
@@ -810,6 +811,7 @@ var glints := 0
 var visits := []
 var rats := 0
 var paid := false
+var hill := 0                # red ones, for Corrie (barley.gd). Saved, and never sent
 var focus := ""
 var lessons := {"Endurance":0,"Poise":0}
 var fight
@@ -1190,12 +1192,21 @@ func learn(kind: Dictionary,amount:=-1) -> int:
 	# Kinds marked errand in creatures.json count toward the host's wage.
 	if kind.get("errand",false):
 		rats += 1
+	if not spared and amount!=0:
+		Barley.fell(self,kind)
 	var gain := gain_for(kind) if amount<0 else amount
 	return absorb(gain)
 
-func warn_exhausted():
-	if fight:
-		fight.log_event(Training.title(exhausted)+" training material exhausted.")
+# A set has run out, or there was something to learn and nothing to learn it with. What is
+# learned meanwhile is lost (the creator, 2 January 2027), so the log says so, and what to do.
+func warn_exhausted(lost:=false):
+	if not fight:
+		return
+	var more: bool = Training.remaining(exhausted,lessons)!=0
+	var switch: bool = materials.keys().any(func(skill): return skill!=exhausted and lesson_end(skill)>level(skill) and Training.eligible(profession,skill,lessons))
+	var who: Dictionary = load("res://residents.gd").PEOPLE.get(Training.teacher(profession,exhausted),{})
+	var line := Content.hint("experience_lost" if lost else "materials_out")+" "+Content.hint("materials_"+("more" if more else "last")+("_switch" if switch else ""))
+	fight.log_event(line.format({"skill":Training.title(exhausted),"teacher":who.title.get_slice("  ·  ",0) if who else "your teacher"}))
 
 # What the next lesson takes in the skill being trained, or in the most
 # advanced one. Nothing for somebody with neither. The Earth reckons in it.
@@ -1213,6 +1224,39 @@ var spared := false
 func absorb(gain: int) -> int:
 	if spared:
 		return 0
+	var theirs := settle(gain)
+	if gain>0 and theirs==0:
+		return 0
+	gain = theirs
+	if not Amulet.helps(self):
+		return study(gain)
+	# With the moonstone amulet on (amulet.gd), after what was owed: many times as much, and
+	# after one set the next, without a walk to its teacher.
+	if gain>0 and exhausted:
+		go_on()
+	return study(gain*early,true)
+
+# Thanks for something done once (barley.gd): what their next lesson takes. The Earth has
+# his share of it as of everything, but the amulet makes no more of it, and what has no
+# lesson to go into waits for one, even if a set has just run out. Returns what is theirs.
+const LEAST_THANKS := 40
+func thank() -> int:
+	if spared:
+		return 0
+	var gain := settle(maxi(LEAST_THANKS,next_lesson()))
+	var room := maxi(0,Training.threshold(lesson_end(focus))-lessons[focus]) if focus else 0
+	var now := mini(gain,room)
+	if now>0:
+		study(now)
+	if gain>now:
+		practice += gain-now
+		reserve += gain-now
+		if fight:
+			fight.log_event(Content.hint("amulet_saved"))
+	return gain
+
+# What is left of it once the Earth has had what he is owed.
+func settle(gain: int) -> int:
 	if debt>0 and gain>0:
 		# Paying the debt adds nothing to practice or standing, so going to ground
 		# costs time, never what creatures still have to teach.
@@ -1221,15 +1265,7 @@ func absorb(gain: int) -> int:
 		gain -= paid_now
 		if debt==0 and fight:
 			fight.log_event(Earth.WORDS.paid)
-		if gain==0:
-			return 0
-	if not Amulet.helps(self):
-		return study(gain)
-	# With the moonstone amulet on (amulet.gd), after what was owed: many times as much, and
-	# after one set the next, without a walk to its teacher.
-	if gain>0 and exhausted:
-		go_on()
-	return study(gain*early,true)
+	return gain
 
 # steady: nothing is lost, and when a set runs out the next is begun.
 func study(gain: int,steady:=false) -> int:
@@ -1241,7 +1277,7 @@ func study(gain: int,steady:=false) -> int:
 				fight.log_event(Content.hint("amulet_saved"))
 			return gain
 		if gain>0:
-			warn_exhausted()
+			warn_exhausted(true)
 		return 0
 	if not focus:
 		practice += gain
@@ -1420,6 +1456,8 @@ func record() -> Dictionary:
 		data["earth"] = earth
 	if deed:
 		data["deed"] = deed
+	if hill>0:
+		data["hill"] = hill
 	if crafts:
 		data["crafts"] = crafts
 	if hurried:
@@ -1646,6 +1684,8 @@ func restore_record(data):
 			slips[id] = clampi(int(let_slip[id]),0,999)
 	earth = Earth.read(data.get("earth"))
 	deed = Refuge.deed(data.get("deed"))
+	var fewer = data.get("hill")
+	hill = clampi(int(fewer),0,Barley.DATA.many) if fewer is float and is_finite(fewer) or fewer is int else 0
 	walks.read(data.get("walks",""),data.get("found",0))
 	# Read with care: a spoiled craft is forgotten and never loses the traveller.
 	crafts = {}

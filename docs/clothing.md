@@ -69,7 +69,6 @@
 - **Folds of skin behind the armpits** show from the back, close up, the Human man's most.
 - **Knees are always a little bent.** That is the standing pose of every figure, not the bodies. The paintings stand straight.
 - **The Halfling woman isn't finished.** The creator on her neck and shoulders, 24 December: "kind of better. Still not perfect but it'll do for now." Come back to her.
-- Up close some shirt collars are ragged, the Halfling man's and the Knott woman's most. At play zoom it doesn't show.
 - Thick hair covers part of the circlet, and long hair may pass through a cloak.
 - A hood can't be raised over your own clothes yet. The button is there and does nothing you can see.
 - The Healer's white shows on whoever wears it, but only Healers can.
@@ -364,6 +363,32 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - Skirts made now know the hem of every shirt there is. **After a new shirt, build both skirts again,** or theirs is taken to end where the painted tunic does.
 - `swung()` in wear_moves.py gives the weights for anything that hangs round both legs. After new clips run `wear_moves.py` first.
 - What `Garment.hide` leaves out must spare the fingers, which have bones of their own and hang beside a hip.
+
+### The plain shirt
+
+![The plain shirt on all fourteen bodies, tucked in where there is a skirt](art/clothing/plain-shirt.jpg)
+
+*Since 2 January 2027. Made by [wear_laced.py](../tools/looks/wear_laced.py), one shirt for all fourteen bodies. Tested on Linux, not on a Mac.*
+
+**The creator, 2 January,** of the one before: "yeah the shirt model looks awful. worth starting from scratch or fixing?", then "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". And of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?"
+
+- **It takes the place of the painted tunic** under every plain dye (flax, slate, rust and the others), and of the healer's linen. That one was the painted figure with the cloak cut away, so it had the folds of a cloak that wasn't there, and a chest pressed flat under it. Nothing anybody owns has changed.
+- **Cut to the bare body:** a low neckband, a short laced slit, set-in sleeves with a band at the wrist, a belt, and a hem at the top of the thighs.
+- **Tucked into both skirts.** Each woman has a second shape of it, `<body>_tucked.glb`, which goes in at the waistband with no belt and no hem. `worn.gd` takes it when the skirt says `tops` and the shirt has one. *The fine shirt and the quilted coat still hang over a skirt.*
+- **The neck above a collar is whole.** Bits of throat just over the edge of a collar used to be left out, as pale chips. [wear_collar.py](../tools/looks/wear_collar.py) looks at each from its own place. Every shirt has been through it, and a new one goes through it by itself.
+- **Under a cloak** it goes on up beneath the cloak's collar (`Garment.fills`). Otherwise bare skin shows in the opening in front. *The older shirts still have a little of that, close up.*
+- **Painted from** [one sheet](art/concepts/equipment/laced_shirt.jpg), made with Nano Banana from the project's own Human man ([how](art/concepts/equipment/laced_shirt.json)).
+
+**Long hair lies on what is worn.** It was made to lie on the thick cloak of the painted figures, so over a shirt a plait stood out in the air. The creator: "can we fix this hairstyle so it's not floating all silly like that?" Each long style now has a second shape, laid on this shirt by [hair_shirt.py](../tools/looks/hair_shirt.py). Over a cloak, plate or a tabard it goes only part of the way (`on_shirt()` in [hair.gd](../game/hair.gd)). What is worn in the hair goes along. **After a new shirt, or a new hairstyle below the jaw, run that again.**
+
+**Hands hang outside what is worn.** The creator, 2 January: "the frosk woman from your sheet has her left hand hidden inside the skirt". In every clip the left arm hangs 3 to 4 cm closer in than the right, and on her that put the whole hand in either skirt, in the dress, and most of it in a shirt. Each body now holds its arms up to 9 degrees from the side, more over a skirt than over trousers (`ASIDE` in [worn.gd](../game/worn.gd)), a little less at a walk and not at all at a run. **After a new garment on the hips, or a new body,** `sh tools/looks/hands_aside.sh` gives the numbers, and `tests/worn.gd` looks for hands in the cloth.
+
+**A flap hung from her left sleeve** as well, in this shirt and in the fine shirt: cloth is kept outside the trousers, and her wrist hangs so close to them that the sleeve was pushed out through them. A garment with long sleeves leaves the arms out of `over={"hose": …}`.
+
+**Known flaws**
+- From behind and close up, the edge where arm and trunk part is a little ragged on the Dwarf man and the Halfling woman.
+- **Under a cloak** the shirt stands open at the throat on the Alder man and the Minou man, with a slightly ragged edge close up. On the Minou man a patch of it comes through the cloak below the collar, seen from the side.
+- The Knott man's long hair still spreads like a shelf over his shoulders, less than it did.
 
 ### The common dress
 

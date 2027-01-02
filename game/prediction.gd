@@ -38,6 +38,16 @@ func shine(motion,rows: Dictionary,who):
 				bearing.append([row[0],row[1],row[36][1]])
 				motion.map.bearers.append([row[0],row[36][1]])
 
+# Whoever waves to somebody turns to them at once (feelings.gd), and not only when the
+# server says so. Until it does, for so many ticks at most, that is the way they look.
+const TURNING := 60
+var turned := Vector2.ZERO
+var turned_until := 0
+func turn_to(p,way: Vector2):
+	p.facing = way
+	turned = way
+	turned_until = last_tick+TURNING
+
 static func pose(p,row):
 	p.facing = row[2]
 	p.health = row[3]
@@ -142,6 +152,11 @@ func accept(f,frame,who) -> bool:
 		s.read_from(frame[2],i*s.WIDTH)
 		f.roster.list.append(s)
 	pose(f.player,row)
+	if turned!=Vector2.ZERO:
+		if row[2].dot(turned)>.99 or frame[0]>turned_until:
+			turned = Vector2.ZERO
+		else:
+			f.player.facing = turned
 	if f.archery and row.size()>=33:
 		f.archery.take_up(row[29])
 		f.archery.arrows = row[31]

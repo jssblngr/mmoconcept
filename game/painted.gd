@@ -186,6 +186,16 @@ static func let_hang(figure: Node3D,side: String,amount: float,run: float):
 			if bone>=0:
 				rig.set_bone_pose_rotation(bone,rig.get_bone_pose_rotation(bone).slerp(part[1],amount*(run*.55 if i else 1.0)))
 
+# An arm held away from the side, by so many degrees from the shoulder, or the hand would hang inside a skirt (worn.gd ASIDE).
+static func hold_aside(figure: Node3D,side: String,degrees: float):
+	if degrees<=.01:
+		return
+	var rig: Skeleton3D = figure.skeleton
+	var arm := rig.find_bone("Arm"+side)
+	var above := rig.get_bone_global_pose(rig.get_bone_parent(arm)).basis.get_rotation_quaternion()
+	var out := signf(rig.get_bone_global_pose(arm).origin.x)
+	rig.set_bone_pose_rotation(arm,above.inverse()*Quaternion(Vector3.BACK,deg_to_rad(degrees)*out)*above*rig.get_bone_pose_rotation(arm))
+
 # Whose pictures a figure's clothes are in: its own, but for the child.
 static func clothes(id: String) -> String:
 	return of(id).get("clothes",id)

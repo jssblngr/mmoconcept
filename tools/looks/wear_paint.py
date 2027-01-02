@@ -195,7 +195,7 @@ def baked(g, all_):
     for view in VIEWS:
         x, y = s.metres(view)
         own = s.own[view] & (g.mine(view, s, x, y) if hasattr(g, "mine") else True)
-        picture = s.grown(own)
+        picture = s.grown(own, g.inside)
         col, row, near = s.spot(view, cloud)
         ok = (cloud[:, 0] > 0) if view == "side" else np.ones(len(cloud), bool)
         deep = np.full((h // 2 + 1, w // 2 + 1), -9., np.float32)
@@ -209,6 +209,9 @@ def baked(g, all_):
         seen = (near > deep[a, c] - .011) & (near > wide[a, c] - .035)
         face = {"front": -way[:, 2], "back": way[:, 2], "side": way[:, 0] * np.sign(q[:, 0])}[view]
         share = smooth(.10, .75, face) * seen * (.8 if view == "side" else 1.)
+        if g.even:
+            flat = share.reshape(g.size, g.size).astype(np.float32)
+            share = (cv2.GaussianBlur(cv2.erode(flat, np.ones((5, 5))), (0, 0), 2) * (flat > 0)).ravel().astype(float)
         got = cv2.remap(picture, col.reshape(g.size, g.size).astype(np.float32), row.reshape(g.size, g.size).astype(np.float32), cv2.INTER_CUBIC).reshape(-1, 3)
         # Where two views meet one of them soon has it all, or every fold would be there twice.
         colour += got * (share ** 5)[:, None]

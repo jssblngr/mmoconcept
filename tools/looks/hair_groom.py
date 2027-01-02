@@ -105,7 +105,7 @@ class Groom:
         i = np.clip((p - lo) / cell, 0, n - 1.001)[:, None]
         body = ndimage.map_coordinates(sd, i, order=1)[0]; bn = np.array([ndimage.map_coordinates(g, i, order=1)[0] for g in grad])
         az, rho, rad = h.flat(p); best, nn = body, bn
-        if rho < DEEP - .02:
+        if rho < self.head_to - .02:
             skull = float(rad - sample(self.r, az, rho)); c = p - (h.C if p[1] > h.C[1] else h.axis(np.array(p[1])))
             if skull < best: best, nn = skull, unit(c)
         if self.over_ears and "ear" in h.spec:
@@ -115,6 +115,8 @@ class Groom:
         return best, unit(nn), None
 
     over_ears = True
+    head_to = DEEP                     # how far down the head's own map is good for: the painted collar is in it too
+    shirted = False                    # laid over a shirt and not the painted cloak: hair_shirt.py
 
     def lugs(self):
         """The ears as two smooth pebbles."""
@@ -223,7 +225,7 @@ class Groom:
         h, s = self.h, self.size
         az = -180 + 2. * np.arange(self.RA); rho = (np.arange(self.RR) + .5) * .004
         A, R = np.meshgrid(az, rho)
-        skull = np.full(A.shape, 0.); ok = R * s < DEEP - .012; skull[ok] = sample(self.r, A[ok], R[ok] * s)
+        skull = np.full(A.shape, 0.); ok = R * s < self.head_to - .012; skull[ok] = sample(self.r, A[ok], R[ok] * s)
         neck = sample(self.r, az, np.full(len(az), .235 * s)); skull = np.where(R > .235, neck, skull)
         # Shoulders and clothes, from the smooth hull, looking out from the neck.
         lo, cell, n, sd, _ = self.hull_at; reach = np.arange(.02, .34, .004) * s
@@ -296,6 +298,11 @@ class Groom:
             a, r, _r = self.h.flat(q); r = np.clip(r, 1e-4, .78 * self.size); Q, N2 = self.frame(a, r); last = unit(Q - P); P, N = Q, N2; az, rho = a, r; path.append((az, rho))
         return np.array([[p[0], p[1]] for p in path]).transpose(2, 0, 1)      # lock, step, (az, rho)
 
+    def again(self, n):
+        """Something that depends on where the hair lies: how often a lock bends, whether a curl is left out. What is laid
+        twice has to come out with the same corners, so the second time (hair_shirt.py) this gives the first time's answer."""
+        self.said = getattr(self, "said", []) + [n]; return n
+
     def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0., brow=72, beside=None, every=.043, widest=.076, seam=False, root=.0012, front=False, leave=None):
         """Cards along combed paths. off: how far outside (or, negative, inside) the form this ring lies.
         tilt lays each card's one edge over its neighbour, like tiles, so they never cut through.
@@ -337,7 +344,7 @@ class Groom:
                 lv = [q for q in levels if v[0] + .006 < q < v[-1] - .012]; t = np.concatenate([[0], np.interp(lv, v, L / total), [1]])
                 # A lock that runs round the head crosses few levels: bend it often enough all the same.
                 t = np.concatenate([np.linspace(p_, q_, max(int(np.ceil((q_ - p_) * total / (every * s))) if p_ * total < .20 * s else 1, 1), endpoint=False) for p_, q_ in zip(t[:-1], t[1:])] + [[1]])
-            segs = len(t) - 1; az = np.interp(t * total, L, np.degrees(np.unwrap(np.radians(path[:, 0])))); rho = np.interp(t * total, L, path[:, 1])
+            n_ = self.again(len(t)); t = t if n_ == len(t) else np.interp(np.linspace(0, 1, n_), np.linspace(0, 1, len(t)), t); segs = len(t) - 1; az = np.interp(t * total, L, np.degrees(np.unwrap(np.radians(path[:, 0])))); rho = np.interp(t * total, L, path[:, 1])
             C, N = self.frame(az, rho); D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); w = w0 * (np.ones(segs + 1) if taper is None else np.interp(t, *taper))
             if spans is not None: w = np.maximum(w, np.interp(t, even, spans[k]) * step(.85, .55, t)) if beside is not None else np.interp(t, even, spans[k])
             if least: w = w + (least - w).clip(0) * step(.150 * s, .260 * s, rho)          # an under layer spreads as it falls, to close the gaps in the one above
@@ -622,10 +629,8 @@ class Groom:
     soften, hollow = .45, .62          # how much all the hair takes light as one, and how dark it is within
     flush = .0025                      # hair no further than this over other hair does not shade it: more where locks lie nearly flush, or they come out blotched
 
-    def finish(self, path, hang=(.205, .30), sheen=.30):
-        """Shade, weigh, tuck and write the piece."""
-        from mathutils import Vector
-        from mathutils.bvhtree import BVHTree
+    def gathered(self):
+        """All its parts as one: places, triangles, the way they face, and what each point was given."""
         base = 0; V, T, N, U, S, F, M, Y = [], [], [], [], [], [], [], []
         for p in self.parts:
             V.append(p[0]); T.append(p[1] + base); N.append(p[2]); U.append(p[3]); S.append(p[4]); F.append(p[5]); M.append(p[6]); Y.append(p[7]); base += len(p[0])
@@ -639,9 +644,16 @@ class Groom:
         if hasattr(self, "E"):         # the way the form itself faces, shoulders and all
             fa, fr, _ = h.flat(V); whole = unit(self.frame(fa, np.clip(fr, 1e-3, .76 * self.size))[1] * .75 + whole * .25)
         N = unit(N * (1 - self.soften) + whole * self.soften)
+        return V, T, N, U, S, F, M, Y, unit(c)
+
+    def finish(self, path, hang=(.205, .30), sheen=.30):
+        """Shade, weigh, tuck and write the piece."""
+        from mathutils import Vector
+        from mathutils.bvhtree import BVHTree
+        V, T, N, U, S, F, M, Y, O = self.gathered(); h = self.h
         # Hair is dark where other hair covers it.
         tree = BVHTree.FromPolygons(V.tolist(), T.tolist()); rng = np.random.default_rng(9)
-        D = unit(rng.normal(size=(40, 3))); D[:, 1] = np.abs(D[:, 1]) * 1.0 - .25; D = unit(D); O = unit(c)
+        D = unit(rng.normal(size=(40, 3))); D[:, 1] = np.abs(D[:, 1]) * 1.0 - .25; D = unit(D)
         open_ = np.zeros(len(V))
         for i in range(len(V)):
             o = V[i] + O[i] * self.flush; hit = 0; tot = 0

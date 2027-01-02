@@ -15,6 +15,7 @@ const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
 const Named = preload("res://named.gd")
 const Amulet = preload("res://amulet.gd")
+const Barley = preload("res://barley.gd")
 const Content = preload("res://content.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
@@ -48,6 +49,7 @@ const Gaol = preload("res://server/gaol.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Tools = preload("res://tools.gd")
+const Emotes = preload("res://emotes.gd")
 const Wisp = preload("res://wisp.gd")
 const Vicinity = preload("res://vicinity.gd")
 const Trails = preload("res://trails.gd")
@@ -99,6 +101,7 @@ var coach                    # Barrow, who is no traveller but may be bitten and
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
+var hill := Barley.Toll.new()      # how many of the red ones have fallen today (barley.gd)
 var news_count := 0
 const NEWS_KEPT := 16
 const NOTABLE := 55          # what a creature must teach to be worth talking about
@@ -176,6 +179,7 @@ class Guest:
 	var light
 	# Seconds there and back to them, as the server measures it (host.gd).
 	var delay := 0.0
+	var mood := Emotes.Mood.new()  # how they show what they feel (emotes.gd)
 	var hand: Hand         # as a work sees them, once hands.gd knows them
 	var hand_at := Vector2.INF   # and where it last heard they were
 
@@ -336,6 +340,8 @@ class Guest:
 				dirty = true
 			else:
 				world.alight.append(self)
+		if mood.stays and not Emotes.goes_on(world,self):
+			mood.rise()
 		if book.loan.on and Loan.run(book,DT):
 			changed = true
 			dirty = true
@@ -544,6 +550,8 @@ func join(who: String,peer: int,owner:="",unseen:=false) -> String:
 		Amulet.greet(g.book)
 	g.who = who
 	g.peer = peer
+	# Their own client has them on their feet.
+	g.mood.rise()
 	g.reader = Picture.Reader.new()
 	g.request = 0
 	g.sequence = 0
@@ -802,6 +810,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			return {}
 		f.log_event(word)
 		g.dirty = true
+	elif verb=="emote":
+		# For company, and nothing else: no record changes, and nobody is told of it here.
+		Emotes.ask(self,g,id,key)
+		return {}
 	elif verb=="tool" and key in ["on","off"]:
 		# A rod or a bow in both hands, or back in the satchel (0.113, tools.gd).
 		if making.tied(g.who) or not Tools.is_one(id):
@@ -971,7 +983,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.book.reviewing = ""
 			result = Services.greet(g.book,id,context(g))
 		elif g.speaker==id:
+			var thanked := Barley.thanked(g.book)
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
+			if not thanked and Barley.thanked(g.book):
+				remember("field",{"who":g.who})
 			if result.has("tending"):
 				g.halt()
 				g.tending = true
@@ -1001,7 +1016,7 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births(),"fewer":hill.so_far(today())}
 
 # Whether whoever lands here is born to their people (0.82).
 static func births() -> bool:
@@ -1368,6 +1383,8 @@ func award(s,finisher):
 			g.hinted = tick
 			g.fight.log_event(HELPING.wasted)
 	lucids.witness(s)
+	if not finisher.book.spared:
+		hill.fell(s.definition,today())
 	# Whoever dreams a lucid did what the lucid did.
 	if finisher.dream and people.has(finisher.dream.of):
 		finisher = people[finisher.dream.of]
@@ -1377,7 +1394,7 @@ func award(s,finisher):
 		var first: bool = g.book.practice==0 and g.book.profession=="Traveller"
 		var kept: int = sharing.divert(who,s.definition,gains[who],helpers)
 		if g.book.learn(s.definition,kept)>0 and not g.book.exhausted:
-			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
+			g.fight.log_event(Content.hint("satchel_choose_path")+"." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
 	if finisher.book.spared:
@@ -2209,7 +2226,9 @@ func row_of(who: String) -> Array:
 		# What a torch in their hand gives.
 		g.book.torch_told(),Loan.shown(g.book),
 		# And what is in both their hands in place of a weapon, but for a bow.
-		Tools.place(p.tool)]
+		Tools.place(p.tool),
+		# How they feel, which they have shown themselves.
+		[]]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:
@@ -2233,6 +2252,7 @@ func row_seen(who: String) -> Array:
 	row[4] = 100.0*p.balance/p.capacity
 	row[14] = 100.0*p.spirit/p.spirit_max
 	row[17] = 100.0
+	row[47] = g.mood.told()
 	return row
 
 # Without a viewer, everything is included for in-process fixtures. With one,

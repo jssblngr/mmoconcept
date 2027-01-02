@@ -305,7 +305,7 @@ func seen():
 		w.step()
 		for who in [t,g]:
 			var row: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(who),w.habitat.actors),{})[1].Mara
-			check(row.size()==47 and row[29]==(id==PRACTICE) and Tools.at(row[46])==("" if id==PRACTICE else id),"%s sees “%s” in Mara's hands (%s, %s)" % [who.who,id,row[29],row[46]])
+			check(row.size()==48 and row[29]==(id==PRACTICE) and Tools.at(row[46])==("" if id==PRACTICE else id),"%s sees “%s” in Mara's hands (%s, %s)" % [who.who,id,row[29],row[46]])
 	check(not JSON.stringify(t.book.view()).contains("willow"),"and nobody is told what is in another's satchel")
 
 # ------------------------------------------------------------ at the water

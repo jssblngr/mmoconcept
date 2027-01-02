@@ -4,6 +4,39 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027
+
+![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
+
+- **The Alder men have better faces.** They are the same five men, with shorter noses, more of a jaw and a softer look.
+- **Necks are mended,** the Alders’ and the Human man’s most of all.
+- **The plain shirt is new,** for everybody, in the colours you have. It is laced at the throat, has a belt, and sits on your own shape.
+- **It is tucked into a skirt,** short or long.
+- **Long hair and plaits lie on your shoulders.** They used to hang in the air over a shirt.
+- **Hands hang beside a skirt,** not in it. The Frosk women’s left ones were gone altogether.
+- **Nobody has to update together.** Travelers keep everything.
+
+## 0.119 · There was a whole hill · 2 January 2027
+
+- **Pebblewick grumbles about its barley.** You may overhear it, or ask at the inn what happened.
+- **Somebody further north could do with a hand,** and says so only if you ask. What you have done before you ask counts as well.
+- **The inn is the Copper Kettle,** on the signs and the map too. They used to call it something else.
+- **Sella’s coal knows whom you helped today,** also if you only ask her about healing afterwards.
+- **People are clearer about a few things:** Bram says when you are nearly there, Varn how not to meet two rats at once, Cobb how long the night still is, and at the toll they send you to Nib with your pelts.
+- **After a fall it says that what you know stays yours.**
+- **When your training materials run out the log tells you,** and where to get more or what else to do. What you learn without any is still lost, and it says that too.
+- **Host and players update together.** Travelers keep everything.
+
+## 0.118 · How do you feel? · 2 January 2027
+
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
+
+- **Press T for twelve emotes.** Wave, nod, say no, laugh, cheer, sit down, bow, shrug, point, weep, clap or dance. They have a panel of their own, with a button beside Chat and Activity.
+- **Or hold T and press a number,** with Shift for the lower row. Your bar stays as it is.
+- **Select somebody first, and it is for them.** You turn to them, and they read that you waved to them.
+- **You can do most of them on the run.** Sit and dance for as long as you like: a step ends it.
+- **Or type it:** `/wave`, `/bow Thorn`. And `/me looks out to sea` for anything there is no gesture for.
+
 ## 0.117 · Holding on · 2 January 2027
 
 - **Mending holds on.** Once your hand is on a friend it stays there while they step about in a fight, and while you point somewhat to one side of them.

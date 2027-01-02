@@ -3,6 +3,7 @@ extends SceneTree
 const Book = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
+const Amulet = preload("res://amulet.gd")
 var failures := 0
 
 func check(ok,label):
@@ -204,6 +205,7 @@ func run():
 		scene.talk._gui_input(click)
 	check(seen.has_all(Book.PRICES.keys()) and b.bag.size()==Book.ITEMS.size(),"browse every sale without selling")
 	rested()
+	run_out(f)
 	crammed()
 	asked(scene)
 	print("Training failures ",failures)
@@ -253,6 +255,52 @@ func kept(book) -> bool:
 
 # Solo's S key (wardrobe.gd cram): lessons for the asking, in any skill there is,
 # past the end of a set and up to a cap, and always a traveller who can be saved.
+# What the log says when a set runs out, and when something is lost for it (0.119): what ran
+# out, who has more, and whether anything else in the ledger could be trained.
+func run_out(f):
+	var b := Book.new()
+	b.fight = f
+	b.worn.erase(Amulet.NECK)
+	b.profession = "Fighter"
+	var said := func() -> String: return f.events.back()
+	b.collect("guard","Poise")
+	b.manage("Poise","train")
+	b.absorb(Training.threshold(5)+30)
+	check(b.exhausted=="Poise" and said.call()=="You’ve run out of Poise training materials. Return to Kest for more, or learn something from somebody else.","the log says so: "+said.call())
+	var before: int = b.practice
+	check(b.absorb(10)==0 and b.practice==before,"what is learned then is lost")
+	check(said.call()=="Experience lost: you have no Poise training materials left. Return to Kest for more, or learn something from somebody else.","and it says that too: "+said.call())
+	b.collect("captain","Force")
+	b.absorb(10)
+	check(said.call().ends_with("Return to Kest for more, or train something else in your ledger (L)."),"with something else in the ledger: "+said.call())
+	f.log_event("-")
+	b.absorb(0)
+	check(said.call()=="-","nothing to learn is nothing lost")
+	b.manage("Force","train")
+	check(b.absorb(10)==10 and not "lost" in said.call(),"and that one goes on")
+	# The last of it.
+	var m := Book.new()
+	m.fight = f
+	m.worn.erase(Amulet.NECK)
+	m.profession = "Fighter"
+	m.lessons.Fitness = Training.threshold(Training.FITNESS_CAP-1)
+	m.practice = m.lessons.Fitness
+	m.collect("master","Fitness")
+	m.manage("Fitness","train")
+	m.absorb(Training.threshold(Training.FITNESS_CAP))
+	check(m.exhausted=="Fitness" and said.call()=="You’ve run out of Fitness training materials. There is no more of it to learn. Get materials for something else.","nobody is sent back for what isn’t there: "+said.call())
+	m.collect("guard","Poise")
+	m.absorb(10)
+	check(said.call().ends_with("There is no more of it to learn. Train something else in your ledger (L)."),"but to the ledger: "+said.call())
+	for line in f.events:
+		check(not "{" in line and not "<" in line,"every word is filled in: "+line)
+	# The amulet loses nothing, and says so.
+	m.worn[Amulet.NECK] = Amulet.ITEM
+	m.early = 25
+	m.materials.erase("Poise")
+	before = m.practice
+	check(m.absorb(10)>0 and m.practice>before and not "lost" in said.call(),"with the amulet it is saved: "+said.call())
+
 func crammed():
 	for role in ["Fighter","Healer"]:
 		for id in Training.COURSES:

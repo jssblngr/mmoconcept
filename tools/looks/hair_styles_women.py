@@ -59,7 +59,7 @@ def shoulder_plait(g, length=.43):
     n = g.out(to[0], to[1] * s)[0]
     def pull(p, d):
         # Down the side of the neck to the shoulder, over it, and then straight down before it.
-        ahead = step(.055 * s, .125 * s, d) * step(-.105 * s, -.035 * s, p[2] - g.h.C[2]); return np.array([-side * 9. * step(.10 * s, .20 * s, d), 0, -58.]) * ahead
+        ahead = step(.055 * s, .125 * s, d) * step(-.105 * s, -.035 * s, p[2] - g.h.C[2]); return np.array([-side * (30. if g.shirted else 9.) * step(.10 * s, .20 * s, d), 0, -58.]) * ahead
     hang = g.hang(goal + n * .006 * s, n * .30 + np.array([side * .30, -1, -.10]), length * s, clear=.023, weight=22., pull=pull)
     rope(g, hang, .0225 * s, every=.38, segs=17, tip=.066, sway=.16)
     binding(g, hang[1], hang[3] - hang[0], .0180 * s, .015 * s); g.mark("knot", hang[1], n, DOWN, .0180 * s)
@@ -209,7 +209,7 @@ def cloud(g, c, out, size, n=110, tall=1., wide=1., sway=.18, shade=1.):
     V = np.array(V); V[(m) * (k + 1):] = V[:k + 1]; g.add(V, T, Q, U, shade=np.array(S), sway=np.full(len(V), sway * .8)); P, N = [], []
     for i in range(n):
         z = 1 - 2 * (i + .5) / n; a = i * 2.39996 + g.rng.normal(0, .12); d = np.array([np.sqrt(1 - z * z) * np.cos(a), z, np.sqrt(1 - z * z) * np.sin(a)]); p = at(d * g.rng.uniform(.86, .96))
-        if g.near(p)[0] >= .004 * s: P.append(p); N.append(unit(p - c))
+        if g.again(bool(g.near(p)[0] >= .004 * s)): P.append(p); N.append(unit(p - c))
     was = len(g.parts); springs(g, P, N, length=.034, stand=.55, shade=shade)
     for q in range(was, len(g.parts)): part = g.parts[q]; g.parts[q] = part[:7] + (np.full(len(part[0]), sway),)          # it swings all together
 
@@ -234,7 +234,7 @@ def to_the_waist(g):
             f = inner(p, az, rho, d, N); r = rho / s; x = (p[:, 0] - g.h.C[0]) / s; left["x"] = np.where((r < .150) | (left["x"] is None), x, 0. if left["x"] is None else left["x"]); share = np.linspace(-1, 1, len(x))[np.argsort(np.argsort(left["x"]))] * .6 + np.clip(left["x"] / .080, -1, 1) * .4
             k = step(.140, .215, r) * (np.abs(az) > 64); want = share * np.interp(r, [.13, .20, .30, at, at + .02, at + .12, .70], [.080, .080, .070, .045, .046, .066, .072]); f[:, 0] = f[:, 0] * (1 - k) - 34. * (x - want) * k; f[:, 2] = f[:, 2] * (1 - k) + .5 * k; return f
         return go
-    draping(g, .80, wander=.16, per=.20, odds=STRAIGHT, ragged=1.6, fine=.7, shape=bound, bends=tuple(q for q in FALLS if q < at - .020) + (at - .012, at + .012, .440, .490, .545, .600, .660, .720))
+    draping(g, .80, wander=.16, per=.20, odds=STRAIGHT, ragged=1.6, fine=.45, shape=bound, bends=tuple(q for q in FALLS if q < at - .020) + (at - .012, at + .012, .440, .490, .545, .600, .660, .720))
     # The binding: a cord wound twice round it.
     c = g.at(180., at * s); N = g.frame(np.array([180.]), np.array([at * s]))[1][0]; t = np.linspace(-1, 1, 9)
     for dy in (-.008, .008): g.tube(np.stack([c + np.array([1., 0, 0]) * .054 * s * q + N * (.014 * (1 - q ** 4) - .004) * s + np.array([0, dy * s, 0]) for q in t]), .0062 * s, "cord", sides=5, segs=8, normal=N, mask=1., every=.030 * s, sway=0.)

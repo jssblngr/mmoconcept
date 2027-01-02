@@ -2,8 +2,8 @@ extends RefCounted
 
 # Garments that are a piece of their own (docs/clothing.md): made once by tools/looks/wear.py,
 # fitted to every body, and hung on the figure's own bones over the bare one (under.gd). An item
-# has one when data/items.json gives it a cut, the name of its folder in art/worn. The four plain
-# garments every people is painted in are not here: those are painted.gd dye().
+# has one when data/items.json gives it a cut, the name of its folder in art/worn. The plain
+# trousers and boots every people is painted in are not here: those are painted.gd dye().
 
 const Tone = preload("res://tone.gd")
 const Face = preload("res://face.gd")
@@ -13,6 +13,11 @@ const DEEP := .09            # as in tools/looks/wear.py
 # What lies over what, so that the one under it can draw in: trousers in boots, sleeves in gloves.
 const OVER := {"Pants":"Boots","Shirt":"Gloves"}
 const CROPPED := [1,4,14,21,22]  # Hair (hair.gd STYLES) too short to hold a pin. A cord does it there (tools/looks/wear_finds.py).
+# How far each arm is held from the side so that the hand hangs outside what is worn, in degrees: left and right over
+# trousers, and left and right over a skirt or a dress. The left one hangs further in, in every clip. Who isn't here has
+# room enough. tools/looks/hands_aside.sh measures it, for a new garment on the hips or a new body.
+const ASIDE := {"human_m": [4,2], "human_f": [4,2,6,4], "elf_m": [3,1], "elf_f": [3,1,5,3], "dwarf_m": [4,0], "dwarf_f": [2,0,4,1],
+	"halfling_m": [4,1], "halfling_f": [3,3,7,6], "zo_f": [0,0,1,1], "thoom_f": [7,4,9,5], "fen_m": [2,0], "fen_f": [1,0,2,0]}
 static var _low := {}
 static var _about := {}
 static var _cut := {}
@@ -44,8 +49,12 @@ static func about(folder: String) -> Dictionary:
 
 # worn: slot to item id, only those that have a cut. gear: Painted.dye()'s, for what else is on.
 static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array):
+	skeleton.set_meta("aside",aside(body,worn))  # traveler.gd let_hands_hang()
+	var files := {}
+	for slot in worn:
+		files[slot] = cut(worn[slot],body)+"/"+body+("_tucked" if slot=="Shirt" and tucks(body,worn) else "")
 	for child in skeleton.get_children():
-		if child.has_meta("worn") and worn.get(child.get_meta("worn"),"")!=child.get_meta("item"):
+		if child.has_meta("worn") and (worn.get(child.get_meta("worn"),"")!=child.get_meta("item") or files[child.get_meta("worn")]!=child.get_meta("file")):
 			child.mesh = null
 			skeleton.remove_child(child)
 			child.free()
@@ -53,10 +62,11 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 		var folder := cut(worn[slot],body)
 		var piece: MeshInstance3D = skeleton.get_node_or_null("Worn"+slot)
 		if not piece:
-			Face.hang(skeleton,FOLDER+folder+"/"+body,"Worn"+slot)
+			Face.hang(skeleton,FOLDER+files[slot],"Worn"+slot)
 			piece = skeleton.get_node("Worn"+slot)
 			piece.set_meta("worn",slot)
 			piece.set_meta("item",worn[slot])
+			piece.set_meta("file",files[slot])
 			piece.set_meta("whole",piece.mesh)
 		var over: String = OVER.get(slot,"")
 		# A skirt goes into no boot, but it is drawn in under whatever hangs over it, as far down as that goes.
@@ -82,10 +92,20 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			# Boots and wraps under a long skirt or a dress come through it at a run, so only what stands out below it is drawn. Her shins are left out as well.
 			var ends := low(body,worn)+(.17 if body=="thoom_f" else 0.0)  # Her feet come out in front of it, and would float.
 			hem = ends if ends+.04<piece.get_meta("whole").get_aabb().end.y else 0.0
-		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
+		piece.mesh = shown(files[slot],piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
 		var size: float = load("res://painted.gd").stature(body)*about(folder).get("deep",1.0)
 		piece.material_override = paint(worn[slot],folder,DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0,
 			DEEP*size if tucked or hem>0.0 else 0.0)
+
+# Whether the shirt goes inside the band of a skirt. It has another shape for that, without its belt and what hangs below it
+# (tools/looks/wear_laced.py tucked_in), and hides as much of the body: what it no longer covers, the skirt does.
+static func tucks(body: String,worn: Dictionary) -> bool:
+	return worn.has("Shirt") and worn.has("Pants") and about(cut(worn.Pants,body)).has("tops") and body in about(cut(worn.Shirt,body)).get("tucked",[])
+
+static func aside(body: String,worn: Dictionary) -> Array:
+	if not ASIDE.has(body) or not worn.has("Shirt"):
+		return [0,0]
+	return ASIDE[body].slice(2) if low(body,worn)>0.0 else ASIDE[body].slice(0,2)
 
 # How low a skirt or a dress hangs at rest, or 0 without one. under.gd asks as well, for the boots painted on the figure.
 static func low(body: String,worn: Dictionary) -> float:
@@ -102,6 +122,8 @@ static func low(body: String,worn: Dictionary) -> float:
 # How high what hangs over a skirt ends, at rest, or 0 for bare skin. A skirt's about.json has that for every
 # shirt there was when it was made, and for the painted tunics.
 static func hem(folder: String,body: String,worn: Dictionary,gear: Array) -> float:
+	if tucks(body,worn):
+		return 0.0
 	var tops: Dictionary = about(folder).tops
 	if worn.has("Shirt"):
 		return tops.get(cut(worn.Shirt,body),tops.painted)[body]

@@ -109,7 +109,8 @@ func with_log(scene,net,chat,tidings):
 	root.size = Vector2i(1280,720)
 	await wait(tidings,20)
 	tidings.quiet()
-	check(tidings.is_visible_in_tree() and tidings.buttons.chat.visible and tidings.buttons.log.visible and "Mara" in tidings.hint.text,"both tabs, and how to speak")
+	check(tidings.is_visible_in_tree() and tidings.buttons.chat.visible and tidings.buttons.log.visible and tidings.buttons.emotes.visible and "Enter" in tidings.hint.text,"both tabs, the emotes, and how to speak")
+	check(tidings.tabs.get_combined_minimum_size().x<=tidings.WIDE,"no broader than what stands above them (%s)" % tidings.tabs.get_combined_minimum_size().x)
 	check(tidings.hint.get_global_rect().end.x<scene.bar.global_position.x,"short of the bar")
 	# Both kinds show, in the order they came.
 	net.hear("Thorn","Behind you!")

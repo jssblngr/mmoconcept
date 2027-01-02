@@ -102,7 +102,7 @@ def shirt():
     q = swollen(q, t, "shirt", part="trunk", only=smooth(.45, .15, arm))
     q = swollen(q, t, "shirt", part="arm", only=smooth(.55, .85, arm) * smooth(.45, .8, along))
     q = W.relaxed(q, t, b.skin, gap, 6, .35)
-    g = W.Garment("fine_shirt", "Shirt", "shirt", over={"hose": .005})
+    g = W.Garment("fine_shirt", "Shirt", "shirt", over={"hose": lambda g: np.where(g.of["arm"] > .3, -9, .005)})      # A wrist hangs beside the hip.
     g.mine, g.finish = mine, finish
     # The cuffs are turned in to the wrists.
     p1, t1, c1, more = W.turned_in(q, t, c, .009, some=(arm > .5) & (abs(q[:, 1] - CUFF) < .004))

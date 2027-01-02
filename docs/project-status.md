@@ -1,6 +1,62 @@
-# Thrice Owed · POC 0.117.0
+# Thrice Owed · POC 0.119.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## After 0.119 · A new shirt, and faces for the Alder men · 2 January
+
+**Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
+
+**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
+
+![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
+
+- **The five Alder men were made again.** They had missed what later faces got: [what was done](art/looks/faces/README.md). Their beards were grown again on the new jaws, which the old ones stood up to 13 mm off.
+- **Necks:** the Alder man's, the Human man's, the Alder woman's and the Halfling woman's. No collar leaves pale chips of throat out any more, on anybody.
+- **One plain shirt for all fourteen bodies,** under every plain dye and the healer's linen. It goes into the waistband of both skirts.
+- **Long hair lies on what is worn:** all the way down on a shirt, part of the way over a cloak, plate or a tabard. Ribbons and beads go along.
+- **Hands hang outside the clothes.** "the frosk woman from your sheet has her left hand hidden inside the skirt": hers, and a little of everybody's left one. A flap on her left sleeve is gone too.
+- **Still open:** the fine shirt and the quilted coat hang over a skirt as before. Under a cloak the Alder man's and the Minou man's shirts stand open at the throat.
+- [How it was made, and its flaws](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#after-0119--a-new-shirt-and-faces-for-the-alder-men)
+
+## 0.119 · There was a whole hill · 2 January
+
+**Creator direction.** "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." These are the first steps of [the review below](#after-0118--a-review-of-goals--2-january).
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118.
+
+- **The village grumbles** about the barley it no longer gets: Nib, Orris, Hale and Maud, to you and to each other. Nobody names the hive.
+- **Orris can be asked.** Below 35 ranks he says to stay away. From 35 he says where Corrie stands.
+- **Corrie would like a dozen fewer.** Any redjaw that still teaches you counts, asked or not. The thanks are one lesson's worth of experience, once, which the amulet doesn't multiply and nothing can swallow. People hear of it by name.
+- **No marker and no count.** Ask how it goes and you get an answer in words. The key items (K) say who wants it.
+- **The inn is the Copper Kettle** everywhere, and nine more small things from the review are put right.
+- **When your training materials run out the log says so,** who has more and whether to look in the ledger, and again each time experience is lost for it. That it is lost stays, at the creator's word.
+- [Choices](decisions.md#2-january--there-was-a-whole-hill) · [How it works](technical-architecture.md#0119--the-lost-barley) · [Tests and a Mac route](playtesting.md#0119--there-was-a-whole-hill)
+
+## After 0.118 · A review of goals · 2 January
+
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), the rest is undecided.
+
+- **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
+- **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.
+- **A review of the first evening by ChatGPT,** passed on by the creator as things to look at, was checked point by point. Ten small things in it are still true.
+- **The beta's amulet hides the first evening.** With it one rat is the first lesson and two mill rats are enough for Varn, so newcomers should be watched without it.
+- [The review](review-0.118-goals.md), with four questions for the creator
+
+## 0.118 · How do you feel? · 2 January
+
+**Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.118.0`, protocol 109, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
+
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
+
+- **Twelve emotes in a panel of their own,** on T or the button beside Chat and Activity. T held with a number is the quick way, and the bar keeps its numbers. Or typed: `/wave Thorn`.
+- **"emotes should be in their own panel probably?"** The creator said so of the first version, which stood in the bar's place. [Why it is as it is](emotes.md#the-panel)
+- **For every people and body,** with what they carry, at a walk, at a run and sitting down.
+- **For whoever is selected,** or for everybody near. They read of it in the chat.
+- **`/me`** for anything there is no gesture for.
+- **Only for company.** No emote does anything else, and the server decides who may.
+- [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0118--emotes) · [Tests and a Mac route](playtesting.md#0118--how-do-you-feel)
 
 ## After 0.117 · What stands across an edge · 2 January
 

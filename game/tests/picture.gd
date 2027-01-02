@@ -119,7 +119,7 @@ class Client:
 			frame = album.take(b,places,g.who)
 		return frame
 
-const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember","geared","sheathed","gloves","torch","own light","tool"]
+const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember","geared","sheathed","gloves","torch","own light","tool","mood"]
 # How exact each is: what a byte or a half can hold.
 func alike(k: int,a,b,row: Array) -> bool:
 	match k:

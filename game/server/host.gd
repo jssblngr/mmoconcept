@@ -891,15 +891,17 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
 			return
 		g.speech = world.tick
+		# "/me looks out to sea" is told of them and not said by them (shared.gd slash).
+		var heard := [s.who,line,"me"] if id=="me" else [s.who,line]
 		# At one of the two stones by Longreach it comes out of the other as well.
-		var stone: Vector2 = World.Upper.across(g.fight.motion.point,g.fight.motion.storey)
+		var stone: Vector2 = World.Upper.across(g.fight.motion.point,g.fight.motion.storey) if id!="me" else Vector2.INF
 		for listener in world.people.values():
 			if not listener.ear():
 				continue
 			if world.gaol.muffled(g,listener):
 				continue
 			if hears(listener,g.fight.motion):
-				send(listener.ear(),Protocol.S_HEAR,[s.who,line])
+				send(listener.ear(),Protocol.S_HEAR,heard)
 			elif stone.is_finite() and listener.fight.motion.storey==0 and World.Upper.hears(listener.eye(),stone):
 				send(listener.ear(),Protocol.S_HEAR,[World.Upper.STONE,line])
 		return

@@ -7,6 +7,7 @@
 # (hair_ornaments.py), all in one picture and one material. docs/art/looks/hair.
 extends RefCounted
 
+const Hair = preload("res://hair.gd")
 const FOLDER := "res://art/painted/ornaments/"
 # By number, as in "ornaments" in data/guises.json: where each one hangs.
 const HANGS := {1: "ear", 2: "brow", 3: "brow", 4: "comb", 5: "knot", 6: "brow", 7: "ends",
@@ -31,7 +32,10 @@ static func goes(body: String,style: int,ornament: int) -> bool:
 # face worn, or 0. hang is how hair is moved to fit it (face.gd fitted()).
 static func wear(skeleton: Skeleton3D,body: String,style: int,ornament: int,face: int,hang: Callable):
 	var old: MeshInstance3D = skeleton.get_node_or_null("Ornament")
-	var key := [body,style,ornament,face>0,face]
+	# Hair hangs elsewhere over a shirt than over a cloak, and what is tied into it goes with it.
+	var hair: MeshInstance3D = skeleton.get_node_or_null("Hair")
+	var on_shirt := Hair.on_shirt(skeleton) if hair and hair.find_blend_shape_by_name("Shirt")>=0 else 0.0
+	var key := [body,style,ornament,face>0,face,on_shirt]
 	if old and old.get_meta("cut")==key:
 		return
 	if old:
@@ -43,14 +47,14 @@ static func wear(skeleton: Skeleton3D,body: String,style: int,ornament: int,face
 	var piece := MeshInstance3D.new()
 	piece.name = "Ornament"
 	piece.set_meta("cut",key)
-	piece.mesh = shaped(body,style,ornament,face>0)
+	piece.mesh = shaped(body,style,ornament,face>0,hair,on_shirt)
 	var skin := Skin.new()
 	for bone in _places[body].bones:
 		if skeleton.find_bone(bone)<0:
 			bone = "Chest"     # face.gd seat()
 		skin.add_named_bind(bone,skeleton.get_bone_global_rest(skeleton.find_bone(bone)).affine_inverse())
 	piece.skin = hang.call(skin)
-	preload("res://hair.gd").give(piece,paint())
+	Hair.give(piece,paint())
 	piece.layers = skeleton.get_node("Outfit").layers
 	skeleton.add_child(piece)
 	piece.skeleton = NodePath("..")
@@ -76,14 +80,17 @@ static func paint() -> Material:
 # ---------------------------------------------------------------- putting together
 
 # One mesh for everybody of this body with this hair, on the painted skull or an even one.
-static func shaped(body: String,style: int,ornament: int,even: bool) -> ArrayMesh:
-	var key := [body,style,ornament,even]
+# hair is the piece it hangs in, and on_shirt how far that has gone down to a shirt (hair.gd).
+static func shaped(body: String,style: int,ornament: int,even: bool,hair: MeshInstance3D = null,on_shirt := 0.0) -> ArrayMesh:
+	var key := [body,style,ornament,even,on_shirt]
 	var kept: WeakRef = _made.get(key)
 	if kept and kept.get_ref():
 		return kept.get_ref()
 	var size: float = _places[body].size
 	var here := places(body,style)
 	var at: Array = here[HANGS[ornament]].map(func(row): return Spot.new(row,even))
+	if on_shirt>0.0:
+		follow(at,hair,size,on_shirt)
 	var work := Work.new()
 	match ornament:
 		1: poppy(work,at,size)
@@ -102,6 +109,33 @@ static func shaped(body: String,style: int,ornament: int,even: bool) -> ArrayMes
 	_made[key] = weakref(out)
 	return out
 
+# With the hair beside it, and turned as that is, for what does not rest on the head.
+static func follow(at: Array,hair: MeshInstance3D,size: float,far: float):
+	var loose := at.filter(func(spot): return spot.hangs)
+	if not loose:
+		return
+	var step := .03*size
+	var all := Hair.moves(hair,loose.map(func(spot): return spot.p),step*2.5)
+	var from: Array = all[0]
+	var by: Array = all[1]
+	if not from:
+		return
+	var goes := func(p: Vector3) -> Vector3:
+		var sum := Vector3.ZERO
+		var of := 0.0
+		for i in from.size():
+			var w := 1.0/pow(p.distance_squared_to(from[i])+.00002,2.0)
+			sum += by[i]*w
+			of += w
+		return p+sum/of*far
+	for spot in loose:
+		var p: Vector3 = goes.call(spot.p)
+		if spot.along:
+			var along: Vector3 = (goes.call(spot.p+spot.along*step)-goes.call(spot.p-spot.along*step)).normalized()
+			spot.n = (goes.call(spot.p+spot.n*step*.5)-p).slide(along).normalized()
+			spot.along = along
+		spot.p = p
+
 # Where something hangs: the point, the way out from the hair, and for what doesn't rest
 # on the head the way it hangs, how thick the plait is, and what carries it.
 class Spot:
@@ -111,12 +145,14 @@ class Spot:
 	var thick := 0.0
 	var sway := 0.0
 	var hold := [[0,1.0]]
+	var hangs := false
 
 	func _init(row: Array,even: bool):
 		var i := 6 if even else 0
 		p = Vector3(row[i],row[i+1],row[i+2])
 		n = Vector3(row[i+3],row[i+4],row[i+5]).normalized()
 		if row.size()>12:
+			hangs = true
 			sway = row[12]
 			along = Vector3(row[13],row[14],row[15])
 			thick = row[16]

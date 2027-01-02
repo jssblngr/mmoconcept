@@ -953,7 +953,7 @@ func draw_keys():
 		title("who asked for it, and what you’ve been lent.",314,14,MUTED,0,int(WIDE))
 		return
 	var foot := Rect2(LEFT,HIGH-18-PAD,ACROSS,PAD)
-	var groups := [[mine,"In your pocket",1],[asked,"Still to find",1],[tools,"Your tools",2]].filter(func(group): return not group[0].is_empty())
+	var groups := [[mine,"In your pocket",1],[asked,"Still wanted",1],[tools,"Your tools",2]].filter(func(group): return not group[0].is_empty())
 	# However many there are, all of them show: two to a row when it gets crowded.
 	var room := foot.position.y-58-30*groups.size()
 	var deep := func() -> float: return minf(ROW,floorf(room/groups.reduce(func(sum,group): return sum+ceili(float(group[0].size())/group[2]),0)))

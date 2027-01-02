@@ -1192,6 +1192,38 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.119 · The lost barley
+
+[barley.gd](../game/barley.gd) has the rules and [barley.json](../game/data/barley.json) every word and number. It is made like [refuge.gd](../game/refuge.gd): `offers` says what can be asked, `answer` answers, `remark` is what others say of it once, `hail` how Corrie greets.
+
+- **The questions come from the server** with everything else somebody can be asked (`Services.errands`), so no client knows of them beforehand. An answer counts only if the question was on offer.
+- **Counting** is in `learn` in [wardrobe.gd](../game/wardrobe.gd), which solo play and the server share. `hill` is saved when it isn't nought, read back between 0 and `many`, and never sent. That somebody asked or was thanked are marks among `visits`, which clients have anyway. So the archive number stays.
+- **`thank()`** pays. It doesn't go through `absorb`, because that multiplies with the amulet and throws away what no lesson takes. What fits goes into the lessons under way and the rest into the reserve. `settle` is the part both share: what the Earth is owed.
+- **`Toll`** counts what fell today, for everybody, in the world's memory. A restart forgets it.
+- **Sella's coal** asks `errands.helped` for today (`so_far` in [coal.gd](../game/coal.gd)).
+
+## 0.118 · Emotes
+
+[The spec](emotes.md) says what they are for. Five files, each with one thing to do:
+
+| File | What it has |
+| --- | --- |
+| [emotes.gd](../game/emotes.gd) | The twelve, their words, the rules, and what the server keeps of each traveller (`Mood`). Both sides use it |
+| [gestures.gd](../game/gestures.gd) | How each of them looks |
+| [feelings.gd](../game/feelings.gd) | A client's side: doing one, and heeding everybody else's |
+| [emote_panel.gd](../game/emote_panel.gd) | Their panel, and T. It stands among the rows of [tidings.gd](../game/tidings.gd), just above the buttons, so nothing has to work out where there is room |
+| [emote_icons.py](../tools/emote_icons.py) | Draws their icons |
+
+- **A pose is a list of places** (`Pose`, `Arm`): where a hand is from the shoulder, from the middle of the chest or from the head, and which way the fingers and the thumb point. It is in lengths of the body's own arm. `bones()` works out shoulder and elbow, hip and knee. traveler.gd lays it over the finished clip and before the cloth is worked out, so a cape comes along. `tests/emotes_views.gd` makes pictures of any of them on any body, as somebody is who has just landed or (`look=varied`) with faces and clothes drawn by lot. `set_body` alone gives the painted head, which nobody can have: a figure for a picture needs `set_guise` and `wear_gear` too.
+- **The ground is measured.** `SEATS` has how high the hips of each body are when it sits. `tests/emotes.gd` measures seat and boots again, so a new body or a new cut of the clothes fails there and not on screen.
+- **The face is measured too.** `NOSES` has how far ahead of its neck each body's nose is, so hands can cover it (`BROWS`). It goes neither by height nor by the length of an arm.
+- **Hands.** `hands_free` lays by what is in a hand that is wanted (`lay_by` in [traveler.gd](../game/traveler.gd)), for the picture only. With a torch in the right hand everything is the other way round. Cheering says `keeps`, and the sword goes up with the fist.
+- **Over the wire** it is `[what they go on with, the last one, how many that makes, for whom]`, field 47 of a row. The count, 1 to 255 and round again, is what makes a second wave a new one. In a picture it is five bytes at the end of the look, before the torch, if the highest bit of the marks is set ([picture.gd](../game/picture.gd), [album.gd](../game/album.gd)). So it goes out reliably, and only when it changes. In `put_row` the highest bit of the last byte says the same, which leaves four bits for a tool: 15 of them.
+- **The first word of somebody is no news** (`heed`). Whoever comes into view has done what they did before, so a sitting one sits and nobody is told of a wave. Out of sight, that is forgotten.
+- **Facing.** The client turns at once, and the server's word of it takes a while. `turn_to` in [prediction.gd](../game/prediction.gd) holds on to it until the server agrees, a second at most.
+- **Whoever is moved has got up** (`goes_on`): more than half a metre from where they sat down, a quarter of a second after it, and it is over. The same goes for who comes back after a dropped line, because their own client has them standing.
+- **A new emote** goes at the end of `ALL`, with a case in `pose()`, an icon, and a line in the tables of the [spec](emotes.md). `PROTOCOL` changes with it. The panel and the numbers go by rows of six, so the thirteenth needs a thought about that first.
+
 ## 0.117 · Holding on
 
 [grip.gd](../game/grip.gd) has all of it. Two functions, for two sides.

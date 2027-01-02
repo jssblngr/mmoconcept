@@ -220,6 +220,9 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Look at a mouth in the darkest and the palest skin.** The lips' inner edge was not marked as skin and kept its old colour: a pale orange line between the lips in a dark skin, and a pale dot where the corners had been lightened. What is light there takes the new skin now, and what is nearly black stays black, or a pale skin would wash the mouth away (`as_skin`). `"mouth": true` in a `face_worn.sh` job looks straight at it.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
+- **A slim jaw needs a corner, and a neck that starts further in.** The creator, 2 January 2027: "Male alder faces are all pretty ugly. Also their necks are jacked up still. I wonder if they didn't benefit from some of the improvements later races got." They hadn't. All five were made again: shorter noses, more of a jaw (`corner()` in [elf_m.py](../../../../tools/looks/people/elf_m.py)), wider eyes, and the folds of the two older ones drawn more softly (`inked`). Who they are stays as it was. `jaw` in `BODY` now brings the neck out from under the jaw, where it used to run straight down from the cheeks.
+- **A neck has a foot as well.** In his own clothes the Alder man's head sits 3 cm further back than in the painting, and the foot of his neck had stayed in front (`FOOT` in [face.gd](../../../../game/face.gd)). The bare neck's picture had the painting's jaw printed round it, like a ring (`CALM` in [under.py](../../../../tools/looks/under.py)). Look at a neck from the front, both sides and behind, in a shirt and bare, before calling it clean: this one was called clean too early.
+
 **Four bodies can't be done this way:** both Frosk and both Minou, because there is no free anatomy to start from. They have their own ways, below.
 
 ## The Frosk

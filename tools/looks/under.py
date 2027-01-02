@@ -56,6 +56,15 @@ TWIST = ([-.3, -.1, 0, .1, .25, .4, .5, .6, .75, .9, 1, 1.08],
           [0, 0, .75, .25, 0], [0, 0, .53, .47, 0], [0, 0, .15, .85, 0], [0, 0, 0, 1, 0], [0, 0, 0, .4, .6], [0, 0, 0, 0, 1]])
 
 
+# A body stands by where the chins of its faces are, and all that is worn was cut to it. The Alder men have had other jaws since
+# (docs/art/looks/faces/README.md), so how high the chin was and how far forward is kept: only his neck is another, not his hips.
+STOOD = {"elf_m": (1.6563, -.1276)}
+
+
+# Whose neck goes on up past where the painted one ends, into the painting's jaw, and is given plain skin there (calmed).
+CALM = {"elf_m"}
+
+
 def chin(body):
     """The middle of the heads, x and z, how high the chin is and how far forward (z), as the middle one of the five has it."""
     x, z, wide = BODIES[body]["neck"]
@@ -410,7 +419,7 @@ def assemble(body, fit, new, stand_only=False):
             fit.rest = {**fit.rest, **stand}
     else:
         x, z, low, tip = chin(body)
-    p = fit.settle(thick(gp, gt[trunk], 6), low, tip)
+    p = fit.settle(thick(gp, gt[trunk], 6), *STOOD.get(body, (low, tip)))
     S, E, W = fit.to
     w = forearms(an.w, names, np.where(fit.along < 1, (fit.along - 1) * np.linalg.norm(E - S) / np.linalg.norm(W - E), fit.along - 1))
     if stand_only:
@@ -896,6 +905,22 @@ def near_line(p, heads, line):
     return turn, smooth(-.085 * k, -.004 * k, p[:, 1] - y) * smooth(.17 * k, .10 * k, far)
 
 
+def calmed(skin, here, turn, share, line, k, body, on):
+    """The top of a neck without what the painting has there, which is a jaw's edge and the hair behind it: the skin goes on
+    up as it is a little lower, where the painted neck is still a neck."""
+    every, high, _mid = line
+    turn = turn.reshape(body.shape)
+    up = here[..., 1] - np.interp(turn, every, high)
+    near = share.reshape(body.shape) / np.maximum(smooth(-.085 * k, -.004 * k, up), 1e-3)
+    some = on & body & (near > .9) & (up > -.115 * k) & (up < -.080 * k)
+    ring = np.stack([ringed(turn[some], skin[some][:, j], many=36, top=False) for j in range(3)])
+    ring = ndimage.gaussian_filter1d(ring, 2, axis=1, mode="wrap")
+    plain = np.stack([read(r, turn.ravel()) for r in ring], -1).reshape(skin.shape)
+    far = np.hypot(here[..., 0] - _mid(here[..., 1])[0], here[..., 2] - _mid(here[..., 1])[1])
+    much = (smooth(-.088 * k, -.060 * k, up) * smooth(.17 * k, .11 * k, far) * body)[..., None]
+    return skin * (1 - much) + plain * much
+
+
 def dressed(P, k, here, y, way, lay, skin, cloth, worn):
     """The skin (lay 0) and what is worn on it, each in its own places on the picture."""
     # Trousers are kept in grey, half as light as they are, and dyed in the game.
@@ -1001,6 +1026,8 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
         skin = skin * dark(e.read({v: q[1] for v, q in e.band.items()}, turn) - y, .009, .28)[..., None] ** body_
     # Up to the faces in their colour.
     turn_, share = near_line(here.reshape(-1, 3), heads, line)
+    if body in CALM:
+        skin = calmed(skin, here, turn_, share, line, k, (lay == 0) & (arm < .3), on)
     ratio = np.stack([read(r, turn_) for r in raw_ratio(np.median(own_tones, 0), tone / 255).T], -1).reshape(here.shape)
     share = share.reshape(here.shape[:-1])
     share = (share * (arm < .3))[..., None]
