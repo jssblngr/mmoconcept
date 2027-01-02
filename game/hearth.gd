@@ -49,9 +49,11 @@ func leave():
 	tidings.quiet()
 	write(false)
 
-func arrive(who):
+func arrive(_who):
 	tidings.speaks = true
-	tidings.hint.text = "  "+who+"   ·   Enter to speak"
+	# Without their name since there is a third button (0.117): with it the row was broader
+	# than what is above it, and a long one would reach the bar.
+	tidings.hint.text = "  Enter to speak"
 	write(false)
 
 # The field to type in takes the place of the tabs.

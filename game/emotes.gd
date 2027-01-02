@@ -2,7 +2,7 @@ extends RefCounted
 
 # What a traveller can do to show how they feel (docs/emotes.md): what there is, who may,
 # how often, and the words for it. gestures.gd is how each of them looks, and
-# emote_picker.gd the keys. Only for company: nothing here helps or harms anybody, and
+# emote_panel.gd the keys. Only for company: nothing here helps or harms anybody, and
 # nothing of it is kept.
 
 # Twelve, in two rows of six: what stands below another is its other half. Their places

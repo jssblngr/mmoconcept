@@ -177,7 +177,7 @@ func old_keys():
 	for code in [KEY_T,KEY_Y,KEY_W,KEY_F9,KEY_N,KEY_K,KEY_X,KEY_S,KEY_R,KEY_D,KEY_F10,KEY_F7,KEY_J,KEY_U,KEY_Z,KEY_H]:
 		for shift in [false,true]:
 			for ctrl in [false,true]:
-				if code in [KEY_K,KEY_T] and not shift and not ctrl:
+				if (code==KEY_K and not shift or code==KEY_T) and not ctrl:
 					continue
 				key(code,shift,ctrl)
 				check(signs()==before,"%s%s%s does nothing alone any more" % ["Ctrl+" if ctrl else "","Shift+" if shift else "",OS.get_keycode_string(code)])
@@ -186,11 +186,16 @@ func old_keys():
 	check(scene.panel.visible and scene.panel.page=="keys" and not scene.fight.invincible,"K opens the key items, and nobody is spared for it")
 	key(KEY_K)
 	check(signs()==before,"and closes them")
-	# And T since 0.117: how they feel (emote_picker.gd).
-	key(KEY_T)
-	check(scene.picker.open and signs()==before,"T opens the emotes, and does what it did no more")
-	key(KEY_T)
-	check(not scene.picker.open and signs()==before,"and puts them away")
+	# And T since 0.117: how they feel (emote_panel.gd). With Shift too, which may go down
+	# first when it is for the lower row.
+	check(not scene.emotes.open and not scene.emotes.held,"none of those opened the emotes")
+	for shift in [false,true]:
+		key(KEY_T,shift)
+		scene.emotes.hold(false)
+		check(scene.emotes.open and signs()==before,"T opens the emotes, and does what it did no more")
+		key(KEY_T,shift)
+		scene.emotes.hold(false)
+		check(not scene.emotes.open and signs()==before,"and puts them away")
 	for code in [KEY_E,KEY_B,KEY_L,KEY_C]:
 		key(code,true)
 		check(signs()==before,"nor Shift+%s" % OS.get_keycode_string(code))

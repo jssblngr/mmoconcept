@@ -50,9 +50,15 @@ func still(steps: int):
 func said(line: String) -> int:
 	return net.lobby.lines.filter(func(one): return line in one).size()
 
-func key(code: int,shift:=false):
+# T held, and a number.
+func chord(code: int,shift:=false):
+	key(KEY_T)
+	key(code,shift)
+	key(KEY_T,shift,false)
+
+func key(code: int,shift:=false,down:=true):
 	var event := InputEventKey.new()
-	event.pressed = true
+	event.pressed = down
 	event.keycode = code
 	event.shift_pressed = shift
 	coast._unhandled_input(event)
@@ -92,8 +98,7 @@ func mara():
 	check(turned_away==0,"she turns to them and stays so, whatever is still on its way (%d)" % turned_away)
 	await until(func(): return said("Thorn bows to you.")==1,"Thorn bows to her")
 	await still(90)
-	key(KEY_T)
-	key(KEY_6)
+	chord(KEY_6)
 	check(coast.hero.mood!=null and coast.hero.mood.stays==Emotes.SIT,"she sits down")
 	mark("sat")
 	await until(func(): return seen("back"),"Thorn has been away and back")
@@ -117,11 +122,9 @@ func thorn():
 	await until(func(): return said("Mara waves to you.")==1,"Mara waves to them, and they read it once")
 	check(other("Mara").mood!=null and other("Mara").mood.now==1,"and see it")
 	net.selected = "Mara"
-	key(KEY_T)
-	await still(2)
-	check(coast.picker.open and coast.picker.whom()=="Mara","the twelve are for Mara")
-	key(KEY_1,true)
-	check(said("You bow to Mara.")==1 and not coast.picker.open,"Thorn bows to her")
+	check(coast.emotes.whom()=="Mara","the twelve are for Mara")
+	chord(KEY_1,true)
+	check(said("You bow to Mara.")==1 and not coast.emotes.open,"Thorn bows to her")
 	await until(func(): return seen("sat") and other("Mara").mood!=null and other("Mara").mood.stays==Emotes.SIT,"Mara sits down")
 	check(said("Mara sits down.")==1,"which is read as well")
 	await until(func(): return other("Mara").mood.part==1,"and is on the ground")

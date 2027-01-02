@@ -5,18 +5,43 @@ extends SceneTree
 # bodies=human_f,zo_m  emotes=wave,bow  times=.3,.6,.9 (seconds into it, a column each; or the best moment of it)
 # view=near or play (the game's own camera)  turn=25 degrees round from the front  with=sword,stone,torch,bow
 # cell=240 pixels a picture  on=sit or dance, to be at that meanwhile  run=1 over a run  worn=dusk, a cloak  across=6, so many pictures in a row
+# look=ashore, as somebody is who has just landed: the first new face and their own plain clothes. look=varied
+# draws lots for faces, hair and clothes (seed=1). Nobody can have the painted heads any more: look=painted.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 const Emotes = preload("res://emotes.gd")
 const Gestures = preload("res://gestures.gd")
+const Guise = preload("res://guise.gd")
+const Book = preload("res://wardrobe.gd")
+const MANTLES := ["","","fern","ember","dusk","tide"]
+const SHIRTS := ["flax","rust","surf","slate"]
+const PANTS := ["oat","slate"]
 const BEST := {"wave":.62,"nod":.30,"no":.20,"laugh":1.4,"cheer":.36,"sit":2.0,"bow":1.1,"shrug":.8,"point":.8,"weep":1.5,"clap":.52,"dance":1.24}
 
 func _init():
 	go()
 
+# As they are seen in the game, which is never as they were painted (docs/decisions.md, 24 December).
+func clothe(actor,body: String,ask: Dictionary,dice: RandomNumberGenerator):
+	var armed: bool = "sword" in ask.with
+	if ask.look=="painted" or body in ["cloaked","gamemaster"]:
+		actor.dress(ask.worn,"","" if armed or ask.worn else "npc")
+		actor.hold("Sword",armed,true)
+		return
+	var book := Book.new()
+	var varied: bool = ask.look=="varied"
+	actor.set_guise(Guise.chance(body,dice) if varied else Guise.plain(body))
+	actor.wear_gear(true)
+	var shirt: String = SHIRTS[dice.randi()%SHIRTS.size()] if varied else book.worn.Shirt
+	var pants: String = PANTS[dice.randi()%PANTS.size()] if varied else book.worn.Pants
+	var mantle: String = ask.worn if ask.worn else MANTLES[dice.randi()%MANTLES.size()] if varied else ""
+	actor.arm("sword" if armed else "")
+	actor.dress(mantle,"",shirt,pants,"" if book.barred(book.worn.Boots,body) else book.worn.Boots)
+	actor.hold("Sword",armed,true)
+
 func go():
 	await process_frame
-	var ask := {"bodies":"","emotes":"","times":"","view":"near","turn":"25","with":"","cell":"240","out":"emotes.png","on":"","run":"","worn":"","across":""}
+	var ask := {"bodies":"","emotes":"","times":"","view":"near","turn":"25","with":"","cell":"240","out":"emotes.png","on":"","run":"","worn":"","across":"","look":"ashore","seed":"1"}
 	for word in OS.get_cmdline_user_args():
 		ask[word.get_slice("=",0)] = word.get_slice("=",1)
 	var bodies: Array = Array(ask.bodies.split(",",false)) if ask.bodies else Painted.CAST.keys().filter(func(id): return id not in ["cloaked","gamemaster"])
@@ -69,6 +94,8 @@ func go():
 	vp.add_child(cam)
 	cam.current = true
 	var still = preload("res://player.gd").new()
+	var dice := RandomNumberGenerator.new()
+	dice.seed = int(ask.seed)
 	var sheet := Image.create_empty(rows[0].size()*cell,rows.size()*cell,false,Image.FORMAT_RGB8)
 	for y in rows.size():
 		for x in rows[y].size():
@@ -76,9 +103,7 @@ func go():
 			var actor := Traveler.new()
 			actor.set_body(job[0])
 			vp.add_child(actor)
-			var armed: bool = "sword" in ask.with
-			actor.dress(ask.worn,"","" if armed or ask.worn else "npc")
-			actor.hold("Sword",armed,true)
+			clothe(actor,job[0],ask,dice)
 			if "stone" in ask.with:
 				actor.show_stone(true)
 				actor.hold("Moonstone",true,true)

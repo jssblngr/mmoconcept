@@ -5,8 +5,7 @@ extends "res://vellum.gd"
 # chosen on the Abilities page (satchel.gd): drag it here, or point at it and
 # press the number. It is kept on this computer, for each traveller by
 # themselves (client/profile.gd). The server knows nothing of it.
-# In a conversation the numbers are answers, and the bar is away. So it is while they
-# choose how to show what they feel (emote_picker.gd).
+# In a conversation the numbers are answers, and the bar is away.
 
 const Profile = preload("res://client/profile.gd")
 const SLOTS := 6
@@ -52,7 +51,7 @@ func build(owner_coast):
 	hide()
 
 func showing() -> bool:
-	return not coast.voyage and not coast.surveying and not coast.talk.visible and not coast.picker.open and (not coast.net or coast.net.online)
+	return not coast.voyage and not coast.surveying and not coast.talk.visible and (not coast.net or coast.net.online)
 
 func _process(dt):
 	visible = showing()

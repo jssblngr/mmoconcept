@@ -45,7 +45,7 @@ const COLUMNS := [
 	],
 	[
 		["With others",[
-			["T","Wave, bow, laugh, sit, dance"],
+			["T","Emotes. Hold it, then 1 – 6"],
 			["Enter","Speak aloud","online"],
 			["Cmd + click","Select a traveler","online"],
 			["S / U","Share with them, or stop","online"],

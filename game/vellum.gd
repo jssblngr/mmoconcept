@@ -87,7 +87,7 @@ const PICTURES := {
 	"ash_rod":"professions/fishing","willow_rod":"professions/fishing","bread":"food/bread","map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
 	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
-	# How you feel (emotes.gd).
+	# How you feel (emotes.gd, emote_panel.gd).
 	"emote_wave":"own/emote-wave","emote_nod":"own/emote-nod","emote_no":"own/emote-no","emote_laugh":"own/emote-laugh","emote_cheer":"own/emote-cheer","emote_sit":"own/emote-sit",
 	"emote_bow":"own/emote-bow","emote_shrug":"own/emote-shrug","emote_point":"own/emote-point","emote_weep":"own/emote-weep","emote_clap":"own/emote-clap","emote_dance":"own/emote-dance",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",

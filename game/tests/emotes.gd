@@ -1,6 +1,6 @@
 # How a traveller shows what they feel (emotes.gd, docs/emotes.md): what there is and the
 # words for it, what the server lets a client do and tells the rest, how each of them looks
-# on every body (gestures.gd), and the keys for it in the game (emote_picker.gd).
+# on every body (gestures.gd), and the keys for it in the game (emote_panel.gd).
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/emotes.gd
 # Parts to run side by side: -- rules, -- looks, -- keys.
 extends SceneTree
@@ -13,7 +13,8 @@ const Protocol = preload("res://protocol.gd")
 const Picture = preload("res://picture.gd")
 const Album = preload("res://album.gd")
 const Painted = preload("res://painted.gd")
-const Tidings = preload("res://tidings.gd")
+const Guise = preload("res://guise.gd")
+const Book = preload("res://wardrobe.gd")
 const BEACH := Vector2(1315,3944)
 var failures := 0
 var n := 0
@@ -260,6 +261,16 @@ func actor(body: String):
 	root.add_child(a)
 	return a
 
+# As somebody is who has just come ashore (wardrobe.gd land): a new face, and their own
+# plain clothes.
+func dressed(a):
+	if a.painted in ["cloaked","gamemaster"]:
+		return
+	a.set_guise(Guise.plain(a.painted))
+	a.wear_gear(true)
+	var book := Book.new()
+	a.dress("","",book.worn.Shirt,book.worn.Pants,"" if book.barred(book.worn.Boots,a.painted) else book.worn.Boots)
+
 func pose(a,still,times:=1,dt:=1/60.0):
 	for i in times:
 		a.pose(Vector2.ZERO,dt,still,false)
@@ -304,8 +315,7 @@ func looks():
 	var still = preload("res://player.gd").new()
 	for body in Painted.CAST:
 		var a = actor(body)
-		if body not in ["cloaked","gamemaster"]:
-			a.wear_gear(true)
+		dressed(a)
 		pose(a,still,3)
 		var at_rest := []
 		for i in a.skeleton.get_bone_count():
@@ -411,12 +421,23 @@ func hands():
 
 # ------------------------------------------------------------ the keys
 
-func key(code: int,shift:=false):
+func key(code: int,shift:=false,down:=true):
 	var event := InputEventKey.new()
-	event.pressed = true
+	event.pressed = down
 	event.keycode = code
 	event.shift_pressed = shift
 	scene._unhandled_input(event)
+
+# Pressed, and let go of.
+func tap(code: int):
+	key(code)
+	key(code,false,false)
+
+# T held, and a number.
+func chord(code: int,shift:=false):
+	key(KEY_T)
+	key(code,shift)
+	key(KEY_T,shift,false)
 
 func settle():
 	scene.feelings.next = 0.0
@@ -424,89 +445,148 @@ func settle():
 	for i in 3:
 		await process_frame
 
+func click(panel,at: Vector2):
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	event.position = at
+	panel._gui_input(event)
+
 func keys():
 	scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	scene.fight.roster.list.clear()
 	await settle()
-	var picker = scene.picker
-	check(not picker.open and scene.bar.showing(),"the bar is there")
-	key(KEY_T)
+	var panel = scene.emotes
+	check(not panel.open and not panel.visible and scene.bar.visible,"there is the bar, and no panel")
+	tap(KEY_T)
 	await settle()
-	check(picker.open and picker.visible and not scene.bar.showing() and not scene.bar.visible,"T puts twelve in its place")
-	var glints: int = scene.book.glints
-	var stone: bool = scene.book.stone
+	check(panel.open and panel.visible and scene.bar.visible,"T opens the panel, and the bar stays")
+	# The numbers go on being the bar's.
+	var before: Array = [scene.hero.mood,scene.book.sheathed]
 	key(KEY_1)
-	check(not picker.open and scene.hero.mood and scene.hero.mood.now==1 and scene.book.stone==stone and scene.book.glints==glints,"1 waves, and nothing else")
-	key(KEY_T)
-	key(KEY_2)
-	check(picker.open and scene.hero.mood.now==1,"not two at once, and it waits")
+	check(scene.hero.mood==null and scene.book.sheathed!=before[1],"1 is the sword, as ever")
+	key(KEY_1)
 	await settle()
-	key(KEY_6,true)
-	check(not picker.open and scene.hero.mood.stays==Emotes.DANCE,"Shift and 6 dances")
+	click(panel,panel.spot(3).get_center())
+	check(scene.hero.mood.now==3 and panel.open,"a click shakes her head, and the panel stays")
+	click(panel,panel.spot(1).get_center())
+	check(scene.hero.mood.now==3,"not two at once")
 	await settle()
-	check(scene.bar.visible,"and the bar is back")
+	click(panel,panel.spot(Emotes.DANCE).get_center())
+	check(scene.hero.mood.stays==Emotes.DANCE and panel.doing()==Emotes.DANCE,"she dances, which is marked")
+	await settle()
 	for i in 20:
 		scene.present(Vector2.ZERO,1./60)
-	key(KEY_T)
-	check(picker.doing()==Emotes.DANCE,"which is marked")
-	picker.use(Emotes.DANCE)
-	check(scene.hero.mood.stays==0 and not picker.open,"and the same again ends it")
-	await settle()
-	# Esc closes it and nothing else. So does T, and so does any page.
-	key(KEY_T)
+	click(panel,panel.spot(Emotes.DANCE).get_center())
+	check(scene.hero.mood.stays==0,"and the same again ends it")
+	# It goes with T, its cross, the button and Esc, and with nothing else.
+	tap(KEY_T)
+	check(not panel.open and not panel.visible,"T closes it")
+	scene.hud.tidings.buttons.emotes.pressed.emit()
+	check(panel.open and "▾" in scene.hud.tidings.buttons.emotes.text,"the button beside the log opens it")
+	click(panel,panel.cross().get_center())
+	check(not panel.open and "▴" in scene.hud.tidings.buttons.emotes.text,"its cross closes it")
+	tap(KEY_T)
 	key(KEY_ESCAPE)
-	check(not picker.open and not scene.system.visible,"Esc puts them away")
-	key(KEY_T)
-	key(KEY_T)
-	check(not picker.open,"and so does T")
-	key(KEY_T)
+	check(not panel.open and not scene.system.visible,"and so does Esc")
+	tap(KEY_T)
 	var steering := InputEventMouseButton.new()
 	steering.button_index = MOUSE_BUTTON_LEFT
 	steering.pressed = true
-	steering.position = Vector2(300,300)
+	steering.position = Vector2(700,300)
 	scene._unhandled_input(steering)
-	check(not picker.open and scene.following,"a click to steer does that, and the bar is back")
+	check(panel.open and scene.following,"it stays when she sets off")
+	scene.fight.player.flash = .2
+	await settle()
+	check(panel.visible,"and through a blow")
+	scene.fight.player.flash = 0
+	# At a run it can be clicked, and the pointer on it steers nowhere.
+	await settle()
+	check(scene.over_window(panel.get_global_rect().get_center()),"the pointer on it holds the course")
+	click(panel,panel.spot(1).get_center())
+	check(scene.hero.mood and scene.hero.mood.now==1 and scene.following,"she waves as she runs")
 	scene.stop()
+	for page in ["satchel","abilities"]:
+		scene.open_page(page)
+		await settle()
+		check(panel.visible and not panel.get_global_rect().intersects(scene.windows.of(page).get_global_rect()),"beside the %s" % page)
+	scene.windows.close()
+	tap(KEY_T)
+	await settle()
+	# In a hurry: T held, and a number.
 	key(KEY_T)
-	scene.open_page("system")
 	await settle()
-	check(not picker.open,"and the System page")
-	key(KEY_ESCAPE)
+	check(panel.visible and panel.held,"with T held it is there to be read")
+	var sheathed: bool = scene.book.sheathed
+	key(KEY_2)
+	check(scene.hero.mood.now==2 and scene.book.sheathed==sheathed,"T and 2 nods, and the bar knows nothing of it")
+	key(KEY_T,false,false)
+	check(not panel.open,"and it is gone when T is up")
 	await settle()
-	# With the pointer, over each of them and between two.
+	chord(KEY_6,true)
+	check(scene.hero.mood.stays==Emotes.DANCE and not panel.open,"with Shift she dances")
+	scene.hero.feel(0)
+	tap(KEY_T)
+	await settle()
+	chord(KEY_4)
+	check(scene.hero.mood.now==4 and panel.open,"an open one stays open")
 	key(KEY_T)
-	for k in range(1,Emotes.ALL.size()+1):
-		check(picker.at(picker.spot(k).get_center())==k and Rect2(Vector2.ZERO,picker.size).encloses(picker.spot(k)),"%s is where it is drawn" % Emotes.ALL[k-1].id)
-		check(picker._get_tooltip(picker.spot(k).get_center()).contains(picker.called(k)),"and says its key")
-		check(picker.measure(Emotes.ALL[k-1].title,11)<=picker.WIDE-4,"with its name in it")
-	check(picker.get_global_rect().end.x<scene.dock.get_global_rect().position.x-4 or root.get_visible_rect().size.x<1280,"and clear of the buttons beside them (%s, %s)" % [picker.get_global_rect(),scene.dock.get_global_rect()])
-	check(picker.at(Vector2(picker.WIDE+2,picker.HEAD+5))==-1,"and nothing in between")
-	picker.hover = 3
-	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_LEFT
-	click.pressed = true
-	click.position = picker.spot(3).get_center()
-	picker._gui_input(click)
-	check(scene.hero.mood.now==3 and not picker.open,"a click shakes her head")
+	panel.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(not panel.held,"who goes to another window has let go of it")
+	panel.put(true)
 	await settle()
+	# Each has its place, its key and room for its name, six in a row and three.
+	for many in [Emotes.ROW,panel.LEAST]:
+		panel.across = many
+		panel.fit()
+		var taken := []
+		for k in range(1,Emotes.ALL.size()+1):
+			var spot: Rect2 = panel.spot(k)
+			check(panel.at(spot.get_center())==k and Rect2(Vector2.ZERO,panel.size).encloses(spot),"%s is where it is drawn" % Emotes.ALL[k-1].id)
+			check(not taken.any(func(other): return other.intersects(spot)),"and nothing else is")
+			taken.append(spot)
+			check(panel._get_tooltip(spot.get_center()).contains(panel.called(k)),"and says its key")
+			check(panel.measure(Emotes.ALL[k-1].title,11)<=panel.WIDE-4,"with its name in it")
+			if k>Emotes.ROW:
+				check(is_equal_approx(spot.position.y,panel.spot(k-Emotes.ROW).end.y+panel.GAP) and spot.position.x==panel.spot(k-Emotes.ROW).position.x,"below its other half")
+		check(panel.at(Vector2(panel.EDGE+panel.WIDE+2,panel.HEAD+5))==-1,"and nothing in between")
+	panel.across = Emotes.ROW
+	panel.fit()
+	# Clear of the gauges, the log at its longest, and the bar.
+	for i in 30:
+		scene.hud.tidings.tell("log","Line %d" % i,0)
+	scene.hud.tidings.turn("log")
+	await settle()
+	var rect: Rect2 = panel.get_global_rect()
+	var low = scene.hud.tidings
+	for other in [low.past,low.tabs,scene.bar,scene.dock]:
+		check(other.is_visible_in_tree() and not rect.intersects(other.get_global_rect()),"clear of what stands round it (%s, %s)" % [rect,other.get_global_rect()])
+	check(low.past.get_global_rect().position.y>=240 and low.past.get_global_rect().end.y<=rect.position.y and low.over(rect),"the log goes on above it, short of the gauges")
+	check(panel.size==panel.custom_minimum_size and rect.end.x<=low.LEFT+low.WIDE,"as broad as it is drawn")
+	scene.hud.tidings.turn("log")
+	# The line that says how to steer gives way to it.
+	var aged: float = scene.age
+	scene.age = 1.0
+	for open in [false,true]:
+		panel.put(open)
+		scene.hud.tidings.quiet()
+		await settle()
+		scene.present(Vector2.ZERO,1./60)
+		await process_frame
+		scene.present(Vector2.ZERO,1./60)
+		check(scene.hint.visible!=open,"how to steer is %s" % ("away" if open else "there"))
+	scene.age = aged
 	# Who points does it where the pointer is. Who is at work, or down, does nothing.
 	scene.fight.player.facing = Vector2.ZERO
 	scene.feelings.show(Emotes.POINT)
 	check(absf(scene.fight.player.facing.length()-1)<.01,"she turns to point")
 	await settle()
 	scene.stage.at_it = true
-	var before: int = scene.fight.events.size()
-	check(not scene.feelings.show(1) and scene.fight.events.size()==before+1,"not with the hands at work, and it says so")
+	var events: int = scene.fight.events.size()
+	check(not scene.feelings.show(1) and scene.fight.events.size()==events+1,"not with the hands at work, and it says so")
 	scene.stage.at_it = false
-	key(KEY_T)
-	check(picker.open,"open once more")
-	scene.fight.player.flash = .2
-	await settle()
-	check(not picker.open,"a blow gives the bar back")
-	scene.fight.player.flash = 0
 	scene.fight.player.health = 0
-	key(KEY_T)
-	check(not picker.open and not scene.feelings.show(1),"nobody waves who is down")
+	check(not scene.feelings.show(1),"nobody waves who is down")
 	scene.fight.player.health = 100
