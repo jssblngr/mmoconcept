@@ -928,6 +928,68 @@ func clear_spot(p: Vector2,level:=storey) -> bool:
 			return false
 	return true
 
+# Whether the straight way from a to b meets nothing at street level, for two places that
+# are clear themselves. Each circle and run is asked how near the way comes to it, so
+# nothing slips between two places looked at, and a long way costs hardly more than a
+# short one. Painted water needs no asking: along every bank there are circles or runs.
+const PIECE := 3.0           # a cell knows of everything this near to it (index_into)
+func clear_way(a: Vector2,b: Vector2) -> bool:
+	var n := maxi(1,ceili(a.distance_to(b)/PIECE))
+	for i in n:
+		if not clear_piece(a.lerp(b,float(i)/n),a.lerp(b,float(i+1)/n)):
+			return false
+	return true
+
+func clear_piece(a: Vector2,b: Vector2) -> bool:
+	# All the plots it can touch, being shorter than one.
+	var marks := marks_at(a)|marks_at(b)|marks_at(Vector2(a.x,b.y))|marks_at(Vector2(b.x,a.y))
+	if not marks&(SOLID|WET|BUILT):
+		return true
+	if not walls.is_empty() or (marks&WET and frozen(a)):
+		# Out on the ice no bank holds anybody, only what stands there. Nobody comes onto it
+		# or off it in a straight line without meeting a bank, so the first place will do.
+		var n := maxi(1,ceili(a.distance_to(b)/.03))
+		return range(1,n+1).all(func(i): return clear_spot(a.lerp(b,float(i)/n),0))
+	var middle := (a+b)*.5
+	for o: Vector3 in near(middle):
+		var spot := Vector2(o.x,o.y)
+		if spot.distance_to(Geometry2D.get_closest_point_to_segment(spot,a,b))<o.z-.001:
+			return false
+	for s: AABB in lines.get(cell_at(middle),[]):
+		if run_from(s,a,b)<s.position.z-.001:
+			return false
+	if marks&BUILT:
+		for key in {map.key_at(a): true,map.key_at(b): true}:
+			var tile = map.ensure_chunk(key)
+			for plan in (tile.buildings if tile else []):
+				# Its walls only count under its roof. A stair can't be crossed without
+				# meeting its rails.
+				var part := within_rect(plan.bounds,a,b)
+				if part and plan.walls.get(0,[]).any(func(s): return run_from(s,part[0],part[1])<s.position.z-.001):
+					return false
+	return true
+
+# How near the way from a to b comes to the middle line of a run.
+static func run_from(s: AABB,a: Vector2,b: Vector2) -> float:
+	var two := Geometry2D.get_closest_points_between_segments(a,b,Vector2(s.position.x,s.position.y),Vector2(s.size.x,s.size.y))
+	return two[0].distance_to(two[1])
+
+# The part of the way from a to b that lies inside r, or nothing.
+static func within_rect(r: Rect2,a: Vector2,b: Vector2) -> PackedVector2Array:
+	var first := 0.0
+	var last := 1.0
+	for axis in 2:
+		var go := b[axis]-a[axis]
+		if is_zero_approx(go):
+			if a[axis]<r.position[axis] or a[axis]>r.end[axis]:
+				return PackedVector2Array()
+			continue
+		var in_at := (r.position[axis]-a[axis])/go
+		var out_at := (r.end[axis]-a[axis])/go
+		first = maxf(first,minf(in_at,out_at))
+		last = minf(last,maxf(in_at,out_at))
+	return PackedVector2Array() if first>=last else PackedVector2Array([a.lerp(b,first),a.lerp(b,last)])
+
 # Where somebody is who was last seen at p, and whether they had come there over
 # ice. If that has melted since, `rescued` is the line to tell them.
 var rescued := ""

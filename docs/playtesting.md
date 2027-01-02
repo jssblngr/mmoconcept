@@ -66,6 +66,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
+| `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0114--nobody-cuts-a-corner), the test is stricter, and a day has a number |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -3762,6 +3763,43 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/gm.sh`,** under a minute: a real server and two real clients. Mara is made one in the console while she plays and presses the buttons. Thorn's client is then tampered with to open the same panel, and nothing it asks for happens. Mara goes unseen, hears Thorn, walks straight through them, signs out and in, and Thorn's client is looked at every step meanwhile: there is no sign of her. Then she sends everybody near to the font. The log has every line.
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
+
+## After 0.114 · Nobody cuts a corner
+
+Only how residents walk changes: version, protocol, archive and tile check as in 0.114, no save. [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look)
+
+`tests/folk.gd` was red once on GitHub, 2 January: the guard 21 mm inside something at (1452.913, 3945.463). It looked like paths being tried only every 12 cm. That can't be it: the smallest circle anywhere near the residents is 0.364 m, and between two looks 12 cm apart such a one reaches in 5 mm at most. Four things were wrong, all found by walking every way there is.
+
+| What was wrong | How deep | Now |
+| --- | --- | --- |
+| From one post of the grid to the next nobody but Tibb was ever asked whether the way is clear, only whether the middle of it is | 22 mm for the guard. 41 for Marl at Sinners Refuge, with the next two besides | Every leg is asked |
+| A bend counted as reached too early, 1 to 4 cm short of it in Pebblewick and up to 10 at Sinners Refuge, so the next leg began inside the bend | 38 mm for Osk | Within 2 mm, everywhere |
+| Steps were added up. Each is rounded, far from the map's corner by a millimetre, and always the same way | 39 mm for Teague | Each step is measured back from the bend ahead |
+| A way was looked at every 12 cm | 3 mm | Each circle and wall is asked how near the way comes to it (`clear_way` in [motion.gd](../game/motion.gd)) |
+
+- **The guard, exactly as on GitHub:** he walks from the tavern step to the south lane in the evening while somebody stands in the road. The leg is (1453.05, 3945.60) to (1452.30, 3944.85). The test sets it up on purpose now.
+- **The seed:** of 385 days walked with the old code, number 279 showed it, at six minutes past eight in the evening. The old test would have missed even that one, because it looked at every fifth step.
+- **A day has a number.** `godot --headless -s tests/folk.gd -- 8` is another day than the usual 7. Setting the dice wasn't enough: everybody had thrown them once before, and who has the first turn in a step went by who had come there first, days ago. `Folk.load_dice` sees to all three.
+- **The test is stricter than it was.** It allows 2 mm where it allowed 10, looks at every step of whoever walks, walks all 236 ways between spots at 60 steps a second, and compares `clear_way` with a look every 5 mm on 600 legs. Tibb's own rule allowed 20 mm, twice what the test did, so he could have turned it red by himself. Both are the same now.
+
+**All 236 ways, walked before and after.** At 60 steps a second 8 of them led into something, at 15 steps 3. Now none does, not by a tenth of a millimetre. Apart from the test, `clear_way` was compared with a look every millimetre on some 8,700 legs, in crowded places, in the mayor's house and the lighthouse, by the sea, and in deep winter on a lake and along its shore. They never disagreed. Forty-three other days in Pebblewick were clean at every step.
+
+**What it costs,** measured twice on a quiet computer, before and after:
+
+| | Before | After |
+| --- | --- | --- |
+| Finding a way by the lanes, 256 of them | 8.1 to 8.4 ms | 8.9 ms |
+| The heaviest single step of that | 2.2 to 2.3 ms | 3.0 ms |
+| Finding a way for Tibb, 96 of them | 15.6 to 16.8 ms | 12.7 to 12.8 ms |
+| The heaviest single step of that | 7.3 to 8.1 ms | 3.4 to 4.2 ms |
+| `folk.step` over two whole days in Pebblewick | 0.109 to 0.117 ms | 0.107 to 0.113 ms |
+| Asking whether one leg is clear | 30 to 139 µs | 10 to 24 µs |
+
+**Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
+
+- **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, where somebody walked through a wall of the Overdue. The server always has the tiles round a traveller. It is older than this and concerns travellers as well.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
+- **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
 
 ## After 0.114 · Glass on the run
 
