@@ -415,7 +415,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 ### The children at the school
 
-*The school, the bunkhouse, and everything under "What is there" are built since 0.125. The rest isn't.*
+*The school, the bunkhouse, and everything under "What is there" are built since 0.125, and what Pebblewick and the fort say of the four soon after. The rest isn't.*
 
 **The creator's direction, 2 January 2027.** "one or two of the children might belong to residents of pebblewick, but a handful could be orphans from Fort Rostock. Not immediately apparent, but the player may find information later in Fort Rostock that those orphans are likely from Requisite parents who died in the Blackspruce." And then: "maybe living quarters or bunk houses outside of the school house for those orphans to go to outside of school hours".
 
@@ -434,10 +434,37 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **Not to be said there.** The name of the order, the Blackspruce, or that anybody is dead. `tests/school.gd` holds the school to that.
 
-**Still to come, at Fort Rostock.** Any one of these would do, and the first is the smallest:
-- **Oswin's list.** Forty names, none crossed off. Beside two or three of them, in pencil: *one, small. Two, small.* They come to four.
-- **A parcel for the school,** from Oswin by way of a traveler. It's four blankets. They'll be folded at the foot of the beds by evening.
-- **One of the Requited asks after them,** kindly: "They'll be along when they're bigger." That is the frightening one, and the reason why Oswin chose the pier.
+**What Pebblewick says.** The creator asked for it on 2 January: "Maybe flavor dialog in Pebblewick about people saying how sad they are for the orphans." So they are, and nobody there knows more than that the four came from the fort. Each of them has tried to give the children something, and it came back.
+
+| | |
+| --- | --- |
+| **Sella** | *Whose are the orphans?* "Nobody's, poor lambs." She said they could come to her for anything. "They came. They wanted to know if I needed anything." Asked again: "They asked what they'd owe. I said nothing at all, and they looked so sorry for me" |
+| **Orris** | A pie came back, with a thank-you note |
+| **Vey** | The grey coats were cut down from big ones, and something was unpicked from the front first. (It was the order's mark. She doesn't know that) |
+| **Varn** | Offered a ride on his shoulders. They asked what one costs |
+| **Tarn** | They never run to meet the boat. "Whoever they're waiting for, poor mites, isn't coming by sea" |
+| **Nib**, **Ena**, **Vey** and **Bram**, overheard | A sweet, in its paper. Pears, washed. Four scarves, folded |
+
+**What the fort says.** The creator, of the ideas that stood here: "love your ideas above."
+- **Oswin's pencil** (built). Forty on the list, none crossed off, and beside three of them: *one, small. One, small. Two, small.* It comes to four. Asked again, he says why it was the pier: "I looked for the longest road we have and sent them to the other end of it. I'd have sent them further, but it's sea."
+- **Brin at the east gate** (built). Four short ones sat just inside, every evening. "They'd have gone out after them, I think." They had put their soup outside, for when somebody got back.
+- **A parcel for the school** (to come), from Oswin by way of a traveler. It's four blankets. They'll be folded at the foot of the beds by evening.
+- **Hew's tune** (to come). Deep in the Blackspruce one of the small lights hums what Hew hums. Nobody remarks on it.
+- **One of the Requited asks after them** (to come, when there is one to meet), kindly: "They'll be along when they're bigger." That is the frightening one, and the reason why Oswin chose the pier.
+
+Nobody puts it together for anybody: not in Pebblewick, not at the fort. `tests/school.gd` holds them to that as well.
+
+#### The keepsake
+
+**The creator's direction, 2 January 2027.** "Long term, I think we find a keepsake from one of the children's parents and return it as a hidden quest."
+
+*Proposals. Nothing here is built or decided.*
+- **Nobody gives it out.** No mark on the map, no line in a list. It starts with whoever hears the tune twice: once in the yard behind the school, and once among the trees.
+- **The light shows where it is.** The game has lights that a Healer walks home already ([strays.gd](../game/strays.gd)). This one doesn't want to go home. It stays over one spot, and something small lies under it. So Hew's tune and the keepsake are one story, and a Healer has a reason to go in.
+- **It is something given away, and of no use.** The Requited keep nothing. Hew's mother kept one thing and hid it, so a part of her wasn't so sure. That is the whole of what it says. A child's glove would do: "They gave the barrels their gloves."
+- **The difficulty is giving it back.** These children don't take things. Everything that Pebblewick tried came back, so whoever brings it expects a no. Hew asks what it costs. It was Hew's already, so it costs nothing, and nobody has said that to Hew before.
+- **What comes of it can only be seen.** No glints, no words at the end. That night one of the four blankets isn't folded. In the morning three of them face east.
+- **It must stay one of a kind in a world with many travelers.** Either each finds it for themselves and sees their own blanket, which is kinder, or it happens once for everybody, which is truer. **For the creator to say.**
 
 ### The monks in the mountains
 

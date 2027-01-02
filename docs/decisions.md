@@ -2667,6 +2667,21 @@ Chosen for the prototype:
 - **Somebody is always there to ask.** Comfrey never leaves the school, at any hour. Bolt sits up in the bunkhouse at night.
 - **The children all have Tibb's face,** in other hair, skin and eyes, because that is the one child's head there is. From the usual distance it doesn't show. Close up it does.
 - **They don't come to harm and can't be given to.** Nothing hunts there.
-- **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception, and **for the creator to allow**. Without it the books would use the game's ordinary letters and have to be set again.
+- **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception. **The creator allowed it** on 2 January, asked whether it may be used in something that is sold: it may, and every copy has to have the licence's text with it. "Keep the font and add the license." The downloads had only a link to it until then.
 
-**Left for the creator.** Whether forgetting should be built next. What the clue at Fort Rostock is to be. Whether the children should have faces of their own.
+**Left for the creator.** Whether forgetting should be built next. Whether the children should have faces of their own.
+
+## 2 January · What people say of the four
+
+*After 0.125. Words only. Spoilers. [Who says what, and what is still to come](lore.md#the-children-at-the-school)*
+
+**Creator direction.** "love your ideas above. Maybe flavor dialog in Pebblewick about people saying how sad they are for the orphans. Long term, I think we find a keepsake from one of the children's parents and return it as a hidden quest."
+
+- **Pebblewick is sorry and has the wrong end of it.** They know that the four are orphans and came from the fort. Each has tried to be kind and got it back, with a thank-you. So they're funny and sad in one, and the reader has a question that nobody in the village can answer.
+- **The fort has the other half,** and says it in pencil. Two of the five ideas are built, the two that are only words: Oswin's list and Brin at the gate. The parcel, the tune and the Requited who asks after them come later.
+- **One line each, among the five or six that somebody has,** and four short talks to overhear. Every greeting about the orphans would be too much of a good thing.
+- **Sella has the question,** *Whose are the orphans?*, because everybody new speaks to her. Her answer points to the fort and no further.
+- **The keepsake is written down and not begun.** [What it might be](lore.md#the-keepsake).
+- **No new protocol.** What residents say is chosen where a traveler's record is kept.
+
+**Left for the creator.** Whether everybody finds the keepsake for themselves, or it happens once for the whole world.

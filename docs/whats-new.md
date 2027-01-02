@@ -9,6 +9,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **An Android version is being made ready.** It is the iPhone's, with the same fingers, in the same world. The phone's own way back closes what is open. Nobody can have it yet: friends will get it through Google Play.
 - **Nobody has to update for this.**
 
+## After 0.125 · What people say of the four · 2 January 2027
+
+- **Pebblewick worries about the four children in the bunkhouse.** Ask Sella, and listen to the others.
+- **Two people at Fort Rostock** have something new to be asked.
+- **Nobody has to update for this.**
+
 ## After 0.125 · The Dwarf man stands up straight · 2 January 2027
 
 ![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)

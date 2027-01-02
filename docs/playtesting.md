@@ -3784,6 +3784,22 @@ Version 0.125.0, protocol 116, as before. [What was decided](decisions.md#2-janu
 
 **Not tried:** any Android phone, `sh tools/android.sh` with one plugged in, Google itself, and the keys on GitHub.
 
+## After 0.125 · What people say of the four
+
+Version, protocol, archive and tiles as in 0.125.0. [What was decided](decisions.md#2-january--what-people-say-of-the-four), which is spoilers.
+
+**Mac route, five minutes, alone (F5).**
+1. **Ask Sella,** at the font, *Whose are the orphans?* Twice.
+2. **Say hello to Orris, Vey, Varn and Tarn,** a few times each. Is it sad enough, and is it too often?
+3. **Shift+F12, Go to a place…,** Fort Rostock. Ask Oswin what the pencil is for, and Brin at the east gate whether anybody waits there. Would you have put it together?
+4. **Credits,** before signing in to a world: the licence is at the end. Is it in the way of the rest?
+
+- **`tests/school.gd`** reads what everybody in the world says of the four. Six people in Pebblewick have something to say, nobody gives the reason away, and the pencil on Oswin's list comes to four.
+- **`tests/books.gd`** wants the font's licence in the credits word for word, all of it to be read in the game, and the credits in every kind of download.
+- **Looked at:** the windows of Sella, Oswin and Brin, with room for the new question in each.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, books, school, content, folk, needs, barley, mayor, moonlight, tall_tales, touch and wire. Everything else is GitHub's to run.
+- **Not read on a Mac,** nor by the creator yet.
+
 ## After 0.125 · The Dwarf man's shoulders and his chin
 
 Looks only, no new version. On `main` since 2 January. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
