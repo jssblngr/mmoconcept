@@ -10,14 +10,14 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 
 | Teacher | Where | For | Lessons | Skills | Cap | Before they teach |
 |---|---|---|---:|---|---|---|
-| **Bram**, road guard (since 0.36) | Brassring, south of the font | everyone | 7 | Fitness, Renewal | Fitness 7 | nothing |
+| **Bram**, road guard (since 0.36) | Brassring, south of the font | everyone | 7 | Fitness, Renewal | Fitness 7, Renewal 25 | nothing |
 | **Kest**, Fighter drills (0.36) | west of Bram | Fighters | 5 | Poise, Footwork, Dodge | — | nothing |
 | **Orla**, Fighter captain (0.36) | west of Bram | Fighters | 6 | Aim, Force, Endurance, Vanguard | — | nothing |
 | **Ena**, Healer’s breath (0.36) | east of Bram, by the spring | Healers | 8 | Open Hand (its id is Kindling), Endurance. To Fighters once: [how to borrow](#borrowing-from-next-door) | — | nothing |
 | **Tovin**, Healer practice (0.36) | east of Bram, the hospice | Healers | 9 | Mending, Solace, Stewardship | — | nothing |
-| **Maud**, bonesetter | Bellward, tile 4_10 | Healers | 6 | Reach, Surge | — | nothing |
-| **Hale**, drillmaster | Threadmarket, tile 4_8 | Fighters | 5 | Challenge | — | nothing |
-| **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 6 | nothing; finding the cove is the test |
+| **Maud**, bonesetter | Bellward, tile 4_10 | Healers | 6 | Reach, Surge | Reach 12, Surge 14 | nothing |
+| **Hale**, drillmaster | Threadmarket, tile 4_8 | Fighters | 5 | Challenge | 10 | nothing |
+| **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 2 | nothing; finding the cove is the test |
 | **Hesk**, under the arch | the broken arch among the Ryebarrow farms, tile 9_16 | Healers | 4 | Raising | 10 | three or more ranks learned from Tovin |
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
 | **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
@@ -56,12 +56,12 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | **Raising** | Hesk | Reach deeper falls (see raising below). | +4 depth per rank |
 | **Wellspring** | Oda | A blend: deeper Spirit, faster Spirit return, a little Raising. | per rank: 0.45 Spirit, 0.5 Flow, 0.06 Raising |
 | **Challenge** | Hale | A hound choosing whom to chase counts you nearer than you are; a roused creature turns to you if you stand close enough, whoever it was after. | seem nearer by 0.6 m per rank (at most 5 m); turn them within 2 m + 0.2 per rank (at most 4 m) |
-| **Fury** | Varn | More double blows when below 35% Health. Costs a little maximum Health. | +6% double-blow chance per rank (at most 30%); −3 Health per rank |
+| **Fury** | Brunna | More double blows when below 35% Health. Costs a little maximum Health. | +6% double-blow chance per rank (at most 30%); −3 Health per rank |
 | **Pathfinding** | Wick (fast), Seren (slowly, via Tidewalking) | Opens concealed ways. | 1 way rank per rank |
 | **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
 | **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes back sooner through Ena (Open Hand), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes back sooner through Ena (Open Hand), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 2) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
 **Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Open Hand 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 

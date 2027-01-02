@@ -2647,3 +2647,13 @@ Chosen for the prototype:
 - **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception, and **for the creator to allow**. Without it the books would use the game's ordinary letters and have to be set again.
 
 **Left for the creator.** Whether forgetting should be built next. What the clue at Fort Rostock is to be. Whether the children should have faces of their own.
+
+## 2 January · What fades when you turn
+
+**Creator decision.** Whoever trains toward another side forgets by distance: everything on the far side fades a little, and the furthest fastest. Asked between that and the furthest skills first: "Spread by distance". This changes one line of [trainers that pull](lore.md#trainers-that-pull).
+
+**Why it was asked.** Furthest first would have left a Healer who turned with Reach, Surge and Circle and no Mending.
+
+**Proposed, not decided:** [the sums](lore.md#spread-by-distance), and that nobody ever forgets their own side or what Mab taught them. **Nothing is built.**
+
+**Left for the creator.** Whether to build it, and whether to try it in solo play first.

@@ -278,7 +278,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 ![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
 
-**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first.
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. Everything on the far side fades a little, and what lies furthest fades fastest: [spread by distance](#spread-by-distance), the creator's decision of 2 January 2027. Until then it was to take the furthest first.
 
 **The rule, step by step.** You earn a healing rank by hunting, and you have it whole. You forget one and a third fighting ranks. What they once cost you isn't lost: it is kept at the back of your head, and pays for up to one and a third more healing ranks. Ten fighting ranks:
 
@@ -320,6 +320,52 @@ After 50 hours you fight like somebody of 650, heal like somebody of 613, and cr
 **The dial.** At two ranks for each one earned, the fighter of 1,000 needs 221 hours and ends at 1,245. At three, 133 hours and 1,124. Whatever the rate, nobody ends ahead.
 
 **Dabbling costs.** A Mauler of 300 with 40 healing ranks keeps some of them through about 30 lessons, four or five hours of hunting. No ranks need to be safe from the pull, as was suggested earlier.
+
+#### Spread by distance
+
+*The creator chose this on 2 January 2027. The sums are a proposal, worked out on paper from the [places in teachers.json](../game/data/teachers.json). Nothing is built.*
+
+**Why not the furthest first.** The plain healing lessons stand right in the Sun's corner. A Healer who turned would have lost all of Mending while Reach, Surge and Circle were still whole, and those are no use without it.
+
+**How far is far.** Of Earth, Sun and Moon, see what the trainer's lesson lacks: nothing of its strongest, all of what it doesn't have. Multiply each by the share that somebody's old lesson has of it, and add up. Up to a half the old lesson is safe. From there to one it counts from nothing to full. Two things follow:
+- **Nobody forgets their own side.** A Healer who trains Mending keeps every rank of Reach, though nearly a third of Reach belongs to the Earth.
+- **What Mab teaches is never forgotten** by going to the Earth or the Sun, because it is half of each.
+
+**What one lesson costs.** One and a third ranks times how far the furthest thing you know lies. It is shared out over all that lies far, by distance and by how many ranks you have of it.
+
+| A lesson in | Costs a Fighter at most | Costs a Healer at most |
+| --- | ---: | ---: |
+| Open Hand, Mending, Solace, Stewardship, Raising, Wellspring | 1.33 ranks | nothing |
+| Circle | 1.13 | nothing |
+| Reach, Surge | 0.1 | nothing |
+| Keeping watch, Tending, Moonlight, all in the middle | nothing | nothing |
+| Challenge | nothing | 0.44, of Wellspring and Circle alone |
+| Poise, Footwork, Dodge | nothing | 0.76 |
+| Houndlore | nothing | 0.8 |
+| Aim | nothing | 1 |
+| Force, Vanguard, Fury | nothing | 1.33 |
+
+**A made-up Fighter of 290 ranks who learns healing in the corner**
+
+| Healing lessons | Force | Vanguard | Fury | Aim | Poise | Footwork | Dodge | Challenge | Fitness, Renewal, Endurance |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 45 | 30 | 5 | 35 | 35 | 35 | 30 | 8 | 67 |
+| 10 | 42 | 28 | 5 | 33 | 33 | 33 | 28 | 8 | 67 |
+| 25 | 37 | 25 | 4 | 30 | 30 | 30 | 26 | 8 | 67 |
+| 50 | 29 | 19 | 3 | 25 | 26 | 26 | 22 | 7 | 67 |
+| 100 | 14 | 10 | 2 | 14 | 16 | 16 | 13 | 6 | 67 |
+
+**A made-up Healer of 236 ranks who learns Force**
+
+| Force lessons | Mending | Open Hand | Stewardship | Solace | Raising | Wellspring | Circle | Reach | Surge | Fitness, Renewal, Endurance |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 45 | 40 | 25 | 20 | 8 | 15 | 10 | 12 | 14 | 47 |
+| 10 | 42 | 37 | 23 | 18 | 7 | 14 | 9 | 12 | 14 | 47 |
+| 25 | 36 | 32 | 20 | 16 | 6 | 12 | 8 | 11 | 13 | 47 |
+| 50 | 28 | 25 | 15 | 12 | 5 | 9 | 6 | 10 | 12 | 47 |
+| 100 | 11 | 10 | 6 | 5 | 2 | 4 | 3 | 7 | 8 | 47 |
+
+**Before it can be built.** Fighters and Healers can't learn from each other's teachers yet, so the lock has to open at the same time. What the guilds give for the name alone, a Fighter's breath and surer hand and a Healer's quick Spirit, has to go by how somebody leans. The manual in the school says that the loss is taken from what lies furthest, and needs one line changed on the day.
 
 **Say it first.** A trainer who pulls tells you before your first lesson. Brunna: "There's something soft in you. I'll have that out." Nothing is ever pulled while you are out hunting for somebody else's lesson.
 
@@ -848,7 +894,7 @@ A quick search found no game or book with a people called the Evenfolk. It wasn'
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
 3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
-5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
+5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, whose Spirit hurries once the lock is gone, and who stands between the corners. How trainers just off a corner pull has [a proposal](#spread-by-distance).
 6. **[The Fallow](#the-fallow):** the name, whether what settles depends on what you played, and Moll.
 7. **[The Evenfolk](#the-evenfolk):** the story and the rules, and whether people in the game talk about them.
 8. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
