@@ -3,11 +3,12 @@ extends "res://world/prop.gd"
 
 # A lectern with a book lying open on it (0.125). Whoever comes up to it can read what is
 # in it: coast.gd looks for the nearest, open_book.gd shows the pages and data/books.json
-# holds them. Drop another anywhere and choose its book in the Inspector.
+# holds them. Drop another anywhere and choose its book in the Inspector. A book that only
+# lies about is left_book.gd.
 
 const Forge = preload("res://world/pieces/forge.gd")
 const Marker = preload("res://world/marker.gd")
-const REACH := 1.55          # metres from it that somebody can still turn the pages
+const REACH := preload("res://well_read.gd").REACH
 const TOP := 1.0             # how high the book lies
 const TILT := .44            # radians, down toward whoever reads
 const OAK := Color("7a5230")
@@ -21,6 +22,9 @@ static var _made := {}
 	set(value):
 		book = value
 		build()
+
+## For one that is upstairs: which floor it is on (0 is the ground floor).
+@export var storey := 0
 
 func _validate_property(property: Dictionary):
 	if property.name=="book":

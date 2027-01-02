@@ -12,6 +12,229 @@
 			]
 		}
 	],
+	"books": [
+		{
+			"at": [
+				4263.1,
+				1789.6
+			],
+			"book": "herons_bell",
+			"tile": [
+				22,
+				9
+			]
+		},
+		{
+			"at": [
+				1675.75,
+				3387.05
+			],
+			"book": "the_pocket",
+			"tile": [
+				8,
+				17
+			]
+		},
+		{
+			"at": [
+				1657.3,
+				3379.8
+			],
+			"book": "salmon_over_the_roof",
+			"tile": [
+				8,
+				17
+			]
+		},
+		{
+			"at": [
+				1674.2,
+				3374.6
+			],
+			"book": "first_peas",
+			"tile": [
+				8,
+				17
+			]
+		},
+		{
+			"at": [
+				7432.1,
+				3647.9
+			],
+			"book": "requited_ascent",
+			"tile": [
+				38,
+				18
+			]
+		},
+		{
+			"at": [
+				1134.3,
+				3675.6
+			],
+			"book": "red_sail",
+			"tile": [
+				5,
+				19
+			]
+		},
+		{
+			"at": [
+				1328.1,
+				3933.1
+			],
+			"book": "first_winter",
+			"tile": [
+				6,
+				20
+			]
+		},
+		{
+			"at": [
+				1361.05,
+				3952.05
+			],
+			"book": "manual",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1366.2,
+				3952.1
+			],
+			"book": "ties",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1359.9,
+				3946.85
+			],
+			"book": "doors",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1424.8,
+				3986.15
+			],
+			"book": "who_came_first",
+			"storey": 1.0,
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1423.66,
+				3882.5
+			],
+			"book": "linen_party",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				4750.0,
+				3852.3
+			],
+			"book": "halfway_over",
+			"tile": [
+				24,
+				20
+			]
+		},
+		{
+			"at": [
+				5487.5,
+				4154.45
+			],
+			"book": "little_sinner",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5508.15,
+				4195.9
+			],
+			"book": "third_survey",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5495.09,
+				4204.36
+			],
+			"book": "against_the_grain",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				1061.13,
+				4285.15
+			],
+			"book": "requited_bowl",
+			"tile": [
+				5,
+				22
+			]
+		},
+		{
+			"at": [
+				6323.57,
+				4289.04
+			],
+			"book": "requited_watch",
+			"tile": [
+				32,
+				22
+			]
+		},
+		{
+			"at": [
+				3850.85,
+				6750.36
+			],
+			"book": "eleven_for_supper",
+			"tile": [
+				20,
+				35
+			]
+		},
+		{
+			"at": [
+				6102.7,
+				9606.9
+			],
+			"book": "requited_catechism",
+			"tile": [
+				31,
+				50
+			]
+		}
+	],
 	"dens": [
 		{
 			"at": [
@@ -58868,7 +59091,7 @@
 			"variant": "grey_heron: 3, night_heron: 1"
 		}
 	],
-	"digest": "0a83e933adc7a99d4510ce0ddfbcc91755a2d956fa8c2c00fe3d113f9db09f6b",
+	"digest": "e5a53a0fd4b98aa0785993e66c68d7d2c7664705b0b91c73debcde95a5f8abca",
 	"extent": [
 		384.0,
 		960.0,

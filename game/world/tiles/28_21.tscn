@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="35_r35"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="36_r36"]
 [ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
+[ext_resource type="PackedScene" path="res://props/goods/left_book.tscn" id="left_book"]
 
 [node name="Tile" type="Node3D" unique_id=355186400]
 script = ExtResource("1_r1")
@@ -427,6 +428,18 @@ things = PackedFloat32Array(11, -92.2, 16.71, 92.3, 12, 1.10, 15, -66.3, 17.43, 
 [node name="RostockSign" type="Node3D" parent="Props" unique_id=1421290574 instance=ExtResource("sign")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 77.00, 13.00, -153.00)
 arms = Array[String](["tollboard 247 3", "cedarhearth 98 9", "pebblewick 247 11"])
+
+[node name="BookLittleSinner" type="Node3D" parent="Props" unique_id=367868284 instance=ExtResource("left_book")]
+transform = Transform3D(0.30902, 0, 0.95106, 0, 1.00000, 0, -0.95106, 0, 0.30902, 111.50, 13.02, -122.45)
+book = "little_sinner"
+
+[node name="BookThirdSurvey" type="Node3D" parent="Props" unique_id=1915027558 instance=ExtResource("left_book")]
+transform = Transform3D(-0.46947, 0, 0.88295, 0, 1.00000, 0, -0.88295, 0, -0.46947, 132.15, 13.47, -163.90)
+book = "third_survey"
+
+[node name="BookAgainstTheGrain" type="Node3D" parent="Props" unique_id=792188641 instance=ExtResource("left_book")]
+transform = Transform3D(0.86603, 0, 0.50000, 0, 1.00000, 0, -0.50000, 0, 0.86603, 119.09, 13.78, -172.36)
+book = "against_the_grain"
 
 [node name="Markers" type="Node3D" parent="." unique_id=289825926]
 

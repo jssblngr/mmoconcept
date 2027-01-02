@@ -2729,3 +2729,17 @@ Chosen for the prototype:
 | ask the server for the lesson without hearing the warning | the server asks, and only takes the answer that comes straight after |
 
 **Left for the creator.** [Whether Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone). Whether a quarter at half and half is right. Whether Fighters who took Mab's lessons for their ember should get those back. Whether the teachers should say it in other words. And whether the outermost, Brunna and Oda, should take only those who already stand near them.
+
+## 2 January · Books left lying about
+
+*After 0.125. Spoilers. [Where each lies, and why](lore.md#the-seventeen-books) · [How it works](technical-architecture.md#after-0125--books-left-lying-about)*
+
+**Creator direction.** "Let's figure out where these books might be hidden in the world. A few for sure in the Fallow [...]. A few in Fort Rostock, a few elsewhere. Lets be creative." Then, before it went to `main`: "we need a way to track with a flag which books each player has read. The player doesn't need to know which books they've read, they need to keep that information on their own. However, progressing the scholar questline will require finding reading all of these 17 books."
+
+**Chosen, not yet by the creator.**
+- **Read means to the last page.** Opening one and walking off doesn't count. Nobody can tell whether somebody really read it, and a few seconds to a page would only be found out and resented.
+- **The player gets no sign at all.** Not even a word in the log when one counts, because then they would know that something does.
+- **It counts from wherever they stand with it,** as often as they like, and never again after the first time.
+- **The three at the school are kept as well, and don't count.** They are for beginners and lie in plain sight.
+- **Each book is in one place,** the same for everybody. So friends can tell each other where. That is the kind of talk the world is for, but it also means that one list will do for everyone ([an open question](class-web-progression.md)).
+- **Nobody mentions them.** A hint or two from Comfrey or Moll would be easy. It is left for the creator, since they are meant to be found.

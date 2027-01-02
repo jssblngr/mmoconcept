@@ -3767,6 +3767,27 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.125 · Books left lying about
+
+Protocol 118, archive 37, tile check `e5a53a0fd4b9`, version 0.125.0 as before. **Spoilers.** [What was decided](decisions.md#2-january--books-left-lying-about) · [Where each lies](lore.md#the-seventeen-books)
+
+**Mac route, ten minutes, alone (F5).** Shift+F12 opens the development panel, and *Go to a place…* saves the walking.
+
+1. **West Pier.** There is something on Tarn's crate. Read it. Is the handwriting easy to read at your window's size?
+2. **South along the beach** from there, just above the sand. Would you have seen the boots? The book?
+3. **The mayor's house, upstairs.** Look at the desk, then go down again: it must not hang in the air below.
+4. **The Fallow.** Three of them, in the dark. Is that too hidden, or right?
+5. **Fort Rostock.** The gaol, the third open cell.
+6. **The Dawn Watch,** in the Blackspruce, if you dare. Should there be words out here at all?
+7. **Close the game** and open `clearing-v1.json` in `~/Library/Application Support/Godot/app_userdata/The Clearing` with a text editor. Under `"read"` stand the ones you have read to the end, and not those you only opened. Nothing in the game should have said so.
+
+- *To judge:* does each lie where it makes you smile? Is any of them too plain, or never to be found?
+
+- **`tests/books.gd`,** half a minute: every page of all twenty fits; each is read when its last page lies open and not before; the map has each of them once; from the font to every one on foot, without skill or hidden way; each from many sides, on its own floor, and read to the end; all seventeen kept and not shown. And the server: not from afar, not from another floor, not by somebody who has fallen, once only, by somebody unseen too, without a word to anybody; saved, read back, and spoiled in seven ways without losing the traveler.
+- **`tests/wire.gd`:** what somebody has read is in no message to them.
+- **`tools/books.sh`,** a quarter of a minute: a real server and two real clients. Mara reads one to the end and another halfway. Thorn's client claims all twenty without going anywhere. In the saves afterwards stands one book, in Mara's.
+- **`tests/books_views.gd`** draws every opening.
+
 ## After 0.125 · You can't be both
 
 Protocol 117, archive 37, version 0.125.0 as before. [What was decided](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning)

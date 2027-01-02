@@ -573,6 +573,7 @@ func teardown_world():
 	coast.windows.clear()
 	coast.system.hide()
 	coast.dev.hide()
+	coast.reader.forget()
 	if coast.landmarks:
 		coast.landmarks.hide()
 	coast.action.hide()

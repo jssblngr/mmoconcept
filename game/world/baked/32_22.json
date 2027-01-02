@@ -1805,5 +1805,8 @@
 		{"name":"RegDeep5","region":"blackspruce","at":[6290.0,4230.0]}
 	],
 	"arrivals": [],
-	"fonts": []
+	"fonts": [],
+	"books": [
+		{"book":"requited_watch","at":[6323.57,4289.04]}
+	]
 }

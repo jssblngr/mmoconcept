@@ -2,10 +2,15 @@ extends "res://vellum.gd"
 
 # The reading screen (0.125): a book lies open over the world, two pages at a time. What is
 # in it stands in data/books.json, and it is read from a stand in the world
-# (world/pieces/reading_stand.gd), by whoever comes up to one and presses E.
+# (world/pieces/reading_stand.gd) or where somebody put it down (world/pieces/left_book.gd),
+# by whoever comes up to one and presses E.
 #
-# It is only a picture. Nothing is sent, kept or given, so a server never hears of it, and the
-# world goes on behind it: whoever is hurt, threatened or moved away puts it down.
+# They are not all bound. A playscript is sewn into paper, and letters and what witnesses said
+# are only sheets that were folded and carried about. The data says which ("bound").
+#
+# It is only a picture, and the world goes on behind it: whoever is hurt, threatened or moved
+# away puts it down. All it ever says is that the last page lies open (ended). That is kept
+# and never shown (well_read.gd).
 #
 # A page is set by hand in the data and has to fit, on everybody's computer alike. So the
 # letters come with the game and are measured here (lay), and tests/books.gd turns every page.
@@ -23,13 +28,17 @@ const HIGH := PAGE.y-TOP-FOOT
 const SHEET := Color("ecdcb6")
 const PRINT := Color("33241a")
 const FAINT := Color("806a4c")
+const INKWELL := Color("2b3450")   # what somebody wrote by hand
+const THREAD := Color("f3ead2")
 const TURN := .34                  # seconds for a leaf to go over
 const LINE := 1.30                 # from one line to the next, in sizes
-const SIZE := 18
+const SIZE := 18                   # of the letters, where a book doesn't say ("print")
 const CAP := .636                  # how tall a capital of these letters is, in sizes
 # The triangle as the ledger has it (chart.gd): study at the top, fighting left, healing right.
 const KINDS := ["Study","Fighting","Healing"]
 const NAMES := ["Moon","Earth","Sun"]
+
+signal ended(id: String)           # the last page lies open
 
 static var faces := {}
 var id := ""
@@ -40,6 +49,7 @@ var gone := 1.0                    # how far it has, 0 to 1
 var marks := {}                    # where each was left open, until the game is closed
 var hover := ""                    # "back", "on", "close" or nothing
 var laid := {}                     # a page's pieces, once they are measured
+var letters := SIZE                # how big this one is printed
 var place := Transform2D.IDENTITY  # where the text of the page being drawn begins
 
 func _ready():
@@ -64,6 +74,7 @@ func begin(which: String):
 		return
 	id = which
 	book = Content.data("books")[which]
+	letters = book.print
 	at = clampi(marks.get(which,0),0,last())
 	was = at
 	gone = 1.0
@@ -71,6 +82,7 @@ func begin(which: String):
 	laid = {}
 	show()
 	queue_redraw()
+	look()
 
 func finish():
 	if not visible:
@@ -78,6 +90,11 @@ func finish():
 	marks[id] = at
 	hide()
 	set_process(false)
+
+# Another traveller finds them all shut.
+func forget():
+	finish()
+	marks.clear()
 
 # The left page of the last opening.
 func last() -> int:
@@ -93,7 +110,12 @@ func turn(way: int) -> bool:
 	gone = 0.0
 	set_process(true)
 	queue_redraw()
+	look()
 	return true
+
+func look():
+	if at==last():
+		ended.emit(id)
 
 # A key while it is open. Whatever it has no use for is the game's again: M puts the book
 # back and opens the map (coast.gd open_page).
@@ -171,13 +193,29 @@ func lay(pieces: Array) -> Dictionary:
 		elif piece.has("by"):
 			y = set_lines(out,piece.by,y,{"kind":"slanted","size":16,"centre":true,"colour":FAINT,"inset":24.0})+12
 		elif piece.has("head"):
-			y = set_lines(out,piece.head,y+(8 if i else 0),{"kind":"heavy","size":19,"colour":board().darkened(.15)})+5
+			y = set_lines(out,piece.head,y+(8 if i else 0),{"kind":"heavy","size":letters+1,"colour":board().darkened(.15)})+5
 		elif piece.has("big"):
 			y = big(out,piece.big,y)+9
 		elif piece.has("text"):
 			y = set_lines(out,piece.text,y,{})+9
+		elif piece.has("part"):
+			# Who speaks and what they say. Every line but the first stands further in.
+			y = set_lines(out,piece.part,y,{"hang":24.0})+6
+		elif piece.has("reply"):
+			y = set_lines(out,piece.reply,y-5,{"inset_left":24.0})+8
+		elif piece.has("aside"):
+			# What is to be done and not said, in the colour of the boards, as in a book of prayers.
+			y = set_lines(out,piece.aside,y,{"kind":"slanted","size":letters-1,"colour":board(),"inset":12.0,"line":1.26})+9
+		elif piece.has("verse"):
+			for line in piece.verse.split("\n"):
+				y = set_lines(out,line,y,{"kind":"slanted","centre":true})
+			y += 10
+		elif piece.has("hand"):
+			y = set_lines(out,piece.hand,y,{"kind":"slanted","size":letters+1,"colour":INKWELL})+9
+		elif piece.has("sign"):
+			y = set_lines(out,piece.sign,y,{"kind":"slanted","size":letters+7,"colour":INKWELL,"right":true,"inset":26.0})+8
 		elif piece.has("item"):
-			out.append({"what":"dot","at":Vector2(6,y+SIZE*LINE*.5)})
+			out.append({"what":"dot","at":Vector2(6,y+letters*LINE*.5)})
 			y = set_lines(out,piece.item,y,{"inset_left":19.0})+6
 		elif piece.has("warn"):
 			y = set_lines(out,piece.warn,y,{"kind":"heavy","size":25,"centre":true,"colour":Color("6e1f1f")})+8
@@ -194,7 +232,7 @@ func picture_at(out: Array,piece: Dictionary,y: float) -> float:
 		var art: Texture2D = load(FOLDER+piece.picture+".jpg")
 		var whole := art.get_size()
 		much = whole*minf((WIDE+20)/whole.x,piece.tall/whole.y)
-		out.append({"what":"picture","art":art,"rect":Rect2(Vector2((WIDE-much.x)*.5,y),much)})
+		out.append({"what":"picture","art":art,"paper":Color(piece.paper),"rect":Rect2(Vector2((WIDE-much.x)*.5,y),much)})
 	else:
 		out.append({"what":piece.figure,"rect":Rect2(0,y,WIDE,piece.tall)})
 	y += much.y+7
@@ -205,16 +243,17 @@ func picture_at(out: Array,piece: Dictionary,y: float) -> float:
 # The first letter is three lines tall and the words go round it.
 func big(out: Array,value: String,y: float) -> float:
 	var letter := value.left(1)
-	var tall := roundi((SIZE*LINE*2)/CAP+SIZE)
+	var tall := roundi((letters*LINE*2)/CAP+letters)
 	var across := face("heavy").get_string_size(letter,HORIZONTAL_ALIGNMENT_LEFT,-1,tall).x
-	out.append({"what":"word","at":Vector2(0,y+SIZE*LINE*2+SIZE),"says":letter,"kind":"heavy","size":tall,"colour":board()})
+	out.append({"what":"word","at":Vector2(0,y+letters*LINE*2+letters),"says":letter,"kind":"heavy","size":tall,"colour":board()})
 	return set_lines(out,value.substr(1),y,{"beside":[3,across+5]})
 
-# Broken into lines. *Stars* make it slanted. The right edge is left uneven: with so few
+# Broken into lines. *Stars* make it slanted, or upright where the rest is not. The right edge is left uneven: with so few
 # words to a line, letting them out to both edges leaves holes.
 func set_lines(out: Array,value: String,y: float,how: Dictionary) -> float:
 	var kind: String = how.get("kind","")
-	var big_: int = how.get("size",SIZE)
+	var other := "" if kind=="slanted" else "slanted"
+	var big_: int = how.get("size",letters)
 	var step: float = big_*how.get("line",LINE)
 	var inset: float = how.get("inset",0.0)
 	var from: float = inset+how.get("inset_left",0.0)
@@ -232,10 +271,10 @@ func set_lines(out: Array,value: String,y: float,how: Dictionary) -> float:
 		var parts := []
 		if closes>=0 and slanted:
 			var head := word.substr(1 if opens else 0,closes-(1 if opens else 0))
-			parts = [[head,"slanted"],[word.substr(closes+1),kind]]
+			parts = [[head,other],[word.substr(closes+1),kind]]
 			slanted = false
 		else:
-			parts = [[bare,"slanted" if slanted else kind]]
+			parts = [[bare,other if slanted else kind]]
 		var wide := 0.0
 		var made := []
 		for part in parts:
@@ -244,10 +283,14 @@ func set_lines(out: Array,value: String,y: float,how: Dictionary) -> float:
 			made.append([part[0],part[1],wide])
 			wide += face(part[1]).get_string_size(part[0],HORIZONTAL_ALIGNMENT_LEFT,-1,big_).x
 		words_.append([made,wide])
+	# In the middle of a page no word is left alone on the last line.
+	if how.get("centre",false):
+		inset = evened(words_,gap,inset,from)
+		from = inset
 	var i := 0
 	var line := 0
 	while i<words_.size():
-		var start: float = from+(beside[1] if line<beside[0] else 0.0)
+		var start: float = from+(beside[1] if line<beside[0] else 0.0)+(how.get("hang",0.0) if line else 0.0)
 		var room: float = WIDE-inset-start
 		var used: float = words_[i][1]
 		var j := i+1
@@ -257,6 +300,8 @@ func set_lines(out: Array,value: String,y: float,how: Dictionary) -> float:
 		var x: float = start
 		if how.get("centre",false):
 			x += (room-used)*.5
+		elif how.get("right",false):
+			x += room-used
 		for k in range(i,j):
 			for part in words_[k][0]:
 				out.append({"what":"word","at":Vector2(x+part[2],y+big_*1.0),"says":part[0],"kind":part[1],"size":big_,"colour":how.get("colour",PRINT)})
@@ -267,8 +312,30 @@ func set_lines(out: Array,value: String,y: float,how: Dictionary) -> float:
 	# Beside a tall letter it takes its three lines, whatever there is to say.
 	return y+maxi(0,beside[0]-line)*step
 
+# How far in from both sides these words can be kept before they need another line.
+static func evened(words_: Array,gap: float,inset: float,from: float) -> float:
+	var lines := func(room: float) -> int:
+		var many := 1
+		var used := -gap
+		for word in words_:
+			if used>0 and used+gap+word[1]>room:
+				many += 1
+				used = -gap
+			used += gap+word[1]
+		return many
+	var widest := 0.0
+	for word in words_:
+		widest = maxf(widest,word[1])
+	var at_first: int = lines.call(WIDE-inset-from)
+	while at_first>1 and WIDE-2*(inset+4)>widest and lines.call(WIDE-2*(inset+4))==at_first:
+		inset += 4
+	return inset
+
 func board() -> Color:
 	return Color(book.cover)
+
+func sheet_colour() -> Color:
+	return SHEET.lerp(Color("e4dccb"),.5) if book.bound=="loose" else SHEET
 
 # ---------------------------------------------------------------- drawing it
 
@@ -277,25 +344,11 @@ func _draw():
 		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color(0.02,0.03,0.03,.62))
 	var all := boards()
-	var cover := StyleBoxFlat.new()
-	cover.bg_color = board()
-	cover.border_color = board().darkened(.45)
-	cover.set_border_width_all(2)
-	cover.set_corner_radius_all(9)
-	cover.shadow_color = Color(0,0,0,.55)
-	cover.shadow_size = 22
-	cover.shadow_offset = Vector2(0,8)
-	draw_style_box(cover,all)
-	draw_rect(all.grow(-6),board().lightened(.16),false,1.2)
 	var spine := Vector2(all.get_center().x,all.position.y+RIM)
-	draw_rect(Rect2(spine.x-13,all.position.y+2,26,all.size.y-4),board().darkened(.28))
-	# The leaves beneath, fewer on the side that is nearly read.
-	var through := float(at)/maxi(1,last()) if last() else .5
-	for side in [-1,1]:
-		var many := 1+roundi(4*(through if side<0 else 1.0-through))
-		for i in range(many,0,-1):
-			var edge := Rect2(spine.x-PAGE.x-i*1.6 if side<0 else spine.x,spine.y+i*.7,PAGE.x+i*1.6,PAGE.y)
-			draw_rect(edge,SHEET.darkened(.10+.07*(i%2)))
+	match book.bound:
+		"boards": boarded(all,spine)
+		"sewn": papered(all,spine)
+		"loose": pile(spine)
 	var left := at
 	var right := at+1
 	if gone<1.0:
@@ -315,29 +368,131 @@ func _draw():
 		else:
 			leaf(at if way>0 else at+1,-way,spine,-across)
 	draw_set_transform(Vector2.ZERO)
+	if book.bound=="sewn":
+		stitches(spine)
 	close_mark()
 	keys(all)
 
+func under(rect: Rect2,colour: Color,edge: Color,round_: int):
+	var cover := StyleBoxFlat.new()
+	cover.bg_color = colour
+	cover.border_color = edge
+	cover.set_border_width_all(2)
+	cover.set_corner_radius_all(round_)
+	cover.shadow_color = Color(0,0,0,.55)
+	cover.shadow_size = 22
+	cover.shadow_offset = Vector2(0,8)
+	draw_style_box(cover,rect)
+
+func boarded(all: Rect2,spine: Vector2):
+	under(all,board(),board().darkened(.45),9)
+	draw_rect(all.grow(-6),board().lightened(.16),false,1.2)
+	draw_rect(Rect2(spine.x-13,all.position.y+2,26,all.size.y-4),board().darkened(.28))
+	# The leaves beneath, fewer on the side that is nearly read.
+	var through := float(at)/maxi(1,last()) if last() else .5
+	for side in [-1,1]:
+		var many := 1+roundi(4*(through if side<0 else 1.0-through))
+		for i in range(many,0,-1):
+			var edge := Rect2(spine.x-PAGE.x-i*1.6 if side<0 else spine.x,spine.y+i*.7,PAGE.x+i*1.6,PAGE.y)
+			draw_rect(edge,SHEET.darkened(.10+.07*(i%2)))
+
+# A few leaves in stiff paper, which was never cut quite true.
+func papered(all: Rect2,spine: Vector2):
+	var paper := board().lerp(SHEET,.34)
+	under(all.grow(7-RIM),paper,paper.darkened(.32),3)
+	draw_line(Vector2(spine.x,all.position.y+RIM-6),Vector2(spine.x,all.end.y-RIM+6),paper.darkened(.5),3)
+	for side in [-1,1]:
+		draw_rect(Rect2(spine.x-PAGE.x-1.5 if side<0 else spine.x,spine.y+1.2,PAGE.x+1.5,PAGE.y),SHEET.darkened(.15))
+
+# Three stitches down the fold, and the end of the thread.
+func stitches(spine: Vector2):
+	for part in [.18,.5,.82]:
+		var p := spine+Vector2(0,PAGE.y*part)
+		draw_line(p+Vector2(1.5,-25),p+Vector2(1.5,26),Color(PRINT,.5),3,true)
+		draw_line(p-Vector2(0,25),p+Vector2(0,25),THREAD,2.4,true)
+		for end in [-25,25]:
+			draw_circle(p+Vector2(0,end),2.2,Color(PRINT,.8),true,-1,true)
+	var knot := spine+Vector2(0,PAGE.y*.5+25)
+	draw_polyline([knot,knot+Vector2(5,7),knot+Vector2(3,15),knot+Vector2(9,23)],THREAD.darkened(.08),1.6,true)
+
+# Sheets in somebody's two hands. What has been read and what is still to come lies beneath.
+func pile(spine: Vector2):
+	for side in [-1,1]:
+		if side<0 and at>0 or side>0 and at<last():
+			draw_set_transform_matrix(sheet(-side,side,spine,1.0))
+			torn(7+side,Color(0,0,0,.30),Vector2(-2,9))
+			torn(7+side,SHEET.darkened(.20),Vector2.ZERO)
+	draw_set_transform(Vector2.ZERO)
+
+const APART := 7.0                 # from the middle to a loose sheet
+# Where the corner of a leaf is, and how it lies. A sheet is never held quite straight.
+func sheet(page: int,side: int,spine: Vector2,broad: float) -> Transform2D:
+	if book.bound!="loose":
+		return Transform2D(0,Vector2(broad,1),0,Vector2(spine.x-PAGE.x*broad if side<0 else spine.x,spine.y))
+	var lean := [.006,-.009,-.004,.008,-.007,.005][posmod(page*5+side,6)] as float
+	var out := Transform2D(lean,Vector2(broad,1),0,spine+Vector2(APART*side,PAGE.y*.5))
+	return out*Transform2D(0,Vector2(-PAGE.x if side<0 else 0.0,-PAGE.y*.5))
+
+# The edge of a sheet that was torn from a larger one along a ruler.
+func torn(seed_: int,colour: Color,off: Vector2):
+	var rough := RandomNumberGenerator.new()
+	rough.seed = seed_*7919+17
+	var round_ := PackedVector2Array()
+	var corners_ := [Vector2.ZERO,Vector2(PAGE.x,0),PAGE,Vector2(0,PAGE.y)]
+	for i in 4:
+		var a: Vector2 = corners_[i]
+		var b: Vector2 = corners_[(i+1)%4]
+		var many := 26 if i%2 else 20
+		var out := (b-a).normalized().orthogonal()
+		for k in many:
+			round_.append(a.lerp(b,(k+(rough.randf()*.5 if k else 0.0))/many)+out*rough.randf_range(-.8,.6)+off)
+	draw_colored_polygon(round_,colour)
+	round_.append(round_[0])
+	draw_polyline(round_,colour,1.2,true)
+
+# It was folded in three, and then across, to go into a pocket.
+func creases():
+	for y in [PAGE.y*.335,PAGE.y*.668]:
+		draw_line(Vector2(2,y),Vector2(PAGE.x-2,y),Color(PRINT,.17),1.2,true)
+		draw_line(Vector2(2,y+1.6),Vector2(PAGE.x-2,y+1.6),Color(1,1,1,.30),1.2,true)
+		for side in [-1,1]:
+			tone(Rect2(1,y-(20 if side<0 else 0),PAGE.x-2,20),Color(PRINT,.0),Color(PRINT,.055),side<0)
+	draw_line(Vector2(PAGE.x*.5,2),Vector2(PAGE.x*.5,PAGE.y-2),Color(PRINT,.09),1.2,true)
+
+# As shade(), but down the page.
+func tone(rect: Rect2,from: Color,to: Color,downward: bool):
+	var t := from if downward else to
+	var b := to if downward else from
+	draw_polygon([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)],[t,t,b,b])
+
 # A page on the left (-1) or right (1) of the spine, as broad as it looks from here.
 func leaf(page: int,side: int,spine: Vector2,broad: float):
-	var corner := Vector2(spine.x-PAGE.x*broad if side<0 else spine.x,spine.y)
-	draw_set_transform(corner,0,Vector2(broad,1))
-	draw_rect(Rect2(Vector2.ZERO,PAGE),SHEET)
+	var lies := sheet(page,side,spine,broad)
+	var loose: bool = book.bound=="loose"
+	draw_set_transform_matrix(lies)
+	if loose:
+		torn(page,Color(0,0,0,.34),Vector2(-2,7))
+		torn(page,sheet_colour(),Vector2.ZERO)
+		creases()
+	else:
+		draw_rect(Rect2(Vector2.ZERO,PAGE),SHEET)
 	if page>=0 and page<book.pages.size():
 		if not laid.has(page):
 			laid[page] = lay(book.pages[page])
-		var margin := OUTSIDE if side<0 else INSIDE
-		place = Transform2D(0,Vector2(broad,1),0,corner+Vector2(margin*broad,TOP))
+		var margin := (PAGE.x-WIDE)*.5 if loose else OUTSIDE if side<0 else INSIDE
+		place = lies*Transform2D(0,Vector2(margin,TOP))
 		draw_set_transform_matrix(place)
 		for piece in laid[page].pieces:
 			put(piece)
-		if page>0:
+		if page>0 and not loose:
 			var number: String = Content.NUMBERS[page+1] if page+1<Content.NUMBERS.size() else ""
 			draw_string(face("slanted"),Vector2(0,PAGE.y-TOP-20),number,HORIZONTAL_ALIGNMENT_CENTER,WIDE,14,FAINT)
 	# It bends down into the spine, and is a little brown at the edges, print and all.
-	draw_set_transform(corner,0,Vector2(broad,1))
-	shade(Rect2(PAGE.x-74 if side<0 else 0.0,0,74,PAGE.y),Color(PRINT,0),Color(PRINT,.30),side<0)
-	shade(Rect2(PAGE.x-16 if side<0 else 0.0,0,16,PAGE.y),Color(PRINT,0),Color(PRINT,.32),side<0)
+	draw_set_transform_matrix(lies)
+	if not loose:
+		var deep := 1.0 if book.bound=="boards" else .62
+		shade(Rect2(PAGE.x-74 if side<0 else 0.0,0,74,PAGE.y),Color(PRINT,0),Color(PRINT,.30*deep),side<0)
+		shade(Rect2(PAGE.x-16 if side<0 else 0.0,0,16,PAGE.y),Color(PRINT,0),Color(PRINT,.32*deep),side<0)
 	shade(Rect2(0.0 if side<0 else PAGE.x-46,0,46,PAGE.y),Color("a77f43",0),Color("a77f43",.20),side>0)
 	if broad<1:
 		draw_rect(Rect2(Vector2.ZERO,PAGE),Color(PRINT,.26*(1.0-broad)))
@@ -369,8 +524,9 @@ func put(piece: Dictionary):
 			draw_arc(p,5,0,TAU,24,board(),1.3,true)
 			draw_circle(p,1.8,board(),true,-1,true)
 		"picture":
-			# White paper becomes this page's own.
-			draw_texture_rect(piece.art,piece.rect,false,SHEET)
+			# The paper it was printed on becomes this page's own.
+			var own := sheet_colour()
+			draw_texture_rect(piece.art,piece.rect,false,Color(own.r/piece.paper.r,own.g/piece.paper.g,own.b/piece.paper.b))
 		"triangle": triangle(piece.rect)
 		"turning": turning(piece.rect)
 

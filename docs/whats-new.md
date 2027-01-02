@@ -4,6 +4,14 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.125 · Books left lying about · 2 January 2027
+
+![Four of them, open](art/books/four.jpg)
+
+- **There are seventeen more books to read,** up and down the island. A few are proper books. Others were sewn together at a kitchen table, and some are only letters and loose sheets that somebody folded and carried about.
+- **Nobody has made a list of where they are.** They lie where somebody put them down. Press **E**, read, and leave it for whoever comes next.
+- **Host and players update together.**
+
 ## After 0.125 · You can't be both · 2 January 2027
 
 ![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)

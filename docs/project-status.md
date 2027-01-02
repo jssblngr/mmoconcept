@@ -2,6 +2,20 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.125 · Books left lying about · 2 January
+
+**Creator direction.** "ChatGPT wrote us some beautiful books. [...] Let's figure out where these books might be hidden in the world. [...] Lets be creative. I told ChatGPT to only create the text and images, and leave formatting them into books to you."
+
+**Built and tested on Linux, not tried on a Mac.** **Host and players have to update together:** protocol 118, tile check `e5a53a0fd4b9`. Archive 37 as before, and older saves open as they are. The number stays at 0.125.0 until the next [release](releasing.md).
+
+![Four of them, open](art/books/four.jpg)
+
+- **Seventeen books and letters,** with twenty woodcuts, set page by page. Not a word of them was changed.
+- **They are bound as what they are:** books in boards, copies sewn into paper, and letters and witnesses' statements as folded sheets in somebody's handwriting. A play is set as a play.
+- **Each lies where somebody put it down,** shut, and looks from above like what it is: three in the Fallow, three in Fort Rostock, eleven elsewhere. [Where, why and what for](lore.md#the-seventeen-books), which gives everything away.
+- **For the creator to say:** the places, above all the two furthest out, and whether anybody in the world should ever mention a book.
+- [Choices](decisions.md#2-january--books-left-lying-about) · [How it works](technical-architecture.md#after-0125--books-left-lying-about) · [Tests and a Mac route](playtesting.md#after-0125--books-left-lying-about)
+
 ## After 0.125 · You can't be both · 2 January
 
 **Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting." And: "make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"

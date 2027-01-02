@@ -32,6 +32,7 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const WellRead = preload("res://well_read.gd")
 const Beckon = preload("res://beckon.gd")
 const Beckons = preload("res://beckons.gd")
 const Sunfire = preload("res://sunfire.gd")
@@ -759,7 +760,7 @@ func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[],leads:=fals
 		g.told_to(self,[[seq,direction,active,aim,leads]])
 
 # What touches nobody and nothing but themselves.
-const UNSEEN_MAY := ["goto","wear","outfit","bye"]
+const UNSEEN_MAY := ["goto","wear","outfit","bye",WellRead.VERB]
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
 	if not g.ear() or number<=g.request:
 		return {}
@@ -818,6 +819,11 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			return {}
 		f.log_event(word)
 		g.dirty = true
+	elif verb==WellRead.VERB:
+		# They have come to the end of a book. Nothing is said of it, whatever comes of it.
+		if WellRead.beside(f.motion,id) and WellRead.note(g.book,id):
+			g.dirty = true
+		return {}
 	elif verb=="emote":
 		# For company, and nothing else: no record changes, and nobody is told of it here.
 		Emotes.ask(self,g,id,key)

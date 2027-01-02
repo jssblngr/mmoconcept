@@ -63,6 +63,7 @@ var open_sites := {}
 var bearers := []        # whose own moonlight falls on the ground: [where, how far] (lagoon.gd)
 var gates := []          # guarded gates (toll.gd): {tile, name, gate, at, along, half}
 var targets := []        # training targets (archery.gd): {tile, name, at}
+var books := []          # what can be read, and where (well_read.gd): {tile, book, at, storey}
 const SITES := ["lagoon","lighthouse"]
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
@@ -195,6 +196,8 @@ func _load_index(path: String) -> bool:
 		gates.append(gate_from(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
 	for d in idx.get("targets",[]):
 		targets.append({"tile":Vector2i(int(d.tile[0]),int(d.tile[1])),"name":str(d.get("name","")),"at":point(d.get("at"))})
+	for d in idx.get("books",[]):
+		books.append(book_from(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
 	return true
 
 # ------------------------------------------------------------ under the ground
@@ -330,7 +333,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates","targets","roofs"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates","targets","books","roofs"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -341,6 +344,9 @@ static func point(v) -> Vector2:
 
 static func gate_from(key: Vector2i,d: Dictionary) -> Dictionary:
 	return {"tile":key,"name":str(d.get("name","")),"gate":str(d.get("gate","")),"at":point(d.get("at")),"along":point(d.get("along")),"half":float(d.get("half",4.0))}
+
+static func book_from(key: Vector2i,d: Dictionary) -> Dictionary:
+	return {"tile":key,"book":str(d.get("book","")),"at":point(d.get("at")),"storey":int(d.get("storey",0))}
 
 func say(key: Vector2i,line: String):
 	problems.append("%s, %s" % [label(key),line])
@@ -426,6 +432,8 @@ func add(key: Vector2i,data: Dictionary):
 		gates.append(gate_from(key,d))
 	for d in data.get("targets",[]):
 		targets.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
+	for d in data.get("books",[]):
+		books.append(book_from(key,d))
 
 # Build per-tile shore circles and straight segments for on-demand chunking.
 # around holds the chunks about it, by key. Any thread, if they stay as they are.
@@ -969,6 +977,10 @@ func check() -> Array[String]:
 	for d in targets:
 		if blocked(d.at):
 			found.append('%s, training target "%s" stands on water or cliff. Move it onto open ground.' % [label(d.tile),d.name])
+	var shelf: Dictionary = preload("res://content.gd").data("books")
+	for d in books:
+		if not shelf.has(d.book):
+			found.append('%s: a book called "%s" lies there, and data/books.json has none. Use one of %s.' % [label(d.tile),d.book,", ".join(shelf.keys())])
 	if not tiled():
 		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
 	else:

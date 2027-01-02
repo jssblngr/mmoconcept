@@ -26,7 +26,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import deep, deep_places, frontier, places, prowl, stones, upper, upper_places, wilds
+    from . import deep, deep_places, frontier, left_books, places, prowl, stones, upper, upper_places, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, FALLOW, CLIFFS, RAPIDS
 else:
     import deep
@@ -34,6 +34,7 @@ else:
     import upper
     import upper_places
     import frontier
+    import left_books
     import places
     import prowl
     import stones
@@ -867,6 +868,7 @@ def populate_world(builders, land, planted=None):
     places.place(prop, marker, land, land.water)
     deep_places.place(prop, marker, land)
     upper_places.place(prop, marker, land)
+    left_books.place(prop, marker, land)
     write_roads()
     crags(prop, land)
     old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}

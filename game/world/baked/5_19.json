@@ -303,5 +303,8 @@
 	"residents": [],
 	"regions": [],
 	"arrivals": [],
-	"fonts": []
+	"fonts": [],
+	"books": [
+		{"book":"red_sail","at":[1134.3,3675.6]}
+	]
 }

@@ -15,6 +15,7 @@ const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
 const Roofs = preload("res://world/roofs.gd")
+const ReadingStand = preload("res://world/pieces/reading_stand.gd")
 const VERSION := 8
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
@@ -253,7 +254,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary,ready:={}) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"seams":[],"gates":[],"targets":[],"roofs":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"seams":[],"gates":[],"targets":[],"books":[],"roofs":[],"used":[]}
 	found.kinds = sources.get(key,TileScript.source_blank())[0]
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
@@ -281,6 +282,9 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 		data["gates"] = found.gates
 	if found.targets:
 		data["targets"] = found.targets
+	# What can be read, and where (well_read.gd): only on tiles that have a book.
+	if found.books:
+		data["books"] = found.books
 	if found.sites:
 		data["sites"] = found.sites
 	# Ways down and back up (0.49): written only on tiles that have one.
@@ -403,6 +407,11 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		return
 	found.roofs.append_array(Roofs.placed(Roofs.boxes(path,node),t,Map.origin(key)))
 	var entry: Dictionary = manifest.get(path,{})
+	if node is ReadingStand:
+		var lies := {"book":str(node.book),"at":[snappedf(Map.origin(key).x+t.origin.x,.001),snappedf(Map.origin(key).y-t.origin.z,.001)]}
+		if node.storey!=0:
+			lies["storey"] = int(node.storey)
+		found.books.append(lies)
 	if node.has_method("scattered"):
 		stand(node,t,manifest,found,Map.origin(key))
 		return
@@ -661,6 +670,8 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 		groups.append("gates")
 	if data.get("targets"):
 		groups.append("targets")
+	if data.get("books"):
+		groups.append("books")
 	if data.get("roofs"):
 		groups.append("roofs")
 	for g in groups.size():
@@ -812,6 +823,7 @@ static func write_index(folder:=Map.BAKED):
 	var seams := []
 	var gates := []
 	var targets := []
+	var books := []
 	var ext := Rect2()
 	var first := true
 	for key in keys:
@@ -869,6 +881,10 @@ static func write_index(folder:=Map.BAKED):
 			var e: Dictionary = d.duplicate()
 			e["tile"] = tk
 			targets.append(e)
+		for d in data.get("books",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			books.append(e)
 	var idx := {
 		"format":Map.FORMAT,
 		"digest":hashing.finish().hex_encode(),
@@ -884,6 +900,7 @@ static func write_index(folder:=Map.BAKED):
 		"seams":seams,
 		"gates":gates,
 		"targets":targets,
+		"books":books,
 	}
 	write_if_changed(folder+Map.INDEX,JSON.stringify(idx,"\t")+"\n")
 

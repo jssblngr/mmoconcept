@@ -648,6 +648,9 @@
 	"sites": [
 		{"name":"LighthouseGlass","site":"lighthouse","part":"glass","at":[1066.0,4284.0]}
 	],
+	"books": [
+		{"book":"requited_bowl","at":[1061.13,4285.15]}
+	],
 	"roofs": [
 		[1066.0,4284.0,1.0,0.0,5.5,2.3,54.78],
 		[1066.0,4284.0,1.0,0.0,4.2,4.2,54.78],

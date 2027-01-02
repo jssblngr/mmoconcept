@@ -173,7 +173,7 @@ func valid(d,items,subjects) -> bool:
 	# are read with care instead (wardrobe.gd restore_record): a spoiled pocket
 	# empties itself and never loses the traveller. So are moon (moonlight.gd)
 	# and sun, what is owed there (0.95, loan.gd), strays (0.96, strays.gd) and fire (0.97, sunfire.gd),
-	# and deed (0.100, refuge.gd).
+	# and deed (0.100, refuge.gd), and read (well_read.gd).
 	# Untraining, from version 10: times unpicked and the standing kept.
 	if d.version>=10 and (not count(d.get("unlearned")) or d.unlearned>1000 or not number(d.get("seasoned"),0,1000)):
 		return false

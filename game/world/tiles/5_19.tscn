@@ -2,11 +2,22 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="2_r2"]
+[ext_resource type="PackedScene" path="res://props/deep/boots.tscn" id="left_boots"]
+[ext_resource type="PackedScene" path="res://props/goods/left_book.tscn" id="left_book"]
 
 [node name="Tile" type="Node3D" unique_id=88728550]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1655404879]
+
+[node name="MastersBoots" type="Node3D" parent="Props" unique_id=754237931 instance=ExtResource("left_boots")]
+transform = Transform3D(0.88295, 0, 0.46947, 0, 1.00000, 0, -0.46947, 0, 0.88295, 173.60, 0.07, -28.00)
+walk_through = true
+number = 2
+
+[node name="BookRedSail" type="Node3D" parent="Props" unique_id=373762397 instance=ExtResource("left_book")]
+transform = Transform3D(0.95106, 0, -0.30902, 0, 1.00000, 0, 0.30902, 0, 0.95106, 174.30, 0.08, -27.60)
+book = "red_sail"
 
 [node name="Markers" type="Node3D" parent="." unique_id=976651338]
 

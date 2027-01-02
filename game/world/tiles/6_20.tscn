@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="19_r19"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="20_r20"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="21_r21"]
+[ext_resource type="PackedScene" path="res://props/goods/left_book.tscn" id="left_book"]
 
 [node name="Tile" type="Node3D" unique_id=488163602]
 script = ExtResource("1_r1")
@@ -107,6 +108,10 @@ transform = Transform3D(0.58650, 0, 1.05807, 0, 1.20974, 0, -1.05807, 0, 0.58650
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a")
 things = PackedFloat32Array(0, 54.5, 0.04, -57.5, 224, 1.04)
+
+[node name="BookFirstWinter" type="Node3D" parent="Props" unique_id=3485727 instance=ExtResource("left_book")]
+transform = Transform3D(0.50000, 0, 0.86603, 0, 1.00000, 0, -0.86603, 0, 0.50000, 176.10, 0.67, -93.10)
+book = "first_winter"
 
 [node name="Markers" type="Node3D" parent="." unique_id=106710818]
 

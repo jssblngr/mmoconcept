@@ -428,6 +428,7 @@ func _ready():
 	orders.set_process(net!=null and not serving)
 	add_child(dock)
 	add_child(reader)            # over everything but the chat (net.gd)
+	reader.ended.connect(read_through)
 	dock.build(self)
 	dock.open.connect(open_page)
 	for window in windows.all:
@@ -2799,22 +2800,22 @@ func chest_here() -> bool:
 	var id := nearby_resident()
 	return not id or motion.point.distance_to(SeaChest.DATA.at)<motion.point.distance_to(Residents.PEOPLE[id].place)
 
-# The stand with a book on it that they are at, or null (world/pieces/reading_stand.gd).
-# Somebody nearer than it comes first here too.
+# The stand with a book on it that they are at, or null (world/pieces/reading_stand.gd), or a
+# book that was left lying (left_book.gd). Somebody nearer than it comes first here too.
 func reading_here():
-	if voyage or motion.storey!=0 or fight.player.health<=0 or threatened():
+	if voyage or fight.player.health<=0 or threatened():
 		return null
 	var best = null
 	var near := INF
 	for stand in get_tree().get_nodes_in_group("reading"):
 		var far: float = stand.spot().distance_to(motion.point)
-		if far<minf(near,stand.REACH) and reader.known(stand.book) and not (stream and stream.hides(stand.spot())):
+		if far<minf(near,stand.REACH) and stand.storey==motion.storey and reader.known(stand.book) and not (stream and stream.hides(stand.spot())):
 			near = far
 			best = stand
 	var id := nearby_resident() if best else ""
 	return null if id and motion.point.distance_to(Residents.PEOPLE[id].place)<near else best
 
-# Only a picture, and nobody else's business: nothing is sent (open_book.gd).
+# The screen is open_book.gd. What is sent is only that they have come to the end.
 func read_book(id: String):
 	steer(false)
 	survey(false)
@@ -2828,6 +2829,13 @@ func read_book(id: String):
 	if forecast:
 		forecast.hide()
 	reader.begin(id)
+
+# That they have read it is kept and never said (well_read.gd). Online the server keeps it.
+func read_through(id: String):
+	if net:
+		net.send(book.WellRead.VERB,id)
+	elif book.WellRead.note(book,id):
+		persist()
 
 # Done standing, as resting and the crafts are, so a runner slows to a halt. Running
 # on, they would be past it before it was open.

@@ -15,7 +15,7 @@ const Map = preload("res://world/map.gd")
 
 # Every key the owner's client may receive, and the numbers allowed in it.
 const ALLOWED := ["torch","body","geared","guise","blade","arms","hood","profession","stone","worn","bag","pack","chest","charts","glints","visits","focus","exhausted","paid","learned","known","wage","rows","stats","ways","errands","coal","dark","light","hook"]
-const HIDDEN := ["burned","practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain","slips","walks","found","turning"]
+const HIDDEN := ["burned","practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain","slips","walks","found","turning","read"]
 
 var failures := 0
 var digits := RegEx.create_from_string("[0-9]")
@@ -49,7 +49,10 @@ func run():
 	var t = w.people.Thorn
 	var book: Book = a.book
 
-	# The record a client receives has only the allowed keys.
+	# The record a client receives has only the allowed keys. What they have read is for
+	# them to remember (well_read.gd): that it is kept at all, no client hears.
+	book.read = ["manual","red_sail"]
+	check(book.record().read==book.read,"what they have read is saved")
 	var sent := wire(book.view())
 	for key in sent:
 		check(key in ALLOWED,"the view has no %s" % key)

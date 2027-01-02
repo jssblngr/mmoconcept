@@ -1192,6 +1192,18 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## After 0.125 · Books left lying about
+
+**Spoilers.** What it is for is in the [lore](lore.md#the-seventeen-books). Protocol 118, archive 37 as before.
+
+- **[left_book.gd](../game/world/pieces/left_book.gd)** is a [reading stand](../game/world/pieces/reading_stand.gd) without the stand. It is in the same group, so everything that opens a book on a lectern opens this. Both have a `storey`. Upstairs, one shows only while that floor does.
+- **Three bindings in [open_book.gd](../game/open_book.gd):** `boarded`, `papered` and `pile`. The size of the letters comes from the book (`print`). A picture's own paper is taken out of it (`paper`), so a woodcut lies in the page and not on it.
+- **[well_read.gd](../game/well_read.gd) keeps who has read what.** `book.read` is a list of ids in the order they were finished, written only when there is something in it. It is not among the `visits`, because a client is sent those. No view has it, nothing is said in the log, and `tests/wire.gd` holds it to that.
+- **Read means that the last page has lain open.** `ended` says so, `read_through` in [coast.gd](../game/coast.gd) passes it on. Alone it is written down there. Online the client sends `read` with the id.
+- **The server believes only so much.** It looks whether that book lies within reach of where they stand, on their floor, and whether they are up. Whether they turned every page it has to take on trust: a tampered client can skip the pages, but not the way there.
+- **So the map has to know where each book is.** [bake.gd](../game/world/bake.gd) writes `books` for tiles that have one, and the index has them all. That makes them part of the tile check, `e5a53a0fd4b9` now. Otherwise somebody with an older map would finish a book, and a server that has it elsewhere would say nothing and not count it. For the same reason the protocol went up: an older client would never say that it had read anything.
+- **For whoever builds the way to the Scholar:** `WellRead.all_read(book)`, and `has_read(book,id)` for one of them. Which ones count is `scholar` in [books.json](../game/data/books.json). Ask it only where the record lives, never on a client.
+
 ## After 0.125 · Turning
 
 What somebody forgets for a lesson from the other side. Protocol 117, archive 37.
@@ -1210,7 +1222,7 @@ What somebody forgets for a lesson from the other side. Protocol 117, archive 37
 
 ## 0.125 · Books and beds
 
-- **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture: no message, nothing saved, and the server never hears of it. `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.
+- **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture. (Since [then](#after-0125--books-left-lying-about) it says when its last page lies open.) `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.
 - **`lay()` sets a page** from its pieces in [books.json](../game/data/books.json) and returns how high it came to. Because the letters come with the game, that is the same on every computer, and [tests/books.gd](../game/tests/books.gd) measures every page against `HIGH`. Content that is wrong stops the game with a sentence, like all other data (`build_books` in [content.gd](../game/content.gd)).
 - **A stand** ([reading_stand.gd](../game/world/pieces/reading_stand.gd)) is a prop in the group `reading` with a `book`. `reading_here()` in [coast.gd](../game/coast.gd) finds the nearest within `REACH` that isn't hidden by a wall, unless somebody to talk to is nearer. `update_actions` puts the book down when that is no longer so, when the reader falls or is hunted, and when another page opens. Its `key()` comes first and gives back every key it has no use for.
 - **The manual's triangle is drawn,** not painted, and so is the curve of what is forgotten. They are `figure` pieces.

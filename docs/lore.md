@@ -522,6 +522,40 @@ Nobody puts it together for anybody: not in Pebblewick, not at the fort. `tests/
 - **What comes of it can only be seen.** No glints, no words at the end. That night one of the four blankets isn't folded. In the morning three of them face east.
 - **It must stay one of a kind in a world with many travelers.** Either each finds it for themselves and sees their own blanket, which is kinder, or it happens once for everybody, which is truer. **For the creator to say.**
 
+### The seventeen books
+
+*Built after 0.125. The places are proposals: the creator asked for "a few for sure in the Fallow", "a few in Fort Rostock, a few elsewhere. Lets be creative."*
+
+**The creator's direction, 2 January 2027.** "we need a way to track with a flag which books each player has read. The player doesn't need to know which books they've read, they need to keep that information on their own. However, progressing the scholar questline will require finding reading all of these 17 books."
+
+So the game [keeps it](technical-architecture.md#after-0125--books-left-lying-about) and never lets on, not even that there is anything to keep. Nobody in the world mentions the books either. The three at the school don't count.
+
+![Nine of the places](art/books/where.jpg)
+
+| | Where | Why there |
+| --- | --- | --- |
+| *The Pocket* | The Fallow, on the floor at the head of a bed that is always taken | Nobody says who sleeps there. Whoever reads it may have a guess |
+| *A Salmon Over the Roof* | The Fallow, beside the other one who never wakes | Somebody was reading it to them |
+| *The First Peas* | The Fallow, where the roots come through the wall | It was put down by somebody working under a garden |
+| *The Little Sinner and the Moon* | Fort Rostock, half under the bunk in the third open cell | A children's book, in a gaol |
+| *The Third Survey* | Fort Rostock, on a crate behind Oswin's stall | He keeps the lists |
+| *Against the Grain* | Fort Rostock, on a table in the hall | The account of a party that went in and came back. This is the room people come back to |
+| *Eleven for Supper* | The Felled Crown in Cedarhearth, on the table by the hearth | Evidence taken in Cedarhearth about a crew that was lost. It is still lying where it was read out |
+| *The Heron's Bell* | Tamarak, the far end of a walk over the lake | "As told on the boards at Tamarak", it says. These are the boards |
+| *Halfway Over* | Chum's Toll, on the planks in the exact middle of the bridge | The title is where it is |
+| *The Red Sail* | Above the tide south of the pier, beside a good pair of boots | They are the master's |
+| *The First Winter Ashore* | On Tarn the sailmaker's crate at the West Pier | The letters were found in a sailmaker's chest |
+| *Who Came First?* | The mayor's study, upstairs, on the desk | A complaint about a painting, still waiting for an answer |
+| *The Linen Party* | Behind Vey's, on a barrel by the washing | A letter from somebody who went after the company's shirts. Here they hang on a line |
+| *The Rule of the Bowl* | The lighthouse, on the bench under the coats | The first of four that the Requited wrote. It is almost kind |
+| *Are You Requited?* | Sinners Refuge, by the Late Risers' bed | The second. Nobody there could be a worse choice for it |
+| *The Dawn Watch* | The Blackspruce, in the one empty place in the kneeling ring | The third. Whoever reads it is standing where the next one would kneel |
+| *The Upper Rule* | The Blackspruce, by the light before the southern curtain | The last. It is as far as anybody can go |
+
+- **The four get colder the further out they lie.** Read in that order they are one story.
+- **Two of them put words into the deep forest,** where nothing had a name, a sign or a word until now. **For the creator to say:** if that should stay so, both are easy to move.
+- **Everybody can get to all of them.** Only a Traveller who never chose can become a Scholar, so a test walks from the font to each of them without any skill or hidden way. The toll is twelve glints. The two in the Blackspruce are another matter: one can walk there, but hardly alone.
+
 ### The monks in the mountains
 
 **The creator's text, 24 December,** as somebody in the world wrote it:

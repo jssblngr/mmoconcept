@@ -1216,8 +1216,10 @@ static func build_steps(c: Checker,source: Dictionary,key: String,where: String)
 # What stands to be read (open_book.gd): each page is a list of pieces, one thing in each. What
 # a piece is says its first word; "says" goes under a picture or a figure, and "tall" is how
 # high it may be. Whether a page is too full only the letters can tell (tests/books.gd).
-const PIECES := ["title","by","head","text","big","item","warn","picture","figure","rule","space"]
+const PIECES := ["title","by","head","text","big","part","reply","aside","verse","hand","sign","item","warn","picture","figure","rule","space"]
 const FIGURES := ["triangle","turning"]
+# How one is held together: between boards, sewn into a paper cover, or not at all.
+const BOUND := ["boards","sewn","loose"]
 
 static func build_books(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","books"],"the file")
@@ -1230,11 +1232,20 @@ static func build_books(c: Checker,source: Dictionary,names) -> Dictionary:
 			c.say("%s should be a group in { }." % where)
 			continue
 		var b: Dictionary = given[id]
-		c.only(b,["title","short","cover","pages"],where)
+		c.only(b,["title","short","scholar","cover","bound","print","pages"],where)
 		var made := {"title":c.fill(c.text(b,"title",where),places,where),"short":c.fill(c.text(b,"short",where),places,where),"cover":c.text(b,"cover",where),"pages":[]}
 		if made.cover and not Color.html_is_valid(made.cover):
 			c.wrong(where,"cover",'a colour like "6b4a33"',made.cover)
 			made.cover = "6b4a33"
+		made["bound"] = b.get("bound","boards")
+		if made.bound not in BOUND:
+			c.wrong(where,"bound","one of "+", ".join(BOUND),made.bound)
+			made.bound = "boards"
+		made["scholar"] = b.get("scholar",false)
+		if not made.scholar is bool:
+			c.wrong(where,"scholar","true, or left out",made.scholar)
+			made.scholar = false
+		made["print"] = int(c.number(b,"print",where,15,26)) if b.has("print") else 18
 		# It stands on the button that opens it.
 		if made.short.length()>34:
 			c.say('%s: "short" is %d letters. It should be at most 34.' % [where,made.short.length()])
@@ -1266,7 +1277,7 @@ static func book_piece(c: Checker,piece,places: Dictionary,on: String) -> Dictio
 		c.say("%s: each piece should be a group in { } with one of %s." % [on,", ".join(PIECES)])
 		return {}
 	var shown := kind in ["picture","figure"]
-	c.only(piece,[kind]+(["says","tall"] if shown else []),on)
+	c.only(piece,[kind]+(["says","tall"] if shown else [])+(["paper"] if kind=="picture" else []),on)
 	match kind:
 		"space":
 			return {"space":c.number(piece,kind,on,0,400)}
@@ -1279,6 +1290,11 @@ static func book_piece(c: Checker,piece,places: Dictionary,on: String) -> Dictio
 			c.say("%s: a * that begins slanted words has none to end them." % on)
 		return out
 	out["tall"] = c.number(piece,"tall",on,40,500)
+	if kind=="picture":
+		out["paper"] = c.text(piece,"paper",on) if piece.has("paper") else "ffffff"
+		if not Color.html_is_valid(out.paper):
+			c.wrong(on,"paper",'a colour like "fce0b7"',out.paper)
+			out.paper = "ffffff"
 	if piece.has("says"):
 		out["says"] = c.fill(c.text(piece,"says",on),places,on)
 	if kind=="figure" and out.figure not in FIGURES:

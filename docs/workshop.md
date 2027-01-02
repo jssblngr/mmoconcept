@@ -197,6 +197,7 @@ The tavern beside Orris in Pebblewick is the first working example. Compare the 
 ### Books and beds
 
 - **A book anywhere.** Drop `props/goods/reading_stand.tscn` on a tile and choose its **Book** in the Inspector. The list is [books.json](../game/data/books.json). Then bake.
+- **One that somebody put down.** `props/goods/left_book.tscn` is the same without the stand, shut, and looks like what it is: boards, a sewn copy or folded sheets. It goes on a table, a crate or the ground, and nobody walks into it. Upstairs, set its **Storey**. Each of the seventeen lies in one place ([left_books.py](../tools/penobay/left_books.py)). Moving one changes the tile check, so host and players need the same version again. `tests/books.gd` says whether it can still be reached and read.
 - **Somebody on a bench, in a chair or in bed.** Give them a spot in [routines.json](../game/data/routines.json) with a second point to look at, and `"bench"`, `"chair"` or `"bed"` after it. A bench is about 36 cm high and a chair 45. For a bed the spot is the floor at its foot, and the second point lies straight on from there, away from the pillow. `"still"` is for somebody who stands and doesn't turn round for anyone.
 
 ### Indoors

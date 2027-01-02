@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="22_r22"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="23_r23"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="24_r24"]
+[ext_resource type="PackedScene" path="res://props/goods/left_book.tscn" id="left_book"]
 
 [node name="Tile" type="Node3D" unique_id=1243629542]
 script = ExtResource("1_r1")
@@ -301,6 +302,10 @@ walk_through = true
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a", "plants/shrub_b", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "trees/pine_tall_b", "trees/spruce_a", "trees/spruce_b", "trees/spruce_c", "trees/spruce_tall_a", "trees/spruce_tall_b", "wood/log_mossy_a", "wood/log_mossy_b")
 things = PackedFloat32Array(7, -49.3, 4.77, 92.1, 359, 0.84, 8, -46.0, 6.38, 93.2, 332, 0.89, 9, -29.8, 19.00, 92.0, 205, 0.96, 9, -22.6, 23.65, 93.6, 157, 0.82, 5, -19.8, 25.64, 92.5, 169, 0.83, 6, 3.3, 30.51, 91.6, 359, 1.15, 8, -33.2, 18.25, 87.9, 158, 0.84, 9, -23.3, 26.31, 84.4, 271, 0.91, 8, 0.9, 31.11, 85.6, 22, 0.87, 4, 94.5, 25.62, 87.7, 329, 0.90, 9, -38.2, 20.25, 78.5, 81, 1.03, 9, -23.1, 28.99, 77.1, 190, 1.04, 8, -16.9, 30.34, 78.0, 92, 0.86, 9, 85.0, 26.57, 78.2, 242, 1.01, 8, -33.1, 25.92, 74.4, 316, 0.87, 8, 79.3, 27.29, 70.0, 231, 0.83, 9, -51.5, 18.51, 67.3, 228, 1.10, 4, -28.8, 30.29, 67.1, 175, 1.14, 7, -57.7, 18.10, 58.5, 186, 0.93, 9, 93.0, 26.65, 52.2, 105, 1.21, 9, -60.5, 22.82, 37.6, 303, 0.91, 8, 80.2, 28.12, 18.9, 3, 0.92, 8, 57.8, 30.44, 10.5, 187, 0.89, 8, 65.4, 29.56, 10.0, 105, 1.08, 6, 84.0, 26.45, 0.4, 13, 0.88, 9, 50.5, 29.97, -0.7, 33, 1.15, 9, 53.1, 27.90, -8.3, 258, 1.11, 8, 64.7, 25.92, -9.4, 332, 1.14, 8, 49.0, 26.14, -16.5, 110, 1.01, 9, 46.8, 24.68, -21.3, 238, 1.10, 10, -34.6, 26.95, 70.9, 250, 0.85, 3, -26.0, 30.01, 70.7, 204, 1.10, 3, 79.9, 28.12, 46.7, 221, 0.88, 2, 80.0, 28.30, 35.1, 109, 1.18, 11, 85.6, 27.51, 35.5, 262, 1.28, 1, 54.9, 11.24, -49.4, 329, 1.41, 0, 16.3, 0.85, -87.2, 267, 1.03)
+
+[node name="BookRequitedBowl" type="Node3D" parent="Props" unique_id=1847351647 instance=ExtResource("left_book")]
+transform = Transform3D(0.97815, 0, -0.20791, 0, 1.00000, 0, 0.20791, 0, 0.97815, 101.13, 32.70, -61.15)
+book = "requited_bowl"
 
 [node name="Markers" type="Node3D" parent="." unique_id=519339882]
 

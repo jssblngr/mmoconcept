@@ -441,5 +441,8 @@
 	],
 	"gates": [
 		{"name":"TollGate","gate":"chums_toll","at":[4660.0,3850.0],"along":[1.0,0.0],"half":4.2}
+	],
+	"books": [
+		{"book":"halfway_over","at":[4750.0,3852.3]}
 	]
 }

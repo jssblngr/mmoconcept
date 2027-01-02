@@ -15,6 +15,7 @@ run touch 20 -- touch
 run touch_together 10 -- touch client
 
 run ailing 45
+run books 60
 run beckon 60
 run amulet 45
 run balance 105
@@ -54,6 +55,7 @@ run torches 30
 
 together amulet 40
 together born 58
+together books 20
 together chest 18
 together coach 17
 together dragged 77

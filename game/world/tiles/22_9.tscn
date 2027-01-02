@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="11_r11"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="12_r12"]
 [ext_resource type="PackedScene" path="res://props/shrine/whole.tscn" id="13_r13"]
+[ext_resource type="PackedScene" path="res://props/goods/left_book.tscn" id="left_book"]
 
 [node name="Tile" type="Node3D" unique_id=1606944512]
 script = ExtResource("1_r1")
@@ -136,6 +137,10 @@ things = PackedFloat32Array(6, 37.9, -0.04, 50.7, 357, 0.82, 9, 46.5, -0.03, 37.
 
 [node name="EarthsShrineTamarak" type="Node3D" parent="Props" unique_id=461665661 instance=ExtResource("13_r13")]
 transform = Transform3D(0.90631, 0, 0.42262, 0, 1.00000, 0, -0.42262, 0, 0.90631, 117.00, -0.08, -62.00)
+
+[node name="BookHeronsBell" type="Node3D" parent="Props" unique_id=1774665974 instance=ExtResource("left_book")]
+transform = Transform3D(0.91355, 0, 0.40674, 0, 1.00000, 0, -0.40674, 0, 0.91355, 39.10, 0.65, -61.60)
+book = "herons_bell"
 
 [node name="Markers" type="Node3D" parent="." unique_id=280805579]
 

@@ -784,6 +784,9 @@ var former_ranks := 0
 var earth := Earth.blank()
 # What they said they did, on the Slate in Sinners Refuge (refuge.gd). "" for nothing yet.
 var deed := ""
+# Which books they have read to the end (well_read.gd). Saved, never sent, and never shown.
+const WellRead = preload("res://well_read.gd")
+var read := []
 # How many ranks fewer they have since Spirit and Flow became Kindling (0.68).
 # The captain at the toll still counts them.
 var melted := 0
@@ -1516,6 +1519,8 @@ func record() -> Dictionary:
 		data["earth"] = earth
 	if deed:
 		data["deed"] = deed
+	if read:
+		data["read"] = read
 	if hill>0:
 		data["hill"] = hill
 	if crafts:
@@ -1754,6 +1759,7 @@ func restore_record(data):
 			slips[id] = clampi(int(let_slip[id]),0,999)
 	earth = Earth.read(data.get("earth"))
 	deed = Refuge.deed(data.get("deed"))
+	read = WellRead.tidy(data.get("read"))
 	var fewer = data.get("hill")
 	hill = clampi(int(fewer),0,Barley.DATA.many) if fewer is float and is_finite(fewer) or fewer is int else 0
 	walks.read(data.get("walks",""),data.get("found",0))

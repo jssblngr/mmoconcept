@@ -411,5 +411,8 @@
 	"residents": [],
 	"regions": [],
 	"arrivals": [],
-	"fonts": []
+	"fonts": [],
+	"books": [
+		{"book":"requited_ascent","at":[7432.1,3647.9]}
+	]
 }

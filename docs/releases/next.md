@@ -15,6 +15,7 @@ somebody will notice when they play, in plain words. Leave out what only we can 
 - **Hook a fish by holding your pointer on yourself** until the ring is full, and not with E. Then follow it: it pulls one of eight ways. Fish fetch half of what they did.
 - **It is easier to stay on a creature you fight,** and much easier to keep your hand on a friend you mend. Just point at them.
 - **Ten farmers and hunters have moved in round Pebblewick,** and now and then one of them falls. If you are a Healer, watch for a small light near the font. It takes you there.
+- **Seventeen books and letters lie about the island,** wherever somebody put them down. Press E to read one, and leave it for whoever comes next.
 - **Ask an innkeeper: “Heard anything?”** They know of places you haven’t been.
 - **Pebblewick grumbles about its barley,** and somebody further north could do with a hand. Once you have helped, Corrie has a question for you.
 - **All hair is new,** lock by lock, with twenty-five more hairstyles and five crowns for the Frosk women.

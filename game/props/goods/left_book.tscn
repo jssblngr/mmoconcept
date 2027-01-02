@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/left_book.gd" id="1_left"]
+
+[node name="LeftBook" type="Node3D"]
+script = ExtResource("1_left")
+walk_through = true
+
+[node name="Model" type="MeshInstance3D" parent="."]

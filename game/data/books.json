@@ -1,5 +1,5 @@
 {
-	"about": "The books on the reading stands (book.gd, 0.125). A stand is a prop, props/goods/reading_stand.tscn: drop one into a tile in the workshop and write a book's id in its Book field, and it can be read there. short: what E offers to read. cover: the colour of its boards. pages: one after another, two to an opening, so a left page is an odd one. Each is a list of pieces from the top down, and whatever doesn't fit its page is an error, so a page is never cut off. Pieces: title, by (beneath a title), head, text, big (a text that begins with a large letter), item (one of a list), warn (large and alone), picture (a file in art/books) or figure (one that is drawn, book.gd FIGURES) with says beneath it, tall (how high a picture may be), rule (a small ornament), space (so many dots of nothing). Within a text *stars* make it slanted. Places go in { } as everywhere. The manual is meant to be dry: it says what was seen and never why. The other two may say why. Keep to what anybody in {pebblewick} might know: nothing here gives away what docs/lore.md keeps back.",
+	"about": "The books there are to read (open_book.gd, 0.125). They lie open on a reading stand, props/goods/reading_stand.tscn, or shut wherever somebody put them down, props/goods/left_book.tscn: drop either into a tile in the workshop and choose a book in its Book field, and it can be read there. short: what E offers to read. scholar (leave it out for no): one of those that somebody has to have read before the way to the Scholar opens (well_read.gd); players are never told which they have. cover: the colour of its boards. bound (leave it out for boards): sewn is a few leaves stitched into paper, loose is sheets that were folded and carried, for letters and what witnesses said. print (leave it out for 18): how large the letters are. pages: one after another, two to an opening, so a left page is an odd one. Each is a list of pieces from the top down, and whatever doesn't fit its page is an error, so a page is never cut off. Pieces: title, by (beneath a title), head, text, big (a text that begins with a large letter), part (who speaks and what they say, as in a play), reply (set further in, under a question), aside (what is to be done and not said, in the colour of the cover), verse (in the middle, line for line as it is broken there), hand (written by hand), sign (a name under a letter), item (one of a list), warn (large and alone), picture (a file in art/books) or figure (one that is drawn, open_book.gd) with says beneath it, tall (how high a picture may be), paper (the colour of what the picture is printed on, if that is not white), rule (a small ornament), space (so many dots of nothing). Within a text *stars* make it slanted, or upright where the rest is slanted. Places go in { } as everywhere. The manual is meant to be dry: it says what was seen and never why. The other two at the school may say why, and keep to what anybody in {pebblewick} might know: none of those three gives away what docs/lore.md keeps back. The seventeen after them were written by somebody who was there, and lie where somebody has to go to find them. Where that is stands in docs/lore.md.",
 	"books": {
 		"ties": {
 			"title": "How the Islands Are Tied",
@@ -175,6 +175,769 @@
 					{"rule": true},
 					{"space": 20},
 					{"text": "*If you have read this far, say thank you to the floor, the stove and the window before you leave the room. We all do. It takes no time at all.*"}
+				]
+			]
+		},
+		"herons_bell": {
+			"title": "The Heron’s Bell",
+			"short": "The Heron’s Bell",
+			"scholar": true,
+			"cover": "2e5856",
+			"bound": "sewn",
+			"print": 22,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Heron’s Bell"},
+					{"by": "As told on the boards at {tamarak}"},
+					{"rule": true},
+					{"space": 8},
+					{"big": "A heron once kept the ferry at {tamarak}. He took a little fish for the fare, and another little fish if you’d got your feet wet, on account of the bailing."},
+					{"text": "There was a bell to call him by. He could hear it clear across the marsh."},
+					{"text": "Some evenings he’d just got home to his supper when it rang again and he had to row all the way back for a single fare."}
+				],
+				[
+					{"picture": "heron_bell", "tall": 372, "paper": "fcddb0"},
+					{"text": "One day he took the bell across with him, to save the journey."}
+				],
+				[
+					{"text": "The folk on the bank waved their hats. He took off his own, which was a feather, and waved it back."},
+					{"text": "They wrote a large notice. He turned round on his good leg to see who it was for."},
+					{"text": "At last a little Frosk woman rolled up her skirts and waded across."},
+					{"text": "“Why didn’t you ring?” he asked her."},
+					{"text": "She took the bell by the tongue, turned it upside down and scooped him up a little fish."},
+					{"text": "“Now,” she said, “what will you give me to tell you where I got this?”"}
+				],
+				[
+					{"text": "He gave her the boat."},
+					{"picture": "heron_fare", "tall": 306, "paper": "fcdbb1"},
+					{"text": "And he’s stood ever since in the very spot she showed him, lifting one foot now and then to let a fare come through."}
+				]
+			]
+		},
+		"salmon_over_the_roof": {
+			"title": "A Salmon Over the Roof",
+			"short": "A Salmon Over the Roof",
+			"scholar": true,
+			"cover": "344a63",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "A Salmon Over the Roof"},
+					{"by": "A bedtime story from {longreach}"},
+					{"rule": true},
+					{"space": 8},
+					{"big": "My father slept with a string round his toe. The other end went out through a hole in the wall and down into the lake."},
+					{"text": "“If a salmon ever asks the way to the sea,” he said, “I’d hate to miss him.”"},
+					{"text": "One winter night Father sat up so fast he took the quilt with him."}
+				],
+				[
+					{"text": "There was a great wet eye at the window. The string went straight up past it. Father had his foot against the ceiling."},
+					{"picture": "salmon_sky", "tall": 360, "paper": "fcdcae", "says": "He’d come a little too far up."}
+				],
+				[
+					{"text": "Father got out his old sea chart. I got up on the roof with the lamp."},
+					{"text": "All night I called down what I could see, and Father called up which way to turn, and the salmon swam above the trees. Once in a while a star went out behind his fin."},
+					{"text": "When we smelt the kelp I looked down. There was the whole dark sea. There was our house, halfway up a wave."},
+					{"text": "“Best cut him loose,” said Father."}
+				],
+				[
+					{"picture": "salmon_oars", "tall": 277, "paper": "fcddb3"},
+					{"text": "I took the oars from under the bed and rowed us home."},
+					{"text": "I’ve never told you that part before."},
+					{"text": "You always go to sleep when I get to the stars, and I’ve been wanting some years to tell you I did the rowing."}
+				]
+			]
+		},
+		"halfway_over": {
+			"title": "Halfway Over",
+			"short": "Halfway Over",
+			"scholar": true,
+			"cover": "6a352b",
+			"bound": "sewn",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "Halfway Over"},
+					{"by": "A farce for two players and a plank, performed at {kilnside}"},
+					{"rule": true},
+					{"space": 8},
+					{"aside": "The plank must be borrowed. The owner is to be given a seat in front."},
+					{"head": "At one end of a bridge"},
+					{"part": "*FEN.* Twelve glints to cross."},
+					{"part": "*BEN.* Very fair. Which end do I pay?"},
+					{"part": "*FEN.* This end."},
+					{"part": "*BEN.* I’ll go round and start at the other."},
+					{"aside": "Fen runs to the other end. Ben walks there at his leisure."}
+				],
+				[
+					{"head": "At the other end"},
+					{"part": "*FEN.* Twelve glints to cross."},
+					{"part": "*BEN.* What’s that for?"},
+					{"part": "*FEN.* Upkeep. Somebody has to walk the whole length of this bridge every morning and stamp on each board to see it’s sound."},
+					{"part": "*BEN.* How much does he get?"},
+					{"part": "*FEN.* Six glints each way."},
+					{"part": "*BEN.* Has he been today?"},
+					{"part": "*FEN.* He’s laid up. There was a board."}
+				],
+				[
+					{"head": "In the middle"},
+					{"aside": "Ben stamps. Fen pays him six glints. He stamps his way back. Fen pays him six more."},
+					{"part": "*BEN.* I wish to cross."},
+					{"part": "*FEN.* Twelve glints."},
+					{"aside": "Ben pays. Halfway over, he stops."},
+					{"part": "*FEN.* Well?"},
+					{"part": "*BEN.* I can’t pass this board. There’s a gentleman in the front row says it’s his."},
+					{"aside": "Both turn to the owner."}
+				],
+				[
+					{"head": "What follows depends on the owner"},
+					{"text": "If he nods, have him up to carry his property home. Fen and Ben sit with their feet in the river till somebody buys them a drink."},
+					{"text": "If he shakes his head, thank him for the bridge. Have him put out for obstructing the road."},
+					{"rule": true},
+					{"aside": "Should he ask what became of the twelve glints, the play is over."}
+				]
+			]
+		},
+		"the_pocket": {
+			"title": "The Pocket",
+			"short": "The Pocket",
+			"scholar": true,
+			"cover": "66425b",
+			"bound": "sewn",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Pocket"},
+					{"by": "A story from the mending basket, by Tesset Vale"},
+					{"rule": true},
+					{"space": 8},
+					{"big": "When my wife died I put her good coat away. I could wear most of her things, but she was a Minou and the coat had a hole in the back for her tail."},
+					{"text": "Come winter I was cold enough to sit down and sew it up."},
+					{"text": "I put my hand in the pocket for her thimble and somebody took hold of my hand."}
+				],
+				[
+					{"text": "I sat very still."},
+					{"text": "There was a little hard place at the end of the middle finger where she used to push the needle through without the thimble. I rubbed it with my thumb."},
+					{"text": "She squeezed once. I squeezed twice. We’d done that at long suppers when one of us wanted to go home."},
+					{"text": "After a while the grip went slack. There was her thimble."}
+				],
+				[
+					{"text": "I wore the coat for seven winters. I tried that pocket in the street, in bed, in full sun and with the shutters drawn."},
+					{"text": "A twist of thread. A glint. Half a biscuit, my own, which I was cross to find I’d washed."},
+					{"text": "In the eighth winter the elbow went. I sat up late, unpicking the lining for a patch."},
+					{"text": "On the inside, where nobody would ever see it, she’d made a second pocket."}
+				],
+				[
+					{"space": 55},
+					{"text": "I’ve sewn the coat up again."},
+					{"text": "Perhaps you think me a coward. But I know myself. I’d try it every day and wear that pocket out too."},
+					{"rule": true},
+					{"text": "When it gets to be a very long supper, and everybody I know has left the table, I know just where to put my hand."}
+				]
+			]
+		},
+		"red_sail": {
+			"title": "The Red Sail",
+			"short": "The Red Sail",
+			"scholar": true,
+			"cover": "8b3a28",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Red Sail"},
+					{"by": "From the beach book of Nat Sill, mate of the Sorrel"},
+					{"picture": "sorrel_landing", "tall": 372, "paper": "fcddb0", "says": "The first boat away. The sail was still red then."}
+				],
+				[
+					{"head": "Soundings off the island"},
+					{"text": "Seven fathoms, grey sand. Five, small stones. Three, old shells. At two we caught the lead so fast we left it there."},
+					{"text": "Wind round to the west. A long swell coming in straight after us. Took the little boat over the bar with four hands and the master’s good boots."},
+					{"text": "The master stayed aboard. He wished to be first ashore. We were to find a landing, come back for him and bring him in dry."}
+				],
+				[
+					{"head": "The landing"},
+					{"text": "A figure on the rocks, waving both arms. We waved back till she threw a stone at us. Then we saw the teeth of the reef just under the bow."},
+					{"text": "She took our line and made it fast. A small woman in a sealskin with the fur inside. I took her for a castaway."},
+					{"text": "She asked us, very slowly, how many nights we had gone without food."},
+					{"text": "I believe she took us for the same."}
+				],
+				[
+					{"head": "Water"},
+					{"text": "She showed us a spring a little way up the grass. Sweet water, cold enough to hurt the back teeth. All six casks filled before the tide turned."},
+					{"text": "The master came in the second boat, stood on a dry stone and read out his paper to the company. He had brought a bag of soil from the mainland to scatter."},
+					{"text": "The woman held out both hands for the empty bag. He gave it to her. We shall need another for the oats."}
+				],
+				[
+					{"head": "Our first night"},
+					{"text": "A sail up against the rain. Twenty-three people under it, nearly all strangers in the morning, by evening sleeping with their heads on one another’s stomachs."},
+					{"text": "We heard axes inland after dark. Three blows together and a long wait. Nobody cared to go and see."},
+					{"text": "Put the master’s boots above the tide. In the left one, where I had left my knife, a little cake of salt wrapped in bark."}
+				],
+				[
+					{"picture": "sorrel_boots", "tall": 323, "paper": "fcdcb3", "says": "The pair by which the landing is remembered."},
+					{"text": "*To the owner of the Sorrel.*"},
+					{"text": "I have entered the salt among our receipts. The woman was gone by daylight and I could not get her name."}
+				]
+			]
+		},
+		"first_peas": {
+			"title": "The First Peas",
+			"short": "The First Peas",
+			"scholar": true,
+			"cover": "476139",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The First Peas"},
+					{"by": "Bel Wren’s account of the first garden at {pebblewick}"},
+					{"picture": "peas_cup", "tall": 372, "paper": "fcddb0", "says": "The cup with the red leaves, as my aunt remembered it."}
+				],
+				[
+					{"big": "My aunt brought a cup across in the *Sorrel*. By the time she came ashore it had a crack down one side and a pea rattling about in it."},
+					{"text": "She’d been picking them out of the seams of the sacks for a fortnight. The sea had got at the seed. Most of it had gone to soup."},
+					{"text": "She filled the cup at the spring to see how fast it leaked. On the third morning a little white hook came out of the pea."}
+				],
+				[
+					{"text": "There was a fine dispute over where to plant it. The master wanted it where he could watch it. My aunt wanted it where he couldn’t tread on it."},
+					{"text": "She chose the warm side of a stone, south of the tents. All that summer she poured the dishwater there."},
+					{"text": "The vine bore four pods. Of those, one went to a rat, two went for seed, and my aunt ate the fourth standing up in the rain."},
+					{"text": "I have been asked to leave that out."}
+				],
+				[
+					{"picture": "peas_blossom", "tall": 323, "paper": "fcdeb6", "says": "A strip of the old sail. We still tie them up in red."},
+					{"text": "The first sack sent back to the mainland came from that garden. The name on the sack was *Early Sweet*."},
+					{"text": "My aunt’s name was Dove."}
+				]
+			]
+		},
+		"who_came_first": {
+			"title": "Who Came First?",
+			"short": "Who Came First?",
+			"scholar": true,
+			"cover": "5b4f32",
+			"bound": "sewn",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "Who Came First?"},
+					{"by": "A correction to the painted history of the landing, by Ennel Pike"},
+					{"rule": true},
+					{"space": 8},
+					{"big": "In the painting the master of the *Sorrel* steps onto a beach as smooth as the inside of a bowl. His boots have been done very well."},
+					{"text": "Under his foot it says, in gold, *Here the first Traveller set foot upon the island.*"},
+					{"text": "I have three objections. The painter, who is my brother, has asked that I put them in writing."}
+				],
+				[
+					{"head": "The first objection"},
+					{"text": "Nat Sill’s book puts the master in the second boat. I concede that Nat owed him money."},
+					{"head": "The second"},
+					{"text": "There is a woman on the beach in Nat’s account. My brother says she might have come round from the other side of the island."},
+					{"text": "I have walked round the other side of the painting. It has a bill for the frame pasted on it. That is as far as either of us has got."}
+				],
+				[
+					{"head": "The third"},
+					{"text": "Our mother’s father spent six summers drying fish here before the *Sorrel* sailed. His curing shed blew down every winter. His claims for the timber survive in splendid order."},
+					{"text": "The mainland refused the sixth on the grounds that a man who went back to a place of his own accord so often must be held to live there."},
+					{"text": "The letter is dated one spring before the landing."}
+				],
+				[
+					{"head": "A settlement"},
+					{"text": "My brother has offered to paint in the shed."},
+					{"text": "I have offered to pay for the lettering myself."},
+					{"rule": true},
+					{"verse": "Here, in his better boots,\nthe master of the Sorrel\nset foot upon the island."},
+					{"rule": true},
+					{"text": "We have left room at the far end of the beach. There will be somebody else’s grandfather along directly."}
+				]
+			]
+		},
+		"first_winter": {
+			"title": "The First Winter Ashore",
+			"short": "The First Winter Ashore",
+			"scholar": true,
+			"cover": "30475b",
+			"bound": "loose",
+			"print": 20,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The First Winter Ashore"},
+					{"by": "Two letters in the same hand, found folded together in a sailmaker’s chest"},
+					{"rule": true},
+					{"space": 8},
+					{"head": "When the bay began to freeze"},
+					{"hand": "Dear Len,"},
+					{"hand": "You asked what to bring. Bring hinges. The first boatload of us were very well supplied with axes, which is how we come to have nine houses and the wind blowing through every one of them."},
+					{"hand": "We’ve hung a piece of the *Sorrel’s* sail over our doorway. In a high wind the whole house seems about to set off for home."},
+					{"hand": "I wish it would."}
+				],
+				[
+					{"hand": "The spring still runs. We take turns breaking the lip of ice off it with a mallet. The water steams when it comes up in the pail."},
+					{"hand": "I eat well enough. Salt fish most days. There’s a Knott woman here can get four different meals out of a cod and she’s beginning on the things that eat cod."},
+					{"hand": "Please take no notice of what I wrote about the house."},
+					{"hand": "Your loving sister,"},
+					{"sign": "Pera"}
+				],
+				[
+					{"head": "At the first thaw"},
+					{"hand": "Len dear,"},
+					{"hand": "All night we could hear the bell, and at dawn we saw your ship, white over the bows and one mast short."},
+					{"hand": "The boats couldn’t reach the beach for ice. Somebody laid a door out on it. Then another, end to end. The whole village came apart in an hour."},
+					{"hand": "I carried the little ones in across doors I knew by the sound they made under my feet."}
+				],
+				[
+					{"hand": "I looked in every hood."},
+					{"hand": "Your box came on the last trip. I sat on it till I could bear to open it."},
+					{"rule": true},
+					{"hand": "Oh Len, you might have put the letter on top."},
+					{"hand": "I’m very glad to be an aunt. Come when you can. We’ve a door now that shuts with one finger, and you can carry a sleeping baby through it."},
+					{"sign": "Pera"}
+				]
+			]
+		},
+		"eleven_for_supper": {
+			"title": "Eleven for Supper",
+			"short": "Eleven for Supper",
+			"scholar": true,
+			"cover": "5b3e2a",
+			"bound": "loose",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "Eleven for Supper"},
+					{"by": "Evidence taken at {cedarhearth} after the loss of the eastern cutting crew"},
+					{"picture": "eleven_table", "tall": 351, "paper": "fbe1ba", "says": "The old camp, drawn from the cook’s account."}
+				],
+				[
+					{"head": "The relief sawyer"},
+					{"text": "I went in after them with the cook and her two sons. This was before there was a fort. You could follow the chips in from the river all the way to the last clearing."},
+					{"text": "We called at every stump, for you couldn’t see far in the Blackspruce."},
+					{"text": "Up to where they’d stopped work we had a jay with us, calling back. We could get it to say most of *supper*."},
+					{"text": "After that we had to call for ourselves."}
+				],
+				[
+					{"head": "The cook"},
+					{"text": "Eleven bowls. Eleven coats. Eleven hooks. The bench on the near side was pushed out at one end."},
+					{"text": "Yes, I counted the spoons. There were ten."},
+					{"text": "Yes, I know who kept his own. Short handle with a hole in it and a string through the hole. He wore it round his neck."},
+					{"text": "No. If you know who he is you can go and ask him."},
+					{"rule": true},
+					{"aside": "Here the sitting was adjourned."}
+				],
+				[
+					{"head": "The younger son"},
+					{"text": "There’s a saw stuck in the last tree. We laid hold of it by both ends. I’ve sprung a saw before, and I know how to get one free."},
+					{"text": "This one had bark over the teeth."},
+					{"text": "My brother fetched his axe. We were just going to cut it out when we heard a horse shake its bit close behind us."},
+					{"text": "Mother said leave it. So we did."}
+				],
+				[
+					{"head": "The elder son, heard separately"},
+					{"text": "It was the sound a horse makes when you bring the oats in a tin and he puts his nose in before you’ve got it down."},
+					{"text": "I’d have sworn to the tin."},
+					{"head": "The clerk"},
+					{"text": "No horse was issued to the eastern crew. Two teams were sent with the next party. Both were brought back to the river before dark."},
+					{"text": "The next winter’s cutting was for a wall."}
+				],
+				[
+					{"picture": "eleven_coat", "tall": 350, "paper": "fce0b7", "says": "A coat sent north for the man who came out."},
+					{"aside": "Added in another hand."},
+					{"hand": "Please tell them he’s had a coat. He thanks them. There isn’t any more fence."}
+				]
+			]
+		},
+		"linen_party": {
+			"title": "The Linen Party",
+			"short": "The Linen Party",
+			"scholar": true,
+			"cover": "65343b",
+			"bound": "loose",
+			"print": 20,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Linen Party"},
+					{"by": "From a letter by Fenna Rill, who went into the Blackspruce to collect a debt"},
+					{"rule": true},
+					{"space": 8},
+					{"hand": "Dear Ma,"},
+					{"hand": "You’ll be pleased to hear I found the shirts."},
+					{"hand": "You’ll be less pleased when I tell you where."},
+					{"rule": true},
+					{"hand": "The company had taken the white things east through {fort_rostock} before I’d been paid for the sewing. I went after them with the two lads who were sent to bring the pack frames back."},
+					{"hand": "At the last of the birds the lads sat down to mend a strap. I walked on a little way."}
+				],
+				[
+					{"picture": "washing_line", "tall": 372, "paper": "fbe1bc", "says": "All blowing the same way."},
+					{"hand": "I put a wet finger up. I could feel my own breath on it."}
+				],
+				[
+					{"hand": "I knew my work at once. You know how I turn the neck twice where the mail rubs. There was the little pucker I can never quite press out."},
+					{"hand": "I went to take one down. The line was as fine as a hair and ever so strong. It went through the cloth."},
+					{"hand": "I mean it went through each thread in the cloth. I set my scissors to it."},
+					{"hand": "Something tugged the far end. I said, “Hold still, love.”"},
+					{"hand": "It did."}
+				],
+				[
+					{"picture": "washing_needle", "tall": 280, "paper": "fcdfb6", "says": "From the workbox kept by her daughters."},
+					{"hand": "I cut a square out round the line and came home with one shirt. The lads brought the strap. I’ve put the rest down to bad debts."},
+					{"hand": "Send the coarse stuff next time."},
+					{"sign": "Fenna"}
+				]
+			]
+		},
+		"third_survey": {
+			"title": "The Third Survey",
+			"short": "The Third Survey",
+			"scholar": true,
+			"cover": "304b43",
+			"bound": "loose",
+			"print": 20,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Third Survey"},
+					{"by": "Deposition of Harl Nett, chainman, at {fort_rostock}"},
+					{"rule": true},
+					{"space": 8},
+					{"big": "We were the third party sent to measure the middle way through the Blackspruce. You’ll find us in the pay book under roads."},
+					{"text": "We had a chain, two poles, a pot of red paint and a man called Tern to tell us when to stop."},
+					{"text": "At noon we found a nice level bit among the pines. Tern sat on a low stone and painted a red cross on the next one."},
+					{"text": "You ask how I can be sure it was the same one. I ate my dinner off it. The paint was still wet."}
+				],
+				[
+					{"head": "The night measure"},
+					{"text": "There was a sound like rain beginning, high up in the trees. I put my hand out. A chip of bark fell into it."},
+					{"text": "Then the torch picked out a row of pale things about the height of my knee. I took them for faces till I looked at one straight on and it folded itself away."},
+					{"text": "Tern was looking the other way. He said, “Yours is coming.”"},
+					{"text": "I said, “So’s yours.”"}
+				],
+				[
+					{"text": "We stood with our backs together."},
+					{"text": "One came into the light sideways. It had a long arm to pull with and a short one that missed the ground every other step. Another trailed behind, palm up, collecting needles."},
+					{"text": "A white thread ran off its back into the dark. The head hung down underneath. It went on swinging when the rest had stopped."},
+					{"text": "On top was Tern’s red cross. In the paint I could see the ring my dinner pot had left."}
+				],
+				[
+					{"head": "Where the road ends"},
+					{"text": "We came back dragging the chain. Sometimes we had all the weight of it and sometimes we hadn’t."},
+					{"text": "I make the road forty-one chains long, out as far as the stone."},
+					{"text": "Coming home, forty and a half."},
+					{"rule": true},
+					{"aside": "The difference is entered here at the clerk’s insistence. I decline to show on a map where the stone now stands."}
+				]
+			]
+		},
+		"against_the_grain": {
+			"title": "Against the Grain",
+			"short": "Against the Grain",
+			"scholar": true,
+			"cover": "334454",
+			"bound": "sewn",
+			"print": 20,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "Against the Grain"},
+					{"by": "The return of the north party, set down by Iven, who carried the rear lamp"},
+					{"rule": true},
+					{"space": 8},
+					{"big": "They said afterwards we brought back every one we took in. I should like it written down how nearly we didn’t."},
+					{"text": "We were to go in by the north track, find where the lanterns ended, and come out by the broad way through the Blackspruce. At the last lantern there was no road. The lantern hung from a white thread."},
+					{"text": "Our guide had climbed a little way to see what held the other end when the branch gave way."}
+				],
+				[
+					{"text": "I saw her hit the ground. I saw her lying there quite still. Then our light went out."},
+					{"text": "A string of little lights went by us at walking speed. I called to them. One hung back a moment, humming, and then hurried to catch up."},
+					{"text": "When I had our lamp going again, the place where she’d lain was all smoothed down, and the needles stood up in two little ridges going east."},
+					{"text": "A dry scrape. A pause about as long as drawing breath. A dry scrape."},
+					{"text": "It took us some time to understand we were listening to the length of a step."}
+				],
+				[
+					{"text": "We followed the furrow. Once we had the light on the sole of her boot. A hand let go of her ankle."},
+					{"text": "There was a root in the way. I fell over it and lost sight of the boot."},
+					{"text": "The scraping began again."},
+					{"text": "This time our bowman went on ahead. He walked backwards with the lamp held low while I took her under the arms and hauled her west."},
+					{"text": "All that way we heard the little feet on the bark overhead."}
+				],
+				[
+					{"head": "The guide’s amendment"},
+					{"text": "Iven has left something out."},
+					{"text": "On the way up I’d cut an arrow on a tree at every turn. A nice deep one I could feel in the dark."},
+					{"text": "I came to for a little while on the way back. Iven was standing on tiptoe with his hands on a trunk, feeling for the next arrow."},
+					{"text": "I’m a Knott. Iven’s a Dwarf."},
+					{"text": "He’d carried me up that bank three times looking for a mark I’d cut at the height of my eyes."},
+					{"rule": true},
+					{"text": "I have cut them lower since."}
+				]
+			]
+		},
+		"requited_bowl": {
+			"title": "The Rule of the Bowl",
+			"short": "The Rule of the Bowl",
+			"scholar": true,
+			"cover": "803c24",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Rule of the Bowl"},
+					{"by": "Sister Annet of the Requited, for those who keep the door"},
+					{"picture": "guest_bowl", "tall": 351, "paper": "fce2bd", "says": "Give with both hands. It saves the guest having to shake one."}
+				],
+				[
+					{"head": "Before you say grace"},
+					{"text": "See that the stranger has a seat. A tall one for a Knott and a low one for a Halfling, and mind where you put the legs of it if there’s a tail about."},
+					{"text": "Then say the grace together."},
+					{"verse": "Sun at the shutter, Sun in the grain,\nwe know You in the steam that rises.\nWhat came warm from Your hand\ngoes warm from ours.\nFind it sweet when it comes home."},
+					{"text": "Keep it short. The soup is cooling."}
+				],
+				[
+					{"head": "Should the guest offer payment"},
+					{"text": "Ask for the bowl. Take it away, fill it, and give it back."},
+					{"text": "Should the guest offer work, find some. A man in need may have walked a long way to carry wood for you. Have the kindness to leave a little wood uncarried."},
+					{"text": "Should the guest ask what we want of him, tell him the truth. We’d like him to be loved as we are."},
+					{"text": "Should he ask to be left alone, do that first."}
+				],
+				[
+					{"picture": "guest_place", "tall": 351, "paper": "fce0b7", "says": "The supper of the keeper of the door."},
+					{"text": "If someone comes late, dear heart, you have one bowl left to give."},
+					{"text": "You will find it at your place."}
+				]
+			]
+		},
+		"requited_catechism": {
+			"title": "Are You Requited?",
+			"short": "Are You Requited?",
+			"scholar": true,
+			"cover": "894428",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "Are You Requited?"},
+					{"by": "The small catechism, to be said by a novice and a friend"},
+					{"rule": true},
+					{"space": 8},
+					{"head": "At the east window"},
+					{"text": "*Are you Requited?*"},
+					{"reply": "I am. I love the Sun and She loves me in return."},
+					{"text": "*How long has She loved you?*"},
+					{"reply": "Longer than I have loved Her. She had my bed warmed before I was born."},
+					{"text": "*How did you first answer?*"},
+					{"reply": "With a great cry. They tell me I was purple with the effort."}
+				],
+				[
+					{"head": "At the washing of hands"},
+					{"text": "*Who lent you these hands?*"},
+					{"reply": "The Earth. I shall give them back to him with the nails clean."},
+					{"text": "*Who lent you last night’s dream?*"},
+					{"reply": "The Moon. He collected it early. I have no complaint to make. I should have liked to know how it ended."},
+					{"text": "*And what did She lend you?*"},
+					{"reply": "Put your fingers here, inside my wrist. Wait a little."}
+				],
+				[
+					{"head": "At the setting of the Sun"},
+					{"text": "*What does She ask for it?*"},
+					{"reply": "A little back every evening."},
+					{"text": "*If I give a little, will She love me?*"},
+					{"reply": "She will."},
+					{"text": "*If I keep it all, will She love me?*"},
+					{"reply": "She will."},
+					{"text": "*If I give it all, will She love me more?*"},
+					{"reply": "No. There is no more."},
+					{"rule": true}
+				],
+				[
+					{"head": "At the shutting of the door"},
+					{"text": "*Then why do you stand there with your arms full?*"},
+					{"space": 12},
+					{"reply": "Because I love Her too."},
+					{"rule": true},
+					{"aside": "Here the friend takes the novice’s blanket and folds it away."},
+					{"aside": "If the novice should ask for it in the night, return it at once, without a word."},
+					{"aside": "In the morning begin again at the east window."}
+				]
+			]
+		},
+		"requited_watch": {
+			"title": "The Dawn Watch",
+			"short": "The Dawn Watch",
+			"scholar": true,
+			"cover": "742c22",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Dawn Watch"},
+					{"by": "An office of the Requited for a company on the road"},
+					{"rule": true},
+					{"space": 8},
+					{"aside": "The youngest shall lead. If the youngest has no voice for it, let the eldest stand close and say the words into that ear."},
+					{"head": "While the east is dark"},
+					{"part": "*One.* Whose is the road?"},
+					{"part": "*All.* The feet are the Earth’s."},
+					{"part": "*One.* Whose is the dark?"},
+					{"part": "*All.* The dream is the Moon’s."},
+					{"part": "*One.* Whose is the road?"},
+					{"part": "*All.* Ask us again when we see it."}
+				],
+				[
+					{"head": "At the first grey"},
+					{"part": "*One.* I see the buckle of my brother’s belt."},
+					{"part": "*All.* A little light."},
+					{"part": "*One.* I see where my sister has mended her sleeve."},
+					{"part": "*All.* A little more."},
+					{"part": "*One.* I see the lines in the palm of my hand."},
+					{"part": "*All.* Enough to find another hand."},
+					{"rule": true},
+					{"aside": "Take hands in the order in which you walked yesterday."}
+				],
+				[
+					{"head": "If there is a space"},
+					{"part": "*One.* Yesterday there was a hand here."},
+					{"part": "*All.* She’s quit."},
+					{"part": "*One.* Yesterday she sang the low part."},
+					{"part": "*All.* We have kept it for her."},
+					{"rule": true},
+					{"aside": "Sing once through, leaving out the low part. Let no one make it good, however thin the singing."},
+					{"aside": "For a brother, say “He’s quit.” For two together, take the hands on either side of the space."}
+				],
+				[
+					{"head": "When the light reaches the trees"},
+					{"part": "*One.* Whose is the road?"},
+					{"part": "*All.* Hers, from the first bright tip of the first tall tree to the last white step at Her door."},
+					{"part": "*One.* And who will walk it?"},
+					{"part": "*All.* I will."},
+					{"rule": true},
+					{"aside": "If the youngest is left to speak both parts alone, there is no need to turn about between them."},
+					{"aside": "Face east throughout."}
+				]
+			]
+		},
+		"requited_ascent": {
+			"title": "The Upper Rule",
+			"short": "The Upper Rule",
+			"scholar": true,
+			"cover": "843926",
+			"print": 21,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Upper Rule"},
+					{"by": "From the mountain house of the Requited"},
+					{"picture": "ascent_sun", "tall": 372, "paper": "fce3be", "says": "The last of the lessons."}
+				],
+				[
+					{"head": "At the foot of the stair"},
+					{"text": "Leave your name with the brother who keeps the lower door. He will see that it is spelt as you wish it to be."},
+					{"text": "If you cannot write it, he will make the mark you made as a child. If you made none, set your thumb here."},
+					{"rule": true},
+					{"text": "There is an end to speaking at this door. Close your lips upon the last sound of your name."},
+					{"text": "Hold the sound. You will hear the others holding theirs."}
+				],
+				[
+					{"head": "In the upper house"},
+					{"text": "In the first winter you will hear many voices in the one note. In the second you will hear your own above them all. Take heart. The second winter is a long one."},
+					{"text": "In time you will find that a mouth may close upon a note and the note go on."},
+					{"text": "When you have found this, go and stand beside the open door. If the note goes on within the house, your place is filled."}
+				],
+				[
+					{"head": "On the morning appointed"},
+					{"text": "The stair goes up a little way beyond the house. Where the steps end there is snow."},
+					{"text": "There is no bell. You may go as slowly as you please. Your companions will wait for you at every turn, and you for them."},
+					{"text": "Take nothing to spread beneath you. In all the world there is no linen kept so white for any guest."}
+				],
+				[
+					{"space": 38},
+					{"head": "At the height"},
+					{"text": "Find a place where the first light will fall across your face."},
+					{"text": "Put your ear to the snow. The note will be very faint here. You may have to lie quite still to hear it."},
+					{"rule": true},
+					{"verse": "Beloved, I have brought it all this way."},
+					{"verse": "Put out Your hand."},
+					{"rule": true}
+				],
+				[
+					{"picture": "ascent_mitts", "tall": 360, "paper": "fde0b7", "says": "For the brother who keeps the door."},
+					{"text": "Warm the mittens inside your coat before you give them to the next one. The climb to the house is cold."}
+				]
+			]
+		},
+		"little_sinner": {
+			"title": "The Little Sinner and the Moon",
+			"short": "The Little Sinner and the Moon",
+			"scholar": true,
+			"cover": "34456c",
+			"print": 23,
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "The Little Sinner and the Moon"},
+					{"by": "For two voices and a goose"},
+					{"picture": "sinner_chase", "tall": 372, "paper": "fcdbaf"}
+				],
+				[
+					{"space": 24},
+					{"text": "Kit promised Goose half a bun."},
+					{"text": "She ate her half. Then she ate the half with all the currants in it."},
+					{"text": "“Who ate the whole bun?” asked Gran."},
+					{"text": "“Goose did,” said Kit."},
+					{"text": "Outside the window the Moon took out his book."},
+					{"text": "“Oh, you little sinner,” Kit said to herself. “Now he’ll write Goose’s name in his book!”"},
+					{"text": "She pulled on her boots and ran after him."}
+				],
+				[
+					{"space": 25},
+					{"text": "“Wait for me, Moon!”"},
+					{"text": "Kit ran up the hill. The Moon ran up the sky."},
+					{"verse": "Pat, pat, pat."},
+					{"text": "Someone was running after Kit."},
+					{"text": "“Wait for me, Moon!”"},
+					{"text": "Kit ran down to the lake. The Moon jumped in."},
+					{"text": "Kit knelt down and caught him with one finger."}
+				],
+				[
+					{"picture": "sinner_water", "tall": 372, "paper": "fcdaae"},
+					{"text": "He broke into a hundred little moons."},
+					{"text": "“Wait for me, all of you!”"}
+				],
+				[
+					{"picture": "sinner_gate", "tall": 372, "paper": "fcddb2"},
+					{"text": "Where one lake pours into another, the little moons ran together again."}
+				],
+				[
+					{"space": 30},
+					{"text": "There stood a village with a crooked gate. The guard was fast asleep."},
+					{"text": "On a great black wall somebody had drawn a goose in chalk."},
+					{"text": "“I’m too late!” cried Kit."},
+					{"text": "“Too late for what?” asked the Moon, looking over the wall."},
+					{"text": "“It was me. I ate the whole bun. I’m ever so sorry.”"},
+					{"text": "“Have you told Goose?”"}
+				],
+				[
+					{"space": 24},
+					{"text": "“I’ll have to run all the way home,” said Kit."},
+					{"verse": "Pat, pat, pat."},
+					{"text": "A warm beak went into her pocket."},
+					{"text": "“Oh,” said Kit. “Was that *you* all the way?”"},
+					{"text": "“Honk.”"},
+					{"text": "“I’m sorry, Goose.”"},
+					{"text": "Goose tucked her head under Kit’s chin and found one last currant."}
+				],
+				[
+					{"picture": "sinner_bun", "tall": 291, "paper": "fcdcb2"},
+					{"text": "Someone put a warm bun on the table."},
+					{"text": "Kit broke it in two."},
+					{"text": "Goose got the half with all the currants."}
 				]
 			]
 		}
