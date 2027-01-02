@@ -1,6 +1,6 @@
 # The moonstone amulet of a closed beta in shared play (tools/amulet.sh), through the player's own
-# windows: given by Varn's pledge, worn, not to be passed on, and a spent set that trains
-# again. The host then takes their ranks back while they play, and ends the beta.
+# windows: there as they come, still on after Varn's pledge, not to be passed on, and a spent
+# set that trains again. The host then takes their ranks back while they play, and ends the beta.
 extends SceneTree
 
 const Amulet = preload("res://amulet.gd")
@@ -82,14 +82,14 @@ func play():
 	var b = coast.book
 	var panel = coast.panel
 	var varn: String = Training.CHAMPION.resident
-	check(not Amulet.has(b) and Amulet.works(b),"nobody new has one")
+	check(b.profession=="Traveller" and b.worn.Neck==Amulet.ITEM and Amulet.helps(b),"somebody new, with the amulet on")
 	await until(func(): return seen("by Varn") and coast.motion.point.distance_to(Residents.PEOPLE[varn].place)<2.5,"by Varn")
 	coast.interact()
 	await until(func(): return coast.talk.visible and coast.talk.speaker==varn,"he says hello")
 	coast.respond("Fighter")
 	await until(func(): return coast.talk.message==Training.CHAMPION.terms,"what it means")
 	coast.respond("pledge Fighter")
-	await until(func(): return b.profession=="Fighter" and b.worn.Neck==Amulet.ITEM and Amulet.helps(b),"a Fighter, with the amulet on")
+	await until(func(): return b.profession=="Fighter" and b.worn.Neck==Amulet.ITEM and Amulet.helps(b),"a Fighter, and still with it on")
 	coast.talk.hide()
 	panel.open("satchel")
 	panel.selected = Amulet.ITEM

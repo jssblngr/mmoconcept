@@ -7,6 +7,7 @@ extends SceneTree
 const Book = preload("res://wardrobe.gd")
 const World = preload("res://world.gd")
 const Services = preload("res://services.gd")
+const Content = preload("res://content.gd")
 const Encounter = preload("res://encounter.gd")
 const Protocol = preload("res://protocol.gd")
 const Residents = preload("res://residents.gd")
@@ -73,14 +74,14 @@ func limits():
 
 func larger():
 	var b := fresh()
-	b.glints = 5
-	check(b.bag_wants("canvas_pack")=="glints" and not b.buy_bag("quay","canvas_pack") and b.glints==5,"too dear")
-	b.glints = 30
+	b.glints = 199
+	check(b.bag_wants("canvas_pack")=="glints" and not b.buy_bag("quay","canvas_pack") and b.glints==199,"too dear")
+	b.glints = 1100
 	check(not b.buy_bag("loom","canvas_pack") and not b.buy_bag("quay","satchel") and not b.buy_bag("quay","nonsense"),"only from the maker, only larger")
 	check(b.bag_wants("hide_pack")=="hound_hide","hides wanted")
 	b.bag = {"hound_hide":5}
-	check(b.buy_bag("quay","canvas_pack") and b.spaces()==14 and b.glints==24 and b.bag.hound_hide==5,"canvas pack")
-	check(b.buy_bag("quay","hide_pack") and b.spaces()==20 and b.glints==12 and b.bag.hound_hide==1,"hide pack takes its hides")
+	check(b.buy_bag("quay","canvas_pack") and b.spaces()==14 and b.glints==900 and b.bag.hound_hide==5,"canvas pack")
+	check(b.buy_bag("quay","hide_pack") and b.spaces()==20 and b.glints==100 and b.bag.hound_hide==1,"hide pack takes its hides")
 	check(b.bag_wants("canvas_pack")=="small" and not b.buy_bag("quay","canvas_pack") and b.pack=="hide_pack","never a smaller one")
 	check(not b.larger_bag() and "Tarn" not in b.full_line(),"the advice stops naming a larger pack")
 
@@ -124,10 +125,21 @@ func shops():
 	check("Hound" in Book.ITEMS.hound_hide.title and "4 hound hide" in Services.answer(b,"quay","hide_pack",true).message,"told what a pack still needs")
 	Services.answer(b,"loom","canvas_pack",true)
 	check(b.pack=="satchel","a clothier sells no packs")
-	check("Canvas pack" in Services.answer(b,"quay","canvas_pack",true).message and b.spaces()==14 and b.glints==8,"buy a pack by talking")
+	b.glints = 215
+	check("Canvas pack" in Services.answer(b,"quay","canvas_pack",true).message and b.spaces()==14 and b.glints==15,"buy a pack by talking")
 	b.bag = {"grain":140}
 	var refused: String = Services.answer(b,"quay","rust",true).message
-	check(b.glints==8 and not b.bag.has("rust") and "room" in refused,"no room for a new shirt, and nothing charged")
+	check(b.glints==15 and not b.bag.has("rust") and "room" in refused,"no room for a new shirt, and nothing charged")
+	# Boots aren't sold to whoever can't wear them: there is no bringing them back.
+	for body in ["human_m","fen_f","halfling_f","halfling_m","thoom_f","thoom_m"]:
+		b = fresh()
+		b.body = body
+		b.glints = 15
+		var bare: bool = body.left(-2) in ["halfling","thoom"]
+		said = Services.answer(b,"quay","surf",true)
+		check(b.bag.has("surf")!=bare and b.glints==(15 if bare else 0) and (said.message==Content.hint("no_boots"))==bare,"surf boots for %s: %s" % [body,said.message])
+	# The creator's, 2 January 2027: a mantle is to stand for something.
+	check(not Book.STOCK.values().any(func(wares): return wares.keys().any(func(id): return Book.ITEMS[id].slot=="Mantle")),"no mantle or cape in any shop")
 
 func beside(m,id: String) -> Vector2:
 	return m.resume(Residents.PEOPLE[id].place+Vector2(1.2,0))
@@ -269,7 +281,6 @@ func windows():
 	await process_frame
 	var b = scene.book
 	var panel = scene.panel
-	b.visits.append("pattern")
 	b.bag = {"grain":23,"dusk":1,"ember":1}
 	scene.refresh()
 	check(panel.tabs()==["character","satchel","keys"] and scene.dock.pages()==["character","satchel","keys","abilities","ledger","map","system"] and scene.windows.of("travelers")==null,"no travelers page alone")

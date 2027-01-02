@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.115.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.116.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,10 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.116 · A moon for everybody.** During a closed beta everybody has the Moonstone amulet from the start, those who stay Travellers too.
+
+**0.115.1 · What things cost.** Mantles and capes are no longer for sale, and larger packs are something to save up for. Nobody is sold boots they can't wear.
 
 **0.115 · The last big download.** The game fetches newer versions by itself, usually a few MB in place of 800. You need this download once more for that.
 

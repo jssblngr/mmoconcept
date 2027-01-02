@@ -535,10 +535,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = said
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
-		if not book.bag.has("ember") and book.worn.Mantle!="ember":
-			book.add("ember")
-		result.message = "Roots! I owe the beetles an apology. The Ember mantle is yours. Ula and I will cut other colours for you now."
-		result.selected = "ember"
+		book.glints += Wardrobe.ERRAND_PAY
+		result.message = "Roots! I owe the beetles an apology. I’d put %s by for the next jar of them. You’d better have it." % glints(Wardrobe.ERRAND_PAY)
 	elif key==Haul.PLAN.asked.question and Haul.PLAN.asked.has(id) and context.get("coach"):
 		result.message = Haul.words(Haul.asked(id,context.coach),context.coach.day)
 	elif person.topics.has(key):
@@ -640,8 +638,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		elif book.trade(id,key,1,more):
 			result.selected = key
 			result.message = Refuge.DATA.sold if id==Refuge.DATA.buyer else item.get("sold",item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold)
-		elif item.slot=="Mantle" and "pattern" not in book.visits:
-			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
+		elif Wardrobe.STOCK.get(id,{}).has(key) and Wardrobe.barred(key,book.body):
+			result.message = Content.hint(Wardrobe.barred(key,book.body))
 		elif key==Torch.ITEM and book.has_enough(key):
 			result.message = "Six is all a belt will hold. I’ve tried."
 		elif item.slot and key!=Torch.ITEM and book.has_enough(key):

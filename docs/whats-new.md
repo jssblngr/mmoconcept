@@ -4,6 +4,22 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.116 · A moon for everybody · 2 January 2027
+
+- **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. You no longer have to become a Fighter or a Healer for it, because staying a Traveller is a way to play too.
+- **If you were here before and have none,** you get yours the next time you sign in. It is round your neck, or in your satchel if something else hangs there.
+- **Your game fetches this version by itself,** if you have the 0.115.0 download.
+
+## 0.115.1 · What things cost · 2 January 2027
+
+- **Mantles and capes are no longer for sale.** One day they will stand for something. If you have one, it is yours to keep and to wear.
+- **Vey pays you for the secret** of Iri’s red instead: ten glints, once.
+- **Larger packs are something to save up for.** The canvas pack costs 200 glints, the hide pack 800 and four hound hides. The pack you have stays as it is.
+- **Tarn’s clothes cost more:** ten glints for the madder shirt or the oat pants, fifteen for the surf boots.
+- **Nobody sells you what you can’t wear.** A Halfling or a Frosk who asks for boots is told so before they pay.
+- **Twenty baits cost ten glints.** Bread is still free.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.115 · The last big download · 2 January 2027
 
 ![The gate, while the game fetches the newer version](art/interface/update.jpg)

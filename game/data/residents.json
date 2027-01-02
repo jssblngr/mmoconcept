@@ -134,7 +134,7 @@
 		"loom": {
 			"title": "Vey  ·  Clothier",
 			"look": {"body": "fen_f", "face": 1, "cloth": {"outer": "27555d", "under": "a05433", "third": "24222a"}},
-			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. Follow {east_gate} far enough and you’ll come to {tollboard}.",
+			"hello": "I don’t sell mantles. A mantle ought to mean something. If it’s my red you like, look for the wool beyond {wend}. Follow {east_gate} far enough and you’ll come to {tollboard}.",
 			"topics": {
 				"What’s a glint?": "A brass flake stamped with the font’s ring. Orris pays in them. So does Nib, if you have barley or silk."
 			}
