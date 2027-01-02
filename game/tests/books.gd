@@ -1,4 +1,4 @@
-# 0.122 the reading screen (open_book.gd) and what is in the books (data/books.json): every
+# 0.125 the reading screen (open_book.gd) and what is in the books (data/books.json): every
 # page fits, a leaf goes over and stops at the ends, the keys it has no use for go on to the
 # game, and a book in the world is put down when somebody leaves it.
 #

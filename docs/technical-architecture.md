@@ -1192,6 +1192,58 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.125 · Books and beds
+
+- **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture: no message, nothing saved, and the server never hears of it. `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.
+- **`lay()` sets a page** from its pieces in [books.json](../game/data/books.json) and returns how high it came to. Because the letters come with the game, that is the same on every computer, and [tests/books.gd](../game/tests/books.gd) measures every page against `HIGH`. Content that is wrong stops the game with a sentence, like all other data (`build_books` in [content.gd](../game/content.gd)).
+- **A stand** ([reading_stand.gd](../game/world/pieces/reading_stand.gd)) is a prop in the group `reading` with a `book`. `reading_here()` in [coast.gd](../game/coast.gd) finds the nearest within `REACH` that isn't hidden by a wall, unless somebody to talk to is nearer. `update_actions` puts the book down when that is no longer so, when the reader falls or is hunted, and when another page opens. Its `key()` comes first and gives back every key it has no use for.
+- **The manual's triangle is drawn,** not painted, and so is the curve of what is forgotten. They are `figure` pieces.
+- **[settled.gd](../game/settled.gd) lays the sitting and lying poses** over the painted clips, as [sitting.gd](../game/sitting.gd) and [angler.gd](../game/angler.gd) do. Which one is the last word of a spot in routines.json, and every client knows it from where somebody stands ([folk.gd](../game/folk.gd) `manner`), so nothing is sent for it. Whoever lies in bed stands at its foot as far as the server knows. So beds can be solid and nobody needs a way onto one.
+- **`perch` counts only at home.** Comfrey steps down from her box when she leaves it.
+- **A child may have other hair, colour, skin and eyes** than Tibb (`build_head` in content.gd), and hands to go with them ([garb.gd](../game/garb.gd)).
+- **The land:** [place.py](../tools/school/place.py) levels both plots and treads the paths, and can be run again. A tile can only add to the land, so each house stands level with the highest corner of its plot.
+
+## After 0.124 · Releases
+
+[Making a release](releasing.md) is for whoever presses the button. This is how it holds together.
+
+- **[release.yml](../.github/workflows/release.yml)** has five jobs. `number` runs [release.py](../tools/release.py) and pushes its commit to `main`. `tests` is [tests.yml](../.github/workflows/tests.yml), called as it is. `desktop` packages, and makes the Xcode project on Linux, because Godot's part needs no Mac. `phone` has nothing left to do but Xcode. `publish` comes last. All of them build one commit, which goes from job to job as a bundle, so a rehearsal can have one that is on no branch.
+- **Apple's key** is in an environment of its own, `release`, which only `main` may use. The step that has it runs nothing but `ios.sh`.
+- **Who may play together:** `like` in [host.gd](../game/server/host.gd) lets in the same version, or one whose last number differs (`together` in [protocol.gd](../game/protocol.gd)) if it counts residents and items alike (`lists`). The protocol and the map have to be the same in any case. A client from before this sends no `lists`, and is held to the exact version.
+- **Updates nobody needs:** the welcome says which version the server runs. If that is a later fix, `meet` in [updates.gd](../game/client/updates.gd) is called with `must` off: it fetches it if there is one, and otherwise says nothing and lets them in.
+- **On a phone** `meet` ends in `store`, and [gate.gd](../game/client/gate.gd) shows where to get it. It never fetches anything.
+- **Same version, other protocol** (F5 from a newer `main`): `same`. Without it the game would have fetched its own version and opened again for ever.
+- **What is only for phones** in `project.godot` (`PHONES` in [update.py](../tools/packaging/update.py)) is no reason to send everybody the whole game.
+
+## 0.124 · A light for every Healer
+
+It replaces the first three points about `ailing.gd` and `beckon.gd` under 0.122. What is said there of hands, of what a client is told and of the leash still holds.
+
+- **[ailing.gd](../game/ailing.gd) keeps a list of beds,** one for each who lies there. Twice a second (`GLANCE`) it asks who is waiting: `healers()` in [world.gd](../game/world.gd), and `waits(book,day)` of each. The wait for the next fall runs down by as many seconds as Healers are short of somebody. So with three Healers waiting it takes a third as long.
+- **This one is drawn by lot,** and only on the server, or in solo play. Clients learn of it as of everybody else who falls: `fallen` in a resident's row. Nobody can work out from the clock who it will be.
+- **Nobody sees them fall.** A bed is made only where nobody is within `UNSEEN` of either the person or the place. `folk.fell(id,p,facing)` puts them there, and while `fallen` is set [folk.gd](../game/folk.gd) leaves them out of everything it does. `got_up` gives them their day back.
+- **A body only while somebody is near,** as before, now with no Health and with `blow` at nothing, so that anybody's hand reaches deep enough. `hands_near` and `Care.combined` count for them as for a player, so a raise by several works too.
+- **Who raised them** are all those whose hands were in it (`care.lifted`). `brought_back` in world.gd pays them, `raised` in ailing.gd marks them.
+- **Once a day** is a mark among the day's errands (`ailing done`), which go at midnight. `offer` leaves the beds out for whoever has it, so their hand doesn't even close. It is in the saved record: signing out and in again changes nothing.
+- **[beckons.gd](../game/beckons.gd) has one [beckon.gd](../game/beckon.gd) for every bed,** six at most. Each has three numbers of its own on the wire: it can be asked, it leads you, it is busy. They are kept from those who have fallen (`OURS` to `LOST` in [wisp.gd](../game/wisp.gd)).
+- **The way is fixed.** [tools/ailing_ways.gd](../tools/ailing_ways.gd) finds it over the whole land, wide of the dens, and writes it beside each place in [ailing.json](../game/data/ailing.json). A light only looks for a path of its own to get back to that way. Run the tool again after moving a place, a den or a wall: `tests/ailing.gd` says when a way is blocked.
+- **Cost:** six lights leading six Healers take 76 µs a tick, drifting 15 µs, and nobody hurt 1 µs. The first steps of a search are 3 ms at worst.
+
+## 0.122 · Hurt, hearsay and supper
+
+Three more files of rules made like [barley.gd](../game/barley.gd), each with its words and numbers in a data file of the same name. All of it is decided where the record lives: on the server online, in solo play by the game. Nothing is drawn by lot while playing. Who it is today follows from the day of the world alone (`Supper.drawn`), so it is the same for everybody and needs no message.
+
+- **[ailing.gd](../game/ailing.gd): whoever is hurt has a body only while somebody is within 90 m,** and for 20 seconds after. It is an `Encounter` with nothing in it but their Health, as Barrow's is, and `world.gd` finds it under the name `@ailing <id>`, which no traveller can have. So hands, embers, Spirit and the glow are those of [care.gd](../game/care.gd), and nothing there knows the difference.
+- **[beckon.gd](../game/beckon.gd), the small light,** is one object that the server and solo play step beside `ailing`. It has five states: away, drifting, leading, staying and going out. It finds its way with the residents' own search ([folk.gd](../game/folk.gd) `begin`, `advance`, `straighten`), a few posts in every step, to open ground beside whoever is hurt. It looks again when the Healer has left the way or nothing on it is within a straight walk of them.
+- **Everybody near is told of it as of any light,** a number and how far off ([wisp.gd](../game/wisp.gd) `about`). Three numbers are kept from those who have fallen (`OURS` to `LOST`): it can be asked, it leads you, it is busy. A client only needs that to know when **E** does something. Whether they may is asked again on the server (`may`): a Healer, the ember lit, alive, out of doors and beside it.
+- **What a client is told of whoever is hurt** was there already: `hurt` and `mending` in a resident's row, which only Barrow used. Clients mark residents from it now. `beside` in [coast.gd](../game/coast.gd) lets a hand take hold of them online too.
+- **Who is paid:** whoever put in at least `gave` Health, by `thank()` in [wardrobe.gd](../game/wardrobe.gd), once a day. The day is written among the day's errands, which go at midnight.
+- **[hearsay.gd](../game/hearsay.gd)** keeps what somebody has been told as a mark among `visits`, and another once they have found it. `found` is asked once a second for each traveller, and looks only at what is still open.
+- **[supper.gd](../game/supper.gd)** takes the fish and marks the day. It gives nothing, so there is nothing to win by asking twice.
+- **The floors** are read from the squares of the map somebody has walked (`walks.tiles`). Nothing new is saved for them, and floors seen in older versions count.
+- **The Queen** marks everybody who took part as she falls, in `award`: who kept at it ([draw.gd](../game/server/draw.gd) `took_part`), and whoever it taught something. The older mark of [lucid.gd](../game/server/lucid.gd) for three or more counts as well (`had_part`).
+- **What fits in the box.** When a teacher is hurt or missing something, what they teach waits until another time, and so does the reminder of the shrine (`greet` in [services.gd](../game/services.gd)). Nothing else gives way: Sella's word that an ember is dark is always said.
+
 ## 0.121 · Eight ways to pull
 
 All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [fishing_view.gd](../game/making/fishing_view.gd) (the picture, and what the cursor means). [How it plays](crafting/fishing.md)
@@ -1213,17 +1265,6 @@ Nothing new runs in the game. A face is a number in the [guise](#060--looks), a 
 - **`Under.of_face`** picks a face's entry from such a list. It used to stop at the fifth.
 - **The mirror** holds eight in one row: 499 of the 572 pixels there are.
 - **To add more:** [the steps](art/looks/faces/README.md#making-faces-for-a-new-body).
-
-## 0.122 · Books and beds
-
-- **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture: no message, nothing saved, and the server never hears of it. `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.
-- **`lay()` sets a page** from its pieces in [books.json](../game/data/books.json) and returns how high it came to. Because the letters come with the game, that is the same on every computer, and [tests/books.gd](../game/tests/books.gd) measures every page against `HIGH`. Content that is wrong stops the game with a sentence, like all other data (`build_books` in [content.gd](../game/content.gd)).
-- **A stand** ([reading_stand.gd](../game/world/pieces/reading_stand.gd)) is a prop in the group `reading` with a `book`. `reading_here()` in [coast.gd](../game/coast.gd) finds the nearest within `REACH` that isn't hidden by a wall, unless somebody to talk to is nearer. `update_actions` puts the book down when that is no longer so, when the reader falls or is hunted, and when another page opens. Its `key()` comes first and gives back every key it has no use for.
-- **The manual's triangle is drawn,** not painted, and so is the curve of what is forgotten. They are `figure` pieces.
-- **[settled.gd](../game/settled.gd) lays the sitting and lying poses** over the painted clips, as [sitting.gd](../game/sitting.gd) and [angler.gd](../game/angler.gd) do. Which one is the last word of a spot in routines.json, and every client knows it from where somebody stands ([folk.gd](../game/folk.gd) `manner`), so nothing is sent for it. Whoever lies in bed stands at its foot as far as the server knows. So beds can be solid and nobody needs a way onto one.
-- **`perch` counts only at home.** Bettony steps down from her box when she leaves it.
-- **A child may have other hair, colour, skin and eyes** than Tibb (`build_head` in content.gd), and hands to go with them ([garb.gd](../game/garb.gd)).
-- **The land:** [place.py](../tools/school/place.py) levels both plots and treads the paths, and can be run again. A tile can only add to the land, so each house stands level with the highest corner of its plot.
 
 ## 0.119 · The lost barley
 
@@ -1324,6 +1365,15 @@ Nothing new runs in the game. A face is a number in the [guise](#060--looks), a 
 - **A new loan that is no item** wants a line in `tools` of key_items.gd. A mark alone is seen nowhere. Since 0.113 a rod and a bow [are items](#0113--tools).
 - **[tidings.gd](../game/tidings.gd) is the lower left corner:** both kinds of lines, the tabs and what has gone before. It hangs under [hud.gd](../game/hud.gd), so it is hidden and shown with the gauges. [hearth.gd](../game/hearth.gd) gives it what is said, and the field to type in.
 - **It takes the log from the encounter** it is shown: `log_event` counts `unread`, and every frame the corner takes as many from the end of `events`. That list still holds three, because it is also what the server sends.
+
+## On an iPhone or iPad
+
+- **[touch.gd](../game/touch.gd) stands between the fingers and the game.** It is a node of [coast.gd](../game/coast.gd) that exists only where there are fingers (`Touch.here()`). A finger gets one thing to do as it is put down (`does`): `press` a button, hold the stick on the `ground`, `aim`, `point` at a work, or half of a `pair` that zooms. Clicks are made by hand and go through the window like real ones, so nothing that is clicked had to change.
+- **The stick is no cursor.** `coast.wanted()` asks `heading()` in touch.gd which way over the ground the thumb means, whatever the view, so an open window is never in its way. **A second finger is the second button. While somebody aims, the heading comes from the ground under the finger (`shot`), and how far a mouse would have pulled for that from `pull`. [archery.gd](../game/archery.gd), the server and the protocol know nothing of it: the server is sent a heading and a pull, as always, and holds them to the same limits.
+- **How large and where** is in `arrange`, once for a size of screen, and `hold_low`, every frame, because what is written on the button changes its width. `Touch.points()` is how high the screen is in Apple's points. Off a phone, `points=` says it.
+- **The counter by the satchel** ([dock.gd](../game/dock.gd)) asks the weapon in hand what it uses up (`spare` in archery.gd: a picture and a number). Something that is thrown one day answers for itself there.
+- **`low_priority_thread_ratio.ios`** is what the Mac has, for [the same reason](#063--tiles-made-on-another-core): the renderer is the same Metal one.
+- **The export** needs a team to be named and leaves an Xcode project (`export_project_only`). The preset names an impossible one, `0000000000`, and [ios.sh](../tools/ios.sh) tells xcodebuild the real one.
 
 ## 0.107 · The rest of the map
 

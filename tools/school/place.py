@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Levels the ground under the schoolhouse and the bunkhouse and treads the paths to their doors (0.122).
+"""Levels the ground under the schoolhouse and the bunkhouse and treads the paths to their doors (0.125).
 
     python3 tools/school/place.py
 

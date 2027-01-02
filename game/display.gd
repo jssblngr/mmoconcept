@@ -12,6 +12,7 @@ extends Node
 # A window of a chosen size simply is that size, in real pixels.
 
 const Profile = preload("res://client/profile.gd")
+const PHONE := {"pixels":Vector2i(1920,1080),"rate":60,"level":"high"}   # an iPhone or iPad, until they choose (docs/ios.md)
 const WINDOWS := {"full":"Full screen","borderless":"Borderless","window":"Window"}
 const SIZES: Array[Vector2i] = [Vector2i(1280,720),Vector2i(1600,900),Vector2i(1920,1080),Vector2i(2560,1440),Vector2i(3840,2160)]
 const NATIVE := Vector2i.ZERO        # all the pixels there are; a window of any size
@@ -127,13 +128,14 @@ func recall(file: ConfigFile):
 		# what is called borderless now.
 		var whole := "borderless" if OS.get_name()=="Windows" else "full"
 		window = whole if str(file.get_value("picture","full_screen",false))=="true" else "window"
-	pixels = read(file.get_value("picture","pixels",""))
+	var small := OS.has_feature("mobile")
+	pixels = read(file.get_value("picture","pixels",spell(PHONE.pixels) if small else ""))
 	free = read(file.get_value("picture","size",""))
 	filled = str(file.get_value("picture","filled",false))=="true"
-	var times = file.get_value("picture","rate",OWN)
+	var times = file.get_value("picture","rate",PHONE.rate if small else OWN)
 	rate = times if times is int and times in RATES else OWN
 	eases = str(file.get_value("picture","eases",true))!="false"
-	level = str(file.get_value("picture","detail","max"))
+	level = str(file.get_value("picture","detail",PHONE.level if small else "max"))
 	if not LEVELS.has(level):
 		level = "max"
 	arrange()
@@ -154,9 +156,9 @@ static func read(value) -> Vector2i:
 # ---------------------------------------------------------------- the window
 
 # A game shown inside the editor's own window has none of its own to change.
-# It can still be drawn with fewer pixels.
+# It can still be drawn with fewer pixels. Nor is there any window on a phone.
 func may_arrange() -> bool:
-	return not Engine.is_embedded_in_editor()
+	return not Engine.is_embedded_in_editor() and not OS.has_feature("mobile")
 
 # What the window is, whoever made it so: a Mac's green button does it too.
 func now() -> String:

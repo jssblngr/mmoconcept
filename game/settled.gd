@@ -1,6 +1,6 @@
 extends "res://voyage/manners.gd"
 
-# Somebody on a bench, in a chair or in bed (0.122). Which spots those are is in
+# Somebody on a bench, in a chair or in bed (0.125). Which spots those are is in
 # data/routines.json, the last word of each. Laid over the painted clips like everything
 # else in manners.gd. Only a picture: whoever lies in bed still stands at the foot of it as
 # far as the server knows, so that nothing has to be able to walk onto a bed.

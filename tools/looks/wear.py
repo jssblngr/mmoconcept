@@ -1191,9 +1191,12 @@ def dress(g, body, skirted=False):
     uv, n = g.uv, n.reshape(-1, 3, 3)
     if g.hand is not None:
         v, t, uv, n, w, more = g.hand.put_on(g, body, v, t, uv, n, w, more)
+    from wear_jaw import swallowed
+    left = np.arange(len(t))[left]
+    left = left[~swallowed(g.name, body, v, t[left])]
     many = glb(out / (body + ("_tucked" if skirted else "") + ".glb"), g.name, v, t[left], uv[left], n[left], w, rest, more[left])
     if skirted:
-        return "%s on %s, tucked in: %d triangles, %d corners" % (g.name, body, left.sum(), many)
+        return "%s on %s, tucked in: %d triangles, %d corners" % (g.name, body, len(left), many)
     t, uv = ut, uuv
     ij = (uv[t].mean(1) * MARKS).astype(int).clip(0, MARKS - 1)
     marks = np.zeros((MARKS, MARKS), np.uint8)

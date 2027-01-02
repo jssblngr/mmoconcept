@@ -31,7 +31,7 @@ static func placed(people: Dictionary) -> Dictionary:
 			person.walking = false
 			person.solid = true
 			person.seated = person.sits
-			person.fallen = false     # only ever Barrow (coach.gd)
+			person.fallen = false     # only Barrow (coach.gd) and whoever works the land (ailing.gd)
 			out[id] = person
 	return out
 

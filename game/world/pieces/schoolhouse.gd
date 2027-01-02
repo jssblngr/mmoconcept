@@ -1,7 +1,7 @@
 @tool
 extends "res://world/pieces/walk_in.gd"
 
-# The school between Pebblewick and the pier (0.122). One room, one door, and a bell that
+# The school between Pebblewick and the pier (0.125). One room, one door, and a bell that
 # nobody has to be told about twice. The ridge runs east and west, so the camera looks at
 # the long side with the door in it. The books in it are stands of their own
 # (reading_stand.gd) and the people are markers, so both can be moved in the editor.

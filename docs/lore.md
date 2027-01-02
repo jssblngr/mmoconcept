@@ -415,7 +415,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 ### The children at the school
 
-*The school, the bunkhouse, and everything under "What is there" are built since 0.122. The rest isn't.*
+*The school, the bunkhouse, and everything under "What is there" are built since 0.125. The rest isn't.*
 
 **The creator's direction, 2 January 2027.** "one or two of the children might belong to residents of pebblewick, but a handful could be orphans from Fort Rostock. Not immediately apparent, but the player may find information later in Fort Rostock that those orphans are likely from Requisite parents who died in the Blackspruce." And then: "maybe living quarters or bunk houses outside of the school house for those orphans to go to outside of school hours".
 

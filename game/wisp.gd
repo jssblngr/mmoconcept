@@ -23,6 +23,7 @@ const ROUND := 3                      # squares to each side that its owner is t
 const WIDE := ROUND*2+1
 const SKIN := .05
 const LOST := 192                     # numbers from here on are lost lights (strays.gd)
+const OURS := 174                     # and from here to there the small ones at the font, three for each (beckon.gd)
 
 var point: Vector2
 var velocity := Vector2.ZERO
@@ -118,9 +119,9 @@ func at_home() -> bool:
 # The one thing somebody who lies there can ask besides being taken home.
 static func ask(world,g,key: String):
 	if key=="on" and not g.light and g.fight.player.lain>=DATA.catches_breath:
-		var n := randi()%LOST
-		while world.adrift.values().any(func(o): return o.light.number==n) and world.adrift.size()<LOST:
-			n = randi()%LOST
+		var n := randi()%OURS
+		while world.adrift.values().any(func(o): return o.light.number==n) and world.adrift.size()<OURS:
+			n = randi()%OURS
 		g.light = new(g.fight.motion.point,g.fight.motion.storey,g.book.walks,n)
 		g.light.look_for_help(g.fight.motion.map)
 		world.adrift[g.who] = g

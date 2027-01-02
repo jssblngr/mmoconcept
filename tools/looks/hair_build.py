@@ -2,6 +2,7 @@
 import sys, time
 from hair_styles import *
 from hair_styles_women import *
+from hair_styles_peoples import *
 
 
 def build(body, only=None):

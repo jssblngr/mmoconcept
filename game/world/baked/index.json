@@ -58868,7 +58868,7 @@
 			"variant": "grey_heron: 3, night_heron: 1"
 		}
 	],
-	"digest": "b545871fca262e584d591d7a0b8e717803643aad7d1315352f6cc8b1874d0937",
+	"digest": "0a83e933adc7a99d4510ce0ddfbcc91755a2d956fa8c2c00fe3d113f9db09f6b",
 	"extent": [
 		384.0,
 		960.0,
@@ -61624,7 +61624,7 @@
 				1363.95,
 				3952.48
 			],
-			"name": "SchoolBettony",
+			"name": "SchoolComfrey",
 			"resident": "schoolmistress",
 			"tile": [
 				7,
@@ -61636,7 +61636,7 @@
 				1364.85,
 				3946.55
 			],
-			"name": "SchoolGorse",
+			"name": "SchoolBolt",
 			"resident": "usher",
 			"tile": [
 				7,

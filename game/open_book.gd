@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# The reading screen (0.122): a book lies open over the world, two pages at a time. What is
+# The reading screen (0.125): a book lies open over the world, two pages at a time. What is
 # in it stands in data/books.json, and it is read from a stand in the world
 # (world/pieces/reading_stand.gd), by whoever comes up to one and presses E.
 #
@@ -384,6 +384,8 @@ func keys(all: Rect2):
 	var said := "E   Put it back"
 	if last()>0:
 		said = "←  →   Turn the page          "+said
+	if Touch.here():
+		said = "Tap a page to turn it" if last()>0 else "Tap beside it to put it back"
 	var y := minf(all.end.y+30,size.y-10)
 	for off in [Vector2(1,1),Vector2(-1,1)]:
 		words(said,Vector2(0,y)+off,size.x,15,Color(0,0,0,.8),HORIZONTAL_ALIGNMENT_CENTER)

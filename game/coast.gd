@@ -4,6 +4,7 @@ const Soak = preload("res://soak.gd")
 const Fallow = preload("res://fallow.gd")
 const Reading = preload("res://reading.gd")
 const Tone = preload("res://tone.gd")
+const Touch = preload("res://touch.gd")
 const Character = preload("res://character.gd")
 const Encounter = preload("res://encounter.gd")
 var motion = preload("res://motion.gd").new()
@@ -57,6 +58,7 @@ var system := preload("res://system.gd").new()   # settings and keys
 var dev := preload("res://dev_panel.gd").new()   # Shift+F12: development, in one place (dev_list.gd)
 var reader := preload("res://open_book.gd").new()   # a book that lies open somewhere in the world
 var splash       # splash.gd, while the world is being built behind it
+var touch        # touch.gd, fingers in place of a mouse and keys. Only where there are any.
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
@@ -76,6 +78,9 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Grip = preload("res://grip.gd")
 const Strays = preload("res://strays.gd")
+const Beckon = preload("res://beckon.gd")
+const Beckons = preload("res://beckons.gd")
+const Wisp = preload("res://wisp.gd")
 const KeyItems = preload("res://key_items.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
@@ -89,6 +94,8 @@ const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
+const Ailing = preload("res://ailing.gd")
+const Hearsay = preload("res://hearsay.gd")
 const Dressing = preload("res://dressing.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Haul = preload("res://haul.gd")
@@ -148,6 +155,8 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
+var ailing       # ailing.gd, whoever lies hurt in the farms and the woods. Likewise
+var beckon       # beckons.gd, the lights that fetch a Healer to them. Likewise
 var named := Named.new()     # solo only: online the server keeps count
 var hill := Barley.Toll.new()     # solo only: how many of the red ones have fallen today (barley.gd)
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
@@ -170,7 +179,8 @@ func _ready():
 	# Exported games open the gate unless asked to serve. boot.gd sends
 	# "admin" to the admin tool before this scene is built.
 	# Server packages carry the server_package feature and serve by default.
-	if OS.has_feature("template") and not ("server" in args or "client" in args):
+	# On an iPhone or iPad they have been asked (client/way.gd).
+	if OS.has_feature("template") and not ("server" in args or "client" in args) and not Touch.alone:
 		args.append("server" if OS.has_feature("server_package") else "client")
 	if "server" in args:
 		net = preload("res://server/host.gd").new()
@@ -224,6 +234,8 @@ func _ready():
 		if not net:
 			coach = Coach.new(fight,folk,weather)
 			fight.ward = coach
+			ailing = Ailing.new(folk,motion)
+			beckon = Beckons.new(folk,ailing)
 			if get_tree().current_scene==self:
 				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
 				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
@@ -485,6 +497,10 @@ func _ready():
 		net.start(args)
 	elif book.voyage:
 		sail(book.voyage)
+	if Touch.here() and not serving:
+		touch = Touch.new()
+		add_child(touch)
+		touch.build(self)
 	told(1)
 	if splash:
 		splash.finish(self)
@@ -514,6 +530,8 @@ func sail(trip: Dictionary):
 	voyage = preload("res://voyage/voyage.gd").new()
 	add_child(voyage)
 	voyage.begin(self,trip)
+	if touch:
+		touch.arrange()
 
 # How far they have come has changed. Solo it is saved; online the server is
 # told, so they can come back to it.
@@ -1273,22 +1291,26 @@ func pointed_at() -> Vector2:
 
 # Pointing at whoever is beside you is pressing on them, and not only pointing past them
 # (grip.gd): what you fight, whoever your hand is on, and with an ember in hand somebody
-# hurt. at: where the cursor is. It only ever turns or firms a way that they steer.
-func bear_on(heading: Vector2,at: Vector2) -> Vector2:
+# hurt. spot: where the cursor is, in metres from their feet, or nowhere. It only ever turns
+# or firms a way that they steer. A thumb's stick says a way and no place, so it counts as a
+# cursor far out on that side.
+const BEYOND := 9.0
+func bear_on(heading: Vector2,spot: Vector2) -> Vector2:
 	if not following or fight.player.health<=0 or aboard() or fight.archery.bow or orders.leading():
 		return heading
 	var near := beside()
-	if near.is_empty():
+	if near.is_empty() or not spot.is_finite():
 		return heading
-	var eye = Plane(Vector3.UP,hero.position.y+.85).intersects_ray(camera.project_ray_origin(at),camera.project_ray_normal(at))
-	if eye==null:
-		return heading           # above the horizon, from high ground
-	var spot := Vector2(eye.x-hero.position.x,hero.position.z-eye.z)
 	var them: Vector2 = near[0]
 	for other: Vector2 in near:
 		if spot.distance_squared_to(other)<spot.distance_squared_to(them):
 			them = other
 	return Grip.press(heading,spot,them)
+
+# What of the land lies under a spot on the screen, at the height of their middle.
+func under(at: Vector2) -> Vector2:
+	var eye = Plane(Vector3.UP,hero.position.y+.85).intersects_ray(camera.project_ray_origin(at),camera.project_ray_normal(at))
+	return Vector2(eye.x-hero.position.x,hero.position.z-eye.z) if eye!=null else Vector2.INF   # above the horizon, from high ground
 
 # From one's own feet to each of them.
 func beside() -> Array:
@@ -1300,13 +1322,27 @@ func beside() -> Array:
 		out.append(fight.care.at-here)
 	elif fight.care.equipped(book):
 		var hurt: Array = net.prediction.hurt(motion,Grip.NEAR) if net else patients().filter(func(one): return one.player.health<one.player.vitality and one.motion.point.distance_to(here)<Grip.NEAR and motion.shares_space(one.motion)).map(func(one): return one.motion.point)
+		# And whoever works the land and lies there (ailing.gd), or Barrow.
+		if net and motion.storey==0:
+			for id in Residents.near(here,Grip.NEAR):
+				# Not somebody a Healer who has had theirs today passes over.
+				if Residents.PEOPLE[id].get("hurt",false) and not (Ailing.row(id) and Ailing.learned(book,today())):
+					hurt.append(Residents.PEOPLE[id].place)
 		for p: Vector2 in hurt:
 			out.append(p-here)
 	return out
 
 # A headless window has no cursor of its own, so tests answer for it.
 func cursor() -> Vector2:
-	return get_viewport().get_mouse_position()
+	return touch.cursor() if touch else get_viewport().get_mouse_position()
+
+# What the button for E says, or nothing. There is no E on a touch screen.
+func say(prompt: String):
+	action.text = Touch.plain(prompt) if touch else prompt
+
+# On a phone an open window takes up the room of everything else.
+func crowded() -> bool:
+	return touch!=null and touch.covers()
 
 # Where the cursor steers from. In a conversation or among the emotes it is picking
 # something, not pointing the way: whoever runs holds the course they were on GLANCE ticks
@@ -1339,7 +1375,20 @@ func over_window(at: Vector2) -> bool:
 # How far the cursor is from the traveller on the screen. They stand at its
 # middle, except where the view is lifted (vista.gd).
 func from_hero() -> float:
+	if touch and touch.aims():
+		return touch.pull()*get_viewport().get_visible_rect().size.y
 	return cursor().distance_to(camera.unproject_position(hero.position+Vector3.UP*.85))
+
+# Which way whoever steers is to go: toward the cursor, or as a thumb says.
+# firm: and onto whoever is beside them (bear_on).
+func wanted(firm:=false) -> Vector2:
+	if touch and following:
+		var way: Vector2 = touch.heading()
+		return bear_on(way,way.normalized()*BEYOND) if firm else way
+	var size := get_viewport().get_visible_rect().size
+	var at := pointer()
+	var heading := screen_heading(at-size*.5,size.y)
+	return bear_on(heading,under(at)) if firm else heading
 
 func _physics_process(dt: float):
 	if voyage:
@@ -1347,15 +1396,16 @@ func _physics_process(dt: float):
 		return
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
-	var offset := pointer()-size*.5
 	if drift and drift.own and fight.player.health>0:
 		drift.end()
 	if aboard() and fight.player.health<=0:
 		canoe.spill()
 	var before: Vector2 = motion.point
-	var heading := bear_on(screen_heading(offset,size.y),offset+size*.5)
+	var heading := wanted(true)
+	if touch and touch.aims():
+		heading = -touch.shot().normalized()
 	if stage and not following:
-		heading = stage.steer(heading,offset)
+		heading = stage.steer(heading,cursor()-size*.5)
 	if net:
 		net.play(heading,dt)
 		return
@@ -1469,6 +1519,10 @@ func weathered():
 		fight.log_event(over[1])
 	if Services.grounded(book,World.WEATHER_TICKS*World.DT,motion.velocity.length()>.1 or fight.engaged!=null or stage.at_it) or over[0]:
 		persist()
+	var heard := Hearsay.found(book,motion.point) if fight.player.health>0 else ""
+	if heard:
+		fight.log_event(heard)
+		persist()
 	if not Moonlight.idle(book):
 		if Moonlight.pass_by(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
 			persist()
@@ -1569,6 +1623,11 @@ func live(dt: float):
 	coach.step(dt,clock.day,near,held)
 	if coach.fight:
 		Loan.grow(coach.fight,dt)
+	ailing.step(dt,clock.day,near,func(): return {"you":book})
+	beckon.step(dt,near,func(_who): return book)
+	if ailing.changed:
+		ailing.changed.clear()
+		refresh()
 	if coach.changed and get_tree().current_scene==self:
 		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
@@ -1611,8 +1670,9 @@ func bring_home(dt: float):
 		strays.look_round(clock.hour,here,[])
 	if strays.busy() and strays.step(dt,clock.hour,here,folk.said):
 		persist()
-	if drift and steps%3==0 and (strays.out or drift.others):
-		drift.receive(strays.about(motion.point,World.INTEREST).map(func(l): return [l[0],motion.point+l[1]]),steps)
+	if drift and steps%3==0 and (strays.out or beckon and beckon.out() or drift.others):
+		var lights: Array = strays.about(motion.point,World.INTEREST)+(beckon.about("you",motion.point,World.INTEREST) if beckon else [])
+		drift.receive(lights.map(func(l): return [l[0],motion.point+l[1]]),steps)
 
 # Online: where the server says the residents near us are. One who should be
 # in sight here but was not sent has gone somewhere out of sight.
@@ -1631,10 +1691,10 @@ func settle_folk(rows: Array):
 		person.walking = r[3]
 		person.solid = r[4]
 		person["seated"] = r.size()>5 and r[5]
+		person["hurt"] = r.size()>7 and r[7]
+		person["mending"] = r.size()>8 and r[8]
 		if person.drives:
 			person["fallen"] = r.size()>6 and r[6]
-			person["hurt"] = r.size()>7 and r[7]
-			person["mending"] = r.size()>8 and r[8]
 			if r[4]:
 				motion.bodies.append_array(Haul.bulk(r[1],r[2],person.fallen))
 		elif r[4]:
@@ -1958,7 +2018,7 @@ func hurt_helper():
 
 # Whom a Healer can press into in solo play.
 func patients() -> Array:
-	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
+	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(ailing.bodies().map(func(b): return b.fight) if ailing and not Ailing.learned(book,today()) else [])+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
@@ -2005,7 +2065,7 @@ func pose_everybody():
 		return
 	var view := camera.get_frustum()
 	if net and net.get("others"):
-		var pointer := get_viewport().get_mouse_position()
+		var pointer := cursor()
 		for other in net.others.values():
 			other.take_shape(self,view,pointer)
 	for model in creatures.values():
@@ -2147,7 +2207,10 @@ func present(travel: Vector2, dt: float):
 			info.text += "    Above the land around %.1f m" % vista.prominence
 		if net and net.has_method("reading"):
 			info.text += "\n"+net.reading()
-	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not windows.any() and not talk.visible and not system.visible and fight.player.health>0
+	# A newcomer's first direction stays until it has been of use (0.122): until they have
+	# something to learn from, or have learned it. Nothing else they are told is as needed.
+	var lost: bool = book.profession=="Traveller" and not book.learned() and not book.quest_hint()
+	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25) or lost) and (lost or not following) and not windows.any() and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
 		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion"+("   ·   The Spirit notch marks a light rescue" if fight.player.raise_depth>0 else "") if book.stone else "Hold your ember to offer care"
@@ -2155,6 +2218,8 @@ func present(travel: Vector2, dt: float):
 		hint.hide()
 	if book.profession=="Traveller":
 		hint.text = book.quest_hint() if book.quest_hint() else (Content.hint("choose_path") if book.learned() else Content.hint("first_steps"))
+	if touch:
+		hint.text = Touch.plain(hint.text)
 
 func sync_view():
 	if drift and drift.out():
@@ -2414,6 +2479,14 @@ func tend(heading: Vector2,active: bool,dt: float):
 	if patient and fight.care.raised and coach and patient==coach.fight:
 		coach.teach("",book)
 		dirty = true
+	if ailing and ailing.beds:
+		for bed in ailing.bodies():
+			if bed.fight==patient and fight.care.raised:
+				ailing.raised(bed,{"you":book},clock.day)
+				refresh()
+				persist()
+		if active and fight.care.equipped(book) and Ailing.learned(book,today()):
+			ailing.enough(book,motion.point,heading,today())
 
 func persist():
 	save_clock = 0
@@ -2538,6 +2611,7 @@ func reward(kind: Dictionary, point: Vector2):
 	if named.changed and get_tree().current_scene==self:
 		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
 	hill.fell(kind,today())
+	book.Barley.slew(book,kind)
 	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event(Content.hint("satchel_choose_path")+"." if first else "You learn from the hunt.")
 	windows.redraw()
@@ -2632,7 +2706,43 @@ func nearby_resident() -> String:
 # Still near enough to whoever is speaking (residents.gd LEASH). Further off
 # than that, the conversation closes by itself and you go on your way.
 func in_talk(id: String) -> bool:
+	if id==Beckon.WHO:
+		# It drifts on while one is thinking.
+		return not small_light(Beckon.REACH+2.0).is_empty()
 	return motion.storey==0 and Residents.within(motion.point,id)
+
+# The nearest of the small lights at the font that they can ask, this near (beckon.gd): the one
+# that leads them, and while one does no other. {} if there is none.
+func small_light(reach: float) -> Dictionary:
+	var best := {}
+	if not drift or voyage or motion.storey!=0 or fight.player.health<=0 or not Beckon.wants(book,today()):
+		return best
+	for n in drift.others:
+		if n<Wisp.OURS or n>=Wisp.LOST:
+			continue
+		var it: Dictionary = drift.others[n]
+		var says := Beckon.says(it.number)
+		var far: float = it.body.point.distance_to(motion.point)
+		if says==Beckon.YOURS:
+			return it if far<=reach else {}
+		if says==Beckon.FREE and far<=reach:
+			best = it
+			reach = far
+	return best
+
+# Whether there is one here, nearer than anybody who could be spoken to.
+func light_here() -> bool:
+	var it := small_light(Beckon.REACH)
+	var id := nearby_resident() if it else ""
+	return not it.is_empty() and (not id or Residents.PEOPLE[id].place.distance_to(motion.point)>it.body.point.distance_to(motion.point))
+
+func ask_light():
+	survey(false)
+	free_hands()
+	windows.close()
+	system.hide()
+	var it := small_light(Beckon.REACH+2.0)
+	talk.meet_light(book,not it.is_empty() and Beckon.says(it.number)==Beckon.YOURS)
 
 func nearby(b) -> bool:
 	return motion.storey==0 and motion.point.distance_to(b.point)<4.75
@@ -2815,6 +2925,8 @@ func interact():
 			read_book(reading_here().book)
 		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
+		elif light_here() and not threatened():
+			ask_light()
 		elif nearby_resident():
 			converse(nearby_resident())
 		elif stage.offered():
@@ -2846,6 +2958,8 @@ func interact():
 		open_chest()
 	elif reading_here():
 		read_book(reading_here().book)
+	elif light_here() and not threatened():
+		ask_light()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -2886,7 +3000,7 @@ func update_actions(dt: float):
 	hud.raises = fight.player.ember>=fight.care.EMBER.raises_from
 	hud.lender = book.own_light()
 	hud.hook = Tools.loaded(book)
-	info.position.y = 146 if hud.healer or hud.lender else 112
+	info.position.y = (146 if hud.healer or hud.lender else 112)*hud.scale.y
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):
@@ -2908,7 +3022,7 @@ func update_actions(dt: float):
 	if fight.player.health<=0:
 		prompt = drift.prompt()
 	elif stage.at_it:
-		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
+		prompt = "E    "+stage.words if stage.words else "" if touch else "Esc    Stop"
 	elif canoe and (aboard() or canoe.prompt()):
 		prompt = canoe.prompt()
 	elif panel.by_chest:
@@ -2923,6 +3037,8 @@ func update_actions(dt: float):
 		prompt = "E    Open your sea chest"
 	elif stand:
 		prompt = "E    Read “%s”" % Content.data("books")[stand.book].short
+	elif light_here() and not threatened():
+		prompt = "E    "+Beckon.DATA.title
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
@@ -2935,8 +3051,8 @@ func update_actions(dt: float):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
-	action.visible = prompt!="" and not talk.visible and not reader.visible
-	action.text = prompt
+	say(prompt)
+	action.visible = action.text!="" and not talk.visible and not reader.visible and not crowded()
 
 # Beside Barrow, when he can't go on by himself.
 func down_here() -> String:
@@ -2965,7 +3081,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),"fewer":hill.so_far(today()),
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),"fewer":hill.so_far(today()),"ailing":ailing.report(clock.day) if ailing else {},"gone":not net and book.Barley.gone(fight.roster),
 		# The chart in the ledger (lean.gd) is on trial, and only here.
 		"chart":net==null}
 
@@ -2996,6 +3112,15 @@ func pick_up():
 
 func respond(key: String):
 	var id := talk.speaker
+	if id==Beckon.WHO:
+		if talk.visible and key in ["follow","leave it"] and in_talk(id) and not threatened() and fight.player.health>0:
+			if net:
+				net.send(Beckon.VERB,"",key.get_slice(" ",0))
+			else:
+				beckon.ask("you",book,key.get_slice(" ",0))
+				persist()
+		talk.hide()
+		return
 	if not talk.visible or key=="leave" or not in_talk(id) or threatened() or fight.player.health<=0:
 		talk.hide()
 		return

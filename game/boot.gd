@@ -7,6 +7,7 @@ extends Node
 
 const Content = preload("res://content.gd")
 const Splash = preload("res://splash.gd")
+const Touch = preload("res://touch.gd")
 const Checked = preload("res://world/checked.gd")
 
 func _ready():
@@ -17,6 +18,11 @@ func start():
 	var args := OS.get_cmdline_user_args()
 	var admin := "admin" in args
 	var splash = null
+	if Touch.here() and OS.has_feature("template") and not ("client" in args or "server" in args or admin):
+		var way = load("res://client/way.gd").new()
+		get_tree().root.add_child(way)
+		await way.chosen
+		way.queue_free()
 	if Splash.wanted(args):
 		splash = Splash.new()
 		get_tree().root.add_child(splash)

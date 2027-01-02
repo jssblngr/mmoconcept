@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The pictures in the schoolhouse's books (0.122), from docs/art/school to game/art/books.
+"""The pictures in the schoolhouse's books (0.125), from docs/art/school to game/art/books.
 
     python3 tools/school/pictures.py
 

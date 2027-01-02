@@ -1,7 +1,7 @@
 @tool
 extends "res://world/prop.gd"
 
-# A lectern with a book lying open on it (0.122). Whoever comes up to it can read what is
+# A lectern with a book lying open on it (0.125). Whoever comes up to it can read what is
 # in it: coast.gd looks for the nearest, open_book.gd shows the pages and data/books.json
 # holds them. Drop another anywhere and choose its book in the Inspector.
 

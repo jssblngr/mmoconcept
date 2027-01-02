@@ -1,7 +1,7 @@
 @tool
 extends "res://world/pieces/walk_in.gd"
 
-# Where four of the pupils live (0.122), across the yard from the school. One room with four
+# Where four of the pupils live (0.125), across the yard from the school. One room with four
 # cots in it. The big window is in the east end, and everything lies that way round.
 #
 # Nothing in here is explained anywhere a player reads. What it adds up to is in

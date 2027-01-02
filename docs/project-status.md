@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.122.0
+# Thrice Owed · POC 0.125.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.122 · A school by the pier · 2 January
+## 0.125 · A school by the pier · 2 January
 
 **Creator direction.** "let's build a school house, between pebblewick and the pier", with "only a few students" of Tibb's size and "a couple teachers inside who give tips for new players", and "a book/document reading screen" with several books: how the islands are tied to the celestial bodies, a manual of training "like an objective scientific manual", and the origin story with "a stark warning about debts". Then: most of the children come from Fort Rostock, and "we should add maybe living quarters or bunk houses outside".
 
-**On a branch, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 as before, tile check `b545871fca26`. Nothing about a traveller is saved differently.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac or a phone. **Host and players update together.** Version `0.125.0`, protocol 116, archive 36 as before, tile check `0a83e933adc7`. Nothing about a traveller is saved differently.
 
 ![A lesson](art/school/room.jpg)
 
@@ -16,12 +16,104 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 - **The school** stands north of the road from the pier to Pebblewick, at about (1363, 3950). One room: a blackboard with the triangle on it, two long desks, a stove, and three books on stands.
 - **Three books,** each opened with **E**: *How the Islands Are Tied*, *A Manual of Training* and *The Nobody and the Three Doors*. Two pages at a time, with pictures, over a world that goes on. Walking off closes them.
-- **Two teachers.** Bettony teaches the first day and is there at every hour. Gorse teaches running away. Between them they say what somebody new needs, with the keys.
+- **Two teachers.** Comfrey teaches the first day and is there at every hour. Bolt teaches running away. Between them they say what somebody new needs, with the keys.
 - **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
 - **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
 - **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today.
 - **For the creator to say:** whether to build that next, whether the books' font is all right, and what there is to find out at Fort Rostock.
-- [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0122--books-and-beds) · [Tests and a Mac route](playtesting.md#0122--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
+- [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
+
+## After 0.124 · One button for a release · 2 January
+
+**Creator direction.** "Lets update that branch and merge, and build an smooth update system for all platforms when we decide to pull a release." And of version numbers: "currently every small feature PR gets a v0.x increment. Open to your input here". For the phone: "activity and emotes window should move further left if it can. also need to have the chat window in the client".
+
+**On `main` since 2 January.** Built and tested on Linux. **Not tried on a Mac or a phone since, and nothing has been published or sent to Apple.** Version and protocol are as in 0.124, so nobody has to update for it.
+
+- **The iPhone version is part of the game now,** with everything since 0.107: the newer windows, the emotes, tools in the hands, the ring for fishing. [What fingers do](ios.md)
+- **Chat on a phone** has a button to open it, beside Activity and Emotes, and one to speak. All of them begin in line with Health and Balance. The camera gets its room inside the panels.
+- **One button makes a release** for Windows, Mac, Linux, the servers and TestFlight. [How, and what Apple needs from you once](releasing.md)
+- **A phone that is behind says so,** with a button that opens TestFlight. Everybody else's game updates itself, as since 0.115.
+- **Versions that differ only in the last number can play together.** So a small fix doesn't shut phones out while Apple is at it.
+- **For the creator to say:** [what the numbers mean](releasing.md#what-the-numbers-mean). The proposal is that only a release raises them.
+- [Choices](decisions.md#2-january--one-button-for-a-release) · [How it works](technical-architecture.md#after-0124--releases) · [Tests, and a route for the Mac and the phone](playtesting.md#after-0124--one-button-for-a-release)
+
+## 0.124 · A hand in the barley · 2 January
+
+**Creator direction.** "how will that scale for multiple players? [...] Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.124.0`, protocol 115, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.123. Older saves open as they are.
+
+![Dunstan has gone down in his barley, and his light has fetched a Healer](art/healing/fallen-farmer.jpg)
+
+- **It takes the place of "two people are hurt every day"** in 0.122. Nobody whom others need is ever hurt now.
+- **Ten new people:** three farmers in North Farms, three in South Farms, four hunters. Each has a day, a voice and two ways of falling. [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+- **They fall at random times, and only while a Healer is waiting.** Alone that is after one and a half to eight minutes, four on average. With three Healers waiting the first falls after about a minute and a half. Never more of them at once than Healers who wait, and never more than six.
+- **They lie there fallen, and a Healer raises them,** as a friend. It takes a moment, so what the quest is about is the walk: between 270 and 800 m.
+- **Everybody has a light of their own.** It is the fallen one's, come to the font to fetch help. [A picture of three](art/healing/three-lights.jpg)
+- **One a day for each Healer,** worth one lesson. After it their hand passes over the others, who are left for somebody else. Two who raise together have both had theirs.
+- **If nobody comes,** neighbours fetch them in after fifty minutes, unseen. With no Healer waiting any more, after three.
+- **For the creator to say:** whether the wait is right when you are alone, whether the walk is worth it every day, and whether a Healer who has had theirs should be able to help others all the same, for nothing.
+- [Choices](decisions.md#2-january--a-hand-in-the-barley) · [How it works](technical-architecture.md#0124--a-light-for-every-healer) · [Tests and a Mac route](playtesting.md#0124--a-hand-in-the-barley)
+
+## 0.123 · Five more for each people · 2 January
+
+**Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. It came with [the hair made again](#0123--hair-like-hair--2-january) and with [the Dwarf man's mouth and chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122.
+
+![One picture of each](art/looks/hair/five-more.jpg)
+
+- **How it was read:** five new styles for each people, its own, the same five for its men and its women. That is 25 styles and 50 pieces. The creator has not confirmed this reading.
+- **Five crowns for the Frosk women** besides, which is a suggestion. The Frosk men still have none: **a question for the creator.**
+- **A Dwarf man's plaits no longer sink into his collar,** the old Forge plaits included.
+- **The price:** 21 MB more in the repository, 83 where the hair was 62. The new pieces have 5,300 triangles on average and 8,950 at most, which is no more than the heaviest before, and a townsperson may still be 32,000.
+- **Why a version:** an older game or server comes to no harm from the new numbers, but it puts the face's own hair in their place, and a choice made there would be lost without a word.
+- **On all eight faces.** The three later ones of every body were looked at in it too.
+- **Beards moved to the mirror's second page,** because sixteen hairstyles and a Dwarf's beards no longer fitted on one.
+- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0123--five-more-for-each-people)
+
+## 0.123 · Hair like hair · 2 January
+
+**Creator direction.** "I'd like for you to improve the overall quality of hair - particularly the long hair styles. They still seem very low quality, blocky, etc. Lets make them much more hair-like. Also the first female halfling hair, the curly hair w/ the headband underneath, doesn't work or look right at all."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Only looks change, and it would have needed no version of its own.
+
+![Before, and now](art/looks/hair/before-and-after.jpg)
+
+- **All 118 pieces are made again,** on all ten haired bodies, and the hair of Chum and Tibb. The list, the numbers and what is saved are as they were. The Frosk crowns are untouched.
+- **Long hair is about two hundred narrow locks** in place of some eighty broad strips. They fan out from the crown, turn over the head, go over a shoulder together and end in points. Over mail, plate and a tabard too.
+- **Gloss runs across the hairs,** a band that moves as they turn.
+- **Curls are springs, plaits go over and under, locs are round.** The creator, of the flat curls in an early test: "this one from your test sheet does not look good at all :)"
+- **The Kerchief is right:** a band over the hairline, a fringe before it and the curls behind.
+- **The price:** hair is 4,800 triangles on average where it was 2,600, all of them drawn at any distance, as before. A whole traveller is at most about 29,700, and a townsperson with a beard and a spear 31,900: the test for them allowed 30,000 and allows 32,000 now. **The M1 Air has to say whether a crowd still runs smoothly.**
+- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0123--hair-like-hair)
+
+## 0.122 · Heard anything? · 2 January
+
+**Creator direction.** "build everything you identified", of [the review below](#after-0120--a-review-of-the-first-hundred-hours--2-january). And of the slate in the inn: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It isn't built.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121. Older saves open as they are.
+
+![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
+
+- **Two people are hurt every day** (replaced in [0.124](#0124--a-hand-in-the-barley--2-january)), one in the village and one further off. A Healer mends them as they would a friend, and learns one lesson's worth from it, once a day however many they mend. Later it goes again, so there is something left for the next Healer.
+- **A small light leads Healers there,** the creator's idea. It drifts about the font and looks like any other. A Healer whose ember burns can press **E**, and follow it or leave it be. It keeps a few steps ahead, waits when they stop, and comes back when they go the wrong way. [A picture](art/healing/small-light.jpg)
+- **Six innkeepers answer "Heard anything?"** with one of 24 rumours, about somewhere new that wouldn't be the death of you. One a day each. No task and no pay.
+- **Corrie asks about the hive's four floors,** after the first job. To have stood there is enough. One lesson's worth each. After the fourth Corrie speaks of the one who lays the eggs. Whoever had a part in her end can say so, for three lessons' worth. While she is dead Corrie sows a row and Orris opens the good barrel.
+- **Four small things:** the first direction stays until it has been of use, Tarn asks about the purse, two people a day would like a particular fish, and Linnet says the short sword is quicker and no stronger.
+- **No marker, no count, no list of tasks.** What was done before counts where the game remembers it: floors you have stood on, and the Queen if at least three of you were there.
+- **For the creator to say:** whether one lesson a day is right for a Healer alone, and whether any of this feels like a theme park.
+- [Choices](decisions.md#2-january--heard-anything) · [How it works](technical-architecture.md#0122--hurt-hearsay-and-supper) · [Tests and a Mac route](playtesting.md#0122--heard-anything)
+
+## After 0.120 · A review of the first hundred hours · 2 January
+
+**Requested by the creator,** of two more reports by ChatGPT. A page to read. What it proposed is built in [0.122](#0122--heard-anything--2-january), all but the slate.
+
+- **Agreed:** people come back to try something differently or because somebody is waiting. Most of the report's first list was built in 0.119.
+- **Not agreed:** fishing. The big fish isn't too far off, it is too near. After some 8 to 18 hours at the pier nothing is left, and Tarn doesn't even know that you saw the purse.
+- **Worst off:** the Healer alone.
+- **Proposed first:** four small things, then somebody who is hurt each day.
+- [The review](review-0.120-hundred-hours.md), with four questions for the creator
 
 ## 0.121 · Hooked in the ring · 2 January
 
@@ -51,6 +143,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
 - **Nobody who has a face gets another,** and the seventy there were stay as they are.
 - **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
+- **Since then, on `main` with 0.123:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only. [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
 - [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January
@@ -85,7 +178,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## After 0.118 · A review of goals · 2 January
 
-**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), the rest is undecided.
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), and the floors, the Queen, the rumours and the hurt in [0.122](#0122--heard-anything--2-january). The rest is undecided.
 
 - **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
 - **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.
@@ -159,7 +252,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
 
-**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0** until the tag `v0.116.0` is pushed. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0**, and this goes out with the next one. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
 
 - **During a closed beta everybody has the Moonstone amulet,** new travelers from their first step ashore and older ones the next time they sign in. Nobody gets two.
 - **It works for a Traveller as for anybody else,** also before they have a teacher: then what they learn is saved.
@@ -388,6 +481,19 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)
 
 **Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0107--the-marigold-by-night).
+
+## On an iPhone, to try it · 31 December
+
+**Creator direction.** "want to build an ios client as a proof of concept?" And for the bow: "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger".
+
+**On `main` since 2 January** ([what changed for that](#after-0124--one-button-for-a-release--2-january)). Tested on Linux. On the creator's Mac it was packed, and Xcode 27.3 built it unsigned, on 31 December. **It runs on the creator's iPhone 16 Plus** since the same day: "running better than I expected".
+
+- **A stick under the thumb** has taken the place of running toward the finger, which "didn't translate as well as I would have liked". Tried on the phone by the creator: **"works great!"** Aiming the bow is "a little difficult because you can't see what's under your finger", which the creator takes as "a fair trade off". **To compare, not yet tried on a phone:** System, Settings, *Aiming a bow*, Stick.
+- **[How to put it on a phone, what fingers do, and what is given up](ios.md).** One script does it: `sh tools/ios.sh`.
+- **Try it in a window first:** double-click **Phone Kettlewick.command**.
+- **For the Mac as well:** in place of "20 arrows" there is a small arrow and the number over the satchel, while the bow is in hand.
+- **Still to find out:** how fast and how warm it is after fifteen minutes, in rain and in the hive, and how it does on a smaller phone.
+- [Choices, and what is still open](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad) · [Tests](playtesting.md#on-an-iphone-or-ipad)
 
 ## 0.107 · The rest of the map · 1 January
 

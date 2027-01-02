@@ -9,6 +9,8 @@ const Words = preload("res://words.gd")
 var updates
 var wanted := ""
 var then := ""
+var asked := false
+var needed := true       # whether the server turns them away without it (shared.gd)
 
 func tell(line: String):
 	var path := ProjectSettings.globalize_path("user://told.txt")
@@ -20,6 +22,7 @@ func _ready():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("server="): wanted = arg.trim_prefix("server=").c_unescape()
 		if arg.begins_with("then="): then = arg.trim_prefix("then=")
+		if arg=="fix": needed = false
 	if Words.BROKEN:
 		tell("fell over")
 		return get_tree().quit()
@@ -32,13 +35,19 @@ func _ready():
 	tell("is %s installed %s says %s picture %d data %s %s class %s" % [Updates.Start.version(),Updates.Start.installed(),Words.SAYS,picture.get_width(),
 		",".join(folder),scene,", ".join(ProjectSettings.get_global_class_list().map(func(c): return c.class))])
 	updates.arrived()
-	if wanted==Updates.Start.version():
+	# A server that is called the same and still turns them away is newer than what is out.
+	if wanted==Updates.Start.version() and then!="unpublished":
 		tell("home")
 		return get_tree().quit()
 	updates.changed.connect(look)
-	updates.meet(wanted)
+	updates.meet(wanted,needed)
 
 func look():
+	asked = asked or updates.state=="asking"
+	if not updates.state and not needed and asked:
+		tell("home")
+		get_tree().quit()
+		return
 	if not updates.state or updates.state=="asking":
 		return
 	tell(updates.state+(": "+updates.why if updates.why else ""))
@@ -51,5 +60,5 @@ func look():
 				updates.afresh.call_deferred()
 			else:
 				get_tree().quit()
-		"whole","older":
+		"whole","older","same":
 			get_tree().quit()

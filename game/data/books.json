@@ -1,5 +1,5 @@
 {
-	"about": "The books on the reading stands (book.gd, 0.122). A stand is a prop, props/goods/reading_stand.tscn: drop one into a tile in the workshop and write a book's id in its Book field, and it can be read there. short: what E offers to read. cover: the colour of its boards. pages: one after another, two to an opening, so a left page is an odd one. Each is a list of pieces from the top down, and whatever doesn't fit its page is an error, so a page is never cut off. Pieces: title, by (beneath a title), head, text, big (a text that begins with a large letter), item (one of a list), warn (large and alone), picture (a file in art/books) or figure (one that is drawn, book.gd FIGURES) with says beneath it, tall (how high a picture may be), rule (a small ornament), space (so many dots of nothing). Within a text *stars* make it slanted. Places go in { } as everywhere. The manual is meant to be dry: it says what was seen and never why. The other two may say why. Keep to what anybody in {pebblewick} might know: nothing here gives away what docs/lore.md keeps back.",
+	"about": "The books on the reading stands (book.gd, 0.125). A stand is a prop, props/goods/reading_stand.tscn: drop one into a tile in the workshop and write a book's id in its Book field, and it can be read there. short: what E offers to read. cover: the colour of its boards. pages: one after another, two to an opening, so a left page is an odd one. Each is a list of pieces from the top down, and whatever doesn't fit its page is an error, so a page is never cut off. Pieces: title, by (beneath a title), head, text, big (a text that begins with a large letter), item (one of a list), warn (large and alone), picture (a file in art/books) or figure (one that is drawn, book.gd FIGURES) with says beneath it, tall (how high a picture may be), rule (a small ornament), space (so many dots of nothing). Within a text *stars* make it slanted. Places go in { } as everywhere. The manual is meant to be dry: it says what was seen and never why. The other two may say why. Keep to what anybody in {pebblewick} might know: nothing here gives away what docs/lore.md keeps back.",
 	"books": {
 		"ties": {
 			"title": "How the Islands Are Tied",
@@ -9,7 +9,7 @@
 				[
 					{"space": 10},
 					{"title": "How the Islands Are Tied"},
-					{"by": "A first book for the school at {pebblewick}, set down by Bettony, who has watched most of it happen"},
+					{"by": "A first book for the school at {pebblewick}, set down by Comfrey, who has watched most of it happen"},
 					{"picture": "ties_plate", "tall": 236, "says": "An island, if you could see all of one. The threads are drawn in to help. You won’t find them by looking."}
 				],
 				[

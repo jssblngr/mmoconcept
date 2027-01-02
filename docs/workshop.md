@@ -201,7 +201,7 @@ The tavern beside Orris in Pebblewick is the first working example. Compare the 
 
 ### Indoors
 
-A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd), the [mayor's house](../game/world/pieces/mayors_house.gd), and since 0.122 the [school](../game/world/pieces/schoolhouse.gd) and its [bunkhouse](../game/world/pieces/bunkhouse.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
+A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd), the [mayor's house](../game/world/pieces/mayors_house.gd), and since 0.125 the [school](../game/world/pieces/schoolhouse.gd) and its [bunkhouse](../game/world/pieces/bunkhouse.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
 
 - **How far in.** `amount` runs from 0 to 1 with the distance through the nearest door (`NEAR_DOOR`). Opening the roof for someone behind the house does not count. The stream keeps the house as `stream.house`, and `stream.hides(place)` says whether someone standing there is out of sight.
 - **The dark** is [house_curtain.gdshader](../game/world/pieces/house_curtain.gdshader), drawn last over the whole view as the cave's is. `STREET` is how much shows round a door.

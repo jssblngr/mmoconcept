@@ -29,6 +29,7 @@ var going := false           # they were on their way when they began to lead
 var lean := 0.0              # how far the view has gone over to whoever is led
 var there := Vector3.ZERO    # where that one is, or was last
 var face := []
+var apart := false           # in a corner of its own on a phone, with the name over it (touch.gd)
 var above := {}              # what is written above the bar -> where it belongs
 
 func build(owner_coast):
@@ -137,17 +138,18 @@ func _process(dt):
 	if shows!=visible:
 		visible = shows
 		for control in above:
-			control.offset_top = above[control][0]-(LIFT if shows else 0.0)
-			control.offset_bottom = above[control][1]-(LIFT if shows else 0.0)
+			control.offset_top = above[control][0]-(LIFT if shows and not apart else 0.0)
+			control.offset_bottom = above[control][1]-(LIFT if shows and not apart else 0.0)
 	if not shows:
 		return
 	fading = maxf(0,fading-dt)
 	var now := [hover,struck if fading>0 else -1,followers,ceili(left()*4),ceili(rest()*4)]
 	if now!=face:
 		face = now
-		var wide := across()
-		offset_left = -wide*.5
-		offset_right = wide*.5
+		if not apart:
+			var wide := across()
+			offset_left = -wide*.5
+			offset_right = wide*.5
 		queue_redraw()
 
 # ---------------------------------------------------------------- the pointer
@@ -156,13 +158,17 @@ func called() -> String:
 	return " · ".join(followers.map(func(one): return one[1]))
 
 func named() -> float:
-	return minf(NAME,measure(called(),13))
+	return -8.0 if apart else minf(NAME,measure(called(),13))
+
+# How much room the name takes over the row, where it is there.
+func over_it() -> float:
+	return 17.0 if apart else 0.0
 
 func across() -> float:
 	return EDGE*2+named()+8+known().size()*(ACROSS+GAP)-GAP
 
 func spot(i: int) -> Rect2:
-	return Rect2(EDGE+named()+8+i*(ACROSS+GAP),EDGE,ACROSS,ACROSS)
+	return Rect2(EDGE+named()+8+i*(ACROSS+GAP),EDGE+over_it(),ACROSS,ACROSS)
 
 func at(point: Vector2) -> int:
 	for i in known().size():
@@ -194,7 +200,10 @@ func _draw():
 	if followers.is_empty():
 		return
 	frame(Rect2(Vector2.ZERO,size),Color("152724d8"),Color("a98d5899"))
-	snug(called(),Vector2(EDGE,EDGE+ACROSS*.5+5),named()+1,13,Color("c6d6f5"))
+	if apart:
+		snug(called(),Vector2(EDGE,EDGE+11),size.x-EDGE*2,11,Color("c6d6f5"))
+	else:
+		snug(called(),Vector2(EDGE,EDGE+ACROSS*.5+5),named()+1,13,Color("c6d6f5"))
 	var at_ := "lead" if leading() else str(followers[0][2])
 	var list := known()
 	for i in list.size():
@@ -204,8 +213,10 @@ func _draw():
 		var now := i==struck and fading>0
 		var wait := rest() if id=="lead" else 0.0
 		frame(rect,Color("4d6048") if now else Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or now or i==hover else Color("a98d58"))
-		glyph(KNOWN[id].picture,rect.get_center()+Vector2(2,2),22,Color(Color(KNOWN[id].tint),.35 if wait>0 else 1.0))
-		words(KEYS[i],rect.position+Vector2(4,11),14,10,PAPER if on else MUTED)
+		# In the middle, but for the room a key's number takes.
+		glyph(KNOWN[id].picture,rect.get_center()+(Vector2.ZERO if coast.touch else Vector2(2,2)),22,Color(Color(KNOWN[id].tint),.35 if wait>0 else 1.0))
+		if not coast.touch:
+			words(KEYS[i],rect.position+Vector2(4,11),14,10,PAPER if on else MUTED)
 		if on and id!="lead":
 			draw_rect(Rect2(rect.position+Vector2(6,ACROSS-3),Vector2(ACROSS-12,2)),GOLD)
 		var part := left()/maxf(.1,longest(3)) if on and id=="lead" else 1-wait/maxf(.1,longest(4)) if wait>0 else 0.0

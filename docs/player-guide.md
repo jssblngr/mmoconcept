@@ -45,7 +45,7 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
 
-The mirror has two pages. On the first you choose a hairstyle and its colour, one of eight faces, and a beard and its colour for men who grow one. The beards go on every face. On the second, your skin and eyes. Women with hair can wear something in it: the mirror shows what goes with the hairstyle. Frosk women choose a crown where others have hair. Minou and Frosk men have it all on one page: a face, a coat or skin, its pattern, and eyes. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
+The mirror has two pages. On the first you choose one of eight faces, a hairstyle and its colour. On the second, your skin and eyes, and a beard and its colour for men who grow one. The beards go on every face. Women with hair can wear something in it: the mirror shows what goes with the hairstyle. Frosk women choose a crown where others have hair. Minou and Frosk men have it all on one page: a face, a coat or skin, its pattern, and eyes. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
@@ -236,7 +236,7 @@ Nib, in Pebblewick, sells torches for a glint. If you have none left after dark,
 
 In your left hand it leaves your sword out, but a Healer's ember is put by. In your right hand your sword is put away.
 
-**New here?** The school stands between the pier and Pebblewick, just north of the road, with a bell on the roof. Bettony and Gorse answer a beginner's questions, and Bettony is there at any hour.
+**New here?** The school stands between the pier and Pebblewick, just north of the road, with a bell on the roof. Comfrey and Bolt answer a beginner's questions, and Comfrey is there at any hour.
 
 **Books.** Where one lies on a stand, press **E** to read it. Turn the pages with the left and right arrow keys, or click on the page. **E**, **Esc**, a click beside the book or walking away closes it. The world goes on while you read, and a book opens where you left it.
 
@@ -272,6 +272,10 @@ In Pebblewick
 -------------
 
 People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is under **Key items** (K), beside your satchel: what it is, whom it is for once they have told you, and who is still waiting for something. Tomorrow it will be something else.
+
+Some days somebody would like a particular fish for supper. If you have one with you, they will say so.
+
+**Whoever keeps an inn hears things.** Ask Orris, or anybody who keeps a house along the roads, whether they have heard anything. They will tell you of somewhere you haven’t been, one thing a day, and nobody minds if you never go. The last few are kept under K as well.
 
 Some people have a trouble that doesn't go away overnight. Nobody will send you anywhere. But you can ask whether there is anything you can do, and what you have done already counts.
 
@@ -409,6 +413,8 @@ You learn from a fight as far as your own part in it went. If a much stronger fr
 
 A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. Mend while the fight lasts if you can. If it is over before you get there, the wounds are still worth closing, for a little while and for a little less. The harder the blow that felled your companion, the more there is to learn from raising them.
 
+**If you are on your own, wait by the font.** Farmers and hunters round Pebblewick fall now and then, and their small light comes to fetch a Healer. While your ember burns you can press **E** beside it and follow it there. It waits for you. Press into whoever lies there as you would into a fallen friend. You can bring one of them back each day of the world, which is an hour and forty minutes, and you learn from it. If more of you are waiting, more lights will come. Sella knows whose they are.
+
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
 If you lie somewhere and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
@@ -442,6 +448,7 @@ If something goes wrong
 | … isn’t answering at … | The host may have stopped the server, or the address changed. Check with your host. |
 | The server has moved on, and so does your game | Nothing. It fetches what is new, closes, and opens again by itself. If it doesn’t open, open it as you always do. |
 | The server runs …, and your game is already at … | The server has gone back a version. Choose **Go back to …**, and your game goes with it. It comes forward again the same way. |
+| The server has moved on to …, with a button for TestFlight | On an iPhone or iPad. Choose **Open TestFlight**, then **Update** beside Thrice Owed. If it isn’t there yet, Apple is still looking at it: try again in a while. |
 | The server still runs …, and your game is newer | Ask your host to update the server. Until then you can’t play there with this download. |
 | This time too much has changed to fetch it piece by piece | Choose **Open the download page** and get the whole game once more, about 800 MB. This is rare. |
 | Your game couldn’t start with the update | It has gone back to the version you installed. Choose **Try again**, and if that doesn’t help, **Open the download page**. |

@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 113
+const PROTOCOL := 116
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -100,6 +100,20 @@ static func map_digest() -> String:
 static func version() -> String:
 	var v := str(ProjectSettings.get_setting("application/config/version",""))
 	return v if v else "0.39.0"
+
+# Whether a game of that version and this one may play together. The last number is for what
+# only one side needs to know of, so a phone that waits for Apple isn't shut out by it. What
+# both have to agree on raises PROTOCOL, and that takes a new middle number (tools/release.py
+# sees to it).
+static func together(theirs: String) -> bool:
+	var a := theirs.split(".")
+	var b := version().split(".")
+	return a.size()==3 and b.size()==3 and a[0]==b[0] and a[1]==b[1] and a[2].is_valid_int()
+
+# People and things go over the wire as places in a list (resident_ids, item_ids). So two
+# versions that aren't the same may only play together if their lists are.
+static func lists() -> String:
+	return (",".join(resident_ids())+"/"+",".join(item_ids())).sha256_text().left(16)
 
 # Godot's PEM export ends in a NUL byte. Keep pins and comparisons clean.
 static func clean_pem(text: String) -> String:
@@ -474,7 +488,7 @@ static func get_beast(s: StreamPeerBuffer) -> Array:
 	out.append_array([s.get_half(),s.get_half(),s.get_half(),float(s.get_u8()),float(s.get_u8())])
 	return out
 
-# Both sides hold the same residents.json (their versions match).
+# Both sides hold the same people and things (host.gd asks for lists() where versions differ).
 static var _ids: Array = []
 static func resident_ids() -> Array:
 	if _ids.is_empty():

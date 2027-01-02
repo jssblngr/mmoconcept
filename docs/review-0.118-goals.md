@@ -6,6 +6,8 @@ The creator also passed on a review of the first evening by ChatGPT, written at 
 
 **Built the same day, in 0.119:** [the grumbling](#1-the-grumbling), [Corrie's first job](#2-thin-them-out) and the small repairs [in the table below](#the-other-review-item-by-item), all but the one about practice going to waste, where the creator kept the rule and asked for a clear word in the log. The creator: "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." [What was chosen on the way](decisions.md#2-january--there-was-a-whole-hill)
 
+**Built in 0.122:** [the floors](#3-whats-down-there), [the Queen](#4-the-queen-once), and A and B of [what else](#what-else-best-first). [What was chosen on the way](decisions.md#2-january--heard-anything)
+
 **Everything else here is a proposal still,** and the page is left as it was written. Spoilers: don't link this page from the player guide. "Redjaws" are the red ones of the hive, as the files call them.
 
 ## The answer
@@ -91,7 +93,7 @@ Corrie has counted for years and never been inside. Tell them about each of the 
 
 > **Corrie:** Green light? Growing what? … Not barley, then. I'd have forgiven barley.
 
-This is the part that fills the gap. In the measured fights a lone Fighter manages the first floor at 100 ranks, three people the second at 200 to 300, four the third and fourth at 400 to 500. For pathfinders there is already a camp in the Old Cut that nobody explains. Corrie could be one traveller short in the count.
+This is the part that fills the gap. In the measured fights a lone Fighter manages the first floor at 100 ranks, three people the second at 200 to 300, four the third and fourth at 400 to 500. *(Corrected at 0.120: three people manage the second from 100. [Measured](review-0.120-hundred-hours.md#the-hive-measured))* For pathfinders there is already a camp in the Old Cut that nobody explains. Corrie could be one traveller short in the count.
 
 ### 4. The Queen, once
 

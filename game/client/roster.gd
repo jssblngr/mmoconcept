@@ -78,7 +78,7 @@ func build(owner_net):
 	friend_button.pressed.connect(func(): net.befriend(subject(),not subject() in friends()))
 	add_child(hint)
 	label(hint,12,MUTED)
-	hint.text = "→ you share with them   ·   ← they share with you\n⌘/Ctrl-click to select someone nearby"
+	hint.text = "→ you share with them   ·   ← they share with you\n"+("Tap someone nearby to select them" if net.coast.touch else "⌘/Ctrl-click to select someone nearby")
 	hide()
 
 func label(l: Label,points: int,tint: Color):

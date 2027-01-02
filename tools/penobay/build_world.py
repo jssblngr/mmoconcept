@@ -402,13 +402,13 @@ def populate_world(builders, land, planted=None):
     prop("res://props/buildings/mayors_house.tscn", 1424.0, 3982.0, 0, 1.0, "MayorsHouse", y=3.92)
     prop("res://props/village/signpost.tscn",    1420.0, 3968.0, 20, 1.0, "NoticeBoard")
 
-    # The school north of the West Road, and where four of its children live (0.122).
+    # The school north of the West Road, and where four of its children live (0.125).
     # tools/school/place.py levels the land under both and treads the paths.
     prop("res://props/buildings/schoolhouse.tscn", 1363.0, 3949.5, 0, 1.0, "SchoolHouse", y=2.52)
     prop("res://props/buildings/bunkhouse.tscn", 1377.5, 3951.0, 0, 1.0, "SchoolBunkhouse", y=3.07)
     for name, e, n, yaw, book in [("SchoolManual", 1361.05, 3952.05, 8, "manual"), ("SchoolTies", 1366.2, 3952.1, -8, "ties"), ("SchoolDoors", 1359.9, 3946.85, 35, "doors")]:
         prop("res://props/goods/reading_stand.tscn", e, n, yaw, 1.0, name, y=2.52, extras={"book": book})
-    for name, e, n, who in [("SchoolBettony", 1363.95, 3952.48, "schoolmistress"), ("SchoolGorse", 1364.85, 3946.55, "usher"),
+    for name, e, n, who in [("SchoolComfrey", 1363.95, 3952.48, "schoolmistress"), ("SchoolBolt", 1364.85, 3946.55, "usher"),
             ("SchoolIlse", 1359.05, 3951.45, "pupil_ilse"), ("SchoolOsbert", 1359.05, 3950.7, "pupil_osbert"), ("SchoolHew", 1359.05, 3949.95, "pupil_hew"),
             ("SchoolMina", 1359.05, 3949.2, "pupil_mina"), ("SchoolDot", 1366.95, 3950.85, "pupil_dot"), ("SchoolFitch", 1366.95, 3949.75, "pupil_fitch")]:
         marker("resident", e, n, name, 0, {"resident": who})

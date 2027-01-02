@@ -237,6 +237,36 @@ func _initialize():
 	caught(hint_problems,['data/hints.json','"first_steps" is missing'],"missing hint")
 	caught(hint_problems,['hint "frist_steps"','Did you mean "first_steps"'],"misspelt hint")
 
+	# What people would like, who is hurt, and what innkeepers have heard (0.122).
+	var supper := raw("supper")
+	supper.tables[0][0].fish = "eeel"
+	supper.tables[0][1].who = "bonesettr"
+	supper.tables[0][2].says = "I want 3 of them."
+	var supper_problems := Content.problems_in("supper",supper)
+	caught(supper_problems,['data/supper.json','"eeel"','Did you mean "eel"'],"misspelt fish")
+	caught(supper_problems,['"bonesettr"','Did you mean "bonesetter"'],"somebody who isn’t there")
+	caught(supper_problems,["should not show numbers"],"a number in what is said")
+	var ailing := raw("ailing")
+	ailing.people[0].falls[0].up = "x".repeat(120)
+	ailing.people[1].who = ailing.teller
+	ailing.people[2].falls[1].way = []
+	ailing.when.most = 9
+	ailing.when.gap = [300,20]
+	var ailing_problems := Content.problems_in("ailing",ailing)
+	caught(ailing_problems,["data/ailing.json","too long to be read"],"more than a bubble holds")
+	caught(ailing_problems,["somebody else has to be hurt"],"Sella sending Healers to herself")
+	caught(ailing_problems,["way should lead from the font"],"nobody knowing the way to them")
+	caught(ailing_problems,["more lights than can be told from each other"],"more of them than there are lights")
+	caught(ailing_problems,["gap is the shortest and the longest wait"],"the longest wait being the shortest")
+	var hearsay := raw("hearsay")
+	hearsay.rumours[0].says["hosst"] = "Something."
+	hearsay.rumours[1].id = hearsay.rumours[0].id
+	hearsay.rumours[2].says["host"] = "There’s {nowhere}."
+	var hearsay_problems := Content.problems_in("hearsay",hearsay)
+	caught(hearsay_problems,['"hosst" is not one of the keepers','Did you mean "host"'],"a rumour nobody tells")
+	caught(hearsay_problems,["each id is one word, and there once"],"two by one name")
+	caught(hearsay_problems,['"{nowhere}" is not a place'],"a place without a name")
+
 	# Making (docs/crafting/hands.md): somebody can walk to every work in the
 	# data and begin there, and a place where nobody could is noticed.
 	var Hands = load("res://making/hands.gd")

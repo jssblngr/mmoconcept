@@ -12,7 +12,7 @@ const ONE := 128
 # The middle of the head on the figure, a little above the eyes, and how much of it is taken in.
 const SEEN := {"thoom_f": [Vector3(0,1.335,-.05),.385],"thoom_m": [Vector3(0,1.255,-.105),.42]}
 
-const CROWNS := [0,30,31,32,33,34,35]
+const CROWNS := [0,30,31,32,33,34,35,67,68,69,70,71]
 const MODEL := 1                 # Whose head they are shown on: one with little on it to look past.
 const CROWN_SEEN := [Vector3(0,1.365,-.05),.40]
 
