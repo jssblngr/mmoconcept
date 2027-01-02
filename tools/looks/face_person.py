@@ -12,7 +12,7 @@ def person(who, sex, kind, shape, mood, push=(), lines=(), **more):
     push: (where, how wide, which way), canon centimetres. lines: folds of its own, (points, depth, width).
     more, all with a use in face_men.py, face_paint.py or face_build.py:
       people, age (0 young, 1 old), muscle, weight, drop (eyes to chin, metres, on a Human's scale), shut (lips);
-      folds "young", "firm", "middle" or "old", and deep, how much of them;
+      folds "young", "firm", "middle" or "old", deep, how much of them, and inked, how dark they are painted (1);
       skin: base colour, like (which of the first three men it behaves as), hair, blush, mottle ...;
       freckles, spots (of age), moles, hoary (white hair), dusk (dark skin), wiry (brows);
       brows (tail: how far they thin out at the outer end, .6), lash, lashes, stubble (how many, how long, how curled),

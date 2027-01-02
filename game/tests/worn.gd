@@ -111,8 +111,8 @@ func fitted(id: String,body: String,folder: String):
 		on[slot] = id
 		actor.dress(on.Mantle,on.Head,on.Shirt,on.Pants,on.Boots,false,false,on.Gloves)
 		check(actor.skeleton.has_node("Worn"+slot),name+" with all the rest")
-		on = {"Mantle":"","Head":"","Shirt":"flax","Pants":"","Boots":"","Gloves":""}
-		actor.dress("","","flax","","",false,false,"")
+		# A plain shirt is a garment like the rest.
+		actor.dress("","","" if slot=="Shirt" else "flax","","",false,false,"")
 		check(not actor.skeleton.has_node("Worn"+slot),name+" comes off")
 	check(Worn.hides(id,body).get_size()==Vector2i(1024,1024),name+" says what it hides")
 	actor.free()
@@ -145,8 +145,10 @@ func run():
 	for id in Book.ITEMS:
 		if Book.ITEMS[id].has("dye"):
 			var c := Color(Book.ITEMS[id].dye)
-			check(c.r*.299+c.g*.587+c.b*.114<BRIGHT,id+" is no white dye")
+			# The healer's own is, and nobody else may wear it (rules).
+			check((c.r*.299+c.g*.587+c.b*.114<BRIGHT)==(id!="white"),id+" is no white dye, unless it is the healer's linen")
 	finds()
+	tucked()
 	rules()
 	print("Worn: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
@@ -199,7 +201,48 @@ func finds():
 			check(many[0]>many[1],"a cord for cropped hair, none for long: %s" % [many])
 		actor.free()
 
+# How low a shirt hangs in the middle. A Frosk's sleeves hang lower than that.
+func front_hem(mesh: ArrayMesh) -> float:
+	var arrays := mesh.surface_get_arrays(0)
+	var low := 9.0
+	for i in arrays[Mesh.ARRAY_INDEX]:
+		var p: Vector3 = arrays[Mesh.ARRAY_VERTEX][i]
+		if absf(p.x)<.05:
+			low = minf(low,p.y)
+	return low
+
+# A plain shirt goes inside the band of a skirt, and comes out again with it (docs/clothing.md).
+func tucked():
+	for body in Book.BODIES:
+		if body in Book.VEILED:
+			continue
+		var actor := Traveler.new()
+		actor.set_body(body)
+		actor.geared = true
+		root.add_child(actor)
+		actor.set_guise(Guise.plain(body))
+		actor.dress("","","flax","slate","",false,false,"")
+		var out: MeshInstance3D = actor.skeleton.get_node("WornShirt")
+		var low := front_hem(out.mesh)
+		check(not out.get_meta("file").ends_with("_tucked"),body+" has it over trousers")
+		for skirt in ["skirt_long","skirt_short"]:
+			if Book.barred(skirt,body) or not Worn.cut(skirt,body):
+				continue
+			actor.dress("","","flax",skirt,"",false,false,"")
+			var shirt: MeshInstance3D = actor.skeleton.get_node("WornShirt")
+			var band: AABB = actor.skeleton.get_node("WornPants").mesh.get_aabb()
+			check(shirt.get_meta("file").ends_with("_tucked") and front_hem(shirt.mesh)>low+.03,"%s has it in %s" % [body,skirt])
+			check(front_hem(shirt.mesh)<band.end.y and torn(shirt.mesh.surface_get_arrays(0))==0,"%s has no gap above %s" % [body,skirt])
+			actor.dress("","","fine_shirt",skirt,"",false,false,"")
+			check(not actor.skeleton.get_node("WornShirt").get_meta("file").ends_with("_tucked"),"%s wears another shirt over %s" % [body,skirt])
+			actor.dress("","","flax","slate","",false,false,"")
+			check(not actor.skeleton.get_node("WornShirt").get_meta("file").ends_with("_tucked"),"%s has it out again after %s" % [body,skirt])
+		actor.free()
+
 func rules():
+	var healers := Book.new()
+	healers.bag["white"] = 1
+	check(healers.profession!="Healer" and not healers.change("white",false) and healers.worn.Shirt!="white","a healer's linen is a healer's")
 	# Who can wear what.
 	check(Book.barred("hide","halfling_f")!="" and Book.barred("surf","thoom_m")!="" and Book.barred("hide","fen_m")=="","no boots on Halflings and Frosk")
 	check(Book.barred("crown","fen_f")=="" and Book.barred("crown","thoom_f")=="","a circlet is no hat")

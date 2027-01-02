@@ -410,7 +410,7 @@ def rope(g, pts, radius, strip="plait", tie="cord", tip=.045, shade=1., every=.3
     s = g.size; L = np.linalg.norm(np.diff(pts, axis=0), axis=1).sum(); cut = max(int(len(pts) * (1 - tip * s / L)), 4) if tip else len(pts) - 1; q = pts[:cut + 1]; nn = None if N is None else N[:cut + 1]
     g.mark("end", pts[cut], g.facing(pts)[cut] if N is None else N[cut], pts[cut] - pts[cut - 2], radius * .74)
     with carried(g, pts, sway, rests=rests):
-        g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or max(int(L / s / .030), 5), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
+        g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or g.again(max(int(L / s / .030), 5)), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
         if tip:
             end = pts[cut:]; binding(g, pts[cut], pts[cut] - pts[cut - 2], radius * .74, .016 * s, "bead" if bead else tie)
             run = np.stack([np.interp(np.linspace(0, 1, 7), np.linspace(0, 1, len(end)), end[:, k]) for k in range(3)], 1) if len(end) > 2 else np.array([pts[cut] + (pts[cut] - pts[cut - 2]) * t for t in np.linspace(0, 1, 7)])

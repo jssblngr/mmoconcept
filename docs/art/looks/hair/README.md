@@ -200,6 +200,7 @@ That shape also tidies two styles for the Dwarf man's shaved faces. In Tousled a
 1. **The clean head.** `python3 hair_head.py bald <body>` cuts the painted hair away along an outline drawn by hand for each head, and closes it with one smooth skull. The skin round the edge is carried on across it. Eight get a new ear; the elves keep theirs. Tails, plaits and ribbons painted over the clothes are taken off and the cloth beneath is made from the cloth to either side.
 2. **The hair.** `python3 hair_build.py human_m:1,7` grows a style on a body. Each style is a form the hair makes as a whole, then rings of locks combed along it, the last over the ones before. The form comes from that body's skull, ears, shoulders and cape, so one description fits every people. `hair_paint.py` paints the sheet of locks.
    The women's own are in `hair_styles_women.py`.
+   **Then lay it on the clothes,** if it reaches below the jaw. From `game`: `godot --headless -s ../tools/looks/hair_shirt.gd -- <folder> [bodies]`, then `python3 ../tools/looks/hair_shirt.py <folder> halfling_f:13,24 elf_f`, and import. All hair is made to lie on the cloak each figure is painted in, and stood out in the air over a shirt. This adds a second shape to the piece, and [hair.gd](../../../../game/hair.gd) says how much of it is used: all of it over a shirt, part of it over a cloak, plate or a tabard. **Run it again after a new shirt.**
 3. **The crests.** `python3 hair_crest.py thoom_m thoom_f`, along the middle line of the head.
 4. **What is worn in it.** `python3 hair_ornaments.py` paints the one picture and shapes the small pieces, and only needs running to change them. `python3 hair_places.py human_f` finds the places on every style of a body: run it whenever a woman's hair is built again. `GIVES` in it says which places a style has. `ornament.gd` puts the pieces together in the game.
 5. **The mirror's pictures.** From `game`, after an import: `xvfb-run -a godot --rendering-driver opengl3 -s ../tools/looks/hair_portraits.gd -- human_f`. Then import again.
@@ -248,6 +249,7 @@ The halflings get cheaper even in their heaviest style. The others cost up to ab
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
 - **Thinning on a painted head** has a faint shadow on the bare crown, where the painted man's hair was. New faces do not.
 - **The kerchief** goes under the curls in places. Only what sits over the ear goes with it.
+- **Over a hood that hangs down,** the Dwarf man's long hair still has the top of it coming through behind, less than before.
 - Hair does not collide with anything as it swings. In a hard turn a tail can pass through a raised arm.
 - On today's painted human woman, her ponytail comes through the back of the raised hood. That is as it was and has not been touched. Her new styles do not.
 
