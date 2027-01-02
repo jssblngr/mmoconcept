@@ -225,7 +225,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"refuge": return build_refuge(c,source,raw("residents",sources))
 		"barley": return build_barley(c,source,raw("residents",sources),raw("creatures",sources),raw("names",sources))
 		"supper": return build_supper(c,source,raw("residents",sources),raw("items",sources))
-		"ailing": return build_ailing(c,source,raw("residents",sources))
+		"ailing": return build_ailing(c,source,raw("residents",sources),raw("names",sources))
 		"hearsay": return build_hearsay(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
@@ -765,9 +765,10 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"field":["who"],"bottom":["who"],"mended":["who","whom","what"],"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
+const NEWS := {"field":["who"],"bottom":["who"],"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
+const AILING_MOST := 6     # small lights at the font that can be told from each other (beckons.gd)
 
 static func build_voices(c: Checker,source: Dictionary,residents,names,making) -> Dictionary:
 	c.only(source,["about","soon","unsure","greetings","topics","asides","exchanges","news"],"the file")
@@ -1341,41 +1342,65 @@ static func build_supper(c: Checker,source: Dictionary,residents,items) -> Dicti
 			c.say('%s: there is no "%s" in items.json.%s' % [where,fish,c.guess(fish,section(items,"items").keys())])
 		return {"who":row.get("who",""),"fish":fish,"says":spoken(c,row,"says",where),"give":spoken(c,row,"give",where,60),"thanks":spoken(c,row,"thanks",where)})}
 
-# Who has hurt themselves today (ailing.gd).
-static func build_ailing(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","teller","light","vitality","left","rests","gave","thanks","wish","tables"],"the file")
-	var out := {"teller":c.text(source,"teller","the file"),"vitality":c.whole(source,"vitality","the file",20),"left":c.number(source,"left","the file",.05,.9),
-		"rests":c.number(source,"rests","the file",.02,1.0),"gave":c.number(source,"gave","the file",1,100),"thanks":c.text(source,"thanks","the file"),"wish":c.text(source,"wish","the file")}
-	if residents is Dictionary and not section(residents,"residents").has(out.teller):
+# Who lies hurt in the farms and the woods (ailing.gd), and the light that fetches a Healer (beckon.gd).
+static func build_ailing(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","teller","when","light","thanks","done","enough","wish","people"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var out := {"teller":c.text(source,"teller","the file"),"when":{},"light":{},"people":[]}
+	for key in ["thanks","done","enough","wish"]:
+		out[key] = spoken(c,source,key,"the file",SPOKEN)
+	if residents is Dictionary and not known.has(out.teller):
 		c.say('teller: there is no resident "%s" in residents.json.' % out.teller)
-	# The light that fetches a Healer (beckon.gd).
-	var light = source.get("light",{})
-	if light is Dictionary:
-		var here := "light"
-		c.only(light,["about","round","ahead","most","beside","right","doubts","rests","strayed","there","far","sinks","title","says","waits","follow","on","leave","joined","left","arrived","gone"],here)
-		var it := {"about":c.point(light,"about",here)}
-		for one in [["round",2,40],["ahead",2,8],["most",3,10],["beside",.5,4],["right",-1,1],["doubts",.05,3],["rests",.1,5],["strayed",1.5,15],["there",1,8],["far",12,80],["sinks",.1,10]]:
-			it[one[0]] = c.number(light,one[0],here,one[1],one[2])
-		if it.most<it.ahead:
-			c.say("light: it can’t go ahead (%s) further than it ever lets itself get (most, %s)." % [it.ahead,it.most])
-		for key in ["says","waits"]:
-			it[key] = spoken(c,light,key,here)
-		for key in ["title","follow","on","leave","joined","left","arrived","gone"]:
-			it[key] = spoken(c,light,key,here,SPOKEN)
-		out["light"] = it
-	else:
-		c.say("light is missing, or isn’t a list of names and values.")
-	out["tables"] = tables(c,source,residents,func(row,where):
-		c.only(row,["who","what","says","asks","mutters","mended","again","word"],where)
-		var one := {"who":row.get("who",""),"what":c.text(row,"what",where),"says":spoken(c,row,"says",where),"asks":spoken(c,row,"asks",where),"mutters":c.lines(row,"mutters",where,SPOKEN,{}),
-			"mended":spoken(c,row,"mended",where,SPOKEN),"again":spoken(c,row,"again",where,SPOKEN)}
-		if one.says.length()+one.asks.length()>LINE+20:
-			c.say("%s: says and asks are said together, and are too long for that." % where)
-		if row.has("word"):
-			one["word"] = spoken(c,row,"word",where)
-		if one.who==out.teller:
+	var when: Dictionary = c.group(source,"when","the file")
+	c.only(when,["gap","most","stays","alone","rests"],"when")
+	out.when = {"gap":c.numbers(when,"gap",2,"when"),"most":c.whole(when,"most","when",1),"stays":c.number(when,"stays","when",.05,5),
+		"alone":c.number(when,"alone","when",1,3600),"rests":c.number(when,"rests","when",0,5)}
+	if out.when.gap.size()!=2 or out.when.gap[0]<1 or out.when.gap[1]<out.when.gap[0]:
+		c.say("when: gap is the shortest and the longest wait in seconds, like [90, 480].")
+		out.when.gap = [90.0,480.0]
+	if out.when.most>AILING_MOST:
+		c.say("when: %d is more lights than can be told from each other. %d is the most." % [out.when.most,AILING_MOST])
+	var light: Dictionary = c.group(source,"light","the file")
+	var here := "light"
+	c.only(light,["about","round","ahead","most","beside","right","doubts","rests","strayed","there","far","sinks","title","says","waits","follow","on","leave","joined","left","arrived","before","gone"],here)
+	var it := {"about":c.point(light,"about",here)}
+	for one in [["round",2,40],["ahead",2,8],["most",3,10],["beside",.5,4],["right",-1,1],["doubts",.05,3],["rests",.1,5],["strayed",1.5,15],["there",1,8],["far",12,80],["sinks",.1,10]]:
+		it[one[0]] = c.number(light,one[0],here,one[1],one[2])
+	if it.most<it.ahead:
+		c.say("light: it can’t go ahead (%s) further than it ever lets itself get (most, %s)." % [it.ahead,it.most])
+	for key in ["says","waits"]:
+		it[key] = spoken(c,light,key,here)
+	for key in ["title","follow","on","leave","joined","left","arrived","before","gone"]:
+		it[key] = spoken(c,light,key,here,SPOKEN)
+	out.light = it
+	for row in rows(c,source,"people","the file",["who","word","falls"]):
+		var who := c.text(row,"who","people")
+		var where := '"%s"' % who
+		if residents is Dictionary and not known.has(who):
+			c.say('people: there is no resident "%s" in residents.json.%s' % [who,c.guess(who,known.keys())])
+		if who==out.teller:
 			c.say("%s sends Healers to the others, so somebody else has to be hurt." % where)
-		return one)
+		if out.people.any(func(other): return other.who==who):
+			c.say("people: %s is there twice." % where)
+		var one := {"who":who,"word":c.fill(spoken(c,row,"word",where),places,where),"falls":[]}
+		if one.word.length()>SAID:
+			c.say("%s: with the names filled in, word is too long to be read." % where)
+		for fall in rows(c,row,"falls",where,["at","up","tale","way"]):
+			var made := {"at":c.point(fall,"at",where),"up":spoken(c,fall,"up",where,SPOKEN),"tale":spoken(c,fall,"tale",where),"way":PackedVector2Array()}
+			for step in fall.get("way") if fall.get("way") is Array else []:
+				if step is Array and step.size()==2:
+					made.way.append(Vector2(step[0],step[1]))
+			if made.way.size()<2 or made.way[0].distance_to(it.about)>12 or made.way[-1].distance_to(made.at)>3:
+				c.say("%s: way should lead from the font to where they lie. tools/ailing_ways.gd finds it." % where)
+				made.way = PackedVector2Array([it.about,made.at])
+			one.falls.append(made)
+		if one.falls.is_empty():
+			c.say("%s: falls should say where and how they fall, once at least." % where)
+			continue
+		out.people.append(one)
+	if out.people.is_empty():
+		c.say("people: somebody has to be there to be hurt.")
 	return out
 
 # What innkeepers have heard (hearsay.gd).

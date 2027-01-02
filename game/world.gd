@@ -33,6 +33,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Beckon = preload("res://beckon.gd")
+const Beckons = preload("res://beckons.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
 const Dragged = preload("res://dragged.gd")
@@ -104,8 +105,8 @@ var coach                    # Barrow, who is no traveller but may be bitten and
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
-var ailing                   # whoever has hurt themselves today, in the same way (ailing.gd)
-var beckon                   # and the light that fetches a Healer to them (beckon.gd)
+var ailing                   # whoever lies hurt in the farms and the woods, in the same way (ailing.gd)
+var beckon                   # and the lights that fetch a Healer to them (beckons.gd)
 var hill := Barley.Toll.new()      # how many of the red ones have fallen today (barley.gd)
 var news_count := 0
 const NEWS_KEPT := 16
@@ -453,7 +454,7 @@ func _init(map,place=false):
 	folk.weather = weather
 	coach = Coach.new(habitat,folk,weather)
 	ailing = Ailing.new(folk,habitat.motion)
-	beckon = Beckon.new(folk,ailing)
+	beckon = Beckons.new(folk,ailing)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)
@@ -1189,30 +1190,41 @@ func live():
 		return
 	folk.step(DT,clock.hour,near,held)
 	coach.step(DT,clock.day,near,held)
-	ailing.step(DT,clock.day,near,held)
-	var led: Guest = people.get(beckon.who) if beckon.who else null
-	beckon.step(DT,clock.day,near,led.book if led and led.peer else null)
-	for bed in ailing.bodies():
-		if bed.fight.player.grows:
-			grew(bed)
-	if ailing.well:
-		mended()
+	ailing.step(DT,clock.day,near,healers)
+	beckon.step(DT,near,book_of)
+	for who in ailing.changed:
+		if people.has(who):
+			people[who].changed = true
+			people[who].dirty = true
+	ailing.changed.clear()
 	if coach.fight and coach.fight.player.grows:
 		grew(coach)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
-# Somebody who had hurt themselves is well again. Whoever did something for it is thanked.
-func mended():
-	for one in ailing.well:
-		for who in one[1]:
-			var g: Guest = people.get(who)
-			if g and g.peer and not g.book.spared:
-				Ailing.teach(g.book,one[0].row,today())
-				g.changed = true
-				g.dirty = true
-				remember("mended",{"who":who,"whom":Ailing.called(one[0].id),"what":one[0].row.what})
-	ailing.well.clear()
+# Every Healer who is here, for whoever lies hurt and waits for one (ailing.gd).
+func healers() -> Dictionary:
+	var out := {}
+	for g: Guest in people.values():
+		if g.peer and not g.dream and g.book.profession=="Healer":
+			out[g.who] = g.book
+	return out
+
+func book_of(who: String):
+	var g: Guest = people.get(who)
+	return g.book if g and g.peer else null
+
+# A hand has brought one of them back. Everybody who had theirs in it has done it.
+func brought_back(bed,lifted: Array):
+	var hands_ := {}
+	for h: Guest in people.values():
+		if h.peer and h.fight.get_instance_id() in lifted and not Ailing.learned(h.book,today()):
+			hands_[h.who] = h.book
+			h.changed = true
+			h.dirty = true
+			draw.note(h.who,bed.at)
+			remember("raised",{"who":Ailing.called(bed.id),"helper":h.who})
+	ailing.raised(bed,hands_,clock.day)
 
 # The kneeling company's fire (sunfire.gd): who stands there with what in their hand.
 func rekindle(everybody: Array):
@@ -1984,6 +1996,8 @@ const HELP_NEAR := 24.0
 func helpers():
 	if coach.fight and coach.lies():
 		coach.fight.player.help = Care.combined(hands_near(coach.fight))
+	for bed in ailing.bodies():
+		bed.fight.player.help = Care.combined(hands_near(bed.fight))
 	for g in people.values():
 		var p = g.fight.player
 		if p.health>0:
@@ -2044,9 +2058,13 @@ func offer(g: Guest):
 	# Barrow asks for real hands.
 	if coach.fight and not g.dream:
 		patients.append(coach.fight)
-	if ailing.beds and not g.dream:
-		for bed in ailing.bodies():
-			patients.append(bed.fight)
+	# And so does whoever lies in the fields, of one Healer each day (ailing.gd).
+	if ailing.beds and not g.dream and g.active and f.care.equipped(g.book):
+		if not Ailing.learned(g.book,today()):
+			for bed in ailing.bodies():
+				patients.append(bed.fight)
+		elif ailing.enough(g.book,f.motion.point,g.direction.normalized(),today()):
+			g.changed = true
 	if f.care.practice_patient:
 		patients.append(f.care.practice_patient)
 	var patient = f.care.press(g.book,g.direction,g.active,patients,DT)
@@ -2060,10 +2078,12 @@ func offer(g: Guest):
 	# Save both sides of a raise immediately.
 	var raised: bool = f.care.raised
 	g.dirty = g.dirty or raised
-	for other in close+([coach] if coach.fight else [])+ailing.bodies():
-		if other is Ailing.Bed:
-			ailing.given(other,g.who,f.care.last_amount if other.fight==patient else f.care.shared_care.get(other.fight.get_instance_id(),0.0))
-			continue
+	for bed in ailing.bodies():
+		if bed.fight==patient:
+			if raised:
+				brought_back(bed,f.care.lifted)
+			return
+	for other in close+([coach] if coach.fight else []):
 		if other.fight==patient:
 			other.dirty = other.dirty or raised
 			if raised:

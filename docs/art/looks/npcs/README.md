@@ -58,6 +58,23 @@ What each one says came first. Many had already said what they are. Nobody's voi
 | **Seren**, tidekeeper | Alder, about 30. Black hair to the waist, silver leaves, sea colours | One brow a little higher than the other. "Shut one eye. Now the other." |
 | **Ommet**, brain surgeon | Halfling, past 70. White curls, brows like hedges, great side whiskers, the mirror | Every self-taught surgeon should look like this |
 
+### The farms and the woods, since 0.124
+
+Ten people nobody needs for anything, so that they can fall and be raised by a Healer. All have faces of the later three, which no other resident has.
+
+| Who | Now | Why |
+| --- | --- | --- |
+| **Dunstan**, barley farmer | Human, past 70, dark, white brows, a straw hat | He drills his barley. "The middle's only barley, but the edges are work" |
+| **Pask**, turnip grower | Halfling, about 60, pink, white hair cropped short, plum | He knows every turnip, and about the swede |
+| **Ebba**, who ploughs | Knott, about 30, her head shaved to the crown, two thin plaits, slate blue | They had an ox. "He looked at the field, and he looked at me, and he went home" |
+| **Merrit**, bean rows | Alder, about 30, black hair to the shoulders, pea green | He listens to beans |
+| **Bettany**, cabbages | Frosk, mint with red eyes, an apron | She guards them by being larger than a stoat |
+| **Gorse**, walls and ditches | Dwarf, about 60, grey plaits pinned up, mustard | She does two things at once, and neither of them |
+| **Yarrow**, hunter | Minou, white with a dark mask, blue eyes, forest green | She stands so still that something nested |
+| **Colm**, who sets snares | Frosk, orange with turquoise eyes, moss | He hides them very well. He can't find them either |
+| **Mirel**, who hunts hares | Halfling, about 30, a long black plait, a brown knitted cap | "Get down! … No, you're all right. I thought you were taller" |
+| **Ivo**, hunter, he says | Human, about 25, black hair swept back, bottle green | He has hit the gatepost twice |
+
 ### Cedarhearth, the roads and Tamarak
 
 | Who | Now | Why |
@@ -207,6 +224,7 @@ To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` 
 - **Cloth.** [cloth_masks.py](../../../../tools/looks/cloth_masks.py) says where the three cloths are on each painted figure, by place and colour. The shader keeps the painter's folds, weave, gold thread and turns of colour, and puts the dye under them. Varn's scars are painted by the same script.
 - **How wide a hat is** comes from `SKULL` in headgear.gd. Measure a new head above its ears: both Halfling rows were once taken across them, and every hat stood off their temples like a bowl.
 - **A circlet** is drawn tight round the head it is on (`girth` in headgear.gd): against the skin of the forehead and over the hair, which is pressed down beneath it and nowhere else. On a Halfling it passes above the ears.
+- **A Minou's hat** sits on the head like anybody's, with a bound hole for each ear, as wide as that Minou's ear is where it comes through (`holed` in headgear.gd).
 - **Under a hat** the hair draws in only down to the rim ([the nape used to be ragged](../hair/README.md#hoods-hats-and-helms)). Below it plaits, tails and beards hang as they were. It works for every hairstyle, with no new files, so a traveller could wear a hat one day: `Headgear.wear(skeleton, body, "straw", ["b08d50", "5a3d2a"])`.
 - **The child** is the Human man's figure on a ten-year-old's bones ([child.py](../../../../tools/looks/child.py)). Every bone has a length, breadth and depth of its own, and the clothes go along. The same walk and run play on them, and he shares the man's pictures.
 - **Three's blankets** are three sheets of cloth dropped on the Human man as he sits, in a cloth simulation, and fixed to his bones where they came to rest ([blankets.py](../../../../tools/looks/blankets.py)). They are for somebody who stays sitting: `"blankets": true`, on `human_m`. If [sitting.gd](../../../../game/sitting.gd) changes, they have to be dropped again.
@@ -246,7 +264,7 @@ Linux with software drawing, each run alone. **Nothing has been tried on a Mac, 
 - **They all wear the traveller's cut.** Only the colours, aprons and hats differ. New clothes for a trade would be the next step.
 - **Spears, shields and bows are the old blocky ones,** and stand beside the soldiers more than in their hands, as before.
 - **Orris shows from the chest up behind his bar.** You can see him and talk to him. A box to stand on would suit him.
-- **From straight above, a hat hides a face.** The Minou's sit far back so that their eyes show from the game's angle.
+- **From straight above, a hat hides a face.** From the game's own angle the eyes still show.
 - **Aprons are one sheet,** flat from the side.
 - **At a run a hand would go through the shield.** The soldiers stand guard and never run.
 - **Sunlight painted into the cloth stays warm,** so a pale cloak has a yellow edge where the painting had one.

@@ -71,7 +71,7 @@ static func wanted(book,day: int) -> Array:
 			"picture":"note","tint":Color("f6c269")})
 	# Whom a Healer has heard of, and what somebody would like for supper, for whoever fishes.
 	for pair in Ailing.wanted(book,day):
-		out.append({"id":"ailing "+pair[0],"title":Ailing.filled(Ailing.DATA.wish,pair[1]),"who":pair[0],"line":called(pair[0])+" is hurt","note":quoted(pair[1].says),
+		out.append({"id":"ailing "+pair[0],"title":Ailing.DATA.wish.format({"who":called(pair[0])}),"who":pair[0],"line":"So says "+called(Ailing.DATA.teller),"note":quoted(pair[1].word),
 			"picture":"aid","tint":Color("e7ddc4")})
 	if Angling.has_rod(book):
 		for pair in Supper.wanted(book,day):

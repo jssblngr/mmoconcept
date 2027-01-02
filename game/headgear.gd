@@ -20,13 +20,11 @@ const SKULL := {
 	"dwarf_m": [.0,1.391,-.029,.092,.101], "dwarf_f": [.009,1.366,.0,.077,.098],
 	"halfling_m": [.013,1.109,-.008,.070,.095], "halfling_f": [.008,1.059,-.019,.073,.083],
 	"zo_m": [.0,2.136,-.002,.101,.113], "zo_f": [.0,2.109,-.042,.096,.103],
-	# Their eyes are high, so theirs are the skulls lifted 3 cm: a hat sits up between the ears.
-	"fen_m_1": [.004,1.826,-.047,.082,.108], "fen_m_2": [.005,1.827,-.044,.080,.104], "fen_m_3": [.004,1.825,-.043,.091,.102],
-	"fen_m_4": [.005,1.825,-.043,.107,.105], "fen_m_5": [.005,1.824,-.051,.077,.116],
-	"fen_m_6": [.005,1.824,-.043,.095,.103], "fen_m_7": [.005,1.829,-.047,.090,.110], "fen_m_8": [.004,1.829,-.044,.083,.105],
-	"fen_f_1": [.006,1.773,-.006,.083,.103], "fen_f_2": [.006,1.775,-.001,.079,.095], "fen_f_3": [.005,1.776,-.005,.089,.102],
-	"fen_f_4": [.006,1.771,.002,.098,.097], "fen_f_5": [.005,1.775,-.007,.077,.107],
-	"fen_f_6": [.006,1.772,.004,.093,.095], "fen_f_7": [.006,1.773,-.005,.089,.105], "fen_f_8": [.005,1.772,-.005,.076,.107],
+	# Between the ears and under them, which go out through the hat (holes).
+	"fen_m_1": [.005,1.788,-.031,.068,.081], "fen_m_2": [.004,1.789,-.032,.073,.080], "fen_m_3": [.004,1.788,-.031,.078,.078], "fen_m_4": [.004,1.788,-.029,.081,.075],
+	"fen_m_5": [.005,1.784,-.032,.069,.087], "fen_m_6": [.005,1.788,-.031,.077,.078], "fen_m_7": [.004,1.790,-.031,.076,.083], "fen_m_8": [.004,1.790,-.031,.072,.080],
+	"fen_f_1": [.006,1.735,.009,.078,.080], "fen_f_2": [.006,1.737,.009,.070,.077], "fen_f_3": [.006,1.738,.012,.069,.073], "fen_f_4": [.006,1.734,.010,.084,.078],
+	"fen_f_5": [.005,1.737,.009,.072,.083], "fen_f_6": [.006,1.735,.012,.076,.075], "fen_f_7": [.006,1.736,.011,.075,.078], "fen_f_8": [.005,1.734,.010,.070,.082],
 }
 const LEVELS := 5         # at which a head is measured for a band
 const THICK := .07        # of a band: this much of what its rings say
@@ -44,9 +42,9 @@ const HATS := {
 		[1.035,.055,"steel",DARK,1.0],[1.04,.072,"steel",DARK,1.0],[1.01,.074,"steel",STEEL,.7],
 		[1.15,.080,"steel",STEEL,1.0],[1.34,.092,"steel",STEEL,1.04],[1.48,.104,"steel",STEEL,1.12],[1.495,.110,"steel",DARK,1.2],[1.46,.110,"steel",DARK,.6],[1.15,.090,"steel",STEEL,.42],[1.0,.082,"steel",STEEL,.35]]},
 	"straw": {"rim": .072, "tilt": .12, "sides": 24, "rings": [
-		[.0,-.034,"straw",null,1.05],[.45,-.032,"straw",null,1.05],[.80,-.020,"straw",null,1.0],[.97,.010,"straw",null,.98],[1.02,.050,"straw",null,.92],
-		[1.05,.051,"cloth","band",1.0],[1.06,.076,"cloth","band",.9],[1.04,.078,"straw",null,.75],
-		[1.30,.078,"straw",null,1.0],[1.72,.086,"straw",null,1.05],[2.08,.104,"straw",null,1.08],[2.10,.108,"straw",null,.8],[1.70,.092,"straw",null,.5],[1.0,.084,"straw",null,.36]]},
+		[.0,-.022,"straw",null,1.05],[.42,-.020,"straw",null,1.05],[.74,-.010,"straw",null,1.0],[.90,.014,"straw",null,.98],[.95,.050,"straw",null,.92],
+		[.97,.051,"cloth","band",1.0],[.98,.074,"cloth","band",.9],[.97,.076,"straw",null,.75],
+		[1.20,.076,"straw",null,1.0],[1.50,.083,"straw",null,1.05],[1.78,.097,"straw",null,1.08],[1.80,.101,"straw",null,.8],[1.48,.089,"straw",null,.5],[.90,.082,"straw",null,.36]]},
 	"cap": {"rim": .080, "tilt": .12, "sides": 24, "rings": [
 		[.0,-.030,"knit",null,1.05],[.34,-.028,"knit",null,1.05],[.70,-.012,"knit",null,1.0],[.92,.014,"knit",null,1.0],[1.0,.046,"knit",null,.92],
 		[1.01,.048,"knit",null,.6],[1.10,.052,"knit",null,1.08],[1.13,.070,"knit",null,1.05],[1.09,.090,"knit",null,.95],[.97,.094,"knit",null,.6],[.86,.086,"knit",null,.35]]},
@@ -60,12 +58,17 @@ const HATS := {
 	"circlet": {"rim": .092, "tilt": .10, "sides": 40, "over": true, "rings": [
 		[.94,.082,"cloth","band",.6],[1.0,.082,"cloth","band",1.4],[1.005,.087,"cloth","band",1.3],[.985,.088,"cloth",null,1.0],[.995,.096,"cloth",null,1.05],[.99,.104,"cloth",null,1.05],[1.01,.105,"cloth","band",1.4],[1.005,.110,"cloth","band",1.3],[.94,.111,"cloth","band",.5]]},
 }
-# A Minou's brow is high and their ears are where the crown goes: a narrower brim, pushed
-# further back, or it hides their eyes from above. A Halfling's hat is a size smaller. How
-# wide the brim is, how much further back it sits, and how much higher.
-const FIT := {"fen": [.56,.27,.004], "halfling": [.90,.07,.010]}
-# The same for a band: a Halfling's has to pass above their ears, so it sits high and level.
-const BAND_FIT := {"fen": [1.0,.27,.004], "halfling": [1.0,-.05,.032]}
+# A Minou's brow is high: a narrower brim, pushed a little further back, or it hides their eyes
+# from above. A Halfling's hat is a size smaller. How wide the brim is, how much further back it
+# sits, and how much higher.
+const FIT := {"fen": [.50,.14,.010], "halfling": [.90,.07,.010]}
+# The same for a band: a Halfling's has to pass above their ears, so it sits high and level, and
+# a Minou's in front of theirs.
+const BAND_FIT := {"fen": [1.0,.27,.042], "halfling": [1.0,-.05,.032]}
+# A hole in a hat is this much wider than the ear that comes out of it, and its edge is bound.
+# HOLES is how fine the picture of them is, round the hat and from ring to ring.
+const HOLES := Vector2i(128,4)
+const FAR := .03
 static var _made := {}
 static var _paint: ShaderMaterial
 
@@ -95,6 +98,8 @@ static func wear(skeleton: Skeleton3D,body: String,hat: String,colours := []) ->
 		piece.mesh = turned(bone,HATS[hat],colours,fit,girth(skeleton,bone,HATS[hat],fit))
 	else:
 		piece.mesh = made(bone,hat,colours,fit)
+		if skeleton.find_bone("EarL")>=0:
+			piece.material_override = holed(skeleton,bone,piece.mesh,HATS[hat])
 	seat.add_child(piece)
 	piece.transform = skeleton.get_bone_global_rest(skeleton.find_bone("Head")).affine_inverse()
 	piece.layers = skeleton.get_node("Outfit").layers
@@ -165,6 +170,7 @@ static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array,girths 
 			# less of it to go round, so it narrows in four gores, as a knitter takes in stitches.
 			var u := .5+(absf(fposmod(s*4.0/sides,2.0)-1.0)-.5)*minf(ring[0],1.0)
 			batch.set_uv((STUFF[ring[2]]+Vector2(.02+.96*u,.98-.96*down))*.5)
+			batch.set_uv2(Vector2(s/float(sides),i/(rings.size()-1.0)))
 			batch.set_smooth_group(0)
 			batch.add_vertex(lean*Vector3(bone[0]+out.x,bone[1]+ROOM+fit[2]-ring[1]-sag,bone[2]+out.y))
 	for i in rings.size()-1:
@@ -176,6 +182,84 @@ static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array,girths 
 	batch.generate_normals()
 	batch.set_material(paint())
 	return batch.commit()
+
+# The hat's paint with a hole where each ear goes through. A small picture, laid round the hat,
+# says how far every place on it is from the ears, as wide as they are at that height.
+static func holed(skeleton: Skeleton3D,bone: Array,hat: ArrayMesh,about: Dictionary) -> ShaderMaterial:
+	var key := [hat.get_instance_id(),"holes"]
+	var kept: WeakRef = _made.get(key)
+	if kept and kept.get_ref():
+		return kept.get_ref()
+	var ears := outlines(skeleton.get_node("Face"),bone[0])
+	var points: PackedVector3Array = hat.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var across: int = about.sides+1
+	var tall: int = (about.rings.size()-1)*HOLES.y
+	var picture := Image.create_empty(HOLES.x,tall,false,Image.FORMAT_L8)
+	picture.fill(Color.WHITE)
+	for y in tall:
+		var ring := (y+.5)/HOLES.y
+		for x in HOLES.x:
+			var side: float = (x+.5)/HOLES.x*about.sides
+			var at := int(ring)*across+int(side)
+			var p := points[at].lerp(points[at+1],fposmod(side,1.0)).lerp(points[at+across].lerp(points[at+across+1],fposmod(side,1.0)),fposmod(ring,1.0))
+			var off := away(ears[0 if p.x<bone[0] else 1],p)
+			if off<FAR:
+				picture.set_pixel(x,y,Color.from_hsv(0,0,.5+.5*off/FAR))
+	var out: ShaderMaterial = paint().duplicate()
+	out.shader = load("res://art/painted_wear_ears.gdshader")
+	out.set_shader_parameter("holes",ImageTexture.create_from_image(picture))
+	out.set_shader_parameter("reach",FAR)
+	_made[key] = weakref(out)
+	return out
+
+const SLICE := .008
+# Both ears, a slice at a time: by height, the line round each from above.
+static func outlines(head: MeshInstance3D,middle: float) -> Array:
+	var arrays := head.mesh.surface_get_arrays(0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var each: int = arrays[Mesh.ARRAY_BONES].size()/points.size()
+	var ear := PackedByteArray()
+	for i in points.size():
+		var share := 0.0
+		for k in each:
+			if head.skin.get_bind_name(arrays[Mesh.ARRAY_BONES][i*each+k]).begins_with("Ear"):
+				share += arrays[Mesh.ARRAY_WEIGHTS][i*each+k]
+		ear.append(1 if share>.5 else 0)
+	var found := [{},{}]
+	for i in index.size():
+		var from := index[i]
+		var to := index[i+1 if i%3<2 else i-2]
+		if ear[from] and ear[to]:
+			var a := points[from]
+			var b := points[to]
+			for level in range(ceili(minf(a.y,b.y)/SLICE),floori(maxf(a.y,b.y)/SLICE)+1):
+				var on := a.lerp(b,clampf(inverse_lerp(a.y,b.y,level*SLICE),0.0,1.0)) if a.y!=b.y else a
+				found[0 if on.x<middle else 1].get_or_add(level,PackedVector2Array()).append(Vector2(on.x,on.z))
+	for side in found:
+		for level in side:
+			side[level] = Geometry2D.convex_hull(side[level])
+	return found
+
+# How far a place is from an ear, less than nothing inside it. Only from as much of the ear as
+# stands clear of the hat there: its root runs on beneath the crown, and would be a slit in it.
+static func away(ear: Dictionary,p: Vector3) -> float:
+	var level := p.y/SLICE
+	var here := off_ear(ear,level,p)
+	return here if here>=FAR else maxf(here,off_ear(ear,level+1.0,p))
+
+static func off_ear(ear: Dictionary,level: float,p: Vector3) -> float:
+	return lerpf(off_slice(ear,floori(level),p),off_slice(ear,floori(level)+1,p),fposmod(level,1.0))
+
+static func off_slice(ear: Dictionary,level: int,p: Vector3) -> float:
+	var line: PackedVector2Array = ear.get(level,PackedVector2Array())
+	if line.size()<4:
+		return FAR
+	var at := Vector2(p.x,p.z)
+	var out := INF
+	for i in line.size()-1:
+		out = minf(out,at.distance_to(Geometry2D.get_closest_point_to_segment(at,line[i],line[i+1])))
+	return clampf(-out if Geometry2D.is_point_in_polygon(at,line) else out,-FAR,FAR)
 
 # How far out a head and the hair pressed to it are, on every side, at a few heights from a
 # band's upper edge to its lower: the outline of both with every hollow bridged, as something drawn tight would have it.

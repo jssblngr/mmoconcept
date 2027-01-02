@@ -3767,6 +3767,31 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.124 · A hand in the barley
+
+Version 0.124.0, protocol 115, archive 36, tile check `d86ef9b6f557`. Spoilers for Healers. [What was decided](decisions.md#2-january--a-hand-in-the-barley)
+
+**Mac route, ten minutes alone** (F5), with a Healer whose ember is lit.
+1. **Stand by the font** in Pebblewick and do something else meanwhile. A small light should turn up within eight minutes, often sooner. Is that too long to hang about, or right for something that happens by itself?
+2. **Press E beside it, and follow it.** It is a walk of one to two minutes. Is that pleasant, or a chore you'd skip the third time? Did anything on the way bite you badly?
+3. **Raise whoever lies there.** Press into them as into a fallen friend. Read what they say, then talk to them: they tell you once how it happened.
+4. **Go back to the font and wait again.** No light should come for you before the next day of the world.
+5. **Walk through both farms and the woods by day,** and talk to a few of the ten. Do they belong? [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+6. **As a Fighter, or with the ember out,** nobody should fall and there should be no light.
+
+**With friends, two or three Healers at once.** Each should have a light of their own before long. Then follow one of them together and raise the same person: both should learn from it, and both have had theirs for the day.
+
+![Dunstan is back on his feet](art/healing/fallen-farmer-up.jpg)
+
+- **`tests/ailing.gd`,** eighteen seconds: that none of the ten teaches, sells, keeps an inn or is part of anything else; that each place is open ground a Healer can come up to, and the whole way there is walkable; how long the first fall takes with one Healer waiting and with three, forty times each; never more fallen than Healers waiting, and never more than six with forty of them; never where somebody would see it; that a Fighter's hand does nothing; a new Healer raising all ten at both of their places; once a day each, whatever a client says and after signing in again; two at once; the neighbours; what is said of it; and solo play.
+- **`tests/beckon.gd`,** the lights: what it asked of one in 0.122, and that three Healers standing in one spot each get another light, are led to three places at once, and can let theirs go; that six can be told from each other; somebody else being quicker; and every one of the twenty ways on foot. The longest takes 124 seconds, and the light is never more than 6 m off.
+- **Is it safe?** A script that isn't kept sent a Healer of ten ranks, who never fights back, along all twenty ways in the living world. By day the worst left 60 of 104 Health, by night 15, on the way to Gorse past three stoats and a bristleback. The ways go wider round those now, and Gorse's first place was moved. With that everybody arrives, and the worst is 81 of 104 by day and 76 by night. Nothing comes near anybody who stands at any of the places for two minutes.
+- **Found on the way:** the ten had nothing to say to somebody who came back, which `folk` caught. And online a Healer's own game went on offering **E** at a light after they had had theirs, for the server to refuse: a client is never told which day a mark is from.
+- **Expectations changed on purpose:** `cast` (up to twelve of a people, where it was ten, now that there are 79 residents), `content` (the new file), `chunking` (the version), and `tools/wisp.sh` (it passes over as many lights of the village's own as there are).
+- **Looked at** in pictures: three lights by the font, Dunstan in his barley with his light over him and on his feet again, and all ten people.
+- **Known:** Mirel's cap sits on her like a bowl. Every hat is too wide on a Halfling. It is being put right separately.
+- **Not tried on a Mac,** and nobody has played it.
+
 ## 0.123 · Five more for each people
 
 Version 0.123.0 and protocol 114: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)

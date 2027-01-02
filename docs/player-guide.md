@@ -409,7 +409,7 @@ You learn from a fight as far as your own part in it went. If a much stronger fr
 
 A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. Mend while the fight lasts if you can. If it is over before you get there, the wounds are still worth closing, for a little while and for a little less. The harder the blow that felled your companion, the more there is to learn from raising them.
 
-**If you are on your own, somebody will have hurt themselves.** Every day it is somebody in Pebblewick and somebody further off. They sit down and say so, and Sella knows who it is in the village. Or look for a small light near the font. While your ember burns you can press **E** beside it and follow it there. It waits for you. Press into them as you would into a friend. You learn from it once a day.
+**If you are on your own, wait by the font.** Farmers and hunters round Pebblewick fall now and then, and their small light comes to fetch a Healer. While your ember burns you can press **E** beside it and follow it there. It waits for you. Press into whoever lies there as you would into a fallen friend. You can bring one of them back each day of the world, which is an hour and forty minutes, and you learn from it. If more of you are waiting, more lights will come. Sella knows whose they are.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 

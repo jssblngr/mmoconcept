@@ -1,39 +1,45 @@
 extends RefCounted
 
-# Who has hurt themselves today (0.122, data/ailing.json). A Healer who plays alone had
-# nobody to mend but Sella's sore hand and Barrow, and so learned next to nothing
-# (docs/review-0.120-hundred-hours.md). Now somebody in the village is always hurt, and so is
-# somebody further off.
+# Who lies hurt in the farms and the woods (0.124, data/ailing.json), so that a Healer has
+# somebody to raise. Until 0.122 it was somebody in the village, and two a day for everybody.
 #
-# Who and how is worked out from the day of the world alone, the same for everybody. They sit
-# down where they are and say so, and are mended as a friend is: by a hand with an ember in
-# it, and Spirit (care.gd). While somebody is within sight they have a body to lay a hand on, as
-# Barrow has (coach.gd). Nothing bites them, and they never fall.
+# Now only farmers and hunters fall, whom nobody needs for anything else: nobody who teaches,
+# sells or keeps an inn. They fall at no set time, where they work, when nobody is looking, and
+# lie there until a Healer brings them back. Their own light goes to the font for help meanwhile
+# (beckons.gd).
 #
-# Once they are well they get up. Some time later it goes again, so that there is something
-# left for the next Healer. Each Healer learns from it once a day at most, what their next
-# lesson takes (wardrobe.gd thank), whoever it was and however often: a day of the world is an
-# hour and forty minutes.
+# How many: never more than there are Healers waiting for one, and the more of them wait the
+# sooner the next one falls. Each Healer raises one of them a day of the world, which is an hour
+# and forty minutes, and learns from it what their next lesson takes (wardrobe.gd thank). Whoever
+# lays hands on the same one together has each raised them. After that they are not waiting any
+# more, no light wants anything of them, and their hands pass over whoever else lies there. So
+# nobody can take all of them, and with nobody waiting nobody falls.
+#
+# While anybody is within sight they have a body to lay a hand on, as Barrow has (coach.gd).
+# Nothing bites them. Whoever lies there too long is fetched in by the neighbours, unseen.
 #
 # Decided where the record lives: on the server online, here in solo play. Nothing of it is
-# saved but, with the traveller, that they have learned from it today (needs.gd errands).
+# saved but, with the traveller, that they have raised somebody today (needs.gd errands).
 
 const Content = preload("res://content.gd")
-const Needs = preload("res://needs.gd")
-const Supper = preload("res://supper.gd")
 const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Motion = preload("res://motion.gd")
+const Care = preload("res://care.gd")
+const Needs = preload("res://needs.gd")
 const WHO := "@ailing "         # as wounds and hands know them. No traveller can be called that
 const KEY := "ailing "          # before whom, among what a Healer has been told of today
-const DONE := " done"
+const DONE := KEY+"done"        # that they have raised one of them today,
+const ENOUGH := KEY+"enough"    # and been told why they can't raise another
 const WATCHED := 90.0           # with nobody this near they have no body
-const ALONE := 20.0             # seconds after the last of them has gone
+const UNSEEN := 75.0            # and with nobody this near they can fall, or be fetched in
 const GLANCE := .5
-const SITS := 6.0               # seconds they are made to sit for at a time
+const LATER := 10.0             # seconds until another try, when somebody is looking everywhere
+const TOUGH := 100.0
+const EASY: float = preload("res://coach.gd").EASY      # as deep a fall as any Healer can raise
 static var DATA: Dictionary = Content.data("ailing")
 
-# One of them, with what world.gd asks of anybody a Healer has mended.
+# One who lies there, with what world.gd asks of anybody a Healer has raised.
 class Bed:
 	var who := ""
 	var peer := 1
@@ -42,168 +48,242 @@ class Bed:
 	var fall := {}
 	var sores := []
 	var id := ""
-	var row := {}
-	var gave := {}              # healer -> Health they have put in
-	var alone := 0.0
+	var row := {}               # who they are,
+	var spot := {}              # and where and how they fell (ailing.json falls)
+	var at := Vector2.ZERO
+	var since := 0.0            # the time of the world then
+	var led := ""               # whom their light is bringing (beckons.gd)
+	var up := false             # no longer lies there,
+	var by := []                # and who saw to it. Nobody: the neighbours
 
 var folk                        # folk.gd
 var land                        # motion.gd of the world
 var beds: Array = []
-var day := -1
+var day := 0
 var rests := {}                 # id -> the time of the world until which they are well
-var well := []                  # [bed, [healers]] of whoever has just been mended, for the world to see to
+var tales := {}                 # id -> [how they fell, the time of the world until which they tell of it]
+var waiting := 0                # Healers who have raised nobody today
+var wait := 0.0                 # seconds until the next of them falls, for one who waits
+var idle := 0.0                 # seconds for which nobody has waited
+var changed := []               # whose record is no longer as it was told them
+var rng := RandomNumberGenerator.new()
 var _look := 0.0
+var _last := {}                 # id -> where they last fell
 
 func _init(company,ground):
 	folk = company
 	land = ground
+	rng.randomize()
+	wait = gap()
 
-static func today(on: int) -> Dictionary:
-	return Supper.drawn(DATA.tables,on,31)
+static func row(id: String) -> Dictionary:
+	for one in DATA.people:
+		if one.who==id:
+			return one
+	return {}
 
-# Whether they are hurt at this moment, whoever is near.
-func hurts(id: String,now: float) -> bool:
-	return today(floori(now)).has(id) and now>=rests.get(id,-1e9)
+func gap() -> float:
+	return rng.randf_range(DATA.when.gap[0],DATA.when.gap[1])
 
-# For whoever talks to people (services.gd): who is hurt, and how.
+func bed(id: String) -> Bed:
+	for b in beds:
+		if b.id==id:
+			return b
+	return null
+
+# For whoever talks to people (services.gd): who lies there, and who tells of having done.
 func report(now: float) -> Dictionary:
-	var out := {}
-	var all := today(floori(now))
-	for id in all:
-		if hurts(id,now):
-			out[id] = all[id]
+	var out := {"lie":beds.map(func(b): return b.id),"tell":{}}
+	for id in tales:
+		if now<tales[id][1]:
+			out.tell[id] = tales[id][0]
 	return out
 
 # Everybody with a body, for whoever lays hands on them.
 func bodies() -> Array:
 	return beds.filter(func(b): return b.fight!=null)
 
-# people: where every living traveller is, out of doors. held: who is being spoken to (folk.gd).
-func step(dt: float,now: float,people: Array,_held: Dictionary):
-	if floori(now)!=day:
-		for b in beds:
-			vanish(b)
-		day = floori(now)
-		beds.clear()
-		rests.clear()
-		var all := today(day)
-		for id in all:
-			if Residents.PEOPLE.has(id) and folk.lives.has(id):
-				var b := Bed.new()
-				b.id = id
-				b.who = WHO+id
-				b.row = all[id]
-				beds.append(b)
+# people: where every living traveller is, out of doors. healers: asked for every traveller who
+# is a Healer and here, by name, and only now and then.
+func step(dt: float,now: float,people: Array,healers: Callable):
 	_look -= dt
-	var look := _look<=0
-	if look:
+	if _look<=0:
 		_look = GLANCE
+		day = floori(now)
+		glance(now,people,healers.call())
 	for b in beds:
-		var me: Dictionary = Residents.PEOPLE[b.id]
-		if look:
-			b.alone = 0.0 if people.any(func(p): return p.distance_squared_to(me.place)<WATCHED*WATCHED) else b.alone+GLANCE
-			if not b.fight and b.alone==0.0 and hurts(b.id,now):
-				appear(b)
-			elif b.fight and b.alone>ALONE:
-				vanish(b)
 		if b.fight:
-			lie_in(b,dt,now,me)
+			var p = b.fight.player
+			b.fight.care.advance(p,dt)
+			p.lain += dt
+			folk.lives[b.id].person["mending"] = p.mending>0
+
+# Whether they are one for whom somebody may fall.
+static func waits(book,on: int) -> bool:
+	return book.profession=="Healer" and book.has_ember() and not book.dark and not book.spared and not learned(book,on)
+
+func glance(now: float,people: Array,healers: Dictionary):
+	waiting = 0
+	for name_ in healers:
+		if waits(healers[name_],day):
+			waiting += 1
+		if forget(healers[name_]):
+			changed.append(name_)
+	idle = 0.0 if waiting else idle+GLANCE
+	var short: int = mini(waiting,DATA.when.most)-beds.size()
+	if short>0:
+		wait -= GLANCE*short
+		if wait<=0:
+			wait = gap() if somebody_falls(now,people) else LATER
+	for b in beds.duplicate():
+		var near := INF
+		for p in people:
+			near = minf(near,p.distance_squared_to(b.at))
+		if not b.fight and near<WATCHED*WATCHED:
+			appear(b)
+		elif b.fight and near>(WATCHED+10)*(WATCHED+10):
+			b.fight = null
+		if not b.led and near>UNSEEN*UNSEEN and (idle>DATA.when.alone or now-b.since>DATA.when.stays):
+			up(b,[],now)
+
+# One of them, where nobody sees it happen: not the last place again, if there is another.
+func somebody_falls(now: float,people: Array) -> bool:
+	var unseen := func(p: Vector2): return not people.any(func(q): return q.distance_squared_to(p)<UNSEEN*UNSEEN)
+	var could := []
+	for one in DATA.people:
+		var id: String = one.who
+		if folk.lives.has(id) and not bed(id) and now>=rests.get(id,-1e9) and unseen.call(Residents.PEOPLE[id].place):
+			var falls: Array = one.falls.filter(func(f): return unseen.call(f.at))
+			if falls.size()>1:
+				falls = falls.filter(func(f): return f.at!=_last.get(id))
+			if falls:
+				could.append([one,falls[rng.randi()%falls.size()]])
+	if could.is_empty():
+		return false
+	var it: Array = could[rng.randi()%could.size()]
+	lay(it[0],it[1],now)
+	return true
+
+func lay(one: Dictionary,spot: Dictionary,now: float) -> Bed:
+	var b := Bed.new()
+	b.id = one.who
+	b.who = WHO+b.id
+	b.row = one
+	b.spot = spot
+	b.at = spot.at
+	b.since = now
+	beds.append(b)
+	_last[b.id] = b.at
+	tales.erase(b.id)
+	folk.fell(b.id,b.at,Vector2.from_angle(rng.randf()*TAU))
+	Residents.PEOPLE[b.id]["hurt"] = true
+	return b
 
 func appear(b: Bed):
 	b.fight = Encounter.new(Motion.new(),false)
 	b.fight.motion.share_map(land)
-	b.fight.player.vitality = float(DATA.vitality)
-	b.fight.player.health = DATA.vitality*DATA.left
-	b.fight.player.sinks = false
-	b.gave.clear()
-	# What they mutter to themselves about it (folk.gd).
-	Residents.PEOPLE[b.id]["sore"] = b.row.mutters
-	if rests.erase(b.id):
-		folk.said.append([b.id,b.row.again])
-
-func vanish(b: Bed):
-	if b.fight:
-		b.fight = null
-		var me: Dictionary = Residents.PEOPLE[b.id]
-		me["hurt"] = false
-		me["mending"] = false
-		me.erase("sore")
-
-func lie_in(b: Bed,dt: float,now: float,me: Dictionary):
-	var p = b.fight.player
-	b.fight.motion.point = me.place
+	b.fight.motion.point = b.at
 	b.fight.motion.storey = 0
-	b.fight.care.advance(p,dt)
-	if p.health<p.vitality:
-		me["hurt"] = true
-		me["mending"] = p.mending>0 or not p.grows.is_empty()
-		# They sit down where they are, as soon as they have got there.
-		var life = folk.lives[b.id]
-		if life.seated<1.0 and life.path.is_empty() and not me.walking and not me.sits:
-			folk.sit(b.id,SITS)
-		return
-	well.append([b,b.gave.keys().filter(func(h): return b.gave[h]>=DATA.gave)])
-	rests[b.id] = now+DATA.rests
-	folk.lives[b.id].seated = minf(folk.lives[b.id].seated,.6)
-	folk.said.append([b.id,b.row.mended])
-	vanish(b)
+	var p = b.fight.player
+	p.vitality = TOUGH
+	p.health = 0.0
+	p.sinks = false
+	p.blow = EASY
 
-# A hand has given them so much.
-func given(b: Bed,healer: String,amount: float):
-	if amount>0:
-		b.gave[healer] = b.gave.get(healer,0.0)+amount
+# On their feet. by: whoever raised them, or nobody, and then they are back where they belong.
+func up(b: Bed,by: Array,now: float):
+	b.up = true
+	b.by = by
+	b.fight = null
+	beds.erase(b)
+	rests[b.id] = now+DATA.when.rests
+	var me: Dictionary = Residents.PEOPLE[b.id]
+	me["hurt"] = false
+	me["mending"] = false
+	folk.got_up(b.id,by.is_empty())
+	if by:
+		folk.said.append([b.id,b.spot.up])
+		tales[b.id] = [b.spot,now+DATA.when.rests]
+
+# A hand has brought them back (world.gd offer, coast.gd tend). healers: name -> book of everybody
+# who had a hand in it. Returns what it taught each of them.
+func raised(b: Bed,healers: Dictionary,now: float) -> Dictionary:
+	var out := {}
+	for name_ in healers:
+		out[name_] = teach(healers[name_],b.id,floori(now))
+	up(b,healers.keys(),now)
+	return out
 
 # ------------------------------------------------------------ what a Healer has of it
 
-static func told(book,id: String,on: int) -> bool:
-	return book.errands.asked.get(KEY+id,-1) in [on,Needs.HERE]
+static func told(book,id: String) -> bool:
+	return book.errands.asked.has(KEY+id)
 
-static func mended(book,id: String,on: int) -> bool:
-	return book.errands.asked.get(KEY+id+DONE,-1) in [on,Needs.HERE]
+static func tell(book,id: String,on: int):
+	book.errands.asked[KEY+id] = on
 
-# Whether they have already learned from somebody today.
+# Whether they have raised one of them today already. A client hears that, and never which day.
 static func learned(book,on: int) -> bool:
-	return book.errands.asked.keys().any(func(key): return key.begins_with(KEY) and key.ends_with(DONE) and book.errands.asked[key]==on)
+	return book.errands.asked.get(DONE,-1) in [on,Needs.HERE]
 
-# They have mended this one. What it taught them, if anything.
-static func teach(book,row: Dictionary,on: int) -> int:
-	var first := not learned(book,on)
-	book.errands.asked[KEY+row.who+DONE] = on
-	if not first:
+static func teach(book,id: String,on: int) -> int:
+	if learned(book,on):
 		return 0
-	book.fight.log_event(filled(DATA.thanks,row))
-	return book.thank()
+	book.errands.asked[DONE] = on
+	book.fight.log_event(DATA.thanks.format({"who":called(id)}))
+	var gain: int = book.thank()
+	book.fight.log_event(DATA.done)
+	return gain
 
-static func filled(line: String,row: Dictionary) -> String:
-	return line.format({"who":called(row.who),"what":row.what})
+# Of whoever no longer lies there. Whether there was any.
+func forget(book) -> bool:
+	var any := false
+	for key in book.errands.asked.keys():
+		if key.begins_with(KEY) and key not in [DONE,ENOUGH] and not bed(key.substr(KEY.length())):
+			book.errands.asked.erase(key)
+			any = true
+	return any
+
+# They press towards somebody who is for another Healer. Once a day they are told so.
+func enough(book,point: Vector2,heading: Vector2,on: int) -> bool:
+	if book.errands.asked.get(ENOUGH,-1)==on:
+		return false
+	for b in beds:
+		if b.at.distance_to(point)<Care.REACH+1.0 and heading.dot(point.direction_to(b.at))>.7:
+			book.errands.asked[ENOUGH] = on
+			book.fight.log_event(DATA.enough.format({"who":called(b.id)}))
+			return true
+	return false
 
 static func called(id: String) -> String:
 	return Residents.PEOPLE[id].title.get_slice("  ·  ",0)
 
-# What they say to somebody who comes by: a Healer hears it every time, and everybody else
-# once in a while. And Sella, who sends a Healer to the one in the village.
+# How it happened, from whoever has just been raised: once to each who asks, and before anything
+# else, even to somebody they have never met.
+static func tale(book,id: String,context: Dictionary) -> String:
+	var all: Dictionary = context.get("ailing",{})
+	if not all.get("tell",{}).has(id) or book.heard.get(id+"/ailing",[])==[context.get("day",0)]:
+		return ""
+	book.heard[id+"/ailing"] = [context.get("day",0)]
+	return all.tell[id].tale
+
+# What somebody says of it before what they would say otherwise. Sella, to a Healer, of whoever's
+# light is there.
 static func on_their_mind(book,id: String,context: Dictionary) -> String:
 	var all: Dictionary = context.get("ailing",{})
-	var healer: bool = book.profession=="Healer" and book.has_ember()
-	if all.has(id):
-		if healer:
-			if context.has("day") and not mended(book,id,context.day):
-				book.errands.asked[KEY+id] = context.day
-			return all[id].says+" "+all[id].asks
-		if book.heard.get(id+"/ailing",[])==[context.get("day",0)]:
-			return ""
-		book.heard[id+"/ailing"] = [context.get("day",0)]
-		return all[id].says
-	if healer and id==DATA.teller and context.has("day"):
-		for other in all:
-			if all[other].has("word") and not told(book,other,context.day) and not mended(book,other,context.day):
-				book.errands.asked[KEY+other] = context.day
-				return all[other].word
+	if all.is_empty() or not context.has("day"):
+		return ""
+	if all.tell.has(id):
+		return tale(book,id,context)
+	if id==DATA.teller and waits(book,context.day):
+		for other in all.lie:
+			if not told(book,other):
+				tell(book,other,context.day)
+				return row(other).word
 	return ""
 
-# Whom a Healer has heard of today and not seen to: [[id, row]].
+# Whom a Healer has heard of and not raised: [[id, row]].
 static func wanted(book,on: int) -> Array:
-	if book.profession!="Healer":
+	if book.profession!="Healer" or learned(book,on):
 		return []
-	var all := today(on)
-	return all.keys().filter(func(id): return told(book,id,on) and not mended(book,id,on)).map(func(id): return [id,all[id]])
+	return DATA.people.filter(func(one): return told(book,one.who)).map(func(one): return [one.who,one])

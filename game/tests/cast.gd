@@ -58,7 +58,7 @@ func who_they_are(aboard: Dictionary):
 		women += int(look.body.ends_with("_f"))
 	print("Residents by people ",count,", women ",women," of ",Residents.PEOPLE.size())
 	for people in PEOPLES:
-		check(count.get(people,0)>=5 and count.get(people,0)<=10,"a fair share are "+people)
+		check(count.get(people,0)>=5 and count.get(people,0)<=12,"a fair share are "+people)
 	check(absi(women*2-Residents.PEOPLE.size())<=5,"about as many women as men")
 	for who in aboard:
 		check(aboard[who].guise[Guise.FACE]>0 and Guise.tidy(aboard[who].body,aboard[who].guise)==aboard[who].guise,"aboard, "+who+" has a new head")
@@ -370,6 +370,29 @@ func blankets():
 	actor.free()
 
 # Every hat goes over every skull, and over the hair drawn in beneath it.
+# A Minou's ears come out through holes as wide as they are, and the rest of the hat is whole.
+func holes(body: String,face: int,skull: Array):
+	var bones := Skeleton3D.new()
+	var head := MeshInstance3D.new()
+	head.name = "Face"
+	var source: Node3D = load(Guise.Face.FACES+"%s_%d.glb" % [body,face]).instantiate()
+	var from: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
+	head.mesh = from.mesh
+	head.skin = from.skin
+	source.free()
+	bones.add_child(head)
+	for hat in ["straw","cap","felt","helm"]:
+		var made: ArrayMesh = Headgear.made(skull,hat,[],Headgear.FIT.fen)
+		var picture: Image = Headgear.holed(bones,skull,made,Headgear.HATS[hat]).get_shader_parameter("holes").get_image()
+		var open := [0,0]
+		for y in picture.get_height():
+			for x in picture.get_width():
+				# ROOM in painted_wear_ears.gdshader: what is cut away.
+				if picture.get_pixel(x,y).r<.5+.5*.004/Headgear.FAR:
+					open[x*2/picture.get_width()] += 1
+		check(open.all(func(n): return n>8 and n<picture.get_width()*picture.get_height()*.1),"%s %d has an ear out of each side of the %s (%s)" % [body,face,hat,open])
+	bones.free()
+
 # A band lies against the forehead, and none of the head comes through it.
 func band(body: String,face: int,skull: Array):
 	var bones := Skeleton3D.new()
@@ -438,6 +461,8 @@ func hats():
 			check(out<=1.0,"%s %d fits into a hat (%.2f)" % [body,face,out])
 			source.free()
 			band(body,face,skull)
+			if Guise.people(body)=="fen":
+				holes(body,face,skull)
 			for hat in Headgear.HATS:
 				var made: ArrayMesh = Headgear.made(skull,hat,["8a7a60","7a2f26"])
 				check(made.get_surface_count()==1 and made.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()/3<900,"%s, %s is small" % [body,hat])

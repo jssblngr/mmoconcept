@@ -76,6 +76,8 @@ const Loan = preload("res://loan.gd")
 const Grip = preload("res://grip.gd")
 const Strays = preload("res://strays.gd")
 const Beckon = preload("res://beckon.gd")
+const Beckons = preload("res://beckons.gd")
+const Wisp = preload("res://wisp.gd")
 const KeyItems = preload("res://key_items.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
@@ -150,8 +152,8 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
-var ailing       # ailing.gd, whoever has hurt themselves today. Likewise
-var beckon       # beckon.gd, the light that fetches a Healer to them. Likewise
+var ailing       # ailing.gd, whoever lies hurt in the farms and the woods. Likewise
+var beckon       # beckons.gd, the lights that fetch a Healer to them. Likewise
 var named := Named.new()     # solo only: online the server keeps count
 var hill := Barley.Toll.new()     # solo only: how many of the red ones have fallen today (barley.gd)
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
@@ -229,7 +231,7 @@ func _ready():
 			coach = Coach.new(fight,folk,weather)
 			fight.ward = coach
 			ailing = Ailing.new(folk,motion)
-			beckon = Beckon.new(folk,ailing)
+			beckon = Beckons.new(folk,ailing)
 			if get_tree().current_scene==self:
 				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
 				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
@@ -1297,10 +1299,11 @@ func beside() -> Array:
 		out.append(fight.care.at-here)
 	elif fight.care.equipped(book):
 		var hurt: Array = net.prediction.hurt(motion,Grip.NEAR) if net else patients().filter(func(one): return one.player.health<one.player.vitality and one.motion.point.distance_to(here)<Grip.NEAR and motion.shares_space(one.motion)).map(func(one): return one.motion.point)
-		# And whoever lives here and has hurt themselves (ailing.gd), or Barrow.
+		# And whoever works the land and lies there (ailing.gd), or Barrow.
 		if net and motion.storey==0:
 			for id in Residents.near(here,Grip.NEAR):
-				if Residents.PEOPLE[id].get("hurt",false):
+				# Not somebody a Healer who has had theirs today passes over.
+				if Residents.PEOPLE[id].get("hurt",false) and not (Ailing.row(id) and Ailing.learned(book,today())):
 					hurt.append(Residents.PEOPLE[id].place)
 		for p: Vector2 in hurt:
 			out.append(p-here)
@@ -1575,16 +1578,11 @@ func live(dt: float):
 	coach.step(dt,clock.day,near,held)
 	if coach.fight:
 		Loan.grow(coach.fight,dt)
-	ailing.step(dt,clock.day,near,held)
-	beckon.step(dt,clock.day,near,book)
-	for bed in ailing.bodies():
-		Loan.grow(bed.fight,dt)
-	for one in ailing.well:
-		if one[1]:
-			Ailing.teach(book,one[0].row,today())
-			refresh()
-			persist()
-	ailing.well.clear()
+	ailing.step(dt,clock.day,near,func(): return {"you":book})
+	beckon.step(dt,near,func(_who): return book)
+	if ailing.changed:
+		ailing.changed.clear()
+		refresh()
 	if coach.changed and get_tree().current_scene==self:
 		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
@@ -1975,7 +1973,7 @@ func hurt_helper():
 
 # Whom a Healer can press into in solo play.
 func patients() -> Array:
-	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(ailing.bodies().map(func(b): return b.fight) if ailing else [])+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
+	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(ailing.bodies().map(func(b): return b.fight) if ailing and not Ailing.learned(book,today()) else [])+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
@@ -2434,9 +2432,14 @@ func tend(heading: Vector2,active: bool,dt: float):
 	if patient and fight.care.raised and coach and patient==coach.fight:
 		coach.teach("",book)
 		dirty = true
-	if ailing:
+	if ailing and ailing.beds:
 		for bed in ailing.bodies():
-			ailing.given(bed,"",fight.care.last_amount if bed.fight==patient else fight.care.shared_care.get(bed.fight.get_instance_id(),0.0))
+			if bed.fight==patient and fight.care.raised:
+				ailing.raised(bed,{"you":book},clock.day)
+				refresh()
+				persist()
+		if active and fight.care.equipped(book) and Ailing.learned(book,today()):
+			ailing.enough(book,motion.point,heading,today())
 
 func persist():
 	save_clock = 0
@@ -2656,26 +2659,41 @@ func nearby_resident() -> String:
 func in_talk(id: String) -> bool:
 	if id==Beckon.WHO:
 		# It drifts on while one is thinking.
-		var it: Dictionary = drift.others.get(Beckon.FREE,{})
-		return not it.is_empty() and it.number!=Beckon.TAKEN and it.body.point.distance_to(motion.point)<=Beckon.REACH+2.0
+		return not small_light(Beckon.REACH+2.0).is_empty()
 	return motion.storey==0 and Residents.within(motion.point,id)
 
-# The light in the village, if it wants something of them and is nearer than anybody who could
-# be spoken to (beckon.gd): its number, or 0.
-func light_here() -> int:
-	var it: Dictionary = drift.others.get(Beckon.FREE,{}) if drift and not voyage else {}
-	if it.is_empty() or motion.storey!=0 or fight.player.health<=0 or it.number==Beckon.TAKEN or not Beckon.wants(book):
-		return 0
-	var far: float = it.body.point.distance_to(motion.point)
-	var id := nearby_resident()
-	return it.number if far<=Beckon.REACH and (not id or Residents.PEOPLE[id].place.distance_to(motion.point)>far) else 0
+# The nearest of the small lights at the font that they can ask, this near (beckon.gd): the one
+# that leads them, and while one does no other. {} if there is none.
+func small_light(reach: float) -> Dictionary:
+	var best := {}
+	if not drift or voyage or motion.storey!=0 or fight.player.health<=0 or not Beckon.wants(book,today()):
+		return best
+	for n in drift.others:
+		if n<Wisp.OURS or n>=Wisp.LOST:
+			continue
+		var it: Dictionary = drift.others[n]
+		var says := Beckon.says(it.number)
+		var far: float = it.body.point.distance_to(motion.point)
+		if says==Beckon.YOURS:
+			return it if far<=reach else {}
+		if says==Beckon.FREE and far<=reach:
+			best = it
+			reach = far
+	return best
+
+# Whether there is one here, nearer than anybody who could be spoken to.
+func light_here() -> bool:
+	var it := small_light(Beckon.REACH)
+	var id := nearby_resident() if it else ""
+	return not it.is_empty() and (not id or Residents.PEOPLE[id].place.distance_to(motion.point)>it.body.point.distance_to(motion.point))
 
 func ask_light():
 	survey(false)
 	free_hands()
 	windows.close()
 	system.hide()
-	talk.meet_light(book,light_here()==Beckon.YOURS)
+	var it := small_light(Beckon.REACH+2.0)
+	talk.meet_light(book,not it.is_empty() and Beckon.says(it.number)==Beckon.YOURS)
 
 func nearby(b) -> bool:
 	return motion.storey==0 and motion.point.distance_to(b.point)<4.75
