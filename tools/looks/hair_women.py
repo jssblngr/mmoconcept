@@ -127,10 +127,9 @@ def scarves():
 
 def hats():
     """The tallest hair and what is worn in it, then the same under the soldiers' helm and under the hood, where she has one."""
-    big = {"human_f": 1., "elf_f": 1.01, "dwarf_f": 1.09, "halfling_f": .95, "zo_f": 1.155}
     pick = [("human_f", 1, 10, 1), ("human_f", 4, 9, 8), ("elf_f", 2, 27, 9), ("elf_f", 5, 29, 7), ("dwarf_f", 1, 25, 10), ("dwarf_f", 2, 36, 1), ("halfling_f", 5, 26, 11), ("halfling_f", 2, 25, 3), ("zo_f", 2, 27, 12), ("zo_f", 5, 10, 3)]
-    def on(b): x, y, z = HEADS[b]["c"]; k = big[b]; return dict(hat=[x, y + .044 * k, z - .012 * k, k])
-    grid([(named(b, f, s, o), [dict(body=b, guise=guise(f, s, o), wide=1.9, up=.42, **v) for v in (VIEWS["three"], dict(VIEWS["front"], **on(b)), dict(VIEWS["three"], **on(b)), dict(VIEWS["rear"], **on(b)), dict(VIEWS["hood"]))]) for b, f, s, o in pick], 2, 230).save(DOCS / "women-under-a-hat.jpg", quality=84)
+    on = dict(hat="helm")
+    grid([(named(b, f, s, o), [dict(body=b, guise=guise(f, s, o), wide=1.9, up=.42, **v) for v in (VIEWS["three"], dict(VIEWS["front"], **on), dict(VIEWS["three"], **on), dict(VIEWS["rear"], **on), dict(VIEWS["hood"]))]) for b, f, s, o in pick], 2, 230).save(DOCS / "women-under-a-hat.jpg", quality=84)
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["boards"]:

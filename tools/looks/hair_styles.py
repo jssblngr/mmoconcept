@@ -323,7 +323,7 @@ def long_loose(g):
     under(g); draping(g, .50, before=3 if g.body[-1] == "f" else 0)
 
 
-def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=("slick",), rows=((1., 0.), (.62, -.0022), (.30, -.0034)), keep=None, slack=.0, shade=1., puff=.0, taper=.42, where=None, sag=0., round_=None):
+def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=("slick",), rows=((1., 0.), (.62, -.0022), (.30, -.0034)), keep=None, slack=.0, shade=1., puff=.0, taper=.42, where=None, sag=0., round_=None, segs=7):
     """All of it drawn close to the head toward one gathering point (az, rho)."""
     s = g.size; g.form(lift=lift or (lambda A, R: .0062 + puff * step(.02, .08, R)), cling=2.5, clear=.010, ears=False, smooth=1.1, snug=True)
     goal = g.at(to[0], to[1] * s); via = None if round_ is None else g.at(180., round_ * s)          # round_: hair from the far side goes round behind the head at this height, not over it
@@ -348,7 +348,7 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
         # As far as the tie and no further: length along the head, not through it.
         paths = g.comb_out(az, r, go, np.minimum(dist * 1.02 + (dist / (.18 * s)) ** 3 * .10 * s, .36 * s), steps=22, keep=.12)
         paths = [over_ears(g, stop(g, q, goal, tie * s)) for q in paths]
-        g.layer(paths, width * g.rng.uniform(.9, 1.15, len(az)), list(strips), off=off + g.rng.uniform(0, .0006, len(az)), segs=7, wide=3, tilt=.05, bulge=.015, shade=shade * (.96 + g.rng.normal(0, .05, len(az))), emerge=.018, meet=1.55, sway=0., early=0., rim=inset if k == 1. else None, crown=.003 if k == 0. else None, hold=.001, brow=EAR)
+        g.layer(paths, width * g.rng.uniform(.9, 1.15, len(az)), list(strips), off=off + g.rng.uniform(0, .0006, len(az)), segs=segs, wide=3, tilt=.05, bulge=.015, shade=shade * (.96 + g.rng.normal(0, .05, len(az))), emerge=.018, meet=1.55, sway=0., early=0., rim=inset if k == 1. else None, crown=.003 if k == 0. else None, hold=.001, brow=EAR)
     return goal
 
 
@@ -533,12 +533,12 @@ def braid(g, pts, radius, N=None, shade=1., sway=0., squash=.85, period=4.5, per
         g.add(V, T, Q, U, shade=shade * np.array(S), sway=np.repeat(t, sides) ** 1.5 * sway)
 
 
-def rope(g, pts, radius, strip="plait", begin=.84, tie="cord", tip=.045, shade=1., every=.30, N=None, sway=1., segs=None, squash=.8, sides=6, bead=False, rests=0., rings=()):
+def rope(g, pts, radius, strip="plait", begin=.84, tie="cord", tip=.045, shade=1., every=.30, N=None, sway=1., segs=None, squash=.8, sides=6, bead=False, rests=0., rings=(), per=8):
     """A finished plait: fat at the top, tied off, with a brush of loose hair at the end."""
     s = g.size; L = np.linalg.norm(np.diff(pts, axis=0), axis=1).sum(); cut = max(int(len(pts) * (1 - tip * s / L)), 4) if tip else len(pts) - 1; q = pts[:cut + 1]; nn = None if N is None else N[:cut + 1]
     g.mark("end", pts[cut], g.facing(pts)[cut] if N is None else N[cut], pts[cut] - pts[cut - 2], radius * .74)
     with carried(g, pts, sway, rests=rests):
-        if strip == "plait": braid(g, q, ([0, .10, .55, 1.], [radius * begin, radius * 1.06, radius, radius * .66]), N=nn, shade=shade, squash=squash + .10, sway=sway, sides=sides - 1)
+        if strip == "plait": braid(g, q, ([0, .10, .55, 1.], [radius * begin, radius * 1.06, radius, radius * .66]), N=nn, shade=shade, squash=squash + .10, sway=sway, sides=sides - 1, per=per)
         else: g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or g.again(max(int(L / s / .030), 5)), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
         if tip:
             end = pts[cut:]; binding(g, pts[cut], pts[cut] - pts[cut - 2], radius * .74, .016 * s, "bead" if bead else tie)
@@ -629,19 +629,18 @@ def half_up(g):
 
 def forge_plaits(g):
     """Three heavy plaits, one over the crown and one from each side, bound in gold rings."""
-    s = g.size; under(g); g.form(lift=.007, cling=.5, clear=.012, ears=False); line = lambda a: g.line(a) / s
-    side_goal = {sd: g.at(sd * 140, .172 * s) for sd in (1., -1.)}
+    s = g.size; under(g, lift=.0018); line = lambda a: g.line(a) / s
     for sd in (1., -1.):
-        az, r = ring(g, .024, lambda a: line(a) - .002, *((30., 178.) if sd > 0 else (-178., -30.))); goal = side_goal[sd]
-        for k, off in ((.34, -.0035), (.66, -.0018), (1., 0.)):
-            rr = np.maximum(r * k, .020 * s); P = g.at(az, rr); d_ = np.linalg.norm(P - goal, axis=1)
-            ps = [over_ears(g, stop(g, q, goal, .012 * s)) for q in g.comb_out(az, rr, lambda p, a, rho, d, N: unit(goal - p), np.minimum(d_ * 1.15 + .01 * s, .34 * s), steps=22, keep=.12)]
-            g.layer(ps, .036, ["slick"], off=off, segs=6, wide=3, tilt=.05, bulge=.015, meet=1.55, sway=0., early=0., rim=.002 if k == 1. else None, hold=.001, brow=EAR, emerge=.016, shade=.95)
-        n = g.out(sd * 140, .172 * s)[0]; tail = g.hang(goal + n * .004 * s, n * .4 + DOWN + np.array([sd * .1, 0, .1]), .34 * s, clear=.020, weight=18.); rope(g, tail, .0165 * s, bead=True, rings=((.30, .012, .0170 / .0165), (.62, .012, .0170 / .0165)))
+        was = len(g.parts); goal = drawn(g, (sd * 140, .172), gap=.0192, width=.0320, keep=lambda a, r, sd=sd: a * sd > 4 and abs(a) < 176, rows=((1., 0.), (.58, -.0016)))
+        # What grows along the middle goes the same way, out from under the plait that lies there.
+        z = np.linspace(-(line(0.) - .002), .200, 16); az = np.degrees(np.arctan2(np.full(16, sd * .0025), -z)); r = np.hypot(.0025, z) * s; P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
+        paths = g.comb_out(az, r, lambda p, a, rho, d, N: unit(goal - p) + np.array([sd * .8, 0, 0]) * (1 - step(.02, .08, rho / s))[:, None], np.minimum(dist * 1.35, .30 * s), steps=22, keep=.3); paths = [stop(g, q, goal, .012 * s) for q in paths]
+        g.layer(paths, .0320, ["slick"], off=.0010, segs=7, wide=3, tilt=.05 * sd, bulge=.015, shade=.98 + g.rng.normal(0, .03, 16), emerge=.012, meet=1.6, sway=0., early=0., hold=.001, cover=(.045, 1.), seam=True); sorted_out(g, was, floor=.0030, roots=(0, .8, 1., 1.))
+        n = g.out(sd * 140, .172 * s)[0]; tail = g.hang(goal - n * .005 * s, n * .4 + DOWN + np.array([sd * .1, 0, .1]), .34 * s, clear=.020, weight=18.); rope(g, tail, .0165 * s, begin=.45, per=6.3, bead=True, rings=((.30, .012, .0170 / .0165), (.62, .012, .0170 / .0165)))
     # The middle one starts at the brow and rides the crown.
     q = g.comb_out([0.], [(line(0.) - .004) * s], lambda p, a, rho, d, N: np.stack([-(p[:, 0] - g.h.C[0]) / s * 9, -1.2 * step(.02, .08, (p[:, 2] - g.h.C[2]) / s), 0 * a + 1.], -1), np.array([.245 * s]), steps=40, keep=.5)[0]
     P, N = g.frame(q[:, 0], q[:, 1]); P = P + N * .0035 * s; n = N[-1]; low = g.hang(P[-1], unit(P[-1] - P[-3]), .30 * s, clear=.024, weight=16.); whole = np.vstack([P, low[1:]]); Nn = np.vstack([N, g.facing(low[1:])])
-    rope(g, whole, .0205 * s, begin=.50, N=Nn, segs=20, bead=True, every=.34, rests=.245 * s, rings=((.62, .013, 1.), (.80, .013, 1.)))
+    rope(g, whole, .0205 * s, begin=.50, per=6.3, N=Nn, segs=20, bead=True, every=.34, rests=.245 * s, rings=((.62, .013, 1.), (.80, .013, 1.)))
 
 
 def short_curls(g):
