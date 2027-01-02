@@ -55,8 +55,9 @@ func run():
 	# ...and patrols on its own once she is near, though not near enough to
 	# be noticed (30 m; 0.38 patrolled with her anywhere).
 	private_world.people.Mara.fight.motion.point = map.resume(scout.home+Vector2(30,0))
+	# Twenty seconds: one in two hundred has gone under 3 m in the first ten.
 	var extent := 0.0
-	for i in 600:
+	for i in 1200:
 		private_world.advance(scout)
 		extent = maxf(extent,scout.point.distance_to(scout.home))
 		check(map.clear_spot(scout.point),"patrol on open ground")
