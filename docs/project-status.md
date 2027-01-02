@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "the rats below deck don't make sounds when you attack them". "The marigold splash screen when you sleep has a shaking to it. it gave me a headache. Just make it static :)" And: "if leaving certain panels open, but I'm actively running, the running + cursor should continue over those panels. Also maybe while actively moving, those panels become translucent? And solid if I'm not running and clicking on them?", with "Push back if my ideas aren't sound".
 
-**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the game itself changes: version, protocol, archive and tile check as in 0.114, no save, and nobody has to update together.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Only the game itself changes: version, protocol, archive and tile check as in 0.114, no save, and nobody has to update together.
 
 ![The map and the satchel, standing and running](art/interface/glass.jpg)
 
