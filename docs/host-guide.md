@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.115.2. Everybody needs a download of 0.115 or later once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 107 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
+Update players and host together to 0.116.1. Everybody needs a download of 0.115 or later once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 107 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -96,15 +96,15 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.115.2/`, which Git ignores:
+That writes these files to `dist/0.116.1/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| ThriceOwed-0.115.2-Windows.zip | Players on Windows (x86-64) |
-| ThriceOwed-0.115.2-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| ThriceOwed-0.115.2-Linux-x86_64.zip | Players on Linux (x86-64) |
-| ThriceOwedServer-0.115.2-Linux-x86_64.zip | Most VPS plans |
-| ThriceOwedServer-0.115.2-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| ThriceOwed-0.116.1-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.116.1-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.116.1-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.116.1-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.116.1-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -415,7 +415,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and attaches them to a new release. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.115.2 build uses protocol 107, so the server and every player must update together. Land and saves are as in 0.115.0. Fish fetch half of what they did, and nothing needs setting up.
+The 0.116.1 build uses protocol 107, so the server and every player must update together. Land and saves are as in 0.116.0. Fish fetch half of what they did, and nothing needs setting up.
+
+The 0.116.0 build uses protocol 106, so the server and every player must update together. Saves and land are as in 0.114. Nothing needs setting up. During [a closed beta](#a-closed-beta) everybody has the amulet now, and whoever has none gets it the next time they sign in.
 
 The 0.115.1 build uses protocol 106, so the server and every player must update together. Land and saves are as in 0.115.0. Prices change, mantles leave the shops, and nothing needs setting up.
 
@@ -632,7 +634,7 @@ Testers are given a Moonstone amulet, and with it on they learn many times as fa
 2. Open `world-data/server.cfg` and put `beta_bonus=25` under `[server]`. A file from before 0.114 has no such line, so add it.
 3. Start the server. It says "Closed beta · the moonstone amulet teaches 25 times as much".
 
-Travelers who are a Fighter or a Healer find the amulet round their neck the next time they come in. Everybody else gets it when they choose. With 25, about 500 ranks take 9 to 11 hours of play and 1,000 take 27 to 37 ([measured with bots](review-0.99-beta.md#how-long-it-takes)). Is it too slow or too fast? Change the number the same way. Nobody needs a new version.
+New travelers have the amulet round their neck from the start. Everybody from before finds it there the next time they come in, whether Fighter, Healer or Traveller. If something else hangs there, it is in their satchel. (In 0.114 and 0.115 a Traveller had none.) With 25, about 500 ranks take 9 to 11 hours of play and 1,000 take 27 to 37 ([measured with bots](review-0.99-beta.md#how-long-it-takes)). Is it too slow or too fast? Change the number the same way. Nobody needs a new version.
 
 **To take the ranks back**, as often as you like
 1. Stop the server.

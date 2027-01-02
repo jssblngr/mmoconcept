@@ -1482,7 +1482,7 @@ They are gone from today's files. The Git history still has them.
 - **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
 - **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
 
-**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. *Since 0.115.2 they fetch [half of that](#2-january--half-for-fish).* Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
+**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. *Since 0.116.1 they fetch [half of that](#2-january--half-for-fish).* Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
 
 **Later, in this order.** Bait and lures ([built](#28-december--bait-and-lures)), then the ice fishers' traps.
 
@@ -2226,7 +2226,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Chosen for the prototype, not yet by the creator,** except for the picture.
 - **25 times.** It is one line in the host's settings.
-- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be.
+- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be. *(Changed in 0.116 by the creator: [everybody has it from the start](#2-january--a-moon-for-everybody).)*
 - **Blue for as long as it works, plain stone afterwards.** The creator, of the second drawing: "i don't like the craters". Of the third, with round ones, in both colours: "love it". Blue is the Moon's colour. What it says about itself is true during the beta and after, so it stays the same.
 - **It goes on to the skill they know least** when a set runs out. Without that somebody who never opens the ledger would need five times as long. Taking a set out of the ledger is how one says no.
 - **Going to ground costs what it always did,** and sharing passes on the usual amount.
@@ -2237,6 +2237,16 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not the Healer's moonstone.** That was what Healers carried in the hand before the [ember](icons-and-textures.md), and it stays in reserve. If it ever comes back, the two need different names.
 
 **Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.
+
+## 2 January · A moon for everybody
+
+*Version 0.116.0.*
+
+**Creator direction.** "my new character I just created didn't get the moonstone amulet for some reason". That was as built: it came with the pledge. Asked whether to keep that: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
+
+**A Traveller isn't somebody who has yet to choose.** Whatever is made for everybody has to reach them as well. A beta where they alone learn at the old pace would test everything but that.
+
+**What it costs.** The first half hour goes by far faster than it will in the real game, so the beta says little about how it feels to begin. Whoever wants to know takes the amulet off for an evening, or asks somebody new to.
 
 ## 2 January · Games that update themselves
 
@@ -2309,14 +2319,14 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The shop says no before it takes the glints,** to a Halfling or a Frosk who wants boots. It goes for anything a people can't wear, in any shop.
 
 **What the prices do.**
-- **Dearer bait doesn't make fishing pay less.** Bread is free and earned what it did, 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour. *So [what fish fetch](#2-january--half-for-fish) was halved in 0.115.2.*
+- **Dearer bait doesn't make fishing pay less.** Bread is free and earned what it did, 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour. *So [what fish fetch](#2-january--half-for-fish) was halved in 0.116.1.*
 - **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
 
 **Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, and whether everybody should begin with ten spaces now that the next pack is so far away.
 
 ## 2 January · Half for fish
 
-*Version 0.115.2.*
+*Version 0.116.1.*
 
 **Creator direction.** "lower what Nib pays for fish", after "Otherwise, fishing is too profitable (it still may be)".
 

@@ -105,9 +105,9 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 | Pier, skill 28, only just able to hold a pollock | 26 | −80 | −71 |
 | Pier, skill 45 | 33 | −91 | 39 |
 
-*Measured again in 0.115.2, with fish at half of what they fetched and bait at ten glints for twenty. Until 0.115.1 bread brought 30, 50, 59, 52 and 66.*
+*Measured again in 0.116.1, with fish at half of what they fetched and bait at ten glints for twenty. Until then bread brought 30, 50, 59, 52 and 66.*
 
-**Dearer bait didn’t make fishing pay less,** because bread is free. It made bait a way to spend glints on learning. What Nib pays (`lots`) did, in 0.115.2. A lure is worth its glint now only to somebody who loses very few.
+**Dearer bait didn’t make fishing pay less,** because bread is free. It made bait a way to spend glints on learning. What Nib pays (`lots`) did, in 0.116.1. A lure is worth its glint now only to somebody who loses very few.
 
 **A lure is a gamble with a fish you can only just hold.** At skill 28 the slow bot lost 31 lures to pollock in twenty minutes. A person would stop after two. It isn't a trap, because the line reddens and Tarn says what a lost line costs, but it is the first thing to ask after a playtest. *One run each, so a few fish either way are chance.*
 
@@ -152,9 +152,9 @@ Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), 
 
 With the ash rod even the slow one is ready for eels after 30 minutes and pollock after 1 hour 45. Most of the lost ones are pollock, and Old Arrears taking a small fish.
 
-**What fish are worth, 0.115.2.** *Creator:* "lower what Nib pays for fish", after "fishing is too profitable". Nib and Marl give half of what they did. How much less is the prototype's, chosen so that fishing stays within what a newcomer's hunting brings.
+**What fish are worth, 0.116.1.** *Creator:* "lower what Nib pays for fish", after "fishing is too profitable". Nib and Marl give half of what they did. How much less is the prototype's, chosen so that fishing stays within what a newcomer's hunting brings.
 
-| For one glint | Until 0.115.1 | Now |
+| For one glint | Until 0.116.1 | Now |
 | --- | ---: | ---: |
 | Chub, mackerel, flounder | 5 | 10, which is one full space |
 | Brook trout, eel, cusk | 3 | 6 |
@@ -172,7 +172,7 @@ What is left over stays in the satchel. *Selling by the so many began in 0.84.1,
 | Hunting, 50 ranks | 20 to 59 |
 | Hunting, 200 ranks | 33 to 108 |
 
-From 0.84.1 to 0.115.1 it was 30 to 35 in the first hour and 70 to 74 for somebody skilled. Before that, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
+From 0.84.1 until then it was 30 to 35 in the first hour and 70 to 74 for somebody skilled. Before that, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
 
 One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.12 to 0.15 ms a tick.
 

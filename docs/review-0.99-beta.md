@@ -100,7 +100,7 @@ A set of training materials holds three to nine lessons. When it is full, whatev
 
 It is the **Moonstone amulet,** a chunk of the moon on a cord: "A piece of the moon, given to those who were there when the dream took its first shape." (When this was written it was to be a luggage tag from the first crossing.)
 
-1. **Everybody gets one when they become a Fighter or Healer,** at about ten ranks. The first half hour stays at normal speed, because that is what new players will judge. Travellers who already exist get one as they come in.
+1. *(Changed in 0.116: [everybody has it from the start](decisions.md#2-january--a-moon-for-everybody).)* **Everybody gets one when they become a Fighter or Healer,** at about ten ranks. The first half hour stays at normal speed, because that is what new players will judge. Travellers who already exist get one as they come in.
 2. **It works only while worn.** The game already has a place for something at the neck. A ring would need a new one.
 3. **25 times, set on the server alone.** The host can change it or turn it off in `server.cfg` without a new version, and the game never tells players the number.
 4. **Nothing earned is lost while it is worn,** and when a set runs out it goes on to the next. The first visit to each teacher remains.

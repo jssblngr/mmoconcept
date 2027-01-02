@@ -3764,16 +3764,34 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.115.2 · Half for fish
+## 0.116.1 · Half for fish
 
-Version 0.115.2, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+Version 0.116.1, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
 
 **Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
 
 - **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
 - **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
 - **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
-RESULTS
+- **Render** at 1280 × 720 on Linux: both pages of what Nib buys, with too few, just enough and some left over.
+- **Linux, Godot 4.7.2, 0 failures:** before 0.116.0 was joined in, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), fishing, refuge, satchel, content, chunking, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The joined version runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
+
+## 0.116 · A moon for everybody
+
+Version 0.116.0. Protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.1. [What was decided](decisions.md#2-january--a-moon-for-everybody)
+
+**Mac route, ten minutes, on your own server.** Begin with [the one for 0.115](#0115--the-last-big-download): this is the first version your game can fetch by itself.
+1. **Sign in with the traveler who had no amulet.** It is round their neck (**I**), and you are told.
+2. **Make somebody new.** They have it as they come off the ship. Are they told too much at once?
+3. **Stay a Traveller for a while.** Hunt before you have been to any teacher, then go to Bram. What you learned was saved.
+- *To judge:* is the beginning too fast now to be any fun?
+
+- **`tests/amulet.gd`, an expectation changed on purpose:** it said that nobody new has one. Now whoever is new has it on, it works before they have a path or a teacher, the pledge doesn't give another, and a Traveller from before finds theirs on coming in. Six lives of random hunting are a Traveller's now. Nothing they learned is lost, and every save opens again. **`tools/amulet.sh`** has the same with a real server and player.
+- **On a real server:** a Traveller saved without an amulet came back to one, somebody new had it on the quay, and somebody who hadn't come back yet had none. A picture of what a newcomer is told: two lines, lower left, which stay under Activity.
+- **The published 0.115.0 game on Linux** was in the world with a Traveller who had no amulet when its server went to 0.116.0. It fetched 0.8 MB, closed, opened again, and 24 seconds later the traveler was back with the amulet on. The old game speaks protocol 105 and the new server 106, and it still understood which version to fetch. The releases page was a pretend one.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing, select, amulet, chunking, fallow, lucid, training, care, voyage and `tools/life.sh`. Before the change: GitHub's full run on 0.115.0.
+- **Not tried on a Mac.**
 
 ## 0.115.1 · What things cost
 
@@ -3879,7 +3897,7 @@ Version 0.114.0, protocol 105, archive 36, tile check `d86ef9b6f557`. [What was 
 
 **Mac route, ten minutes, with a server.** Try it on a copy of world-data, or a new one.
 1. **Put `beta_bonus=25`** under `[server]` in `server.cfg`, start the server, and come in with a new traveler.
-2. **Train with Bram,** then see Varn at the yard gate and become a Fighter. The amulet is round your neck. Is what you are told clear?
+2. **The amulet is round your neck** as you come ashore (since 0.116). Is what you are told clear? Train with Bram, then see Varn at the yard gate and become a Fighter.
 3. **I, then the amulet.** Read its card. Does the picture look like a piece of the moon? Take it off and put it on.
 4. **Get lessons from Kest and Orla,** press L and train one. Hunt for five minutes. Do the lessons come at a pace that is fun, or do they rush past you?
 5. **Watch the ledger** go on to another skill by itself. Do you mind?
