@@ -1,6 +1,27 @@
-# Thrice Owed · POC 0.121.0
+# Thrice Owed · POC 0.122.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.122 · A school by the pier · 2 January
+
+**Creator direction.** "let's build a school house, between pebblewick and the pier", with "only a few students" of Tibb's size and "a couple teachers inside who give tips for new players", and "a book/document reading screen" with several books: how the islands are tied to the celestial bodies, a manual of training "like an objective scientific manual", and the origin story with "a stark warning about debts". Then: most of the children come from Fort Rostock, and "we should add maybe living quarters or bunk houses outside".
+
+**On a branch, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 as before, tile check `b545871fca26`. Nothing about a traveller is saved differently.
+
+![A lesson](art/school/room.jpg)
+
+| | | |
+| --- | --- | --- |
+| ![From the road](art/school/outside.jpg) | ![The manual, open](art/school/book.jpg) | ![The bunkhouse at night](art/school/bunkhouse.jpg) |
+
+- **The school** stands north of the road from the pier to Pebblewick, at about (1363, 3950). One room: a blackboard with the triangle on it, two long desks, a stove, and three books on stands.
+- **Three books,** each opened with **E**: *How the Islands Are Tied*, *A Manual of Training* and *The Nobody and the Three Doors*. Two pages at a time, with pictures, over a world that goes on. Walking off closes them.
+- **Two teachers.** Bettony teaches the first day and is there at every hour. Gorse teaches running away. Between them they say what somebody new needs, with the keys.
+- **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
+- **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
+- **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today.
+- **For the creator to say:** whether to build that next, whether the books' font is all right, and what there is to find out at Fort Rostock.
+- [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0122--books-and-beds) · [Tests and a Mac route](playtesting.md#0122--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## 0.121 · Hooked in the ring · 2 January
 

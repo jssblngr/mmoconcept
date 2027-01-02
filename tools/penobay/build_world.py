@@ -384,7 +384,7 @@ def populate_world(builders, land, planted=None):
     grove(1436, 3985, "birch_a", 0.8)
     grove(1491, 3968, "spruce_b", 1.22)
     grove(1489, 3901, "birch_a", 1.34)
-    grove(1370, 3936, "birch_a", 1.24)
+    grove(1351, 3936, "birch_a", 1.24)
     grove(1381, 3921, "spruce_b", 1.1)
     for x, z, yaw in [(1436, 3952, 20), (1456, 3941, 90), (1424, 3938, -70),
                       (1440, 3920, 160), (1478, 3949, 35)]:
@@ -401,6 +401,18 @@ def populate_world(builders, land, planted=None):
     # Unofficial Mayor's House (NW of Village Green) + Notice Board + Fenced Garden
     prop("res://props/buildings/mayors_house.tscn", 1424.0, 3982.0, 0, 1.0, "MayorsHouse", y=3.92)
     prop("res://props/village/signpost.tscn",    1420.0, 3968.0, 20, 1.0, "NoticeBoard")
+
+    # The school north of the West Road, and where four of its children live (0.122).
+    # tools/school/place.py levels the land under both and treads the paths.
+    prop("res://props/buildings/schoolhouse.tscn", 1363.0, 3949.5, 0, 1.0, "SchoolHouse", y=2.52)
+    prop("res://props/buildings/bunkhouse.tscn", 1377.5, 3951.0, 0, 1.0, "SchoolBunkhouse", y=3.07)
+    for name, e, n, yaw, book in [("SchoolManual", 1361.05, 3952.05, 8, "manual"), ("SchoolTies", 1366.2, 3952.1, -8, "ties"), ("SchoolDoors", 1359.9, 3946.85, 35, "doors")]:
+        prop("res://props/goods/reading_stand.tscn", e, n, yaw, 1.0, name, y=2.52, extras={"book": book})
+    for name, e, n, who in [("SchoolBettony", 1363.95, 3952.48, "schoolmistress"), ("SchoolGorse", 1364.85, 3946.55, "usher"),
+            ("SchoolIlse", 1359.05, 3951.45, "pupil_ilse"), ("SchoolOsbert", 1359.05, 3950.7, "pupil_osbert"), ("SchoolHew", 1359.05, 3949.95, "pupil_hew"),
+            ("SchoolMina", 1359.05, 3949.2, "pupil_mina"), ("SchoolDot", 1366.95, 3950.85, "pupil_dot"), ("SchoolFitch", 1366.95, 3949.75, "pupil_fitch")]:
+        marker("resident", e, n, name, 0, {"resident": who})
+
     def fence(x, z, yaw, count):
         angle = math.radians(yaw)
         for i in range(count):

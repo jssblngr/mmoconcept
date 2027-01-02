@@ -194,9 +194,14 @@ The tavern beside Orris in Pebblewick is the first working example. Compare the 
 - **Movement.** [The tavern script](../game/world/pieces/tavern.gd) supplies a level platform and rows of blockers in the prop’s local coordinates. They bake into the tile with its scale and rotation. Keep the aisle and the openings free. Normal steering, collision, saving, prediction and server movement work on the same ground. There is no room transition or extra interaction key.
 - **View.** [Both buildings](../game/world/pieces/walk_in.gd) use the local camera’s focus. The tavern opens on either porch. A second check holds it open while the roof would hide the traveller behind it. A wider exit margin keeps the cutaway steady near the threshold. [The shader](../game/world/pieces/cutaway.gdshader) clips the exterior down over a fifth of a second. The interior is built once per loaded tile on first use, batched into a single mesh, and hidden again on exit. The server has no door state to synchronize.
 
+### Books and beds
+
+- **A book anywhere.** Drop `props/goods/reading_stand.tscn` on a tile and choose its **Book** in the Inspector. The list is [books.json](../game/data/books.json). Then bake.
+- **Somebody on a bench, in a chair or in bed.** Give them a spot in [routines.json](../game/data/routines.json) with a second point to look at, and `"bench"`, `"chair"` or `"bed"` after it. A bench is about 36 cm high and a chair 45. For a bed the spot is the floor at its foot, and the second point lies straight on from there, away from the pillow. `"still"` is for somebody who stands and doesn't turn round for anyone.
+
 ### Indoors
 
-A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd) and the [mayor's house](../game/world/pieces/mayors_house.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
+A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd), the [mayor's house](../game/world/pieces/mayors_house.gd), and since 0.122 the [school](../game/world/pieces/schoolhouse.gd) and its [bunkhouse](../game/world/pieces/bunkhouse.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
 
 - **How far in.** `amount` runs from 0 to 1 with the distance through the nearest door (`NEAR_DOOR`). Opening the roof for someone behind the house does not count. The stream keeps the house as `stream.house`, and `stream.hides(place)` says whether someone standing there is out of sight.
 - **The dark** is [house_curtain.gdshader](../game/world/pieces/house_curtain.gdshader), drawn last over the whole view as the cave's is. `STREET` is how much shows round a door.

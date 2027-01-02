@@ -55,6 +55,7 @@ var orders := preload("res://orders.gd").new()   # what whoever walks with them 
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
 var dev := preload("res://dev_panel.gd").new()   # Shift+F12: development, in one place (dev_list.gd)
+var reader := preload("res://open_book.gd").new()   # a book that lies open somewhere in the world
 var splash       # splash.gd, while the world is being built behind it
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
@@ -414,6 +415,7 @@ func _ready():
 	orders.build(self)
 	orders.set_process(net!=null and not serving)
 	add_child(dock)
+	add_child(reader)            # over everything but the chat (net.gd)
 	dock.build(self)
 	dock.open.connect(open_page)
 	for window in windows.all:
@@ -900,6 +902,11 @@ func _unhandled_input(event):
 						stop()
 						converse(id)
 						return
+				var stand = null if typing or stage.at_it or orders.leading() else reading_here()
+				if stand and camera.unproject_position(stand.global_position+Vector3.UP*stand.TOP).distance_to(event.position)<get_viewport().get_visible_rect().size.y*.7/zoom:
+					stop()
+					read_book(stand.book)
+					return
 				# A fish on the line is played with the cursor, and nobody walks off by a click.
 				if following or not stage.pointing():
 					steer(not following and (fight.player.health>0 or drift.out()))
@@ -913,6 +920,8 @@ func _unhandled_input(event):
 	if event is InputEventMagnifyGesture:
 		zoom /= event.factor
 	if event is InputEventKey and event.pressed and not event.echo:
+		if reader.key(event.keycode):
+			return
 		match event.keycode:
 			KEY_ESCAPE:
 				# First whatever is open closes, and whoever is running runs
@@ -1210,6 +1219,7 @@ func survey(enabled: bool):
 	if net:
 		net.lobby.visible = not enabled
 	if enabled:
+		reader.finish()
 		talk.hide()
 		system.hide()
 		dev.hide()
@@ -2434,11 +2444,13 @@ func open_page(page: String):
 		return
 	# A map that stands by itself comes and goes, and nothing else has to make way.
 	if page=="map" and windows.chart.loose and not surveying:
+		reader.finish()
 		system.hide()
 		windows.turn(page)
 		return
 	var there: bool = page=="map" and surveying and windows.kept
 	survey(false)
+	reader.finish()
 	if landmarks:
 		landmarks.hide()
 	if forecast:
@@ -2677,6 +2689,36 @@ func chest_here() -> bool:
 	var id := nearby_resident()
 	return not id or motion.point.distance_to(SeaChest.DATA.at)<motion.point.distance_to(Residents.PEOPLE[id].place)
 
+# The stand with a book on it that they are at, or null (world/pieces/reading_stand.gd).
+# Somebody nearer than it comes first here too.
+func reading_here():
+	if voyage or motion.storey!=0 or fight.player.health<=0 or threatened():
+		return null
+	var best = null
+	var near := INF
+	for stand in get_tree().get_nodes_in_group("reading"):
+		var far: float = stand.spot().distance_to(motion.point)
+		if far<minf(near,stand.REACH) and reader.known(stand.book) and not (stream and stream.hides(stand.spot())):
+			near = far
+			best = stand
+	var id := nearby_resident() if best else ""
+	return null if id and motion.point.distance_to(Residents.PEOPLE[id].place)<near else best
+
+# Only a picture, and nobody else's business: nothing is sent (open_book.gd).
+func read_book(id: String):
+	steer(false)
+	survey(false)
+	free_hands()
+	talk.hide()
+	windows.close()
+	system.hide()
+	dev.hide()
+	if landmarks:
+		landmarks.hide()
+	if forecast:
+		forecast.hide()
+	reader.begin(id)
+
 # Done standing, as resting and the crafts are, so a runner slows to a halt. Running
 # on, they would be past it before it was open.
 func open_chest():
@@ -2769,6 +2811,8 @@ func interact():
 				net.send("reach",str(b.serial),"on" if b.find[1]==Draw.MAY else "off")
 		elif chest_here():
 			open_chest()
+		elif reading_here():
+			read_book(reading_here().book)
 		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
 		elif nearby_resident():
@@ -2793,13 +2837,15 @@ func interact():
 		pass
 	elif panel.by_chest:
 		open_chest()
-	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered() and not chest_here()):
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered() and not chest_here() and not reading_here()):
 		free_hands()
 		collect()
 	elif lost_here():
 		pick_up()
 	elif chest_here():
 		open_chest()
+	elif reading_here():
+		read_book(reading_here().book)
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -2855,6 +2901,9 @@ func update_actions(dt: float):
 		talk.hide()
 	if panel.by_chest and (not SeaChest.beside(motion) or fight.player.health<=0 or threatened()):
 		panel.unlock(false)
+	var stand = reading_here()
+	if reader.visible and (not stand or stand.book!=reader.id):
+		reader.finish()
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = drift.prompt()
@@ -2872,6 +2921,8 @@ func update_actions(dt: float):
 		prompt = find_prompt(find_here())
 	elif chest_here():
 		prompt = "E    Open your sea chest"
+	elif stand:
+		prompt = "E    Read “%s”" % Content.data("books")[stand.book].short
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
@@ -2884,7 +2935,7 @@ func update_actions(dt: float):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
-	action.visible = prompt!="" and not talk.visible
+	action.visible = prompt!="" and not talk.visible and not reader.visible
 	action.text = prompt
 
 # Beside Barrow, when he can't go on by himself.
@@ -2899,6 +2950,7 @@ func threatened() -> bool:
 
 func converse(id: String):
 	survey(false)
+	reader.finish()
 	if not id or nearby_resident()!=id or threatened() or fight.player.health<=0:
 		return
 	free_hands()

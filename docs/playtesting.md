@@ -3767,6 +3767,30 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.122 · A school by the pier
+
+Version 0.122.0, protocol 113, archive 36, tile check `b545871fca26`. [What was decided](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0122--books-and-beds)
+
+**Mac route, ten minutes, alone (F5).** Shift+F12, **Go to a place…**, *The schoolhouse, its door*. Set the hour there too.
+1. **From the road,** about (1361, 3930), at ten in the morning. Does it look like a school before you read the sign? Walk in, and out, and in again.
+2. **Look at it from all three views (V).** Is anything in the way of the blackboard, the books or the door?
+3. **The manual, by the board.** **E**, then the arrow keys. Is it easy to read at the size you play at, and on a Retina screen? Does it read like a manual?
+4. **The other two:** the islands at the far end of the room, the story by the stove. Is the warning stark enough?
+5. **Walk off with a book open.** It closes. Open it again: it is where you left it. Press **M** with it open.
+6. **Ask Bettony and Gorse everything.** Would it have helped you on your first day? Is anything missing?
+7. **Speak to the children,** and listen for a while. Too many of them? Do you mind that they share a face?
+8. **Just after eight in the evening,** and again at night: who goes where? Go into the bunkhouse. Then set the hour to half past five in the morning and look behind it.
+9. **In company,** if somebody is about: both open the same book.
+
+- **`tests/books.gd`:** every page of every book fits, with its pictures there; each book opens, turns to its end and back and opens again where it was left; every key it has no use for is the game's; and a book goes down when its reader walks off.
+- **`tests/school.gd`:** from the road up the path and in, to each of the three books, held by the walls, across the yard and into the bunkhouse, and nobody walks onto a bed. Then a whole day of it: the four in bed at night, out before breakfast, all six at their desks in the morning and after lunch, two home in the evening, somebody sitting up, and a teacher in the school at every hour. The name of the order, the Blackspruce and the dead are not spoken of there.
+- **Two older tests changed.** `folk` jumped nine hours in one tick and looked for Orris in the same one. With eight more residents it takes two ticks, so it gives them some. `relief` walked straight over every level floor, and these two houses have only one door, so there it goes in and out again.
+- **Found while checking:** one could squeeze in between two of the beds, and Bettony hardly moved all day. Both put right. A birch stood before the school, and is west of it now.
+- **Looked at:** both houses from the road by day and at dawn, a lesson, the bunkhouse at night, the talk windows, and every page of every book. The views turned with V only inside the school.
+- **Before the change,** on `main` as it was: route, combat, traveler, hunt, replay, settlement and life. Respawn was spoilt here by files changing under it, and had passed on GitHub.
+- **After it, Linux, Godot 4.7.2, 0 failures:** the seven, with books, school, cast, folk, tibb, content, crowd, roofs, indoors, tavern, mayors_house, tiles, chunking, landmarks, relief, workshop, accounts, sharing, select, wire, signs, needs, night, walls and system. With a server and two players: online, shared, life and tibb. `settlement` stood south of everybody to speak to them, which for a pupil is the next pupil's lap. It looks for a place beside them now, and `school` walks along the desks. Everything runs on [GitHub](#tests-that-run-by-themselves) as well.
+- **Not tried on a Mac,** nor by anybody's hand.
+
 ## 0.121 · Hooked in the ring
 
 Version 0.121.0, protocol 112, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)

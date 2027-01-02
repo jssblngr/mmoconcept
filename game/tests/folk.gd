@@ -270,8 +270,10 @@ func manners(motion):
 				return
 		if life.path.is_empty() and not tarn.walking and tarn.place!=here:
 			break
-	# Out of sight, they are simply where the hour puts them.
-	folk.step(1.0/60,21,[Vector2(300,300)],{})
+	# Out of sight, they are simply where the hour puts them. Nine hours at once is a lot of
+	# pages to turn, and only so many are turned in a tick (TURNS).
+	for i in 30:
+		folk.step(1.0/60,21,[Vector2(300,300)],{})
 	check(folk.lives.host.spot in ["behind the bar","bar end"],"Orris is at the bar at nine")
 	# A closed door does not cost the rest of the village their thoughts.
 	var q = folk.begin("quay",tarn.home,Vector2(-500,-500))

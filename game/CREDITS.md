@@ -249,6 +249,16 @@ The picture while a new traveller sleeps aboard, game/art/landfall.jpg, was pain
 generative AI from the project's own pictures and words, and finished by tools/landfall.py. The
 record is in docs/art/passage/landfall of the source repository.
 
+## The books in the school
+
+The letters are Alegreya, Copyright 2011 The Alegreya Project Authors
+(https://github.com/huertatipografica/Alegreya), designed by Juan Pablo del Peral for Huerta
+Tipográfica, under the SIL Open Font License, Version 1.1. The licence is in game/art/books/OFL.txt
+and at https://openfontlicense.org. Changes: fewer characters, packed as WOFF2.
+
+The pictures in game/art/books were painted by Google's Nano Banana, a generative AI, from the
+project's own words and its own painted map. The records are in docs/art/school of the source repository.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

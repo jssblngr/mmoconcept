@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge","barley"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge","barley","books"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand","Tool",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -231,6 +231,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"hints": return build_hints(c,source,raw("names",sources))
 		"gates": return build_gates(c,source,raw("residents",sources),raw("names",sources))
 		"landmarks": return build_landmarks(c,source,raw("names",sources))
+		"books": return build_books(c,source,raw("names",sources))
 		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
 		"voyage": return build_voyage(c,source,raw("names",sources))
 		"peoples": return build_peoples(c,source)
@@ -537,12 +538,12 @@ static func build_head(c: Checker,look: Dictionary,body: String,where: String) -
 		return {"body":"human_m","guise":Guise.plain("human_m"),"cloth":{"outer":"555555"}}
 	if body!=HEADS[head]:
 		c.say('%s: the head "%s" goes on the body %s.' % [where,head,HEADS[head]])
-	c.only(look,["body","head","hair","tone","cloth"]+WEAR.keys(),where)
+	c.only(look,["body","head","hair","tone","skin","eyes","cloth"]+WEAR.keys(),where)
 	var cloth := build_cloth(c,look,HEADS[head],where)
 	cloth["head"] = head
-	# Another hairstyle or colour than they come with, of those a Human man may have.
+	# Another hairstyle, colour, skin or eyes than they come with, of those a Human man may have.
 	var guise: Array = Guise.plain("human_m")
-	for field in [Guise.HAIR,Guise.TONE]:
+	for field in [Guise.HAIR,Guise.TONE,Guise.SKIN,Guise.EYES]:
 		var wanted: int = c.whole(look,Guise.FIELDS[field],where) if look.has(Guise.FIELDS[field]) else 0
 		if wanted in Guise.offers("human_m",field) or field==Guise.HAIR and Guise.Hair.fitting("human_m",wanted)>0:
 			guise[field] = wanted
@@ -701,6 +702,7 @@ static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 	return {"groups":groups}
 
 # 0.43: where residents go through the day (folk.gd).
+const SPOT_MANNERS := ["up","line","still","bench","chair","bed"]
 static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionary:
 	c.only(source,["about","spots","residents"],"the file")
 	var known := section(residents,"residents")
@@ -712,11 +714,11 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			c.say('%s: "home" always means a resident\'s own marker. Call this spot something else.' % where)
 		var v = spots[id]
 		var manner := ""
-		if v is Array and v.size()==5 and v[4] is String and v[4] in ["up","line"]:
+		if v is Array and v.size()==5 and v[4] is String and v[4] in SPOT_MANNERS:
 			manner = v[4]
 			v = v.slice(0,4)
 		if not v is Array or v.size() not in [2,4] or v.any(func(n): return not (n is float or n is int)):
-			c.wrong(where,"at","[east, north] or [east, north, look east, look north], with \"up\" after that for someone who looks at the sky, or \"line\" for someone who sits and fishes there",v)
+			c.wrong(where,"at","[east, north] or [east, north, look east, look north], with \"up\" after that for someone who looks at the sky, \"line\" for someone who sits and fishes there, or \"still\", \"bench\", \"chair\" or \"bed\"",v)
 			continue
 		out.spots[id] = {"at":Vector2(v[0],v[1])}
 		if v.size()==4:
@@ -1205,6 +1207,82 @@ static func build_steps(c: Checker,source: Dictionary,key: String,where: String)
 	if out.is_empty():
 		c.say('%s: "%s" should have at least one step, like [0, "words"].' % [where,key])
 		out.append([0.0,""])
+	return out
+
+# What stands to be read (open_book.gd): each page is a list of pieces, one thing in each. What
+# a piece is says its first word; "says" goes under a picture or a figure, and "tall" is how
+# high it may be. Whether a page is too full only the letters can tell (tests/books.gd).
+const PIECES := ["title","by","head","text","big","item","warn","picture","figure","rule","space"]
+const FIGURES := ["triangle","turning"]
+
+static func build_books(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","books"],"the file")
+	var places := section(names,"places")
+	var out := {}
+	var given: Dictionary = c.group(source,"books","the file")
+	for id in given:
+		var where := 'book "%s"' % id
+		if not given[id] is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		var b: Dictionary = given[id]
+		c.only(b,["title","short","cover","pages"],where)
+		var made := {"title":c.fill(c.text(b,"title",where),places,where),"short":c.fill(c.text(b,"short",where),places,where),"cover":c.text(b,"cover",where),"pages":[]}
+		if made.cover and not Color.html_is_valid(made.cover):
+			c.wrong(where,"cover",'a colour like "6b4a33"',made.cover)
+			made.cover = "6b4a33"
+		# It stands on the button that opens it.
+		if made.short.length()>34:
+			c.say('%s: "short" is %d letters. It should be at most 34.' % [where,made.short.length()])
+		if not b.get("pages") is Array or b.pages.is_empty():
+			c.say('%s: "pages" should be a list of pages in [ ], each a list of pieces.' % where)
+			continue
+		for i in b.pages.size():
+			var on := "%s, page %d" % [where,i+1]
+			var page := []
+			if not b.pages[i] is Array:
+				c.say("%s should be a list of pieces in [ ]." % on)
+				continue
+			for piece in b.pages[i]:
+				var one := book_piece(c,piece,places,on)
+				if one:
+					page.append(one)
+			made.pages.append(page)
+		out[id] = made
+	return out
+
+static func book_piece(c: Checker,piece,places: Dictionary,on: String) -> Dictionary:
+	var kind := ""
+	if piece is Dictionary:
+		for k in PIECES:
+			if piece.has(k):
+				kind = k
+				break
+	if not kind:
+		c.say("%s: each piece should be a group in { } with one of %s." % [on,", ".join(PIECES)])
+		return {}
+	var shown := kind in ["picture","figure"]
+	c.only(piece,[kind]+(["says","tall"] if shown else []),on)
+	match kind:
+		"space":
+			return {"space":c.number(piece,kind,on,0,400)}
+		"rule":
+			return {"rule":true}
+	var out := {kind:c.text(piece,kind,on)}
+	if not shown:
+		out[kind] = c.fill(out[kind],places,on)
+		if out[kind].count("*")%2:
+			c.say("%s: a * that begins slanted words has none to end them." % on)
+		return out
+	out["tall"] = c.number(piece,"tall",on,40,500)
+	if piece.has("says"):
+		out["says"] = c.fill(c.text(piece,"says",on),places,on)
+	if kind=="figure" and out.figure not in FIGURES:
+		c.say('%s: open_book.gd draws no figure called "%s".%s' % [on,out.figure,c.guess(out.figure,FIGURES)])
+		return {}
+	if kind=="picture" and not ResourceLoader.exists("res://art/books/%s.jpg" % out.picture):
+		c.say('%s: there is no picture "%s" in art/books.' % [on,out.picture])
+		return {}
 	return out
 
 # The hill that used to be barley (barley.gd).

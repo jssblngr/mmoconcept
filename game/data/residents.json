@@ -692,6 +692,201 @@
 				"What’s that island?": "In {mudpool}? It used to be further left. I don’t go on about it. Nobody likes to be told where they used to be.",
 				"Who made his shawl?": "Whoever’s turn it was. He’d never ask. You can tell, though, can’t you? He’s been sitting in that draught since before there was a door."
 			}
+		},
+		"schoolmistress": {
+			"title": "Bettony  ·  Schoolmistress",
+			"perch": 0.35,
+			"look": {
+				"body": "halfling_f",
+				"face": 7,
+				"cloth": {
+					"outer": "2f5f63",
+					"under": "d8c79d",
+					"third": "5a3d2a"
+				}
+			},
+			"hello": "New off the boat? Sit anywhere that isn’t taken. I teach the first day. It’s the one that people get wrong. Ask me something. I’m marking it.",
+			"topics": {
+				"What should I do first?": "Stand by the font in {pebblewick} and press E. That’s a rest. Then see Bram, by the yard. He teaches everybody. Then one rat. One, dear. People always start with four.",
+				"How do I learn something?": "A teacher gives you training materials. Press L, choose which to train, and go and live a little. With nothing chosen, you’ve only had a nice day.",
+				"Fighter or Healer?": "Varn makes Fighters, at the yard gate, after a bit of practice. Sella, at the font, is the one to ask about Healers. Neither is higher marks. Ask whoever you’ll be walking with.",
+				"How do I find my way?": "M is your map. B is for when you’ve no idea, which is allowed. And read the signposts. They’re the only thing on this island that I’ve never had to correct.",
+				"What are the books?": "How things are tied together, how training works, and a bedtime story. I wouldn’t have that one at bedtime. They’re on the stands. Press E and turn the pages yourself.",
+				"Who are the children?": "Dot and Fitch go home to supper. The other four go across the yard. They’re no trouble at all. I’d like it if they were, now and then."
+			}
+		},
+		"usher": {
+			"title": "Gorse  ·  Teaches Running Away",
+			"look": {
+				"body": "zo_m",
+				"face": 7,
+				"cloth": {
+					"outer": "4d4a3a",
+					"under": "8c7a5a",
+					"third": "352e28"
+				}
+			},
+			"hello": "You came in by the door. Good. That is also the way out. Most people only notice it once.",
+			"topics": {
+				"How do I fight?": "Walk into it. The sword knows its part. Yours is to decide when to stop. Decide early.",
+				"When do I run?": "Before you have to. Point far off, and you go fast. Point near, and you stroll. Do not stroll. Do not look back either. It is only teeth.",
+				"What if I fall?": "Then you lie still and think. A Healer can lift you. If nobody comes, the Earth gives you back at the nearest shrine you have been to. He will want something for it.",
+				"What should I have with me?": "F lights your torch. I is your satchel. Q is a bow, if Linnet has lent you one. She lends one to anybody. I have spoken to her about that.",
+				"Where do I earn a little?": "Orris, at the Copper Kettle, pays for rats. He does not ask how it went. Nib buys most of what is left over.",
+				"Should I bring friends?": "Yes. Bring somebody slower than you. That was a joke. Bring a Healer. That was not."
+			}
+		},
+		"pupil_dot": {
+			"title": "Dot  ·  At school",
+			"size": [
+				0.98,
+				0.97,
+				0.98
+			],
+			"look": {
+				"body": "child_m",
+				"head": "tibb",
+				"hair": 8,
+				"tone": 3,
+				"skin": 4,
+				"eyes": 2,
+				"cloth": {
+					"outer": "a8482f",
+					"under": "d9c48e",
+					"third": "4b4037"
+				}
+			},
+			"hello": "I’m Bram’s. I can do all the letters and four kinds of limp. Which limp do you want?",
+			"topics": {
+				"What do you learn here?": "Letters, sums, and running away. I’m top in running away. Gorse says I’d left before the bell.",
+				"Where’s Bram?": "In {pebblewick}, by the yard. Everybody who gets off the boat should go and see him. Say Dot sent you. He’ll say that he knows."
+			}
+		},
+		"pupil_fitch": {
+			"title": "Fitch  ·  At school",
+			"size": [
+				0.94,
+				0.91,
+				0.94
+			],
+			"look": {
+				"body": "child_m",
+				"head": "tibb",
+				"hair": 2,
+				"tone": 6,
+				"skin": 2,
+				"eyes": 5,
+				"mends": true,
+				"cloth": {
+					"outer": "3f6a86",
+					"under": "cbb48a",
+					"third": "54412f"
+				}
+			},
+			"hello": "I’m Tarn’s. I can’t get up. My coat’s been sewn to the bench. It happens.",
+			"topics": {
+				"Sewn to the bench?": "It was Tarn, while I was eating. Look at that, though. You’d never get a thumbnail under it. That’s a lovely seam.",
+				"Whose frog is that?": "He’s doing sums. He’s been on the same one since breakfast. He won’t be helped."
+			}
+		},
+		"pupil_ilse": {
+			"title": "Ilse  ·  At school",
+			"size": [
+				1.05,
+				1.05,
+				1.05
+			],
+			"look": {
+				"body": "child_m",
+				"head": "tibb",
+				"hair": 7,
+				"tone": 5,
+				"skin": 1,
+				"eyes": 1,
+				"cloth": {
+					"outer": "7f7b6c",
+					"under": "c9bfa6",
+					"third": "4a453c"
+				}
+			},
+			"hello": "Would you like my apple? You can have it. No, don’t give me anything. Then I’d owe you.",
+			"topics": {
+				"Where are you from?": "{fort_rostock}. We came down on the coach, with the barrels. It’s a long way, and they’re very good company.",
+				"Your hands are cold.": "Are they? People say that. I hadn’t noticed."
+			}
+		},
+		"pupil_osbert": {
+			"title": "Osbert  ·  At school",
+			"look": {
+				"body": "child_m",
+				"head": "tibb",
+				"hair": 10,
+				"tone": 1,
+				"skin": 9,
+				"eyes": 3,
+				"cloth": {
+					"outer": "857f70",
+					"under": "bfb394",
+					"third": "3f3a33"
+				}
+			},
+			"hello": "There’s four of us. I count at breakfast and I count at supper. It’s been four every time.",
+			"topics": {
+				"Who told you to count?": "Oswin, at {fort_rostock}. There’s a list. We aren’t on it. That’s good, Oswin said, and blew his nose.",
+				"Do you like it here?": "Yes. There’s breakfast, and then later there’s more. They don’t mind if you finish it."
+			}
+		},
+		"pupil_hew": {
+			"title": "Hew  ·  At school",
+			"size": [
+				0.97,
+				0.98,
+				0.97
+			],
+			"look": {
+				"body": "child_m",
+				"head": "tibb",
+				"hair": 14,
+				"tone": 1,
+				"skin": 11,
+				"eyes": 2,
+				"cloth": {
+					"outer": "78756a",
+					"under": "b8ad92",
+					"third": "45403a"
+				}
+			},
+			"hello": "Was I humming? Sorry. I don’t know that I’m doing it.",
+			"topics": {
+				"What’s the tune?": "It isn’t one. It only goes along. My mother did it, when she was happy. You had to stand quite close.",
+				"What are you good at?": "Giving things away. I’d a hat. And gloves. And a wooden horse, but that came back. It was left outside our door."
+			}
+		},
+		"pupil_mina": {
+			"title": "Mina  ·  At school",
+			"size": [
+				0.91,
+				0.87,
+				0.91
+			],
+			"look": {
+				"body": "child_m",
+				"head": "tibb",
+				"hair": 6,
+				"tone": 8,
+				"skin": 3,
+				"eyes": 4,
+				"cloth": {
+					"outer": "8b8675",
+					"under": "cdc3a8",
+					"third": "4c463c"
+				}
+			},
+			"hello": "Shh. I’m watching that window. It’ll be that side.",
+			"topics": {
+				"What will?": "Whoever comes back. They all went that way. They were singing. You could hear it for ages, and then it was only trees.",
+				"Aren’t you cold?": "No. You don’t have to put anything round me. Please don’t. Everybody does."
+			}
 		}
 	}
 }

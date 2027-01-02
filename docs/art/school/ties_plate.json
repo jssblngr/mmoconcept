@@ -1,0 +1,20 @@
+{
+ "made": "2027-01-02",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/maps/pebblewick.jpg",
+   "sha256": "1599cc38badc29d709e94186394981fc19a9c77e6d0049583b620a32c33a8c79"
+  }
+ ],
+ "prompt": "A plate from a school book about how small islands are tied to the earth, the sun and the moon. A cutaway view of the sea at dusk. In the middle stands one small green island with a tiny timber village, a pier and a path. Below the waterline we see that the island is not floating: it goes down in layers of earth and stone with long roots holding on to the sea bed. Low on the left a warm golden sun is setting, and one single fine golden thread runs from it to the village. High on the right a pale full moon is rising, and one single fine silver-blue thread runs from it to the edge of the sea, where the water is being drawn up in a gentle swell toward it. Two smaller islands far off. Calm, clear and explanatory, like a plate in a book of natural history.\nStyle: an illustration from an old printed school book, in the manner of the reference picture: confident brown-black pen and ink line, light hatching, and soft transparent watercolour washes in moss green, warm ochre, brick red, sea teal and dusk blue. Hand drawn, a little naive, charming and quiet. Drawn on plain pure white paper as a vignette: the drawing fades out into clean white paper on every side with loose, irregular edges. No frame, no border, no parchment colour, no paper texture, no shadows of paper, no lettering, no numbers, no labels, no signature, no words of any kind. Take only the drawing manner from the reference, not its layout, compass or map.",
+ "sha256": "59b3905e06b7622f0573dff1cac9cdcb30f34702bf04630c67ed672baacf2019",
+ "tokens": {
+  "input": 1439,
+  "output": 1120,
+  "thought": 2272
+ }
+}

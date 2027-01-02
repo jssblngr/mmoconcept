@@ -413,6 +413,32 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
 
+### The children at the school
+
+*The school, the bunkhouse, and everything under "What is there" are built since 0.122. The rest isn't.*
+
+**The creator's direction, 2 January 2027.** "one or two of the children might belong to residents of pebblewick, but a handful could be orphans from Fort Rostock. Not immediately apparent, but the player may find information later in Fort Rostock that those orphans are likely from Requisite parents who died in the Blackspruce." And then: "maybe living quarters or bunk houses outside of the school house for those orphans to go to outside of school hours".
+
+**Who they are.** Dot is Bram's and Fitch is Tarn's grandchild. Ilse, Osbert, Hew and Mina came down from Fort Rostock with Barrow's barrels. Their parents were of the Requited, went out through the east gate singing, and are lights among the trees now. Oswin had them on a list and sent them to the other end of the road, as far from the mountains as it goes. The two teachers know, and don't say.
+
+**What is there, and nobody remarks on**
+
+| | |
+| --- | --- |
+| **The side they sit on** | The four have the bench that looks east, at the windows the Sun comes up in, with their backs to the stove. Dot asks why they never sit by it. "It's yours." |
+| **Before breakfast** | They stand in a row behind the bunkhouse, facing east. They don't turn round for anybody |
+| **The bunkhouse** | The blankets are folded at the foot of the beds. The stove has never been lit, and the wood beside it is still tied up. The coats are of one cloth, cut down from something larger. On the wall is a drawing of hills with the Sun half up, a row of people walking toward it, and four short ones who aren't |
+| **What they say** | Ilse gives everything away and won't take anything: "Then I'd owe you." Her hands are cold and she hadn't noticed. Osbert counts to four and says there's a list they aren't on. Hew hums, as his mother did when she was happy, if you stood close. Mina watches the window for whoever comes back. "They were singing" |
+| **"My dad quit"** | Hew says so to Dot, whose father did that once and was back by supper. It is the only time the word is said there |
+| **Further off** | Oswin asks whoever comes by: "Tell me that it's still four." Barrow: "They gave the barrels their gloves" |
+
+**Not to be said there.** The name of the order, the Blackspruce, or that anybody is dead. `tests/school.gd` holds the school to that.
+
+**Still to come, at Fort Rostock.** Any one of these would do, and the first is the smallest:
+- **Oswin's list.** Forty names, none crossed off. Beside two or three of them, in pencil: *one, small. Two, small.* They come to four.
+- **A parcel for the school,** from Oswin by way of a traveler. It's four blankets. They'll be folded at the foot of the beds by evening.
+- **One of the Requited asks after them,** kindly: "They'll be along when they're bigger." That is the frightening one, and the reason why Oswin chose the pier.
+
 ### The monks in the mountains
 
 **The creator's text, 24 December,** as somebody in the world wrote it:
@@ -515,6 +541,8 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 **Chum,** 24 December: "Chum needs to be the most generic human man in existence." "He's a lout, dirty, unkept, lazy. He claims his father was some kind of royalty on the mainland, but never elaborates. He spends his days fishing and doing not much else. No one is sure why he has such a big house, or why Sella is so kind to him, arranging to have his house cleaned and that he and his brother are fed. Maybe she just feels bad for them?"
 
 **The mayor.** "Pebblewick doesn't have a mayor. If there were one, it'd probably be Sella. Or Varn. Or anyone but Chum. [...] So the idea that Chum is the mayor is a tongue-in-cheek joke to everyone. Chum plays along, and may make some mayoral proclamations while fishing by himself, but it's so obvious that you have a hard time believing he doesn't know the truth of it, either." Early errands may send you to see the mayor, with no details. He lives in the mayor's house.
+
+*Since 2 January 2027 there are six more children, [at the school](#the-children-at-the-school), at the creator's word. Tibb isn't one of them: he came once, and had his hand up before anybody had asked.*
 
 **His brother Tibb** "can look just like him, maybe with different clothes. Also, maybe a custom model where he's child sized. Children will be exceedingly rare to see in this game, so he would stand out a lot." He seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He's always right, and may have the most to say of anybody in the game. A few people here and there may call him **Saint Tibb**.
 

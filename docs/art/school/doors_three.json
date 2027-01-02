@@ -1,0 +1,20 @@
+{
+ "made": "2027-01-02",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:5",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/maps/pebblewick.jpg",
+   "sha256": "1599cc38badc29d709e94186394981fc19a9c77e6d0049583b620a32c33a8c79"
+  }
+ ],
+ "prompt": "A tall picture for an old story. A very small lonely figure in a plain grey hooded cloak, seen from behind, with no face and no hands showing, stands on an empty dark hillside in front of three very different doors that stand side by side in the hill with no houses around them. The left door is low and round, made of old wood and packed earth, with roots and turnips and broken crockery spilling out around it. The middle door is tall and wide open with bright golden light and steam from a cooking pot coming out. The right door is narrow, blue and only a hand's width open, with cold pale moonlight behind it. Above the hill the sky is quite empty: no sun, no moon, no stars. The figure has one arm lifted under the cloak, about to knock at the left door.\nStyle: an illustration from an old printed school book, in the manner of the reference picture: confident brown-black pen and ink line, light hatching, and soft transparent watercolour washes in moss green, warm ochre, brick red, sea teal and dusk blue. Hand drawn, a little naive, charming and quiet. Drawn on plain pure white paper as a vignette: the drawing fades out into clean white paper on every side with loose, irregular edges. No frame, no border, no parchment colour, no paper texture, no shadows of paper, no lettering, no numbers, no labels, no signature, no words of any kind. Take only the drawing manner from the reference, not its layout, compass or map.",
+ "sha256": "becb607f5fb45f625ba122f631c10b0189326ff0963d6f3c379b1894247ebebd",
+ "tokens": {
+  "input": 1434,
+  "output": 1120,
+  "thought": 3135
+ }
+}

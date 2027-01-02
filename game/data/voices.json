@@ -16,7 +16,8 @@
 	],
 	"greetings": {
 		"carrier": {
-			"any": ["Walk beside us, if you like. They enjoy a new face.", "You again. They have been asking after you. One of them. Nearly.", "Good. Somebody who talks back."],
+			"any": ["Walk beside us, if you like. They enjoy a new face.", "You again. They have been asking after you. One of them. Nearly.", "Good. Somebody who talks back.",
+				"I brought four small ones down, once. Not one asked were we there yet. They gave the barrels their gloves."],
 			"hurt": ["You are bleeding. Not on the blankets, please. She is new.", "Sit down. Not there. That is taken."]
 		},
 		"chum": {
@@ -48,7 +49,8 @@
 				"If a sail tears, it’s the wind’s fault. If a shirt tears, it’s mine. I know which I’d rather mend.",
 				"The pier creaks in a different place every day. Somebody is moving the creak. I’ve a few suspects.",
 				"Tibb says a hundred and fifty-four boards in the pier. I laid them. I’d have said a hundred and fifty. I went and counted.",
-				"I asked Chum what his father was king of. He looked at his float for the rest of the afternoon."
+				"I asked Chum what his father was king of. He looked at his float for the rest of the afternoon.",
+				"Fitch says I sewed him to a bench. I did. It’s the only way I know where he is."
 			],
 			"dawn": [
 				"Best hour for canvas. The dew shows me every hole I pretended not to see last night."
@@ -119,7 +121,8 @@
 			"any": [
 				"Back on your feet, I see. That’s most of the job.",
 				"I walked the east road for years and the only thing I miss is the east road.",
-				"Everyone wants to learn the last lesson first. The first one’s better. It has breakfast in it."
+				"Everyone wants to learn the last lesson first. The first one’s better. It has breakfast in it.",
+				"You’ve met Dot, then. I can tell by the limp. Nothing wrong with you, is there?"
 			],
 			"dawn": [
 				"You’re up. Good. The ground’s still cold, so nobody lies on it for long."
@@ -809,7 +812,8 @@
 				"You’ve been leaning on the salt pork. It’s been counted, so I’d know.",
 				"Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab’s.",
 				"Sign here. It doesn’t matter for what. I just like to see it filled in.",
-				"Rope, pitch, salt pork, blankets. I count everything that comes up that road. I’ve never had a toll."
+				"Rope, pitch, salt pork, blankets. I count everything that comes up that road. I’ve never had a toll.",
+				"Been down by the pier? There’s a school. I sent four, with the barrels. Tell me that it’s still four."
 			],
 			"dawn": [
 				"Cart’s late. The cart is always late. If it came early I’d send for Rook."
@@ -1181,7 +1185,138 @@
 		"pell": {"any": ["We did get up. We’ve witnesses.", "I’d offer you a chair, but it’s holding the pan up.", "Somebody on the road asked if I was saved. I said, for later."], "dawn": ["No. No, thank you. We’ve seen one."], "dusk": ["Now that’s a proper time for it to be. Look at that. It’s going away, and nobody has to do anything."], "night": ["Nearly bedtime. It’s always nearly bedtime. I still can’t get over it."], "hurt": ["Lift that corner and get in. There’s room if you don’t mind the door."]},
 		"osk": {"any": ["What did I miss? Good.", "I had a dream I was awake. Dreadful.", "They’ve soup in there that’s older than I am. We get on."], "dawn": ["Mmf. Is it on fire? Then no."], "dusk": ["This is about when I start to feel I could have done something with the day."], "night": ["Shh. Listen. Nobody’s getting up."], "hurt": ["You look how I feel. I feel lovely, mind. Sit down."]},
 		"lull": {"any": ["Mm. Pass, friend.", "… no, Captain. Resting my eyes, Captain.", "All’s well. All’s … mm."], "night": ["Quiet night. … Very quiet. … Mm."], "hurt": ["Mm. Man down. … Nance. Man down."]},
-		"josune": {"any": ["Was it a button? No. I’d have remembered a button.", "I had it a moment ago. Then you came, and I was pleased to see you, and it went.", "They’re good children. They tell me what they did, so that I shan’t feel I’m the only one."], "dawn": ["The ground’s warmest now. Take your boots off. Go on, nobody’s up."], "dusk": ["Somebody’s seen to the fence. That’s good. That’s all right, then."], "night": ["Hear it creak? Good. They’ve come."], "hurt": ["Lie on the ground a minute. Here, where it’s warm. She won’t mind, she’s used to people."]}
+		"josune": {"any": ["Was it a button? No. I’d have remembered a button.", "I had it a moment ago. Then you came, and I was pleased to see you, and it went.", "They’re good children. They tell me what they did, so that I shan’t feel I’m the only one."], "dawn": ["The ground’s warmest now. Take your boots off. Go on, nobody’s up."], "dusk": ["Somebody’s seen to the fence. That’s good. That’s all right, then."], "night": ["Hear it creak? Good. They’ve come."], "hurt": ["Lie on the ground a minute. Here, where it’s warm. She won’t mind, she’s used to people."]},
+		"schoolmistress": {
+			"any": [
+				"Back again? Good. Most of learning is turning up.",
+				"You’ve mud on both knees. That’s two marks. I don’t give them for nothing.",
+				"Press E at a stand and it opens for you. Nobody reads the back page first. I do check.",
+				"If you don’t know what to do next, look at the top of your page. Somebody’s usually written it there."
+			],
+			"dawn": [
+				"Early! The chalk isn’t even awake. Sit down. Not on that one, it’s wet."
+			],
+			"day": [
+				"Come in, we’re on sums. We’ve been on sums since before some of them had teeth."
+			],
+			"dusk": [
+				"They’ve all gone. Listen to that. I can’t stand it. Ask me something."
+			],
+			"night": [
+				"I’m only marking. The stove’s on. Somebody ought to sit by it."
+			],
+			"hurt": [
+				"Four out of ten, and I’m being kind. Go to Sella, at the font. Walk. Then come and tell me what you’d do differently."
+			]
+		},
+		"usher": {
+			"any": [
+				"Good. You left last time, as well. I noticed. Well left.",
+				"A hill is a wall for somebody else. Go round.",
+				"Know where the door is. In a field, decide which bit is the door.",
+				"I have been chased by everything on this island. I recommend most of it."
+			],
+			"dawn": [
+				"Everybody is slow in the morning. That includes wolves. Use it."
+			],
+			"day": [
+				"We do the long run after dinner. It is the same run. It only feels long."
+			],
+			"dusk": [
+				"Light your torch before you need it. After you need it, you need both hands."
+			],
+			"night": [
+				"Keep your voice down. They sleep well. They always have. I sit up, all the same."
+			],
+			"hurt": [
+				"You stayed too long. Everybody does, once. Sella, by the font. Then we practise leaving."
+			]
+		},
+		"pupil_dot": {
+			"any": [
+				"I can limp AND whistle now. Together it’s quite sad.",
+				"Bettony gave me eight out of ten. For sitting.",
+				"You’re new! You’re holding your sword like a fish. That’s all right. Chum does it with fish."
+			],
+			"night": [
+				"I’m not up. I’m only awake."
+			],
+			"hurt": [
+				"That’s a real limp. Can I see it again?"
+			]
+		},
+		"pupil_fitch": {
+			"any": [
+				"I’ve got out of the coat. The coat’s still there.",
+				"The frog got it right. We don’t know how. He won’t say."
+			],
+			"night": [
+				"Tarn’s counting lamps. I’m counting Tarn."
+			],
+			"hurt": [
+				"You’ve a hole in you. Tarn does holes."
+			]
+		},
+		"pupil_ilse": {
+			"any": [
+				"Do you need a button? I’ve one left. Take it, I don’t mind.",
+				"Gorse says you ought to keep something back. I’m practising. I kept a spoon."
+			],
+			"dawn": [
+				"We always come out for this. Don’t you?"
+			],
+			"night": [
+				"I’m asleep. So is everybody. You may have my blanket, it’s only folded."
+			],
+			"hurt": [
+				"Does it hurt? You’ll be warm again in a bit. Or you won’t. It’s all right."
+			]
+		},
+		"pupil_osbert": {
+			"any": [
+				"Four. I’ve just done it. You can check.",
+				"Bettony says I can count anything I like. I like four."
+			],
+			"dawn": [
+				"Four. And the sun. I don’t count her, she always comes."
+			],
+			"night": [
+				"Four. Go to sleep, please. With you in here it’s five."
+			],
+			"hurt": [
+				"You should be on a list."
+			]
+		},
+		"pupil_hew": {
+			"any": [
+				"Mm? No, I was listening.",
+				"You can have my slate. I know what’s on it."
+			],
+			"dawn": [
+				"You can nearly hear her, if it’s cold enough."
+			],
+			"night": [
+				"Mmm. Mm-mm. …I’m asleep."
+			],
+			"hurt": [
+				"I could hum, if you like. It doesn’t do anything. It’s only company."
+			]
+		},
+		"pupil_mina": {
+			"any": [
+				"Not yet. I’ll tell you.",
+				"I’m not doing sums. I’m doing that window."
+			],
+			"dawn": [
+				"That’s where. There. Look."
+			],
+			"night": [
+				"I’m asleep. Will you tell me if somebody comes?"
+			],
+			"hurt": [
+				"Did you come from over there? Did you see anybody?"
+			]
+		}
 	},
 	"topics": {
 		"chum": {
@@ -1722,7 +1857,111 @@
 		"pell": ["Five more minutes. … Five more.", {"say": "What’s everybody shouting about? Is it light? Oh, no.", "when": {"time": ["dawn"]}}],
 		"osk": ["Mmf.", "Is it still today?"],
 		"lull": ["Zz. … Halt. … Zz.", "Nothing to report. … Nothing to report.", "Mm. Horse. … No. No horse."],
-		"josune": ["Was it a spoon?", "Thank you. … No, not you, dear.", {"say": "There. Folded, every one. They needn’t.", "when": {"time": ["dawn"]}}]
+		"josune": ["Was it a spoon?", "Thank you. … No, not you, dear.", {"say": "There. Folded, every one. They needn’t.", "when": {"time": ["dawn"]}}],
+		"schoolmistress": [
+			"Seven out of ten. For the weather.",
+			"Who has given the Moon a moustache?",
+			"Chalk. I’ve never once seen it leave.",
+			"No, dear. That’s a five that’s lying down.",
+			"Tibb came, once. He’d his hand up before I asked."
+		],
+		"usher": [
+			"Eleven steps to that door. Nine, if I do not say sorry.",
+			"Feet first. Then the rest of you. Then thinking.",
+			"That is a good window. I would use that window.",
+			{
+				"say": "Four. Good.",
+				"when": {
+					"time": [
+						"night"
+					]
+				}
+			}
+		],
+		"pupil_dot": [
+			{
+				"say": "I’m not bored. My legs are.",
+				"when": {
+					"time": [
+						"day"
+					]
+				}
+			},
+			{
+				"say": "May I be excused? I’ve excused myself.",
+				"when": {
+					"time": [
+						"day"
+					]
+				}
+			},
+			"This one’s the sea-captain limp."
+		],
+		"pupil_fitch": [
+			{
+				"say": "Carry the two. Carry it where?",
+				"when": {
+					"time": [
+						"day"
+					]
+				}
+			},
+			{
+				"say": "He blinked. Is that a seven?",
+				"when": {
+					"time": [
+						"day"
+					]
+				}
+			},
+			"I smell of string."
+		],
+		"pupil_ilse": [
+			"I don’t need it. You have it.",
+			{
+				"say": "Somebody’s put the stove on for us again.",
+				"when": {
+					"time": [
+						"day"
+					]
+				}
+			}
+		],
+		"pupil_osbert": [
+			"One, two, three. And me.",
+			"Four."
+		],
+		"pupil_hew": [
+			"Mmm. Mm-mm. Mmm.",
+			"Mm."
+		],
+		"pupil_mina": [
+			{
+				"say": "It’ll be that side.",
+				"when": {
+					"time": [
+						"day"
+					]
+				}
+			},
+			{
+				"say": "Not yet.",
+				"when": {
+					"time": [
+						"day",
+						"dusk"
+					]
+				}
+			},
+			{
+				"say": "There she is.",
+				"when": {
+					"time": [
+						"dawn"
+					]
+				}
+			}
+		]
 	},
 	"exchanges": [
 		{"lines": [["quay", "Caught anything?"], ["chum", "I’ve delegated it."]]},
@@ -1968,7 +2207,15 @@
 		{"when": ["dusk", "night"], "lines": [["nance", "How many are we?"], ["anders", "One less than that."], ["nance", "Then we’re all here, love."]]},
 		{"lines": [["josune", "What was it that I did?"], ["una", "You never said, Josune."], ["josune", "Oh, good. Then it can’t have been in front of people."]]},
 		{"lines": [["una", "That’s new. Who did that one?"], ["josune", "It’s a hen."], ["una", "It’s signed, Josune."]]},
-		{"when": ["dusk", "night"], "lines": [["nance", "Somebody seen to the fence?"], ["josune", "It’s done."], ["nance", "Did they want anything?"], ["josune", "I didn’t like to ask."]]}
+		{"when": ["dusk", "night"], "lines": [["nance", "Somebody seen to the fence?"], ["josune", "It’s done."], ["nance", "Did they want anything?"], ["josune", "I didn’t like to ask."]]},
+		{"lines": [["schoolmistress", "Hew. Seven and five?"], ["pupil_hew", "Mm-mm."], ["schoolmistress", "In words, dear."], ["pupil_hew", "It was in words."]]},
+		{"lines": [["pupil_hew", "My dad quit."], ["pupil_dot", "Mine did that once. He was back by supper."], ["pupil_hew", "Oh."]]},
+		{"lines": [["pupil_fitch", "Swap you a button for your apple."], ["pupil_ilse", "Just have it."], ["pupil_fitch", "That’s not how swapping works."]]},
+		{"lines": [["pupil_osbert", "Four."], ["pupil_ilse", "You counted us at breakfast."], ["pupil_osbert", "That was breakfast."]]},
+		{"lines": [["usher", "You see a wolf. What do we do?"], ["pupil_dot", "Leave."], ["usher", "When?"], ["pupil_dot", "Before."], ["usher", "Good."]]},
+		{"lines": [["schoolmistress", "Mina. There’s a shawl here, if you’re cold."], ["pupil_mina", "No, thank you."], ["schoolmistress", "Nine out of ten. For the thank you."]]},
+		{"lines": [["schoolmistress", "What do we owe the Moon?"], ["pupil_fitch", "Money?"], ["pupil_ilse", "Everything."], ["schoolmistress", "I was after dreams, dear."]]},
+		{"lines": [["pupil_dot", "Why don’t you ever sit by the stove?"], ["pupil_osbert", "It’s yours."], ["pupil_dot", "It’s everybody’s."], ["pupil_osbert", "That’s what I mean."]]}
 	],
 	"news": {
 		"field": [

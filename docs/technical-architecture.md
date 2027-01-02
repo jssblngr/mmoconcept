@@ -1214,6 +1214,17 @@ Nothing new runs in the game. A face is a number in the [guise](#060--looks), a 
 - **The mirror** holds eight in one row: 499 of the 572 pixels there are.
 - **To add more:** [the steps](art/looks/faces/README.md#making-faces-for-a-new-body).
 
+## 0.122 · Books and beds
+
+- **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture: no message, nothing saved, and the server never hears of it. `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.
+- **`lay()` sets a page** from its pieces in [books.json](../game/data/books.json) and returns how high it came to. Because the letters come with the game, that is the same on every computer, and [tests/books.gd](../game/tests/books.gd) measures every page against `HIGH`. Content that is wrong stops the game with a sentence, like all other data (`build_books` in [content.gd](../game/content.gd)).
+- **A stand** ([reading_stand.gd](../game/world/pieces/reading_stand.gd)) is a prop in the group `reading` with a `book`. `reading_here()` in [coast.gd](../game/coast.gd) finds the nearest within `REACH` that isn't hidden by a wall, unless somebody to talk to is nearer. `update_actions` puts the book down when that is no longer so, when the reader falls or is hunted, and when another page opens. Its `key()` comes first and gives back every key it has no use for.
+- **The manual's triangle is drawn,** not painted, and so is the curve of what is forgotten. They are `figure` pieces.
+- **[settled.gd](../game/settled.gd) lays the sitting and lying poses** over the painted clips, as [sitting.gd](../game/sitting.gd) and [angler.gd](../game/angler.gd) do. Which one is the last word of a spot in routines.json, and every client knows it from where somebody stands ([folk.gd](../game/folk.gd) `manner`), so nothing is sent for it. Whoever lies in bed stands at its foot as far as the server knows. So beds can be solid and nobody needs a way onto one.
+- **`perch` counts only at home.** Bettony steps down from her box when she leaves it.
+- **A child may have other hair, colour, skin and eyes** than Tibb (`build_head` in content.gd), and hands to go with them ([garb.gd](../game/garb.gd)).
+- **The land:** [place.py](../tools/school/place.py) levels both plots and treads the paths, and can be run again. A tile can only add to the land, so each house stands level with the highest corner of its plot.
+
 ## 0.119 · The lost barley
 
 [barley.gd](../game/barley.gd) has the rules and [barley.json](../game/data/barley.json) every word and number. It is made like [refuge.gd](../game/refuge.gd): `offers` says what can be asked, `answer` answers, `remark` is what others say of it once, `hail` how Corrie greets.

@@ -8,7 +8,7 @@
 # flash is the height of a flash of lightning.
 extends SceneTree
 
-const HOUSES := {"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0],"gaol":[Vector2(5489.8,4151.4),0.0]}
+const HOUSES := {"school":[Vector2(1363,3949.5),0.0],"bunkhouse":[Vector2(1377.5,3951),0.0],"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0],"gaol":[Vector2(5489.8,4151.4),0.0]}
 
 func _initialize():
 	run.call_deferred()

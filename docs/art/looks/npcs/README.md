@@ -4,7 +4,7 @@
 
 Everyone in the world now has a head, hair and beard from the barber's mirror, on one of the fourteen painted figures, in cloth of their own.
 
-![All forty-seven](all.jpg)
+![The first forty-seven](all.jpg)
 
 [Six of them, before and now](trial.jpg) · [the same through the game's own camera, as close as it comes](trial-play.jpg) · [where they meet](places.jpg) · [aboard ship](aboard.jpg)
 
@@ -39,6 +39,19 @@ What each one says came first. Many had already said what they are. Nobody's voi
 | **Linnet**, fletcher | Alder, about 25. Copper plaits with beads, leaf green | Named for a small bird, talks to arrows, always about to laugh |
 | **Tarn**, sailmaker | Human, past 70, from the cold north. White beard, a red knitted cap, sea blue | The first face on the pier should be a sailor's |
 | **Ula**, salt dyer | Alder, about 40. Plum-dyed coils, purple to the ankles, **purple hands** | "She's purple." "My hands won't come clean until spring." |
+
+### The school
+
+Since 0.122. [What is there](../../../project-status.md#0122--a-school-by-the-pier--2-january).
+
+| Who | Now | Why |
+| --- | --- | --- |
+| **Bettony**, schoolmistress | Halfling, about 50. Broad and comfortable, a braid round her head, teal over cream | She teaches on a box, "so that they can see her". Everything gets marks out of ten |
+| **Gorse**, teaches running away | Knott, past 70, over two metres. A white fringe, a frown, drab green | The largest person in the village is the one who teaches leaving. He knows where the door is |
+| **Dot** and **Fitch** | Dot is Bram's, with a tied tail and brick red. Fitch is Tarn's grandchild, tousled and sea blue, in mended clothes | They go home in the evening, so they dress like it |
+| **Ilse**, **Osbert**, **Hew**, **Mina** | Red, tight coils, cornrows, and the smallest one fair. Undyed grey wool, all four | One cloth, cut down from something larger |
+
+The six have Tibb's head and figure in other hair, skin and eyes, and sizes from 0.87 to 1.05. It is the only child's head there is. Close up they look like cousins.
 
 ### The farms, the coast and the hollows
 
