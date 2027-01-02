@@ -1,18 +1,35 @@
-# Thrice Owed · POC 0.114.1
+# Thrice Owed · POC 0.115.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.114.1 · What things cost · 2 January
+## 0.115.1 · What things cost · 2 January
 
 **Creator direction.** "The mantle should represent something important, not just handed out so easily. Same with the capes." "We will spec to include them for specific factions or groups." Ten glints for the madder shirt and the oat pants, fifteen for the surf boots, ten for twenty bait, "maybe 200" for the canvas pack and "maybe 800" for the hide pack.
 
-**On `claude/nifty-carson-tch4cg`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.114.1`, protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.114.
+**On `claude/nifty-carson-tch4cg`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.115.1`, protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.
 
 - **Nobody sells or gives away a mantle or a cape.** Whoever has one keeps it. Vey has nothing for sale now, and Ula only maps.
 - **Vey pays ten glints for the secret of Iri’s red,** where she gave the Ember mantle. That is a stand-in, not the creator's.
 - **Nobody is sold what their people can’t wear.** Halflings and Frosk used to pay for boots and find out afterwards.
 - **A pack is a long way off now.** At what a newcomer's hunting brings, 10 to 35 glints an hour without a pause, the canvas pack is 6 to 20 hours and the hide pack 23 to 80.
-- [Choices, and what is still open](decisions.md#2-january--what-things-cost) · [Tests and a Mac route](playtesting.md#01141--what-things-cost)
+- [Choices, and what is still open](decisions.md#2-january--what-things-cost) · [Tests and a Mac route](playtesting.md#01151--what-things-cost)
+
+## 0.115 · The last big download · 2 January
+
+**Creator direction.** "the clients should auto update now correct?" They didn't. Then: "Build auto updates". And, of the server: "we probably don't need to maintain the mac or windows servers now."
+
+**On `main` since 2 January.** Built and tested on Linux, not tried on a Mac or on Windows. **The published download is still 0.113.0** until the tag `v0.115.0` is pushed. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
+
+![The gate, while the game fetches the newer version](art/interface/update.jpg)
+
+- **A player's game follows the server.** It asks at its start which version the server runs, fetches what has changed from this repository's releases page, closes, and opens again. What was installed is never touched: the update is laid over it at each start.
+- **How much that is:** 0.8 MB from the published 0.113.0 to 0.114.0, in place of 800.
+- **It can't be stuck for long.** Three starts that don't reach the gate, and the installed version comes back and says so. If the server goes back, so can the game, with a button.
+- **Every release carries its update.** GitHub makes it from the one before, out of what Git says has changed. Where that can't be done (a new Godot, or a change to `project.godot`, `start.gd` or `start.tscn`) the gate sends people to the download page.
+- **Everybody needs one more whole download,** this one.
+- **A host can give people time:** `update.sh in 15` tells everybody in the world now, at 5 minutes and at 1, and can be called off.
+- **The server is packaged for Linux alone.** Host Kettlewick.command still runs one on a Mac from the project folder.
+- [Choices, and what is still open](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [Tests and a route](playtesting.md#0115--the-last-big-download) · [For hosts](host-guide.md#how-players-follow)
 
 ## After 0.114 · Glass on the run · 2 January
 

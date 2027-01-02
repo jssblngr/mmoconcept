@@ -326,8 +326,8 @@ func arrive(peer: int,ip: String):
 func reply(peer: int,message: Dictionary):
 	doors.reply(peer,Protocol.auth_bytes(message))
 
-func deny(peer: int,code: String,text: String):
-	reply(peer,{"op":"denied","code":code,"text":text})
+func deny(peer: int,code: String,text: String,more:={}):
+	reply(peer,{"op":"denied","code":code,"text":text}.merged(more))
 	# Each attempt uses a fresh connection, and a client hangs up once it has
 	# read the reply. A reply not yet read is lost with the connection, so one
 	# long frame on the player's side must fit in before the drop.
@@ -390,7 +390,7 @@ func authenticate(peer: int,data: PackedByteArray):
 		var version = msg.get("version")
 		if not protocol is float or int(protocol)!=Protocol.PROTOCOL or not version is String or version!=Protocol.version():
 			var theirs: String = version.left(24) if version is String else "unknown"
-			return deny(peer,"version","This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()])
+			return deny(peer,"version","This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()],{"version":Protocol.version()})
 		if msg.get("map")!=Protocol.map_digest():
 			return deny(peer,"map","This game's world tiles differ from the server's, although both are %s. Ask your host for the matching download." % Protocol.version())
 		gate.hello = true

@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
-## 0.114.1 · What things cost · 2 January 2027
+## 0.115.1 · What things cost · 2 January 2027
 
 - **Mantles and capes are no longer for sale.** One day they will stand for something. If you have one, it is yours to keep and to wear.
 - **Vey pays you for the secret** of Iri’s red instead: ten glints, once.
@@ -13,6 +13,17 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Nobody sells you what you can’t wear.** A Halfling or a Frosk who asks for boots is told so before they pay.
 - **Twenty baits cost ten glints.** Bread is still free.
 - **Host and players update together.** Travelers keep everything.
+
+## 0.115 · The last big download · 2 January 2027
+
+![The gate, while the game fetches the newer version](art/interface/update.jpg)
+
+- **The game updates itself.** When the server has a newer version, your game fetches what has changed, closes, and opens again. That is usually a few MB in place of 800, and it happens before you type your password.
+- **You need this download once more.** Older ones don’t know how to do it yet.
+- **If a new version won’t start,** the one you installed comes back by itself.
+- **If the server goes back a version,** your game offers to go with it.
+- **Now and then it still takes a whole download.** The gate tells you, and opens the page.
+- **For hosts:** `update.sh in 15` gives people a quarter of an hour, with warnings as it gets close. The server comes for Linux only now. On a Mac, Host Kettlewick.command runs one from the project folder.
 
 ## After 0.114 · Glass on the run · 2 January 2027
 

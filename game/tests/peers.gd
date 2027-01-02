@@ -457,7 +457,7 @@ func stage_hunt():
 	await until(func():return a.book.paid,"paid")
 	m.point = beside(m,"factor")
 	await until(func():return a.book.bag.has("crown"),"bought")
-	# Nobody sells a mantle (0.114.1). This one is from before.
+	# Nobody sells a mantle (0.115.1). This one is from before.
 	a.book.add("fern")
 	a.changed = true
 	await until(func():return a.book.worn.Mantle=="fern","dressed")

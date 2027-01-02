@@ -3763,9 +3763,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.114.1 · What things cost
+## 0.115.1 · What things cost
 
-Version 0.114.1, protocol 106, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--what-things-cost)
+Version 0.115.1, protocol 106, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--what-things-cost)
 
 **Mac route, five minutes,** alone (F5).
 1. **Tarn, on the West Pier by day.** Look through what they sell, with **More**. Do 200 and 800 glints for a pack look like something to save for, or like a mistake?
@@ -3780,6 +3780,28 @@ Version 0.114.1, protocol 106, archive 36, tile check `d86ef9b6f557`. [What was 
 - **Renders** at 1280 × 720 on Linux: every page of Tarn's goods as a Halfling, the refusal, and Vey before and after.
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, content, worn, clothes, chunking, refuge, fishing, tools, key_items, expedition, select, accounts and sharing, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
 - **Not tried on a Mac.**
+
+## 0.115 · The last big download
+
+Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.114. [What was decided](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [For hosts](host-guide.md#how-players-follow)
+
+**It can only be tried from one published version to the next.** F5 in Godot never updates itself, and 0.115.0 is the first that knows how. So the real trial is the release after it.
+
+**Mac route, five minutes, when the version after 0.115 is published.**
+1. **Have the 0.115.0 download installed,** and sign in once.
+2. **Stay in the world, and update the server with a few minutes' notice:** `sudo /opt/clearing/update.sh in 2`. Do you notice the message? Is it enough?
+3. **Wait.** The server closes and comes back. Your game takes you to the sign-in screen, says that it fetches the new version, closes, and opens again by itself. **Does it open again?** That is the one thing Linux can't tell us about a Mac. If it doesn't, open it yourself: it should then be the new version. Try it with the app in Applications, and once straight from Downloads, where macOS runs an app from a hidden copy.
+4. **Does macOS complain** about the app? It shouldn't, because nothing inside it has changed.
+5. **Sign in.** You are where you were.
+6. **Ask somebody with Windows** to do the same.
+
+- **New,** `tools/updates.sh`, 31 checks in 46 seconds with a tiny pretend game and a pretend releases page: two versions in one go, a server that goes back and comes forward again without anything fetched twice, a newer download over older updates, a version that won't start, one that can't be an update, one nobody published, nonsense from a server, no way to the page, a damaged download, half a download, and a file damaged later. It runs on GitHub with the rest.
+- **The real game on Linux:** a 0.115.0 as players get it met a server with a pretend 0.116.0 (a changed script, a new icon, a new picture: 5.5 MB). It fetched that, closed, opened again as 0.116.0, and Mara arrived in the world. Each screen at the gate was looked at, and the two lines under the loading bar.
+- **Somebody in the world while the server changes version** has the new one and is back in it about 25 seconds after the server closed, at 60, 10 and 3 frames a second. Drawn by a computer without a graphics card, at about one a second, it once ended at the sign-in screen with nothing fetched: the server's reason and its hanging up had come in the same frame. Whoever lands there after losing the connection now asks once more. Ten more tries, some of them with the game frozen for seconds at a time, all went through with and without that, so the remedy has not been seen at work.
+- **The warning,** `tools/hosting.sh warned`: two players on a pretend server hear how long they have, and again at 5 minutes and at 1. Ctrl+C and `cancel` both call it off, and they hear that too. With the connection broken it goes on. With nobody there it doesn't wait.
+- **The published 0.113.0 to 0.114.0:** 770,980 bytes, 21 files.
+- **Windows, Mac and Linux downloads hold the same 16,421 files,** compared byte for byte in the published 0.113.0. That is why one update does for all three.
+- **Not tried:** a Mac, Windows, and fetching from GitHub itself by the game, which needs the first release with an update.
 
 ## After 0.114 · Glass on the run
 

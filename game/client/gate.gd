@@ -56,6 +56,11 @@ func build(owner_net):
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status.custom_minimum_size.x = 380
+	net.updates.changed.connect(show_update)
+
+func _process(_dt):
+	if fields.has("bar"):
+		count()
 
 func visible_gate() -> bool:
 	return panel.visible
@@ -327,6 +332,7 @@ func save_server():
 	net.profile.set_server(address,port)
 	net.refresh_server()
 	show_login("Saved.")
+	net.look()
 
 func show_busy(message: String):
 	screen = "busy"
@@ -335,6 +341,82 @@ func show_busy(message: String):
 	heading("")
 	say(message)
 	row([button("Cancel",func(): net.cancel())])
+
+# The server runs another version (client/updates.gd). What they are doing about it, or
+# what the player can.
+func show_update():
+	var u = net.updates
+	var splash = get_tree().root.get_node_or_null("Splash")
+	if splash:
+		splash.say("Version %s is here. The game closes now and opens again by itself." % u.to if u.state=="done" else "")
+	if not u.state:
+		return
+	var mine: String = u.Start.version()
+	screen = "update"
+	clear()
+	reveal()
+	heading("Version "+u.to)
+	var page := button("Open the download page",func(): OS.shell_open(u.page(u.to)),true)
+	var again := button("Try again",func(): u.afresh(),true)
+	var leave := button("Back to sign in",func():
+		u.stop()
+		show_login())
+	match u.state:
+		"asking","fetching":
+			say("The server has moved on, and so does your game. It fetches what has changed since %s." % mine)
+			var bar := ProgressBar.new()
+			bar.show_percentage = false
+			bar.custom_minimum_size.y = 14
+			for part in {"background":Color("0b1a17"),"fill":GOLD}:
+				var box := StyleBoxFlat.new()
+				box.bg_color = Color("0b1a17") if part=="background" else GOLD
+				box.set_corner_radius_all(5)
+				bar.add_theme_stylebox_override(part,box)
+			stack.add_child(bar)
+			fields["bar"] = bar
+			var counted := label("",MUTED,13)
+			counted.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			stack.add_child(counted)
+			fields["counted"] = counted
+			count()
+			row([button("Cancel",func():
+				u.stop()
+				show_login("Your game stays at %s for now. The server needs %s." % [mine,u.to]))])
+		"done":
+			say("It’s here. Your game closes now and opens again by itself. If it doesn’t, open it as you always do.")
+		"back":
+			say("The server runs %s, and your game is already at %s. You can go back, and forward again whenever you like." % [u.to,mine])
+			stack.add_child(button("Go back to "+u.to,func(): u.fetch(),true))
+			row([leave])
+		"older":
+			say("The server still runs %s, and your game is newer (%s). Ask your host to update it." % [u.to,mine],true)
+			row([leave])
+		"whole":
+			say("This time too much has changed to fetch it piece by piece. Please download the whole game once more. Your account and your travelers are on the server, and stay there.")
+			stack.add_child(page)
+			row([leave])
+		"broken":
+			say("Your game couldn’t start with the update to %s, so it has gone back to %s. Fetch the update again, or download the whole game." % [u.to,mine],true)
+			stack.add_child(again)
+			stack.add_child(page)
+			row([leave])
+		"stuck":
+			say(u.why,true)
+			stack.add_child(again)
+			stack.add_child(page)
+			row([leave])
+	for spare in [page,again,leave]:
+		if not spare.is_inside_tree():
+			spare.queue_free()
+
+func count():
+	var u = net.updates
+	fields.bar.max_value = maxi(u.all,1)
+	fields.bar.value = u.got
+	fields.counted.text = "%s of %s" % [u.size(u.got),u.size(u.all)] if u.state=="fetching" else "Looking what has changed…"
+	var splash = get_tree().root.get_node_or_null("Splash")
+	if splash:
+		splash.say("Fetching version %s  ·  %s" % [u.to,fields.counted.text] if u.state=="fetching" else "")
 
 func show_characters(data: Dictionary,message:="",warn:=false):
 	screen = "characters"

@@ -18,7 +18,7 @@
 ### What follows from "no shoes or boots"
 
 - Both peoples are already modelled barefoot, so nothing has to be drawn again.
-- **Not built yet.** Today every newcomer starts in hide boots, Halflings and Frosk too. The boots just don't show on their feet. *Since 0.114.1 Tarn won't sell them the Surf boots, and says why.*
+- **Not built yet.** Today every newcomer starts in hide boots, Halflings and Frosk too. The boots just don't show on their feet. *Since 0.115.1 Tarn won't sell them the Surf boots, and says why.*
 - **To settle:** what those two start with instead, what happens to boots they already own, and which other peoples have a rule of their own.
 
 ## Built: clothes that show
@@ -141,7 +141,7 @@ Asked for on 24 December, for the next time the villagers' cloth is worked on. N
      - *It fits the lore as it stands* (`docs/lore.md` on `claude/lore`): the marsh wisps are lost souls that can be struck and are "very hard to hit even for high level fighter classes", and a person's own wisp can't be struck at all. So nobody can hunt a player. It also means every blue shirt has a lost soul in it, which players may come to think about.
      - *Who builds it:* the wisp session, on `claude/lore-wisp`. The drop will be far rarer than today's, so no number here counts on it.
      - *Proposed by the lore session, for the creator to say yes or no to* ("Rare blue" in `docs/lore.md` on `claude/lore`): **a second, patient way** that is found and never told. Woad also holds if the wet cloth hangs in the open for a whole night under a full moon. The two blues look alike, except in a scholar's moonlight. *A snag:* the crafting plan says [never to tie a good to one phase of the moon](crafting/making.md), because somebody who plays at the same hour every evening could wait very long for it.
-   - **Then today's cheap blues have to go from the shops:** the Surf boots cost 15 glints (1 until 0.114.1), and the sea green starting shirt has blue in it. Whoever has them keeps them.
+   - **Then today's cheap blues have to go from the shops:** the Surf boots cost 15 glints (1 until 0.115.1), and the sea green starting shirt has blue in it. Whoever has them keeps them.
    - **The mixes are for players to find.** The game would name what they get, and never print the recipe.
    - **What it costs to build:** a garment then has a colour of its own, so clothes have to be kept one by one, each with its colour, in the satchel, in saves and to other players. Today a shirt is only an item in a pile. The held branch `claude/making-goods` already keeps made things one by one.
 2. **A garment and its colour come apart.** *How it fits the crafts, proposed:*

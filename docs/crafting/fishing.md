@@ -77,7 +77,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 | On the hook | Brings | Costs | Is gone when |
 | --- | --- | --- | --- |
 | **Bread** | Whoever is nearest | Nothing, always there | Never |
-| **Bait** | What lives on the bottom: flounder, eels | 10 glints for 20 (1 until 0.114.1) | A fish takes it, hooked or not |
+| **Bait** | What lives on the bottom: flounder, eels | 10 glints for 20 (1 until 0.115.1) | A fish takes it, hooked or not |
 | **Lure** | What hunts: trout, pollock | 1 glint | A fish gets away with it. Land every one and it lasts for ever |
 
 - **Q changes it,** at the water, before a cast. The words at the foot of the screen say what is on and how many are left: *E Cast, with bait (12 left) · Q Change*. Somebody with neither sees only *Cast*, as before.

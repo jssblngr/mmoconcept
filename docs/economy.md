@@ -10,11 +10,11 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
 | 0.77 creatures | Newt skin, beetle horn, lynx pelt or gulon pelt, mostly 30% per kill. Recolours leave what their kind leaves | Nib pays 2, 4, 5 and 5. A guess, on the scale of the wolf pelt (4) and the bear hide (7). Nobody makes anything from them yet |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
-| Tarn | Madder shirt and oat pants for ten glints each, surf boots for fifteen, since 0.114.1. They cost one each | Something to save for. Nobody is sold boots they can't wear |
-| Tarn | Canvas pack for 200, hide pack for 800 and four hound hides, since 0.114.1. They cost 6 and 12 | [The dearest things there are](decisions.md#2-january--what-things-cost) |
-| Tarn, and Marl at Longreach | Bait, ten glints for twenty, since 0.114.1. It cost one | [For learning to fish, not for glints](crafting/fishing.md#bait-and-lures) |
-| Iri and Vey | Ten glints, once (`errand_pay`). Until 0.114.1 an Ember mantle, and mantles for sale | Return with the dye secret |
-| Nobody | Mantles and capes, since 0.114.1. Whoever has one keeps it | They are to stand for a faction or a group, which is still to be designed |
+| Tarn | Madder shirt and oat pants for ten glints each, surf boots for fifteen, since 0.115.1. They cost one each | Something to save for. Nobody is sold boots they can't wear |
+| Tarn | Canvas pack for 200, hide pack for 800 and four hound hides, since 0.115.1. They cost 6 and 12 | [The dearest things there are](decisions.md#2-january--what-things-cost) |
+| Tarn, and Marl at Longreach | Bait, ten glints for twenty, since 0.115.1. It cost one | [For learning to fish, not for glints](crafting/fishing.md#bait-and-lures) |
+| Iri and Vey | Ten glints, once (`errand_pay`). Until 0.115.1 an Ember mantle, and mantles for sale | Return with the dye secret |
+| Nobody | Mantles and capes, since 0.115.1. Whoever has one keeps it | They are to stand for a faction or a group, which is still to be designed |
 | Nib | Torch for one glint, since 0.93. It burns for 36 minutes of being lit, and a belt holds six | A night of light. After dark whoever has none is given one |
 | Nib | Bristle circlet for five | Appearance, head slot |
 

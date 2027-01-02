@@ -290,7 +290,7 @@ func run():
 		world.action(fighter,i,"answer","loom","root")
 	check("pattern" in b.visits and b.glints==Book.ERRAND_PAY,"paid for the secret, and only once (%d)" % b.glints)
 	check(not b.bag.has("ember") and not b.trade("loom","fern"),"no mantle with it, and none for sale")
-	# One from before 0.114.1, which whoever has it keeps.
+	# One from before 0.115.1, which whoever has it keeps.
 	b.add("ember")
 	check(b.change("ember",false) and b.change("hood",false),"an old one is still worn")
 	var frame = bytes_to_var(var_to_bytes(world.snapshot()))
