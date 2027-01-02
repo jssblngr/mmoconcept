@@ -118,9 +118,15 @@ func step(dt: float,now: float,people: Array,healers: Callable):
 			p.lain += dt
 			folk.lives[b.id].person["mending"] = p.mending>0
 
+# Who could raise one of them. It goes by their ember and not by what they call themselves
+# (training.gd bright): a Healer who has turned to fighting can't any more, and a Fighter
+# who has become a healer can.
+static func able(book) -> bool:
+	return book.has_ember() and (book.fight==null or book.fight.player.ember>=Care.EMBER.raises_from)
+
 # Whether they are one for whom somebody may fall.
 static func waits(book,on: int) -> bool:
-	return book.profession=="Healer" and book.has_ember() and not book.dark and not book.spared and not learned(book,on)
+	return able(book) and not book.dark and not book.spared and not learned(book,on)
 
 func glance(now: float,people: Array,healers: Dictionary):
 	waiting = 0
@@ -284,6 +290,6 @@ static func on_their_mind(book,id: String,context: Dictionary) -> String:
 
 # Whom a Healer has heard of and not raised: [[id, row]].
 static func wanted(book,on: int) -> Array:
-	if book.profession!="Healer" or learned(book,on):
+	if not able(book) or learned(book,on):
 		return []
 	return DATA.people.filter(func(one): return told(book,one.who)).map(func(one): return [one.who,one])

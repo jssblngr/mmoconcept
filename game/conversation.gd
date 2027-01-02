@@ -258,6 +258,11 @@ func groups() -> Array:
 		var aside := parts[1] if parts.size()>1 else ""
 		if offer[0] in course.get("skills",{}):
 			lessons.append(row("lesson",offer[0],parts[0],offer[0] if PICTURES.has(offer[0]) else "lesson",aside))
+			# It would make them forget something (turning.gd).
+			lessons[-1].pulls = offer.size()>2
+		elif offer[0].begins_with(Services.PULLS):
+			var skill: String = offer[0].trim_prefix(Services.PULLS)
+			acts.append(row("vow",offer[0],offer[1],skill if PICTURES.has(skill) else "lesson"))
 		elif offer[0]=="progress":
 			asks.append(row("plain",offer[0],offer[1],"note"))
 		elif offer[0]=="hilt":
@@ -267,7 +272,7 @@ func groups() -> Array:
 	if acts:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
-		out.append([course.get("calls","Training"),lessons])
+		out.append([course.get("calls","Training")+("  ·  "+book.Training.TURNING.words.marked if lessons.any(func(r): return r.get("pulls",false)) else ""),lessons])
 	if book.profession=="Fighter" and book.has_ember() and course and course.lines.has("alone"):
 		asks.append(row("plain","alone",course.lines.asks_alone,"stone"))
 	if speaker==book.Training.CHAMPION.resident and book.profession=="Traveller" and business.is_empty():
@@ -501,7 +506,7 @@ func line(r: Dictionary,rect: Rect2):
 	var hot := rect.has_point(hover)
 	var middle := rect.get_center().y
 	var vow: bool = r.kind=="vow"
-	frame(rect,Color("4a3a24") if vow and hot else Color("33291c") if vow else Color("2f473a") if hot else Color("1a2e29"),GOLD if hot or vow else Color("4b553f"))
+	frame(rect,Color("4a3a24") if vow and hot else Color("33291c") if vow else Color("2f473a") if hot else Color("1a2e29"),GOLD if hot or vow else Color("9c5f45") if r.get("pulls",false) else Color("4b553f"))
 	hint(str(picks.size()),rect)
 	if r.kind=="ware":
 		ware(r,rect)
@@ -518,7 +523,7 @@ func line(r: Dictionary,rect: Rect2):
 		var points := 13
 		while points>11 and measure(r.aside,points)>until-from:
 			points -= 1
-		words(r.aside,Vector2(from,middle+5),until-from,points,GOLD if vow or r.aside=="Renew materials" else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+		words(r.aside,Vector2(from,middle+5),until-from,points,GOLD if vow or r.aside=="Renew materials" else RUST if r.get("pulls",false) else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 
 # Whether a small chart stands beside it: every lesson, in solo play, but for those
 # of somebody who would rather it weren’t known.

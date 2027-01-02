@@ -6,6 +6,9 @@
 # FFH, FFF, FFE:0.35, EEE:0.5:0.2, WWH:0:0.5   who goes: a Fighter, a Healer, a Fighter with an
 #             ember of their own, a Fighter without one who keeps watch. The first number is
 #             the part of their ranks in Tending, the second in Keeping watch.
+# FFT:0.5, TTT:0.5, FFG:0.5   and since anybody may learn either (turning.gd): T is a Fighter with an
+#             ember who has so much of their ranks in healing, G a Healer with so much in fighting.
+#             As many ranks in two halves took less experience than in one, so this flatters them.
 # foe=holt_hound*2    without it, a hunt that suits so many ranks
 # n=16 dens=12        so many hunts of so many dens in a row: what each learns in an hour
 # others              Fighters with embers never mend themselves, only each other
@@ -25,6 +28,16 @@ func with_ember(total: int,tending: float,watch: float) -> Array:
 	if k:
 		ranks["Watch"] = k
 	return ["Fighter",ranks,true]
+
+# So many ranks of the other side, and the rest of their own.
+func turned(role: String,total: int,part: float) -> Array:
+	var over := roundi(total*part)
+	var ranks: Dictionary = fighter(total-over) if role=="Fighter" else healer(total-over)
+	var learned: Dictionary = healer(over) if role=="Fighter" else fighter(over)
+	for skill in learned:
+		var n: int = ranks.get(skill,0)+learned[skill]
+		ranks[skill] = mini(n,Training.cap(skill)) if Training.cap(skill)>0 else n
+	return [role,ranks]
 
 func _initialize():
 	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
@@ -57,6 +70,9 @@ func _initialize():
 	for w in who:
 		var band := []
 		for c in w.get_slice(":",0):
+			if c in ["T","G"]:
+				band.append(turned("Fighter" if c=="T" else "Healer",total,float(w.get_slice(":",1)))+[c=="T",people])
+				continue
 			var mixed := with_ember(total,float(w.get_slice(":",1)),float(w.get_slice(":",2)) if w.get_slice_count(":")>2 else 0.0)
 			band.append(["Fighter",fighter(total)] if c=="F" else ["Healer",healer(total)] if c=="H" else mixed if c=="E" else mixed.slice(0,2))
 			band[-1] = [band[-1][0],band[-1][1],band[-1].size()>2,people]

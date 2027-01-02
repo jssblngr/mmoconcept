@@ -787,6 +787,10 @@ var deed := ""
 # How many ranks fewer they have since Spirit and Flow became Kindling (0.68).
 # The captain at the toll still counts them.
 var melted := 0
+# What they have forgotten for lessons from the other side, and what is to come of it
+# (turning.gd). Saved, and never sent.
+const Turning = preload("res://turning.gd")
+var turning := Turning.blank()
 # Where they have walked (walks.gd). Whoever keeps the save knows it, nobody else.
 var walks := preload("res://walks.gd").new()
 # What work with their hands has taught them, by craft (0.84): fishing so far
@@ -1003,11 +1007,18 @@ func melt():
 		exhausted = NEW if left==0 else ""
 	melted += maxi(0,before-ranks())
 
+# Somebody who has come for healing and has no ember to do it with. They would forget
+# what they know for something they can't use.
+func barehanded(id: String) -> bool:
+	return Training.COURSES[id].role=="Healer" and profession!="Traveller" and not has_ember()
+
 func collect(id: String,skill: String) -> String:
 	if id not in Training.COURSES or skill not in Training.COURSES[id].skills:
 		return "I don’t teach that lesson."
 	if Training.teacher(profession,skill)!=id:
 		return "These lessons are for "+Training.COURSES[id].role+"s."
+	if barehanded(id):
+		return Training.TURNING.words.no_ember
 	if not Training.eligible(profession,skill,lessons):
 		return "Finish Bram’s Fitness training first."
 	var rank := level(skill)
@@ -1070,6 +1081,10 @@ func unlearn() -> String:
 		return u.nothing
 	if glints<u.price:
 		return u.poor
+	# What was forgotten and not yet paid out goes the same way, or it would be a place to
+	# hide experience from the spoon.
+	pool += turning.kept
+	turning = Turning.blank()
 	var lost := ceili(pool*lost_share())
 	former_ranks = yard_ranks()
 	melted = 0
@@ -1106,6 +1121,7 @@ func forget_ranks() -> bool:
 	seasoned = 0.0
 	former_ranks = 0
 	melted = 0
+	turning = Turning.blank()
 	lessons = {"Endurance":0,"Poise":0}
 	materials.clear()
 	starts.clear()
@@ -1244,10 +1260,7 @@ func thank() -> int:
 	if spared:
 		return 0
 	var gain := settle(maxi(LEAST_THANKS,next_lesson()))
-	var room := maxi(0,Training.threshold(lesson_end(focus))-lessons[focus]) if focus else 0
-	var now := mini(gain,room)
-	if now>0:
-		study(now)
+	var now := study(gain) if focus else 0
 	if gain>now:
 		practice += gain-now
 		reserve += gain-now
@@ -1284,18 +1297,30 @@ func study(gain: int,steady:=false) -> int:
 		reserve += gain
 		return gain
 	var prior := level(focus)
-	var end := lesson_end(focus)
-	var room := maxi(0,Training.threshold(end)-lessons[focus])
+	var left := gain
+	var gone := []
 	# Saved practice already belongs to the traveller. Only fresh earnings
 	# can overflow. A full set leaves the surplus for the next selection.
-	var draw := mini(reserve,room)
-	var earned := mini(gain,room-draw)
-	practice += earned
-	reserve -= draw
-	lessons[focus] += draw+earned
+	# Lesson by lesson, since each may cost them something and pay something back.
+	while reserve+left>0 and level(focus)<lesson_end(focus):
+		var need: int = Training.threshold(level(focus)+1)-lessons[focus]
+		var draw := mini(reserve,need)
+		var fresh_ := mini(left,need-draw)
+		reserve -= draw
+		left -= fresh_
+		practice += fresh_
+		lessons[focus] += draw+fresh_
+		if draw+fresh_==need:
+			for skill in Turning.lesson(self,focus):
+				if skill not in gone:
+					gone.append(skill)
+	var earned := gain-left
+	var end := lesson_end(focus)
 	var studied := focus
 	if prior<level(focus):
 		apply_training()
+		if gone:
+			steady_on()
 		if level(focus)==end and steady and go_on():
 			if fight:
 				fight.log_event("%s lesson completed. Next: %s." % [Training.title(studied),Training.title(focus)] if focus!=studied else Training.title(studied)+" lesson completed.")
@@ -1307,18 +1332,33 @@ func study(gain: int,steady:=false) -> int:
 				fight.log_event("Saved practice remains. Choose another lesson.")
 		elif fight:
 			fight.log_event(Training.title(focus)+" lesson completed.")
+		if gone and fight:
+			fight.log_event(Training.TURNING.words.forgets.format({"skills":Turning.named(self,gone)}))
 		if studied in Training.BLENDS:
 			reconcile_lessons()
 	if steady and (earned<gain or focus and reserve>0):
 		return earned+study(gain-earned,true)
 	return earned
 
+# Nobody holds more Health, Balance or Spirit than they have room for now.
+func steady_on():
+	if not fight:
+		return
+	var p = fight.player
+	p.health = minf(p.health,p.vitality)
+	p.spirit = minf(p.spirit,p.spirit_max)
+	p.balance = minf(p.balance,p.capacity)
+
 # On with whatever in their ledger they know least, and a set that has run out is fresh
 # again. Always the same one would soon teach next to nothing, since every lesson in a
 # skill takes more than the last. False when there is nothing left to learn in there.
+# What would make them forget something it never begins by itself: only they do that.
 func go_on() -> bool:
 	var next := ""
+	var just := exhausted if exhausted else focus
 	for skill in materials:
+		if skill!=just and Turning.takes(self,skill)[0]!=Turning.NONE:
+			continue
 		if Training.remaining(skill,lessons)!=0 and Training.eligible(profession,skill,lessons) and (not next or level(skill)<level(next)):
 			next = skill
 	if not next or (lesson_end(next)<=level(next) and not fresh_set(next)):
@@ -1351,9 +1391,14 @@ func cram(count: int) -> String:
 		practice += gift
 		reserve += gift
 		return "%s Experience saved for what you train next (L)." % ("%s is mastered." % Training.title(skill) if skill and Training.remaining(skill,lessons)==0 else "Nothing in training.")
-	var goal := level(skill)+(count if left<0 else mini(count,left))
-	practice += Training.threshold(goal)-lessons[skill]
-	lessons[skill] = Training.threshold(goal)
+	for i in count:
+		if Training.remaining(skill,lessons)==0:
+			break
+		var next := Training.threshold(level(skill)+1)
+		practice += next-lessons[skill]
+		lessons[skill] = next
+		Turning.lesson(self,skill)
+	var goal := level(skill)
 	if goal>=materials[skill] and not fresh_set(skill):
 		starts[skill] = goal-1
 		materials[skill] = goal
@@ -1361,6 +1406,7 @@ func cram(count: int) -> String:
 	exhausted = ""
 	reconcile_lessons()
 	apply_training()
+	steady_on()
 	return "%s %d. Ranks in all: %d" % [Training.title(skill),level(skill),ranks()]
 
 func spoils(kind: Dictionary) -> Array[String]:
@@ -1405,6 +1451,8 @@ func record() -> Dictionary:
 		data.former_ranks = former_ranks
 	if melted:
 		data.melted = melted
+	if not Turning.bare(self):
+		data.turning = Turning.kept(self)
 	if tolls:
 		data.tolls = tolls
 	if owner:
@@ -1479,8 +1527,9 @@ func record() -> Dictionary:
 # Since 0.40 the ledger shows these instead of counts of lessons.
 const BANDS := ["Fresh materials","Begun","Well along","Last lesson","Spent"]
 
-# One row per set of materials: [skill, teacher id, band]. Band indexes
-# BANDS; 5 means nothing more to learn in this skill.
+# One row per set of materials: [skill, teacher id, band, how hard it wears, at what].
+# Band indexes BANDS; 5 means nothing more to learn in this skill. The last two are
+# turning.gd takes: what they would forget for it, by name and in order, never how much.
 # Online clients receive these rows instead of experience and lessons.
 func ledger_rows() -> Array:
 	if viewing:
@@ -1501,8 +1550,16 @@ func ledger_rows() -> Array:
 				band = 2 if 2*(size-left)>=size else 1
 		elif Training.remaining(skill,lessons)==0:
 			band = 5
-		rows.append([skill,Training.teacher(profession,skill),band])
+		rows.append([skill,Training.teacher(profession,skill),band]+Turning.takes(self,skill))
 	return rows
+
+# What the lesson in training wears at: [how hard, what], as turning.gd takes. For
+# whoever shows it, here or on a client.
+func wearing() -> Array:
+	for row in ledger_rows():
+		if row[0]==focus and row.size()>4:
+			return [row[3],row[4]]
+	return [Turning.NONE,[]]
 
 # Has this traveller learned anything at all (from creatures or lessons)?
 func learned() -> bool:
@@ -1675,6 +1732,7 @@ func restore_record(data):
 		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
 	melted = int(data.get("melted",0))
+	turning = Turning.read(data.get("turning"))
 	tolls = data.get("tolls",[]).duplicate()
 	errands = Needs.read(data.get("errands"))
 	slips = {}

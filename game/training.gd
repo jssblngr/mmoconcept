@@ -32,6 +32,8 @@ static var LANDING: Dictionary = DATA.landing
 static var EMBER: Dictionary = DATA.ember
 # Where a lesson stands between Earth, Sun and Moon, if it leans anywhere (lean.gd).
 static var PLACES: Dictionary = DATA.places
+# What learning from another side costs, and who counts as what (turning.gd).
+static var TURNING: Dictionary = DATA.turning
 
 # Hidden combat standing (0.48): completed ranks weighted by skill, plus the
 # ranks saved experience would buy, on a scale where every step up takes
@@ -98,6 +100,12 @@ static func teacher(role: String,skill: String) -> String:
 		var course = COURSES[id]
 		if skill in course.skills and course.role in ["",role]:
 			return id
+	# Since the lock is gone (2 January 2027), whoever has chosen may learn from the other
+	# side as well. What both sides teach they still learn from their own.
+	if role!="Traveller":
+		for id in COURSES:
+			if skill in COURSES[id].skills:
+				return id
 	return ""
 
 # What players see a skill called. Saves, sets and pictures go by its id.
@@ -240,9 +248,10 @@ static func passes(xp: Dictionary,ways: Array) -> Dictionary:
 
 # How dangerous a creature a traveller strikes as surely as any other, on the
 # scale of creature lessons, and how many swings go wide beyond that (0.48).
-static func hand(role:="",aim:=0.0,force:=0.0) -> float:
+# part: how much of a Fighter they are (crafts).
+static func hand(role:="",aim:=0.0,force:=0.0,part:=1.0) -> float:
 	var l := LANDING
-	var known: float = l.base+(l.fighter if role=="Fighter" else 0.0)+l.aim*aim+l.force*force
+	var known: float = l.base+(l.fighter*part if role=="Fighter" else 0.0)+l.aim*aim+l.force*force
 	return l.scale*log(1+known/l.knee)
 
 # A hand weaker than a Fighter's on their first day soon finds that a creature
@@ -297,16 +306,88 @@ static func leaning(held: Dictionary) -> Array:
 			out[2] += held[skill]
 	return out
 
-# How bright an ember burns in their hand, 0 to 1: by how much of what they have
-# learned is healing. Whoever has learned neither has a Healer's or a Fighter's. A
-# Traveller has only the one that Sella lends for practice.
+# How much of a side a share of what they know makes them, 0 to 1: nothing for a
+# few lessons, little for a half, and all of it only for somebody who is nearly all that.
+static func given(share: float) -> float:
+	return smoothstep(TURNING.from,TURNING.to,share)
+
+# The share of it that is healing. What they chose counts for a few ranks of its own, so
+# that one first lesson from the other side doesn't turn anybody round.
+static func share(role: String,heals: float,fights: float) -> float:
+	var vow: float = TURNING.vow
+	return (heals+(vow if role=="Healer" else 0.0))/(heals+fights+vow)
+
+# How bright an ember burns in their hand, 0 to 1. A Traveller has only the one that Sella
+# lends for practice.
 static func bright(role: String,held: Dictionary) -> float:
 	var on := leaning(held)
 	if role=="Traveller":
 		return 1.0
-	if on[0]+on[1]<=0:
-		return 1.0 if role=="Healer" else 0.0
-	return pow(on[0]/(on[0]+on[1]),EMBER.power)
+	# Whoever has learned any of it has a glimmer to show for it, and little use of it.
+	var part := share(role,on[0],on[1])
+	return maxf(given(part),TURNING.glimmer*part)
+
+# [how much of a healer they are, how much of a fighter], 0 to 1. What used to come with
+# the word alone goes by what they have learned since anybody can learn either: the quick
+# Spirit and the easy hand with their own wounds, the surer blow and the quicker Balance.
+# In between they are not much of both. Mab's lessons leave all of it alone.
+static func crafts(role: String,held: Dictionary) -> Array:
+	if role=="Traveller":
+		return [0.0,0.0]
+	var heals := 0.0
+	var fights := 0.0
+	for skill in held:
+		if skill in HEALING:
+			heals += held[skill]
+		elif skill in FIGHTING:
+			fights += held[skill]
+	var part := share(role,heals,fights)
+	return [given(part),given(1-part)]
+
+# ------------------------------------------------------------ what pulls (turning.gd)
+
+# Whether a lesson belongs to one side. What everybody may learn from the first day, or from
+# either side (Endurance), pulls nobody and is never forgotten.
+static func sided(skill: String) -> bool:
+	return skill in HEALING or skill in FIGHTING
+
+# What a lesson lacks of Earth, Sun and Moon, against its own strongest.
+static func lacks(skill: String) -> Vector3:
+	var at: Vector3 = PLACES[skill]
+	return Vector3.ONE-at/at[at.max_axis_index()]
+
+# How far something they know lies from a lesson, 0 to 1. Up to a half of it may belong
+# elsewhere and it is still on the same side.
+static func away(known: String,skill: String) -> float:
+	if not sided(known) or not sided(skill):
+		return 0.0
+	var far: float = 2*PLACES[known].dot(lacks(skill))-1
+	return far if far>1e-6 else 0.0
+
+# How hard a lesson pulls at most, 0 to 1, on whatever lies furthest from it.
+static func pull(skill: String) -> float:
+	if not sided(skill):
+		return 0.0
+	var lack := lacks(skill)
+	return maxf(0.0,2*lack[lack.max_axis_index()]-1)
+
+# What one lesson in this costs somebody with these ranks: skill -> part of a rank. In all
+# it is rate times how far the furthest lies, shared out by how far each lies and how many
+# ranks they have of it.
+static func wears(held: Dictionary,skill: String) -> Dictionary:
+	var far := {}
+	var all := 0.0
+	var most := 0.0
+	for known in held:
+		if held[known]>0 and known!=skill:
+			var off := away(known,skill)
+			if off>0:
+				far[known] = off*held[known]
+				all += far[known]
+				most = maxf(most,off)
+	for known in far:
+		far[known] *= TURNING.rate*most/all
+	return far
 
 static func turned(held: Dictionary) -> float:
 	var on := leaning(held)
@@ -348,15 +429,14 @@ static func apply(p,role: String,xp: Dictionary,born:={}):
 	p.capacity = 100+lean(e.Poise.balance,e.Poise.balance_limit,at.Poise)
 	p.recovery = p.REGEN+lean(e.Footwork.balance_per_second,e.Footwork.balance_per_second_limit,at.Footwork)
 	p.swing_cost = p.COST
-	if role=="Fighter":
-		p.recovery += 3+4*growth
-		p.swing_cost -= 2
-	elif role=="Healer":
-		p.swing_cost += 1+4*growth
+	# How much of a healer they are, and how much of a fighter.
+	var on := crafts(role,held)
+	p.recovery += on[1]*(3+4*growth)
+	p.swing_cost += on[0]*(1+4*growth)-on[1]*2
 	p.shot_cost = p.swing_cost
 	p.precision = maxf(0,at.Aim)
 	var lent: float = turned(held)*e.Fitness.physical*held.get("Fitness",0)/6.0
-	p.hand = hand(role,learned.Aim-lent,learned.Force-lent)
+	p.hand = hand("Fighter",learned.Aim-lent,learned.Force-lent,on[1])
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
 	p.quick = lean(e.Aim.draw,e.Aim.draw_limit,at.Aim)
 	p.dodge = lean(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)
@@ -368,10 +448,11 @@ static func apply(p,role: String,xp: Dictionary,born:={}):
 	p.spirit_max = 100+lean(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
 	# Spirit that hurries back is the Healers' own (0.80). A Fighter with an ember
 	# has it at everybody's pace, and pays more for their own wounds.
-	var healer := role=="Healer"
-	p.spirit_rate = maxf(SLOWEST,SPIRIT.returns+lean(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))) if healer else SPIRIT.returns
-	p.self_rate = MENDING.own if healer else EMBER.own
-	p.self_cost = MENDING.own_spends if healer else EMBER.own_spends
+	p.spirit_rate = SPIRIT.returns
+	if on[0]>0:
+		p.spirit_rate = maxf(SLOWEST,SPIRIT.returns+on[0]*lean(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0)))
+	p.self_rate = lerpf(EMBER.own,MENDING.own,on[0])
+	p.self_cost = lerpf(EMBER.own_spends,MENDING.own_spends,on[0])
 	p.ally_rate = MENDING.first+lean(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
 	p.ally_cost = maxf(MENDING.cheapest,MENDING.spends/p.ally_rate)
 	p.self_speed = 1+lean(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
@@ -397,5 +478,6 @@ static func apply(p,role: String,xp: Dictionary,born:={}):
 	p.raise_depth = raise_depth(xp,born)
 	if p.ember<EMBER.raises_from:
 		p.raise_depth = 0.0
-	elif role=="Fighter":
-		p.raise_depth = minf(p.raise_depth,RAISING.light)
+	elif on[0]<1:
+		# Beyond a light fall only as far as they are a healer.
+		p.raise_depth = minf(p.raise_depth,lerpf(RAISING.light,maxf(RAISING.light,p.raise_depth),on[0]))

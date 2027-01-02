@@ -90,6 +90,12 @@ func practice():
 static func equipped(book) -> bool:
 	return book.has_ember() and book.stone and not book.dark and book.fight.player.health>0
 
+# Whether what is in their hand is more than a glow: enough to raise somebody by, to light
+# another from, and for the things in the Blackspruce to mind (shun.gd). Otherwise every
+# Fighter would carry one for that alone.
+static func shines(book) -> bool:
+	return equipped(book) and book.fight.player.ember>=EMBER.raises_from
+
 func advance(p,dt):
 	if practice_patient:
 		var hand = practice_patient.player

@@ -15,7 +15,7 @@ const Map = preload("res://world/map.gd")
 
 # Every key the owner's client may receive, and the numbers allowed in it.
 const ALLOWED := ["torch","body","geared","guise","blade","arms","hood","profession","stone","worn","bag","pack","chest","charts","glints","visits","focus","exhausted","paid","learned","known","wage","rows","stats","ways","errands","coal","dark","light","hook"]
-const HIDDEN := ["burned","practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain","slips","walks","found"]
+const HIDDEN := ["burned","practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain","slips","walks","found","turning"]
 
 var failures := 0
 var digits := RegEx.create_from_string("[0-9]")
@@ -60,7 +60,7 @@ func run():
 	book.collect("master","Fitness")
 	book.manage("Fitness","train")
 	var empty := wire(book.view())
-	check(empty.rows==[["Fitness","master",0]],"fresh materials (%s)" % [empty.rows])
+	check(empty.rows==[["Fitness","master",0,0,[]]],"fresh materials (%s)" % [empty.rows])
 	book.absorb(40)
 	var one := wire(book.view())
 	check(book.level("Fitness")==1 and one.rows[0][2]==1,"begun after one lesson")

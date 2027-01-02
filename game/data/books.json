@@ -99,7 +99,7 @@
 				],
 				[
 					{"text": "It was observed in every case that:"},
-					{"item": "the loss is taken from whatever lies *furthest* from the new teacher, which is to say from the opposite side of the figure;"},
+					{"item": "the loss is spread over all that lies far from the new teacher, and is greatest in what lies *furthest*, on the opposite side of the figure;"},
 					{"item": "the further out that teacher stands, the greater it is. Lessons in the middle cause none;"},
 					{"item": "a teacher halfway between two corners leaves both alone, and only the third fades;"},
 					{"item": "what fades is not wasted. It shortens the new road, and such students get on faster than beginners do;"},

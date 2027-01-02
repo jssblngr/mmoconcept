@@ -2,8 +2,11 @@ extends RefCounted
 
 const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
+const Turning = preload("res://turning.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
+# 37 since learning from the other side makes somebody forget (turning.gd). What they have
+# forgotten is part of what they have earned, so an older game would not get the sum right.
 # 36 since the moonstone amulet (0.114, amulet.gd). An older game would take whoever has one for spoilt.
 # 35 since a rod and a bow are things in the satchel (0.113, tools.gd).
 # 34 since somebody can carry the Sun's fire (0.97, sunfire.gd).
@@ -11,7 +14,7 @@ const Coal = preload("res://coal.gd")
 # 32 since somebody can owe the Sun, or be cold without having been in the pool (0.95, loan.gd).
 # 31 since torches burn down and there can be a few (0.93, torch.gd).
 # 30, and not 28: clothes and armour were made beside main, which numbers its own up to here. 28 and 29 were never written.
-const NEWEST := 36
+const NEWEST := 37
 
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
@@ -55,6 +58,11 @@ func valid_ledger(d) -> bool:
 				continue
 		if xp!=Training.threshold(level):
 			return false
+	# What they have forgotten, and nothing has come of yet.
+	if d.has("turning"):
+		if d.version<37 or not Turning.valid(d.turning,Training):
+			return false
+		total += int(d.turning.kept)
 	if total!=d.practice:
 		return false
 	if "Vanguard" in d.lessons and not Training.eligible(d.profession,"Vanguard",d.lessons):
@@ -75,7 +83,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0,37.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -151,7 +159,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0,37.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false

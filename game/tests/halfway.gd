@@ -74,15 +74,17 @@ func made(role: String,ranks: Dictionary):
 # ------------------------------------------------------------ how bright
 
 func brightness():
-	check(near(made("Fighter",{"Force":200,"Tending":80}).ember,.21,.011),"two hundred of fighting and eighty of Tending: about a fifth (%.3f)" % made("Fighter",{"Force":200,"Tending":80}).ember)
-	check(near(made("Healer",{"Mending":300,"Watch":100}).ember,.90,.011),"a Healer who keeps watch as well: nine tenths (%.3f)" % made("Healer",{"Mending":300,"Watch":100}).ember)
+	# How it goes on from there is in tests/turning.gd. Since anybody can learn to heal it is
+	# next to nothing until most of what they know is healing (the creator's wish).
+	check(near(made("Fighter",{"Force":200,"Tending":80}).ember,.017,.005),"two hundred of fighting and eighty of Tending: a glimmer (%.3f)" % made("Fighter",{"Force":200,"Tending":80}).ember)
+	check(near(made("Healer",{"Mending":300,"Watch":100}).ember,.965,.011),"a Healer who keeps watch as well: nearly all of it (%.3f)" % made("Healer",{"Mending":300,"Watch":100}).ember)
 	check(made("Fighter",{"Force":80,"Endurance":50}).ember==0,"no Tending, no warmth")
 	check(made("Fighter",{}).ember==0 and made("Healer",{}).ember==1,"nor for a new Fighter, and all of it for a new Healer")
 	check(made("Healer",{"Endurance":300,"Fitness":7}).ember==1,"what belongs to nobody’s path dims nothing")
 	var last := 0.0
 	for n in [1,5,20,60,150,600]:
 		var now: float = made("Fighter",{"Force":100,"Poise":50,"Tending":n}).ember
-		check(now>last and now<.6,"it grows with every rank of Tending, %d: %.3f" % [n,now])
+		check(now>last and now<.25,"it grows with every rank of Tending, %d: %.3f" % [n,now])
 		last = now
 	# Every lesson belongs somewhere, and no two places.
 	for skill in Training.HEALING:
@@ -90,8 +92,10 @@ func brightness():
 	for skill in ["Watch","Tending"]:
 		check(skill not in Training.HEALING and skill not in Training.FIGHTING,"%s is both" % skill)
 		check(Training.teacher("Fighter",skill)=="halfway" and Training.teacher("Healer",skill)=="halfway","and Mab’s, for everybody")
+	# Who has chosen may learn from the other side too, and pays for it (turning.gd). Nobody
+	# does before.
 	for skill in Training.HEALING:
-		check(Training.teacher("Fighter",skill)=="","no Healers’ teacher takes a Fighter, %s" % skill)
+		check(Training.teacher("Fighter",skill)==Training.teacher("Healer",skill) and Training.teacher("Traveller",skill)=="","a Fighter learns %s where a Healer does, and a Traveller nowhere" % skill)
 
 # Whatever a Healer could learn until now, they mend as they did.
 func as_before():
@@ -187,7 +191,7 @@ func asking():
 	check(act(g,"answer","care","low").get("message","")==Coal.DATA.sella.low,"and knows who could help")
 	check("Mab" in Coal.DATA.sella.low,"by name")
 	check(Coal.DATA.sella.grow not in meet(g,"care").message,"she says it once")
-	g.book.lessons.Tending = Training.threshold(200)
+	g.book.lessons.Mending = Training.threshold(60)
 	g.book.apply_training()
 	check(g.book.ember()>Coal.BRIGHT and Coal.DATA.sella.grown in meet(g,"care").message,"and is proud of it later")
 	check(act(g,"answer","care","coal").get("message","") not in [Coal.DATA.sella.gives_fighter,Coal.DATA.sella.waits[0]] and g.book.coal==Coal.NONE,"one each")
@@ -228,10 +232,10 @@ func mending():
 	act(g,"mend","","on")
 	check(not g.fight.care.self_active,"nor themselves")
 	# With Tending, slower than a Healer who knows as much, and for more.
-	var ranks := {"Force":60,"Tending":60}
+	var ranks := {"Force":40,"Mending":40,"Tending":20}
 	be(g,"Fighter",ranks,true)
 	var p = g.fight.player
-	check(p.ember>.2 and p.ember<.5,"a small ember (%.2f)" % p.ember)
+	check(p.ember>.15 and p.ember<.35,"a small ember, half and half (%.2f)" % p.ember)
 	b.fight.player.health = 40
 	check(g.fight.care.transfer(g.fight,b.fight,.5),"which mends")
 	check(near(b.fight.player.health-40,p.ally_rate*p.ember*.5,1e-6),"as much slower as it is dimmer")
@@ -263,7 +267,8 @@ func spirit():
 	var p = g.fight.player
 	check(p.spirit_rate==Training.SPIRIT.returns,"a Fighter’s Spirit comes back as everybody’s does (%.2f)" % p.spirit_rate)
 	check(made("Fighter",{"Tending":5}).spirit_rate==made("Fighter",{"Tending":500}).spirit_rate,"however much they have learned")
-	check(made("Healer",ranks).spirit_rate>5*p.spirit_rate,"a Healer’s hurries (%.2f)" % made("Healer",ranks).spirit_rate)
+	var healer = made("Healer",{"Mending":60,"Tending":300})
+	check(healer.spirit_rate>5*p.spirit_rate,"a Healer’s hurries (%.2f)" % healer.spirit_rate)
 	p.spirit = 0
 	p.quiet = 0
 	for i in int(10/DT):
@@ -300,11 +305,11 @@ func lifting():
 		return b.fight.player.health>0
 	check(made("Fighter",{"Force":100,"Tending":20}).raise_depth==0,"too dim to lift anybody")
 	check(not raise.call({"Force":100,"Tending":20},6.0),"not even from a light fall")
-	check(raise.call({"Force":20,"Tending":100},6.0),"a third of the way to bright, a light fall")
-	check(not raise.call({"Force":20,"Tending":100},40.0),"but never a deep one")
+	check(not raise.call({"Force":20,"Tending":100},6.0),"nor with a hundred lessons of Mab’s")
+	check(raise.call({"Force":30,"Mending":60},6.0),"a third of the way to bright, a light fall")
+	check(not raise.call({"Force":30,"Mending":60},40.0),"but not a deep one")
 	for n in [60,200,900]:
-		var p = made("Fighter",{"Tending":n})
-		check(p.raise_depth==Training.RAISING.light,"however much they learn, %d" % n)
+		check(made("Fighter",{"Tending":n}).raise_depth==0,"Mab’s lessons alone raise nobody, %d" % n)
 	var both = made("Healer",{"Kindling":100,"Mending":100,"Raising":20,"Watch":50})
 	check(both.raise_depth>Training.RAISING.light,"a Healer who keeps watch still can")
 

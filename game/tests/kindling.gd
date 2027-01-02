@@ -145,7 +145,7 @@ func particular(saves: Dictionary):
 	check(book.focus=="Mending" and book.materials.has(K) and book.materials[K]==book.level(K)+8 and book.lessons[K]==450,"two begun sets go on as one, with what was begun")
 	check(book.manage(K,"train") and book.absorb(10)==10 and book.lessons[K]==460,"and can be trained")
 	book = open(write(saves["Spirit spent and exhausted"]))
-	check(book.exhausted==K and book.ledger_rows()==[[K,"spring",4]] and book.reserve==0 and book.level(K)==8,"a spent set shows as spent")
+	check(book.exhausted==K and book.ledger_rows()==[[K,"spring",4,0,[]]] and book.reserve==0 and book.level(K)==8,"a spent set shows as spent")
 	check(book.collect("spring",K).begins_with("Here are fresh") and book.manage(K,"train"),"and Ena has the next")
 	book = open(write(saves["Spirit exhausted, Flow half done"]))
 	check(book.exhausted=="" and book.materials[K]>book.level(K) and book.absorb(7)==7,"nothing learned goes to waste while a set is open")
