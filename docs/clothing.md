@@ -376,6 +376,8 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **Cut to the bare body:** a low neckband, a short laced slit, set-in sleeves with a band at the wrist, a belt, and a hem at the top of the thighs.
 - **Tucked into both skirts.** Each woman has a second shape of it, `<body>_tucked.glb`, which goes in at the waistband with no belt and no hem. `worn.gd` takes it when the skirt says `tops` and the shirt has one. *The fine shirt and the quilted coat still hang over a skirt.*
 - **The neck above a collar is whole.** Bits of throat just over the edge of a collar used to be left out, as pale chips. [wear_collar.py](../tools/looks/wear_collar.py) looks at each from its own place. Every shirt has been through it, and a new one goes through it by itself.
+- **A Frosk man's collar lies down.** His throat hangs out further than a collar can stand, and one came through the other in shreds. Where the five throats leave the cloth differs by 1 to 3 cm, and his collar lies flat on the shirt over just that much (`laid()` in [wear_shirt.py](../tools/looks/wear_shirt.py)). The fine shirt has points and can't do that: its fall goes out a little at the sides (`eased()`).
+- **No painter's skin in the fine shirt.** What showed in its open collar was painted skin, the same on a blue Frosk and a grey Minou. It is the inside of the linen now, in its shadow.
 - **Under a cloak** it goes on up beneath the cloak's collar (`Garment.fills`). Otherwise bare skin shows in the opening in front. *The older shirts still have a little of that, close up.*
 - **Painted from** [one sheet](art/concepts/equipment/laced_shirt.jpg), made with Nano Banana from the project's own Human man ([how](art/concepts/equipment/laced_shirt.json)).
 

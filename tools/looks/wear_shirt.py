@@ -3,11 +3,13 @@
 The worked example of a garment. In order: cut the body where the cloth ends, draw it taut and out to the painted outline, let the
 tails hang from the waist round both legs, and sew on what stands off it, the collar.
 """
+import cv2
 import numpy as np
 from scipy import ndimage
 
 import wear as W
 from under_fit import smooth
+from under_neck import head_of
 from wear_paint import swollen
 
 WAIST, CUFF = 1.10, .908      # Where the tails begin to hang, and how high the cuffs end on the drawn arm.
@@ -50,7 +52,7 @@ def collar(b, g, shirt):
     inner[0] -= way * np.maximum(d - .001, 0)[:, None] * .8
     p, t, c, uv = W.sewn(np.concatenate([rows, inner]), closed=False, flip=True)
     at_ = g.add(p, t, c, uv, gap=.004, reach=.05, arm=0, dye=1, rough=.92, crease=80, cloaked=False)
-    g.mend = lambda body, v, w: (ironed(g, body, v, at_, len(turn)), w)
+    g.mend = lambda body, v, w: (eased(g, body, ironed(g, body, v, at_, len(turn)), at_, len(turn)), w)
 
 
 def ironed(g, body, v, at, cols):
@@ -76,6 +78,106 @@ def ironed(g, body, v, at, cols):
             d, way = now.out(c[i])
             pull = ndimage.gaussian_filter1d((off - d).clip(-.025 * k, .025 * k), 1.5, mode="nearest")
             c[i] += way * pull[:, None]
+    v = v.copy()
+    v[at:] = c.reshape(-1, 3)
+    return v
+
+
+POUCHED = ("thoom_m",)        # Whose throat is wider than a collar can stand.
+
+
+def laid(g, body, v, at, cols):
+    """A Frosk man's throat hangs out over a collar that stands, which came through it in shreds. In front and beside, his lies down on the
+    shirt, from inside where the slimmest of the five throats comes out of the cloth to outside where the widest does: each meets it in one
+    line. Behind it stands, as everybody's."""
+    if body not in POUCHED:
+        return v
+    k = W.stand(body)[3]
+    cloth = g.tris[g.face["group"] == 1]
+    cloth = cloth[g.of["arm"][cloth].max(1) < .5]
+    shirt = W.Surface(v, cloth)
+    c = v[at:].reshape(-1, cols, 3)
+    mid = c[:4].mean((0, 1))
+    way = lambda q: np.degrees(np.arctan2(q[..., 0] - mid[0], -(q[..., 2] - mid[2])))
+    far = lambda q: np.hypot(q[..., 0] - mid[0], q[..., 2] - mid[2])
+    turn = way(c[:4].mean(0))
+    beside = lambda q, a: abs((way(q) - a + 180) % 360 - 180) < 3.5
+    # How high the shirt lies, going out from the neck along each column, and how long the way is.
+    q, rs = W.sprinkle(v, cloth, size=.002)[0], np.arange(.08, .24, .0015) * k
+    high, long_ = np.zeros((cols, len(rs))), np.zeros((cols, len(rs)))
+    for j, a in enumerate(turn):
+        own = q[beside(q, a) & (q[:, 1] > c[..., 1].min() - .12 * k)]
+        y = np.array([own[i, 1].max() if (i := abs(far(own) - r) < .002 * k).any() else np.nan for r in rs])
+        ok = np.isfinite(y)
+        high[j] = ndimage.gaussian_filter1d(np.interp(rs, rs[ok], y[ok]), 1.5, mode="nearest")
+        long_[j] = np.r_[0, np.cumsum(np.hypot(np.diff(rs), np.diff(high[j])))]
+    # Where the throats come out of it, and where the collar ended before.
+    inner, outer = np.full(cols, np.inf), np.zeros(cols)
+    for f in range(1, 6):
+        p, t = head_of(body, f)[:2]
+        p = W.sprinkle(p, t, size=.002)[0]
+        p = p[(far(p) < .26 * k) & (p[:, 1] < c[..., 1].max() + .10 * k)]
+        p = p[abs(shirt.out(p)[0]) < .0015 * k]
+        for j, a in enumerate(turn):
+            r = far(p[beside(p, a)])
+            if len(r):
+                inner[j], outer[j] = min(inner[j], np.percentile(r, 5)), max(outer[j], np.percentile(r, 95))
+    some = np.isfinite(inner)
+    even = lambda a: ndimage.gaussian_filter1d((a + a[::-1]) / 2, 1.5, mode="nearest")
+    inner, outer = (np.interp(np.arange(cols), np.nonzero(some)[0], a[some]) for a in (inner, outer))
+    along = lambda r: np.array([np.interp(r[j], rs, long_[j]) for j in range(cols)])
+    start, end = even(along(inner)) - .006 * k, even(np.maximum(along(outer) + .013 * k, along(far(c[7]))))
+    flat = np.empty_like(c)
+    for i, (u, off) in enumerate(((0, -.006), (0, 0), (.02, .0045), (.10, .0065), (.35, .0065), (.62, .006), (.93, .005), (1, .0025), (.93, -.001))):
+        s_ = start + (end - start) * u
+        r, y = (np.array([np.interp(s_[j], long_[j], a if a.ndim == 1 else a[j]) for j in range(cols)]) for a in (rs, high))
+        flat[i] = np.stack([mid[0] + np.sin(np.radians(turn)) * r, y, mid[2] - np.cos(np.radians(turn)) * r], 1)
+        for _ in range(2):
+            d, n = shirt.out(flat[i])
+            flat[i] += n * (off * k - d).clip(-.02 * k, .02 * k)[:, None]
+    flat[:] = flat + ndimage.gaussian_filter1d(flat - c, 1.5, axis=1, mode="nearest") - (flat - c)      # Not every fold of the shirt.
+    share = smooth(155, 112, abs(turn))[None, :, None]
+    v = v.copy()
+    v[at:] = (c + (flat - c) * share).reshape(-1, 3)
+    return v
+
+
+def eased(g, body, v, at, cols):
+    """A collar with points can't lie down like that, or has two pairs of them. Its fall goes out by the little that the three slimmer
+    throats stood through it, in slivers; the two broad ones hang over it."""
+    if body not in POUCHED:
+        return v
+    k = W.stand(body)[3]
+    c = v[at:].reshape(-1, cols, 3).copy()
+    mid = c[:4].mean((0, 1))
+    way = lambda q: np.arctan2(q[..., 0] - mid[0], -(q[..., 2] - mid[2]))
+    far = lambda q: np.hypot(q[..., 0] - mid[0], q[..., 2] - mid[2])
+    past = []
+    for f in range(1, 6):
+        q = W.sprinkle(*head_of(body, f)[:2], size=.002)[0]
+        q = q[(q[:, 1] < c[..., 1].max() + .03 * k) & (far(q) < .26 * k)]
+        own = np.full((4, cols), -1.)
+        for i, j in np.ndindex(own.shape):
+            for share in (0, .5):                                              # At its places, and halfway to the next row.
+                at_ = c[4 + i, j] * (1 - share) + c[min(5 + i, 7), j] * share
+                near = (abs((way(q) - way(at_) + np.pi) % (2 * np.pi) - np.pi) < .06) & (abs(q[:, 1] - at_[1]) < .003 * k)
+                if near.any():
+                    own[i, j] = max(own[i, j], far(q[near]).max() - far(at_))
+        past.append(own)
+    need = np.sort(past, 0)[2].max(0)
+    turn = abs(np.degrees(way(c[4])))
+    need = np.where(turn < 110, need + .003 * k, 0).clip(0, .022 * k)
+    need = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(np.maximum(need, need[::-1]), 5), 2, mode="nearest")
+    need *= smooth(22, 42, turn)                                               # The points themselves stay.
+    out = np.stack([np.sin(way(c[4:])), 0 * c[4:, :, 0], -np.cos(way(c[4:]))], -1)
+    shirt = W.Surface(v, g.tris[g.face["group"] == 1])
+    off = [shirt.out(row)[0] for row in c]
+    c[4:] += out * need[None, :, None]
+    for i, much in ((5, .5), (6, 1), (7, 1), (8, 1)):                          # And it lies on the shirt again, as far from it as before.
+        for _ in range(6):                                                     # Straight down, or it would be back inside the throat.
+            d, n = shirt.out(c[i])
+            down = np.where(need > .001 * k, off[i].clip(-.002 * k, .005 * k) - d, 0) / np.maximum(n[:, 1], .45)
+            c[i, :, 1] += ndimage.gaussian_filter1d(down.clip(-.012 * k, .012 * k), 1, mode="nearest") * much
     v = v.copy()
     v[at:] = c.reshape(-1, 3)
     return v
@@ -123,7 +225,14 @@ def shirt():
 def finish(m):
     """Unbleached: nothing but a healer's linen is white, and noon in the game takes whatever is pale to white. So this is much darker
     and browner than it was painted: judge it there, beside a healer, and not on the grey boards. A dye isn't touched by it."""
-    m["colour"] = m["colour"] * [.70, .62, .50]
+    c, at, on = m["colour"], m["place"], m["on"]
+    lab = cv2.cvtColor((c / 255).clip(0, 1).astype(np.float32), cv2.COLOR_RGB2LAB)
+    # In the open collar was the painter's own skin, on everybody: it is the inside of the linen, in its shadow.
+    neck = on & (at[..., 1] > 1.37) & (abs(at[..., 0]) < .085) & (at[..., 2] < .02)
+    bare = ndimage.binary_dilation(ndimage.binary_opening(neck & (lab[..., 1] > 9) & (lab[..., 0] > 34), iterations=1), iterations=4) & neck
+    linen = np.median(c[on & (lab[..., 1] < 9) & (lab[..., 0] > 48)], 0)
+    share = cv2.GaussianBlur(bare.astype(np.float32), (0, 0), 1.2)[..., None]
+    m["colour"] = (c * (1 - share) + linen * [.58, .51, .46] * share) * [.70, .62, .50]
 
 
 GARMENTS = [shirt]

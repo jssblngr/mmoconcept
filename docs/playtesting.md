@@ -3778,12 +3778,13 @@ Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The
 4. **A Halfling woman with Two plaits, then Shoulder plait and Loose waves.** Do they lie on her shoulders? Put on a cloak and look again. Run, and turn hard.
 5. **Any woman in a shirt and the long skirt, then the short one** (**All clothes**). Is the shirt tucked in as you meant?
 6. **A Frosk woman in both skirts.** Are both her hands there, standing and walking? Do anybody's arms look held out too far?
+7. **A Frosk man in the plain shirt, then the fine one.** Does his throat sit well on the collar, on all five faces?
 - *If there is time:* a Knott man with long hair, which still spreads a little. And plaits over plate.
 
 - **The whole run, 150 suites, on Linux with Godot 4.7.2:** 149 passed. `clothes` counted a Minou man's tail as skin showing through his clothes, and allows for the tail now. After that, and after the arms were moved, 31 suites once more, 0 failures: the seven gameplay suites, clothes, worn, hair, guise, poses, character_studio, crowd, voyage and the rest that has to do with bodies. `tools/life.sh` and `tools/shared.sh` as well. Before the change: GitHub's full run on `main`.
 - **With 0.118 merged in,** 25 suites, `life.sh`, `shared.sh` and `emotes.sh`, 0 failures.
 - **`tests/worn.gd` and `tests/clothes.gd` were changed with it:** a plain dye is a garment of its own now, so it no longer comes off to the painted tunic. New: the shirt goes into a skirt and out again, hair lies on a shirt and half-way on a cloak, and no hand is in the cloth. That last one fails without the change.
-- **Looked at in pictures:** all fourteen in the new shirt from the front and behind, still and running. Every neck in several shirts, and under two cloaks. All seven women in both skirts. Plaits and loose hair over the shirt, three cloaks, plate and a tabard. Hands standing, walking, running, with a sword and a torch, on the Frosk and the Halfling woman.
+- **Looked at in pictures:** all fourteen in the new shirt from the front and behind, still and running. Every neck in several shirts, and under two cloaks. All seventy faces in the plain shirt, close up from three sides: the Frosk man's collar was found that way, after one face of each had been called enough. All seven women in both skirts. Plaits and loose hair over the shirt, three cloaks, plate and a tabard. Hands standing, walking, running, with a sword and a torch, on the Frosk and the Halfling woman.
 - **With [the emotes](#0118--how-do-you-feel):** the old shirt was drawn up into spikes at the Human woman's hip when she raised an arm. This one isn't. Wave, no, cheer, clap and sit were looked at on eight bodies, and close up on the Human and the Frosk woman.
 
 ## 0.119 · There was a whole hill
