@@ -2255,6 +2255,8 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **What goes into an update is decided by Git,** not by comparing what Godot made. The same version built twice differs in 3,953 files and 360 MB, because Godot names and packs things a little differently each time.
 - **One step from each release to the next.** Somebody who was away for three fetches three small ones. After a long time the whole download may be less, and then it is offered.
 
+**Time to finish what one is doing.** The creator: "we could just schedule a server restart for updates with system messages, no?", and then "yeah lets add that as part of a command arg, that we can set the time to be longer than 1 minute". So `update.sh in 15`. Without it there is a minute, as before. It doesn't wait for an empty world, and it goes on waiting if the host's connection breaks, because by then everybody has been told. A time of day, such as every Tuesday at four in the morning, isn't built.
+
 **What it costs.**
 - **Only published versions can be followed.** A server on something unpublished shuts everybody out.
 - **Whoever can publish on this GitHub account can put a program on every player's computer.** That was so before, for whoever downloaded. Now it happens by itself, so the account's two-factor sign-in matters more. Signing the updates with a key kept off GitHub would close that. It would also mean a step by hand at every release, so it is left until there are strangers.

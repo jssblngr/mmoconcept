@@ -388,9 +388,12 @@ sudo /opt/clearing/update.sh
 
 It fetches the newest published version, checks the download and tries it out while the old one still runs. Whoever is playing is told and has a minute. Then the server closes, saves, backs up and comes back with the new version, usually within a minute.
 
+- **To give people longer than a minute:** `sudo /opt/clearing/update.sh in 15`. Everybody in the world is told at once that the server closes in 15 minutes, and again when 5 minutes and when 1 are left. For longer times they also hear it at 60, 30 and 15. The download comes first, so the time begins when it says so.
+- **To call it off while it waits:** Ctrl+C, or `sudo /opt/clearing/update.sh cancel` from anywhere. They are told that the server stays open. If your connection breaks, it goes on waiting.
+- **If nobody is in the world, it doesn't wait.** `now` in place of `in 15` doesn't wait for anybody.
 - **If the new version doesn't come up, or has fewer accounts or travelers than there were,** the old one and its world are put back by themselves. It says so.
-- **If your connection breaks meanwhile,** it goes on by itself. What it did is in `/opt/clearing/update.log`.
-- **To go back later:** `sudo /opt/clearing/update.sh undo`. That puts back the version before **and the world as it was then,** because older versions can't always read newer travelers. What was played since is set aside in `world-data/replaced-DATE`. It can go back one version.
+- **If your connection breaks while it changes,** it goes on by itself. What it did is in `/opt/clearing/update.log`.
+- **To go back later:** `sudo /opt/clearing/update.sh undo`. That puts back the version before **and the world as it was then,** because older versions can't always read newer travelers. What was played since is set aside in `world-data/replaced-DATE`. It can go back one version. `undo in 15` gives people time here too.
 - **A server of 0.106 or older** hasn't got `update.sh` yet. Fetch and run it once as in [step 4](#4-bring-a-linux-vps-online): it sees that there is a server and updates it.
 - **It needs about 3 GB free** and keeps the version before, another 1.3 GB.
 

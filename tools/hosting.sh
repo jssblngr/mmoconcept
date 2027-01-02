@@ -2,7 +2,7 @@
 # What a host does to a rented server, on a pretend one: Ubuntu with systemd and SSH, in
 # Docker. Puts a server there, updates it, has updates go wrong in every way we could think
 # of, goes back, and fetches the backups from "another computer" (tools/hosting/inside.sh).
-#   sh tools/hosting.sh [STORY…]    all six, or only these (inside.sh says what each is)
+#   sh tools/hosting.sh [STORY…]    all seven, or only these (inside.sh says what each is)
 # GAME=/path/to/an/imported/game takes the game from there and not from this checkout.
 # PACKAGE=/path/to/extracted/linux/server/folder runs that server, which starts sooner.
 set -eu
@@ -12,7 +12,7 @@ game=$(cd "${GAME:-game}" && pwd)
 godot=$(readlink -f "$(command -v "${GODOT:-godot}")")
 work=$(mktemp -d /tmp/shared.XXXXXXXX)
 box=kettlewick-hosting-$$
-stories="${*:-nothing onwards broken forgets falls copies}"
+stories="${*:-nothing warned onwards broken forgets falls copies}"
 trap 'for story in $stories; do docker rm -f "$box-$story" >/dev/null 2>&1 || true; done' EXIT
 trap 'exit 1' INT TERM
 # Where a proxy stands between this computer and the internet, Docker has to be told.
@@ -23,7 +23,7 @@ mkdir "$work/world"
 (cd "$game" && XDG_DATA_HOME="$work" "$godot" --headless -s tests/throng.gd -- prepare "data=$work/world" many=6 way=crowd) 2>&1 | grep -E "^Prepared"
 chmod -R a+rX "$work"
 package=${PACKAGE:+$(cd "$PACKAGE" && pwd)}
-# Six stories that don't need each other, each on a computer of its own.
+# Seven stories that don't need each other, each on a computer of its own.
 tell() {
     docker run -d --name "$box-$1" --privileged --cgroupns=host -v /sys/fs/cgroup:/sys/fs/cgroup:rw --tmpfs /run --tmpfs /run/lock \
         -v "$PWD/tools:/tools:ro" -v "$game:/game:ro" -v "$godot:/godot:ro" -v "$work/world:/world:ro" \

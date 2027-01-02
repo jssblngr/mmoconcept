@@ -15,6 +15,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **It can't be stuck for long.** Three starts that don't reach the gate, and the installed version comes back and says so. If the server goes back, so can the game, with a button.
 - **Every release carries its update.** GitHub makes it from the one before, out of what Git says has changed. Where that can't be done (a new Godot, or a change to `project.godot`, `start.gd` or `start.tscn`) the gate sends people to the download page.
 - **Everybody needs one more whole download,** this one.
+- **A host can give people time:** `update.sh in 15` tells everybody in the world now, at 5 minutes and at 1, and can be called off.
 - **The server is packaged for Linux alone.** Host Kettlewick.command still runs one on a Mac from the project folder.
 - [Choices, and what is still open](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [Tests and a route](playtesting.md#0115--the-last-big-download) · [For hosts](host-guide.md#how-players-follow)
 

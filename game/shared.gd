@@ -109,12 +109,13 @@ func start(args):
 		gate.show_server("Enter the server address your host gave you.")
 	if Updates.can():
 		updates.arrived()
-		look()
+		if not quick:
+			look()
 
 # Ask the server which version it runs before anybody has typed a password (0.115).
 # What goes wrong here is not worth a word: signing in will tell.
 func look():
-	if Updates.can() and target and phase=="gate" and not pending and not quick:
+	if Updates.can() and target and phase=="gate" and not pending:
 		begin({"op":"look"},true)
 
 func looking() -> bool:
@@ -325,11 +326,16 @@ func give_up():
 func fail(text: String,warn:=true):
 	if looking():
 		return looked()
+	var was := phase
 	teardown()
 	phase = "gate"
 	pending = {}
 	lobby.status("")
 	gate.show_login(text,warn)
+	# Perhaps it came back with a newer version. It says so and hangs up two seconds
+	# later, and on a slow computer both can arrive at once. Then only this finds out.
+	if was=="lost":
+		look.call_deferred()
 
 # ---------------------------------------------------------------- session
 

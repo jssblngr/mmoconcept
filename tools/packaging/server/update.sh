@@ -2,8 +2,12 @@
 # Put the newest published version on a Linux server, or take it off again.
 #   sudo /opt/clearing/update.sh              the newest release on GitHub
 #   sudo /opt/clearing/update.sh 0.107.0      that one
-#   sudo /opt/clearing/update.sh now          without the minute's notice to whoever is playing
-#   sudo /opt/clearing/update.sh undo         the version before, and the world as it was then
+#   sudo /opt/clearing/update.sh in 15        in fifteen minutes. Whoever is playing is told now,
+#                                             and again when 5 minutes and when 1 are left
+#   sudo /opt/clearing/update.sh now          without the minute's notice they have otherwise
+#   sudo /opt/clearing/update.sh cancel       not after all, while it still waits. Or Ctrl+C
+#   sudo /opt/clearing/update.sh undo         the version before, and the world as it was then.
+#                                             With in 15 as well
 # On a computer without a server it installs one:  sudo sh update.sh
 #
 # The download is checked and tried out while the old version still runs. Only then does the
@@ -19,7 +23,9 @@ new=$dir/new                # the download, until it is in
 log=$dir/update.log
 unit=/etc/systemd/system/clearing.service
 releases=${CLEARING_RELEASES:-https://github.com/jssblngr/mmoconcept/releases}
-notice=${CLEARING_NOTICE:-60}
+waiting=$dir/.waiting        # there while it waits. Whoever takes it away has called it off
+notice=${CLEARING_NOTICE:-1}         # minutes
+minute=${CLEARING_MINUTE:-60}        # seconds in one. Only a test makes them shorter
 program="clearing-server start.sh stop.sh admin.sh update.sh copies.sh README.txt NOTICES.txt CREDITS.txt VERSION.txt native"
 
 say() { echo "$*"; }
@@ -82,14 +88,34 @@ fetch() {
     rm -rf "$new/trial" "$new/unpacked"
 }
 
+minutes() { if [ "$1" = 1 ]; then echo "1 minute"; else echo "$1 minutes"; fi; }
+
+# warn_players WHY: what is said to them after "The server closes in 5 minutes". The game
+# shows 160 letters. They are told at once, and when 60, 30, 15, 5 and 1 minutes are left.
 warn_players() {
-    if [ "$notice" -gt 0 ]; then
-        people=$(ask status | sed -n 's/.* · \([0-9]*\) in the world$/\1/p')
-        if [ "${people:-0}" -gt 0 ]; then
-            say "$people in the world. They are told, and have a minute."
-            ask say "The server closes in a minute for a new version. Your traveler is saved, and your game fetches the new version by itself." >/dev/null
-            sleep "$notice"
-        fi
+    [ "$notice" -gt 0 ] || return 0
+    people=$(ask status | sed -n 's/.* · \([0-9]*\) in the world$/\1/p')
+    if [ "${people:-0}" = 0 ]; then
+        [ "$notice" = 1 ] || say "Nobody is in the world, so it doesn't wait."
+        return 0
+    fi
+    say "$people in the world. They are told, and have $(minutes "$notice"). To call it off: Ctrl+C here, or sudo $dir/update.sh cancel"
+    : >"$waiting"
+    until=$(($(date +%s) + notice * minute))
+    for left in "$notice" 60 30 15 5 1 0; do
+        if [ "$left" -gt "$notice" ] || { [ "$left" = "$notice" ] && [ -n "${begun:-}" ]; }; then continue; fi
+        while [ -f "$waiting" ] && [ "$(date +%s)" -lt $((until - left * minute)) ]; do sleep 1; done
+        [ -f "$waiting" ] || break
+        [ "$left" != 0 ] || break
+        [ -z "${begun:-}" ] || say "$(minutes "$left") left."
+        begun=yes
+        ask say "The server closes in $(minutes "$left") $1" >/dev/null
+    done
+    # Whoever comes first has it: this, or somebody who calls it off.
+    if ! rm "$waiting" 2>/dev/null; then
+        ask say "The server stays open after all." >/dev/null
+        rm -rf "$new"
+        give_up "Called off, and they are told. Nothing has changed."
     fi
 }
 
@@ -231,30 +257,62 @@ undo() {
 
 # In a session of its own: once the server is closed this has to be seen through, even if the
 # connection to this computer breaks. What it says goes to a file, and is read from there.
+# Ctrl+C calls it off while it waits for the players, and does nothing afterwards.
 see_through() {
     : >"$log"
-    setsid sh "$0" "$@" >"$log" 2>&1 </dev/null &
+    rm -f "$waiting"
+    trap 'rm -f "$waiting"' INT
+    CLEARING_NOTICE=$notice setsid sh "$0" "$@" >"$log" 2>&1 </dev/null &
     job=$!
-    tail -n +1 -f --pid="$job" "$log" || true
+    seen=0
+    while :; do
+        tail -n "+$((seen + 1))" -f --pid="$job" "$log" || true
+        kill -0 "$job" 2>/dev/null || break
+        seen=$(wc -l <"$log")
+    done
     wait "$job"
+}
+
+call_off() {
+    if (flock -n 9) 9>"$dir/.updating"; then give_up "No update is going on."; fi
+    rm "$waiting" 2>/dev/null || give_up "It isn't waiting for anybody just now. It is still downloading, or past that and has to be seen through. Afterwards: update.sh undo. See $log"
+    say "Called off. Whoever is playing is told."
 }
 
 main() {
     [ "$(id -u)" = 0 ] || give_up "Run with sudo."
     case "${1:-}" in
-        --change) version=$2; change; return ;;
-        --undo) undo; return ;;
+        --change)
+            version=$2
+            had=$(installed)
+            # Games from before 0.115 can't do that yet.
+            how="Your traveler is saved, and your game fetches the new version by itself."
+            case "$had" in [0-9]*) if older "$had" 0.115.0; then how="Your traveler is saved. You will need the new download."; fi ;; esac
+            [ -z "$had" ] || warn_players "for a new version. $how"
+            change
+            return ;;
+        --undo)
+            warn_players "and goes back a version, to the world as it was on $(date -r "$before/version" '+%-d %B at %H:%M'). Your traveler does too."
+            undo
+            return ;;
+        cancel) call_off; return ;;
     esac
     version=""
     what=update
     sure=""
-    for word in "$@"; do
+    while [ $# -gt 0 ]; do
+        word=$1
+        shift
         case "$word" in
             now) notice=0 ;;
+            in)
+                notice=${1:-}
+                case "$notice" in ""|0*|*[!0-9]*|?????*) give_up "Say how many minutes, such as: update.sh in 15" ;; esac
+                shift ;;
             undo) what=undo ;;
             yes) sure=yes ;;
             [0-9]*) version=$word ;;
-            *) give_up "I know: update.sh [VERSION] [now], or update.sh undo" ;;
+            *) give_up "I know: update.sh [VERSION] [in MINUTES, or now], update.sh undo, and update.sh cancel" ;;
         esac
     done
     command -v systemctl >/dev/null || give_up "This needs a Linux server with systemd, such as Ubuntu or Debian."
@@ -272,7 +330,6 @@ main() {
             read -r sure
             [ "$sure" = yes ] || give_up "Nothing has changed."
         fi
-        warn_players
         see_through --undo
         return
     fi
@@ -300,14 +357,13 @@ main() {
     fi
     [ -z "$had" ] || say "This server has $had."
     fetch
-    [ -z "$had" ] || warn_players
     see_through --change "$version"
     if [ -z "$had" ]; then
         say "Make your first invitation code with:"
         say "  sudo -u clearing $dir/admin.sh invite"
         say "Players reach it on UDP port 32732 once the firewall lets them."
     else
-        say "Players need the $version download now. To go back: sudo $dir/update.sh undo"
+        say "Players' games fetch $version by themselves, if they are 0.115 or newer. To go back: sudo $dir/update.sh undo"
     fi
 }
 

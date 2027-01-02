@@ -13,7 +13,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **If a new version won’t start,** the one you installed comes back by itself.
 - **If the server goes back a version,** your game offers to go with it.
 - **Now and then it still takes a whole download.** The gate tells you, and opens the page.
-- **For hosts:** the server comes for Linux only now. On a Mac, Host Kettlewick.command runs one from the project folder.
+- **For hosts:** `update.sh in 15` gives people a quarter of an hour, with warnings as it gets close. The server comes for Linux only now. On a Mac, Host Kettlewick.command runs one from the project folder.
 
 ## After 0.114 · Glass on the run · 2 January 2027
 
