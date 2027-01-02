@@ -101,7 +101,7 @@ Closer, from the front, three-quarters, the side and behind: [Human](more-human.
 
 ## The women's hair
 
-Fourteen new hairstyles, so that each woman had fourteen to choose from where she had nine (nineteen since 0.120), and twelve ornaments, eight for each. The men are not offered them. The five new faces keep the hair they arrive with.
+Fourteen new hairstyles, so that each woman had fourteen to choose from where she had nine (nineteen since 0.121), and twelve ornaments, eight for each. The men are not offered them. The five new faces keep the hair they arrive with.
 
 ![Ornaments, one of each](women-ornaments.jpg)
 
@@ -302,11 +302,11 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | | |
 | --- | --- |
-| Pieces | 168 of hair, 1,008 to 8,950 triangles and 4,950 on average. The fifty of 0.120 have 5,300. Before 2 January the most was 3,481 and the average 2,600 |
+| Pieces | 168 of hair, 1,008 to 8,950 triangles and 4,950 on average. The fifty of 0.121 have 5,300. Before 2 January the most was 3,481 and the average 2,600 |
 | Ornaments | 256 triangles at most, put together from shared pieces |
 | Pictures | one 2048 sheet of locks shared by all hair, one 512 sheet shared by all crowns, one 512 sheet shared by all ornaments, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair. An ornament is one more |
-| Files in the repository | 83 MB, 62 before 0.120 and 44 before 2 January. Each point takes fewer bytes now, or it would be far more |
+| Files in the repository | 83 MB, 62 before those fifty and 44 before 2 January. Each point takes fewer bytes now, or it would be far more |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |

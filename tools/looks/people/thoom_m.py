@@ -69,4 +69,17 @@ PEOPLE = {
                                              # No points: two heavy blunt brows.
                                              brows=[([(3.9, 8.8, 3.6), (5.9, 10.9, 2.4), (8.6, 11.2, 1.0), (10.4, 9.8, -.6)], (.45, 1.15, .75), 2.6)]),
             age=.45, smile=0, seed=15, bumps=1.0, size=1.7, hide="Newt", pattern="Blotches", eyes="Lime", comes={}),
+    # Two horns, one plan, and no idea at all how it ends.
+    6: dict(who="A horned frog, about 22", form=vary(vary(HORNED, **HIM), wide=13.6, long=9.6, high=6.9, deep=5.3, chin=4.0, drum=dict(r=1.8, at=(1.2, -5.6)), mouth=dict(corner=-2.4, arch=1.5, sag=.15, peak=-.35),
+                                             eye=dict(r=3.5, high=4, low=10, tilt=-4, gaze=(28, 4))),
+            age=.12, smile=1.0, lift=.45, seed=16, bumps=.5, size=1.3, hide="Persimmon", pattern="Speckles", mark="Bark", eyes="Turquoise", comes={}),
+    # It will rain. It rained last time. He has brought nothing for it.
+    7: dict(who="A bullfrog, past 70", form=vary(vary(BULL, **HIM), wide=12.6, long=11.0, high=5.6, deep=6.2, chin=4.6, drum=dict(r=2.7), mouth=dict(corner=-3.9, arch=-1.1, sag=.40, peak=.55),
+                                             eye=dict(at=(7.0, 6.2, 1.7), r=3.45, high=36, low=6, tilt=-16, lid=.95, gaze=(30, -9))), age=.85, smile=0, seed=17,
+            hide="Lagoon", pattern="Dipped", mark="Indigo", eyes="Amber", comes={}),
+    # All sinew and old fish-hooks; he could tell you about each scar, and does.
+    8: dict(who="A common frog, about 40", form=vary(vary(COMMON, **HIM), wide=10.3, long=10.6, back=8.3, high=6.3, deep=4.3, tip=4.1, chin=3.0, blunt=2.2, drum=dict(r=2.5), mouth=dict(corner=-2.2, arch=.9, sag=.10, peak=-.20),
+                                             eye=dict(at=(6.0, 6.5, 2.0), r=3.55, high=20, low=20, tilt=7, gaze=(30, 2))), age=.4, smile=.5, lift=-.35, seed=18,
+            hide="Mustard", pattern="Bands", mark="Ink", eyes="Ice",
+            scars=[((3.0, 6.3, 7.6), (6.4, 3.4, 6.8), .13), ((3.8, 3.2, 8.6), (5.6, 1.6, 7.6), .10), ((-5.6, 6.2, -4.2), (-7.8, 4.0, -5.4), .13)], comes={}),
 }

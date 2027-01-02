@@ -1,6 +1,6 @@
 """Does every beard sit on every face? python3 tools/looks/beard_check.py     (as beard_build.py)
 
-For each beard on each of the five faces: how much of what should be seen has sunk into the skin. A tuft's root is meant to be a little inside, so only its middle and its tip count.
+For each beard on each of the faces: how much of what should be seen has sunk into the skin. A tuft's root is meant to be a little inside, so only its middle and its tip count.
 --bare leaves the faces' shapes off, to see that the measure can tell: then it must find plenty.
 """
 import sys
@@ -43,7 +43,7 @@ def main(bodies):
             assert tuft.sum() > 20, "nothing to measure"
             _, k = b.weigh(V, (.030, .150))
             row = []
-            for f in range(1, 6):
+            for f in c.faces:
                 P = V + b.carried(V, f, np.where(np.isnan(lie), 1 - k, lie)) * ("--bare" not in sys.argv)
                 near = [skins[f - 1].find_nearest(Vector(q)) for q in P[tuft]]
                 d = np.array([(np.array(q) - np.array(h[0])) @ np.array(h[1]) if h[3] < .02 * c.size else 1 for q, h in zip(P[tuft], near)])

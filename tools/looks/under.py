@@ -856,7 +856,7 @@ def raw_ratio(ratio, tone):
     return hue * (light * (tone @ grey) / ((hue * tone) @ grey))[..., None]
 
 
-def tones(body, heads, line, reach):
+def tones(body, heads, line, reach, faces=range(1, 6)):
     """The faces were painted with their light on. How each is coloured a little above the line, all round, against its own
     skin. That is what the last of it fades to and the neck begins with (under.gd), so it is kept within what a shade under a
     jaw can be: a stray lock, or the ragged edge of the painted throat, is no skin colour."""
@@ -865,7 +865,7 @@ def tones(body, heads, line, reach):
     known = json.loads((A / "faces" / (body + ".json")).read_text())
     grey = np.array([.299, .587, .114])
     out = []
-    for f in range(1, 6):
+    for f in faces:
         q, t, uv, _ = under_neck.head_of(body, f)
         im = cv2.imread(str(A / "faces" / ("%s_%d_color.jpg" % (body, f))))[..., ::-1]
         c = np.random.default_rng(0).dirichlet((1, 1, 1), 40)

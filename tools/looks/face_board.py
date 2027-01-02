@@ -1,6 +1,7 @@
 """The review boards: a body's painted face and its new ones, as the game wears them, same light, same scale.
 
     GODOT=<4.7.2> python3 tools/looks/face_board.py human_m ...     # writes docs/art/looks/faces/<body>.jpg and <body>-worn.jpg
+    GODOT=<4.7.2> python3 tools/looks/face_board.py later           # later.jpg: the sixth, seventh and eighth of every body
 
 Needs the faces built (face_build.sh) and the project imported once.
 """
@@ -49,8 +50,9 @@ def board(path, title, names, rows):
         d.text((24, y + 8), caption, INK, font(20))
         out.paste(im, ((width - im.width) // 2, y + line))
         y += line + im.height
-    if width > 2800:
-        out = out.resize((2800, out.height * 2800 // width), Image.LANCZOS)
+    most = 2800 if len(names) < 8 else 3240
+    if width > most:
+        out = out.resize((most, out.height * most // width), Image.LANCZOS)
     out.save(path, quality=88)
     print(path.relative_to(ROOT), out.size)
 
@@ -82,6 +84,32 @@ def main(body):
     board(OUT / (body + "-worn.jpg"), "The same faces on the body, and as small as they are in play", names, rows)
 
 
+# How each body is framed, in heads (face_worn.gd), and what its people are called.
+NEAR = dict(elf_f=(1.62, .42), elf_m=(1.62, .42), thoom_f=(1.75, .34), thoom_m=(1.95, .28), fen_f=(2.0, .50), fen_m=(2.45, .50))
+PEOPLES = dict(human="Human", elf="Alder", dwarf="Dwarf", halfling="Halfling", zo="Knott", thoom="Frosk", fen="Minou")
+
+
+def later(first=6, c=400):
+    names = json.loads((ROOT / "game/data/guises.json").read_text())["faces"]
+    who = [(p + "_" + s, k) for p in PEOPLES for s in "fm" for k in range(first, len(names[p + "_" + s]) + 1)]
+    cols = len(who) // len(PEOPLES)
+    im = shoot([dict(body=b, guise=[k] + [0] * 9, turn=197, wide=NEAR.get(b, (1.4, .42))[0], up=NEAR.get(b, (1.4, .42))[1]) for b, k in who], cols, c)
+    line = 34
+    out = Image.new("RGB", (cols * c, len(PEOPLES) * (c + line)), BACK)
+    d = ImageDraw.Draw(out)
+    for i, (b, k) in enumerate(who):
+        x, y = i % cols * c, i // cols * (c + line)
+        out.paste(im.crop((x, i // cols * c, x + c, i // cols * c + c)), (x, y + line))
+        d.text((x + 10, y + 6), names[b][k - 1], INK, font(20))
+        if i % cols == 0:
+            d.text((x + c - 10, y + 6), PEOPLES[b[:-2]], PALE, font(20), anchor="ra")
+    out.save(OUT / "later.jpg", quality=88)
+    print("docs/art/looks/faces/later.jpg", out.size)
+
+
 if __name__ == "__main__":
-    for b in sys.argv[1:] or BODIES:
-        main(b)
+    if sys.argv[1:] == ["later"]:
+        later()
+    else:
+        for b in sys.argv[1:] or BODIES:
+            main(b)

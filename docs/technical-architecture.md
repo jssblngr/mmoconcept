@@ -1192,6 +1192,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.120 · Three more faces for everybody
+
+Nothing new runs in the game. A face is a number in the [guise](#060--looks), a byte each over the wire and the number itself in a save, and `Guise.offers` reads how many there are from `faces` in [guises.json](../game/data/guises.json). `PROTOCOL` changed because a server that doesn't know face 7 would put its owner back to face 1.
+
+- **What each face has of its own:** its model and pictures in `faces/`, its entry in `faces/<body>.json`, an entry in `tones` and `meets` of `under/<body>.json` for where its neck meets the bare body ([later_faces.py](../tools/looks/later_faces.py)), and for men a shape `Face<n>` in every beard. A Minou also has a skull for hats in [headgear.gd](../game/headgear.gd).
+- **What is shared stays as it was.** Necks, collars, helms, hoods, coifs and the mean man that beards grow on are still measured from the first five. Made again from eight they would all have moved by a little, and everybody's clothes with them. So every older face, beard and garment draws as it did, but for two: the Knott's helm is a hair wider at the cheeks, and the Alder men's beards were grown again after [their jaws](art/looks/faces/README.md) changed.
+- **`Under.of_face`** picks a face's entry from such a list. It used to stop at the fifth.
+- **The mirror** holds eight in one row: 499 of the 572 pixels there are.
+- **To add more:** [the steps](art/looks/faces/README.md#making-faces-for-a-new-body).
+
 ## 0.119 · The lost barley
 
 [barley.gd](../game/barley.gd) has the rules and [barley.json](../game/data/barley.json) every word and number. It is made like [refuge.gd](../game/refuge.gd): `offers` says what can be asked, `answer` answers, `remark` is what others say of it once, `hail` how Corrie greets.

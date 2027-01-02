@@ -70,11 +70,11 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 			skin.set_shader_parameter("deep",DEEP*seam(body).size if gear[3]>0 else 0.0)
 			skin.set_shader_parameter("deep_linen",DEEP*seam(body).size if gear[3]>1 else 0.0)
 			# The neck takes on the colour of this one face, up to where it meets it.
-			skin.set_shader_parameter("beside",vectors(seam(body).tones[clampi(face-1,0,4)]))
+			skin.set_shader_parameter("beside",vectors(of_face(seam(body).tones,face)))
 			skin.set_shader_parameter("told",1.0)
 		if made(body) and seam(body).has("meets"):
 			# There both are one colour.
-			var meets := vectors(seam(body).meets[clampi(face-1,0,4)])
+			var meets := vectors(of_face(seam(body).meets,face))
 			skin.set_shader_parameter("ends",1.0)
 			skin.set_shader_parameter("meets",meets)
 			if head and off&1:
@@ -84,6 +84,10 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 				paint_.set_shader_parameter("told",1.0)
 				for part in ["skin_was","own_skin"]:
 					skin.set_shader_parameter("face_"+part,paint_.get_shader_parameter(part))
+
+# What a list holds for a face: they are numbered from 1, and the painted one (0) is shown as the first.
+static func of_face(list: Array,face: int) -> Array:
+	return list[clampi(face-1,0,list.size()-1)]
 
 static func dress(skeleton: Skeleton3D,body: String,off: int,hem := 0.0):
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")

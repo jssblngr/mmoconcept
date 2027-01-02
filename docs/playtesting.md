@@ -3767,9 +3767,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.120 · Five more for each people
+## 0.121 · Five more for each people
 
-Version 0.120.0 and protocol 111: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
+Version 0.121.0 and protocol 112: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
 
 **Mac route, ten minutes alone** (F5).
 1. **Plash's mirror, as a Dwarf man.** The five new ones are the last in the row. Try Bristle and War plait. Do the pictures still fit the page, and can you tell them apart?
@@ -3784,13 +3784,14 @@ Version 0.120.0 and protocol 111: host and players update together. Archive 36 a
 - **On Linux with Godot 4.7.2,** 0 failures here: the seven gameplay suites and `tools/life.sh`, before and after, and hair (4,424 checks), guise (22,000), clothes, worn, cast, crowd, hooded, folk, character_studio, chunking, voyage and select after. GitHub runs everything else, playing together included.
 - **The tests caught four things on the way:** a Temple cords of 9,432 triangles, where 9,000 is the most. Fine plaits squashed at the rim of a Knott's crown. The Dwarf man's first mirror page running off the end, which is why beards are on the second now. And each style's ornaments, which the mirror and the gate must agree on.
 - **`tests/guise.gd` expects nineteen hairstyles for each woman,** where it expected fourteen, and looks at every page of the mirror with every kind of beard, where it looked at the first.
+- **Together with the eight faces of 0.120:** the hair each of the thirty later faces came with, and all twenty-five new styles on each of them, were looked at from the front and the side. They sit as they do on the first five. The mirror's pictures of faces and beards, and the boards of them, are taken again with this hair.
 - **An older version was tried with the new numbers:** nothing breaks. It shows and keeps the hair the face came with.
 - **Looked at in pictures:** every new style on both bodies, from the front, the side and behind, in dark and light hair. What hangs, over a shirt, plate, a tabard, mail and the painted cloak. Running, swinging, hooded and under a helm. The mirror, as a Human, a Dwarf, a Knott and a Frosk.
 - **Not seen:** anything on a Mac, and the frame rate there.
 
-## After 0.119 · Hair like hair
+## 0.121 · Hair like hair
 
-Only looks: version 0.119.0, protocol 110, archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#hair-by-hair)
+Only looks. [What was made](art/looks/hair/README.md#hair-by-hair)
 
 **Mac route, five minutes alone** (F5).
 1. **Your own traveller first.** Zoom in and turn round slowly. Does it look like hair? Does the shine move with you?
@@ -3807,6 +3808,24 @@ Only looks: version 0.119.0, protocol 110, archive 36 and tile check `d86ef9b6f5
 - **Looked at in pictures:** every style on every body from the front, three-quarters, the side and behind. Long hair and plaits over a shirt, a coat, a cloak, mail, plate and a tabard. Running, swinging, hooded and under a helm. At the size of play. All ten pages of the mirror.
 - **Not seen:** anything on a Mac. It draws hair another way than Linux does here, and the gloss most of all. Frame rate in a crowd.
 
+## 0.120 · Three more of everybody
+
+Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they are](art/looks/faces/README.md#who-they-are) · [What was decided](decisions.md#2-january--eight-faces)
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler and go to the mirror.** Take each people in turn, man and woman, and look at the last three faces. Are they people you would play? Is anybody too much like one of the first five?
+2. **Are eight pictures in a row easy to choose from,** or too small?
+3. **The three new Dwarves:** do their beards suit them? And Prim's pearls, and Generous's curled horns?
+4. **On deck, in the plain shirt,** zoom right in on two or three of them. Look at the neck from the front, both sides and behind. Then take the shirt off.
+5. **Shift+F12, Next look** steps through them. Put a hood up, and a helm on.
+6. **Load somebody you had.** Is it still the face you chose?
+
+**Here on Linux.** 26 suites, with `tools/life.sh`, `shared.sh`, `online.sh` and `emotes.sh`: all pass. The same 18 suites and three scripts passed before. Two checks in `guise` failed on the way and were the checks' own fault: one took face 7 for somebody who cannot exist. `guise` looks now that every face has its head, its pictures and hair its body can wear, and that there is none after the last.
+
+**Looked at in pictures,** all forty-two: in the plain shirt from the front and the side, in the clothes they came in, and hooded. Most of them also bare, from behind, and in helm, coif and hat. The mirror for some of every kind. In numbers: no beard stands in a cheek by more than 0.8 %, and no face comes through a helm, coif or hat (`head_check.py`).
+
+**Known.** The Frosk man's throat has a ragged edge over the collars of the quilted coat, the leather and the mail, old faces and new alike, as it had before. In the plain shirt and the fine one it is mended, and all eight were looked at in both. Nobody has seen any of this on a Mac.
+
 ## After 0.119 · A new shirt, and faces for the Alder men
 
 Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)
@@ -3818,7 +3837,7 @@ Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The
 4. **A Halfling woman with Two plaits, then Shoulder plait and Loose waves.** Do they lie on her shoulders? Put on a cloak and look again. Run, and turn hard.
 5. **Any woman in a shirt and the long skirt, then the short one** (**All clothes**). Is the shirt tucked in as you meant?
 6. **A Frosk woman in both skirts.** Are both her hands there, standing and walking? Do anybody's arms look held out too far?
-7. **A Frosk man in the plain shirt, then the fine one.** Does his throat sit well on the collar, on all five faces?
+7. **A Frosk man in the plain shirt, then the fine one.** Does his throat sit well on the collar, on all eight faces?
 - *If there is time:* a Knott man with long hair, which still spreads a little. And plaits over plate.
 
 - **The whole run, 150 suites, on Linux with Godot 4.7.2:** 149 passed. `clothes` counted a Minou man's tail as skin showing through his clothes, and allows for the tail now. After that, and after the arms were moved, 31 suites once more, 0 failures: the seven gameplay suites, clothes, worn, hair, guise, poses, character_studio, crowd, voyage and the rest that has to do with bodies. `tools/life.sh` and `tools/shared.sh` as well. Before the change: GitHub's full run on `main`.

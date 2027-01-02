@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.120.0
+# Thrice Owed · POC 0.121.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.120 · Five more for each people · 2 January
+## 0.121 · Five more for each people · 2 January
 
 **Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
 
-On `claude/marigold-fifty-hairstyles`, not on `main`. It is built on [the hair made again](#after-0119--hair-like-hair--2-january), so that and what it stands on come along. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119.
+On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made again](#0121--hair-like-hair--2-january). Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.120.
 
 ![One picture of each](art/looks/hair/five-more.jpg)
 
@@ -15,14 +15,15 @@ On `claude/marigold-fifty-hairstyles`, not on `main`. It is built on [the hair m
 - **A Dwarf man's plaits no longer sink into his collar,** the old Forge plaits included.
 - **The price:** 21 MB more in the repository, 83 where the hair was 62. The new pieces have 5,300 triangles on average and 8,950 at most, which is no more than the heaviest before, and a townsperson may still be 32,000.
 - **Why a version:** an older game or server comes to no harm from the new numbers, but it puts the face's own hair in their place, and a choice made there would be lost without a word.
+- **On all eight faces.** The three later ones of every body were looked at in it too.
 - **Beards moved to the mirror's second page,** because sixteen hairstyles and a Dwarf's beards no longer fitted on one.
-- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0120--five-more-for-each-people)
+- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0121--five-more-for-each-people)
 
-## After 0.119 · Hair like hair · 2 January
+## 0.121 · Hair like hair · 2 January
 
 **Creator direction.** "I'd like for you to improve the overall quality of hair - particularly the long hair styles. They still seem very low quality, blocky, etc. Lets make them much more hair-like. Also the first female halfling hair, the curly hair w/ the headband underneath, doesn't work or look right at all."
 
-On `claude/bold-wozniak-hotypf`, not on `main`. It is built on [the new shirt and the Alder faces](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january), so they come along with it. Built and tested on Linux, not tried on a Mac. Only looks change: version, protocol, archive and tile check as in 0.119, no save, and nobody has to update together.
+On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not tried on a Mac. Only looks change, and it would have needed no version of its own.
 
 ![Before, and now](art/looks/hair/before-and-after.jpg)
 
@@ -32,14 +33,27 @@ On `claude/bold-wozniak-hotypf`, not on `main`. It is built on [the new shirt an
 - **Curls are springs, plaits go over and under, locs are round.** The creator, of the flat curls in an early test: "this one from your test sheet does not look good at all :)"
 - **The Kerchief is right:** a band over the hairline, a fringe before it and the curls behind.
 - **The price:** hair is 4,800 triangles on average where it was 2,600, all of them drawn at any distance, as before. A whole traveller is at most about 29,700, and a townsperson with a beard and a spear 31,900: the test for them allowed 30,000 and allows 32,000 now. **The M1 Air has to say whether a crowd still runs smoothly.**
-- **Next, at the creator's word:** five more hairstyles for each people, in a session of its own.
-- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#after-0119--hair-like-hair)
+- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0121--hair-like-hair)
+
+## 0.120 · Three more of everybody · 2 January
+
+**Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Of the first pictures: "some of those necks are way messed up." They were the ones [the next section](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january) mends, so this is built on top of it, and the three new Alder men got the jaw and the neck the first five got there.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119. Older saves open as they are.
+
+![Forty-two new faces](art/looks/faces/later.jpg)
+
+- **Forty-two new faces,** 6, 7 and 8 for all fourteen bodies, made the way the first seventy were. [Who they are](art/looks/faces/README.md#who-they-are).
+- **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
+- **Nobody who has a face gets another,** and the seventy there were stay as they are.
+- **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
+- [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January
 
 **Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
 
-**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 

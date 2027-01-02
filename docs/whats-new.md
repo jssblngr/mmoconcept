@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
-## 0.120 · Five more for each people · 2 January 2027
+## 0.121 · Five more for each people · 2 January 2027
 
 ![The new hairstyles and crowns, one picture each](art/looks/hair/five-more.jpg)
 
@@ -21,7 +21,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **You keep the hair you have.** The new ones are in Plash’s mirror.
 - **Host and players update together.** Travelers keep everything.
 
-## After 0.119 · Hair like hair · 2 January 2027
+## 0.121 · Hair like hair · 2 January 2027
 
 ![Before, and now](art/looks/hair/before-and-after.jpg)
 
@@ -30,7 +30,18 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The Kerchief is a band,** with the curls behind it and a fringe in front.
 - **Plaits go over and under,** and locs are round all the way up.
 - **You keep the hairstyle you have,** and its colour. Plash's mirror has new pictures of all of them.
-- **Nobody has to update together.**
+- **Host and players update together,** for the new ones above.
+
+## 0.120 · Three more of everybody · 2 January 2027
+
+![Forty-two new faces](art/looks/faces/later.jpg)
+
+- **Eight faces to choose from in the barber's mirror,** where there were five, for every people, men and women.
+- **Forty-two new people:** a skipper, a judge, a harbour stray, a great many grandparents, and a Dwarf whose nose is not his first.
+- **Everything goes on them that goes on the others:** hair, beards, colours, patterns, ornaments and clothes.
+- **Two of the new Frosk women arrive with crowns,** Prim with pearls and Generous with curled horns. The three new Dwarves arrive bearded.
+- **Travelers keep the face they have.** The mirror is aboard the Marigold, so the new ones are for whoever sails in, or sails in again.
+- **Host and players update together.**
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027
 

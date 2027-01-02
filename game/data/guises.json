@@ -41,33 +41,33 @@
 	"coat_patterns": [["Plain", "plain"], ["Points", "points"], ["Shirtfront", "shirtfront"], ["Rosettes", "rosettes"], ["Tiger", "tiger"], ["Spots", "spots"], ["Patchwork", "patches"], ["Smoke", "smoke"]],
 	"hide_patterns": [["Plain", "plain"], ["Bands", "bands"], ["Speckles", "speckles"], ["Blotches", "blotches"], ["Stripe", "stripe"], ["Net", "net"], ["Dipped", "dipped"], ["Rings", "rings"]],
 	"faces": {
-		"human_m": ["Genial", "Watchful", "Weathered", "Roguish", "Stalwart"],
+		"human_m": ["Genial", "Watchful", "Weathered", "Roguish", "Stalwart", "Earnest", "Gallant", "Fatherly"],
 
-		"human_f": ["Poised", "Bright", "Welcoming", "Knowing", "Unbowed"],
+		"human_f": ["Poised", "Bright", "Welcoming", "Knowing", "Unbowed", "Impish", "Salty", "Gracious"],
 
-		"elf_m": ["Aloof", "Sunny", "Shrewd", "Patient", "Restless"],
+		"elf_m": ["Aloof", "Sunny", "Shrewd", "Patient", "Restless", "Dreamy", "Sombre", "Genteel"],
 
-		"elf_f": ["Steadfast", "Radiant", "Droll", "Ageless", "Blithe"],
+		"elf_f": ["Steadfast", "Radiant", "Droll", "Ageless", "Blithe", "Fey", "Haughty", "Tranquil"],
 
-		"dwarf_m": ["Dour", "Eager", "Canny", "Proud", "Jovial"],
+		"dwarf_m": ["Dour", "Eager", "Canny", "Proud", "Jovial", "Stolid", "Scrappy", "Sage"],
 
-		"dwarf_f": ["Steady", "Hearty", "Stern", "Jolly", "Bold"],
+		"dwarf_f": ["Steady", "Hearty", "Stern", "Jolly", "Bold", "Chipper", "Tireless", "Doting"],
 
-		"halfling_m": ["Merry", "Freckled", "Hearty", "Grizzled", "Keen"],
+		"halfling_m": ["Merry", "Freckled", "Hearty", "Grizzled", "Keen", "Bashful", "Bookish", "Jolly"],
 
-		"halfling_f": ["Wry", "Rosy", "Serene", "Kindly", "Bold"],
+		"halfling_f": ["Wry", "Rosy", "Serene", "Kindly", "Bold", "Cheeky", "Cosy", "Spry"],
 
-		"zo_m": ["Craggy", "Beaming", "Gentle", "Gruff", "Flinty"],
+		"zo_m": ["Craggy", "Beaming", "Gentle", "Gruff", "Flinty", "Brash", "Solemn", "Placid"],
 
-		"zo_f": ["Assured", "Ruddy", "Stately", "Motherly", "Wily"],
+		"zo_f": ["Assured", "Ruddy", "Stately", "Motherly", "Wily", "Stormy", "Hardy", "Playful"],
 
-		"thoom_f": ["Astute", "Perky", "Imperious", "Feisty", "Mellow"],
+		"thoom_f": ["Astute", "Perky", "Imperious", "Feisty", "Mellow", "Bubbly", "Prim", "Generous"],
 
-		"thoom_m": ["Gawky", "Brawny", "Lanky", "Hoary", "Surly"],
+		"thoom_m": ["Gawky", "Brawny", "Lanky", "Hoary", "Surly", "Jaunty", "Doleful", "Wiry"],
 
-		"fen_f": ["Regal", "Nimble", "Venerable", "Bountiful", "Sardonic"],
+		"fen_f": ["Regal", "Nimble", "Venerable", "Bountiful", "Sardonic", "Coddled", "Fierce", "Stealthy"],
 
-		"fen_m": ["Unhurried", "Gangly", "Grim", "Burly", "Furtive"]
+		"fen_m": ["Unhurried", "Gangly", "Grim", "Burly", "Furtive", "Rakish", "Leonine", "Dapper"]
 	},
 	"ornaments": [
 		"Poppy",

@@ -72,9 +72,9 @@ func lists(bodies: Array):
 		check(Guise.tidy("thoom_m",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==0 and Guise.tidy("thoom_f",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==style,"crown %d is for women" % style)
 	# The creator, 24 December: "remove the painted ones from the character creator".
 	for body in bodies:
-		check(Guise.offers(body,Guise.FACE)==[1,2,3,4,5] and Guise.tidy(body,Guise.PLAIN)==Guise.plain(body) and Guise.tidy(body,null)==Guise.plain(body),body+": the painted head is set aside")
+		check(Guise.offers(body,Guise.FACE)==range(1,9) and Guise.tidy(body,Guise.PLAIN)==Guise.plain(body) and Guise.tidy(body,null)==Guise.plain(body),body+": the painted head is set aside")
 		check(Guise.plain(body)[Guise.FACE]==(4 if body=="human_m" else 1) and Guise.plain(body).slice(1)==Guise.PLAIN.slice(1),body+": the person of the painting, made again")
-	check([3,4].all(func(face): return Guise.TONE in Guise.choices("thoom_f",[face,0,0,0,0,0,0,0,0,0])),"two come with a crown")
+	check(Guise.offers("thoom_f",Guise.FACE).all(func(face): return (Guise.TONE in Guise.choices("thoom_f",[face,0,0,0,0,0,0,0,0,0]))==(face in [3,4,7,8])),"four come with a crown")
 	# Beards: eight for the men of five peoples, and more that only Dwarves may have.
 	for body in bodies:
 		var men: bool = body in ["human_m","elf_m","halfling_m","zo_m","dwarf_m"]
@@ -84,6 +84,15 @@ func lists(bodies: Array):
 		check(["human_m","elf_m","halfling_m","zo_m"].all(func(b): return Guise.tidy(b,[1,0,0,0,style,0,0,0,0,0])[Guise.BEARD]==0) and Guise.tidy("dwarf_m",[1,0,0,0,style,0,0,0,0,0])[Guise.BEARD]==style,"beard %d is for Dwarves alone" % style)
 	check(Guise.BEARD_TONE in Guise.choices("human_m",[1,0,0,0,7,0,0,0,0,0]) and not Guise.BEARD_TONE in Guise.choices("human_m",[1,0,0,0,1,0,0,0,0,0]),"no colour for a beard shaved off")
 	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0,0]) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,1,0,0,0,0,0]),"a Dwarf comes with a beard")
+	# Everything a face arrives with is something that body may have, and it is there.
+	for body in Guise.LISTS.faces:
+		for face in range(1,Guise.LISTS.faces[body].size()+1):
+			var known: Dictionary = Guise.Face.known(body,face)
+			check([".glb","_color.jpg","_relief.jpg","_look.png"].all(func(part): return ResourceLoader.exists(Guise.Face.FACES+"%s_%d" % [body,face]+part)),"%s %d has a head and its pictures" % [body,face])
+			check(not Guise.Face.NECKS.has(body) or ResourceLoader.exists(Guise.Face.FACES+"%s_%d_neck_color.jpg" % [body,face]),"%s %d has a picture with the new neck" % [body,face])
+			var style := int(known.get("style",known.get("comes",{}).get("hair",0)))
+			# Its own, or one that only this body's faces come with (fitting).
+			check(style==0 or (Guise.Hair.fitting(body,style)==style and (style==Guise.Hair.NO_CREST or ResourceLoader.exists(Guise.Hair.PIECES+"%s_%d.glb" % [body,style]))),"%s %d arrives with hair its people have" % [body,face])
 	for body in Guise.Beard.COMES:
 		check(Guise.Beard.COMES[body].size()==Guise.LISTS.faces[body].size() and Guise.Beard.COMES[body].all(func(n): return n in Guise.Beard.styles(body)),body+": each face has a beard it comes with")
 	check(Guise.TONE in Guise.choices("thoom_f",[1,0,32,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",[3,0,30,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",Guise.plain("thoom_f")),"a crown has a colour, and not on her without")
@@ -91,8 +100,11 @@ func lists(bodies: Array):
 
 func sense(bodies: Array):
 	for wrong in [null,"",{},[],[1],[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0],["a","b","c","d","e","f","g","h","i","j"],
-			[0,-1,0,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0,0],[0,0,0,0,99,0,0,0,0,0],[0,0,0,0,0,99,0,0,0,0],[0,NAN,0,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[7,0,2,0,99,0,0,0,0,0],[0,0,32,0,0,0,0,0,0,0]]:
+			[0,-1,0,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0,0],[0,0,0,0,99,0,0,0,0,0],[0,0,0,0,0,99,0,0,0,0],[0,NAN,0,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[9,0,2,0,99,0,0,0,0,0],[0,0,32,0,0,0,0,0,0,0]]:
 		check(Guise.tidy("human_m",wrong)==Guise.plain("human_m"),"not a guise: %s" % [wrong])
+	for body in Guise.LISTS.faces:
+		var many: int = Guise.LISTS.faces[body].size()
+		check(Guise.tidy(body,[many,0,0,0,0,0,0,0,0,0])[Guise.FACE]==many and Guise.tidy(body,[many+1,0,0,0,0,0,0,0,0,0])==Guise.plain(body),body+" has a face %d and none after it" % many)
 	check(Guise.tidy("human_m",[0,3.0,0,5.0,0,2.0,4.0,2.0,3.0,0])==[4,3,0,5,0,2,0,2,0,0],"a human has no pattern or markings")
 	check(Guise.tidy("human_f",[0,3,12,5,0,0,0,2,0])==[1,3,12,5,0,0,0,2,0,0],"a look from before there was anything to wear in the hair")
 	check(Guise.tidy("human_m",[0,3,0,5,0,0,0,2,0,1])[Guise.ORNAMENT]==0 and Guise.offers("human_m",Guise.ORNAMENT)==[0],"and none for somebody it was not made to fit")
@@ -489,7 +501,7 @@ func adorned():
 # and taken off again, with hands and hair to go with it.
 func faced():
 	var Face = Guise.Face
-	check(Guise.offers("human_m",Guise.FACE).size()==5,"five men")
+	check(Guise.LISTS.faces.values().all(func(names): return names.size()==8 and names.all(func(one): return names.count(one)==1)),"eight faces for everybody, and no two of one name")
 	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0,0])[Guise.FACE]==1,"a face stays with its body")
 	check(Guise.offers("cloaked",Guise.FACE)==[0] and Guise.offers("gamemaster",Guise.FACE)==[0],"no faces where there are none")
 	var actor := Traveler.new()
@@ -593,7 +605,7 @@ func bearded():
 					check(skin.get_shader_parameter("under")==Vector4(under.r,under.g,under.b,under.a) and skin.get_shader_parameter("bristly")!=1.0,name+": its shadow in the skin and no other stubble")
 				if beard==null:
 					continue
-				for shape in range(1,6):
+				for shape in Guise.offers(body,Guise.FACE):
 					check(beard.get_blend_shape_value(beard.find_blend_shape_by_name("Face%d" % shape))==(1.0 if shape==face else 0.0),"%s: the shape for face %d" % [name,shape])
 				check(range(beard.skin.get_bind_count()).all(func(i): return String(beard.skin.get_bind_name(i)) in ["Head","Chest","Hips","Belly","Waist","Spine"] and bones.find_bone(beard.skin.get_bind_name(i))>=0),name+": on the head and the chest, and never on the cloak")
 				var count: int = beard.mesh.surface_get_array_index_len(0)/3

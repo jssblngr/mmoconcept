@@ -108,4 +108,43 @@ PEOPLE = {
         skin=dict(base=(.735, .525, .37), like="human_m_2", blush=.85, brow=(.735, .525, .375), hair=(.08, .065, .06), scalp=.06, beard=.7, stubble=(.14, .115, .105), mottle=.05),
         brows=dict(like="human_m_2", col=(.075, .055, .048), n=1100, thick=1.0, up=-.1, soft=.5, long=.7), stubble=(3200, .17, .3), shadow=.12,
         lash=(.055, .04, .035), iris=((.13, .075, .045), (0.31, 0.185, 0.105)), white=(0.75, 0.69, 0.62), glint=-.07, bright=.465, warm=WARM["tan"], own=dict(style=20, tint="1c1613")),
+    # From the cold north, about twenty-five: copper-haired, wind-burnt, and louder than the ferry horn.
+    6: person(
+        "Young northerner, about 25",
+        "male", KIND, {"head/head-square": .5, "head/head-rectangular": .15, "cheek/{}-cheek-bones-incr": .7, "cheek/{}-cheek-volume-decr": .1, "chin/chin-width-incr": .8, "chin/chin-bones-incr": .75, "chin/chin-prominent-incr": 1.0, "chin/chin-cleft-incr": .9, "chin/chin-prognathism-incr": .35,
+                 "nose/nose-volume-incr": .4, "nose/nose-width2-incr": .35, "nose/nose-width3-incr": .25, "nose/nose-point-up": .5, "nose/nose-scale-vert-decr": .3, "nose/nose-hump-incr": .15, "nose/nose-point-width-incr": .35,
+                 "eyes/{}-eye-scale-incr": .45, "eyes/{}-eye-corner2-down": .1, "eyebrows/eyebrows-trans-down": .2, "mouth/mouth-scale-horiz-incr": .9, "mouth/mouth-upperlip-volume-decr": .2, "mouth/mouth-dimples-in": .4, "mouth/mouth-cupidsbow-incr": .3, "ears/{}-ear-wing-incr": .5,
+                 "asym/asym-brown-1-l": .5, "asym/asym-mouth-1-r": .7, "asym/asym-nose-2-l": .35, "asym/asym-eye-3-l": .25},
+        {"mouth-corner-puller": .9, "eyebrows-left-up": .4, "eye-{}-slit": .1},
+        [((3.6, -2.8, .7), 1.6, (.07, .20, .26)), ((5.0, -7.8, -1.8), 2.0, (.18, -.08, .08)), ((0, 4.6, 1.2), 2.4, (0, 0, .35)), ((5.0, 1.7, -.3), 1.5, (-.22, -.05, -.16))],
+        people={"caucasian": 1.0}, age=.0, muscle=.92, weight=.5, drop=.1230, shut=.05, folds="firm", deep=1.4,
+        skin=dict(base=(.845, .605, .475), like="human_m_3", blush=1.15, flush=(.81, .40, .305), brow=(.845, .61, .475), jaw=(.80, .575, .46), hair=(.50, .24, .11), scalp=.06, stubble=(.56, .29, .15), beard=.7, crease=(.70, .48, .40), upper=(.66, .38, .32), lower=(.73, .445, .38), mottle=.06),
+        freckles=.55, brows=dict(like="human_m_2", col=(.42, .205, .10), vary=.07, n=1200, thick=1.15, up=-.02, soft=.48, long=.75), stubble=(8500, .15, .35), shadow=.14, burns=(2600, .30),
+        lash=(.24, .13, .075), iris=((.13, .20, .11), (.38, .52, .30)), white=(.78, .72, .65), glint=-.05, bright=.50, warm=((19, 23), (22, 28), (19, 27)), own=dict(style=7, tint="7d3d1d")),
+    # Of African forebears, past seventy: a judge's brow, a white head, and no hurry to pass sentence.
+    7: person(
+        "Of African forebears, past 70",
+        "male", KIND, {"head/head-rectangular": .3, "head/head-square": .35, "head/head-age-incr": .35, "cheek/{}-cheek-bones-incr": 1.05, "cheek/{}-cheek-volume-decr": .35, "cheek/{}-cheek-inner-decr": .25, "chin/chin-width-incr": .75, "chin/chin-bones-incr": .65, "chin/chin-prominent-incr": .7, "chin/chin-prognathism-incr": .25, "chin/chin-height-incr": .3,
+                 "nose/nose-width1-decr": .1, "nose/nose-width2-incr": .4, "nose/nose-width3-incr": .45, "nose/nose-flaring-incr": .35, "nose/nose-volume-incr": .65, "nose/nose-hump-incr": .3, "nose/nose-trans-forward": .25,
+                 "eyes/{}-eye-scale-incr": .25, "eyes/{}-eye-eyefold-down": .55, "eyes/{}-eye-bag-incr": .6, "eyes/{}-eye-corner2-down": .15, "mouth/mouth-scale-horiz-incr": .5, "mouth/mouth-upperlip-volume-decr": .35, "mouth/mouth-angles-down": .25, "eyebrows/eyebrows-trans-forward": .3, "eyebrows/eyebrows-trans-down": .3, "ears/{}-ear-lobe-incr": .4,
+                 "asym/asym-brown-2-r": .35, "asym/asym-mouth-2-l": .3, "asym/asym-nose-1-r": .3, "asym/asym-eye-5-r": .35},
+        {"mouth-corner-puller": .05, "eyebrows-{}-down": .25, "eye-{}-slit": .12},
+        [((3.6, -2.7, .7), 1.6, (.04, .08, .12)), ((5.0, -7.9, -1.8), 2.0, (.15, -.1, .05)), ((0, 4.6, 1.2), 2.4, (0, 0, .38)), ((5.0, 1.7, -.3), 1.5, (-.22, -.06, -.17)), ((4.6, -5.6, -.3), 1.7, (-.12, 0, -.15))],
+        people={"african": 1.0}, age=.9, muscle=.7, weight=.42, drop=.1240, shut=.055, folds="old", deep=.85, spots=.25, hoary=True, dusk=True, moles=True,
+        skin=dict(base=(.345, .215, .15), like="human_m_1", blush=.5, hair=(.84, .82, .79), scalp=.06, stubble=(.80, .78, .75), beard=.8, crease=(.60, .48, .44), mottle=.055),
+        brows=dict(like="human_m_3", col=(.70, .68, .64), n=900, long=1.15, thick=1.0, vary=.11, soft=.22), wiry=True, stubble=(8000, .17, 1.1), shadow=.05,
+        lash=(.06, .045, .04), iris=((.12, .065, .04), (.30, .17, .10)), white=(.68, .60, .52), glint=-.12, bright=.305, warm=WARM["dark"], own=dict(style=1, tint="aaa59c")),
+    # From the river country of the south, about forty: as wide as a barn door and as easily annoyed.
+    8: person(
+        "From the southern rivers, about 40",
+        "male", KIND, {"head/head-round": .65, "head/head-square": .2, "head/head-fat-incr": .6, "head/head-scale-horiz-incr": .5, "cheek/{}-cheek-bones-incr": .4, "cheek/{}-cheek-volume-incr": .85, "chin/chin-width-incr": .7, "chin/chin-bones-incr": .25, "chin/chin-prominent-incr": .6, "chin/chin-prognathism-incr": .15, "chin/chin-height-incr": .1,
+                 "nose/nose-volume-incr": .75, "nose/nose-point-width-incr": .8, "nose/nose-width2-incr": .35, "nose/nose-width3-incr": .45, "nose/nose-scale-vert-decr": .15, "nose/nose-hump-incr": .1, "nose/nose-point-down": .05,
+                 "eyes/{}-eye-scale-incr": .45, "eyes/{}-eye-eyefold-down": .45, "eyes/{}-eye-bag-incr": .5, "eyes/{}-eye-corner2-down": .2, "mouth/mouth-scale-horiz-incr": .5, "mouth/mouth-lowerlip-volume-incr": .2, "mouth/mouth-cupidsbow-incr": .4, "eyebrows/eyebrows-trans-down": .05, "neck/neck-double-incr": .7,
+                 "asym/asym-brown-1-r": .3, "asym/asym-mouth-1-l": .3, "asym/asym-nose-3-l": .3, "asym/asym-eye-2-r": .3},
+        {"mouth-corner-puller": .5, "eye-{}-slit": .3, "eyebrows-{}-up": .2},
+        [((3.6, -2.8, .7), 1.9, (.12, .16, .3)), ((5.0, -7.6, -1.6), 2.2, (.10, -.1, .1)), ((0, 4.6, 1.2), 2.4, (0, 0, .35)), ((5.0, 1.7, -.3), 1.5, (-.22, -.05, -.16))],
+        people={"caucasian": .8, "asian": .2}, age=.28, muscle=.75, weight=.98, drop=.1205, shut=.05, folds="firm", deep=1.2, moles=True,
+        skin=dict(base=(.52, .34, .235), like="human_m_2", blush=.55, brow=(.52, .345, .235), jaw=(.475, .315, .225), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), beard=.85, crease=(.64, .48, .42), upper=(.40, .22, .185), lower=(.49, .28, .24), mottle=.05),
+        brows=dict(like="human_m_2", col=(.075, .055, .048), n=1350, thick=1.2, up=.02, soft=.5, long=.75, tail=.8), stubble=(12500, .15, .5), shadow=.30, fade=1, lid=.4,
+        lash=(.045, .032, .028), iris=((.13, .07, .035), (.32, .185, .09)), white=(.73, .66, .58), glint=-.08, bright=.385, warm=WARM["brown"], own=dict(style=20, tint="201915")),
 }
