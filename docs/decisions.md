@@ -2417,9 +2417,37 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **Left for the creator:** the set of twelve, the key, the words in the chat, and residents who wave back.
 
+## 2 January · There was a whole hill
+
+*Version 0.119.0. Spoilers. [The review](review-0.118-goals.md) says why.*
+
+**Creator direction.** "I think we should have people in pebblewick complaining about the hive, and maybe someone who starts players on a quest to quell some of the numbers of redmaws, and the quest rewards some experience." And after reading the review: "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well."
+
+**Chosen for the prototype, not yet by the creator.**
+- **They complain about barley, not about a hive.** Nobody in the village has been inside. What is under the hill is for whoever goes and looks.
+- **Nib grumbles, Orris answers.** One person to ask is enough, and his inn is where everybody comes.
+- **35 ranks before he says where.** At 35 a lone Fighter beats those by the door every time. Before that he says it isn't a place for you yet. He can be asked all the same, and nobody is stopped from going.
+- **A dozen, of any sort, anywhere,** as long as it still teaches you something. So nobody is paid for stepping on what is far beneath them, and a strong friend can't do it for you. Two who fight together both have it counted.
+- **What was done before asking counts,** but only from this version on. Older kills were never written down.
+- **Whoever has outgrown those by the door** (from about 300 ranks) is told that it's lower down they would be missed.
+- **One lesson's worth of experience, at least 40, and no glints.** It is what the next lesson costs of what you train, or of your best skill. The amulet doesn't multiply it: 25 lessons for one thank-you would be the best bargain in the game. What you owe the Earth is taken first, as from everything.
+- **It is never lost.** If no lessons are under way, it waits for the next ones, also where hunting would go to waste.
+- **Corrie notices everybody's work.** On a day when eight or more have fallen, whoever did it, Corrie says so to all who come by.
+- **Not promised: barley.** Corrie "could sow". Nothing grows there yet, and the redjaws come back as before.
+
+**The small repairs.** The inn is the Copper Kettle on its signs and on the map. Sella's coal counts today's help when she hands it over, but stops one short while anybody is left to help, so that you still see it wake. The first kill no longer sends everybody to Sella. Bram says it when one rat is missing to a first lesson, Varn says to draw one rat from the edge, and Cobb says how long until the glass has Sun. The ship says to use whichever washroom is yours. Going to ground says that what you know stays. At the toll they send you to Nib with pelts. [hunting.md](hunting.md) has the right ranks for the yard's rats.
+
+**Creator direction, the same day,** when asked whether practice should still go to waste once a set of lessons is used up: "yes, experience is lost if you've run out of lessons, but it should give you a message in the log saying that you've run out of training materials to switch what you are learning in the ledger or return to that trainer." So the rule stays [as it was decided](#revision--lessons-and-discovery), and the amulet is the one exception.
+- **The log says it twice over:** when the set runs out, and each time something is lost for it. It used to say only "Poise training material exhausted."
+- **It names who teaches it,** and the ledger only if something else in there can be trained. Nobody is sent back to a teacher who has no more of it.
+
+**Left for the creator.**
+- Whether a dozen is the right number, and one lesson the right thanks.
+- The floors, the Queen and "Heard anything?", which are next in the review.
+
 ## 2 January · A plain shirt made new
 
-*After 0.118, without a new version.*
+*After 0.119, without a new version.*
 
 **Creator direction.** "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome", in place of mending the one there was. And of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?"
 

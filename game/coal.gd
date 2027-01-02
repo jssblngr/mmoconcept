@@ -14,6 +14,7 @@ extends RefCounted
 # little it burns at first, and what makes it brighter, is in training.gd bright.
 
 const Content = preload("res://content.gd")
+const Needs = preload("res://needs.gd")
 const NONE := -1
 # Kept from when Healers had moonstones, because saves have them: somebody the
 # spring had answered, and somebody whose ember is lit but not yet theirs.
@@ -44,15 +45,26 @@ static func warm(book) -> String:
 	book.coal += 1
 	return DATA.coal[book.coal].feels
 
+# What they have done for people today counts as well, before they had a coal (0.119): one
+# short of awake, as long as there is anybody left today whom they could still help.
+const NO_DAY := -999999
+static func so_far(book,day: int) -> int:
+	if day==NO_DAY:
+		return 0
+	var done: int = book.errands.helped.keys().filter(func(id): return Needs.helped(book,id,day)).size()
+	return mini(done,enough()-1 if Needs.anybody_left(book,day) else enough())
+
 # Asked about healing, for whoever has nothing lit yet: {"message", "log"}.
-static func ask_sella(book) -> Dictionary:
+static func ask_sella(book,day:=NO_DAY) -> Dictionary:
 	var fights: bool = book.profession=="Fighter"
 	if CALLED in book.visits:
 		book.visits.erase(CALLED)
 		book.coal = enough()
 		return {"message":DATA.sella.spring,"log":DATA.coal[enough()].feels}
 	if not carried(book):
-		book.coal = 0
+		book.coal = so_far(book,day)
+		if book.coal>0:
+			return {"message":DATA.sella.ready if awake(book) else DATA.sella.knows,"log":DATA.sella.handed+" "+DATA.coal[book.coal].feels}
 		return {"message":DATA.sella.gives_fighter if fights else DATA.sella.gives,"log":DATA.coal[0].feels}
 	return {"message":DATA.sella.ready if awake(book) else DATA.sella.waits[book.coal],"log":""}
 
@@ -128,7 +140,7 @@ static func offers(book) -> Array:
 
 # sky is what the glass makes of it (sunglass.gd sky). {"message"} and, if the
 # keeper takes the rope, {"turn": true}.
-static func ask_keeper(book,key: String,sky: String) -> Dictionary:
+static func ask_keeper(book,key: String,sky: String,hour:=-1.0) -> Dictionary:
 	var k: Dictionary = DATA.keeper
 	if not carried(book) or key not in ["glass","how"]:
 		return {}
@@ -137,5 +149,17 @@ static func ask_keeper(book,key: String,sky: String) -> Dictionary:
 	if not awake(book):
 		return {"message":k.cold}
 	if sky=="night" or sky=="":
-		return {"message":k.night}
+		return {"message":k.night.format({"wait":till_morning(hour)})}
 	return {"message":{"cloud":k.cloud,"busy":k.busy}.get(sky,k.yes),"turn":true}
+
+# How long until the glass has Sun again, in words (sunglass.gd FROM). A day is 100 minutes.
+static func till_morning(hour: float) -> String:
+	var wait: Array = DATA.keeper.wait
+	if hour<0:
+		return wait.back()[1]
+	var minutes := fposmod(load("res://sunglass.gd").FROM-hour,24.0)/24.0*preload("res://clock.gd").DAY/60.0
+	var said: String = wait[0][1]
+	for step in wait:
+		if minutes>=step[0]:
+			said = step[1]
+	return said

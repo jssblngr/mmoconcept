@@ -15,6 +15,7 @@ const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
 const Named = preload("res://named.gd")
 const Amulet = preload("res://amulet.gd")
+const Barley = preload("res://barley.gd")
 const Content = preload("res://content.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
@@ -100,6 +101,7 @@ var coach                    # Barrow, who is no traveller but may be bitten and
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
+var hill := Barley.Toll.new()      # how many of the red ones have fallen today (barley.gd)
 var news_count := 0
 const NEWS_KEPT := 16
 const NOTABLE := 55          # what a creature must teach to be worth talking about
@@ -981,7 +983,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.book.reviewing = ""
 			result = Services.greet(g.book,id,context(g))
 		elif g.speaker==id:
+			var thanked := Barley.thanked(g.book)
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
+			if not thanked and Barley.thanked(g.book):
+				remember("field",{"who":g.who})
 			if result.has("tending"):
 				g.halt()
 				g.tending = true
@@ -1011,7 +1016,7 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births(),"fewer":hill.so_far(today())}
 
 # Whether whoever lands here is born to their people (0.82).
 static func births() -> bool:
@@ -1378,6 +1383,8 @@ func award(s,finisher):
 			g.hinted = tick
 			g.fight.log_event(HELPING.wasted)
 	lucids.witness(s)
+	if not finisher.book.spared:
+		hill.fell(s.definition,today())
 	# Whoever dreams a lucid did what the lucid did.
 	if finisher.dream and people.has(finisher.dream.of):
 		finisher = people[finisher.dream.of]
@@ -1387,7 +1394,7 @@ func award(s,finisher):
 		var first: bool = g.book.practice==0 and g.book.profession=="Traveller"
 		var kept: int = sharing.divert(who,s.definition,gains[who],helpers)
 		if g.book.learn(s.definition,kept)>0 and not g.book.exhausted:
-			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
+			g.fight.log_event(Content.hint("satchel_choose_path")+"." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
 	if finisher.book.spared:
