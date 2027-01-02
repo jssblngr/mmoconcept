@@ -984,6 +984,8 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 			if id!=life.id and lives.has(id) and not lives[id].person.walking and not held.has(id):
 				beside.append(id)
 		var missing: Array = Needs.mutters(life.id,floori(motion.weather.day)) if motion.weather else []
+		if life.person.has("sore"):
+			missing = life.person.sore         # whoever has hurt themselves has that on their mind (ailing.gd)
 		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent,told.keys())
 		if lines.size()>1:
 			told[lines[0][1]] = AGAIN

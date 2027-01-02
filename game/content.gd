@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge","barley"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire","lucid","fallow","upper","refuge","barley","supper","ailing","hearsay"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand","Tool",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -223,7 +223,10 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"sunfire": return build_sunfire(c,source)
 		"upper": return build_upper(c,source)
 		"refuge": return build_refuge(c,source,raw("residents",sources))
-		"barley": return build_barley(c,source,raw("residents",sources),raw("creatures",sources))
+		"barley": return build_barley(c,source,raw("residents",sources),raw("creatures",sources),raw("names",sources))
+		"supper": return build_supper(c,source,raw("residents",sources),raw("items",sources))
+		"ailing": return build_ailing(c,source,raw("residents",sources))
+		"hearsay": return build_hearsay(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -762,7 +765,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"field":["who"],"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
+const NEWS := {"field":["who"],"bottom":["who"],"mended":["who","whom","what"],"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
@@ -1208,9 +1211,9 @@ static func build_steps(c: Checker,source: Dictionary,key: String,where: String)
 	return out
 
 # The hill that used to be barley (barley.gd).
-static func build_barley(c: Checker,source: Dictionary,residents,creatures) -> Dictionary:
+static func build_barley(c: Checker,source: Dictionary,residents,creatures,names) -> Dictionary:
 	var said := ["offer","begin","deep","how","lower","tell","thanks","learned","enough","wish"]
-	c.only(source,["about","keeper","kind","many","above","busy","waits","after","fewer","gossip","remarks"]+said,"the file")
+	c.only(source,["about","keeper","kind","many","above","busy","waits","after","fewer","gossip","remarks","floors","bottom"]+said,"the file")
 	var known := section(residents,"residents")
 	var someone := func(id):
 		if residents is Dictionary and not known.has(id):
@@ -1243,12 +1246,173 @@ static func build_barley(c: Checker,source: Dictionary,residents,creatures) -> D
 		if out.remarks.any(func(other): return other.who==one.who):
 			c.say('remarks: "%s" is there twice. Each of them says one thing.' % one.who)
 		out.remarks.append(one)
+	var floors: Dictionary = c.group(source,"floors","the file")
+	c.only(floors,["ask","begin","wish","learned","each"],"floors")
+	out["floors"] = {"each":[]}
+	var heard := []
+	for key in ["ask","begin","wish","learned"]:
+		out.floors[key] = c.text(floors,key,"floors")
+		heard.append(out.floors[key])
+	for row in rows(c,floors,"each","floors",["id","region","say","answer"]):
+		var f := {}
+		for key in ["id","region","say","answer"]:
+			f[key] = c.text(row,key,"floors")
+		if names is Dictionary and not section(names,"regions").has(f.region):
+			c.say('floors: names.json has no region "%s".%s' % [f.region,c.guess(f.region,section(names,"regions").keys())])
+		if " " in f.id or out.floors.each.any(func(other): return other.id==f.id):
+			c.say('floors: each id is one word, and there once. "%s" is not.' % f.id)
+		out.floors.each.append(f)
+		heard.append_array([f.say,f.answer])
+	var bottom: Dictionary = c.group(source,"bottom","the file")
+	c.only(bottom,["kind","thanks","say","answer","learned","sown","ale"],"bottom")
+	out["bottom"] = {"kind":c.text(bottom,"kind","bottom"),"thanks":c.whole(bottom,"thanks","bottom",1)}
+	for key in ["say","answer","learned"]:
+		out.bottom[key] = c.text(bottom,key,"bottom")
+		heard.append(out.bottom[key])
+	for key in ["sown","ale"]:
+		out.bottom[key] = c.lines(bottom,key,"bottom",LINE,{})
+	if creatures is Dictionary and not section(kinds.get(out.kind,{}),"variants").has(out.bottom.kind):
+		c.say('bottom: creatures.json has no "%s" among the variants of "%s".' % [out.bottom.kind,out.kind])
+	if out.bottom.thanks>5:
+		c.say("bottom: thanks is how many lessons’ worth. Five is plenty.")
 	# waits and lower may be said together.
-	for line in said.map(func(key): return out[key])+[out.gossip.far,out.gossip.near,out.gossip.since]+out.waits.map(func(step): return step[1]+" "+out.lower)+out.remarks.map(func(r): return r.line):
+	for line in said.map(func(key): return out[key])+[out.gossip.far,out.gossip.near,out.gossip.since]+out.waits.map(func(step): return step[1]+" "+out.lower)+out.remarks.map(func(r): return r.line)+heard:
 		if digits.search(line):
 			c.say('"%s…" should not show numbers.' % line.left(24))
 		if line.length()>LINE+10:
 			c.say('"%s…" is too long to be read. Keep it under %d letters.' % [line.left(24),LINE])
+	return out
+
+# A list of groups, each with these settings and no others.
+static func rows(c: Checker,source: Dictionary,key: String,where: String,allowed: Array) -> Array:
+	var out := []
+	if not source.get(key) is Array or source[key].is_empty():
+		c.say('%s: "%s" should be a list with something in it.' % [where,key])
+		return out
+	for row in source[key]:
+		if not row is Dictionary:
+			c.say('%s: each of "%s" should be a group in { }.' % [where,key])
+			continue
+		c.only(row,allowed,where+" "+key)
+		out.append(row)
+	return out
+
+# Words that somebody says: no digits, and short enough to be read.
+static func spoken(c: Checker,row: Dictionary,key: String,where: String,longest := LINE+10) -> String:
+	var line := c.text(row,key,where)
+	if digits.search(line):
+		c.say('%s: "%s…" should not show numbers.' % [where,line.left(24)])
+	if line.length()>longest:
+		c.say('%s: "%s…" is too long to be read. Keep it under %d letters.' % [where,line.left(24),longest])
+	return line
+
+# Tables from which each day of the world takes one (supper.gd drawn).
+static func tables(c: Checker,source: Dictionary,residents,read_one: Callable) -> Array:
+	var out := []
+	var seen := []
+	for t in source.get("tables") if source.get("tables") is Array else []:
+		var table := []
+		for row in t if t is Array else []:
+			if not row is Dictionary:
+				c.say("tables: each of them should be a group in { }.")
+				continue
+			var who := c.text(row,"who","tables")
+			if residents is Dictionary and not section(residents,"residents").has(who):
+				c.say('tables: there is no resident "%s" in residents.json.%s' % [who,c.guess(who,section(residents,"residents").keys())])
+			if who in seen:
+				c.say('tables: "%s" is there twice.' % who)
+			seen.append(who)
+			table.append(read_one.call(row,'"%s"' % who))
+		if table.size()<2:
+			c.say("tables: each table needs two people at least, or it would be the same one every day.")
+			continue
+		out.append(table)
+	if out.is_empty():
+		c.say("tables: there should be at least one.")
+	return out
+
+# What somebody would like for their supper (supper.gd).
+static func build_supper(c: Checker,source: Dictionary,residents,items) -> Dictionary:
+	c.only(source,["about","tables"],"the file")
+	return {"tables":tables(c,source,residents,func(row,where):
+		c.only(row,["who","fish","says","give","thanks"],where)
+		var fish := c.text(row,"fish",where)
+		if items is Dictionary and not section(items,"items").has(fish):
+			c.say('%s: there is no "%s" in items.json.%s' % [where,fish,c.guess(fish,section(items,"items").keys())])
+		return {"who":row.get("who",""),"fish":fish,"says":spoken(c,row,"says",where),"give":spoken(c,row,"give",where,60),"thanks":spoken(c,row,"thanks",where)})}
+
+# Who has hurt themselves today (ailing.gd).
+static func build_ailing(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","teller","light","vitality","left","rests","gave","thanks","wish","tables"],"the file")
+	var out := {"teller":c.text(source,"teller","the file"),"vitality":c.whole(source,"vitality","the file",20),"left":c.number(source,"left","the file",.05,.9),
+		"rests":c.number(source,"rests","the file",.02,1.0),"gave":c.number(source,"gave","the file",1,100),"thanks":c.text(source,"thanks","the file"),"wish":c.text(source,"wish","the file")}
+	if residents is Dictionary and not section(residents,"residents").has(out.teller):
+		c.say('teller: there is no resident "%s" in residents.json.' % out.teller)
+	# The light that fetches a Healer (beckon.gd).
+	var light = source.get("light",{})
+	if light is Dictionary:
+		var here := "light"
+		c.only(light,["about","round","ahead","most","beside","right","doubts","rests","strayed","there","far","sinks","title","says","waits","follow","on","leave","joined","left","arrived","gone"],here)
+		var it := {"about":c.point(light,"about",here)}
+		for one in [["round",2,40],["ahead",2,8],["most",3,10],["beside",.5,4],["right",-1,1],["doubts",.05,3],["rests",.1,5],["strayed",1.5,15],["there",1,8],["far",12,80],["sinks",.1,10]]:
+			it[one[0]] = c.number(light,one[0],here,one[1],one[2])
+		if it.most<it.ahead:
+			c.say("light: it can’t go ahead (%s) further than it ever lets itself get (most, %s)." % [it.ahead,it.most])
+		for key in ["says","waits"]:
+			it[key] = spoken(c,light,key,here)
+		for key in ["title","follow","on","leave","joined","left","arrived","gone"]:
+			it[key] = spoken(c,light,key,here,SPOKEN)
+		out["light"] = it
+	else:
+		c.say("light is missing, or isn’t a list of names and values.")
+	out["tables"] = tables(c,source,residents,func(row,where):
+		c.only(row,["who","what","says","asks","mutters","mended","again","word"],where)
+		var one := {"who":row.get("who",""),"what":c.text(row,"what",where),"says":spoken(c,row,"says",where),"asks":spoken(c,row,"asks",where),"mutters":c.lines(row,"mutters",where,SPOKEN,{}),
+			"mended":spoken(c,row,"mended",where,SPOKEN),"again":spoken(c,row,"again",where,SPOKEN)}
+		if one.says.length()+one.asks.length()>LINE+20:
+			c.say("%s: says and asks are said together, and are too long for that." % where)
+		if row.has("word"):
+			one["word"] = spoken(c,row,"word",where)
+		if one.who==out.teller:
+			c.say("%s sends Healers to the others, so somebody else has to be hurt." % where)
+		return one)
+	return out
+
+# What innkeepers have heard (hearsay.gd).
+static func build_hearsay(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","question","kept","enough","found","none","rumours"],"the file")
+	var places := section(names,"places")
+	var known := section(residents,"residents")
+	var out := {"question":c.text(source,"question","the file"),"kept":c.whole(source,"kept","the file",1),"enough":c.lines(source,"enough","the file",LINE,places),
+		"found":c.text(source,"found","the file"),"none":{},"rumours":[]}
+	var none: Dictionary = c.group(source,"none","the file")
+	for id in none:
+		if residents is Dictionary and not known.has(id):
+			c.say('none: there is no resident "%s" in residents.json.%s' % [id,c.guess(id,known.keys())])
+		out.none[id] = c.fill(spoken(c,none,id,"none"),places,"none")
+	for row in rows(c,source,"rumours","the file",["id","title","from","who","at","near","says"]):
+		var id := c.text(row,"id","rumours")
+		var where := 'rumour "%s"' % id
+		if id=="" or " " in id or out.rumours.any(func(other): return other.id==id):
+			c.say("%s: each id is one word, and there once." % where)
+		var one := {"id":id,"title":spoken(c,row,"title",where,40),"from":c.whole(row,"from",where),"who":"","says":{}}
+		if row.has("who"):
+			one.who = c.text(row,"who",where)
+			if residents is Dictionary and not known.has(one.who):
+				c.say('%s: there is no resident "%s" in residents.json.%s' % [where,one.who,c.guess(one.who,known.keys())])
+		elif row.has("at"):
+			one["at"] = c.point(row,"at",where)
+			one["near"] = c.number(row,"near",where,3,500)
+		var says: Dictionary = c.group(row,"says",where)
+		for keeper in says:
+			if not none.has(keeper):
+				c.say('%s: "%s" is not one of the keepers, who are listed under none.%s' % [where,keeper,c.guess(keeper,none.keys())])
+			if keeper==one.who:
+				c.say("%s: nobody tells of themselves." % where)
+			one.says[keeper] = c.fill(spoken(c,says,keeper,where),places,where)
+			if one.says[keeper].length()>LINE+10:
+				c.say("%s: with the names filled in that is too long to be read." % where)
+		out.rumours.append(one)
 	return out
 
 # The Sun's fire that a Fighter takes to the kneeling company (sunfire.gd). Spoilers.
@@ -1922,9 +2086,9 @@ static func build_weapons(c: Checker,source: Dictionary,teachers,creatures,resid
 			if residents is Dictionary and not section(residents,"residents").has(who):
 				c.say('%s: there is no such resident in residents.json.' % stall)
 			var terms: Dictionary = c.group(sold,who,where+" sold")
-			c.only(terms,["price","thanks","short"],stall)
-			one.sold[who] = {"price":c.whole(terms,"price",stall,1),"thanks":c.text(terms,"thanks",stall),"short":c.text(terms,"short",stall)}
-			for key in ["thanks","short"]:
+			c.only(terms,["price","thanks","short","first"],stall)
+			one.sold[who] = {"price":c.whole(terms,"price",stall,1),"thanks":c.text(terms,"thanks",stall),"short":c.text(terms,"short",stall),"first":c.text(terms,"first",stall) if terms.has("first") else ""}
+			for key in ["thanks","short","first"]:
 				if digits.search(one.sold[who][key]):
 					c.say('%s: "%s" should not show numbers.' % [stall,key])
 		if one.lands>=one.every:

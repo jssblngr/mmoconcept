@@ -1192,6 +1192,21 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.122 · Hurt, hearsay and supper
+
+Three more files of rules made like [barley.gd](../game/barley.gd), each with its words and numbers in a data file of the same name. All of it is decided where the record lives: on the server online, in solo play by the game. Nothing is drawn by lot while playing. Who it is today follows from the day of the world alone (`Supper.drawn`), so it is the same for everybody and needs no message.
+
+- **[ailing.gd](../game/ailing.gd): whoever is hurt has a body only while somebody is within 90 m,** and for 20 seconds after. It is an `Encounter` with nothing in it but their Health, as Barrow's is, and `world.gd` finds it under the name `@ailing <id>`, which no traveller can have. So hands, embers, Spirit and the glow are those of [care.gd](../game/care.gd), and nothing there knows the difference.
+- **[beckon.gd](../game/beckon.gd), the small light,** is one object that the server and solo play step beside `ailing`. It has five states: away, drifting, leading, staying and going out. It finds its way with the residents' own search ([folk.gd](../game/folk.gd) `begin`, `advance`, `straighten`), a few posts in every step, to open ground beside whoever is hurt. It looks again when the Healer has left the way or nothing on it is within a straight walk of them.
+- **Everybody near is told of it as of any light,** a number and how far off ([wisp.gd](../game/wisp.gd) `about`). Three numbers are kept from those who have fallen (`OURS` to `LOST`): it can be asked, it leads you, it is busy. A client only needs that to know when **E** does something. Whether they may is asked again on the server (`may`): a Healer, the ember lit, alive, out of doors and beside it.
+- **What a client is told of whoever is hurt** was there already: `hurt` and `mending` in a resident's row, which only Barrow used. Clients mark residents from it now. `beside` in [coast.gd](../game/coast.gd) lets a hand take hold of them online too.
+- **Who is paid:** whoever put in at least `gave` Health, by `thank()` in [wardrobe.gd](../game/wardrobe.gd), once a day. The day is written among the day's errands, which go at midnight.
+- **[hearsay.gd](../game/hearsay.gd)** keeps what somebody has been told as a mark among `visits`, and another once they have found it. `found` is asked once a second for each traveller, and looks only at what is still open.
+- **[supper.gd](../game/supper.gd)** takes the fish and marks the day. It gives nothing, so there is nothing to win by asking twice.
+- **The floors** are read from the squares of the map somebody has walked (`walks.tiles`). Nothing new is saved for them, and floors seen in older versions count.
+- **The Queen** marks everybody who took part as she falls, in `award`: who kept at it ([draw.gd](../game/server/draw.gd) `took_part`), and whoever it taught something. The older mark of [lucid.gd](../game/server/lucid.gd) for three or more counts as well (`had_part`).
+- **What fits in the box.** When a teacher is hurt or missing something, what they teach waits until another time, and so does the reminder of the shrine (`greet` in [services.gd](../game/services.gd)). Nothing else gives way: Sella's word that an ember is dark is always said.
+
 ## 0.121 · Eight ways to pull
 
 All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [fishing_view.gd](../game/making/fishing_view.gd) (the picture, and what the cursor means). [How it plays](crafting/fishing.md)

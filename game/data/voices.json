@@ -1971,6 +1971,8 @@
 		{"when": ["dusk", "night"], "lines": [["nance", "Somebody seen to the fence?"], ["josune", "It’s done."], ["nance", "Did they want anything?"], ["josune", "I didn’t like to ask."]]}
 	],
 	"news": {
+		"bottom": ["{who} has been to the very bottom of that hill. Corrie’s sown a row. One. With a string round it.", "Did you hear? {who} and some friends went down and saw about her. I didn’t ask who she was. Nobody would say."],
+		"mended": ["{whom} hasn’t said a word about that {what} since {who} saw to it. It’s been lovely.", "{who} put {whom} right again. Warm hands, I’m told. We could do with one of those.", "Ask {whom} about the {what}. {who} did that. I’d ask soon, before it goes again."],
 		"field": [
 			"{who} was up at the hill that used to be barley. Corrie says they don’t match now. Corrie was smiling, so I didn’t like to ask.",
 			"Did you hear? {who} has made the red ones late for supper. A dozen of them, and for good.",

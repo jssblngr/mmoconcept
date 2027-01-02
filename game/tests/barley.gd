@@ -1,6 +1,7 @@
 # The hill that used to be barley (0.119, barley.gd), and the small repairs made with it: who
 # can be asked, what counts, what Corrie says and gives, what is saved and what is never sent,
-# who hears of it, and the coal, the glass, Bram and the inn.
+# who hears of it, and the coal, the glass, Bram and the inn. And what Corrie wonders
+# afterwards (0.122): the floors below, and the one at the bottom.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/barley.gd
 extends SceneTree
 
@@ -48,6 +49,8 @@ func run():
 	counting()
 	thanks()
 	wages()
+	below()
+	bottom()
 	everybody()
 	saves()
 	wire()
@@ -109,7 +112,7 @@ func words():
 	var d: Dictionary = Barley.DATA
 	check(d.keeper=="holewatch" and d.many==12 and d.gossip.who=="host","Corrie, a dozen, and Orris")
 	# Nobody in the village gives the thing under the hill a name, and nobody counts out loud.
-	for line in [d.begin,d.deep,d.lower,d.thanks,d.enough,d.gossip.far,d.gossip.near,d.gossip.since]+d.after+d.fewer+d.waits.map(func(s): return s[1])+d.remarks.map(func(r): return r.line):
+	for line in [d.floors.ask,d.floors.begin,d.floors.wish,d.floors.learned,d.bottom.say,d.bottom.answer,d.bottom.learned]+d.bottom.sown+d.bottom.ale+d.floors.each.map(func(f): return f.answer)+[d.begin,d.deep,d.lower,d.thanks,d.enough,d.gossip.far,d.gossip.near,d.gossip.since]+d.after+d.fewer+d.waits.map(func(s): return s[1])+d.remarks.map(func(r): return r.line):
 		check(not digits.search(line) and not "hive" in line.to_lower() and not "queen" in line.to_lower(),"gives nothing away: "+line)
 	var v: Dictionary = Content.data("voices")
 	for id in ["host","factor","drillmaster","bonesetter"]:
@@ -210,7 +213,7 @@ func thanks():
 	check(said.message==Barley.DATA.thanks and Barley.thanked(b) and not Barley.asked(b),"thanked")
 	check(b.practice==before+due and b.glints==glints and books(b),"with one lesson’s worth, and no glints (%d of %d)" % [b.practice-before,due])
 	check(act(g,"answer","holewatch","barley tell").get("message","")=="" and b.practice==before+due,"once")
-	check(keys(meet(g,"holewatch")).is_empty(),"and that is that")
+	check(keys(meet(g,"holewatch"))==["barley below"],"and Corrie has begun to wonder about the rest")
 	check(w.news.any(func(one): return one.kind=="field" and one.words.who=="Mara"),"people hear of it")
 	check(Content.data("voices").news.has("field"),"and have words for it")
 	check(KeyItems.wanted(b,w.today()).all(func(i): return i.id!="barley"),"it is off the key items")
@@ -255,6 +258,121 @@ func wages():
 			check(books(b),"and the sums agree, "+label)
 			b.worn.erase(Amulet.NECK)
 			b.early = 1
+
+# Somewhere on a floor of it, as its region says.
+func inside(region: String) -> Vector2:
+	var map = w.habitat.motion.map
+	var side: float = w.people.Mara.book.walks.SIDE
+	for key: Vector2i in map.tile_keys:
+		if key.x*192<Barley.UNDER:
+			continue
+		for y in 6:
+			for x in 6:
+				var at := Vector2(key)*192+Vector2(x+.5,y+.5)*side
+				if map.region_at(at)==region:
+					return at
+	return Vector2.INF
+
+func below():
+	var b := someone(50)
+	var g = w.people.Mara
+	b.walks.tiles.clear()
+	var floors: Dictionary = Barley.DATA.floors
+	check(Barley.to_tell(b).is_empty() and Barley.stood(b).is_empty(),"nobody has been anywhere")
+	check("barley below" not in keys(meet(g,"holewatch")),"and isn’t asked about it before the thanks")
+	# Somebody who crept in and out again, and has killed nothing.
+	var first: Dictionary = floors.each[0]
+	for f in floors.each:
+		check(inside(f.region).is_finite(),"there is a floor called "+f.region)
+	b.walks.tread(inside(first.region))
+	check(Barley.stood(b)==[first.region],"where they have walked is where they have been: %s" % [Barley.stood(b)])
+	check("barley floor "+first.id in keys(meet(g,"holewatch")),"whoever has been in can say what it is like, whatever they did there")
+	var before: int = b.practice
+	var due: int = maxi(Book.LEAST_THANKS,b.next_lesson())
+	var glints: int = b.glints
+	var said := act(g,"answer","holewatch","barley floor "+first.id)
+	check(said.message==first.answer and b.practice==before+due and b.glints==glints and books(b),"one lesson’s worth for it (%d of %d)" % [b.practice-before,due])
+	check(act(g,"answer","holewatch","barley floor "+first.id).get("message","")=="" and b.practice==before+due,"once")
+	check(act(g,"answer","holewatch","barley floor "+floors.each[3].id).get("message","")=="" and b.practice==before+due,"and not for one they have not seen")
+	check(not Barley.curious(b) and KeyItems.wanted(b,w.today()).all(func(i): return i.id!="floors"),"nothing among the key items until Corrie asks")
+	b.visits.append(Barley.THANKED)
+	check(keys(meet(g,"holewatch"))==["barley below"],"Corrie wonders about the rest")
+	check(act(g,"answer","holewatch","barley below").message==floors.begin and Barley.curious(b),"and says so")
+	var item: Array = KeyItems.wanted(b,w.today()).filter(func(i): return i.id=="floors")
+	check(item.size()==1 and not digits.search(str([item[0].title,item[0].line,item[0].note])),"which stands among the key items, in words: %s" % [item])
+	check("barley below" not in keys(meet(g,"holewatch")),"and is not asked again")
+	for f in floors.each.slice(1):
+		b.walks.tread(inside(f.region))
+	for f in floors.each.slice(1):
+		check(keys(meet(g,"holewatch"))==["barley floor "+f.id],"the next one down: "+f.id)
+		act(g,"answer","holewatch","barley floor "+f.id)
+	check(Barley.all_told(b) and keys(meet(g,"holewatch")).is_empty() and not Barley.curious(b),"and then Corrie knows all of it")
+	# It is all in what was saved already.
+	var again = w.people.Thorn.book
+	again.restore_record(JSON.parse_string(JSON.stringify(b.record())))
+	check(Barley.all_told(again) and Barley.stood(again).size()==4,"and read back")
+	b.walks.tiles.clear()
+
+func bottom():
+	var b := someone(50)
+	var g = w.people.Mara
+	var t = w.people.Thorn
+	var d: Dictionary = Barley.DATA.bottom
+	var queen: Dictionary = Encounter.FORMS[d.kind]
+	check(not Barley.slew(b,worker) and Barley.SLEW not in b.visits,"any of them won’t do")
+	for id in t.book.visits.duplicate():
+		if str(id).begins_with("barley"):
+			t.book.visits.erase(id)
+	# In the world, through a real fall: one who struck it, one who looked on.
+	for one in [g,t]:
+		one.fight.motion.ensure_at(Vector2(1440,3930))
+		one.fight.motion.point = Vector2(1440,3930)
+		one.fight.motion.storey = 0
+	var s = w.habitat.at_den("Trial")
+	var was: Dictionary = s.definition
+	s.definition = queen
+	s.point = Vector2(1441,3930)
+	s.efforts = {"Mara":10.0}
+	s.contributors = {"Mara":w.tick}
+	w.award(s,g)
+	check(Barley.SLEW in b.visits and Barley.SLEW not in t.book.visits,"whoever had a part in it, and nobody who watched")
+	s.efforts = {"Thorn":10.0}
+	s.contributors = {"Thorn":w.tick}
+	w.award(s,t)
+	check(Barley.SLEW in t.book.visits,"and the next time it is the others’ turn")
+	s.health = 0
+	w.habitat.waken([])
+	check(s in w.habitat.roster.list,"the dead are kept in mind with nobody near")
+	g.speaker = "host"
+	check(w.context(g).gone,"the world knows that she is gone")
+	g.speaker = "factor"
+	check(not w.context(g).gone,"and looks only for those who would say so")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	check(Barley.hail(b,"holewatch",{"gone":true},rng) in d.sown and Barley.hail(b,"host",{"gone":true},rng) in d.ale,"Corrie has sown, and the ale is better, whoever is asking")
+	check("barley bottom" in keys(meet(g,"holewatch")),"they can say that they did it")
+	var before: int = b.practice
+	var due := 0
+	# What three in a row come to, as the lessons go on.
+	var twin = w.people.Thorn.book
+	twin.restore_record(JSON.parse_string(JSON.stringify(b.record())))
+	for i in d.thanks:
+		due += twin.thank()
+	check(act(g,"answer","holewatch","barley bottom").message==d.answer and b.practice==before+due and due>0 and books(b),"three lessons’ worth (%d of %d)" % [b.practice-before,due])
+	check(act(g,"answer","holewatch","barley bottom").get("message","")=="" and b.practice==before+due,"once")
+	check(w.news.any(func(one): return one.kind=="bottom" and one.words.who=="Mara") and Content.data("voices").news.has("bottom"),"and people hear of it")
+	check(not Barley.slew(b,queen),"the next time she falls is nothing new")
+	# Whoever was there before anybody asked about it: the server had that written down for
+	# something else.
+	check(Barley.STOOD==preload("res://server/lucid.gd").DEED,"by the same name as there")
+	b.visits.erase(Barley.SLEW)
+	b.visits.erase(Barley.TOLD)
+	check(not "barley bottom" in keys(meet(g,"holewatch")),"somebody who wasn’t there has nothing to tell")
+	b.visits.append(Barley.STOOD+d.kind)
+	check("barley bottom" in keys(meet(g,"holewatch")) and act(g,"answer","holewatch","barley bottom").message==d.answer,"and whoever was there in an older version has")
+	check(not "barley bottom" in keys(meet(g,"holewatch")),"once as well")
+	s.definition = was
+	s.health = 10.0
 
 func everybody():
 	var b := someone(50)

@@ -1,6 +1,33 @@
-# Thrice Owed · POC 0.121.0
+# Thrice Owed · POC 0.122.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.122 · Heard anything? · 2 January
+
+**Creator direction.** "build everything you identified", of [the review below](#after-0120--a-review-of-the-first-hundred-hours--2-january). And of the slate in the inn: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It isn't built.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121. Older saves open as they are.
+
+![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
+
+- **Two people are hurt every day,** one in the village and one further off. A Healer mends them as they would a friend, and learns one lesson's worth from it, once a day however many they mend. Later it goes again, so there is something left for the next Healer.
+- **A small light leads Healers there,** the creator's idea. It drifts about the font and looks like any other. A Healer whose ember burns can press **E**, and follow it or leave it be. It keeps a few steps ahead, waits when they stop, and comes back when they go the wrong way. [A picture](art/healing/small-light.jpg)
+- **Six innkeepers answer "Heard anything?"** with one of 24 rumours, about somewhere new that wouldn't be the death of you. One a day each. No task and no pay.
+- **Corrie asks about the hive's four floors,** after the first job. To have stood there is enough. One lesson's worth each. After the fourth Corrie speaks of the one who lays the eggs. Whoever had a part in her end can say so, for three lessons' worth. While she is dead Corrie sows a row and Orris opens the good barrel.
+- **Four small things:** the first direction stays until it has been of use, Tarn asks about the purse, two people a day would like a particular fish, and Linnet says the short sword is quicker and no stronger.
+- **No marker, no count, no list of tasks.** What was done before counts where the game remembers it: floors you have stood on, and the Queen if at least three of you were there.
+- **For the creator to say:** whether one lesson a day is right for a Healer alone, and whether any of this feels like a theme park.
+- [Choices](decisions.md#2-january--heard-anything) · [How it works](technical-architecture.md#0122--hurt-hearsay-and-supper) · [Tests and a Mac route](playtesting.md#0122--heard-anything)
+
+## After 0.120 · A review of the first hundred hours · 2 January
+
+**Requested by the creator,** of two more reports by ChatGPT. A page to read. What it proposed is built in [0.122](#0122--heard-anything--2-january), all but the slate.
+
+- **Agreed:** people come back to try something differently or because somebody is waiting. Most of the report's first list was built in 0.119.
+- **Not agreed:** fishing. The big fish isn't too far off, it is too near. After some 8 to 18 hours at the pier nothing is left, and Tarn doesn't even know that you saw the purse.
+- **Worst off:** the Healer alone.
+- **Proposed first:** four small things, then somebody who is hurt each day.
+- [The review](review-0.120-hundred-hours.md), with four questions for the creator
 
 ## 0.121 · Hooked in the ring · 2 January
 
@@ -64,7 +91,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## After 0.118 · A review of goals · 2 January
 
-**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), the rest is undecided.
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), and the floors, the Queen, the rumours and the hurt in [0.122](#0122--heard-anything--2-january). The rest is undecided.
 
 - **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
 - **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.

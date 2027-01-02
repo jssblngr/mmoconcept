@@ -14,6 +14,8 @@ run select 5 -- client name=Mara
 run touch 20 -- touch
 run touch_together 10 -- touch client
 
+run ailing 45
+run beckon 60
 run amulet 45
 run balance 105
 run barrow 45

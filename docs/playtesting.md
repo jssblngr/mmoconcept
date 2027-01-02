@@ -3767,6 +3767,41 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.122 · Heard anything?
+
+Version 0.122.0, protocol 113, archive 36, tile check `d86ef9b6f557`. Spoilers. [What was decided](decisions.md#2-january--heard-anything)
+
+**Mac route, fifteen minutes alone** (F5), with a Healer if you have one.
+1. **Ask Orris: "Heard anything?"** Would you go and look? Ask again, then press **K**.
+2. **Go where he said** (Shift+F12, **Go to a place…**). Is it good to find, or did he give it away?
+3. **With a Healer, talk to Sella.** She says who is hurt in the village. Find them, press into them and stay. Is it clear what to do, and does it take the right time?
+4. **Or look for the small light** near the font, as a Healer with the ember lit. Press **E**, and follow it. Is it ever too far ahead, or too near? Stop: does it wait? Walk the other way: does it come back soon enough, and is it clear what it wants? Then pass it as a Fighter: nothing should give it away.
+5. **Stand near them without mending** for a minute. Is what they mutter funny or a nuisance?
+6. **Down to the Upper Runs** (Go to a place…, **Nothing hurts** on), then to Corrie at **The mouth**. Corrie has to have thanked you for the first job, or you only get to say what you saw. Is the talk worth the trip?
+7. **With a rod, press K** after a walk round the village. Does somebody want a fish you could catch?
+8. **Talk to Linnet about the short sword.** Do you still want it once she has said what it is?
+9. **With a new traveler,** come ashore and do nothing. Is the line at the foot of the screen a help after a minute, or in the way?
+
+**With friends:** two Healers on the same person. Both should learn from it. While the light leads one of them, the other shouldn't be able to ask it. And if three of you have ever killed the Queen, tell Corrie.
+
+**The question for a newcomer,** the next day: "If you come back, what will you do first?"
+
+- **`tests/ailing.gd`,** twelve seconds: who is hurt on which day, that everybody has their turn, that each can be reached at every hour; a real hand on them, alone and by two; one lesson's worth once a day; that it goes again; that what they say fits its box on twenty days, and that what had to wait is said later; and solo play.
+- **`tests/beckon.gd`,** the small light: when it is there; who can ask it and who can't, whatever a client says; that it is told of as any other light is; that it can be left be; that it brings a Healer on foot to each person in the village at several hours; that it is never more than 6 m from them, even when they run the other way, waits for as long as they stand, comes back to their side when they go any of three wrong ways, and sets off again; what ends it; and solo play.
+- **The light from anywhere.** A script that isn't kept had a Healer follow it from 2,408 places in and round the village, at any hour, 355 of them by the one wall where it used to get stuck, and the last 744 with the leash in. It brought them there every time, and was 5.4 m ahead at most.
+- **`tests/hearsay.gd`,** nine seconds: that every rumour is told by somebody, about somewhere more than 150 m off; that nobody hears of a place beyond them, of one they know, or twice; one a day each; finding it, in the world and in solo play; saves, with nonsense in them; and the key items.
+- **`tests/supper.gd`,** eight seconds: both tables in turn, said once a day, a fish for thanks and nothing more, over at midnight, and a newcomer's first direction after five minutes.
+- **`tests/barley.gd`** has the floors and the Queen now: everybody who took part, nobody who looked on, and whoever was there in an older version.
+- **How long a Healer takes,** alone, with the ember lit: 98 seconds and one rest at 10 ranks, 18 at 50, 12 at 170, 8 at 400.
+- **Found on the way:** what Kest said about a knee ran out of its box when what Kest teaches and the shrine came on top. The first cure then left out Sella's word that an ember is dark, which `ember` caught.
+- **Expectations changed on purpose:** `atlas` and `refuge` (an innkeeper has one question more), `weapons` (Linnet speaks before she sells), `fishing` (the purse is remembered) and `chunking` (the version).
+- **Looked at** in pictures of the real windows: the light by day and by night, what **E** asks, and it leading; Kest on the ground with a hand on that knee, what Kest says, Orris before and after, and the key items with all of it at once. Two lines there were cut off, and aren't now.
+- **Not tried on a Mac,** and nobody has played it.
+
+**Here on Linux.** With everything in: beckon, ailing, hearsay, supper, barley, content, picture, wire, wisp, strays, folk, coach, care, grip, cast, chunking, key_items, atlas, needs, ember, refuge, weapons, teachers, fishing, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, chat and gm, with `tools/life.sh`, `shared.sh` and `online.sh`: all pass. Before the small light also respawn, training, satchel, tidings, earth, mayor, moonstone, loan, tibb, halfway and leaks. "Before" is GitHub's full run on `main`, which was green. `accounts` failed once on the way and was right: in these files a `name` is somebody's, whom no player may be called after, and the light is nobody. It has a `title` now.
+
+**Again with the fishing ring of 0.121 merged in:** fishing, chunking, content, picture, wire, ailing, beckon, supper, key_items, route, accounts, sharing and select, all pass. GitHub's full run then had one failure, in `tools/wisp.sh`, where two real players expected one light in the village and there are two now. The test asks the same of the fallen player's light as before, and no longer takes the village's own for it.
+
 ## 0.121 · Hooked in the ring
 
 Version 0.121.0, protocol 112, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)

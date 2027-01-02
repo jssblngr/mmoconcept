@@ -4,6 +4,20 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.122 · Heard anything? · 2 January 2027
+
+![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
+
+- **Somebody is always hurt.** Every day two people have hurt themselves, one in Pebblewick and one further off. They sit down and say so, and any Healer can mend them as they would a friend. There is something to learn from it once a day. Sella knows who it is.
+- **A small light near the font.** It looks like anybody who has fallen and got up as one. But if you are a Healer and your ember burns, you can ask what it wants (**E**), and follow it or leave it be. It goes ahead to whoever is hurt, stops when you stop, and comes back for you if you go the wrong way.
+- **Ask an innkeeper: “Heard anything?”** Six of them have heard of places you haven’t been and people you haven’t met, and tell you one thing a day each. Nobody asks you to go. The last few are kept among your key items (K).
+- **Corrie wonders what it is like down there,** once you have helped up above. Looking is enough.
+- **Somebody would like a fish for supper,** in the village and along the road, a different one every day. They pay in thanks.
+- **Tarn asks about his purse,** if you have seen it.
+- **Linnet says what the short sword is and isn’t** before she takes your glints. Ask twice to buy it.
+- **New travelers keep their first direction** on the screen until it has been of use.
+- **Long notes among the key items can be read to the end.**
+
 ## 0.121 · Hooked in the ring · 2 January 2027
 
 ![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
