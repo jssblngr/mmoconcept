@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.118.0
+# Thrice Owed · POC 0.119.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.119 · Hooked in the ring · 2 January
+
+**Creator direction.** "once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off." So a ring on the character that fills "over a second or so" in place of E, and "an 8 way direction minigame", "just marginally more challenging".
+
+**On the branch `claude/beautiful-mccarthy-0hb769`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110. Archive 36 and tile check `d86ef9b6f557` as in 0.118.0. Nothing about a traveller is saved differently.
+
+![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
+
+- **A bite is hooked by holding the cursor on yourself,** in a ring that fills in 0.9 seconds. The server fills it.
+- **The fish pulls one of eight ways,** drawn by lot, never the same twice running. It goes where the arrow points.
+- **Each pull stays open about half a second longer.** Without that a slow simulated player lost a third of the fish. Now it lands 89 in a hundred, and it was 94 with left and right. Whoever watches still lands all.
+- **Stirring in circles** landed everything at first. An answer now has to be held for a fifth of a second.
+- **Fishing pays somewhat less,** because every fish takes a few seconds longer: 11 to 16 glints in a newcomer’s first hour, where it was 15 to 17.
+- **To watch on a Mac:** whether the ring is understood at once, and whether slantwise can be told from straight, above all on a trackpad.
+- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0119--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0119--hooked-in-the-ring)
 
 ## 0.118 · How do you feel? · 2 January
 

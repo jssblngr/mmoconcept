@@ -68,6 +68,10 @@ func water(kind:="",seeded:=1) -> Bench:
 func still(_sees) -> Array:
 	return [Vector2.ZERO,false,false]
 
+# A cursor that is wherever a test puts it: cursor.to, off themselves.
+func led(cursor: Dictionary) -> Callable:
+	return func(_sees): return [cursor.to,false,false]
+
 # able: how good they are, 0 to 100.
 func angler(bench: Bench,who: String,at: Vector2,mind: Callable,delay:=0.0,able:=0.0):
 	var p = bench.player(who,at,mind,delay)
@@ -161,8 +165,8 @@ func loan():
 		var item: String = Content.data("making").kinds.fishing.tuning.kinds[kind].item
 		check(Wardrobe.PRICES.has(item),"Nib buys %s" % item)
 
-# While the float is under E hooks it, a second late as well. Before that it
-# does no harm, and after that the bait is still out.
+# While the float is under, the cursor on themselves hooks it, a second late as well.
+# E does nothing for it and no harm. Too late, and the float is still out.
 func bite():
 	for kind in KINDS:
 		var river: bool = kind in ["chub","trout","eel"]
@@ -171,33 +175,72 @@ func bite():
 		for k in 8:
 			var bench := water(kind,k+1)
 			bench.hour = 14.0
-			angler(bench,"Ann",RIVER if river else BEACH,still)
+			var cursor := {"to":Vector2.LEFT}
+			var p = angler(bench,"Ann",RIVER if river else BEACH,led(cursor))
 			bench.run(1)
 			bench.making.ask("Ann",id,"begin")
 			var w = bench.work(id)
 			var line = w.lines.values()[0]
 			w.cast(line)
+			# On themselves before there is a bite counts for nothing.
+			cursor.to = Vector2.ZERO
 			bench.run(30,func(): return line.fish!=null and line.fish.state==Fish.TAKING)
 			w.press(line.hand)
-			check(line.phase==Fishing.WAITING and line.fish!=null,"%s: E too early does no harm" % kind)
+			check(line.phase==Fishing.WAITING and line.fish!=null and line.ring==0,"%s: E too early does no harm" % kind)
+			cursor.to = Vector2.LEFT
 			bench.run(9,func(): return line.open>0)
-			check(line.word==Fishing.BITE and w.says(line.hand)=="Hook it","%s: and is told when" % kind)
+			check(line.word==Fishing.BITE and w.says(line.hand)=="","%s: and is told when, and nothing of E" % kind)
+			w.press(line.hand)
 			bench.run(1.0)
+			check(line.phase==Fishing.WAITING and line.ring==0 and p.log.any(func(l): return "cursor on yourself" in l),"%s: E doesn't hook it, and they are told what does" % kind)
 			if k%2:
-				w.press(line.hand)
+				cursor.to = Vector2.ZERO
+				var took: float = bench.run(3,func(): return line.phase==Fishing.FIGHT)
 				right += int(line.phase==Fishing.FIGHT)
+				check(absf(took-w.tuning.fills)<.1 and line.ring==1,"%s: the ring fills in its time (%.2f s)" % [kind,took])
 			else:
-				bench.run(2)
-				check(line.phase==Fishing.WAITING and line.fish==null or line.fish!=null,"%s: too late, and the float is still out" % kind)
+				bench.run(3)
+				check(line.phase==Fishing.WAITING and line.open<=0 and line.ring==0,"%s: too late, and the float is still out" % kind)
 		check(right==4,"%s: a second after the float goes under it is still hooked (%d of 4)" % [kind,right])
+	# A hand that slips.
+	var bench := water("mackerel",3)
+	var cursor := {"to":Vector2.LEFT}
+	angler(bench,"Ann",BEACH,led(cursor))
+	bench.run(1)
+	bench.making.ask("Ann","west_water","begin")
+	var w = bench.work("west_water")
+	var line = w.lines.values()[0]
+	w.cast(line)
+	bench.run(30,func(): return line.open>0)
+	cursor.to = Vector2.ZERO
+	bench.run(.6)
+	var full: float = line.ring
+	var open: float = line.open
+	check(full>.5 and full<1,"it fills as it goes (%.2f)" % full)
+	check(open>w.tuning.stays-.1,"and the fish waits meanwhile (%.2f s left)" % open)
+	cursor.to = Vector2.UP
+	bench.run(.3)
+	check(line.ring<full and line.ring>0 and line.open<open,"off it, the ring runs back and the time runs out (%.2f)" % line.ring)
+	cursor.to = Vector2(.17,0)
+	check(bench.run(3,func(): return line.phase==Fishing.FIGHT)<w.tuning.fills,"and near enough to the middle goes on from there")
 
 # One fish on, answered by hand.
 func pulls():
+	# Which way the cursor has to be, and how nearly.
+	for pull in range(1,Fishing.WAYS+1):
+		var way := Fishing.course(pull)
+		for aside in [-30,-22.5,0,22.5,30]:
+			check(Fishing.answers(way.rotated(deg_to_rad(aside)),pull),"%d is answered from %.1f degrees beside it" % [pull,aside])
+		for aside in [-40,40,90,180]:
+			check(not Fishing.answers(way.rotated(deg_to_rad(aside)),pull),"%d isn't from %d" % [pull,aside])
+		check(not Fishing.answers(way*.2,pull) and not Fishing.answers(Vector2.ZERO,pull),"nor from the middle")
+	check(not Fishing.answers(Vector2.RIGHT,0),"and a lull has no answer")
+	var every := {}
 	for kind in KINDS+["old"]:
 		var bench := water(kind,3)
 		var id := "aroo_rocks" if kind in ["chub","trout","eel"] else "west_water"
-		var turn := {"to":0.0}
-		var p = angler(bench,"Ann",RIVER if id=="aroo_rocks" else BEACH,func(_sees): return [Vector2(turn.to,0),false,false],0.0,spec_of(kind).level)
+		var cursor := {"to":Vector2.ZERO}
+		var p = angler(bench,"Ann",RIVER if id=="aroo_rocks" else BEACH,led(cursor),0.0,spec_of(kind).level)
 		bench.hour = 15.0
 		bench.run(1)
 		var w = bench.work(id)
@@ -210,33 +253,36 @@ func pulls():
 		var sides := []
 		var nearest := first
 		while line.phase==Fishing.FIGHT and sides.size()<40:
-			var side: int = line.side
-			turn.to = side
+			var side: int = line.pull
+			cursor.to = Fishing.course(side)
 			bench.step()
 			if line.phase!=Fishing.FIGHT:
 				break
-			if line.side and line.side!=side:
-				sides.append(line.side)
+			if line.pull and line.pull!=side:
+				sides.append(line.pull)
+				every[line.pull] = true
 			leapt = maxf(leapt,was.distance_to(line.spot))
 			dry += int(not w.water(line.spot))
 			was = line.spot
 			nearest = minf(nearest,was.distance_to(p.fight.motion.point))
 		check(line.phase==Fishing.HOLDING and sides.size()==int(spec.pulls),"%s: %d right answers land it (%d)" % [kind,spec.pulls,sides.size()])
-		check(-1 in sides and 1 in sides,"%s: it goes both ways" % kind)
+		check(range(1,sides.size()).all(func(i): return sides[i]!=sides[i-1]),"%s: and every one is another way than the last: %s" % [kind,sides])
 		check(leapt<.4 and dry==0,"%s: it swims, never jumps (%.2f m in a tick), and stays in the water (%d)" % [kind,leapt,dry])
 		check(nearest<first-2,"%s: and comes nearer, %.1f to %.1f m" % [kind,first,nearest])
 		bench.run(5)
 		var item: String = spec.item
 		check(line.phase==Fishing.READY and (p.goods.get(item,0)==1 if item else not p.goods.has("old")),"%s: then into the satchel by itself, and the rod is ready" % kind)
 		# Nothing done, or always the wrong way, loses it.
-		for wrong in [0,-1]:
+		for wrong in [0,-1,1]:
 			line = again(w,line,kind)
 			var went := 0
 			while line.phase==Fishing.FIGHT and went<60*60:
-				turn.to = line.side*wrong
+				# Nowhere, right across from it, or an eighth beside it.
+				cursor.to = Fishing.course(line.pull)*wrong if wrong<1 else Fishing.course(line.pull).rotated(TAU/8)
 				bench.step()
 				went += 1
-			check(line.phase==Fishing.READY and line.done==0,"%s: %s loses it" % [kind,"doing nothing" if wrong==0 else "the wrong way"])
+			check(line.phase==Fishing.READY and line.done==0,"%s: %s loses it" % [kind,["doing nothing","the next way to it","the wrong way"][wrong]])
+	check(every.size()==Fishing.WAYS,"all eight ways come up: %s" % [every.keys()])
 
 # Eight metres out.
 func offing(id: String) -> Vector2:
@@ -382,11 +428,11 @@ func reach():
 	for row in [["trout",0,"",false],["trout",0,"ash_rod",true],["trout",4,"",true],["eel",8,"",false],["eel",11,"",true],["pollock",0,"",false],["pollock",0,"ash_rod",false],
 			["pollock",20,"",false],["pollock",20,"ash_rod",true],["pollock",26,"",true],["old",0,"",false],["old",64,"",false],["old",66,"",true],["old",62,"ash_rod",true],["chub",30,"",true]]:
 		var kind: String = row[0]
-		var turn := {"to":0.0}
+		var cursor := {"to":Vector2.ZERO}
 		var id := "aroo_rocks" if kind in ["chub","trout","eel"] else "west_water"
 		var bench := water(kind,5)
 		bench.hour = 15.0
-		var p = angler(bench,"Ann",RIVER if id=="aroo_rocks" else BEACH,func(_sees): return [Vector2(turn.to,0),false,false],0.0,row[1])
+		var p = angler(bench,"Ann",RIVER if id=="aroo_rocks" else BEACH,led(cursor),0.0,row[1])
 		if row[2]:
 			p.book.add(row[2])
 		var had: int = p.book.craft(Angling.CRAFT)
@@ -398,7 +444,7 @@ func reach():
 		var good := 0
 		var time := 0.0
 		while line.phase==Fishing.FIGHT and time<60:
-			turn.to = line.side
+			cursor.to = Fishing.course(line.pull)
 			bench.step()
 			time += DT
 			if line.phase==Fishing.FIGHT:
@@ -530,7 +576,8 @@ func tackle():
 	check(book.bag.bait==Wardrobe.stack("bait")-parcel+1 and "nowhere" in told.message,"nor with room for only some of it")
 	# What is on the hook.
 	var bench := water("",5)
-	var p = angler(bench,"Ann",BEACH,still,0,40)
+	var cursor := {"to":Vector2.LEFT}
+	var p = angler(bench,"Ann",BEACH,led(cursor),0,40)
 	p.book.bag = {Fishing.ROD:1}
 	bench.run(1)
 	bench.making.ask("Ann","west_water","begin")
@@ -559,6 +606,10 @@ func tackle():
 		fish.state = Fish.TAKING
 		l.wait = 0
 		l.left = 0
+	var hook := func(l):
+		cursor.to = Vector2.ZERO
+		bench.run(2,func(): return l.phase==Fishing.FIGHT)
+		cursor.to = Vector2.LEFT
 	# Reeled in, it is still there.
 	line.to = out
 	w.splash(line)
@@ -570,7 +621,7 @@ func tackle():
 	bite.call(line,flounder)
 	bench.step()
 	check(line.open>0 and p.book.bag.bait==3,"a bite")
-	w.press(hand)
+	hook.call(line)
 	bench.step()
 	check(line.phase==Fishing.FIGHT and p.book.bag.bait==2,"hooked, and one is eaten")
 	w.lose(line,"Gone.")
@@ -582,7 +633,7 @@ func tackle():
 	check(p.book.bag.bait==1 and line.phase==Fishing.WAITING,"too late, and that one is eaten too")
 	bite.call(line,flounder)
 	bench.step()
-	w.press(hand)
+	hook.call(line)
 	bench.step()
 	check(not p.book.bag.has("bait") and w.hook_of(line)=="bread" and p.log.any(func(l): return "last of your bait" in l),"and the last: %s" % [p.log.slice(-2)])
 	w.land(line)
@@ -594,20 +645,20 @@ func tackle():
 	var mackerel = w.shoal.filter(func(f): return f.kind=="mackerel")[0]
 	bite.call(line,mackerel)
 	bench.step()
-	w.press(hand)
+	hook.call(line)
 	w.land(line)
 	w.keep(line)
 	bench.step()
 	check(p.book.bag.lure==2,"it lands one and is as good as before")
 	bite.call(line,mackerel)
 	bench.step()
-	w.press(hand)
+	hook.call(line)
 	w.lose(line,"The line parts.")
 	bench.step()
 	check(p.book.bag.lure==1 and w.hook_of(line)=="lure" and "another" in p.log[-1],"one gone, and another tied on: "+p.log[-1])
 	bite.call(line,mackerel)
 	bench.step()
-	w.press(hand)
+	hook.call(line)
 	bench.making.ask("Ann","west_water","leave")
 	bench.step()
 	check(not p.book.bag.has("lure") and "bread" in p.log[-1],"left with a fish on, hook and all: "+p.log[-1])
@@ -618,7 +669,7 @@ func tackle():
 	check(w.hook_of(line)=="lure","what they had ready is ready again")
 	bite.call(line,mackerel)
 	bench.step()
-	w.press(hand)
+	hook.call(line)
 	p.book.bag = {Fishing.ROD:1}
 	w.lose(line,"The line parts.")
 	bench.step()
@@ -740,13 +791,13 @@ func size_with(count: int):
 	check(sizes[sizes.size()/2]<200 if count<4 else sizes[-1]<=300,"%d lines out stay small" % count)
 	# Every packed number comes back.
 	var line = w.lines.values()[0]
-	line.side = -1
+	line.pull = 8
 	line.done = 3
 	var back: Dictionary = Fishing.read(w.shown(),w.at).lines[0]
-	check(back.slot==line.slot and back.phase==line.phase and back.side==-1 and back.done==3 and back.needs==line.needs,"a line reads back as it was")
+	check(back.slot==line.slot and back.phase==line.phase and back.pull==8 and back.done==3 and back.needs==line.needs,"a line reads back as it was")
 
-# The real game: the arrow keys and the cursor answer a pull, whichever way the
-# view is turned, and a person who walks steers as ever.
+# The real game: the cursor in the ring hooks a fish, and then the cursor or the arrow
+# keys answer a pull where its arrow stands, however the view is turned.
 func solo():
 	Hands.KINDS = {"fishing":Content.data("making").kinds.fishing}
 	var scene = load("res://coast.tscn").instantiate()
@@ -776,38 +827,89 @@ func solo():
 	var size: Vector2 = scene.get_viewport().get_visible_rect().size
 	var off := Vector2(size.y*.2,size.y*.12)
 	check(scene.stage.steer(Vector2(.3,.4),off)==Vector2(.3,.4),"with nothing on, the cursor means what it always did")
+	check(not scene.stage.pointing(),"and a click walks away")
+	var view_ = scene.stage.views.values().filter(func(v): return v[0].id=="west_water")[0][0]
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	# It takes the bait, and the float goes under.
 	var fish = w.shoal.filter(func(f): return f.kind=="mackerel")[0]
 	fish.arrive(BEACH+Vector2(-8,0),BEACH+Vector2(-8,0))
 	line.to = fish.spot
 	w.splash(line)
-	w.hooked(line,fish)
-	go.call(24)
+	line.fish = fish
+	fish.state = Fish.TAKING
+	line.wait = 0
+	line.left = 0
+	go.call(30,scene.stage.steer(Vector2.LEFT,Vector2(-off.x,0)))
+	check(view_.biting() and scene.stage.words=="" and line.ring==0,"a bite, and the ring is there")
+	view_._process(DT)
+	check(view_.signs.get_surface_count()==1 and view_.label.visible and view_.label.text==Fishing.WORDS[Fishing.BITE],"and is drawn, with what to do")
+	scene._unhandled_input(click)
+	check(not scene.following,"a click in it walks nobody away")
 	for view in scene.VIEWS.size():
 		scene.view_index = view
-		for side in [-1,1]:
-			var aimed: Vector2 = scene.screen_heading(Vector2(side*off.x,off.y),size.y)
-			check(Fishing.answer(scene.stage.steer(aimed,Vector2(side*off.x,off.y)))==side,"cursor %d in view %d" % [side,view])
-			var key := InputEventKey.new()
-			key.keycode = KEY_LEFT if side<0 else KEY_RIGHT
-			key.pressed = true
-			Input.parse_input_event(key)
-			Input.flush_buffered_events()
-			check(Fishing.answer(scene.stage.steer(aimed,Vector2(-side*off.x,0)))==side,"arrow key %d in view %d, over the cursor" % [side,view])
-			key = key.duplicate()
-			key.pressed = false
-			Input.parse_input_event(key)
-			Input.flush_buffered_events()
-	check(scene.stage.steer(Vector2(.1,.4),Vector2(0,off.y))==Vector2.ZERO,"above or below them is neither")
-	scene.view_index = 0
+		scene.place_camera(scene.hero.position)
+		var round_: float = size.y*view_.ROUND/22.0
+		for k in 8:
+			var beside := Vector2.from_angle(k*TAU/8)
+			check(scene.stage.steer(Vector2.RIGHT,beside*round_*.9)==Vector2.ZERO,"in the ring in view %d" % view)
+			check(not Fishing.centred(scene.stage.steer(Vector2.RIGHT,beside*round_*1.12)),"and out of it")
+			# For as long as they haven't heard of the bite, or while walking.
+			check(Fishing.centred(scene.screen_heading(beside*round_*.9,size.y)),"which the rules see as the middle anyhow")
+	go.call(40,scene.stage.steer(Vector2.LEFT,Vector2(4,-6)))
+	check(line.ring>.5 and absf(view_.ring-line.ring)<.3 and view_.ring>.3,"it fills, and they see it (%.2f of %.2f)" % [view_.ring,line.ring])
+	view_._process(DT)
+	go.call(40,scene.stage.steer(Vector2.LEFT,Vector2(4,-6)))
+	check(line.phase==Fishing.FIGHT,"and the fish is on")
+	line.time = 99.0         # not yet
+	line.pull = 0
+	scene._unhandled_input(click)
+	check(scene.stage.pointing() and not scene.following,"nor does one in a fight")
+	var key := func(code: int,down: bool):
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.pressed = down
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+	for view in scene.VIEWS.size():
+		scene.view_index = view
+		scene.place_camera(scene.hero.position)
+		var met := {}
+		for k in 8:
+			# An eighth of the screen, counted from the right, and the pull whose arrow stands there.
+			var there := Vector2.from_angle(k*TAU/8)
+			var pull := 1+posmod(k+view_.turned(),8)
+			met[pull] = true
+			for aside in [-20,0,20]:
+				var at_ := there.rotated(deg_to_rad(aside))*size.y*.13
+				check(Fishing.answers(scene.stage.steer(Vector2.ZERO,Vector2(at_.x,-at_.y)),pull),"cursor %d, %d beside, in view %d" % [k,aside,view])
+			# The fish goes near enough that way for anybody to see.
+			var seen: float = rad_to_deg(absf(Fishing.course(pull).rotated(-deg_to_rad(scene.VIEWS[view])).angle_to(there)))
+			check(seen<15.1,"the fish goes where the arrow points in view %d, give or take %.0f degrees" % [view,seen])
+			var codes := []
+			if absf(there.x)>.1:
+				codes.append(KEY_RIGHT if there.x>0 else KEY_LEFT)
+			if absf(there.y)>.1:
+				codes.append(KEY_UP if there.y>0 else KEY_DOWN)
+			for code in codes:
+				key.call(code,true)
+			check(Fishing.answers(scene.stage.steer(Vector2.ZERO,Vector2(-there.x,there.y)*size.y*.2),pull),"arrow keys %d in view %d, over the cursor" % [k,view])
+			for code in codes:
+				key.call(code,false)
+		check(met.size()==8,"every pull has its arrow in view %d" % view)
+	check(scene.stage.steer(Vector2(.1,.4),Vector2(0,8))==Vector2.ZERO,"on themselves is no way at all")
 	# And one is caught that way, from the arrow they are shown to the satchel.
-	var view_ = scene.stage.views.values().filter(func(v): return v[0].id=="west_water")[0][0]
+	line.time = .3
 	var had: int = scene.book.bag.get("mackerel",0)
 	for i in 60*25:
 		var mine: Array = scene.stage.mine[-1][1]
 		var told: Array = Fishing.read(view_.latest,view_.at).lines
-		var side: int = told[0].side if told else 0
-		go.call(1,scene.stage.steer(Vector2.ZERO,Vector2(side*off.x,0)))
-		check(mine.size()==2,"the angler is told their own")
+		var arrow: Vector2 = Fishing.course(told[0].pull if told else 0).rotated(-view_.turned()*TAU/8)*size.y*.15
+		go.call(1,scene.stage.steer(Vector2.ZERO,Vector2(arrow.x,-arrow.y)))
+		if i%10==0:
+			view_._process(DT)
+		check(mine.size()==3,"the angler is told their own")
 		if line.phase==Fishing.READY:
 			break
 	check(scene.book.bag.get("mackerel",0)==had+1,"caught, and in the satchel (%s)" % [scene.book.bag])
@@ -867,7 +969,7 @@ func fish_for(kind: String,style: String,delay: float) -> Dictionary:
 func measure():
 	print("    | Fish | Angler | ms | Casts | Hooked | Landed | of hooked | s to bite | s to land |")
 	var middle := func(a: Array) -> float: return a[a.size()/2] if a else 0.0
-	for style in (given.styles.split(",") if given.styles else ["plain","newcomer","mashing","leaning","asleep"]):
+	for style in (given.styles.split(",") if given.styles else ["plain","newcomer","mashing","leaning","circling","circling:.16","asleep"]):
 		var landed := 0
 		var lost := 0
 		for kind in given.kinds.split(","):
@@ -888,6 +990,8 @@ func measure():
 			check(share>.95,"pressing E all the time does no harm")
 		elif style=="leaning":
 			check(share<.3,"one side for ever is no way to fish")
+		elif style.begins_with("circling"):
+			check(share<.2,"nor is going round and round, fast or slow")
 		elif style=="asleep":
 			check(landed==0,"and neither is doing nothing")
 

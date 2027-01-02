@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.119 · Hooked in the ring · 2 January 2027
+
+![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
+
+- **You no longer press E to hook a fish.** When the float goes under, a ring stands round you. Hold the pointer in it, on yourself, until it is full. So every fight begins with your pointer where it should be.
+- **A fish pulls one of eight ways:** up, down, left, right, or slantwise, never twice the same way running. Follow the arrow, and stop there a moment.
+- **The fish goes where the arrow points,** so you can watch the water instead.
+- **Arrow keys still work,** two at once for the slanting ones.
+- **There is more time for each pull,** because one way of eight takes longer to read than one of two. It should be a little harder than it was, and no more.
+- **A click no longer walks you off** while a fish is biting or on your line. **Esc** stops.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.118 · How do you feel? · 2 January 2027
 
 ![The panel, and four friends by the font](art/interface/emotes-panel.jpg)

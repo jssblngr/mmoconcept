@@ -898,7 +898,9 @@ func _unhandled_input(event):
 						stop()
 						converse(id)
 						return
-				steer(not following and (fight.player.health>0 or drift.out()))
+				# A fish on the line is played with the cursor, and nobody walks off by a click.
+				if following or not stage.pointing():
+					steer(not following and (fight.player.health>0 or drift.out()))
 			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
