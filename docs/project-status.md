@@ -1,6 +1,21 @@
-# Thrice Owed · POC 0.116.0
+# Thrice Owed · POC 0.117.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.117 · How do you feel? · 2 January
+
+**Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
+
+**On the branch `claude/keen-keller-uh5fa5`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 107, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116. Nothing is saved.
+
+![The twelve, in place of the bar](art/interface/emotes-keys.jpg)
+
+- **Twelve emotes on T,** in the bar's place, on the keys 1 to 6 and with Shift. Or typed: `/wave Thorn`.
+- **For every people and body,** with what they carry, at a walk, at a run and sitting down.
+- **For whoever is selected,** or for everybody near. They read of it in the chat.
+- **`/me`** for anything there is no gesture for.
+- **Only for company.** No emote does anything else, and the server decides who may.
+- [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0117--emotes) · [Tests and a Mac route](playtesting.md#0117--how-do-you-feel)
 
 ## 0.116 · A moon for everybody · 2 January
 

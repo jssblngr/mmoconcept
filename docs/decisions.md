@@ -2323,3 +2323,19 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
 
 **Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, whether Nib should pay less for fish, and whether everybody should begin with ten spaces now that the next pack is so far away.
+
+## 2 January · Emotes
+
+*Version 0.117.0. [The spec](emotes.md) has all of it.*
+
+**Creator direction.** "please spec and build some basic emotes for our players to use to express themselves and their characters."
+
+**Chosen for the prototype, not yet by the creator.**
+- **Twelve, in two rows of six.** The keys are those of the bar, which people know already, and the second row is the other half of the first. A wheel under the pointer was the other way to do it. But the pointer steers here, so it would have turned whoever runs.
+- **For company only.** No emote does anything in the rules, so nobody will ever do one for what it brings.
+- **Poses worked out, not clips.** Hands, feet and head are told where to be, in lengths of each body's own arms and legs, and the joints follow. Sixteen bodies times twelve clips would have been 192 to make and to look after, and they would not have gone over a run. The price: nothing here is as supple as a clip made by hand. If one of them deserves that, it can have one.
+- **They are told with how somebody looks,** not as a message of their own. So whoever comes round the corner sees you sitting, and a lost packet loses no wave.
+- **Your own shows at once.** The server could still refuse it, and then you have waved and nobody saw. Both go by the same rules, so that should be rare.
+- **Words as well as the gesture,** in the chat of whoever is near.
+
+**Left for the creator:** the set of twelve, the key, the words in the chat, and residents who wave back.

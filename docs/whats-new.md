@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.117 · How do you feel? · 2 January 2027
+
+![The twelve, in place of the bar](art/interface/emotes-keys.jpg)
+
+- **Press T, and then a number.** Wave, nod, say no, laugh, cheer or sit down. With Shift: bow, shrug, point, weep, clap or dance.
+- **Select somebody first, and it is for them.** You turn to them, and they read that you waved to them.
+- **You can do most of them on the run.** Sit and dance for as long as you like: a step ends it.
+- **Or type it:** `/wave`, `/bow Thorn`. And `/me looks out to sea` for anything there is no gesture for.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.116 · A moon for everybody · 2 January 2027
 
 - **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. You no longer have to become a Fighter or a Healer for it, because staying a Traveller is a way to play too.
