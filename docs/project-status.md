@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "the clients should auto update now correct?" They didn't. Then: "Build auto updates". And, of the server: "we probably don't need to maintain the mac or windows servers now."
 
-**On `main` since 2 January.** Built and tested on Linux, not tried on a Mac or on Windows. **The published download is still 0.113.0** until the tag `v0.115.0` is pushed. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
+**On `main` since 2 January.** Built and tested on Linux, not tried on a Mac or on Windows. **[Published](https://github.com/jssblngr/mmoconcept/releases/tag/v0.115.0) the same day.** The published server and the published Linux game were tried together, and 0.113.0 was updated to it on a pretend rented server. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
 
 ![The gate, while the game fetches the newer version](art/interface/update.jpg)
 
