@@ -2,9 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cto8dcwloonjw"
+path.s3tc="res://.godot/imported/thoom_m_8_relief.jpg-2f1c37f143d9dc35b085135a3c71fd3d.s3tc.ctex"
+path.etc2="res://.godot/imported/thoom_m_8_relief.jpg-2f1c37f143d9dc35b085135a3c71fd3d.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://art/painted/faces/thoom_m_8_relief.jpg"
+dest_files=["res://.godot/imported/thoom_m_8_relief.jpg-2f1c37f143d9dc35b085135a3c71fd3d.s3tc.ctex", "res://.godot/imported/thoom_m_8_relief.jpg-2f1c37f143d9dc35b085135a3c71fd3d.etc2.ctex"]
 
 [params]
 

@@ -3,9 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://53chjglj11h7"
+path="res://.godot/imported/thoom_f_7.glb-b50401d80b8cab35ad915731406111ce.scn"
 
 [deps]
 
+source_file="res://art/painted/faces/thoom_f_7.glb"
+dest_files=["res://.godot/imported/thoom_f_7.glb-b50401d80b8cab35ad915731406111ce.scn"]
 
 [params]
 

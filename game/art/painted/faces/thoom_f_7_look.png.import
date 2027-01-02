@@ -2,9 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://b0twbpdyeqatb"
+path.bptc="res://.godot/imported/thoom_f_7_look.png-1a6e4a880db9312939ab664d6c4e8328.bptc.ctex"
+path.astc="res://.godot/imported/thoom_f_7_look.png-1a6e4a880db9312939ab664d6c4e8328.astc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://art/painted/faces/thoom_f_7_look.png"
+dest_files=["res://.godot/imported/thoom_f_7_look.png-1a6e4a880db9312939ab664d6c4e8328.bptc.ctex", "res://.godot/imported/thoom_f_7_look.png-1a6e4a880db9312939ab664d6c4e8328.astc.ctex"]
 
 [params]
 
