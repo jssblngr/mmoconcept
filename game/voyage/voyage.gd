@@ -396,7 +396,9 @@ func put_at(q: Vector2,storey: int):
 	motion.storey = storey
 	motion.point = plan.place(q)
 
-# Down in the bunk at sea, up again alongside the pier.
+# Down in the bunk at sea, up again alongside the pier. The picture stands quite
+# still: drawing slowly nearer it seemed to shake, and gave the creator a headache.
+# Only the words come and go over it.
 func sleep():
 	coast.stop()
 	busy = true
@@ -421,7 +423,6 @@ func sleep():
 	var tween := nap
 	tween.tween_property(veil,"color:a",1.0,.9)
 	tween.tween_callback(berth)
-	tween.tween_callback(drift)
 	tween.tween_property(dream,"modulate:a",1.0,1.4)
 	tween.tween_interval(.8)
 	for label in lines:
@@ -435,13 +436,6 @@ func sleep():
 			label.queue_free()
 		busy = false)
 	tween.tween_property(veil,"color:a",0.0,1.3)
-
-# Very slowly nearer to the land while they sleep. The sea under her keel stays
-# where it is, so that she never comes down into the words.
-func drift():
-	painting.pivot_offset = painting.size*Vector2(.62,.80)
-	painting.scale = Vector2.ONE
-	painting.create_tween().tween_property(painting,"scale",Vector2.ONE*1.06,13.0)
 
 # Alongside, while nobody is looking. The town's tiles load here.
 func berth():

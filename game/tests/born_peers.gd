@@ -3,12 +3,16 @@
 # of Kettlewick.command, ashore at once, as a Human. Then the server makes her
 # somebody from before, and she asks Tarn for one more crossing: out of the world,
 # aboard, in port, where nothing hurries her, and ashore again as a Knott with all
-# she had. Thorn stands by and sees her go and come back.
+# she had. Thorn stands by and sees her go and come back. At sea, before he lands, he
+# catches the last rat below deck and hears it.
 extends "res://tests/ember_peers.gd"
 
 const Training = preload("res://training.gd")
 const Services = preload("res://services.gd")
 const Guise = preload("res://guise.gd")
+const Plan = preload("res://voyage/plan.gd")
+const Voyage = preload("res://voyage/voyage.gd")
+const Soundscape = preload("res://audio/soundscape.gd")
 
 func start():
 	change_scene_to_file("res://coast.tscn")
@@ -17,6 +21,8 @@ func start():
 	net = coast.net
 
 func run():
+	# Headless runs otherwise go without, and so does a server.
+	Soundscape.force = "aboard" in OS.get_cmdline_user_args()
 	await start()
 	if net.world:
 		await serve()
@@ -25,6 +31,7 @@ func run():
 	check(coast.births(),"in a world with births")
 	if "aboard" in OS.get_cmdline_user_args():
 		await until(func(): return coast.voyage!=null and net.phase=="voyage","at sea")
+		await rat()
 		net.land("halfling_f",Guise.plain("halfling_f"))
 	await until(func(): return net.online,"ashore")
 	mark(net.who)
@@ -35,6 +42,32 @@ func run():
 		await thorn()
 	mark(net.who+" done")
 	quit()
+
+# Whoever is at sea isn't in the shared world yet, and hears what they do all the same.
+func rat():
+	coast.disembark()
+	var all: int = preload("res://content.gd").data("voyage").rats
+	coast.sail(coast.Wardrobe.passage({"stage":Voyage.RATS,"sex":"f","people":"halfling","rats":all-1}))
+	var v = coast.voyage
+	v.put_at(Vector2(2.65,9.6),Plan.HOLD)
+	var ears = coast.get_node("Soundscape")
+	for i in 90:
+		v.advance(Vector2.ZERO,1./60)
+		await physics_frame
+	check(not net.online and v.fight.actors.size()==1,"in the hold with a rat, and not in the world")
+	coast.following = true
+	var last = v.fight.actors[0]
+	for i in 60*15:
+		if last.health<=0:
+			break
+		v.advance(v.motion.point.direction_to(last.point),1./60)
+		await physics_frame
+	coast.stop()
+	for i in 20: await physics_frame      # the last blow is still on its way
+	var heard: Array = ears.trace.map(func(t): return t[1])
+	check(v.stage()==Voyage.REPORT,"caught")
+	check(heard.count("rat_die")==1 and heard.count("strike")>=1,"heard to be struck and to squeal: %d, %d" % [heard.count("strike"),heard.count("rat_die")])
+	check(heard.has("step_wood"),"and their own feet on the planks")
 
 func fits(vitality: float) -> bool:
 	return absf(coast.fight.player.vitality-vitality)<.7

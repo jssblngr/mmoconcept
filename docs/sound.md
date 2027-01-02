@@ -233,7 +233,7 @@ Measured from the game's own output, loudest moment of a swing, before and after
 | Before | −12.6 to −13.2 LUFS | −14.0 to −14.5 LUFS |
 | After | −14.3 to −15.0 LUFS | −16.6 to −17.3 LUFS |
 
-Two faults made some hits play as misses outright, and are fixed: any blow on the largest creatures and, from reading the code, any landed blow of a friend online. The trace now checks that a strike follows its swing and is the louder of the two. `tests/blows.gd` covers the timing, and `tests/voyage.gd` hears a whole rat hunt aboard ship.
+Two faults made some hits play as misses outright, and are fixed: any blow on the largest creatures and, from reading the code, any landed blow of a friend online. The trace now checks that a strike follows its swing and is the louder of the two. `tests/blows.gd` covers the timing, and `tests/voyage.gd` hears a whole rat hunt aboard ship. That was alone. In shared play nothing was heard aboard until 2 January 2027, and `tools/born.sh` listens there now.
 
 **Re-fit to the Penobay Reach (22 December, on 0.45.0).** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder): 134 checks, 0 failures. Before the change it reported 13 failures. With the old faults put back in a scratch copy, the new trace fails 12 checks.
 

@@ -508,6 +508,11 @@ func place_listener():
 		var focus: Vector3 = coast.centre_stage() if coast.hero.is_inside_tree() else coast.hero.position
 		listener.global_transform = Transform3D(coast.camera.global_transform.basis,focus+Vector3.UP*1.6)
 
+# Somewhere there is anything to hear: in the world, or at sea. Online whoever is at
+# sea isn't in the shared world yet (voyage.gd), and until 0.114 heard nothing there.
+func about() -> bool:
+	return coast.net==null or coast.net.online or coast.voyage!=null
+
 func observe(dt: float):
 	frame += 1
 	thunder()
@@ -515,7 +520,7 @@ func observe(dt: float):
 	# The ship's while aboard, the world's once ashore (voyage.gd swaps them).
 	map = coast.motion.map
 	var point: Vector2 = coast.motion.point
-	var online: bool = coast.net==null or coast.net.online
+	var online := about()
 	# A new encounter (solo reset), a new traveller record, signing in or a
 	# long jump (respawn, travel) re-reads everything without playing it.
 	if f.get_instance_id()!=fight_id or coast.book.get_instance_id()!=book_id or online!=was_online or point.distance_to(anchor)>6:
@@ -950,7 +955,7 @@ func spots(point: Vector2,dt: float):
 func _unhandled_input(event):
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
-	if coast.net and (not coast.net.online or coast.net.lobby.input.visible):
+	if not about() or coast.net and coast.net.lobby.input.visible:
 		return
 	match event.keycode:
 		KEY_F8:
