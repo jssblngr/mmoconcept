@@ -2626,3 +2626,24 @@ Chosen for the prototype:
 - **Nothing was done to what fish fetch,** though each takes longer now.
 
 **Left for the creator:** whether the ring is the right length, whether resting in it is welcome, and whether Old Arrears should be as hard as it is for somebody slow: it is landed about half the time, where it was 8 in 10.
+
+## 2 January · A school by the pier
+
+*Version 0.125.0. [What is there](project-status.md#0125--a-school-by-the-pier--2-january). What it is hinting at is in [lore](lore.md#the-children-at-the-school), which is spoilers.*
+
+**Creator direction.** "let's build a school house, between pebblewick and the pier. There's only a few students, using the same size model as Chum's brother. However, the school house has a couple teachers inside who give tips for new players." And "use this to create a book/document reading screen", with several books: how the islands are tied to the celestial bodies and what that does to learning; "an overview of character progression", with the triangle, that "should read like an objective scientific manual and not lean into the supernatural"; and one that tells the origin story with "a stark warning about debts owed to the celestial bodies". "Add a couple images to each book." Then, that a handful of the children come from Fort Rostock, and that they need somewhere to live.
+
+**This changes one older decision.** Children were to be [exceedingly rare](#24-december--earth-sun-and-moon). There are six more now, and all of them are here.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The books open over the world and the world goes on.** Nothing is sent or saved, so reading can't be abused and can't go wrong online. Walking off, being hurt or being hunted puts the book down.
+- **Two pages at a time,** set by hand and measured by a test, in place of a long text to scroll through. It reads as a book, and a page that is too long is found before anybody sees it.
+- **The manual describes forgetting, and the game doesn't do it yet.** [Trainers that pull](lore.md#trainers-that-pull) is decided and not built: today no lesson is ever lost. The manual says what was asked for and is true of what is planned.
+- **Earth is "he" in the books,** as everywhere else a player has read of him. An early draft of the story had "she".
+- **Comfrey and Bolt.** They were Bettony and Gorse until they met [the farmers](#2-january--a-hand-in-the-barley), who have a Bettany and a Gorse of their own. She teaches the first day and marks everything out of ten. He is a Knott of past seventy and teaches running away. Between them they say what the first hour asks for, with the keys.
+- **Somebody is always there to ask.** Comfrey never leaves the school, at any hour. Bolt sits up in the bunkhouse at night.
+- **The children all have Tibb's face,** in other hair, skin and eyes, because that is the one child's head there is. From the usual distance it doesn't show. Close up it does.
+- **They don't come to harm and can't be given to.** Nothing hunts there.
+- **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception, and **for the creator to allow**. Without it the books would use the game's ordinary letters and have to be set again.
+
+**Left for the creator.** Whether forgetting should be built next. What the clue at Fort Rostock is to be. Whether the children should have faces of their own.

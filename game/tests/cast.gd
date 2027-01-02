@@ -53,13 +53,16 @@ func who_they_are(aboard: Dictionary):
 		for i in Guise.FIELDS.size():
 			check(look.cloth.has("head") or look.guise[i]==int(raw[id].look.get(Guise.FIELDS[i],0)),"%s: %s is as written" % [id,Guise.FIELDS[i]])
 		var size: Vector3 = Residents.PEOPLE[id].size
-		check(size.x>=.9 and size.x<=1.12 and size.y>=.94 and size.y<=1.06,id+" is no stretched figure")
+		var child: bool = look.body=="child_m"
+		check(size.x>=.9 and size.x<=1.12 and size.y>=(.85 if child else .94) and size.y<=1.06 and absf(size.x-size.y)<(.05 if child else .2),id+" is no stretched figure")
 		count[Guise.people(look.body)] = count.get(Guise.people(look.body),0)+1
 		women += int(look.body.ends_with("_f"))
-	print("Residents by people ",count,", women ",women," of ",Residents.PEOPLE.size())
+	# The children have one figure between them, boys and girls.
+	var grown: int = Residents.PEOPLE.size()-count.get("child",0)
+	print("Residents by people ",count,", women ",women," of ",grown)
 	for people in PEOPLES:
 		check(count.get(people,0)>=5 and count.get(people,0)<=12,"a fair share are "+people)
-	check(absi(women*2-Residents.PEOPLE.size())<=5,"about as many women as men")
+	check(absi(women*2-grown)<=5,"about as many women as men")
 	for who in aboard:
 		check(aboard[who].guise[Guise.FACE]>0 and Guise.tidy(aboard[who].body,aboard[who].guise)==aboard[who].guise,"aboard, "+who+" has a new head")
 	for sex in ["m","f"]:
@@ -105,6 +108,12 @@ func who_is_waiting():
 	check(not Wardrobe.chosen("child_m") and "child_m" not in Wardrobe.BODIES and not Guise.LISTS.faces.has("child_m"),"nobody can choose to be a child")
 	check(child.height>Traveler.Painted.CAST.halfling_m.height+.2 and child.height<Traveler.Painted.CAST.dwarf_m.height,"he is taller than a Halfling")
 
+# There is one child's face so far, so what sets them apart is their hair, its colour and their skin.
+func face_of(look: Dictionary) -> String:
+	if look.body=="child_m":
+		return "child "+str([look.guise[Guise.HAIR],look.guise[Guise.TONE],look.guise[Guise.SKIN]])
+	return look.body+str(look.guise[Guise.FACE])
+
 # Everywhere each may stand: their home, and the spots of their day.
 func who_stands_together():
 	var routines: Dictionary = Content.data("routines")
@@ -123,7 +132,7 @@ func who_stands_together():
 	var pairs := 0
 	for i in ids.size():
 		var a: Dictionary = Residents.PEOPLE[ids[i]].look
-		var head: String = a.body+str(a.guise[Guise.FACE])
+		var head := face_of(a)
 		check(not heads.has(head),"nobody anywhere has the face of %s, but %s has" % [ids[i],heads.get(head,"")])
 		heads[head] = ids[i]
 		for j in range(i+1,ids.size()):
@@ -131,7 +140,7 @@ func who_stands_together():
 				continue
 			pairs += 1
 			var b: Dictionary = Residents.PEOPLE[ids[j]].look
-			check(a.body!=b.body or a.guise[Guise.FACE]!=b.guise[Guise.FACE],"%s and %s stand together and share a face" % [ids[i],ids[j]])
+			check(face_of(a)!=face_of(b),"%s and %s stand together and share a face" % [ids[i],ids[j]])
 			var troop: bool = Residents.PEOPLE[ids[i]].has("kit") and Residents.PEOPLE[ids[j]].has("kit")
 			check(troop or a.cloth.outer!=b.cloth.outer,"%s and %s stand together in the same cloth" % [ids[i],ids[j]])
 	print(pairs," pairs of residents may meet")

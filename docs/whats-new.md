@@ -4,6 +4,19 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.125 · A school by the pier · 2 January 2027
+
+![A lesson](art/school/room.jpg)
+
+- **There is a school between the pier and Pebblewick,** just north of the road. The door is open.
+- **Two people in it know what it is to be new.** Comfrey tells you what to do first, and marks you. Bolt teaches running away. Ask them things. Comfrey is there at any hour.
+- **There are books to read.** Three of them lie on stands. Press **E** at one. The arrow keys or a click turn the pages, and **E**, **Esc** or walking off closes it. One is about the islands, one about how training works, and one is a story with a warning in it.
+
+![The manual, open](art/school/book.jpg)
+
+- **Six children go there.** Two of them belong to people you know. The other four live in the bunkhouse across the yard.
+- **Host and players update together.** Travelers keep everything.
+
 ## After 0.124 · Hats that fit · 2 January 2027
 
 - **Halflings have hats their own size.** Every one of them stood off their temples like a bowl.

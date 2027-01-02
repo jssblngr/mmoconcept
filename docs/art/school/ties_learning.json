@@ -1,0 +1,20 @@
+{
+ "made": "2027-01-02",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/maps/pebblewick.jpg",
+   "sha256": "1599cc38badc29d709e94186394981fc19a9c77e6d0049583b620a32c33a8c79"
+  }
+ ],
+ "prompt": "Three small scenes side by side in one wide drawing, from a school book about how people learn. On the left, in daylight on bare ground, a sturdy young woman with a wooden practice sword stands with both bare feet planted firmly in the earth, mud up to her knees, smiling. In the middle, in warm sunshine by an open window, an old man kneels and lays his warm hands on the bandaged arm of a seated child. On the right, at night under a pale moon, a thin person in a nightshirt sits wide awake on a doorstep with a notebook, looking up, one candle beside them. The three scenes run softly into each other. Plain country clothes of wool and linen, no armour.\nStyle: an illustration from an old printed school book, in the manner of the reference picture: confident brown-black pen and ink line, light hatching, and soft transparent watercolour washes in moss green, warm ochre, brick red, sea teal and dusk blue. Hand drawn, a little naive, charming and quiet. Drawn on plain pure white paper as a vignette: the drawing fades out into clean white paper on every side with loose, irregular edges. No frame, no border, no parchment colour, no paper texture, no shadows of paper, no lettering, no numbers, no labels, no signature, no words of any kind. Take only the drawing manner from the reference, not its layout, compass or map.",
+ "sha256": "c475e2cc81bbb54c1cac90efae12a5c1e5ff71363ff9b98a0cd347046956362c",
+ "tokens": {
+  "input": 1413,
+  "output": 1120,
+  "thought": 574
+ }
+}

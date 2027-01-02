@@ -47,6 +47,13 @@ const KEYED := {
 	"Press L":"Open your ledger",
 	"press L":"open your ledger",
 	"Press M":"Open your map",
+	# In the school (0.125).
+	"and press E. That’s a rest":"and tap the button. That’s a rest",
+	"Press E at a stand":"Tap the button at a stand",
+	"Press E and turn the pages":"Tap the button and turn the pages",
+	"M is your map. B is for when you’ve no idea, which is allowed.":"Your map’s up in the corner, with the rest. Open it when you’ve no idea, which is allowed.",
+	"Point far off, and you go fast. Point near, and you stroll.":"Push far, and you go fast. Push a little, and you stroll.",
+	"F lights your torch. I is your satchel. Q is a bow, if Linnet has lent you one.":"Your torch is on your bar. So is a bow, if Linnet has lent you one. Your satchel is up in the corner.",
 }
 const NOTCH := 55.0          # points kept clear at that side: fewer on those with a notch than with a pill
 const TAP := 220             # milliseconds; longer than that is no tap any more,

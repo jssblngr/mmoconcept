@@ -212,7 +212,7 @@ static func outfit(body: String,all: Array,cloth: Dictionary) -> ShaderMaterial:
 	for wear in ["stains","mends"]:
 		if cloth.has(wear):
 			m.set_shader_parameter("wear",load(FOLK+body+"_"+wear+".png"))
-	if cloth.has("head"):
+	if cloth.has("head") and all[Guise.SKIN]==0:
 		# Their hands go with the head they have.
 		var own: Array = HEADS[cloth.head]
 		m.set_shader_parameter("skin",Guise.colour(Face.known(own[0],own[1]).hands))

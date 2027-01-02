@@ -1,0 +1,20 @@
+{
+ "made": "2027-01-02",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:5",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/maps/pebblewick.jpg",
+   "sha256": "1599cc38badc29d709e94186394981fc19a9c77e6d0049583b620a32c33a8c79"
+  }
+ ],
+ "prompt": "A tall picture for a stark warning at the end of an old story. At the top, the moon is a pale, thin, patient old man with spectacles, sitting among the clouds and writing with a long quill in an enormous account book. He is not cruel, only very careful. The paper roll of his accounts pours down out of the book through the night sky, longer and longer, and over the roofs of a tiny sleeping village on an island at the bottom. All over the dark blue sky hang small warm stars, each one hanging from its own fine thread like a lamp. On the hill above the village one small person with a lantern stands and looks up. Much darker than an ordinary school book picture, deep dusk blue and black ink hatching with a few spots of warm gold, but the edges of the picture still fade out into clean white paper.\nStyle: an illustration from an old printed school book, in the manner of the reference picture: confident brown-black pen and ink line, light hatching, and soft transparent watercolour washes in moss green, warm ochre, brick red, sea teal and dusk blue. Hand drawn, a little naive, charming and quiet. Drawn on plain pure white paper as a vignette: the drawing fades out into clean white paper on every side with loose, irregular edges. No frame, no border, no parchment colour, no paper texture, no shadows of paper, no lettering, no numbers, no labels, no signature, no words of any kind. Take only the drawing manner from the reference, not its layout, compass or map.",
+ "sha256": "480d72b19dd411d177f847e69bcffbe9710fd4dfda30e58c542d6b11db859505",
+ "tokens": {
+  "input": 1440,
+  "output": 1120,
+  "thought": 2608
+ }
+}

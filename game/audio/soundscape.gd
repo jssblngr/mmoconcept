@@ -171,6 +171,7 @@ var blows := []          # blades on their way round to a creature
 var bites := []
 var pages_open := {}      # the windows that are open -> the page each shows (windows.gd)
 var talking := false
+var leaf := -1                # where the book they read lies open, or -1 (open_book.gd)
 var anchor := Vector2.ZERO
 var was_online := false
 var ice := 0             # 1 groaning, 2 cracking
@@ -746,6 +747,10 @@ func interface():
 	if coast.talk.visible and not talking and settle<=0:
 		play("ui_page")
 	talking = coast.talk.visible
+	var open_at: int = coast.reader.at if coast.reader.visible else -1
+	if open_at!=leaf and settle<=0:
+		play("ui_ledger_open" if leaf<0 else "ui_ledger_close" if open_at<0 else "ui_page")
+	leaf = open_at
 
 # A completed lesson (solo or reported by the server: since 0.40 an online
 # client is not told its lesson counts, only the line in the log). Losing

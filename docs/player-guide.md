@@ -236,6 +236,10 @@ Nib, in Pebblewick, sells torches for a glint. If you have none left after dark,
 
 In your left hand it leaves your sword out, but a Healer's ember is put by. In your right hand your sword is put away.
 
+**New here?** The school stands between the pier and Pebblewick, just north of the road, with a bell on the roof. Comfrey and Bolt answer a beginner's questions, and Comfrey is there at any hour.
+
+**Books.** Where one lies on a stand, press **E** to read it. Turn the pages with the left and right arrow keys, or click on the page. **E**, **Esc**, a click beside the book or walking away closes it. On a phone, tap the button to read, a page to turn it, and beside the book to close it. The world goes on while you read, and a book opens where you left it.
+
 There is a cave north of Pebblewick. Bring your torch.
 
 Something has been digging under the North Farms, too. Corrie, who used to farm there, will tell you what they have seen. Around a hundred ranks is a fair time to look in. Remember these before you go far:

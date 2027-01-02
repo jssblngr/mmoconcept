@@ -1,5 +1,5 @@
 {
-	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky, or \"line\" that they sit on a keg and fish, with the float on that second point. over names a spot in the middle of a bridge that lies between the others, so that the way across is looked for only once. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
+	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky, \"line\" that they sit on a keg and fish, with the float on that second point, \"still\" that they turn round for nobody, \"bench\" or \"chair\" that they sit on one, and \"bed\" that they lie in one whose foot this is. over names a spot in the middle of a bridge that lies between the others, so that the way across is looked for only once. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
 	"spots": {
 		"moon eggs north": [1443.8, 6125.3, 1445.75, 6124.5],
 		"moon eggs south": [1444.5, 6122.8, 1445.75, 6124.5],
@@ -131,7 +131,38 @@
 		"mirel one": [1335, 3575],
 		"mirel two": [1310, 3545],
 		"ivo one": [1845, 3915],
-		"ivo two": [1880, 3885]
+		"ivo two": [1880, 3885],
+		"Ilse’s place": [1359.05, 3951.45, 1363.0, 3951.45, "bench"],
+		"Ilse’s bed": [1376.7, 3953.05, 1380.5, 3953.05, "bed"],
+		"Ilse, early": [1382.5, 3953.0, 1392.5, 3953.0, "still"],
+		"Osbert’s place": [1359.05, 3950.7, 1363.0, 3950.7, "bench"],
+		"Osbert’s bed": [1376.7, 3951.8, 1380.5, 3951.8, "bed"],
+		"Osbert, early": [1382.5, 3951.95, 1392.5, 3951.95, "still"],
+		"Hew’s place": [1359.05, 3949.95, 1363.0, 3949.95, "bench"],
+		"Hew’s bed": [1376.7, 3950.55, 1380.5, 3950.55, "bed"],
+		"Hew, early": [1382.5, 3950.9, 1392.5, 3950.9, "still"],
+		"Mina’s place": [1359.05, 3949.2, 1363.0, 3949.2, "bench"],
+		"Mina’s bed": [1376.7, 3949.3, 1380.5, 3949.3, "bed"],
+		"Mina, early": [1382.5, 3949.85, 1392.5, 3949.85, "still"],
+		"Dot’s place": [1366.95, 3950.85, 1363.0, 3950.85, "bench"],
+		"Fitch’s place": [1366.95, 3949.75, 1363.0, 3949.75, "bench"],
+		"school stove": [1359.55, 3947.5, 1358.45, 3947.15],
+		"school aisle": [1363.0, 3948.2, 1363.0, 3952.5],
+		"school board": [1362.45, 3952.25, 1362.45, 3949.5],
+		"school door": [1364.85, 3946.55, 1363.0, 3946.1],
+		"school step": [1365.4, 3942.6, 1362, 3941],
+		"bunkhouse chair": [1379.85, 3952.55, 1375.5, 3952.0, "chair"],
+		"bunkhouse rug": [1378.4, 3950.7, 1375.5, 3950.7],
+		"school yard, by the wall": [1370.6, 3950.6, 1372.5, 3949],
+		"school yard, in the middle": [1372.0, 3946.2, 1371, 3943],
+		"school yard, by the bunkhouse": [1373.0, 3950.0, 1371, 3949],
+		"school yard, before the steps": [1369.2, 3943.4, 1372, 3945],
+		"school yard, by the path": [1373.6, 3940.2, 1372, 3937],
+		"school yard, under the window": [1366.8, 3943.9, 1369, 3943],
+		"school yard, by the road": [1365.8, 3936.4, 1364, 3932],
+		"school yard, round the back": [1371.2, 3955.2, 1371, 3951],
+		"fire west": [1471.4, 3892.0, 1474, 3894],
+		"pier crates": [1330.6, 3929.6, 1322, 3930]
 	},
 	"residents": {
 		"quay": [
@@ -349,6 +380,80 @@
 		"ivo": [
 			{"from": 8, "at": ["home", "ivo one", "ivo two"], "linger": [50, 150]},
 			{"from": 19, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"pupil_ilse": [
+			{"from": 0, "at": ["Ilse’s bed"], "linger": [300, 600]},
+			{"from": 5.2, "at": ["Ilse, early"], "linger": [200, 300]},
+			{"from": 7.0, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 35]},
+			{"from": 8.3, "at": ["Ilse’s place"], "linger": [200, 300]},
+			{"from": 12, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [8, 30]},
+			{"from": 13.2, "at": ["Ilse’s place"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 40]},
+			{"from": 19.6, "at": ["Ilse’s bed"], "linger": [300, 600]}
+		],
+		"pupil_osbert": [
+			{"from": 0, "at": ["Osbert’s bed"], "linger": [300, 600]},
+			{"from": 5.2, "at": ["Osbert, early"], "linger": [200, 300]},
+			{"from": 7.0, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 35]},
+			{"from": 8.3, "at": ["Osbert’s place"], "linger": [200, 300]},
+			{"from": 12, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [8, 30]},
+			{"from": 13.2, "at": ["Osbert’s place"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 40]},
+			{"from": 19.6, "at": ["Osbert’s bed"], "linger": [300, 600]}
+		],
+		"pupil_hew": [
+			{"from": 0, "at": ["Hew’s bed"], "linger": [300, 600]},
+			{"from": 5.2, "at": ["Hew, early"], "linger": [200, 300]},
+			{"from": 7.0, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 35]},
+			{"from": 8.3, "at": ["Hew’s place"], "linger": [200, 300]},
+			{"from": 12, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [8, 30]},
+			{"from": 13.2, "at": ["Hew’s place"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 40]},
+			{"from": 19.6, "at": ["Hew’s bed"], "linger": [300, 600]}
+		],
+		"pupil_mina": [
+			{"from": 0, "at": ["Mina’s bed"], "linger": [300, 600]},
+			{"from": 5.2, "at": ["Mina, early"], "linger": [200, 300]},
+			{"from": 7.0, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 35]},
+			{"from": 8.3, "at": ["Mina’s place"], "linger": [200, 300]},
+			{"from": 12, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [8, 30]},
+			{"from": 13.2, "at": ["Mina’s place"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 40]},
+			{"from": 19.6, "at": ["Mina’s bed"], "linger": [300, 600]}
+		],
+		"pupil_dot": [
+			{"from": 0, "at": ["fire west"], "linger": [200, 400]},
+			{"from": 7.4, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 30]},
+			{"from": 8.3, "at": ["Dot’s place"], "linger": [200, 300]},
+			{"from": 12, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [8, 30]},
+			{"from": 13.2, "at": ["Dot’s place"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 40]},
+			{"from": 18, "at": ["fire west"], "linger": [200, 400]}
+		],
+		"pupil_fitch": [
+			{"from": 0, "at": ["pier crates"], "linger": [200, 400]},
+			{"from": 7.4, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 30]},
+			{"from": 8.3, "at": ["Fitch’s place"], "linger": [200, 300]},
+			{"from": 12, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [8, 30]},
+			{"from": 13.2, "at": ["Fitch’s place"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["school yard, by the wall", "school yard, in the middle", "school yard, by the bunkhouse", "school yard, before the steps", "school yard, by the path", "school yard, under the window", "school yard, by the road", "school yard, round the back"], "linger": [10, 40]},
+			{"from": 18, "at": ["pier crates"], "linger": [200, 400]}
+		],
+		"schoolmistress": [
+			{"from": 0, "at": ["school stove"], "linger": [200, 400]},
+			{"from": 6.5, "at": ["home", "school board", "school stove", "school aisle"], "linger": [30, 70]},
+			{"from": 8.2, "at": ["home"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["home", "school board", "school stove", "school aisle"], "linger": [30, 70]},
+			{"from": 21, "at": ["school stove"], "linger": [200, 400]}
+		],
+		"usher": [
+			{"from": 0, "at": ["bunkhouse chair"], "linger": [300, 600]},
+			{"from": 6.2, "at": ["home", "school step"], "linger": [60, 120]},
+			{"from": 8.2, "at": ["home"], "linger": [200, 300]},
+			{"from": 12, "at": ["home", "school step"], "linger": [40, 80]},
+			{"from": 13.2, "at": ["home"], "linger": [200, 300]},
+			{"from": 15.8, "at": ["home", "school step"], "linger": [50, 110]},
+			{"from": 19.4, "at": ["bunkhouse chair"], "linger": [300, 600]}
 		]
 	}
 }
