@@ -35,7 +35,8 @@ func clothe(actor,body: String,ask: Dictionary,dice: RandomNumberGenerator):
 	var shirt: String = SHIRTS[dice.randi()%SHIRTS.size()] if varied else book.worn.Shirt
 	var pants: String = PANTS[dice.randi()%PANTS.size()] if varied else book.worn.Pants
 	var mantle: String = ask.worn if ask.worn else MANTLES[dice.randi()%MANTLES.size()] if varied else ""
-	actor.arm("sword" if armed else "")
+	if not armed:
+		actor.arm("")
 	actor.dress(mantle,"",shirt,pants,"" if book.barred(book.worn.Boots,body) else book.worn.Boots)
 	actor.hold("Sword",armed,true)
 
@@ -87,7 +88,7 @@ func go():
 	floor.mesh = PlaneMesh.new()
 	floor.mesh.size = Vector2(30,30)
 	floor.material_override = StandardMaterial3D.new()
-	floor.material_override.albedo_color = Color("6f7f5a")
+	floor.material_override.albedo_color = Color("3c4630")
 	vp.add_child(floor)
 	var cam := Camera3D.new()
 	cam.fov = 24

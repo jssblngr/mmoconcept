@@ -6,12 +6,18 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ## 0.117 · How do you feel? · 2 January 2027
 
-![The twelve, in place of the bar](art/interface/emotes-keys.jpg)
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
 
-- **Press T, and then a number.** Wave, nod, say no, laugh, cheer or sit down. With Shift: bow, shrug, point, weep, clap or dance.
+- **Press T for twelve emotes.** Wave, nod, say no, laugh, cheer, sit down, bow, shrug, point, weep, clap or dance. They have a panel of their own, with a button beside Chat and Activity.
+- **Or hold T and press a number,** with Shift for the lower row. Your bar stays as it is.
 - **Select somebody first, and it is for them.** You turn to them, and they read that you waved to them.
 - **You can do most of them on the run.** Sit and dance for as long as you like: a step ends it.
 - **Or type it:** `/wave`, `/bow Thorn`. And `/me looks out to sea` for anything there is no gesture for.
+- **Host and players update together.** Travelers keep everything.
+
+## 0.116.1 · Half for fish · 2 January 2027
+
+- **Fish fetch half of what they did,** from Nib and from Marl. Ten chub, mackerel or flounder make a glint, six trout, eels or cusk, four pollock or salmon, and two togue.
 - **Host and players update together.** Travelers keep everything.
 
 ## 0.116 · A moon for everybody · 2 January 2027

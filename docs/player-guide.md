@@ -67,7 +67,8 @@ Playing together
 | I | Open your satchel |
 | K | Key items: what you carry for somebody, and who has asked you for what |
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
-| T, then 1 to 6 | Show how you feel: wave, nod, no, laugh, cheer, sit. With Shift: bow, shrug, point, weep, clap, dance. [More below](#how-you-feel) |
+| T | The emotes: twelve ways to show how you feel. [More below](#how-you-feel) |
+| T held, and 1 to 6 | One of them at once: wave, nod, no, laugh, cheer, sit. With Shift: bow, shrug, point, weep, clap, dance |
 | 7, 8, 9, 0 | While a [friend’s lucid](#telling-them-what-to-do) walks with you: as they see fit, stay close, wait here, lead them |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
@@ -116,12 +117,14 @@ The same pages open from the buttons at the lower right. They are in four window
 
 ### How you feel
 
-Press **T**, and twelve ways to show it stand where your bar was. Press a number, with Shift for the lower row, or click one. T or Esc puts them away again.
+Press **T**, or click **Emotes** beside Chat and Activity at the lower left. A panel opens with twelve ways to show it. Click one. The panel stays open until you press T again, or Esc.
+
+**Quicker:** hold T and press a number, with Shift for the lower row. Your bar keeps its own numbers all the while.
 
 - **For somebody:** select them first. Your traveler turns to them, if you are standing, and they read "Mara waves to you." Within 16 metres, which is as far as your voice carries.
 - **On the run** you can do all but three. Sitting, dancing and bowing stop you first.
 - **Sit and dance for as long as you like.** A step ends it, or a blow, or the same again. You can wave and laugh while you sit.
-- **Point** at somebody you have selected. With nobody selected, stand still, leave your pointer where you mean, and press T, Shift+3.
+- **Point** at somebody you have selected. With nobody selected, stand still, leave your pointer where you mean, hold T and press Shift+3. A click in the panel points the way you are facing.
 - **Your sword goes away** while you need the hand, and comes back. Your torch stays lit, and you wave with the other hand.
 - **Typed,** it goes like this: `/wave`, or `/bow Thorn`. `/emotes` lists them.
 - **In your own words:** `/me looks out to sea` is told to everybody near as "Mara looks out to sea".

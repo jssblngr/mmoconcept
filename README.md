@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.117 · How do you feel?** Twelve emotes on T: wave, bow, laugh, weep, sit by the font or dance round it. And `/me` for the rest.
 
+**0.116.1 · Half for fish.** Nib and Marl pay half of what they did for fish: ten small ones make a glint.
+
 **0.116 · A moon for everybody.** During a closed beta everybody has the Moonstone amulet from the start, those who stay Travellers too.
 
 **0.115.1 · What things cost.** Mantles and capes are no longer for sale, and larger packs are something to save up for. Nobody is sold boots they can't wear.

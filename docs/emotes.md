@@ -1,6 +1,6 @@
 # Emotes
 
-*The spec, and what is built of it. Version 0.117.0, protocol 107.*
+*The spec, and what is built of it. Version 0.117.0, protocol 108.*
 
 **Creator direction, 2 January 2027.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
 
@@ -15,18 +15,18 @@ Friends in this game stand about a good deal: by the font, on a pier, round some
 Four rules follow, and a new one has to keep them:
 
 1. **The body says it, and words only confirm it.** If it can't be told apart from the next one at the usual camera distance, it isn't done.
-2. **Two presses,** or one line of chat.
+2. **One or two presses,** or one line of chat.
 3. **They are company and nothing else.** No emote helps, harms, protects, opens or teaches anything. One that does a little of it is soon done for that and no longer means what it says.
-4. **They never get in the way.** You can laugh at a run. A blow ends whatever you are showing, and your bar is back at once.
+4. **They never get in the way.** You can laugh at a run. A blow ends whatever you are showing. The bar keeps its place and its numbers.
 
 ## The twelve
 
-Two rows of six on the keys 1 to 6. What stands below another is its other half, so six places have to be learned and not twelve.
+Two rows of six. What stands below another is its other half, so six places have to be learned and not twelve.
 
 | | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| The key | Wave | Nod | No | Laugh | Cheer | Sit |
-| With Shift | Bow | Shrug | Point | Weep | Clap | Dance |
+| T held, and | Wave | Nod | No | Laugh | Cheer | Sit |
+| And Shift | Bow | Shrug | Point | Weep | Clap | Dance |
 
 | Emote | What it looks like | Seconds | Typed |
 | --- | --- | ---: | --- |
@@ -47,8 +47,12 @@ Two rows of six on the keys 1 to 6. What stands below another is its other half,
 
 ## Doing one
 
-- **T puts the twelve where your bar is.** Press a number, or click one. The bar comes back when you have done one, and with T, Esc, a click to steer or a blow.
-- **They are for somebody if you have selected them** and they are within 16 metres. Your traveler turns to them, and it says "For Thorn" above the keys. Otherwise they are for whoever is near.
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
+
+- **They have a panel of their own** at the lower left. T opens it, and so does **Emotes**, the button beside Chat and Activity. Click one. The panel stays for the next, also at a run or in a fight, until T, Esc, its cross or the button closes it. What is said and what happens goes on above it.
+- **In a hurry, hold T and press a number,** with Shift for the lower row. The panel is there for as long as you hold T, to read them off, and goes when you let go. One that was open stays.
+- **The bar is left alone.** 1 to 6 are yours as ever, whether the panel is open or not.
+- **They are for somebody if you have selected them** and they are within 16 metres. Your traveler turns to them, and it says "for Thorn" at the top of the panel. Otherwise they are for whoever is near.
 - **Typed, they can have a name:** `/wave Thorn`. `/emotes` lists them.
 - **For everything else there is `/me`.** `/me looks out to sea` is told as "Mara looks out to sea", in the chat and above their head. It is heard as far as speech is, and a game master's gaol muffles it in the same way.
 - **Nearby people read it too,** in the chat: "Mara waves to you." That is for whoever had their back turned.
@@ -69,6 +73,14 @@ The server does. Your own client shows your own emote at once and asks the serve
 
 [How it is built](technical-architecture.md#0117--emotes)
 
+## The panel
+
+*The creator, 2 January: "emotes should be in their own panel probably?"* At first the twelve stood in the bar's place, on its numbers, until one was chosen. That took the bar away from whoever had pressed T in the wrong moment, and a second wave took two presses more.
+
+- **Why the numbers need T held.** In an open panel they would be the emotes', and then the sword isn't on 1 for as long as it is open. Now a number never means two things.
+- **Why there and not among the windows at the right.** Those turn to glass on the run and can't be clicked then, and two of them fill a small screen. This one is small, and it is next to what people say.
+- **What it took:** the row of buttons no longer says your own name beside "Enter to speak". There was no room for both.
+
 ## Left out on purpose
 
 | Not built | Why |
@@ -84,6 +96,6 @@ The server does. Your own client shows your own emote at once and asks the serve
 ## For the creator
 
 1. **Are these the twelve?** One can be changed for another in an hour. Their places are harder to change once people's fingers know them.
-2. **T as the key.** It was free, and "tell" begins with it. Nothing else has to move.
+2. **T as the key,** by itself for the panel and held for the quick way. It was free, and "tell" begins with it. Nothing else had to move.
 3. **Should it be read in the chat as well?** It helps whoever looks away. In a crowd of twenty it may be too much, and then it should only be read by the one it is for.
 4. **Weep for a friend who is down:** touching, or a mockery? It stays either way unless you say so.

@@ -6,16 +6,27 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
 
-**On the branch `claude/keen-keller-uh5fa5`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 107, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116. Nothing is saved.
+**On the branch `claude/keen-keller-uh5fa5`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
 
-![The twelve, in place of the bar](art/interface/emotes-keys.jpg)
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
 
-- **Twelve emotes on T,** in the bar's place, on the keys 1 to 6 and with Shift. Or typed: `/wave Thorn`.
+- **Twelve emotes in a panel of their own,** on T or the button beside Chat and Activity. T held with a number is the quick way, and the bar keeps its numbers. Or typed: `/wave Thorn`.
+- **"emotes should be in their own panel probably?"** The creator said so of the first version, which stood in the bar's place. [Why it is as it is](emotes.md#the-panel)
 - **For every people and body,** with what they carry, at a walk, at a run and sitting down.
 - **For whoever is selected,** or for everybody near. They read of it in the chat.
 - **`/me`** for anything there is no gesture for.
 - **Only for company.** No emote does anything else, and the server decides who may.
 - [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0117--emotes) · [Tests and a Mac route](playtesting.md#0117--how-do-you-feel)
+
+## 0.116.1 · Half for fish · 2 January
+
+**Creator direction.** "lower what Nib pays for fish".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.116.1`, protocol 107, archive 36 and tile check `d86ef9b6f557` as in 0.116.
+
+- **Fish fetch half.** Ten small ones for a glint, where it was five. An hour of fishing without a pause brings 15 to 33 glints, where it was 30 to 66. A newcomer's hunting brings 10 to 35.
+- **Half is a stand-in,** because the creator named no number. It is `lots` in items.json.
+- [Choices, and what is still open](decisions.md#2-january--half-for-fish) · [Tests and a Mac route](playtesting.md#01161--half-for-fish)
 
 ## 0.116 · A moon for everybody · 2 January
 

@@ -3766,16 +3766,16 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 
 ## 0.117 · How do you feel?
 
-Version 0.117.0, protocol 107, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)
+Version 0.117.0, protocol 108, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)
 
 **Mac route, five minutes alone** (F5).
-1. **By the font in Pebblewick, press T.** Are the twelve where you look for them? Do 1 to 6, and then Shift with each. Can you tell them apart at your usual distance, without reading?
+1. **By the font in Pebblewick, press T.** Is the panel where you look for it, and is it in the way of anything? Click all twelve. Can you tell them apart at your usual distance, without reading?
 2. **Nod and shake your head** from far off. Those two are the smallest. Is it enough?
 3. **Sit, and leave it so for a minute.** Wave from there. Then walk off.
 4. **Dance.** All sixteen beats take seven seconds. Is it a joy, or is it too much for somebody in armour?
-5. **Run and press T, 1.** Do the legs and the arm go together?
+5. **Close it, run, hold T and press 1.** Can your hand do that while the other steers? Do the legs and the arm go together?
 6. **With your sword and your torch in hand:** clap, wave, cheer.
-7. **T in the middle of a fight.** Is the bar back soon enough?
+7. **Leave the panel open** for a walk and a fight, with the satchel open beside it too. Is it ever in your way?
 
 **Ten minutes with a friend.**
 1. Select them, and wave. Do they turn up in each other's chat as they should, and is it welcome there or a nuisance?
@@ -3784,14 +3784,28 @@ Version 0.117.0, protocol 107, archive 36, tile check `d86ef9b6f557`. [The spec]
 4. One of you falls. The other weeps. Touching, or a mockery?
 5. `/me` and whatever you like.
 
-- **`tests/emotes.gd`,** about 20 seconds, in three parts that can run side by side (`-- rules`, `-- looks`, `-- keys`): what there is and every word for it; what a client may ask, with eleven kinds of nonsense, somebody too far off, and a game master whom nobody sees; what ends it, somebody who changes places with them and a dropped line among it, and a late step that doesn't; what others are told, both ways it goes over the wire, next to a torch and a tool; on all sixteen bodies, that seat and boots are on the ground, that no foot goes into it, that hands go up, and that nothing is left of it afterwards; that hands give back what they held; and the keys, the pointer, Esc, a page, a click and a blow.
-- **`tools/emotes.sh`,** half a minute: a real server and two real clients. Mara waves with `/wave thorn`, Thorn bows back with the keys, Mara sits, Thorn drops out and comes back and finds her sitting, and reads of nothing twice. Then Mara's client asks for five at once, and gets one. It passes with `NETEM="80 25 0.03"` as well.
-- **`tests/emotes_views.gd`** makes the pictures. All twelve were looked at on fourteen bodies, near and at play zoom, from before and behind, with sword and stone, with a torch in the right hand, at a run and sitting down.
-- **Expectations changed on purpose:** `dev_panel` (T did nothing alone), `tools` and `picture` (a row has one more field) and `chunking` (the version).
-- **Known, and older than this:** a male Knott's belt pouch is drawn out into a spike when his left arm goes up. Cheering shows it.
+- **`tests/emotes.gd`,** about 20 seconds, in three parts that can run side by side (`-- rules`, `-- looks`, `-- keys`): what there is and every word for it; what a client may ask, with eleven kinds of nonsense, somebody too far off, and a game master whom nobody sees; what ends it, somebody who changes places with them and a dropped line among it, and a late step that doesn't; what others are told, both ways it goes over the wire, next to a torch and a tool; on all sixteen bodies, that seat and boots are on the ground, that no foot goes into it, that hands go up, and that nothing is left of it afterwards; that hands give back what they held; and the panel: T, its button, its cross and Esc, that it stays through a run, a blow and two windows beside it, that 1 is still the sword, T held with and without Shift, somebody who goes to another window with T down, and that it covers neither the log at its longest nor the bar.
+- **`tools/emotes.sh`,** half a minute: a real server and two real clients. Mara waves with `/wave thorn`, Thorn bows back with T held, Mara sits, Thorn drops out and comes back and finds her sitting, and reads of nothing twice. Then Mara's client asks for five at once, and gets one. It passes with `NETEM="80 25 0.03"` as well.
+- **`tests/emotes_views.gd`** makes the pictures, on figures as somebody is who has just landed. The first ones had the painted heads, which nobody has been able to have since 24 December: the tool set a body and no face. The creator saw it. Since then all twelve were looked at again on fourteen bodies from the front, and on half of them from behind, at play zoom, with sword and ember, at a run with sword and torch, and with faces, hair and clothes drawn by lot.
+- **Expectations changed on purpose:** `dev_panel` (T did nothing, with Shift or without), `chat` (the row of buttons no longer says your name), `tools` and `picture` (a row has one more field) and `chunking` (the version).
+- **Known, and older than this: clothes that hang on the arms.** With an arm raised (wave, no, cheer, clap) a Human woman's shirt is drawn up into spikes at the right hip, because some of it there follows the hand. Her belt pouch does the same on the left, and so do those of the Human man, the Alder woman and the Knott man. Nobody raised an arm so high before. **Her shirt is being made anew in another session, so nothing was done to it here.** Look at the new one with `-- bodies=human_f emotes=wave,no,cheer,clap cell=600`.
 - **Before the change,** on `main` as it was at 0.115.1: 20 suites with the seven gameplay ones among them, and `life.sh`, `shared.sh`, `online.sh`, `gm.sh` and `born.sh`. All passed.
-- **On the finished version, Linux, Godot 4.7.2, 0 failures so far:** emotes, route, combat, hunt, replay, settlement, accounts, picture, cast, dev_panel, chunking, gm, bar, content and amulet, and `tools/emotes.sh`. **Still running when this was written:** respawn, traveler, sharing, select, chat, wire, tools, system and satchel, and after them `life.sh`, `shared.sh`, `online.sh`, `gm.sh` and `born.sh`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **The first version,** with the keys in the bar's place: 23 suites and `tools/emotes.sh` here, and everything there is on [GitHub](#tests-that-run-by-themselves). 0 failures.
+- **The finished version, with 0.116.1 joined in, Linux, Godot 4.7.2, 0 failures:** 29 suites: emotes, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, picture, chat, wire, cast, tools, dev_panel, system, chunking, gm, bar, content, amulet, satchel, refuge, key_items, map_window, stride, clothes and tidings. **Still running when this was written:** `respawn`, and then `emotes.sh`, `life.sh`, `gm.sh`, `born.sh`, `shared.sh` and `online.sh`. The rest runs on GitHub.
 - **What it costs:** somebody who dances or sits takes 0.12 ms of a frame more than somebody who stands, on this Linux machine. Twenty at once would be 2.5 ms. Nobody has seen twenty at once.
+- **Not tried on a Mac.**
+
+## 0.116.1 · Half for fish
+
+Version 0.116.1, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+
+**Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
+
+- **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
+- **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
+- **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
+- **Render** at 1280 × 720 on Linux: both pages of what Nib buys, with too few, just enough and some left over.
+- **Linux, Godot 4.7.2, 0 failures:** before 0.116.0 was joined in, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), fishing, refuge, satchel, content, chunking, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The joined version runs on [GitHub](#tests-that-run-by-themselves).
 - **Not tried on a Mac.**
 
 ## 0.116 · A moon for everybody

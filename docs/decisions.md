@@ -1482,7 +1482,7 @@ They are gone from today's files. The Git history still has them.
 - **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
 - **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
 
-**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
+**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. *Since 0.116.1 they fetch [half of that](#2-january--half-for-fish).* Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
 
 **Later, in this order.** Bait and lures ([built](#28-december--bait-and-lures)), then the ice fishers' traps.
 
@@ -2319,10 +2319,25 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The shop says no before it takes the glints,** to a Halfling or a Frosk who wants boots. It goes for anything a people can't wear, in any shop.
 
 **What the prices do.**
-- **Dearer bait doesn't make fishing pay less.** Bread is free and [earns what it did](crafting/fishing.md#bait-and-lures), 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour.
+- **Dearer bait doesn't make fishing pay less.** Bread is free and earned what it did, 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour. *So [what fish fetch](#2-january--half-for-fish) was halved in 0.116.1.*
 - **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
 
-**Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, whether Nib should pay less for fish, and whether everybody should begin with ten spaces now that the next pack is so far away.
+**Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, and whether everybody should begin with ten spaces now that the next pack is so far away.
+
+## 2 January · Half for fish
+
+*Version 0.116.1.*
+
+**Creator direction.** "lower what Nib pays for fish", after "Otherwise, fishing is too profitable (it still may be)".
+
+**Chosen for the prototype, not yet by the creator.**
+- **Half.** Ten small fish for a glint, where it was five, and the others likewise ([all of them](crafting/fishing.md#measured)). A bot that never stops earns 15 to 33 glints an hour. A newcomer's hunting brings 10 to 35, and has to be survived.
+- **Ten is a full space in the satchel,** so a space of small fish is a glint. Seven spaces of them, with the rod in the eighth, are seven glints a walk.
+- **Marl pays the same as Nib,** as they always have. A togue was the one fish sold singly. Now it takes two.
+
+**What it costs.** The first glint takes longer: a slow beginner had two after ten minutes, where it was five. And a lure, at a glint each, now earns less than bread for anybody who loses a few.
+
+**Left for the creator:** whether fish should be good for something besides glints. Cooking would give them a use, and then the price matters less.
 
 ## 2 January · Emotes
 
@@ -2331,11 +2346,14 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Creator direction.** "please spec and build some basic emotes for our players to use to express themselves and their characters."
 
 **Chosen for the prototype, not yet by the creator.**
-- **Twelve, in two rows of six.** The keys are those of the bar, which people know already, and the second row is the other half of the first. A wheel under the pointer was the other way to do it. But the pointer steers here, so it would have turned whoever runs.
+- **Twelve, in two rows of six,** the second of which is the other half of the first. A wheel under the pointer was the other way to do it. But the pointer steers here, so it would have turned whoever runs.
 - **For company only.** No emote does anything in the rules, so nobody will ever do one for what it brings.
 - **Poses worked out, not clips.** Hands, feet and head are told where to be, in lengths of each body's own arms and legs, and the joints follow. Sixteen bodies times twelve clips would have been 192 to make and to look after, and they would not have gone over a run. The price: nothing here is as supple as a clip made by hand. If one of them deserves that, it can have one.
 - **They are told with how somebody looks,** not as a message of their own. So whoever comes round the corner sees you sitting, and a lost packet loses no wave.
 - **Your own shows at once.** The server could still refuse it, and then you have waved and nobody saw. Both go by the same rules, so that should be rare.
 - **Words as well as the gesture,** in the chat of whoever is near.
+
+**Creator direction, the same day.** "emotes should be in their own panel probably?" They had stood in the bar's place until one was chosen. Now they have [a panel](emotes.md#the-panel) above the buttons at the lower left, which stays open, and the bar keeps its numbers.
+- **T held, and a number, is the quick way.** Numbers by themselves in an open panel would have been quicker by a finger, but then the sword is not on 1.
 
 **Left for the creator:** the set of twelve, the key, the words in the chat, and residents who wave back.
