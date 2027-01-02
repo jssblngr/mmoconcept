@@ -21,6 +21,10 @@ The forge's eight sounds in `game/making/forge/` are original, written by `tools
 
 The lynx, gulon, beetle and newt (0.77) are original too, modelled and coloured in code by `tools/fauna/species.py` like the other animals. They use sounds the game already had, or none.
 
+The school (0.125) is original: the schoolhouse, the bunkhouse and the reading stand are built in code (`game/world/pieces/`). The five pictures in its books, `game/art/books/`, were made by Google's Nano Banana from the project's own words and, for the manner of drawing, its own [painted map](art/concepts/maps/pebblewick.jpg), and finished by `tools/school/pictures.py` ([records](art/school/)). The two drawn figures in the manual are code.
+
+**The books' letters are the one exception to the rule below.** [Alegreya](https://github.com/huertatipografica/Alegreya), by Juan Pablo del Peral for Huerta Tipográfica, is under the SIL Open Font License 1.1 and not CC0 or CC BY. It may be used, changed and passed on with a game, sold or not; the font itself has to stay under that licence and keep [its text](../game/art/books/OFL.txt) beside it. [For the creator to allow](decisions.md#2-january--a-school-by-the-pier).
+
 The plain shirt (2 January 2027) is original: shaped in code by `tools/looks/wear_laced.py`, and painted from [one sheet](art/concepts/equipment/laced_shirt.jpg) that Google's Nano Banana made from the project's own Human man and words, with no other picture ([record](art/concepts/equipment/laced_shirt.json)). It is the project's to use and pass on, like the other garments.
 
 The ship, everything aboard it, the dagger and the hooded traveller (0.58) are original. The ship is built in code by `game/voyage/ship.gd` from props and textures the project already had, the hooded traveller by `tools/cloaked.py`, which also makes the game master (0.111, original too, with no pictures from anywhere else), and the sleep picture `game/art/landfall.jpg` was painted by Google's Nano Banana from the project's own pictures and words, and finished by `tools/landfall.py` ([record](art/passage/landfall/README.md)).

@@ -5,6 +5,16 @@ const Encounter = preload("res://encounter.gd")
 var failures := 0
 var path := "user://test-settlement-%s.json"%Time.get_ticks_usec()
 
+# South of them, as most can be come up to. Who stands at a wall or sits among others is
+# spoken to from another side (tests/school.gd walks there).
+func before(scene,p: Vector2,id: String) -> Vector2:
+	for far in [1.14,1.55]:
+		for i in 8:
+			var at: Vector2 = p+Vector2.UP.rotated(i*TAU/8)*far
+			if scene.motion.clear_spot(at) and scene.Residents.nearest(at)==id:
+				return at
+	return p+Vector2.UP*1.14
+
 func check(ok: bool,label: String):
 	if not ok:
 		failures += 1
@@ -59,7 +69,7 @@ func run():
 		if scene.Residents.PEOPLE[id].apart:
 			continue
 		var p: Vector2 = scene.Residents.PEOPLE[id].place
-		m.point = p+Vector2.UP*1.14
+		m.point = before(scene,p,id)
 		check(m.clear_spot(m.point),"walkable approach "+id)
 		scene.converse(id)
 		check(scene.talk.visible and scene.talk.speaker==id,"meet "+id)

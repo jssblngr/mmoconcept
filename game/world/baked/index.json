@@ -58868,7 +58868,7 @@
 			"variant": "grey_heron: 3, night_heron: 1"
 		}
 	],
-	"digest": "d86ef9b6f5575c09ede98eda730bcf5d3f62ab80544cb86c79dc976ea628f97e",
+	"digest": "0a83e933adc7a99d4510ce0ddfbcc91755a2d956fa8c2c00fe3d113f9db09f6b",
 	"extent": [
 		384.0,
 		960.0,
@@ -61614,6 +61614,102 @@
 			],
 			"name": "Vey",
 			"resident": "loom",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1363.95,
+				3952.48
+			],
+			"name": "SchoolComfrey",
+			"resident": "schoolmistress",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1364.85,
+				3946.55
+			],
+			"name": "SchoolBolt",
+			"resident": "usher",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1359.05,
+				3951.45
+			],
+			"name": "SchoolIlse",
+			"resident": "pupil_ilse",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1359.05,
+				3950.7
+			],
+			"name": "SchoolOsbert",
+			"resident": "pupil_osbert",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1359.05,
+				3949.95
+			],
+			"name": "SchoolHew",
+			"resident": "pupil_hew",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1359.05,
+				3949.2
+			],
+			"name": "SchoolMina",
+			"resident": "pupil_mina",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1366.95,
+				3950.85
+			],
+			"name": "SchoolDot",
+			"resident": "pupil_dot",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1366.95,
+				3949.75
+			],
+			"name": "SchoolFitch",
+			"resident": "pupil_fitch",
 			"tile": [
 				7,
 				20

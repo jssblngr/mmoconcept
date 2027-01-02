@@ -104,6 +104,15 @@ const KINDS := {
 			["+x",5.25,1.8,6.135,"leaded"],["+x",5.25,4.8,6.135,"leaded"],["-z",-4.0,1.8,7.135,"leaded"],["-z",-4.0,4.8,7.135,"leaded"],["-z",4.0,1.8,7.135,"leaded"],
 			["-z",4.0,4.8,7.135,"leaded"],["-x",-5.25,1.8,6.135,"leaded"],["-x",-5.25,4.8,6.135,"leaded"],["-x",-1.75,1.8,6.135,"leaded"],["-x",-1.75,4.8,6.135,"leaded"],
 			["-x",1.75,1.8,6.135,"leaded"],["-x",1.75,4.8,6.135,"leaded"],["-x",5.25,1.8,6.135,"leaded"],["-x",5.25,4.8,6.135,"leaded"],["+z",0.0,5.0,7.135,"leaded"]]},
+	# The stove, the lamp over the board and the one in the porch.
+	"res://props/buildings/schoolhouse.tscn":{
+		"lights":[[Vector3(-4.1,.6,2.8),EMBER,2.6,7.5,.10,.35],[Vector3(.3,2.1,-1.6),LAMP,3.2,10.0,.02,0.0],[Vector3(0,2.0,5.2),LAMP,3.0,9.0,.02,0.0]],
+		"panes":[["+z",-2.72,1.56,4.09,"school"],["+z",2.72,1.56,4.09,"school"],["+z",-3.64,1.56,4.09,"school"],["+z",3.64,1.56,4.09,"school"],
+			["+x",-1.22,1.56,5.49,"school"],["+x",1.22,1.56,5.49,"school"],["+x",-2.14,1.56,5.49,"school"],["+x",2.14,1.56,5.49,"school"],
+			["-x",-1.22,1.56,5.49,"school"],["-x",1.22,1.56,5.49,"school"],["-x",-2.14,1.56,5.49,"school"],["-x",2.14,1.56,5.49,"school"]]},
+	# One lamp, by the chair. The stove there is never lit, so it has no light and no smoke.
+	"res://props/buildings/bunkhouse.tscn":{"lights":[[Vector3(2.4,.75,-.85),LAMP,2.4,7.5,.03,0.0]],
+		"panes":[["+z",-1.35,1.38,2.89,"school"],["+x",-.46,1.38,3.29,"school"],["+x",.46,1.38,3.29,"school"]]},
 	"res://props/buildings/lighthouse.tscn":{"lights":[[Vector3(1.86,2.05,7.0),LAMP,3.4,10.0,.02,0.0],
 		[Vector3(-4.33,2.2,-2.50),LAMP,3.8,11.0,.03,0.0],
 		[Vector3(-4.13,6.8,-2.02),LAMP,3.2,9.5,.03,0.0],
@@ -121,7 +130,7 @@ const KINDS := {
 	"res://props/buildings/smithy.tscn":{"lights":[[Vector3(0,1.4,.6),EMBER,3.0,9.0,.12,.2]]},
 }
 # Half width, height below the middle, height above it, rounding.
-const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
+const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true],"school":[.40,.62,.62,false]}
 # In the hand: a little less than a standing torch, and a little by day.
 const HELD := [Vector3.ZERO,FLAME,6.2,12.5,.11,.10]
 # Burned down it is redder (torch.gd), and what is left of its strength.

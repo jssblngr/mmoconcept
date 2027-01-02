@@ -23,6 +23,8 @@ const BOXES := {
 	"village/archery_range":[[0,-1.4,3.1,1.25,1.7]],
 	"buildings/shrine_gazebo":[[0,0,1.25,1.5,1.8]],
 	"buildings/tavern":[[0,0,3.1,2.85,5.0],[0,0,2.95,4.35,1.75]],
+	"buildings/bunkhouse":[[0,0,3.3,1.5,3.0],[0,0,3.3,2.9,1.9]],
+	"buildings/schoolhouse":[[0,0,5.5,2.2,3.9],[0,0,5.5,4.1,2.6],[0,4.95,1.55,.8,2.2]],
 	"buildings/mayors_house":[[0,0,6.1,7.1,9.0],[0,7.85,2.35,.95,2.4]],
 	"buildings/sawmill":[[1.3,0,1.1,2.9,2.9]],
 	"buildings/lumber_mill":[[.2,0,8.1,3.9,3.3]],

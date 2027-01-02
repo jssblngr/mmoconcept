@@ -1,28 +1,28 @@
-# Thrice Owed · POC 0.124.0
+# Thrice Owed · POC 0.125.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.124 · The Dwarf man's shoulders and his chin · 2 January
+## After 0.125 · The Dwarf man's shoulders and his chin · 2 January
 
 **Creator direction.** Of a picture of him in the sun tabard: "see his mouth area where clothing/armor clips through". Then: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".
 
-On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.124.0, no save, and nobody has to update together for it.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.125.0, no save, and nobody has to update together for it.
 
 ![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
 
 - **One mistake did both:** the tool that makes the bare bodies took his lips for his chin. His shoulders stood at his ears, and in clothes his face ended at his lips.
 - **His body is made again, and his clothes to fit it.** He has a neck. All eight faces have their mouth and chin.
-- **Long beards are whole on everything he wears,** the sun tabard too. They were [laid on clothes](#after-0124--long-beards-on-clothes--2-january) by another session the same day, and are laid on his lower chest here. This branch has that one in it.
+- **Long beards are whole on everything he wears,** the sun tabard too. They were [laid on clothes](#after-0125--long-beards-on-clothes--2-january) by another session the same day, and are laid on his lower chest here.
 - **The sun tabard's straps lie on the shoulder,** on all fourteen bodies. They stood in the air, 2 to 5 cm up.
 - **Under a cloak** one sees what he wears.
 - **It takes the place of what went to `main` with 0.123,** which only mended his face.
-- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0124--the-dwarf-mans-shoulders-and-his-chin)
+- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0125--the-dwarf-mans-shoulders-and-his-chin)
 
-## After 0.124 · Long beards on clothes · 2 January
+## After 0.125 · Long beards on clothes · 2 January
 
 **Creator direction.** "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
 
-**Not on `main` yet.** On `claude/bold-dijkstra-7x7zd5`, and joined into `claude/dwarf-shoulders`. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.124, and nobody has to update for it.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.125, and nobody has to update for it.
 
 ![Canny and Jovial, before and now](art/looks/beards/on-the-tabard-before.jpg)
 
@@ -30,7 +30,28 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 - **The cause:** they were laid on the painted figure. In clothes the head stands further back over the chest.
 - **The Zo and the Halfling man** had the same with their Long beards, and have it mended.
 - **For the creator to say:** in a cloak the beard now lies over the strap and the brooch, where the strap cut across it.
-- [Choices](decisions.md#2-january--long-beards-on-clothes) · [How a beard lies](art/looks/beards/README.md#how-it-hangs-together) · [Tests and a Mac route](playtesting.md#after-0124--long-beards-on-clothes)
+- [Choices](decisions.md#2-january--long-beards-on-clothes) · [How a beard lies](art/looks/beards/README.md#how-it-hangs-together) · [Tests and a Mac route](playtesting.md#after-0125--long-beards-on-clothes)
+
+## 0.125 · A school by the pier · 2 January
+
+**Creator direction.** "let's build a school house, between pebblewick and the pier", with "only a few students" of Tibb's size and "a couple teachers inside who give tips for new players", and "a book/document reading screen" with several books: how the islands are tied to the celestial bodies, a manual of training "like an objective scientific manual", and the origin story with "a stark warning about debts". Then: most of the children come from Fort Rostock, and "we should add maybe living quarters or bunk houses outside".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac or a phone. **Host and players update together.** Version `0.125.0`, protocol 116, archive 36 as before, tile check `0a83e933adc7`. Nothing about a traveller is saved differently.
+
+![A lesson](art/school/room.jpg)
+
+| | | |
+| --- | --- | --- |
+| ![From the road](art/school/outside.jpg) | ![The manual, open](art/school/book.jpg) | ![The bunkhouse at night](art/school/bunkhouse.jpg) |
+
+- **The school** stands north of the road from the pier to Pebblewick, at about (1363, 3950). One room: a blackboard with the triangle on it, two long desks, a stove, and three books on stands.
+- **Three books,** each opened with **E**: *How the Islands Are Tied*, *A Manual of Training* and *The Nobody and the Three Doors*. Two pages at a time, with pictures, over a world that goes on. Walking off closes them.
+- **Two teachers.** Comfrey teaches the first day and is there at every hour. Bolt teaches running away. Between them they say what somebody new needs, with the keys.
+- **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
+- **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
+- **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today.
+- **For the creator to say:** whether to build that next, whether the books' font is all right, and what there is to find out at Fort Rostock.
+- [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## After 0.124 · One button for a release · 2 January
 
@@ -55,7 +76,7 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 ![Dunstan has gone down in his barley, and his light has fetched a Healer](art/healing/fallen-farmer.jpg)
 
 - **It takes the place of "two people are hurt every day"** in 0.122. Nobody whom others need is ever hurt now.
-- **Ten new people:** three farmers in North Farms, three in South Farms, four hunters. Each has a day, a voice and two ways of falling. [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+- **Ten new people:** three farmers in North Farms, three in South Farms, four hunters. Each has a day, a voice and two ways of falling. [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0124)
 - **They fall at random times, and only while a Healer is waiting.** Alone that is after one and a half to eight minutes, four on average. With three Healers waiting the first falls after about a minute and a half. Never more of them at once than Healers who wait, and never more than six.
 - **They lie there fallen, and a Healer raises them,** as a friend. It takes a moment, so what the quest is about is the walk: between 270 and 800 m.
 - **Everybody has a light of their own.** It is the fallen one's, come to the font to fetch help. [A picture of three](art/healing/three-lights.jpg)

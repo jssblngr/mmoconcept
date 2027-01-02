@@ -57,6 +57,9 @@
 [ext_resource type="PackedScene" path="res://world/markers/target.tscn" id="target"]
 [ext_resource type="PackedScene" path="res://props/shrine/whole.tscn" id="55_r55"]
 [ext_resource type="PackedScene" uid="uid://dj1t61uv7cl8q" path="res://props/goods/chest.tscn" id="56_r56"]
+[ext_resource type="PackedScene" path="res://props/buildings/schoolhouse.tscn" id="school"]
+[ext_resource type="PackedScene" path="res://props/buildings/bunkhouse.tscn" id="bunks"]
+[ext_resource type="PackedScene" path="res://props/goods/reading_stand.tscn" id="lectern"]
 [ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1090396558]
@@ -426,26 +429,26 @@ transform = Transform3D(0.71175, 0, -1.76165, 0, 1.90000, 0, 1.76165, 0, 0.71175
 walk_through = true
 
 [node name="BirchA9" type="Node3D" parent="Props" unique_id=1253367488 instance=ExtResource("5_r5")]
-transform = Transform3D(-0.42410, 0, -1.16522, 0, 1.24000, 0, 1.16522, 0, -0.42410, 26.00, 2.53, -96.00)
+transform = Transform3D(-0.42410, 0, -1.16522, 0, 1.24000, 0, 1.16522, 0, -0.42410, 7.00, 1.00, -96.00)
 
 [node name="ShrubA16" type="Node3D" parent="Props" unique_id=1462168895 instance=ExtResource("6_r6")]
-transform = Transform3D(1.25000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.25000, 24.80, 2.46, -96.60)
+transform = Transform3D(1.25000, 0, 0.00000, 0, 1.25000, 0, -0.00000, 0, 1.25000, 5.80, 0.88, -96.60)
 walk_through = true
 
 [node name="ShrubB16" type="Node3D" parent="Props" unique_id=754257870 instance=ExtResource("7_r7")]
-transform = Transform3D(0.46779, 0, 1.53009, 0, 1.60000, 0, -1.53009, 0, 0.46779, 27.10, 2.59, -96.10)
+transform = Transform3D(0.46779, 0, 1.53009, 0, 1.60000, 0, -1.53009, 0, 0.46779, 8.10, 1.14, -96.10)
 walk_through = true
 
 [node name="FernC16" type="Node3D" parent="Props" unique_id=1409731208 instance=ExtResource("8_r8")]
-transform = Transform3D(-1.40936, 0, 0.95063, 0, 1.70000, 0, -0.95063, 0, -1.40936, 26.30, 2.54, -95.10)
+transform = Transform3D(-1.40936, 0, 0.95063, 0, 1.70000, 0, -0.95063, 0, -1.40936, 7.30, 1.00, -95.10)
 walk_through = true
 
 [node name="Celandine16" type="Node3D" parent="Props" unique_id=1098773721 instance=ExtResource("9_r9")]
-transform = Transform3D(-1.39886, 0, -1.13278, 0, 1.80000, 0, 1.13278, 0, -1.39886, 24.90, 2.46, -95.00)
+transform = Transform3D(-1.39886, 0, -1.13278, 0, 1.80000, 0, 1.13278, 0, -1.39886, 5.90, 0.87, -95.00)
 walk_through = true
 
 [node name="Dandelions16" type="Node3D" parent="Props" unique_id=254378788 instance=ExtResource("10_r10")]
-transform = Transform3D(0.71175, 0, -1.76165, 0, 1.90000, 0, 1.76165, 0, 0.71175, 27.90, 2.62, -95.30)
+transform = Transform3D(0.71175, 0, -1.76165, 0, 1.90000, 0, 1.76165, 0, 0.71175, 8.90, 1.18, -95.30)
 walk_through = true
 
 [node name="SpruceB3" type="Node3D" parent="Props" unique_id=1240328997 instance=ExtResource("12_r12")]
@@ -996,6 +999,29 @@ arms = Array[String](["sorrelmead 178 1", "south_beach 270 1", "tamarak 178 10"]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 134.00, 4.57, -109.00)
 arms = Array[String](["kilnside 338 0", "pebblewick 273 0", "tollboard 84 8"])
 
+[node name="SchoolHouse" type="Node3D" parent="Props" instance=ExtResource("school")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 19.00, 2.52, -109.50)
+
+
+[node name="SchoolBunkhouse" type="Node3D" parent="Props" instance=ExtResource("bunks")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 33.50, 3.07, -111.00)
+
+
+[node name="SchoolManual" type="Node3D" parent="Props" instance=ExtResource("lectern")]
+transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, 17.05, 2.52, -112.05)
+book = "manual"
+
+
+[node name="SchoolTies" type="Node3D" parent="Props" instance=ExtResource("lectern")]
+transform = Transform3D(0.99027, 0, -0.13917, 0, 1, 0, 0.13917, 0, 0.99027, 22.20, 2.52, -112.10)
+book = "ties"
+
+
+[node name="SchoolDoors" type="Node3D" parent="Props" instance=ExtResource("lectern")]
+transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, 15.90, 2.52, -106.85)
+book = "doors"
+
+
 [node name="Markers" type="Node3D" parent="." unique_id=302013290]
 
 [node name="PebblewickFont" type="Node3D" parent="Markers" unique_id=839071266 instance=ExtResource("50_r50")]
@@ -1096,3 +1122,43 @@ variant = "vicious_rat"
 [node name="RegPebblewickGreen" type="Node3D" parent="Markers" unique_id=1544418177 instance=ExtResource("54_r54")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 4.00, -96.00)
 region = "square"
+
+[node name="SchoolComfrey" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 19.95, 2.52, -112.48)
+resident = "schoolmistress"
+
+
+[node name="SchoolBolt" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.85, 2.52, -106.55)
+resident = "usher"
+
+
+[node name="SchoolIlse" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.05, 2.52, -111.45)
+resident = "pupil_ilse"
+
+
+[node name="SchoolOsbert" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.05, 2.52, -110.70)
+resident = "pupil_osbert"
+
+
+[node name="SchoolHew" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.05, 2.52, -109.95)
+resident = "pupil_hew"
+
+
+[node name="SchoolMina" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.05, 2.52, -109.20)
+resident = "pupil_mina"
+
+
+[node name="SchoolDot" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 22.95, 2.52, -110.85)
+resident = "pupil_dot"
+
+
+[node name="SchoolFitch" type="Node3D" parent="Markers" instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 22.95, 2.52, -109.75)
+resident = "pupil_fitch"
+

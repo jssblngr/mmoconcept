@@ -1,0 +1,182 @@
+{
+	"about": "The books on the reading stands (book.gd, 0.125). A stand is a prop, props/goods/reading_stand.tscn: drop one into a tile in the workshop and write a book's id in its Book field, and it can be read there. short: what E offers to read. cover: the colour of its boards. pages: one after another, two to an opening, so a left page is an odd one. Each is a list of pieces from the top down, and whatever doesn't fit its page is an error, so a page is never cut off. Pieces: title, by (beneath a title), head, text, big (a text that begins with a large letter), item (one of a list), warn (large and alone), picture (a file in art/books) or figure (one that is drawn, book.gd FIGURES) with says beneath it, tall (how high a picture may be), rule (a small ornament), space (so many dots of nothing). Within a text *stars* make it slanted. Places go in { } as everywhere. The manual is meant to be dry: it says what was seen and never why. The other two may say why. Keep to what anybody in {pebblewick} might know: nothing here gives away what docs/lore.md keeps back.",
+	"books": {
+		"ties": {
+			"title": "How the Islands Are Tied",
+			"short": "How the Islands Are Tied",
+			"cover": "2c6168",
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "How the Islands Are Tied"},
+					{"by": "A first book for the school at {pebblewick}, set down by Comfrey, who has watched most of it happen"},
+					{"picture": "ties_plate", "tall": 236, "says": "An island, if you could see all of one. The threads are drawn in to help. You won’t find them by looking."}
+				],
+				[
+					{"head": "Three things have hold of us"},
+					{"big": "Everybody who comes here by ship asks the same questions. Why does the sea go so far out? Why is the wall still warm at supper? Why did nobody sleep last night? They think it’s three questions. It’s one."},
+					{"text": "An island is small. A big country has somewhere to put things. We’ve only got edges. So whatever the Earth, the Sun and the Moon do to the world, they do to us first, and there’s nothing standing in between."},
+					{"text": "*The Earth* has us from below. An island doesn’t float. It’s the top of something, and it goes down further than anybody’s rope."}
+				],
+				[
+					{"text": "*The Sun* has us by day. What she leaves in a stone at noon is still in it at dusk. Go and put your hand on the pier wall. That’s hers."},
+					{"text": "*The Moon* has us by the edges. He pulls the sea up the beach, has a look at it, and lets it go again. He has never once kept it. But he does like to check."},
+					{"rule": true},
+					{"head": "What that does to learning"},
+					{"text": "Learn a thing far inland and it stays where you put it. Learn it here and it *leans*. Nobody planned that. It’s only that three large neighbours are pulling at the floor."}
+				],
+				[
+					{"picture": "ties_learning", "tall": 180, "says": "The same afternoon, three ways. (The last one is not the same afternoon.)"},
+					{"text": "Whoever learns to *fight* gets heavier. Not at table. They stand as if the ground had them by the ankles, and it has. The Earth is fond of people who keep coming back to him, mostly lying down."},
+					{"text": "Whoever learns to *heal* gets warmer. Hold a healer’s hand in winter. That isn’t theirs. It’s the Sun’s, and they’re passing it on, and it costs them a little every time."}
+				],
+				[
+					{"text": "And whoever learns for the sake of *knowing* gets quieter, and stays up. There aren’t many. Ask one what they’re looking at and they’ll tell you: nothing yet."},
+					{"head": "Which way do you lean?"},
+					{"text": "Stand in the middle of the room with your eyes shut. Have somebody drop a plate."},
+					{"item": "If you stepped toward it with your feet apart, that’s the Earth."},
+					{"item": "If you asked whether anybody was cut, that’s the Sun."},
+					{"item": "If you wondered why it broke in four and not in five, that’s the Moon."},
+					{"item": "If you said “that was my plate”, you are in the middle, with everybody else."}
+				],
+				[
+					{"head": "What to do about it"},
+					{"text": "At first, nothing. We all start in the middle, and it’s a good place. What Bram teaches by the road is for everybody, whoever you turn out to be. Learn that first."},
+					{"text": "After that, go where you feel pulled, and go in company. Somebody with their feet in the ground wants somebody warm beside them."},
+					{"text": "And be polite to all three. You’re standing on one, another is why you aren’t cold, and the third has just had a look at your beach. It does no harm to say good evening."},
+					{"rule": true},
+					{"text": "*For how far you can lean, and what it costs to lean the other way, see the manual by the board. For why you should be polite, see the book by the stove. Read that one sitting down.*"}
+				]
+			]
+		},
+		"manual": {
+			"title": "A Manual of Training",
+			"short": "A Manual of Training",
+			"cover": "6b4a33",
+			"pages": [
+				[
+					{"space": 10},
+					{"title": "A Manual of Training"},
+					{"by": "Observations on how a person learns, and on what becomes of what they had learned before"},
+					{"picture": "manual_scales", "tall": 270, "says": "Fig. 1.  A subject is weighed before and after a season of lessons. No difference was found. Training has no weight, and can only be judged by what a person is able to do."}
+				],
+				[
+					{"head": "1.  Scope"},
+					{"text": "This manual describes what has been observed in people who train. It does not say why it happens. Explanations can be found in other books, and were not needed for this one."},
+					{"text": "Subjects were of all seven peoples. Each had trained with more than one teacher. Where a subject and a teacher disagreed about what had been learned, the subject was asked to show it."},
+					{"head": "2.  Terms"},
+					{"text": "*Skill:* something a person can do better, when tested, than they could before."},
+					{"text": "*Training:* practice toward a skill, after a lesson from a teacher."},
+					{"text": "*Direction:* the kind of skill that the training belongs to."}
+				],
+				[
+					{"head": "3.  The three directions"},
+					{"text": "Every skill tested so far belongs to one of three kinds, or lies between them: fighting, healing and study. They are drawn as a triangle."},
+					{"figure": "triangle", "tall": 252, "says": "Fig. 2.  The arrow leads further out."},
+					{"text": "By custom the corners are called Earth, Sun and Moon. The names are old, and nothing here depends on them."}
+				],
+				[
+					{"head": "4.  Reading the figure"},
+					{"text": "*The middle.* Every person begins here. What is taught here, such as keeping one’s feet and getting one’s breath back, is of use in all directions. Training in it moves nobody."},
+					{"text": "*The corners.* A person near a corner does one thing very well and the others poorly. Such people are rare, and have usually been at it for years."},
+					{"text": "*The sides.* Between two corners are those who have trained in both. They are of use more often, and less sure of each."},
+					{"text": "A person’s place shows the *share* of each kind in what they know, and not how much they know. A beginner and a master can stand on the same spot."}
+				],
+				[
+					{"head": "5.  Training in one direction"},
+					{"text": "A person who trains in one direction only will move toward that corner. Three things are observed on the way."},
+					{"item": "The skill grows for as long as practice goes on. No upper limit has been found."},
+					{"item": "Each further step asks for more practice than the one before it."},
+					{"item": "Teachers who stand far out have more to teach, and ask for more before they begin."},
+					{"text": "This is the quickest way to become good at one thing. It is also the quickest way to become somebody who should not travel alone."},
+					{"rule": true}
+				],
+				[
+					{"head": "6.  Changing direction"},
+					{"text": "A person trained in one direction who takes up another does not begin again from nothing. Nor do they keep everything. With each lesson in the new direction, a part of the old skill can no longer be shown."},
+					{"figure": "turning", "tall": 168, "says": "Fig. 3.  One subject, a practised fighter, in the course of many healing lessons. Shaded: what could still be shown on request."},
+					{"text": "The loss is slow, and is seldom noticed on the day. Subjects described it as “a word I used to know”."}
+				],
+				[
+					{"text": "It was observed in every case that:"},
+					{"item": "the loss is taken from whatever lies *furthest* from the new teacher, which is to say from the opposite side of the figure;"},
+					{"item": "the further out that teacher stands, the greater it is. Lessons in the middle cause none;"},
+					{"item": "a teacher halfway between two corners leaves both alone, and only the third fades;"},
+					{"item": "what fades is not wasted. It shortens the new road, and such students get on faster than beginners do;"},
+					{"item": "turning round takes longer than getting there did;"},
+					{"item": "it happens in the same way in every direction, and back again."},
+					{"text": "Idleness, age and lack of character were each suspected as the cause, and each was ruled out."}
+				],
+				[
+					{"head": "7.  Advice to students"},
+					{"item": "Begin in the middle. Nothing learned there counts against you later."},
+					{"item": "Try more than one direction while you are new to all of them. There is little yet to lose."},
+					{"item": "To keep two directions, look for a teacher who stands between them."},
+					{"item": "Do not change in a hurry. Do not be afraid to change."},
+					{"item": "To find out where you stand, ask any teacher how you are doing. They can see it before you can."},
+					{"rule": true},
+					{"text": "*Corrections are welcome. Please bring the subject with you.*"}
+				]
+			]
+		},
+		"doors": {
+			"title": "The Nobody and the Three Doors",
+			"short": "The Nobody and the Three Doors",
+			"cover": "5c2530",
+			"pages": [
+				[
+					{"space": 6},
+					{ "title": "The Nobody" }, { "title": "and the Three Doors" },
+					{"by": "As it is told in {pebblewick}. Read it to the end, or don’t begin."},
+					{"picture": "doors_three", "tall": 344}
+				],
+				[
+					{"big": "Before there was anybody, there was a Nobody. It had no hands, no supper and nowhere to be, and it was tired of it. So it went knocking."},
+					{"text": "The Earth opened first. He never throws anything away, and his house was full to the roof. “I’d like to be somewhere,” said the Nobody. “Then you’ll want a body,” said the Earth. “I can lend you one. Bring it back when you’re done. I don’t mind a bit of wear.”"},
+					{"text": "The Sun was next. She had every window open and something on the stove. “I’ve a body, and it’s cold,” said the Nobody. So the Sun lent it some warmth. “A little back every evening will do,” she said."}
+				],
+				[
+					{"text": "The Moon was already awake. He always is. “I’ve a body, and it’s warm,” said the Nobody, “and I can’t think what to do with it.” So the Moon lent it a dream. “Back by morning,” he said, and that’s why you can’t find them after breakfast."},
+					{"text": "Then the Nobody was somebody, and it told the others. By the end of the week there was a queue: herons, hares, toads, us. Every people will tell you theirs was first in it. The rats didn’t queue. They went round the back."},
+					{"text": "It was a good while before anyone asked what happens if you can’t pay."}
+				],
+				[
+					{"space": 64},
+					{"text": "The Earth said he’d wait."},
+					{"text": "The Sun said it would all come right."},
+					{"text": "The Moon said nothing, and started writing it down."},
+					{"space": 12},
+					{"rule": true},
+					{"space": 12},
+					{"warn": "He is still writing."}
+				],
+				[
+					{"picture": "doors_ledger", "tall": 440, "says": "He has never yet lost his place."}
+				],
+				[
+					{"head": "A warning"},
+					{"big": "This is the part that gets left out when there are children in the room. We have put it in. The children asked."},
+					{"text": "*Nothing you have is yours.* Not your hands. Not the heat in them. Not what you saw behind your eyes last night. It was lent, and it was written down."},
+					{"item": "Don’t boast of your strength out of doors. The Earth may think you’ve finished with it."},
+					{"item": "Don’t sit on warmth that somebody else needed. She notices where it’s cold."},
+					{"item": "Don’t keep a dream past breakfast unless you mean to pay for it."}
+				],
+				[
+					{"text": "And don’t say you’ll settle up tomorrow. That’s been tried. Go out on any clear night and look up. Those are the ones who said tomorrow. They’re sending it home a spark at a time, and it’s cold up there, and you can see for yourself how many there are."},
+					{"text": "So pay a little, every day. Lie down on him when you’re tired. Give some of her warmth away. Sleep, and let him have it back by morning. It isn’t much. It never has been much. That’s how people come to forget it."},
+					{"rule": true}
+				],
+				[
+					{"space": 92},
+					{"warn": "Everybody owes."},
+					{"space": 4},
+					{"warn": "Everybody is asked."},
+					{"space": 26},
+					{"rule": true},
+					{"space": 20},
+					{"text": "*If you have read this far, say thank you to the floor, the stove and the window before you leave the room. We all do. It takes no time at all.*"}
+				]
+			]
+		}
+	}
+}

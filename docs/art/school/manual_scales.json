@@ -1,0 +1,20 @@
+{
+ "made": "2027-01-02",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:3",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/maps/pebblewick.jpg",
+   "sha256": "1599cc38badc29d709e94186394981fc19a9c77e6d0049583b620a32c33a8c79"
+  }
+ ],
+ "prompt": "A sober engraving-like figure from a scientific manual about training. In the middle stands a big, sturdy wooden beam balance with two platforms. On one platform stands an ordinary adult in plain linen shirt and breeches, upright and serious, holding a wooden practice sword in one hand and a roll of clean bandage in the other. On the other platform is a neat stack of stone weights. Beside the balance stands a small clerk on a stool with a notebook, measuring the height of the beam with a stick. Matter of fact, precise, a little funny because everyone is so serious. Almost only ink line and hatching, with a very light grey-brown wash and no other colour. Nothing magical, no sun, no moon, no glow.\nStyle: an illustration from an old printed school book, in the manner of the reference picture: confident brown-black pen and ink line, light hatching, and soft transparent watercolour washes in moss green, warm ochre, brick red, sea teal and dusk blue. Hand drawn, a little naive, charming and quiet. Drawn on plain pure white paper as a vignette: the drawing fades out into clean white paper on every side with loose, irregular edges. No frame, no border, no parchment colour, no paper texture, no shadows of paper, no lettering, no numbers, no labels, no signature, no words of any kind. Take only the drawing manner from the reference, not its layout, compass or map.",
+ "sha256": "acb5b28e7295f69c6da3a63f9ea70cf0315b271701bebaaea1f7be07b906201b",
+ "tokens": {
+  "input": 1415,
+  "output": 1120,
+  "thought": 1850
+ }
+}

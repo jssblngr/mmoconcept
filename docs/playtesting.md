@@ -3767,9 +3767,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## After 0.124 · The Dwarf man's shoulders and his chin
+## After 0.125 · The Dwarf man's shoulders and his chin
 
-Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
+Looks only, no new version. On `main` since 2 January. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
 
 **Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through". Of his shoulders, before seeing them beside the painting: "5cm is a lot".
 
@@ -3778,7 +3778,7 @@ Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [Wha
 2. **On deck, in the plain shirt,** zoom right in, from the front, both sides and behind. Then take the shirt off. Is his neck right, or still too short for you?
 3. **Shift+F12, All clothes.** Plate, mail, leather, the quilted coat, the fine shirt and the sun tabard, one after the other. Run, turn hard and swing. Does anything come through?
 4. **A cloak over two of those.** Do you like seeing what he wears in the opening? If so, would you want it on everybody?
-5. **His long beards,** over the tabard, over plate and on his bare chest. Do they lie on him, seen from the side? [More about those](#after-0124--long-beards-on-clothes)
+5. **His long beards,** over the tabard, over plate and on his bare chest. Do they lie on him, seen from the side? [More about those](#after-0125--long-beards-on-clothes)
 6. **The sun tabard on two or three others,** over the plain shirt and the fine one. Do the straps lie on the shoulder?
 7. **Long hair:** Waves, Locs, Forge plaits and Twin ridges, over the shirt, over plate and in a cloak.
 
@@ -3790,9 +3790,9 @@ Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [Wha
 
 **A trap for whoever makes such pictures:** set `geared` on a traveler before it joins the scene, or call `wear_gear(true)`. Set afterwards, the clothes hang on the bones of the painted figure, whose head is up to 5 cm away.
 
-## After 0.124 · Long beards on clothes
+## After 0.125 · Long beards on clothes
 
-Looks only, no new version. On `claude/bold-dijkstra-7x7zd5`, not on `main` yet. [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)
+Looks only, no new version. On `main` since 2 January, with [his shoulders](#after-0125--the-dwarf-mans-shoulders-and-his-chin). [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)
 
 **What was asked,** 2 January: "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
 
@@ -3811,6 +3811,33 @@ Looks only, no new version. On `claude/bold-dijkstra-7x7zd5`, not on `main` yet.
 - **Together with the Dwarf man's mended mouth and the new hair,** which reached `main` the same day (0.123): with `main` at 0.124 joined in, all of the above passes again, and in pictures both lips and beard are whole.
 - **Looked at in pictures:** his eight faces on the tabard from the front, three quarters and the side, standing and bent. Long beards on plate, Requited, mail, leather, the plain shirt and four cloaks. Running, swinging, drinking, leaning, and as small as in play. The Zo and the Halfling man as well. Pictures of beards on clothes: `wear` in a job of [beard_shot.gd](../tools/looks/beard_shot.gd).
 - **Not tried on a Mac,** and the frame rate isn't measured. A beard has up to twelve shapes more than before, of which two are ever in use.
+
+## 0.125 · A school by the pier
+
+Version 0.125.0, protocol 116, archive 36, tile check `0a83e933adc7`. [What was decided](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds)
+
+**Mac route, ten minutes, alone (F5).** Shift+F12, **Go to a place…**, *The schoolhouse, its door*. Set the hour there too.
+1. **From the road,** about (1361, 3930), at ten in the morning. Does it look like a school before you read the sign? Walk in, and out, and in again.
+2. **Look at it from all three views (V).** Is anything in the way of the blackboard, the books or the door?
+3. **The manual, by the board.** **E**, then the arrow keys. Is it easy to read at the size you play at, and on a Retina screen? Does it read like a manual?
+4. **The other two:** the islands at the far end of the room, the story by the stove. Is the warning stark enough?
+5. **Walk off with a book open.** It closes. Open it again: it is where you left it. Press **M** with it open.
+6. **Ask Comfrey and Bolt everything.** Would it have helped you on your first day? Is anything missing?
+7. **Speak to the children,** and listen for a while. Too many of them? Do you mind that they share a face?
+8. **Just after eight in the evening,** and again at night: who goes where? Go into the bunkhouse. Then set the hour to half past five in the morning and look behind it.
+9. **In company,** if somebody is about: both open the same book.
+
+- **`tests/books.gd`:** every page of every book fits, with its pictures there; each book opens, turns to its end and back and opens again where it was left; every key it has no use for is the game's; and a book goes down when its reader walks off.
+- **`tests/school.gd`:** from the road up the path and in, to each of the three books, held by the walls, across the yard and into the bunkhouse, and nobody walks onto a bed. Then a whole day of it: the four in bed at night, out before breakfast, all six at their desks in the morning and after lunch, two home in the evening, somebody sitting up, and a teacher in the school at every hour. The name of the order, the Blackspruce and the dead are not spoken of there.
+- **Two older tests changed.** `folk` jumped nine hours in one tick and looked for Orris in the same one. With eight more residents it takes two ticks, so it gives them some. `relief` walked straight over every level floor, and these two houses have only one door, so there it goes in and out again.
+- **Found while checking:** one could squeeze in between two of the beds, and Comfrey hardly moved all day. Both put right. A birch stood before the school, and is west of it now.
+- **On a phone:** what the teachers say of keys is said of fingers there, which `touch` checks for everybody's every line, and a tap turns the page. Looked at once in a picture, with a mouse for a finger.
+- **Looked at:** both houses from the road by day and at dawn, a lesson, the bunkhouse at night, the talk windows, and every page of every book. The views turned with V only inside the school.
+- **Before the change,** on `main` as it was: route, combat, traveler, hunt, replay, settlement and life. Respawn was spoilt here by files changing under it, and had passed on GitHub.
+- **After it, Linux, Godot 4.7.2, 0 failures:** the seven, with books, school, cast, folk, tibb, content, crowd, roofs, indoors, tavern, mayors_house, tiles, chunking, landmarks, relief, workshop, accounts, sharing, select, wire, signs, needs, night, walls and system. With a server and two players: online, shared, life and tibb. `settlement` stood south of everybody to speak to them, which for a pupil is the next pupil's lap. It looks for a place beside them now, and `school` walks along the desks. Everything runs on [GitHub](#tests-that-run-by-themselves) as well.
+- **Together with 0.122 to 0.124 and the phone,** the same machine: the seven again, with books, school, touch, cast, folk, tibb, content, crowd, expedition, roofs, indoors, tiles, chunking, landmarks, relief, accounts, sharing, select, wire, needs, barley, ailing and dev_panel. With a server and two players: life, shared and online.
+- **Two tests GitHub found red, and neither was the game.** `crowd` timed a step at noon, when the school lets six children out at once and they look for their way. It times one at half past nine now, when nobody is due anywhere. `expedition` compares the index of what stands in the way with trying everything by hand, but the other side had an index too and pushed twice, which shows where two walls meet. It is done by hand now, and the two agree to the millimetre.
+- **Not tried on a Mac or a phone,** nor by anybody's hand.
 
 ## After 0.124 · One button for a release
 
@@ -3850,7 +3877,7 @@ Version 0.124.0, protocol 115, archive 36, tile check `d86ef9b6f557`. Spoilers f
 2. **Press E beside it, and follow it.** It is a walk of one to two minutes. Is that pleasant, or a chore you'd skip the third time? Did anything on the way bite you badly?
 3. **Raise whoever lies there.** Press into them as into a fallen friend. Read what they say, then talk to them: they tell you once how it happened.
 4. **Go back to the font and wait again.** No light should come for you before the next day of the world.
-5. **Walk through both farms and the woods by day,** and talk to a few of the ten. Do they belong? [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+5. **Walk through both farms and the woods by day,** and talk to a few of the ten. Do they belong? [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0124)
 6. **As a Fighter, or with the ember out,** nobody should fall and there should be no light.
 
 **With friends, two or three Healers at once.** Each should have a light of their own before long. Then follow one of them together and raise the same person: both should learn from it, and both have had theirs for the day.
@@ -3985,7 +4012,7 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they 
 
 ### The Dwarf man's mouth
 
-*After 0.120, looks only. On `main` since 2 January, with 0.123. His body was then [made again](#after-0124--the-dwarf-mans-shoulders-and-his-chin), which mends the same thing from the root.* [What it was](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
+*After 0.120, looks only. On `main` since 2 January, with 0.123. His body was then [made again](#after-0125--the-dwarf-mans-shoulders-and-his-chin), which mends the same thing from the root.* [What it was](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
 
 **Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through".
 

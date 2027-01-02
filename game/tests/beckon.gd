@@ -392,6 +392,8 @@ func waiting():
 	var g = w.people.Mara
 	fresh(g)
 	stand(g,Beckon.font()+Vector2(-2,-16))
+	# It drifts anywhere about the font, and from the far side would be too far off to go on leading.
+	light().at = g.fight.motion.point
 	var here: Vector2 = g.fight.motion.point
 	step(8.0)
 	var off: float = light().at.distance_to(here)

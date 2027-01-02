@@ -21,6 +21,9 @@ const UP := Vector2(.606043,-.795432)
 const LENGTH := 30.0
 const DT := 1.0/60
 
+# Houses with one door: the middle of the floor, and of the doorway (tests/school.gd goes round inside).
+const ONE_DOOR := {Vector2(1363,3949.5):Vector2(1363,3945.5),Vector2(1377.5,3951):Vector2(1379.25,3948.2)}
+
 var failures := 0
 var map
 
@@ -284,6 +287,10 @@ func steps():
 		for d in map.tiles[key].data.get("ramps",[]):
 			var middle := Vector2(d[0],d[1])
 			var along: Vector2 = Vector2(d[4],d[5])*(d[7]+1.5)
+			if middle in ONE_DOOR:
+				# Nobody can walk over it, only in at the door and out again.
+				middle = ONE_DOOR[middle]
+				along = Vector2(0,2.2)
 			for way in [1,-1]:
 				var went := follow(walker(middle-along*way),middle+along*way,10.0)
 				check(went[2] and went[1]<.5,"the ramp at %s is walked over (%s)" % [middle,went])

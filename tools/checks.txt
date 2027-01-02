@@ -41,6 +41,7 @@ run picture 50
 run plots 70
 run reach 50
 run relief 20
+run school 30
 run respawn 235
 run shun_fights 400
 run smooth 40

@@ -234,9 +234,12 @@ func the_day():
 
 # Thousands more, in villages of their own far away. What does a step cost, and what goes
 # to each traveller?
+# In the middle of the morning, when nobody is due anywhere. At noon the school lets six
+# children out at once, and it would be their looking for a way that is timed.
+const QUIET := 9.5
 func costs():
 	var folk := Folk.new(Motion.new())
-	folk.start(12.0)
+	folk.start(QUIET)
 	var few := cost(folk)
 	folk.home()
 	var known := Residents.PEOPLE.keys()
@@ -266,7 +269,7 @@ func costs():
 				return there)
 	folk = Folk.new(Motion.new())
 	var began := Time.get_ticks_usec()
-	folk.start(12.0)
+	folk.start(QUIET)
 	began = Time.get_ticks_usec()-began
 	var many := cost(folk)
 	print("a step: %.3f ms with %d residents, %.3f ms with %d. With nobody about: %.3f and %.3f ms. Beginning the day: %.0f ms" % [few[0],known.size(),many[0],Residents.PEOPLE.size(),few[1],many[1],began/1000.0])
@@ -294,7 +297,7 @@ func cost(folk) -> Array:
 		var took := []
 		for i in 600:
 			var began := Time.get_ticks_usec()
-			folk.step(1.0/20,12.0+i*.001,people,{})
+			folk.step(1.0/20,QUIET+i*.001,people,{})
 			took.append(Time.get_ticks_usec()-began)
 			# Looking for a way takes a set time, whoever looks.
 			folk.seekers.clear()

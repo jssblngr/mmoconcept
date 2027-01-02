@@ -1192,6 +1192,17 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.125 · Books and beds
+
+- **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture: no message, nothing saved, and the server never hears of it. `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.
+- **`lay()` sets a page** from its pieces in [books.json](../game/data/books.json) and returns how high it came to. Because the letters come with the game, that is the same on every computer, and [tests/books.gd](../game/tests/books.gd) measures every page against `HIGH`. Content that is wrong stops the game with a sentence, like all other data (`build_books` in [content.gd](../game/content.gd)).
+- **A stand** ([reading_stand.gd](../game/world/pieces/reading_stand.gd)) is a prop in the group `reading` with a `book`. `reading_here()` in [coast.gd](../game/coast.gd) finds the nearest within `REACH` that isn't hidden by a wall, unless somebody to talk to is nearer. `update_actions` puts the book down when that is no longer so, when the reader falls or is hunted, and when another page opens. Its `key()` comes first and gives back every key it has no use for.
+- **The manual's triangle is drawn,** not painted, and so is the curve of what is forgotten. They are `figure` pieces.
+- **[settled.gd](../game/settled.gd) lays the sitting and lying poses** over the painted clips, as [sitting.gd](../game/sitting.gd) and [angler.gd](../game/angler.gd) do. Which one is the last word of a spot in routines.json, and every client knows it from where somebody stands ([folk.gd](../game/folk.gd) `manner`), so nothing is sent for it. Whoever lies in bed stands at its foot as far as the server knows. So beds can be solid and nobody needs a way onto one.
+- **`perch` counts only at home.** Comfrey steps down from her box when she leaves it.
+- **A child may have other hair, colour, skin and eyes** than Tibb (`build_head` in content.gd), and hands to go with them ([garb.gd](../game/garb.gd)).
+- **The land:** [place.py](../tools/school/place.py) levels both plots and treads the paths, and can be run again. A tile can only add to the land, so each house stands level with the highest corner of its plot.
+
 ## After 0.124 · Releases
 
 [Making a release](releasing.md) is for whoever presses the button. This is how it holds together.

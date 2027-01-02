@@ -28,6 +28,7 @@ var carts := {}     # id -> carriage.gd, for whoever drives one
 var day := 0.0      # the world's (coast.gd), which says who is aboard
 const Folk = preload("res://folk.gd")
 const Angler = preload("res://angler.gd")
+const Settled = preload("res://settled.gd")
 const SIGHT := 30.0
 const UPWARD := .55     # how far back a head goes to look at the sky
 const FACING := 3.4     # a resident standing still turns to you this near
@@ -309,7 +310,9 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		if not jumped and not person.walking and drawn[id].distance_squared_to(aim)<.0001:
 			drawn[id] = aim
 		if jumped or drawn[id]!=before:
-			actor.position = ground.at(drawn[id].x,drawn[id].y)+Vector3.UP*person.perch
+			# Off the box, the bench or the roof they are as tall as anybody.
+			var up: float = person.perch*clampf(1.4-drawn[id].distance_to(person.home)*2.0,0.0,1.0) if person.perch else 0.0
+			actor.position = ground.at(drawn[id].x,drawn[id].y)+Vector3.UP*up
 		if not jumped:
 			walked[id] += drawn[id]-before
 		actor.visible = true
@@ -324,8 +327,9 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		var still: bool = not person.walking and stride<.004
 		var manner: Dictionary = Folk.manner(place) if still else {}
 		var fishes: bool = manner.get("manner","")=="line" and actor.painted
-		if fishes:
-			# He stays as he is, whoever comes, and only turns his head.
+		var settled: bool = manner.get("manner","") in Settled.KINDS and actor.painted
+		if fishes or settled or manner.get("manner","")=="still":
+			# They stay as they are, whoever comes, and only turn their heads, if that.
 			var out: Vector2 = manner.at.direction_to(manner.face)
 			angle = -atan2(out.x,out.y)
 		elif sits_asleep(person):
@@ -342,6 +346,9 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		var sits: bool = person.get("seated",false)
 		if fishes and not actor.acting:
 			Angler.new().begin(actor,manner.face,sea)
+		elif settled:
+			Settled.begin(actor,manner.manner,jumped)
+			actor.acting.gaze = ground.at(point.x,point.y)+Vector3.UP*1.5 if distance<FACING else null
 		elif sits and not actor.acting and actor.painted:
 			var seat = preload("res://sitting.gd").new()
 			seat.asleep = not person.naps.is_empty()

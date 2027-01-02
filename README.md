@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.124.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.125.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Make a release](docs/releasing.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**After 0.124 · The Dwarf man stands up straight.** His shoulders no longer stand at his ears. He has a neck, his clothes fit it, and a long beard lies on what he wears.
+**After 0.125 · The Dwarf man stands up straight.** His shoulders no longer stand at his ears. He has a neck, his clothes fit it, and a long beard lies on what he wears.
+
+**0.125 · A school by the pier.** Two teachers for whoever is new, six children, and three books to open and read.
 
 **After 0.124 · Hats that fit.** Halflings have hats their own size, a knitted cap sits snug at the brow, the champion's circlet rests on his forehead, and a Minou's hat has holes for the ears.
 
@@ -214,7 +216,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 - Buildings with stairs, upper floors and cellars. A dark cave. A dungeon that gets harder with every floor.
 - A 100-minute day, a moon with phases, tides that rise and fall, and nights that need a torch.
 - Four seasons, with rain, storms, and snow in the north. A year takes 23 days.
-- Forty-seven residents to talk to. About half keep their own hours.
+- Some eighty residents to talk to, six of them children. About half keep their own hours.
 
 ### You
 
