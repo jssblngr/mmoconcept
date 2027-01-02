@@ -1963,7 +1963,7 @@ They are gone from today's files. The Git history still has them.
 - **It asks "Play alone" or "Join a world"** as it opens. Playing alone exists elsewhere only in Godot, for development. Here it is the quickest way to find out whether a phone can do it.
 - **The counter isn't shown while a window is open,** because on a Mac the window stands there.
 
-**Not decided.** Whether there is to be an iOS version at all. If so: windows made for fingers, what people say in place of "Press L". Friends could have it through TestFlight, since the creator already has Apple's paid membership. **The smallest experiment** is [one evening on one phone](ios.md#what-only-a-phone-can-tell).
+**Decided since,** on 2 January: it is part of the game, and friends are to have it through TestFlight ([how](releasing.md)). Still open: windows made for fingers.
 
 ## 30 December · Lying fallow
 
@@ -2494,6 +2494,21 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · One button for a release
+
+*After 0.122. [How a release is made](releasing.md)*
+
+**Creator direction.** The iPhone version goes to `main`. "build an smooth update system for all platforms when we decide to pull a release". On a phone "activity and emotes window should move further left if it can. also need to have the chat window in the client".
+
+**Chosen in building it,** open to change.
+- **The phone is updated by Apple, and never by the game itself.** Apple forbids [downloaded code that changes what an app does](https://developer.apple.com/app-store/review/guidelines/) (2.5.2), and most of our updates do. In TestFlight a new build takes no review for your own team, so little would be won.
+- **A button, and no tag.** A tag could be pushed by accident and had to match a number raised by hand.
+- **Everything is built before anything is published,** except that the phone goes its own way at the end. Apple having a bad day shouldn't keep the others waiting.
+- **Only the last number may differ.** The server also compares the lists of people and things, because those go over the wire as places in a list.
+- **Nothing answers Apple's question about encryption for the creator.** Godot would say "exempt" without telling anybody. That is taken out until the creator says so.
+
+**Not decided: what the numbers mean.** The creator asked for a view. It is in [Making a release](releasing.md#what-the-numbers-mean): a number for each release and none for what is made in between. [AGENTS.md](../AGENTS.md) still has the old rule until the creator has chosen.
 
 ## 2 January · Heard anything?
 

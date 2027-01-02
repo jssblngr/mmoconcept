@@ -406,14 +406,16 @@ Since 0.115 a player's game updates itself. At its start it asks the server whic
 - **Everybody with a download from before 0.115 needs a new one, once.** The older games don't know how.
 - **It follows the server, not the newest release.** So publish first and then update the server, in whatever order your evening allows. Players stay on the old version until the server changes.
 - **After `update.sh undo`** their games offer a button to go back with it.
+- **When only the last number differs,** nobody is turned away. 0.123.0 and 0.123.1 can play together, and a game fetches the newer one when it can.
+- **An iPhone or iPad fetches nothing by itself.** Apple brings it, through TestFlight. The gate says so and has a button that opens it. So wait until TestFlight has the new version before you update the server.
 - **Sometimes it takes a whole new download.** That is so after a new Godot, or when `project.godot`, `start.gd` or `start.tscn` has changed. The gate says so and opens the download page for them. The build says so as well, in `update.json` on the release.
 - **If a new version won't start,** the one they installed comes back by itself at the fourth try, and says so.
 - **It comes only from this game's own releases page,** over an encrypted connection, and is checked before it is used. A server can only say a version number. It can't send anybody a program.
 - **Downloads you build yourself** with a connect.cfg update in the same way, as long as their version was published. Versions that were never published can't be followed.
 
-Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. Raise `config/version` in game/project.godot for every build you send out.
+Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. Only its last number may differ.
 
-To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and attaches them to a new release. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+To publish a version there, press the button: **Actions, Release, Run workflow** on GitHub. [Making a release](releasing.md) says what to choose and what comes next. It builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and sends the same version to TestFlight. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
 The 0.122.0 build uses protocol 113, so the server and every player must update together. Saves and land are as in 0.121.0, and older versions pass over what is new in them. Nothing needs setting up.
 

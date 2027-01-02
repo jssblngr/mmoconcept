@@ -3767,6 +3767,33 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.122 · One button for a release
+
+Version 0.122.0, protocol 113, archive 36 and tile check `d86ef9b6f557`, all as before. [What was decided](decisions.md#2-january--one-button-for-a-release)
+
+**On the phone, ten minutes.** Plug it in, then `sh tools/ios.sh` on the Mac.
+1. **Play alone.** Are Activity and Emotes far enough left, and is anything under the camera? Turn the phone round and look again.
+2. **Open Emotes and wave.** Then Activity, and drag in it to read back.
+3. **Fish from the West Pier** (Tarn lends you a rod). When it bites, hold a finger on yourself until the ring is full, then follow the fish. Is your finger in the way?
+4. **Borrow Linnet's bow** from the bar and shoot, with a second finger.
+5. **Join a world** with a friend, or your own server. Open Chat, tap Speak, write a line. Does the keyboard leave it in sight?
+6. **Look at the gate** before you sign in: is everything large enough for a finger?
+
+**The release, without releasing anything.** On GitHub: Actions, Release, Run workflow, with **Only a rehearsal** ticked. All of it should be green. Then [the iPhone's four things](releasing.md#the-iphone-once), and `sh tools/ios.sh testflight`.
+
+**On the Mac, two minutes** (F5): fish, talk to Linnet, open the map and the satchel, write a line. Nothing should be different from before.
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Also since: windows one at a time, the emotes and the log in line with the gauges on three phones and an iPad, a fish hooked and followed by finger, and that no line anybody says names a key or the cursor |
+| `touch_together` | Also since: chat and activity each behind a button, Speak, every screen of the gate in sight, and what it says when the server has moved on |
+| `tools/online.sh` | Also since: a later fix is let in; one with other lists, another protocol, another map or another middle number isn't |
+| `tools/updates.sh` | Also since: a server that calls itself the same and still refuses doesn't have the game open for ever; a fix nobody published, or one that would take the whole game, keeps nobody out; what is only for phones is a small update |
+| `tools/releasing.sh` | New, under a second, on a pretend repository: which number a release gets, when a fix is refused, its notes, and what is written where |
+| `sh tools/ios.sh project` | Makes the Xcode project of this version on Linux |
+
+**Not tried:** a Mac or a phone since the merge, anything Xcode does with this version, sending to Apple, and the button itself.
+
 ## 0.122 · Heard anything?
 
 Version 0.122.0, protocol 113, archive 36, tile check `d86ef9b6f557`. Spoilers. [What was decided](decisions.md#2-january--heard-anything)

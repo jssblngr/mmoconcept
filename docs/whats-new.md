@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.122 · On a phone · 2 January 2027
+
+- **There is an iPhone and iPad version.** A stick appears under your thumb wherever you put it down, and a second finger aims the bow. It plays alone or in the same world as everybody else. Friends will get it through TestFlight, with one of the next releases.
+- **Small fixes no longer part people.** When only the last number of a version differs, old and new can play together, and your game fetches the fix when it can.
+- **Nobody has to update for this.**
+
 ## 0.122 · Heard anything? · 2 January 2027
 
 ![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)

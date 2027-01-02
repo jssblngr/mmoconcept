@@ -2,7 +2,7 @@
 
 **Creator direction, 31 December.** "want to build an ios client as a proof of concept? may need to make some small sacrifices on resolution or lighting, but probably not much." And: "i think the controls would translate well to mobile".
 
-**A proof of concept, on `claude/kind-keller-t3zvda`.** Built and tested on Linux. **It has not been built with Xcode or run on a phone yet,** so nothing here says how it feels, how warm the phone gets or how fast it is. Version and protocol are unchanged: a phone and a Mac can be in the same world.
+**Part of the game since 2 January.** It began as a proof of concept on 31 December, and the creator has played that on an iPhone 16 Plus. What has come to `main` since then, newer windows, chat, emotes and fishing with the ring, was fitted to fingers and tested on Linux. **That version hasn't been on a phone yet.** A phone and a Mac can be in the same world.
 
 ## Try it on the Mac first
 
@@ -28,6 +28,20 @@ It packs the game, builds it, installs it and opens it. The first time the phone
 
 **As it opens it asks:** *Play alone*, a world of your own on the phone, or *Join a world*, where you type your server's address. The phone asks whether the game may find devices on your network. Without a yes it can't reach a server at home.
 
+## Through TestFlight
+
+So that it updates like any other app, and friends can have it:
+
+```bash
+sh tools/ios.sh testflight
+```
+
+It builds the game, signs it and sends it to Apple. Some minutes later it is in TestFlight on your phone. [The release button](releasing.md) does the same on GitHub's Mac. **Apple needs a few things from you once, before the first:** [what they are](releasing.md#the-iphone-once).
+
+**The one from the cable and the one from TestFlight are the same app,** so the second takes the place of the first. The save should stay, but that hasn't been tried.
+
+**The game can't update itself on a phone,** as it does on a computer: Apple doesn't allow it. When the server has moved on, the gate says so and has a button that opens TestFlight.
+
 ## Fingers
 
 | Do this | And |
@@ -42,6 +56,9 @@ It packs the game, builds it, installs it and opens it. The first time the phone
 | Tap another traveller | Select them |
 | Two fingers put down together | Nearer and farther, over the map too |
 | Tap the button above the bar | What E does |
+| Tap **Chat**, **Activity** or **Emotes** under the bars | Open it, or close it again. One at a time, for want of room |
+| Tap **Speak**, in a shared world | Write a line. Return sends it, a tap elsewhere puts it away |
+| Hold a finger on yourself when a fish bites | The ring fills. Then follow the fish with it, whichever way it pulls |
 | Tap beside a window | Close it |
 
 **Creator direction, 31 December,** after trying it on an iPhone 16 Plus: "a typical mobile movement joystick that appears under your thumb anywhere on the screen for the movement", with "a second finger down and archery points that that second finger". The first try, where they ran toward the finger as they do toward a cursor, "didn't translate as well as I would have liked", and is gone.
@@ -57,7 +74,7 @@ It packs the game, builds it, installs it and opens it. The first time the phone
 ## What is different on a small screen
 
 - **The bar, the button and the bars at the top are up to 1.8 times as large.** A place on the bar is 41 to 44 points high, and Apple advises 44.
-- **Health and Balance are in the very corner,** clear only of the screen's rounding (creator, 31 December). What is told under them keeps clear of the camera.
+- **Health and Balance are in the very corner,** clear only of the screen's rounding (creator, 31 December). What is said and done hangs under them, because a thumb wants the lower left. It begins where they do (creator, 2 January), and the words inside it make room for the camera. On a phone with a notch, which is as tall as half the screen, all of it does.
 - **Whoever walks with you has their orders at the lower right.** On a Mac the row stands between the bar and the button for E. Here that pushed the button up over the traveller, and an order was too small for a finger. On a small phone without a rounded screen an order is 33 points, and could be larger.
 - **How many arrows are left** is a small arrow and a number under the satchel, while the bow is in hand. On a Mac it is over the satchel. Gold at nothing (creator, 31 December).
 - **An open window takes the place of the buttons,** and the traveller stays in sight beside it.
@@ -84,11 +101,11 @@ All three are in System, Graphics, on the phone as well.
 4. **How the stick feels:** "works great!" (creator).
 5. **Whether a finger is in the way of the bow:** it is, a little, and the creator takes that as a fair trade. Whether a stick is better is still to be tried.
 
-**Smallest experiment:** one evening, one phone, playing alone. Run about Pebblewick, speak to Linnet and borrow her bow, shoot the straw, kill a rat at the malt yard, open the map, fish from the pier. If that is fun, windows made for fingers are next. If it isn't, little is lost.
+**Smallest experiment now:** [one evening with what is new](playtesting.md#after-0122--one-button-for-a-release), over the cable. Then TestFlight.
 
 ## Known gaps
 
-- **Some people still name keys** when they talk: "Press L to train", "Press M to look at it". On a phone that is the button at the top right.
+- **What people say about keys** is said for fingers on a phone ("Press L" becomes the button's name). The notes in the log too. Whoever writes a new line with a key in it has to look at `KEYED` in [touch.gd](../game/touch.gd), and a test says so.
 - **There are no notes for whatever you point at,** since a finger can't point without pressing.
 - **The game stops when you leave the app.** Alone it is saved. In a shared world you drop out, and should come back in by yourself if it wasn’t long.
 - **Nobody runs on by themselves.** On a Mac one click does that for a long road. Here a thumb has to stay down.

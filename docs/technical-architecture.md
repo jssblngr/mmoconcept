@@ -1192,6 +1192,18 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## After 0.122 · Releases
+
+[Making a release](releasing.md) is for whoever presses the button. This is how it holds together.
+
+- **[release.yml](../.github/workflows/release.yml)** has five jobs. `number` runs [release.py](../tools/release.py) and pushes its commit to `main`. `tests` is [tests.yml](../.github/workflows/tests.yml), called as it is. `desktop` packages, and makes the Xcode project on Linux, because Godot's part needs no Mac. `phone` has nothing left to do but Xcode. `publish` comes last. All of them build one commit, which goes from job to job as a bundle, so a rehearsal can have one that is on no branch.
+- **Apple's key** is in an environment of its own, `release`, which only `main` may use. The step that has it runs nothing but `ios.sh`.
+- **Who may play together:** `like` in [host.gd](../game/server/host.gd) lets in the same version, or one whose last number differs (`together` in [protocol.gd](../game/protocol.gd)) if it counts residents and items alike (`lists`). The protocol and the map have to be the same in any case. A client from before this sends no `lists`, and is held to the exact version.
+- **Updates nobody needs:** the welcome says which version the server runs. If that is a later fix, `meet` in [updates.gd](../game/client/updates.gd) is called with `must` off: it fetches it if there is one, and otherwise says nothing and lets them in.
+- **On a phone** `meet` ends in `store`, and [gate.gd](../game/client/gate.gd) shows where to get it. It never fetches anything.
+- **Same version, other protocol** (F5 from a newer `main`): `same`. Without it the game would have fetched its own version and opened again for ever.
+- **What is only for phones** in `project.godot` (`PHONES` in [update.py](../tools/packaging/update.py)) is no reason to send everybody the whole game.
+
 ## 0.122 · Hurt, hearsay and supper
 
 Three more files of rules made like [barley.gd](../game/barley.gd), each with its words and numbers in a data file of the same name. All of it is decided where the record lives: on the server online, in solo play by the game. Nothing is drawn by lot while playing. Who it is today follows from the day of the world alone (`Supper.drawn`), so it is the same for everybody and needs no message.

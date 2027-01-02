@@ -144,6 +144,9 @@ import plistlib, sys
 path, exempt = sys.argv[1:]
 about = plistlib.load(open(path, "rb"))
 about.pop("ITSAppUsesNonExemptEncryption", None)
+# Nor does it take an empty reason for using the camera well, and the game doesn't use it.
+for key in [k for k, v in about.items() if k.endswith("UsageDescription") and not v]:
+    del about[key]
 if exempt == "yes":
     about["ITSAppUsesNonExemptEncryption"] = False
 plistlib.dump(about, open(path, "wb"))

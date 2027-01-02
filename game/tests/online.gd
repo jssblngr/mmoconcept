@@ -281,6 +281,28 @@ func first():
 		await wait(func(): return other.state!="connecting",3)
 		check(other.state!="connected","client with other tiles disconnected")
 		other.shut()
+	# The last number of a version is for what only one side needs to know of (Protocol.together):
+	# a phone that waits for Apple plays on. Nobody else does.
+	var parts := Protocol.version().split(".")
+	var fix := "%s.%s.%d" % [parts[0],parts[1],int(parts[2])+1]
+	var greeting := {"op":"hello","protocol":Protocol.PROTOCOL,"map":Protocol.map_digest()}
+	for one in [
+			["a later fix",{"version":fix,"lists":Protocol.lists()},""],
+			["one that doesn't say how it counts",{"version":fix},"version"],
+			["one that counts otherwise",{"version":fix,"lists":"0123456789abcdef"},"version"],
+			["and is odd about it",{"version":fix,"lists":7},"version"],
+			["a fix with other rules",{"version":fix,"lists":Protocol.lists(),"protocol":Protocol.PROTOCOL+1},"version"],
+			["another release",{"version":"%s.%d.0" % [parts[0],int(parts[1])+1],"lists":Protocol.lists()},"version"],
+			["a fix on another map",{"version":fix,"lists":Protocol.lists(),"map":changed},"map"],
+			["the same number with other rules",{"version":Protocol.version(),"lists":Protocol.lists(),"protocol":Protocol.PROTOCOL+1},"version"]]:
+		var guest := Conn.new()
+		guest.hello = greeting.merged(one[1],true)
+		serial += 1
+		guest.open(self,"c%d" % serial,port,pem)
+		await wait(func(): return guest.last_auth("denied") or guest.last_auth("welcome") or guest.state=="failed")
+		var answer := guest.last_auth("denied")
+		check(answer.get("code","")==one[2] and guest.last_auth("welcome").is_empty()==(one[2]!=""),"%s %s: %s" % [one[0],"is turned away" if one[2] else "is let in",answer])
+		guest.shut()
 	var rude := Conn.new()
 	rude.greet = false
 	serial += 1
