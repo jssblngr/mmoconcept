@@ -269,6 +269,8 @@ In Pebblewick
 
 People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is under **Key items** (K), beside your satchel: what it is, whom it is for once they have told you, and who is still waiting for something. Tomorrow it will be something else.
 
+Some people have a trouble that doesn't go away overnight. Nobody will send you anywhere. But you can ask whether there is anything you can do, and what you have done already counts.
+
 The lighthouse stands on the bluff northwest of the town. Follow the signpost from the North Beach road. Anybody may go up. It is a good many stairs, and at the top the view turns with you as you walk round the rail.
 
 Walk northeast from the font to Orris. Approach the tavern straight on and keep steering through the porch. The roof lifts out of your view, and the carpet leads to the other door. Everyone shares the same room. Each person sees the roof open independently.

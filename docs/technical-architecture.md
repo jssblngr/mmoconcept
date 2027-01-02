@@ -1192,6 +1192,16 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.119 · The lost barley
+
+[barley.gd](../game/barley.gd) has the rules and [barley.json](../game/data/barley.json) every word and number. It is made like [refuge.gd](../game/refuge.gd): `offers` says what can be asked, `answer` answers, `remark` is what others say of it once, `hail` how Corrie greets.
+
+- **The questions come from the server** with everything else somebody can be asked (`Services.errands`), so no client knows of them beforehand. An answer counts only if the question was on offer.
+- **Counting** is in `learn` in [wardrobe.gd](../game/wardrobe.gd), which solo play and the server share. `hill` is saved when it isn't nought, read back between 0 and `many`, and never sent. That somebody asked or was thanked are marks among `visits`, which clients have anyway. So the archive number stays.
+- **`thank()`** pays. It doesn't go through `absorb`, because that multiplies with the amulet and throws away what no lesson takes. What fits goes into the lessons under way and the rest into the reserve. `settle` is the part both share: what the Earth is owed.
+- **`Toll`** counts what fell today, for everybody, in the world's memory. A restart forgets it.
+- **Sella's coal** asks `errands.helped` for today (`so_far` in [coal.gd](../game/coal.gd)).
+
 ## 0.118 · Emotes
 
 [The spec](emotes.md) says what they are for. Five files, each with one thing to do:

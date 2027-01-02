@@ -3767,6 +3767,31 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.119 · There was a whole hill
+
+Version 0.119.0, protocol 110, archive 36, tile check `d86ef9b6f557`. Spoilers. [What was decided](decisions.md#2-january--there-was-a-whole-hill)
+
+**Mac route, ten minutes alone** (F5). Solo play has no beta bonus, which is as it should be here.
+1. **Stand about by the Copper Kettle for two minutes.** Do you hear about the barley? Is it funny the second time? Look at the signs on the way: is it the Copper Kettle on all of them, and on the map (M)?
+2. **Talk to Orris and ask what happened to the barley.** Would you know where to go, or that you shouldn't yet?
+3. **Go to Corrie,** at the hole north of the farms (Shift+F12, Go to a place…, **The mouth**), and ask whether there is anything you can do. Then press **K**. Is it clear enough what would help, without a number?
+4. **Fight a dozen of the red ones.** Ask Corrie how it goes after one, after five and after ten. Does it feel like a quest log, or like somebody counting?
+5. **Tell Corrie.** Is the thanks worth the trip? Then go home and talk to Orris, Nib, Hale and Maud.
+6. **With a new traveler:** help five people, then ask Sella about healing. One more should wake the coal the same day.
+7. **After dark, take the coal to Cobb.** Does what he says make you wait, or go and do something else?
+
+**With a friend:** fight them together and see that Corrie thanks you both. Does anybody mention it by name afterwards?
+
+**The question to ask new players,** after their first evening: "What were you going to do next?"
+
+- **`tests/barley.gd`,** six seconds: who can be asked, and what they say at 10, 40 and 320 ranks; that only redjaws count, only those that still teach, never for a game master whom nothing hurts, and for both who fight together; that what was done before asking counts; that the thanks are exactly one lesson in 24 states of somebody's lessons (none under way, under way, nearly over, over, with the amulet, in debt to the Earth, at 0, 3, 40 and 120 ranks) and the books agree after each; that it comes once; gossip, remarks and the key items; saves, seven spoiled ones among them; that a client is never told the count; the coal on 30 days; Cobb's night; Bram's rat; the inn's name in every data file; and solo play with its window.
+- **Found by it while building:** Bram would have said "one more rat" to somebody who had the practice and only hadn't begun a lesson.
+- **Expectations changed on purpose:** `ember` (what Cobb says at night has how long it lasts in it), `earth` (what is said before going to ground) and `chunking` (the version).
+- **Before the change,** on a copy of `3138c6fb`: route, combat, traveler, hunt, replay, settlement, respawn, ember, needs, voyage, training and `life.sh` here, and everything on [GitHub](#tests-that-run-by-themselves). 0 failures.
+- **After it, Linux, Godot 4.7.2, 0 failures:** barley, content, chunking, key_items, ember, needs, training, signs, voyage, born, earth, wire, amulet, gm, strays, fallow, named, sunfire, route, combat, traveler, hunt, replay, settlement, refuge, toll, halfway, hive, haul, loan, moonlight, satchel, tidings and folk. And with a server: life, shared and online. Everything else, `respawn` among it, runs on [GitHub](#tests-that-run-by-themselves).
+- **Looked at** in pictures of the real windows: Orris, Corrie before and after, and the key items. There the line under the title ran off the card, so it is shorter now.
+- **Not tried on a Mac,** and nobody has played it. Whether twelve is the right number is a guess from what they teach.
+
 ## 0.118 · How do you feel?
 
 Version 0.118.0, protocol 109, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)

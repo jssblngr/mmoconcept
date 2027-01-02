@@ -1,0 +1,48 @@
+{
+	"about": "The hill that used to be barley (0.119, barley.gd). keeper stands at the hole and counts the red ones. Somebody may ask whether they can help, and is thanked once for having made them fewer: with what their next lesson takes, no glints. kind is which creatures count, many how many of them, and only those that still teach somebody something. above is the one by the door: whoever it teaches nothing any more is told to look lower down (deep, lower). Nobody is ever told how many are left: waits is what the keeper says by how many it has been, [from how many on, words], in uneven steps. offer, how and tell are what the traveller says. enough is for the log when it is enough and they have been asked. learned comes with the thanks. after: how the keeper greets them from then on, now and then. fewer: how the keeper greets everybody on a day when so many (busy) have fallen. gossip is whom one can ask in the village: far for those with fewer ranks than ready, who shouldn’t go up there yet, near for the rest, since afterwards. remarks: what others say to them about it, each once. wish is how it stands among the key items. No numbers in digits. Saves remember who was asked and thanked, and how many it has been.",
+	"keeper": "holewatch",
+	"kind": "redjaw",
+	"many": 12,
+	"above": "redjaw_worker",
+	"busy": 8,
+	"offer": "Is there anything I can do?",
+	"begin": "Do? I only count. But if a dozen fewer went in, I could sow along the near edge. I’m not asking. I’m saying it where you can hear.",
+	"deep": "Do? I only count. A dozen fewer would be something. Not the ones up here, you’d hardly notice. The ones downstairs. I hear them of an evening.",
+	"how": "Do they still match?",
+	"waits": [
+		[0, "To the last one. I’d have liked to tell you something else."],
+		[1, "I thought I was one short this morning. So I counted again. I was still short!"],
+		[4, "They stopped on the doorstep earlier, as if they’d forgotten something. I think it’s you."],
+		[9, "Hardly. There are gaps in the line now. You can see daylight between them."]
+	],
+	"lower": "You’re past the ones up here, though. It’s lower down they’d be missed.",
+	"tell": "There are a dozen fewer of them now.",
+	"thanks": "They don’t match. They don’t match! Do you know how long they’ve matched? Sit down. I’ll tell you everything I’ve learned from watching them. Nobody’s ever asked.",
+	"learned": "Corrie tells you everything. Some of it is useful.",
+	"enough": "That’s a good few of them. Corrie will have noticed.",
+	"after": [
+		"They match again. It’s all right. I’ve seen them not.",
+		"I’ve started a new page. It says you at the top.",
+		"I keep a handful of barley in my pocket now. In case I get to the edge one day."
+	],
+	"fewer": [
+		"Fourteen out. Eleven in. I’ve counted twice. Somebody’s been busy.",
+		"They don’t match today! I’m trying not to make a fuss.",
+		"The one with the limp is carrying for two. There’s been somebody at them."
+	],
+	"gossip": {
+		"who": "host",
+		"ready": 35,
+		"ask": "What happened to the barley?",
+		"far": "A hill happened to it. Up north, past the farms. There are red ones living in it now, and they’ve got a doorstep. I wouldn’t go and look. Not yet. They come up to your knee, and then they stay there.",
+		"near": "There’s a hill where it grew, past the farms to the north, and red ones in the hill. Corrie’s up there counting them. It was Corrie’s field. Take a hat. You’ll be standing a while.",
+		"since": "Gone, same as ever. But Corrie says they can be made not to match, and that it was you. I don’t know what that means. I’ve put it on the slate behind the bar."
+	},
+	"remarks": [
+		{"who": "host", "line": "Corrie came in, sat on the short stool and said they don’t match. And then smiled. All these years, and I’d never seen the teeth."},
+		{"who": "factor", "line": "I hear there are a dozen fewer mouths up at the barley. If it ever comes down in price, I’ll say that was you. It won’t. But I’ll say it."},
+		{"who": "drillmaster", "line": "Corrie says you stood up there and let them come to you. THAT’S HOW IT’S DONE. Sorry. That’s how it’s done."},
+		{"who": "bonesetter", "line": "Nobody’s been in about their knees since yesterday. That’s your doing, I’m told. What am I meant to do all afternoon?"}
+	],
+	"wish": "A dozen fewer of the red ones"
+}

@@ -13,7 +13,7 @@
 			"ask": "Am I strong enough for the fort?",
 			"offer": "Pay the toll  ·  {toll} glints",
 			"thanks": "That’ll do. It’s good for one crossing, and coming back is free. Stay on the road. If something red runs away from you, don’t follow it.",
-			"poor": "That’s not enough. The toll’s {toll}. Orris buys pelts back in {pebblewick}, if you’ve got any.",
+			"poor": "That’s not enough. The toll’s {toll}. Nib buys pelts back in {pebblewick}, if you’ve got any.",
 			"judged": [
 				[0.0, "No. I’m sorry, but no. The last one your size came back in a barrow. Learn a trade by the coast first, and come and show me."],
 				[0.2, "You’ve been hit by something and got up again. That’s a start. It’s not a fort. Come back when you’ve done it a few hundred times."],

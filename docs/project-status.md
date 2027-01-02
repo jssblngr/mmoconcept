@@ -1,10 +1,24 @@
-# Thrice Owed · POC 0.118.0
+# Thrice Owed · POC 0.119.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## 0.119 · There was a whole hill · 2 January
+
+**Creator direction.** "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." These are the first steps of [the review below](#after-0118--a-review-of-goals--2-january).
+
+**On the branch `claude/blissful-meitner-pfksgt`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118.
+
+- **The village grumbles** about the barley it no longer gets: Nib, Orris, Hale and Maud, to you and to each other. Nobody names the hive.
+- **Orris can be asked.** Below 35 ranks he says to stay away. From 35 he says where Corrie stands.
+- **Corrie would like a dozen fewer.** Any redjaw that still teaches you counts, asked or not. The thanks are one lesson's worth of experience, once, which the amulet doesn't multiply and nothing can swallow. People hear of it by name.
+- **No marker and no count.** Ask how it goes and you get an answer in words. The key items (K) say who wants it.
+- **The inn is the Copper Kettle** everywhere, and nine more small things from the review are put right.
+- **Left as it was: practice still goes to waste once a set of lessons is used up.** That is an older decision of the creator's, and they haven't said yet whether to change it.
+- [Choices](decisions.md#2-january--there-was-a-whole-hill) · [How it works](technical-architecture.md#0119--the-lost-barley) · [Tests and a Mac route](playtesting.md#0119--there-was-a-whole-hill)
+
 ## After 0.118 · A review of goals · 2 January
 
-**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". **Only a page to read. Nothing in the game changed,** and nothing is decided.
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), the rest is undecided.
 
 - **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
 - **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.
