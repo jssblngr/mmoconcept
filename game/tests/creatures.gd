@@ -702,8 +702,8 @@ func payloads():
 	var sent: Dictionary = back[0]
 	for hidden in ["standing","lesson","debt","teaching","threshold"]:
 		check(not sent.has(hidden),"the record a client receives has no %s" % hidden)
-	# One picture, sent and as it arrives. To take one settles whoever comes into view, so
-	# a second can have somebody more in it, at the very edge.
+	# Seen once. Looking gives a creature at rest its exact place, so a second look may find
+	# one more than was sent.
 	var seen: Array = w.snapshot(g)
 	var frame := Protocol.decode_snapshot(Protocol.encode_snapshot(seen,w.habitat.actors),w.habitat.actors)
 	var beasts: PackedFloat32Array = frame[2]

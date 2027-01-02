@@ -140,12 +140,6 @@ func corners(motion):
 # Everybody's ways from spot to spot, walked as the server walks them.
 func ways(motion):
 	var folk := Folk.new(motion)
-	# What stands across the edge of a tile is only known once that one is there. The
-	# server has all those round a traveller.
-	for life in folk.lives.values():
-		for x in [-1,0,1]:
-			for y in [-1,0,1]:
-				motion.ensure_at(life.person.home+Vector2(x,y)*192)
 	var known := {}
 	for life in folk.lives.values():
 		for part in life.hours:

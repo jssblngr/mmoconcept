@@ -37,6 +37,8 @@ class Tile:
 	var loose: Array[Vector3] = []
 	var loose_props: Array[Vector3] = []
 	var collision_ready := false
+	# The same by cell, once somebody walks here (by_cell): circles, props, runs.
+	var cells := []
 	# Client only: its four edges, to meet the distant land with (vista.gd).
 	var rims := {}
 
@@ -432,6 +434,7 @@ static func collide(tile: Tile,around: Dictionary):
 	tile.segments.clear()
 	tile.loose.clear()
 	tile.loose_props.clear()
+	tile.cells = []
 	_shore_into(tile,tile.shore_circles,around)
 	var all_c: Array[Vector3] = []
 	all_c.append_array(tile.prop_circles)
@@ -448,6 +451,47 @@ static func collide(tile: Tile,around: Dictionary):
 			if i<pcount:
 				tile.loose_props.append(all_c[i])
 	tile.collision_ready = true
+
+# What blocks on a tile, sorted by cell for motion.gd to take in whole: circles, props,
+# runs. A cell knows of everything within MARGIN of it. Any thread.
+const CELL := 12.0
+const MARGIN := 3.0
+static func by_cell(tile: Tile) -> Array:
+	var circles_ := {}
+	var props := {}
+	var runs := {}
+	for o in tile.loose:
+		spread(o,circles_)
+	for o in tile.loose_props:
+		spread(o,props)
+	for s in tile.segments:
+		for cell in cells_of_run(s):
+			runs.get_or_add(cell,[]).append(s)
+	return [circles_,props,runs]
+
+static func spread(o: Vector3,into: Dictionary):
+	var reach := o.z+MARGIN
+	var last := floori((o.y+reach)/CELL)
+	for x in range(floori((o.x-reach)/CELL),floori((o.x+reach)/CELL)+1):
+		for y in range(floori((o.y-reach)/CELL),last+1):
+			var cell := Vector2i(x,y)
+			var here = into.get(cell)
+			if here==null:
+				into[cell] = [o]
+			else:
+				here.append(o)
+
+static func cells_of_run(s: AABB) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var reach := Vector2.ONE*(s.position.z+MARGIN)
+	var a := Vector2(s.position.x,s.position.y)
+	var b := Vector2(s.size.x,s.size.y)
+	var lo := Vector2i(((a.min(b)-reach)/CELL).floor())
+	var hi := Vector2i(((a.max(b)+reach)/CELL).floor())
+	for x in range(lo.x,hi.x+1):
+		for y in range(lo.y,hi.y+1):
+			out.append(Vector2i(x,y))
+	return out
 
 # Once every tile is added (eager mode): the shore circles of all of them.
 func shores():

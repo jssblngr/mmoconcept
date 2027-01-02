@@ -2,13 +2,14 @@ extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
 const Weather = preload("res://weather.gd")
+const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Trails = preload("res://trails.gd")
 const Fallow = preload("res://fallow.gd")
 const PITCH := 34.0
 # Where a fresh or departing traveller appears: the arrival marker beside the
 # font (world/map.gd).
-static var START: Vector2 = preload("res://world/map.gd").shared().start_point()
+static var START: Vector2 = Map.shared().start_point()
 var point := START
 var storey := 0  # signed, street level is zero
 var velocity := Vector2.ZERO
@@ -21,7 +22,9 @@ var brake := 46.0
 
 # Immutable after landscape and resident placement. Cells retain original
 # collision order, including neighbors a contact correction could push into.
-const CELL := 12.0
+# The lists in these three are shared with the tiles they come from, and with other
+# walkers: to add to one, put a new one in its place.
+const CELL := Map.CELL
 var circles := {}
 # Straight runs (map.gd segments: capsules) by cell, pushed against before
 # circles, so a wall or the side of a house slides instead of catching.
@@ -31,6 +34,10 @@ var lines := {}
 var props := {}
 # Chunks (192 m tiles) currently indexed into circles/props/lines (0.42).
 var indexed_chunks := {}
+# What stands on a chunk may reach over its edge, by 8.74 m at most (a house at Sinners
+# Refuge), and a push may carry somebody 3 m on. So whoever asks about a place has every
+# chunk this near to it laid out first (lay_out). tests/edges.gd holds the tiles to it.
+const OVER := 12.0
 # What there is on each plot of ground four metres square, by chunk. Most of the
 # land has nothing on it, and nobody need ask there after walls, doorways,
 # causeways, gates and ice at every step. Looked at when somebody first comes
@@ -60,7 +67,7 @@ class Plots:
 		cold.resize(ROW*ROW)
 # The authored tile world (world/map.gd). Its edges and painted water hold
 # for every motion; its circles join the cell index in index_map or index_chunk.
-var map = preload("res://world/map.gd").shared()
+var map = Map.shared()
 var fallback: Array = []
 # Residents standing about, as circles (folk.gd keeps this list; it changes
 # as they come and go, so it is never baked or indexed). One list is shared
@@ -85,7 +92,7 @@ func index_map():
 	for o in obstacles:
 		index_circle(o)
 		index_circle(o,props)
-	map = preload("res://world/map.gd").shared()
+	map = Map.shared()
 	fallback = []
 	if map.lazy:
 		# Boot fast: index only the 3x3 chunk neighbourhood around start_point.
@@ -111,12 +118,11 @@ func index_chunk(key: Vector2i):
 	if tile==null:
 		return
 	indexed_chunks[key] = tile
-	for o in tile.loose:
-		index_circle(o)
-	for o in tile.loose_props:
-		index_circle(o,props)
-	for s in tile.segments:
-		index_line(s)
+	if tile.cells.is_empty():
+		tile.cells = Map.by_cell(tile)    # unless it was done ahead (world/ahead.gd)
+	take_in(tile.cells[0],circles)
+	take_in(tile.cells[1],props)
+	take_in(tile.cells[2],lines)
 	plots[key] = Plots.new(tile)
 	look_again(key)
 
@@ -125,12 +131,9 @@ func evict_chunk(key: Vector2i):
 	if tile==null:
 		return
 	indexed_chunks.erase(key)
-	for o in tile.loose:
-		_unindex_circle(o,circles)
-	for o in tile.loose_props:
-		_unindex_circle(o,props)
-	for s in tile.segments:
-		_unindex_line(s)
+	take_out(tile.cells[0],circles)
+	take_out(tile.cells[1],props)
+	take_out(tile.cells[2],lines)
 	plots.erase(key)
 	look_again(key)
 
@@ -161,6 +164,10 @@ func survey(there: Plots,at: int) -> int:
 	var corner: Vector2 = map.origin(tile.key)+Vector2(at%ROW,at/ROW)*PLOT
 	var middle := corner+Vector2.ONE*PLOT*.5
 	var area := Rect2(corner,Vector2.ONE*PLOT)
+	# Once it is known there is nothing here, nobody asks again. So first whatever might
+	# reach in from the next chunk.
+	if map.lazy:
+		lay_out(area)
 	var wide := area.grow(2.5)
 	var marks := SEEN
 	if not walls.is_empty() or not map.lazy:
@@ -181,9 +188,7 @@ func survey(there: Plots,at: int) -> int:
 		if about.has(key):
 			continue
 		if not map.tiles.has(key):
-			# Beyond the edge of the land, or not here yet, and then it is looked
-			# at again when it is.
-			return ANYTHING
+			return ANYTHING      # beyond the edge of the land
 		about[key] = map.tiles[key]
 	for y in range(-2,int(PLOT)+3):
 		for x in range(-2,int(PLOT)+3):
@@ -217,65 +222,61 @@ func survey(there: Plots,at: int) -> int:
 	there.marks[at] = marks
 	return marks
 
+# Lay out all there is about a place, over the edge of its chunk as well. Cheap where
+# that is done already, and that is nearly always: a client does it ahead of its
+# traveller (world/ahead.gd) and the server round everybody (world.gd wake_chunks).
 func ensure_at(p: Vector2):
 	if not map.lazy:
 		return
-	var k: Vector2i = map.key_at(p)
-	if map.has_chunk(k) and not indexed_chunks.has(k):
-		index_chunk(k)
+	var there: Plots = plots.get(Vector2i(floori(p.x/Ground.TILE),floori(p.y/Ground.TILE)))
+	if there and there.marks[int(p.y/PLOT)%ROW*ROW+int(p.x/PLOT)%ROW]:
+		return                   # looked over, and so laid out first (survey)
+	lay_out(Rect2(p,Vector2.ZERO))
+
+func lay_out(area: Rect2):
+	var from: Vector2i = map.key_at(area.position-Vector2.ONE*OVER)
+	var to: Vector2i = map.key_at(area.end+Vector2.ONE*OVER)
+	for y in range(from.y,to.y+1):
+		for x in range(from.x,to.x+1):
+			var key := Vector2i(x,y)
+			if not indexed_chunks.has(key):
+				index_chunk(key)
+
+func take_in(theirs: Dictionary,into: Dictionary):
+	for cell in theirs:
+		var here = into.get(cell)
+		into[cell] = theirs[cell] if here==null else here+theirs[cell]
+
+func take_out(theirs: Dictionary,from: Dictionary):
+	for cell in theirs:
+		var here = from.get(cell)
+		if here==null:
+			continue
+		if is_same(here,theirs[cell]):
+			from.erase(cell)
+			continue
+		var left: Array = here.duplicate()
+		for o in theirs[cell]:
+			left.erase(o)
+		if left.is_empty():
+			from.erase(cell)
+		else:
+			from[cell] = left
+
+# One thing by itself, not from a chunk.
+func index_circle(o: Vector3,into:=circles):
+	var its := {}
+	Map.spread(o,its)
+	take_in(its,into)
 
 func _unindex_circle(o: Vector3,from: Dictionary):
-	var center := Vector2(o.x,o.y)
-	var reach := Vector2.ONE*(o.z+3)
-	var lo := cell_at(center-reach)
-	var hi := cell_at(center+reach)
-	for x in range(lo.x,hi.x+1):
-		for n in range(lo.y,hi.y+1):
-			var key := Vector2i(x,n)
-			var arr = from.get(key)
-			if arr:
-				arr.erase(o)
-				if arr.is_empty():
-					from.erase(key)
-
-func _unindex_line(s: AABB):
-	var r := s.position.z+3
-	var lo := cell_at(Vector2(minf(s.position.x,s.size.x)-r,minf(s.position.y,s.size.y)-r))
-	var hi := cell_at(Vector2(maxf(s.position.x,s.size.x)+r,maxf(s.position.y,s.size.y)+r))
-	for x in range(lo.x,hi.x+1):
-		for n in range(lo.y,hi.y+1):
-			var key := Vector2i(x,n)
-			var arr = lines.get(key)
-			if arr:
-				arr.erase(s)
-				if arr.is_empty():
-					lines.erase(key)
-
-func index_circle(o: Vector3,into:=circles):
-	index_into(o,into)
-
-static func index_into(o: Vector3,into: Dictionary):
-	var center := Vector2(o.x,o.y)
-	var reach := Vector2.ONE*(o.z+3)
-	var lo := ((center-reach)/CELL).floor()
-	var hi := ((center+reach)/CELL).floor()
-	for x in range(int(lo.x),int(hi.x)+1):
-		for n in range(int(lo.y),int(hi.y)+1):
-			var key := Vector2i(x,n)
-			if not into.has(key):
-				into[key] = []
-			into[key].append(o)
+	var its := {}
+	Map.spread(o,its)
+	take_out(its,from)
 
 func index_line(s: AABB):
-	var r := s.position.z+3
-	var lo := cell_at(Vector2(minf(s.position.x,s.size.x)-r,minf(s.position.y,s.size.y)-r))
-	var hi := cell_at(Vector2(maxf(s.position.x,s.size.x)+r,maxf(s.position.y,s.size.y)+r))
-	for x in range(lo.x,hi.x+1):
-		for n in range(lo.y,hi.y+1):
-			var key := Vector2i(x,n)
-			if not lines.has(key):
-				lines[key] = []
-			lines[key].append(s)
+	for cell in Map.cells_of_run(s):
+		lines[cell] = lines.get(cell,[])+[s]
 
 func share_map(other):
 	obstacles = other.obstacles
@@ -913,6 +914,7 @@ func clear_spot(p: Vector2,level:=storey) -> bool:
 	elif level!=0:
 		return false
 	if level==0 and frozen(p):
+		ensure_at(p)
 		return not props.get(cell_at(p),[]).any(func(o): return p.distance_to(Vector2(o.x,o.y))<o.z-.001)
 	if not map.covers(p) or map.blocked(p):
 		return false
@@ -932,7 +934,7 @@ func clear_spot(p: Vector2,level:=storey) -> bool:
 # are clear themselves. Each circle and run is asked how near the way comes to it, so
 # nothing slips between two places looked at, and a long way costs hardly more than a
 # short one. Painted water needs no asking: along every bank there are circles or runs.
-const PIECE := 3.0           # a cell knows of everything this near to it (index_into)
+const PIECE := Map.MARGIN    # a cell knows of everything this near to it
 func clear_way(a: Vector2,b: Vector2) -> bool:
 	var n := maxi(1,ceili(a.distance_to(b)/PIECE))
 	for i in n:
