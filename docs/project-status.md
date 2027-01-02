@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off." So a ring on the character that fills "over a second or so" in place of E, and "an 8 way direction minigame", "just marginally more challenging".
 
-**On the branch `claude/beautiful-mccarthy-0hb769`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112. Archive 36 and tile check `d86ef9b6f557` as in 0.120.0. Nothing about a traveller is saved differently.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112. Archive 36 and tile check `d86ef9b6f557` as in 0.120.0. Nothing about a traveller is saved differently.
 
 ![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
 
