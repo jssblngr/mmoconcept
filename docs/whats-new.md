@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.119 · Hair like hair · 2 January 2027
+
+![Before, and now](art/looks/hair/before-and-after.jpg)
+
+- **Every hairstyle is made again,** for all ten haired travellers. Long hair falls in many fine locks, turns over the head and ends in points. It shines along the crown as you move.
+- **Curls are curls.** Tight coils, Ringlets, High cloud, the Mop and Bound curls are little springs now.
+- **The Kerchief is a band,** with the curls behind it and a fringe in front.
+- **Plaits go over and under,** and locs are round all the way up.
+- **You keep the hairstyle you have,** and its colour. Plash's mirror has new pictures of all of them.
+- **Nobody has to update together.**
+
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)

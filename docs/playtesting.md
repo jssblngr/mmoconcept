@@ -3767,6 +3767,25 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.119 · Hair like hair
+
+Only looks: version 0.119.0, protocol 110, archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#hair-by-hair)
+
+**Mac route, five minutes alone** (F5).
+1. **Your own traveller first.** Zoom in and turn round slowly. Does it look like hair? Does the shine move with you?
+2. **Plash's mirror.** Try Long and loose, Loose waves and Tight coils. Then a Halfling woman with the Kerchief, which is what her first face comes with.
+3. **Run, turn hard and stop,** with long hair. Does it stay on the shoulders? Does anything come through the cloak?
+4. **Raise the hood and lower it.**
+5. **Stand where there are most people** and watch the frame rate (F8, if you like numbers). Hair has nearly twice the triangles it had, and this is the one thing Linux can't tell.
+6. **Zoom right out.** Can you still tell who has which hair?
+
+- **On Linux with Godot 4.7.2,** [GitHub's full run](https://github.com/jssblngr/mmoconcept/actions/runs/53278111308) is green: every suite and playing together. Here as well, 0 failures: the seven gameplay suites, hair, guise, clothes, worn, cast, crowd, hooded, folk, tibb, character_studio, water, voyage and select, and `tools/life.sh`. Before the change: GitHub's full run on `main`.
+- **`crowd` went red on the way, and was right.** The Frosk crowns have a shader of their own now, and nobody wore it behind the loading screen, so the first Frosk in sight would have cost a hitch. One does now (`firsts.gd`).
+- **`tests/cast.gd` allows a townsperson 32,000 triangles,** where it allowed 30,000. Seren, Rook and Ansel need it. That is a choice, and not a fault put right: [why](decisions.md#2-january--hair-like-hair).
+- **`tests/clothes.gd` asks for loose hair to lie all the way down on plate,** and plaits part of the way. **`tests/hair.gd`** also checks that every hair says which way it runs, in both places it is written. 3,144 checks.
+- **Looked at in pictures:** every style on every body from the front, three-quarters, the side and behind. Long hair and plaits over a shirt, a coat, a cloak, mail, plate and a tabard. Running, swinging, hooded and under a helm. At the size of play. All ten pages of the mirror.
+- **Not seen:** anything on a Mac. It draws hair another way than Linux does here, and the gloss most of all. Frame rate in a crowd.
+
 ## After 0.119 · A new shirt, and faces for the Alder men
 
 Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)

@@ -1,5 +1,5 @@
 """Boards of the women's hair and what is worn in it, as the game wears them:
-    python3 tools/looks/hair_women.py out.jpg halfling_f:1 --styles 22,24 [--ornaments 0,1] [--views front,three,side,back] [--cell 420]
+    python3 tools/looks/hair_women.py out.jpg halfling_f:1 --styles 22,24 [--ornaments 0,1] [--views front,three,side,back] [--cell 420] [--wear plate_chest,flax,slate]
 A row for every look and a column for every view. Import once first. GODOT is the 4.7.2 editor.
     python3 tools/looks/hair_women.py boards [bodies ornaments play motion scarves hats]      # those in docs/art/looks/hair"""
 import argparse, json, os, re, subprocess, sys, tempfile
@@ -136,5 +136,6 @@ if __name__ == "__main__" and sys.argv[1:2] == ["boards"]:
     for name in sys.argv[2:] or ["bodies", "ornaments", "playing", "motion", "scarves", "hats"]: globals()[{"play": "playing"}.get(name, name)]()
 elif __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("who"); a.add_argument("--styles", default="0"); a.add_argument("--ornaments", default="0"); a.add_argument("--views", default="front,three,side,back"); a.add_argument("--cell", type=int, default=420)
-    a.add_argument("--tone", type=int, default=0); a.add_argument("--wide", type=float); a.add_argument("--up", type=float); n = a.parse_args(); more = {k: v for k, v in (("wide", n.wide), ("up", n.up)) if v is not None}
+    a.add_argument("--tone", type=int, default=0); a.add_argument("--wide", type=float); a.add_argument("--up", type=float)
+    a.add_argument("--wear", help="cut,shirt,legs,boots as traveler.gd's dress takes them, to see the hair lie on it"); n = a.parse_args(); more = {k: v for k, v in (("wide", n.wide), ("up", n.up), ("wear", n.wear and n.wear.split(","))) if v is not None}
     o = sheet(looks(n.who.split(","), [int(x) for x in n.styles.split(",")], [int(x) for x in n.ornaments.split(",")], n.views.split(","), n.tone, **more), n.cell); Path(n.out).parent.mkdir(parents=True, exist_ok=True); o.save(n.out, quality=86); print(n.out, o.size)

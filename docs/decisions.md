@@ -2455,3 +2455,15 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **One shirt in every colour.** All plain dyes and the healer's linen are the same cut, so a dye stays only a colour. It has a belt and a laced slit, after the sheet it was painted from.
 - **Only the plain shirt is tucked in.** The fine shirt and the quilted coat are cut to hang, and would each need a second shape.
 - **Hair goes half-way down over a cloak** and not all the way. All the way it sinks into the cloth, and not at all it stands out in front.
+
+## 2 January · Hair like hair
+
+The creator wanted hair that looks like hair, the long styles first. [What was made](art/looks/hair/README.md#hair-by-hair)
+
+- **More locks, not a new way of drawing hair.** Real strands, or shells of fur, would look finer still and cost far more on an M1 Air. Narrow locks laid over each other go through everything that is there: the guise, the hood, the swing, the ornaments.
+- **The gloss is worked out, not painted.** A painted one stays where it is when the head turns, and that is what made the old hair look like a helmet.
+- **Twice the triangles, knowingly.** Curls can't be had for less. Should a crowd turn out slow, the answer is a simpler piece for the play view, not poorer hair in the mirror.
+- **Loose hair lies fully on armour, plaits only part of the way.** All the way, two plaits went in under a tabard. Part of the way, mail came through loose hair at the nape.
+- **A townsperson may be 32,000 triangles,** not 30,000. Three are over the old limit: Seren, Rook and Ansel. Thinner hair on them was the other way.
+- **No simpler hair at a distance yet.** Godot makes some by itself but never finds them good enough to use. That was so before as well.
+- **The same numbers and names.** Nobody's traveller changes hairstyle.

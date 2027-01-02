@@ -2,6 +2,23 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.119 · Hair like hair · 2 January
+
+**Creator direction.** "I'd like for you to improve the overall quality of hair - particularly the long hair styles. They still seem very low quality, blocky, etc. Lets make them much more hair-like. Also the first female halfling hair, the curly hair w/ the headband underneath, doesn't work or look right at all."
+
+On `claude/bold-wozniak-hotypf`, not on `main`. It is built on [the new shirt and the Alder faces](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january), so they come along with it. Built and tested on Linux, not tried on a Mac. Only looks change: version, protocol, archive and tile check as in 0.119, no save, and nobody has to update together.
+
+![Before, and now](art/looks/hair/before-and-after.jpg)
+
+- **All 118 pieces are made again,** on all ten haired bodies, and the hair of Chum and Tibb. The list, the numbers and what is saved are as they were. The Frosk crowns are untouched.
+- **Long hair is about two hundred narrow locks** in place of some eighty broad strips. They fan out from the crown, turn over the head, go over a shoulder together and end in points. Over mail, plate and a tabard too.
+- **Gloss runs across the hairs,** a band that moves as they turn.
+- **Curls are springs, plaits go over and under, locs are round.** The creator, of the flat curls in an early test: "this one from your test sheet does not look good at all :)"
+- **The Kerchief is right:** a band over the hairline, a fringe before it and the curls behind.
+- **The price:** hair is 4,800 triangles on average where it was 2,600, all of them drawn at any distance, as before. A whole traveller is at most about 29,700, and a townsperson with a beard and a spear 31,900: the test for them allowed 30,000 and allows 32,000 now. **The M1 Air has to say whether a crowd still runs smoothly.**
+- **Next, at the creator's word:** five more hairstyles for each people, in a session of its own.
+- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#after-0119--hair-like-hair)
+
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January
 
 **Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"

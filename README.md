@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.119 · Hair like hair.** Every hairstyle is made again, lock by lock. Long hair falls and shines, curls are curls, and the Kerchief is a band at last.
+
 **After 0.119 · A new shirt, and faces for the Alder men.** A plain shirt made new for everybody, tucked into skirts. Better faces for the Alder men, whole necks, and long hair that lies on your shoulders.
 
 **0.119 · There was a whole hill.** Pebblewick grumbles about its barley, and somebody further north could do with a hand. The inn is the Copper Kettle, on its signs too.

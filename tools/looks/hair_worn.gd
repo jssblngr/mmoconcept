@@ -1,7 +1,8 @@
 extends SceneTree
 # Pictures of whole looks as the game wears them, standing, running or swinging, with the hair
 # and what is worn in it moving. Run by hair_women.py.
-# jobs {cols, cell, items: [{body, guise: [ten numbers], turn, pitch, wide, up, full, hood, hat: name, run: seconds, swing: seconds}]}
+# jobs {cols, cell, items: [{body, guise: [ten numbers], turn, pitch, wide, up, full, hood, hat: name, wear: [cut, shirt, legs, boots], run: seconds, swing: seconds}]}
+# wear: what traveler.gd's dress takes, to see hair lie on it. Without it they wear what their guise says.
 # hat: one of headgear.gd's put on there, to see what it would have to clear.
 # wide: how many heads across. up: how far up the head to look, in heads. full: the whole of them, from the game's own height.
 const Traveler = preload("res://traveler.gd")
@@ -46,9 +47,15 @@ func go():
 		var s := Traveler.new()
 		s.set_body(body)
 		glass.add_child(s)
-		s.dress("","","flax")
-		s.arm("")
-		s.set_guise(Array(w.guise).map(func(n): return int(n)))
+		s.geared = w.has("wear")
+		if s.geared:
+			s.set_guise(Array(w.guise).map(func(n): return int(n)))
+			s.dress(w.wear[0],"",w.wear[1],w.wear[2],w.wear[3] if w.wear.size()>3 else "")
+			s.arm("")
+		else:
+			s.dress("","","flax")
+			s.arm("")
+			s.set_guise(Array(w.guise).map(func(n): return int(n)))
 		var bones: Skeleton3D = s.skeleton
 		if w.get("hood",false):
 			s.raise_hood(true)

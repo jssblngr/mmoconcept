@@ -32,6 +32,7 @@ All 118 pieces are made again, on all ten bodies. The list, the numbers and what
 - **Curls are curls.** Tight coils, Ringlets, High cloud, the Mop and Bound curls are made of little springs, with dark between them, in place of flat cards with a curl painted on. The creator, of the cards: "this one from your test sheet does not look good at all :)"
 - **The Kerchief is a band, with the curls behind it.** It lies over the hairline, a fringe of curls comes out in front, the rest is heaped behind it, and it is knotted at the nape with two short ends. The band had been under the curls.
 - **Plaits** have strands that go over and under each other, and lie on the shoulder.
+- **Loose hair goes over a shoulder as one.** It was laid lock by lock on what they wear, and on a Dwarf's broad shoulder the locks crossed. It lies over mail, plate and a tabard as it does over a shirt.
 - **Locs** keep their round shape where they start. On a Knott they were pressed flat at the rim of the bare crown.
 
 The Frosk crowns keep the look they had, with a shader of their own (`crest.gdshader`).
@@ -219,7 +220,8 @@ That shape also tidies two styles for the Dwarf man's shaved faces. In Tousled a
 1. **The clean head.** `python3 hair_head.py bald <body>` cuts the painted hair away along an outline drawn by hand for each head, and closes it with one smooth skull. The skin round the edge is carried on across it. Eight get a new ear; the elves keep theirs. Tails, plaits and ribbons painted over the clothes are taken off and the cloth beneath is made from the cloth to either side.
 2. **The hair.** `python3 hair_build.py human_m:1,7` grows a style on a body. Each style is a form the hair makes as a whole, then rings of locks combed along it, the last over the ones before. The form comes from that body's skull, ears, shoulders and cape, so one description fits every people. `hair_strands.py` paints the sheet of locks, which takes half a minute, and only needs running to change it.
    The women's own are in `hair_styles_women.py`.
-   **Then lay it on the clothes,** if it reaches below the jaw. From `game`: `godot --headless -s ../tools/looks/hair_shirt.gd -- <folder> [bodies]`, then `python3 ../tools/looks/hair_shirt.py <folder> halfling_f:13,24 elf_f`, and import. All hair is made to lie on the cloak each figure is painted in, and stood out in the air over a shirt. This adds a second shape to the piece, and [hair.gd](../../../../game/hair.gd) says how much of it is used: all of it over a shirt, part of it over a cloak, plate or a tabard. **Run it again after a new shirt.**
+   **Then lay it on the clothes,** if it reaches below the jaw. From `game`: `godot --headless -s ../tools/looks/hair_shirt.gd -- <folder> [bodies]`, then `python3 ../tools/looks/hair_shirt.py <folder> halfling_f:13,24 elf_f`, and import. All hair is made to lie on the cloak each figure is painted in, and stood out in the air over a shirt. This adds a second shape to the piece, and [hair.gd](../../../../game/hair.gd) says how much of it is used: all of it over a shirt, half of it over a cloak. Plaits and tails (`TIED`) also come only part of the way over plate or a tabard, or they go in under it. **Run it again after a new shirt, and whenever a long style is built again:** building leaves it out. What is laid twice must come out with the same corners, so a count that depends on where hair lies goes through `again()`.
+   **Which way a hair runs** is in the piece twice, as the tangent and as a second UV. Godot 4.7.2 with OpenGL drops the tangent of a piece that has shapes none of which is in use. There the shader reads the second UV. A Mac uses the tangent.
 3. **The crests.** `python3 hair_crest.py thoom_m thoom_f`, along the middle line of the head.
 4. **What is worn in it.** `python3 hair_ornaments.py` paints the one picture and shapes the small pieces, and only needs running to change them. `python3 hair_places.py human_f` finds the places on every style of a body: run it whenever a woman's hair is built again. `GIVES` in it says which places a style has. `ornament.gd` puts the pieces together in the game.
 5. **The mirror's pictures.** From `game`, after an import: `xvfb-run -a godot --rendering-driver opengl3 -s ../tools/looks/hair_portraits.gd -- human_f`. Then import again.
@@ -233,19 +235,19 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | | |
 | --- | --- |
-| Pieces | 118 of hair, 1,008 to 8,662 triangles and 4,700 on average. Before 2 January the most was 3,481 and the average 2,600 |
+| Pieces | 118 of hair, 1,008 to 8,896 triangles and 4,800 on average. Before 2 January the most was 3,481 and the average 2,600 |
 | Ornaments | 256 triangles at most, put together from shared pieces |
 | Pictures | one 2048 sheet of locks shared by all hair, one 512 sheet shared by all crowns, one 512 sheet shared by all ornaments, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair. An ornament is one more |
-| Files in the repository | 52 MB, 42 before. Each point takes fewer bytes now, or it would be far more |
+| Files in the repository | 62 MB, 44 before. Each point takes fewer bytes now, or it would be far more |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |
 | Human man | 20,031 | 19,524 | 27,772 (+39%) |
 | Human woman | 19,784 | 17,241 | 25,425 (+29%) |
-| Elf man | 20,027 | 19,369 | 27,961 (+40%) |
-| Elf woman | 19,657 | 20,833 | 29,495 (+50%) |
-| Dwarf man | 20,112 | 19,884 | 27,312 (+36%) |
+| Elf man | 20,027 | 19,369 | 28,205 (+41%) |
+| Elf woman | 19,657 | 20,833 | 29,729 (+51%) |
+| Dwarf man | 20,112 | 19,884 | 27,678 (+38%) |
 | Dwarf woman | 19,194 | 17,687 | 25,969 (+35%) |
 | Halfling man | 19,347 | 13,470 | 21,910 (+13%) |
 | Halfling woman | 19,551 | 13,231 | 21,599 (+10%) |
@@ -253,11 +255,11 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Zo woman | 19,369 | 21,192 | 28,960 (+50%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
-The heaviest are Tight coils on most and To the waist on the Elf woman. The usual style is half of that.
+The heaviest are Tight coils on most, To the waist on the Elf woman, Half up on the Elf man and Long and loose on the Dwarf man. With a full beard and a spear, a townsperson comes to 31,900: `tests/cast.gd` allowed 30,000 and allows 32,000 now. The usual style is half of that.
 
 **All of it is drawn at any distance.** Godot makes simpler meshes on import, but judges them too rough to use as near as the game ever looks, for this hair and for the last. A crowd of a hundred is about 200,000 triangles more than it was. That is little for an M1, but it has not been measured there. If it ever matters, simpler pieces of our own for the play view are what to make.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 3,026 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks close enough for a hat, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, that plaits and locs stay round, each measured against itself, that no lock is dragged long on an even head, and that every hair says which way it runs. `tests/guise.gd` checks every ornament with every style it is offered with, and the scarf's colours, 18,654 checks in all. `tests/traveler.gd` and `tests/voyage.gd` pass too, and so do `tools/online.sh` and `tests/select.gd`. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 3,144 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks close enough for a hat, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, that plaits and locs stay round, each measured against itself, that no lock is dragged long on an even head, and that every hair says which way it runs, twice over (below). `tests/guise.gd` checks every ornament with every style it is offered with, and the scarf's colours, 18,654 checks in all. `tests/traveler.gd` and `tests/voyage.gd` pass too, and so do `tools/online.sh` and `tests/select.gd`. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 
@@ -267,7 +269,10 @@ The heaviest are Tight coils on most and To the waist on the Elf woman. The usua
 - **At the collar** of both elves, the Dwarf woman, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front. Her neck was open under her painted plaits: it now has skin behind the join, and the join itself can still be seen close up.
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
 - **Thinning on a painted head** has a faint shadow on the bare crown, where the painted man's hair was. New faces do not.
-- **Over a hood that hangs down,** the Dwarf man's long hair still has the top of it coming through behind, less than before.
+- **Over a hood that hangs down,** long hair goes into the hood at the back, and the Dwarf woman's comes out again on either side of it.
+- **Over plate and a tabard,** a strip of the collar shows through at the nape of some long styles, a few millimetres high. Loose ends of Loose waves sink into a backplate.
+- **Under a helm,** a few tips of the Knott woman's High cloud come through the brim behind.
+- **The Dwarf man's locs** stand apart over his shoulders, and the shirt shows between them.
 - Hair does not collide with anything as it swings. In a hard turn a tail can pass through a raised arm.
 - On today's painted human woman, her ponytail comes through the back of the raised hood. That is as it was and has not been touched. Her new styles do not.
 
