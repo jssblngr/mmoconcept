@@ -25,11 +25,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
 - **The five Alder men were made again.** They had missed what later faces got: [what was done](art/looks/faces/README.md). Their beards were grown again on the new jaws, which the old ones stood up to 13 mm off.
-- **Necks:** the Alder man's, the Human man's, the Alder woman's and the Halfling woman's. No collar leaves pale chips of throat out any more, on anybody.
+- **Necks:** the Alder man's, the Human man's, the Alder woman's and the Halfling woman's. No collar leaves pale chips of throat out any more, on anybody. The Frosk man's collar lies down under his throat, which used to come through it, and the fine shirt has no painted skin in its open neck.
 - **One plain shirt for all fourteen bodies,** under every plain dye and the healer's linen. It goes into the waistband of both skirts.
 - **Long hair lies on what is worn:** all the way down on a shirt, part of the way over a cloak, plate or a tabard. Ribbons and beads go along.
 - **Hands hang outside the clothes.** "the frosk woman from your sheet has her left hand hidden inside the skirt": hers, and a little of everybody's left one. A flap on her left sleeve is gone too.
-- **Still open:** the fine shirt and the quilted coat hang over a skirt as before. Under a cloak the Alder man's and the Minou man's shirts stand open at the throat.
+- **Still open:** the fine shirt and the quilted coat hang over a skirt as before. The Frosk man's throat still comes through the collars of the quilted coat, the leather and the mail, as it did before. Under a cloak the Alder man's and the Minou man's shirts stand open at the throat.
 - [How it was made, and its flaws](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#after-0119--a-new-shirt-and-faces-for-the-alder-men)
 
 ## 0.119 · There was a whole hill · 2 January
