@@ -3764,6 +3764,17 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.115.2 · Half for fish
+
+Version 0.115.2, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+
+**Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
+
+- **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
+- **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
+- **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
+RESULTS
+
 ## 0.115.1 · What things cost
 
 Version 0.115.1, protocol 106, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--what-things-cost)

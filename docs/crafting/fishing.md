@@ -99,15 +99,15 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 
 | Glints in an hour, what was used up taken off | Bread | Bait | Lure |
 | --- | ---: | ---: | ---: |
-| Beach, skill 5 | 30 | −68 | *Tarn won't sell one yet* |
-| River by day, skill 20 | 50 | −41 | 52 |
-| River at night, skill 30 | 59 | −44 | 57 |
-| Pier, skill 28, only just able to hold a pollock | 52 | −59 | −49 |
-| Pier, skill 45 | 66 | −65 | 78 |
+| Beach, skill 5 | 15 | −86 | *Tarn won't sell one yet* |
+| River by day, skill 20 | 25 | −62 | 23 |
+| River at night, skill 30 | 29 | −70 | 25 |
+| Pier, skill 28, only just able to hold a pollock | 26 | −80 | −71 |
+| Pier, skill 45 | 33 | −91 | 39 |
 
-*Bait measured again on 2 January, at ten glints for twenty: it was 26, 33, 44, 33 and 40. Bread came out as before.*
+*Measured again in 0.115.2, with fish at half of what they fetched and bait at ten glints for twenty. Until 0.115.1 bread brought 30, 50, 59, 52 and 66.*
 
-**Dearer bait doesn’t make fishing pay less,** because bread is free and earns what it always did. It makes bait a way to spend glints on learning. What would lower the income is what Nib pays (`lots`), or how often fish bite.
+**Dearer bait didn’t make fishing pay less,** because bread is free. It made bait a way to spend glints on learning. What Nib pays (`lots`) did, in 0.115.2. A lure is worth its glint now only to somebody who loses very few.
 
 **A lure is a gamble with a fish you can only just hold.** At skill 28 the slow bot lost 31 lures to pollock in twenty minutes. A person would stop after two. It isn't a trap, because the line reddens and Tarn says what a lost line costs, but it is the first thing to ask after a playtest. *One run each, so a few fish either way are chance.*
 
@@ -145,25 +145,34 @@ Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), 
 
 | After | Landed | Lost | Glints | Newly ready for |
 | --- | ---: | ---: | ---: | --- |
-| 10 to 15 minutes | 32 to 47 | 11 to 17 | 5 to 9 | brook trout |
-| 35 minutes | 110 | 40 | 21 | eel |
-| 1 hour | 181 | 76 | 35 | |
-| 1 hour 50 | 385 | 82 | 90 | pollock |
+| 10 to 15 minutes | 32 to 47 | 11 to 17 | 2 to 4 | brook trout |
+| 35 minutes | 110 | 40 | 10 | eel |
+| 1 hour | 181 | 76 | 17 | |
+| 1 hour 50 | 385 | 82 | 44 | pollock |
 
 With the ash rod even the slow one is ready for eels after 30 minutes and pollock after 1 hour 45. Most of the lost ones are pollock, and Old Arrears taking a small fish.
 
-**What fish are worth, 0.84.1.** *Creator:* "Lower fish prices". Nib takes them by the so many: a glint for five chub, mackerel or flounder, for three brook trout or eels, and for two pollock. What is left over stays in the satchel. The numbers are the prototype's, chosen so that an hour of fishing pays about what an hour of hunting does.
+**What fish are worth, 0.115.2.** *Creator:* "lower what Nib pays for fish", after "fishing is too profitable". Nib and Marl give half of what they did. How much less is the prototype's, chosen so that fishing stays within what a newcomer's hunting brings.
+
+| For one glint | Until 0.115.1 | Now |
+| --- | ---: | ---: |
+| Chub, mackerel, flounder | 5 | 10, which is one full space |
+| Brook trout, eel, cusk | 3 | 6 |
+| Pollock, landlocked salmon | 2 | 4 |
+| Togue | 1 | 2 |
+
+What is left over stays in the satchel. *Selling by the so many began in 0.84.1, when the creator first said "Lower fish prices".*
 
 | Bots, never stopping | Glints in an hour |
 | --- | ---: |
-| Somebody new, first hour | 30 to 35 |
-| The same, second hour | 43 to 66 |
-| Somebody skilled, at the pier (45 or 85 of 100) | 70 to 74 |
+| Somebody new, first hour | 15 to 17 |
+| The same, second hour | 32 |
+| Somebody skilled, at the pier (45 of 100) | 33 to 34 |
 | [Hunting](weapons.md#what-a-bought-one-costs), somebody new | 10 to 35 |
 | Hunting, 50 ranks | 20 to 59 |
 | Hunting, 200 ranks | 33 to 108 |
 
-Before, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
+From 0.84.1 to 0.115.1 it was 30 to 35 in the first hour and 70 to 74 for somebody skilled. Before that, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
 
 One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.12 to 0.15 ms a tick.
 

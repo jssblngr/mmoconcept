@@ -1,6 +1,16 @@
-# Thrice Owed · POC 0.115.1
+# Thrice Owed · POC 0.115.2
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.115.2 · Half for fish · 2 January
+
+**Creator direction.** "lower what Nib pays for fish".
+
+**On `claude/nifty-carson-tch4cg`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.115.2`, protocol 107, archive 36 and tile check `d86ef9b6f557` as in 0.115.
+
+- **Fish fetch half.** Ten small ones for a glint, where it was five. An hour of fishing without a pause brings 15 to 33 glints, where it was 30 to 66. A newcomer's hunting brings 10 to 35.
+- **Half is a stand-in,** because the creator named no number. It is `lots` in items.json.
+- [Choices, and what is still open](decisions.md#2-january--half-for-fish) · [Tests and a Mac route](playtesting.md#01152--half-for-fish)
 
 ## 0.115.1 · What things cost · 2 January
 

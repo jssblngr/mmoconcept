@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.115.2 · Half for fish · 2 January 2027
+
+- **Fish fetch half of what they did,** from Nib and from Marl. Ten chub, mackerel or flounder make a glint, six trout, eels or cusk, four pollock or salmon, and two togue.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.115.1 · What things cost · 2 January 2027
 
 - **Mantles and capes are no longer for sale.** One day they will stand for something. If you have one, it is yours to keep and to wear.
