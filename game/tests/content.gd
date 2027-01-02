@@ -247,13 +247,17 @@ func _initialize():
 	caught(supper_problems,['"bonesettr"','Did you mean "bonesetter"'],"somebody who isn’t there")
 	caught(supper_problems,["should not show numbers"],"a number in what is said")
 	var ailing := raw("ailing")
-	ailing.tables[0][0].mended = "x".repeat(120)
-	ailing.tables[1][0].who = ailing.teller
-	ailing.left = 2
+	ailing.people[0].falls[0].up = "x".repeat(120)
+	ailing.people[1].who = ailing.teller
+	ailing.people[2].falls[1].way = []
+	ailing.when.most = 9
+	ailing.when.gap = [300,20]
 	var ailing_problems := Content.problems_in("ailing",ailing)
 	caught(ailing_problems,["data/ailing.json","too long to be read"],"more than a bubble holds")
 	caught(ailing_problems,["somebody else has to be hurt"],"Sella sending Healers to herself")
-	caught(ailing_problems,['"left" is 2'],"somebody hurt and more than well")
+	caught(ailing_problems,["way should lead from the font"],"nobody knowing the way to them")
+	caught(ailing_problems,["more lights than can be told from each other"],"more of them than there are lights")
+	caught(ailing_problems,["gap is the shortest and the longest wait"],"the longest wait being the shortest")
 	var hearsay := raw("hearsay")
 	hearsay.rumours[0].says["hosst"] = "Something."
 	hearsay.rumours[1].id = hearsay.rumours[0].id

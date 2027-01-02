@@ -58,7 +58,7 @@ func who_they_are(aboard: Dictionary):
 		women += int(look.body.ends_with("_f"))
 	print("Residents by people ",count,", women ",women," of ",Residents.PEOPLE.size())
 	for people in PEOPLES:
-		check(count.get(people,0)>=5 and count.get(people,0)<=10,"a fair share are "+people)
+		check(count.get(people,0)>=5 and count.get(people,0)<=12,"a fair share are "+people)
 	check(absi(women*2-Residents.PEOPLE.size())<=5,"about as many women as men")
 	for who in aboard:
 		check(aboard[who].guise[Guise.FACE]>0 and Guise.tidy(aboard[who].body,aboard[who].guise)==aboard[who].guise,"aboard, "+who+" has a new head")

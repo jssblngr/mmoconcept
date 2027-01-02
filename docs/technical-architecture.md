@@ -1192,6 +1192,20 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.123 · A light for every Healer
+
+It replaces the first three points about `ailing.gd` and `beckon.gd` under 0.122. What is said there of hands, of what a client is told and of the leash still holds.
+
+- **[ailing.gd](../game/ailing.gd) keeps a list of beds,** one for each who lies there. Twice a second (`GLANCE`) it asks who is waiting: `healers()` in [world.gd](../game/world.gd), and `waits(book,day)` of each. The wait for the next fall runs down by as many seconds as Healers are short of somebody. So with three Healers waiting it takes a third as long.
+- **This one is drawn by lot,** and only on the server, or in solo play. Clients learn of it as of everybody else who falls: `fallen` in a resident's row. Nobody can work out from the clock who it will be.
+- **Nobody sees them fall.** A bed is made only where nobody is within `UNSEEN` of either the person or the place. `folk.fell(id,p,facing)` puts them there, and while `fallen` is set [folk.gd](../game/folk.gd) leaves them out of everything it does. `got_up` gives them their day back.
+- **A body only while somebody is near,** as before, now with no Health and with `blow` at nothing, so that anybody's hand reaches deep enough. `hands_near` and `Care.combined` count for them as for a player, so a raise by several works too.
+- **Who raised them** are all those whose hands were in it (`care.lifted`). `brought_back` in world.gd pays them, `raised` in ailing.gd marks them.
+- **Once a day** is a mark among the day's errands (`ailing done`), which go at midnight. `offer` leaves the beds out for whoever has it, so their hand doesn't even close. It is in the saved record: signing out and in again changes nothing.
+- **[beckons.gd](../game/beckons.gd) has one [beckon.gd](../game/beckon.gd) for every bed,** six at most. Each has three numbers of its own on the wire: it can be asked, it leads you, it is busy. They are kept from those who have fallen (`OURS` to `LOST` in [wisp.gd](../game/wisp.gd)).
+- **The way is fixed.** [tools/ailing_ways.gd](../tools/ailing_ways.gd) finds it over the whole land, wide of the dens, and writes it beside each place in [ailing.json](../game/data/ailing.json). A light only looks for a path of its own to get back to that way. Run the tool again after moving a place, a den or a wall: `tests/ailing.gd` says when a way is blocked.
+- **Cost:** six lights leading six Healers take 76 µs a tick, drifting 15 µs, and nobody hurt 1 µs. The first steps of a search are 3 ms at worst.
+
 ## 0.122 · Hurt, hearsay and supper
 
 Three more files of rules made like [barley.gd](../game/barley.gd), each with its words and numbers in a data file of the same name. All of it is decided where the record lives: on the server online, in solo play by the game. Nothing is drawn by lot while playing. Who it is today follows from the day of the world alone (`Supper.drawn`), so it is the same for everybody and needs no message.

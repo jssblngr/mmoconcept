@@ -1,6 +1,24 @@
-# Thrice Owed · POC 0.122.0
+# Thrice Owed · POC 0.123.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.123 · A hand in the barley · 2 January
+
+**Creator direction.** "how will that scale for multiple players? [...] Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
+
+**On the branch `claude/blissful-meitner-pfksgt`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122. Older saves open as they are.
+
+![Dunstan has gone down in his barley, and his light has fetched a Healer](art/healing/fallen-farmer.jpg)
+
+- **It takes the place of "two people are hurt every day"** in 0.122. Nobody whom others need is ever hurt now.
+- **Ten new people:** three farmers in North Farms, three in South Farms, four hunters. Each has a day, a voice and two ways of falling. [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+- **They fall at random times, and only while a Healer is waiting.** Alone that is after one and a half to eight minutes, four on average. With three Healers waiting the first falls after about a minute and a half. Never more of them at once than Healers who wait, and never more than six.
+- **They lie there fallen, and a Healer raises them,** as a friend. It takes a moment, so what the quest is about is the walk: between 270 and 800 m.
+- **Everybody has a light of their own.** It is the fallen one's, come to the font to fetch help. [A picture of three](art/healing/three-lights.jpg)
+- **One a day for each Healer,** worth one lesson. After it their hand passes over the others, who are left for somebody else. Two who raise together have both had theirs.
+- **If nobody comes,** neighbours fetch them in after fifty minutes, unseen. With no Healer waiting any more, after three.
+- **For the creator to say:** whether the wait is right when you are alone, whether the walk is worth it every day, and whether a Healer who has had theirs should be able to help others all the same, for nothing.
+- [Choices](decisions.md#2-january--a-hand-in-the-barley) · [How it works](technical-architecture.md#0123--a-light-for-every-healer) · [Tests and a Mac route](playtesting.md#0123--a-hand-in-the-barley)
 
 ## 0.122 · Heard anything? · 2 January
 
@@ -10,7 +28,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
 
-- **Two people are hurt every day,** one in the village and one further off. A Healer mends them as they would a friend, and learns one lesson's worth from it, once a day however many they mend. Later it goes again, so there is something left for the next Healer.
+- **Two people are hurt every day** (replaced in [0.123](#0123--a-hand-in-the-barley--2-january)), one in the village and one further off. A Healer mends them as they would a friend, and learns one lesson's worth from it, once a day however many they mend. Later it goes again, so there is something left for the next Healer.
 - **A small light leads Healers there,** the creator's idea. It drifts about the font and looks like any other. A Healer whose ember burns can press **E**, and follow it or leave it be. It keeps a few steps ahead, waits when they stop, and comes back when they go the wrong way. [A picture](art/healing/small-light.jpg)
 - **Six innkeepers answer "Heard anything?"** with one of 24 rumours, about somewhere new that wouldn't be the death of you. One a day each. No task and no pay.
 - **Corrie asks about the hive's four floors,** after the first job. To have stood there is enough. One lesson's worth each. After the fourth Corrie speaks of the one who lays the eggs. Whoever had a part in her end can say so, for three lessons' worth. While she is dead Corrie sows a row and Orris opens the good barrel.

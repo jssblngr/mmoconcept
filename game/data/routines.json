@@ -111,7 +111,27 @@
 		"late bed foot": [6101.2, 9602.6, 6098, 9596],
 		"gate post": [6053.6, 9632.2, 6058, 9624],
 		"by the fire": [6133.8, 9646.2, 6131.5, 9644],
-		"by the fire south": [6131.6, 9640.8, 6131.5, 9644]
+		"by the fire south": [6131.6, 9640.8, 6131.5, 9644],
+		"dunstan one": [1560, 4405],
+		"dunstan two": [1600, 4440],
+		"pask one": [1560, 4385],
+		"pask two": [1470, 4392],
+		"ebba one": [1700, 4570],
+		"ebba two": [1662, 4552],
+		"merrit one": [1556, 3408],
+		"merrit two": [1542, 3398],
+		"bettany one": [1580, 3440],
+		"bettany two": [1600, 3470],
+		"gorse one": [1752, 3232],
+		"gorse two": [1722, 3244],
+		"yarrow one": [1740, 4190],
+		"yarrow two": [1775, 4215],
+		"colm one": [1330, 4250],
+		"colm two": [1355, 4215],
+		"mirel one": [1335, 3575],
+		"mirel two": [1310, 3545],
+		"ivo one": [1845, 3915],
+		"ivo two": [1880, 3885]
 	},
 	"residents": {
 		"quay": [
@@ -289,6 +309,46 @@
 			{"from": 5, "at": ["shawl", "green stone", "warm ground"], "linger": [60, 140]},
 			{"from": 18, "at": ["overdue hearth"], "linger": [120, 180]},
 			{"from": 21.5, "at": ["shawl", "warm ground"], "linger": [90, 180]}
+		],
+		"dunstan": [
+			{"from": 5, "at": ["home", "dunstan one", "dunstan two"], "linger": [50, 150]},
+			{"from": 20, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"pask": [
+			{"from": 7, "at": ["home", "pask one", "pask two"], "linger": [50, 150]},
+			{"from": 19, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"ebba": [
+			{"from": 4.5, "at": ["home", "ebba one", "ebba two"], "linger": [50, 150]},
+			{"from": 20.5, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"merrit": [
+			{"from": 9, "at": ["home", "merrit one", "merrit two"], "linger": [50, 150]},
+			{"from": 18, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"bettany": [
+			{"from": 6, "at": ["home", "bettany one", "bettany two"], "linger": [50, 150]},
+			{"from": 21, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"gorse": [
+			{"from": 3.5, "at": ["home", "gorse one", "gorse two"], "linger": [50, 150]},
+			{"from": 22.5, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"yarrow": [
+			{"from": 5.5, "at": ["home", "yarrow one", "yarrow two"], "linger": [50, 150]},
+			{"from": 20, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"colm": [
+			{"from": 4, "at": ["home", "colm one", "colm two"], "linger": [50, 150]},
+			{"from": 21.5, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"mirel": [
+			{"from": 6.5, "at": ["home", "mirel one", "mirel two"], "linger": [50, 150]},
+			{"from": 19.5, "at": ["home"], "linger": [30, 70], "potter": 3}
+		],
+		"ivo": [
+			{"from": 8, "at": ["home", "ivo one", "ivo two"], "linger": [50, 150]},
+			{"from": 19, "at": ["home"], "linger": [30, 70], "potter": 3}
 		]
 	}
 }

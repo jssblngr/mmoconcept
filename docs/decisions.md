@@ -2470,6 +2470,30 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
 
+## 2 January · A hand in the barley
+
+*Version 0.123.0. Spoilers for Healers.*
+
+**Creator direction.** "for that healer quest - how will that scale for multiple players? Only one player gets the rewards once a day? Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
+
+**Why 0.122 didn't scale.** One person in the village was hurt, and well again for twelve minutes after the first Healer had been. Five Healers would have stood in line for Kest's knee. And while it was Kest's turn, Kest sat on the ground.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The timer runs for Healers who are waiting.** Somebody who has had theirs today, whose ember is out or who is asleep or signed out doesn't count. Everybody else does, wherever in the world they are, so that a light may already be there when they come back to the village. With nobody waiting nobody falls: a field full of people lying there for no one would be a sad sight, and a cost.
+- **More Healers, sooner.** One waits ninety seconds to eight minutes. Two wait half as long for the first, and so on. So everybody's own wait stays about the same however many they are.
+- **Six at once at most.** That is how many lights can be told from each other, and ten people can fall, so there are always some about who are well.
+- **They fall where nobody is looking,** near where they work, never twice running in the same place.
+- **They really lie there,** now that nobody needs them for anything. That was the creator's first wish for the light: "It then leads you to the fallen person". So it is a raise and no longer a mend: short, and the same for a Healer of ten ranks as of five hundred.
+- **Nobody is fallen so deep that a new Healer can't raise them.** Somebody who learned it yesterday can do this.
+- **The light is theirs.** Everybody else who falls can go looking for help as a small light, so why not they.
+- **One a day means one a day.** After it a Healer's hand passes over the next one. Otherwise the quickest would empty the fields for the rest. The log says so once: "You’ve brought somebody back today. The next light wants another Healer."
+- **Two who raise somebody together have both had theirs,** and both learn. Whoever has had theirs doesn't help, and isn't paid.
+- **Whoever gets there first raises them,** whether or not the light was leading somebody else. The other Healer is told, and has theirs still to do.
+- **The neighbours come in the end.** After half a day of the world, or three minutes when no Healer is waiting any more, and never while a light is bringing somebody or anybody is looking.
+- **The ways keep clear of whatever bites.** They are drawn once by a tool and kept, not looked for while playing. A Healer of ten ranks who never lifts a hand gets there by day and by night.
+
+**Left for the creator.** Whether a Healer who has had theirs should be able to go on helping for nothing. I kept to the letter of it: one rescue a day.
+
 ## 2 January · Heard anything?
 
 *Version 0.122.0. Spoilers. [The review](review-0.120-hundred-hours.md) says why.*
@@ -2478,7 +2502,7 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **Chosen for the prototype, not yet by the creator.**
 
-*Somebody is hurt*
+*Somebody is hurt* (replaced in [0.123](#2-january--a-hand-in-the-barley))
 - **Two a day, not one.** One in Pebblewick, where Sella sends you, and one further off for whoever is out there. Everybody has their turn before anybody has a second.
 - **A hundred Health, and two fifths of it left.** At 10 ranks that takes a Healer some 100 seconds and one rest, at 50 about 18 seconds. They were worse off at first, and a new Healer had to sit down twice.
 - **One lesson's worth a day for each Healer,** whoever it was and however many. The amulet doesn't multiply it, as with Corrie. A day of the world is an hour and forty minutes.
