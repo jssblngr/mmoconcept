@@ -3792,7 +3792,9 @@ Version 0.124.0, protocol 115, archive 36 and tile check `d86ef9b6f557`, all as 
 | `tools/releasing.sh` | New, under a second, on a pretend repository: which number a release gets, when a fix is refused, its notes, and what is written where |
 | `sh tools/ios.sh project` | Makes the Xcode project of this version on Linux |
 
-**Not tried:** a Mac or a phone since the merge, anything Xcode does with this version, sending to Apple, and the button itself.
+**Rehearsed on GitHub,** on 2 January with 0.123.0, in 40 minutes: every test, all five downloads, and the iPhone's as an unsigned archive by Xcode 26.6. The update from 0.115.0 was 294 MB, because all the hair and many faces are new.
+
+**Not tried:** the creator's Mac and phone since the merge, signing, sending to Apple, and publishing with the button.
 
 ## 0.124 · A hand in the barley
 

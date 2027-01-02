@@ -2,14 +2,14 @@
 
 For the creator. Nothing here happens by itself: a release is made when you press the button, and not before.
 
-**Made on 2 January, and never used yet.** The parts were tried on Linux. The first real run should be a [rehearsal](#rehearse-it-first).
+**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. **Not tried yet:** signing, sending to Apple, and publishing.
 
 ## The button
 
 1. **Read [next.md](releases/next.md).** It is what players will read: a title and what is new for them. Change it as you like, on `main`.
 2. On GitHub: **Actions, Release, Run workflow.** Leave the branch at `main`.
 3. Choose **next** (everybody updates together) or **fix** (a small one for the version that is out), and whether the iPhone gets it too.
-4. Wait for an hour or so. If all of it is green, it is out.
+4. Wait, about 40 minutes. If all of it is green, it is out.
 
 It raises the version, runs every test, builds the downloads for Windows, Mac and Linux and the servers, makes the small update that players' games fetch, sends the same version to TestFlight, and publishes. Nothing is published before all the tests have passed and every download is built.
 
