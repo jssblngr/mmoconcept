@@ -181,14 +181,17 @@ func focus() -> Vector3:
 func receive(lights: Array,tick: int):
 	var told := {}
 	for l in lights:
-		told[l[0]] = true
-		var here = others.get(l[0])
+		# The one in the village is the same light, whatever it is about (beckon.gd).
+		var n: int = Wisp.OURS if l[0]>=Wisp.OURS and l[0]<Wisp.LOST else l[0]
+		told[n] = true
+		var here = others.get(n)
 		if not here:
 			here = make_light()
 			if l[0]>=Wisp.LOST:
 				here.beast.scale = Vector3.ONE*GREAT
 			here.cursor = tick-5
-			others[l[0]] = here
+			others[n] = here
+		here["number"] = l[0]
 		if here.told and here.told.back()[1].distance_to(l[1])>12:
 			here.told.clear()
 		here.told.append([tick,l[1]])

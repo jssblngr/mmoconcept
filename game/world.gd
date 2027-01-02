@@ -12,6 +12,8 @@ static var MENDING: Dictionary = Care.Training.MENDING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Coach = preload("res://coach.gd")
+const Ailing = preload("res://ailing.gd")
+const Hearsay = preload("res://hearsay.gd")
 const Dressing = preload("res://dressing.gd")
 const Named = preload("res://named.gd")
 const Amulet = preload("res://amulet.gd")
@@ -30,6 +32,7 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const Beckon = preload("res://beckon.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
 const Dragged = preload("res://dragged.gd")
@@ -101,6 +104,8 @@ var coach                    # Barrow, who is no traveller but may be bitten and
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
+var ailing                   # whoever has hurt themselves today, in the same way (ailing.gd)
+var beckon                   # and the light that fetches a Healer to them (beckon.gd)
 var hill := Barley.Toll.new()      # how many of the red ones have fallen today (barley.gd)
 var news_count := 0
 const NEWS_KEPT := 16
@@ -447,6 +452,8 @@ func _init(map,place=false):
 	folk.clock = clock
 	folk.weather = weather
 	coach = Coach.new(habitat,folk,weather)
+	ailing = Ailing.new(folk,habitat.motion)
+	beckon = Beckon.new(folk,ailing)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)
@@ -944,6 +951,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.free_hands()
 		if not (SeaChest.put(g.book,id,key=="all") if verb=="stow" else SeaChest.take(g.book,id,key=="all")):
 			return {}
+	elif verb==Beckon.VERB and key in ["follow","leave"]:
+		making.stop(g.who,"left")
+		beckon.ask(g.who,g.book,key)
 	elif verb=="find":
 		# Something that somebody in Pebblewick is missing (needs.gd). It goes
 		# on lying there for everybody else.
@@ -984,9 +994,12 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			result = Services.greet(g.book,id,context(g))
 		elif g.speaker==id:
 			var thanked := Barley.thanked(g.book)
+			var told: bool = Barley.TOLD in g.book.visits
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
 			if not thanked and Barley.thanked(g.book):
 				remember("field",{"who":g.who})
+			if not told and Barley.TOLD in g.book.visits:
+				remember("bottom",{"who":g.who})
 			if result.has("tending"):
 				g.halt()
 				g.tending = true
@@ -1016,7 +1029,7 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births(),"fewer":hill.so_far(today())}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births(),"fewer":hill.so_far(today()),"ailing":ailing.report(clock.day),"gone":Barley.minds(g.speaker) and Barley.gone(habitat.roster)}
 
 # Whether whoever lands here is born to their people (0.82).
 static func births() -> bool:
@@ -1086,6 +1099,13 @@ func turned_over(g: Guest):
 		g.dirty = true
 	if over[1]:
 		g.fight.log_event(over[1])
+	# Where somebody said they ought to go and look (hearsay.gd).
+	if g.peer and g.fight.player.health>0:
+		var line := Hearsay.found(g.book,g.fight.motion.point)
+		if line:
+			g.fight.log_event(line)
+			g.changed = true
+			g.dirty = true
 
 # The Moon's light on them runs down (moonlight.gd), and the cold passes, while
 # they are here.
@@ -1169,10 +1189,30 @@ func live():
 		return
 	folk.step(DT,clock.hour,near,held)
 	coach.step(DT,clock.day,near,held)
+	ailing.step(DT,clock.day,near,held)
+	var led: Guest = people.get(beckon.who) if beckon.who else null
+	beckon.step(DT,clock.day,near,led.book if led and led.peer else null)
+	for bed in ailing.bodies():
+		if bed.fight.player.grows:
+			grew(bed)
+	if ailing.well:
+		mended()
 	if coach.fight and coach.fight.player.grows:
 		grew(coach)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
+
+# Somebody who had hurt themselves is well again. Whoever did something for it is thanked.
+func mended():
+	for one in ailing.well:
+		for who in one[1]:
+			var g: Guest = people.get(who)
+			if g and g.peer and not g.book.spared:
+				Ailing.teach(g.book,one[0].row,today())
+				g.changed = true
+				g.dirty = true
+				remember("mended",{"who":who,"whom":Ailing.called(one[0].id),"what":one[0].row.what})
+	ailing.well.clear()
 
 # The kneeling company's fire (sunfire.gd): who stands there with what in their hand.
 func rekindle(everybody: Array):
@@ -1302,7 +1342,14 @@ func advance(s,dt:=DT):
 
 # A traveller, or Barrow while he is about. Null for anybody else.
 func soul(who: String):
-	return coach if who==Coach.WHO and coach.fight else people.get(who)
+	if who.begins_with("@"):
+		if who==Coach.WHO:
+			return coach if coach.fight else null
+		for bed in ailing.bodies():
+			if bed.who==who:
+				return bed
+		return null
+	return people.get(who)
 
 # What was heard by more than whoever a creature is after (encounter.gd cries).
 func pass_on(owner):
@@ -1383,6 +1430,12 @@ func award(s,finisher):
 			g.hinted = tick
 			g.fight.log_event(HELPING.wasted)
 	lucids.witness(s)
+	if s.definition.id==Barley.DATA.bottom.kind:
+		# Whoever kept at it for a good while, or did anything that taught them.
+		for who in draw.took_part(s)+had.keys():
+			if people.has(who) and people[who].peer and Barley.slew(people[who].book,s.definition):
+				people[who].changed = true
+				people[who].dirty = true
 	if not finisher.book.spared:
 		hill.fell(s.definition,today())
 	# Whoever dreams a lucid did what the lucid did.
@@ -1991,6 +2044,9 @@ func offer(g: Guest):
 	# Barrow asks for real hands.
 	if coach.fight and not g.dream:
 		patients.append(coach.fight)
+	if ailing.beds and not g.dream:
+		for bed in ailing.bodies():
+			patients.append(bed.fight)
 	if f.care.practice_patient:
 		patients.append(f.care.practice_patient)
 	var patient = f.care.press(g.book,g.direction,g.active,patients,DT)
@@ -2004,7 +2060,10 @@ func offer(g: Guest):
 	# Save both sides of a raise immediately.
 	var raised: bool = f.care.raised
 	g.dirty = g.dirty or raised
-	for other in close+([coach] if coach.fight else []):
+	for other in close+([coach] if coach.fight else [])+ailing.bodies():
+		if other is Ailing.Bed:
+			ailing.given(other,g.who,f.care.last_amount if other.fight==patient else f.care.shared_care.get(other.fight.get_instance_id(),0.0))
+			continue
 		if other.fight==patient:
 			other.dirty = other.dirty or raised
 			if raised:
@@ -2327,7 +2386,7 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 	var frame := [tick,players,beasts,extras[0],once.glow if once else sella_glow(),present,lagoon.open,clock.hour,residents,clock.moon,extras[1],shown,extras[2],extras[3]]
 	if viewer and viewer.light:
 		return Wisp.veil(self,viewer,frame)
-	frame.append({"lights":extras[4]} if adrift or strays.out else {})
+	frame.append({"lights":extras[4]} if adrift or strays.out or beckon and beckon.out() else {})
 	if extras[5]>0:
 		frame[14].hearth = extras[5]
 	return frame
@@ -2354,6 +2413,8 @@ func extras(viewer: Guest,about: Vicinity = null,always:=false) -> Array:
 	var lights: Array = Wisp.about(self,viewer,centre,reach_of(viewer)) if adrift else []
 	if strays.out:
 		lights += strays.about(centre,reach_of(viewer))
+	if beckon and beckon.out():
+		lights += beckon.about(viewer.who if viewer else "",centre,reach_of(viewer))
 	var hearth: float = sunfire.high if sunfire.high>0 and (not viewer or Sunfire.hearth().distance_squared_to(centre)<Sunfire.SEEN*Sunfire.SEEN) else 0.0
 	# The same byte tells of the fire at the Open Camp and of what lies in Mudpool.
 	if viewer and hearth<=0:

@@ -1,0 +1,20 @@
+{
+	"about": "What somebody would like for their supper (0.122, supper.gd): one fish, said in passing and paid for in thanks. tables: each day of the world one person from each table would like one, the same for everybody, and each of them in turn. fish is an id from items.json. says is what they say about it the first time somebody comes by that day, give what the traveller says who has one with them, thanks the answer. Only whoever has a rod finds it among their key items. No numbers in digits.",
+	"tables": [
+		[
+			{"who": "host", "fish": "eel", "says": "I’m making a pie. All I’m short of is what goes in it. An eel would do. They’re up the river after dark, if you don’t mind being argued with.", "give": "I’ve brought you an eel.", "thanks": "Look at that. It’s still cross. There’ll be a slice behind the bar with your name on it. Not for long. I know myself."},
+			{"who": "bonesetter", "fish": "flounder", "says": "I could eat a flounder. Both eyes on the one side. I’d like to meet whoever set that.", "give": "I’ve brought you a flounder.", "thanks": "Look at it. It was born straight, you know. Then one eye went for a walk. I’ll study it first. Then I’ll have it with butter."},
+			{"who": "factor", "fish": "mackerel", "says": "Somebody told me mackerel’s up. Up from what, I said. Bring me one, and I’ll tell you if it’s true.", "give": "I’ve brought you a mackerel.", "thanks": "Hm. Firm. Bright in the eye. It’s up. I’m not buying it, mind. I’m having it."},
+			{"who": "loom", "fish": "mackerel", "says": "I’ve been cutting since breakfast, and I forgot the breakfast. I’d love a mackerel. They come striped already. Somebody took trouble over that.", "give": "I’ve brought you a mackerel.", "thanks": "Oh, look at the pattern. And not a seam anywhere. … I can’t eat this. Yes I can."},
+			{"who": "drillmaster", "fish": "pollock", "says": "I WANT A POLLOCK. Sorry. I’d like a pollock. A big one, that put up a fight. They’re under the pier when the tide’s in.", "give": "I’ve brought you a pollock.", "thanks": "Did it pull? It pulled! Look at the shoulders on that! It’ll be in the pot by six and in my arms by seven."},
+			{"who": "hospice", "fish": "brook_trout", "says": "They send us barley. It’s good barley. One of mine asked me what trout was like, and I found I’d forgotten.", "give": "I’ve brought you a trout.", "thanks": "Thank you. I’ll take it round and show everybody first. Then we’ll all have a corner of it."}
+		],
+		[
+			{"who": "halfway", "fish": "chub", "says": "There’s tea, and after that there’s more tea. I wouldn’t say no to a chub. Everybody drops things in the river. Nobody ever brings anything out.", "give": "I’ve brought you a chub.", "thanks": "It’s all bones, is a chub. That’s all right. I’ve the whole evening."},
+			{"who": "alewife", "fish": "brook_trout", "says": "I’ve barley, I’ve onions, and I’ve a room full of loggers who’ve forgotten what a trout is. One would do. I’d wave it over the pot.", "give": "I’ve brought you a trout.", "thanks": "There! I’ll wave it, and then I’ll eat it myself. Don’t tell Hob."},
+			{"who": "eelcatcher", "fish": "mackerel", "says": "You know what I never get? Anything that isn’t eel. If you’re ever down by the coast, a mackerel. They’re straight, I’m told.", "give": "I’ve brought you a mackerel.", "thanks": "Would you look at that. It just stays where you put it."},
+			{"who": "quartermaster", "fish": "pollock", "says": "Salt pork. Salt pork. Salt pork. I’ve nothing at all to put under F. Bring me a pollock, and I’ll rule a new column.", "give": "I’ve brought you a pollock.", "thanks": "One pollock. Received. I’ve written it down twice, because it looked nice."},
+			{"who": "nance", "fish": "togue", "says": "There’s barley in the soup, and barley under it. A togue would go round everybody, if I cut it right. They’re down in the deep water.", "give": "I’ve brought you a togue.", "thanks": "Look at that. Everybody, look at that! … Right. That’s every bowl we’ve got. I’ll need the thin knife."}
+		]
+	]
+}

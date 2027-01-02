@@ -11,6 +11,8 @@ const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Hearsay = preload("res://hearsay.gd")
+const Beckon = preload("res://beckon.gd")
 const Angling = preload("res://angling.gd")
 const Tools = preload("res://tools.gd")
 const Neighbors = preload("res://neighbors.gd")
@@ -34,6 +36,7 @@ var sale_page := 0
 var ask_page := 0
 # What the teacher offers, from Services.offers on the server or solo game.
 var offers := []
+var parting := ""        # what E does instead of saying farewell, to the small light
 var dearer := 0         # what is asked on top, just now (services.gd)
 var hover := Vector2.ZERO
 var curious := ""        # what they can be asked about their class (lean.gd)
@@ -134,6 +137,24 @@ func begin(id,profile,context:={}):
 	fit(measure_up())
 	queue_redraw()
 
+# The small light in the village (beckon.gd). It says nothing, and there are two things to do
+# about it. The one on E changes nothing. led: whether it leads them already.
+func meet_light(profile,led: bool):
+	book = profile
+	review = ""
+	speaker = Beckon.WHO
+	offers = [["leave it",Beckon.DATA.leave]] if led else [["follow",Beckon.DATA.follow]]
+	parting = Beckon.DATA.on if led else Beckon.DATA.leave
+	message = Beckon.DATA.waits if led else Beckon.DATA.says
+	question.visible = false
+	question.clear()
+	if sitter:
+		sitter.queue_free()
+		sitter = null
+	show()
+	fit(measure_up())
+	queue_redraw()
+
 # Head and shoulders, whatever their height.
 func sit(id: String):
 	if sitter:
@@ -193,6 +214,8 @@ func row(kind: String,key: String,label: String,art:="speak",aside:="") -> Dicti
 # Everything on offer now, grouped: [[caption, [rows]]]. Nothing here decides
 # anything; the answer to each key does (services.gd).
 func groups() -> Array:
+	if speaker==Beckon.WHO:
+		return [["Decide",offers.map(func(o): return row("plain",o[0],o[1],"where" if o[0]=="follow" else "leave"))]]
 	var person = Residents.PEOPLE[speaker]
 	var out := []
 	if review:
@@ -228,7 +251,7 @@ func groups() -> Array:
 		if offer[0].begins_with(Tools.BACK):
 			last.append(row("plain",offer[0],offer[1]))
 			continue
-		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]) or Wardrobe.Barley.ours(offer[0]):
+		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY or Wardrobe.Refuge.ours(offer[0]) or Wardrobe.Barley.ours(offer[0]) or Hearsay.ours(offer[0]):
 			asks.append(row("plain",offer[0],offer[1]))
 			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")
@@ -415,10 +438,20 @@ func _draw():
 	frame(bye,Color("2b3f35") if bye.has_point(hover) else DARK,GOLD if bye.has_point(hover) else Color("796844"))
 	hint("E",bye)
 	if not asking:
-		glyph("leave",Vector2(LEFT+44,bye.get_center().y),18,MUTED)
-	words("Farewell",Vector2(bye.position.x+(36 if asking else 66),bye.get_center().y+6),200,15,PAPER)
+		glyph("where" if speaker==Beckon.WHO and parting==Beckon.DATA.on else "leave",Vector2(LEFT+44,bye.get_center().y),18,MUTED)
+	words(parting if speaker==Beckon.WHO else "Farewell",Vector2(bye.position.x+(36 if asking else 66),bye.get_center().y+6),200,15,PAPER)
 
 func header():
+	if speaker==Beckon.WHO:
+		var middle := Vector2(LEFT+41,53)
+		frame(Rect2(LEFT,12,82,82),Color("0d1d24"),Color("8d7847"))
+		for ring in [[34.0,"8fd8ff14"],[25.0,"8fd8ff22"],[16.0,"a9e4ff3c"],[9.0,"d2f3ffa0"],[4.5,"ffffff"]]:
+			draw_circle(middle,ring[0],Color(ring[1]))
+		words(Beckon.DATA.title,Vector2(114,60),280,25,GOLD)
+		var shut := Rect2(WIDE-42,12,30,30)
+		choices[shut] = "leave"
+		glyph("close",shut.get_center(),16,PAPER if shut.has_point(hover) else MUTED)
+		return
 	var person = Residents.PEOPLE[speaker]
 	var parts: PackedStringArray = person.title.split("  ·  ")
 	var seat := Rect2(LEFT,12,82,82)

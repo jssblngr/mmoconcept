@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
-## 0.122 · Five more for each people · 2 January 2027
+## 0.123 · Five more for each people · 2 January 2027
 
 ![The new hairstyles and crowns, one picture each](art/looks/hair/five-more.jpg)
 
@@ -17,11 +17,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Five new crowns for the Frosk women:** Antlers, Bulrushes, Fronds, Thorns and Water lilies.
 - **Flowers, combs, ribbons and beads** go in the new hair too, where there is somewhere to put them.
 - **A Dwarf man’s plaits lie on his back.** The Forge plaits used to vanish into his collar.
+- **Dwarf men have a mouth and a chin in every outfit.** In their own clothes the lower half of the face was missing, and a beard hid most of that.
 - **Beards are on the mirror’s second page,** with skin and eyes. The first was full, and the pictures of hair stay large this way.
 - **You keep the hair you have.** The new ones are in Plash’s mirror.
 - **Host and players update together.** Travelers keep everything.
 
-## 0.122 · Hair like hair · 2 January 2027
+## 0.123 · Hair like hair · 2 January 2027
 
 ![Before, and now](art/looks/hair/before-and-after.jpg)
 
@@ -31,6 +32,20 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Plaits go over and under,** and locs are round all the way up.
 - **You keep the hairstyle you have,** and its colour. Plash's mirror has new pictures of all of them.
 - **Host and players update together,** for the new ones above.
+
+## 0.122 · Heard anything? · 2 January 2027
+
+![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
+
+- **Somebody is always hurt.** Every day two people have hurt themselves, one in Pebblewick and one further off. They sit down and say so, and any Healer can mend them as they would a friend. There is something to learn from it once a day. Sella knows who it is.
+- **A small light near the font.** It looks like anybody who has fallen and got up as one. But if you are a Healer and your ember burns, you can ask what it wants (**E**), and follow it or leave it be. It goes ahead to whoever is hurt, stops when you stop, and comes back for you if you go the wrong way.
+- **Ask an innkeeper: “Heard anything?”** Six of them have heard of places you haven’t been and people you haven’t met, and tell you one thing a day each. Nobody asks you to go. The last few are kept among your key items (K).
+- **Corrie wonders what it is like down there,** once you have helped up above. Looking is enough.
+- **Somebody would like a fish for supper,** in the village and along the road, a different one every day. They pay in thanks.
+- **Tarn asks about his purse,** if you have seen it.
+- **Linnet says what the short sword is and isn’t** before she takes your glints. Ask twice to buy it.
+- **New travelers keep their first direction** on the screen until it has been of use.
+- **Long notes among the key items can be read to the end.**
 
 ## 0.121 · Hooked in the ring · 2 January 2027
 
@@ -43,6 +58,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **There is more time for each pull,** because one way of eight takes longer to read than one of two. It should be a little harder than it was, and no more.
 - **A click no longer walks you off** while a fish is biting or on your line. **Esc** stops.
 - **Host and players update together.** Travelers keep everything.
+
 ## 0.120 · Three more of everybody · 2 January 2027
 
 ![Forty-two new faces](art/looks/faces/later.jpg)
@@ -52,7 +68,6 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Everything goes on them that goes on the others:** hair, beards, colours, patterns, ornaments and clothes.
 - **Two of the new Frosk women arrive with crowns,** Prim with pearls and Generous with curled horns. The three new Dwarves arrive bearded.
 - **Travelers keep the face they have.** The mirror is aboard the Marigold, so the new ones are for whoever sails in, or sails in again.
-- **Afterwards: Dwarf men have a mouth and a chin in every outfit.** In their own clothes the lower half of the face was missing, and a beard hid most of that. Nobody has to update together for it.
 - **Host and players update together.**
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027

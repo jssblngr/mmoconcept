@@ -1,0 +1,247 @@
+{
+	"about": "What innkeepers have heard (0.122, hearsay.gd). Anybody may ask one of the keepers, once a day of the world each. They tell of a place where the traveller hasn’t been, or somebody they haven’t met, and never of one that would be the death of them: from is how many ranks it wants, and whatever is nearest to what they have comes first. Nobody asks them to go, and there is nothing to be had for it. at and near are where it is, [metres east, metres north], and how close is close enough. who instead: a resident’s id, and it is enough to have met them. With neither it is only talk, and nobody finds out. says: what each of the keepers says who knows about it. title is how it stands among the key items, where the last few are kept (kept). none is for when a keeper knows nothing new, enough for when they have told something today, found for the log when somebody gets there. No numbers in digits.",
+	"question": "Heard anything?",
+	"kept": 3,
+	"enough": [
+		"That’s all I’ve got until tomorrow. Somebody has to come in and tell me first.",
+		"You’ve had today’s. I don’t make them up, you know. I’d be better at it if I did."
+	],
+	"found": "So this is what {teller} was talking about.",
+	"none": {
+		"host": "Nothing you haven’t. It’s been so quiet, I heard the kettle think.",
+		"halfway": "Not a thing. People only ever tell me how far it was.",
+		"alewife": "Only that Hob’s going to fix the stool. So, no.",
+		"eelcatcher": "Shh. … No. Nothing.",
+		"quartermaster": "I only pass on what I’ve counted. I’ve counted none.",
+		"nance": "Everybody’s in, and nobody’s said a word. So it’s a good day."
+	},
+	"rumours": [
+		{
+			"id": "light",
+			"title": "A light that stops",
+			"from": 0,
+			"who": "keeper",
+			"says": {
+				"host": "Cobb’s light has been wrong for years. It comes round, and then it stops, and has a look. North along the shore, if you’d like to be looked at.",
+				"eelcatcher": "There’s a light on the coast, north of {pebblewick}, that goes round and then stops. The eels have noticed. They’ve asked me not to go."
+			}
+		},
+		{
+			"id": "bell_floor",
+			"title": "A bell under the floor",
+			"from": 0,
+			"says": {
+				"host": "There’s a bell goes, under this floor. Late, when the kettle’s off. I’ve had the boards up. It’s only ground. And it stopped while I was looking."
+			}
+		},
+		{
+			"id": "door",
+			"title": "A door in a bank",
+			"from": 10,
+			"who": "fallow",
+			"says": {
+				"host": "There’s a door in a bank, down among {sorrelmead}. People go in at dusk with a blanket. In the morning they come out as if somebody’d finished a sentence for them."
+			}
+		},
+		{
+			"id": "fire",
+			"title": "A fire on the east road",
+			"from": 20,
+			"who": "halfway",
+			"says": {
+				"host": "There’s a fire halfway along the east road. It’s been lit longer than there’s been a road. Keep to the cart ruts, and you’ll get a cup of tea. Mab says the tea’s older.",
+				"quartermaster": "The cart stops at a fire, halfway along the road, and comes on three blankets lighter. Somebody was cold, I’m told. I’ve no column for that."
+			}
+		},
+		{
+			"id": "bell_sea",
+			"title": "A bell in the water",
+			"from": 20,
+			"says": {
+				"eelcatcher": "They say there’s a bell at {pebblewick}, out past the breakers. And they say it’s under an inn. It can’t be both. A thing’s wet or it isn’t.",
+				"halfway": "I had two in here, arguing about a bell. Under the sea, one said. Under the bar, said the other. They’d both heard it. They left separately."
+			}
+		},
+		{
+			"id": "toll",
+			"title": "Somebody who looks at hands",
+			"from": 40,
+			"who": "tollcaptain",
+			"says": {
+				"halfway": "There’s a bar across the road further on, and a captain who looks at everybody’s hands. She won’t say what for. I’ve been washing mine ever since."
+			}
+		},
+		{
+			"id": "arch",
+			"title": "Somebody under an arch",
+			"from": 50,
+			"who": "raiser",
+			"says": {
+				"host": "There’s somebody lives under an arch, out beyond the farms to the east. Hesk. Says it’s never too late for anybody. Hesk’s never had to close a bar."
+			}
+		},
+		{
+			"id": "hounds",
+			"title": "Somebody who knows hounds",
+			"from": 60,
+			"who": "houndwife",
+			"says": {
+				"host": "There’s a houndwife out past Wenna’s dyke who talks about hounds as if they were the neighbours. Take a hide, and you’ll be asked whose it was."
+			}
+		},
+		{
+			"id": "crack",
+			"title": "A crack in a field",
+			"from": 120,
+			"at": [1846, 2945],
+			"near": 14,
+			"says": {
+				"host": "There’s a crack in the ground down in {sorrelmead}. Somebody went in after a goose. They came up under somebody else’s barley, two days on. The goose was already home."
+			}
+		},
+		{
+			"id": "stone",
+			"title": "A stone that nearly spoke",
+			"from": 150,
+			"who": "mauler",
+			"says": {
+				"host": "There’s somebody in a hollow, south of the farms, hitting a stone. Every morning, the same stone. ‘What’s it done?’ I said. ‘Nearly said something.’"
+			}
+		},
+		{
+			"id": "ring",
+			"title": "Stones that hum",
+			"from": 150,
+			"who": "ringkeeper",
+			"says": {
+				"host": "There are stones standing in a ring, north on the bluff. They hum if there’s two of you. I went alone, and they waited. I could feel them waiting."
+			}
+		},
+		{
+			"id": "village",
+			"title": "A village with a mayor",
+			"from": 150,
+			"at": [1440, 3936],
+			"near": 70,
+			"says": {
+				"alewife": "There’s a village on the coast with a mayor nobody remembers choosing. He fishes. The village goes on. I wish we had one.",
+				"halfway": "{pebblewick}’s at the other end of this road. They’ve rats, and they’re quite fond of them. Don’t let anybody sell you a map before you’ve met the mayor.",
+				"quartermaster": "Everything I have came off a pier at {pebblewick}. I’ve never seen it. I’d like to. I’d want to count it.",
+				"nance": "Barrow’s barrels come from a place called {pebblewick}, where there’s a pier. Imagine. A whole pier, and nobody did anything."
+			}
+		},
+		{
+			"id": "cut",
+			"title": "A cut in the cliff",
+			"from": 200,
+			"who": "pathfinder",
+			"says": {
+				"host": "There’s a cut in the cliff, a long way down the south shore. Smugglers had it. Then the smugglers went, and somebody stayed on for the walking."
+			}
+		},
+		{
+			"id": "spoon",
+			"title": "Somebody with a spoon",
+			"from": 200,
+			"who": "unweaver",
+			"says": {
+				"eelcatcher": "There’s a rock off the south shore, with somebody on it who’ll take a lesson out of your head with a spoon. My cousin went. She used to juggle."
+			}
+		},
+		{
+			"id": "eggs",
+			"title": "Eggs in a pool",
+			"from": 200,
+			"who": "moonwright",
+			"says": {
+				"host": "Somebody up at the {moonpool} is looking after eggs. In a pool. They’re the moon’s, I’m told. I didn’t ask how. I sent a blanket.",
+				"alewife": "West of here there’s a pool, and somebody by it turning eggs over. So both sides get some moon. I’ve thought about it ever since. What about the ends?"
+			}
+		},
+		{
+			"id": "fort",
+			"title": "A fort nobody fights over",
+			"from": 200,
+			"who": "quartermaster",
+			"says": {
+				"halfway": "There’s a fort at the end of this road. Big walls. I’ve never heard who they’re against. If they ask you how many blankets went past, you saw three."
+			}
+		},
+		{
+			"id": "bridge",
+			"title": "Somebody who talks to a bridge",
+			"from": 250,
+			"who": "bridgewarden",
+			"says": {
+				"alewife": "There’s a bridge down the road, and somebody on it who says good morning to Jonn. Jonn’s dead. It’s said very nicely, though. It’s a good bridge.",
+				"halfway": "There’s a bridge, a long way north of here, that took one man most of his life. He didn’t want to go round. I think about him when it rains."
+			}
+		},
+		{
+			"id": "ale",
+			"title": "An ale house up north",
+			"from": 250,
+			"who": "alewife",
+			"says": {
+				"host": "There’s an ale house up at {cedarhearth}. Marra says mine’s thin. We’ve never met. It’s the whole way up the valley, and she can still tell."
+			}
+		},
+		{
+			"id": "legs",
+			"title": "A town on legs",
+			"from": 250,
+			"who": "eelcatcher",
+			"says": {
+				"host": "There’s a town down in the marsh that stands on legs. All of it. There’s a man there says a heron taught him to fish. I’d like to know who paid who.",
+				"quartermaster": "I get reeds from {tamarak}. The whole town’s on stilts. I asked how many. They said it depends on the weather. I had to lie down."
+			}
+		},
+		{
+			"id": "bear",
+			"title": "An old bear",
+			"from": 450,
+			"who": "collier",
+			"says": {
+				"eelcatcher": "There’s an old bear out west of here. Wynn burns charcoal out there. It came and sat down across the fire one night, as if it’d been asked. Go and ask Wynn. Not the bear."
+			}
+		},
+		{
+			"id": "carry",
+			"title": "Where the road gives up",
+			"from": 450,
+			"at": [4690, 7543],
+			"near": 90,
+			"says": {
+				"alewife": "North of here the road stops being a road. You carry what you’ve got over the top, and then it’s all lakes. People come back thin, and don’t say much. They’re smiling, though."
+			}
+		},
+		{
+			"id": "fish",
+			"title": "Something in Longreach",
+			"from": 500,
+			"at": [5570, 10357],
+			"near": 60,
+			"says": {
+				"nance": "Something in {longreach} took Teague’s line. Then the rod. Then the seat. It didn’t even hurry. They say it’s related to one you’ve got down on the coast."
+			}
+		},
+		{
+			"id": "logs",
+			"title": "Somebody looking for a log",
+			"from": 500,
+			"who": "drury",
+			"says": {
+				"nance": "There’s somebody down on {jam}, looking under it. One log at a time, since the last drive. We send soup. The bowl comes back clean, so that’s all right."
+			}
+		},
+		{
+			"id": "small",
+			"title": "Where you say what you did",
+			"from": 500,
+			"who": "una",
+			"says": {
+				"alewife": "There’s a village, up past the lakes, where all you’ve to do is say what you did. Nobody minds. They like it best if it was small. I’ve been trying to think of something."
+			}
+		}
+	]
+}
