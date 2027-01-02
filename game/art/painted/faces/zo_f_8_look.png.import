@@ -2,9 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dr81st2861mgd"
+path.bptc="res://.godot/imported/zo_f_8_look.png-faa886b644890c86c289efe3f5bb2e4a.bptc.ctex"
+path.astc="res://.godot/imported/zo_f_8_look.png-faa886b644890c86c289efe3f5bb2e4a.astc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://art/painted/faces/zo_f_8_look.png"
+dest_files=["res://.godot/imported/zo_f_8_look.png-faa886b644890c86c289efe3f5bb2e4a.bptc.ctex", "res://.godot/imported/zo_f_8_look.png-faa886b644890c86c289efe3f5bb2e4a.astc.ctex"]
 
 [params]
 
