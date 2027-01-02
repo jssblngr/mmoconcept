@@ -1206,7 +1206,7 @@ What somebody forgets for a lesson from the other side. Protocol 117, archive 37
 - **An ember that `shines`** ([care.gd](../game/care.gd)) is bright enough to raise by. The Blackspruce, another's coal and the fallen farmers ask for that, and no longer only whether one is lit.
 - **The warning is the server's.** `lesson` in [services.gd](../game/services.gd) keeps the question in `reviewing` and takes only the answer that follows it.
 - **A client knows what wears at what, and not how much.** A row of the ledger is `[skill, teacher, band, how hard, [names]]`. Everything the ledger, the dock and a teacher show comes from that and from a third word on an offer.
-- **Somebody who is dreamt of** ([lucid.gd](../game/server/lucid.gd) `mends`) comes with an ember or a sword by what they have learned.
+- **Somebody who is dreamt of** ([lucid.gd](../game/server/lucid.gd) `mends`) comes with an ember or a sword by what they have learned. What they earn for a lesson from the other side goes to `reserve` (`dreamt` in wardrobe.gd) and into the lesson with the first thing they learn awake, so nobody forgets asleep.
 
 ## 0.125 · Books and beds
 

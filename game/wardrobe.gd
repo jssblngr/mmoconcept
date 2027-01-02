@@ -1252,7 +1252,7 @@ func absorb(gain: int) -> int:
 		go_on()
 	return study(gain*early,true)
 
-# What they learned in their sleep (server/lucid.gd). Nobody forgets anything asleep, when
+# What they learned in their sleep (server/lucid.gd, server/fallow.gd). Nobody forgets anything asleep, when
 # they can't see it or stop it: for a lesson that wears away what they know it is saved, and
 # goes into it with the first thing they learn awake, if that is still what they train.
 func dreamt(gain: int) -> int:

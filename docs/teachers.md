@@ -6,7 +6,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 
 ## The teachers
 
-"For" is who may learn: everyone, or only Fighters or Healers. "Lessons" is how many ranks one set of materials holds before you must return. "Cap" is the most ranks anyone can reach with that skill.
+"For" is whose teacher they are. Since [you can't be both](decisions.md#2-january--you-cant-be-both) everybody who has chosen may learn from all of them, and pays for it with what they knew of their own. A Traveller still learns only from those for everyone. "Lessons" is how many ranks one set of materials holds before you must return. "Cap" is the most ranks anyone can reach with that skill.
 
 | Teacher | Where | For | Lessons | Skills | Cap | Before they teach |
 |---|---|---|---:|---|---|---|
@@ -37,7 +37,8 @@ A teacher who will not teach yet says so in character, and never names the rule:
 | Oda | "One voice is only an echo here. Come back when you are not alone." |
 | Brunna | "You’d only hurt your wrist. Varn sends me the ones who’ve been knocked flat and got up cross. Come back when you’re one of those." |
 | Grell | "You smell of town. Bring me something of theirs, and we'll talk." |
-| Hesk, Oda, Brunna to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
+| Every Healers' teacher to a Fighter without an ember | "I teach healing, and you’ve nothing to do it with. Get an ember of your own first. Sella, at the font, knows how that’s done." |
+| Hesk, Oda, Brunna to a Traveller | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
 
 **Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions Brunna, who hits a stone in a hollow on the Reedsward and only bothers with Fighters who've been flattened a few times. Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula, Ena and Tarn have [lines about the lagoon](#the-way-over-the-lagoon).
 
@@ -48,8 +49,8 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
 | **Open Hand** (0.95, before that Kindling, which is still its id) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
-| **Keeping watch** (0.80) | Mab | A blend, half of the Earth. Counts half as fighting and half as healing. | per rank: 0.4 Force, 0.4 Footwork, 0.35 Poise, 0.15 Endurance |
-| **Tending** (0.80) | Mab | A blend, half of the Sun, and the only lesson that brightens a Fighter's ember. The Flow in it does something for Healers only. | per rank: 0.65 Mending, 4 Flow, 0.4 Solace, 0.1 Endurance |
+| **Keeping watch** (0.80) | Mab | A blend, half of the Earth. Counts half as fighting and half as healing for how bright an ember burns, and for nothing else. Costs nobody anything. | per rank: 0.4 Force, 0.4 Footwork, 0.35 Poise, 0.15 Endurance |
+| **Tending** (0.80) | Mab | A blend, half of the Sun. It gives a Fighter's ember a glimmer, and no more than a glow however much they learn of it. The Flow in it does something only for somebody who is a healer. | per rank: 0.65 Mending, 4 Flow, 0.4 Solace, 0.1 Endurance |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
@@ -177,51 +178,78 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **A Fighter may carry an ember, and stays a Fighter.** They ask Sella ("Could I carry an ember, too?"), wake the coal by helping people, and light it in the lighthouse, as a Traveller does. Then it is theirs, with a Spirit bar. There is no pledge. A Traveller who had begun with Sella and becomes a Fighter keeps the coal, or the ember. All words are in ember.json (`sella`) and teachers.json (`halfway`).
 
-**How bright it burns goes by what somebody has learned:** the part of it that is healing, to the power of 0.8. Mab's two lessons count half and half. Endurance, Fitness and what belongs to nobody's path count for neither. An ember that isn't full is amber and small, and everybody can see it.
+**How bright it burns goes by what somebody has learned:** the part of it that is healing. Up to three in ten it is next to nothing, at half a quarter at most, and full from nineteen in twenty (`turning` in teachers.json, `from` and `to`). Until 2 January 2027 it was that part to the power of 0.8, and a Fighter could have 57% for Mab's lessons alone. Mab's two lessons count half and half. Endurance, Fitness and what belongs to nobody's path count for neither. What somebody once chose counts for six ranks. An ember that isn't full is amber and small, and everybody can see it.
 
 | Somebody with | Burns at |
 | --- | ---: |
-| 200 ranks of fighting, 80 of Tending | 21% |
-| only Mab's lessons, however many | 57% |
-| 300 of healing, 100 of Keeping watch | 90% |
-| only healing, like every Healer before 0.80 | 100% |
-| fighting and no Tending | nothing. It mends nobody |
+| a Fighter: 200 ranks of fighting, 80 of Tending | 2% |
+| a Fighter: only Mab's lessons, 80 or 300 of them | 16%, 21% |
+| a Fighter: as much healing as fighting, 100 of each | 20% |
+| a Fighter: two thirds of it healing | 55% |
+| a Fighter: nine tenths of it healing | 96% |
+| a Healer: a quarter of it fighting, 150 and 50 | 79% |
+| a Healer: as much fighting as healing | 26% |
+| a Healer: 300 of healing, 100 of Keeping watch | 97% |
+| a Healer: only healing | 100% |
+| a Fighter: no healing and nothing of Mab's | nothing. It mends nobody |
 
 ![Dark, 18, 30, 46 and 100%, by a full moon](art/lighthouse/embers-dim.jpg)
 
-**What a dim one does.** It mends as much slower as it is dimmer, for as much Spirit each second, so each Health costs that much more. It mends anybody, somebody with an ember of their own too. From a third of full brightness it raises, and in a Fighter's hand never more than a light fall. If a Fighter goes to ground it goes dark like a Healer's, and is lit again in the same ways.
+**What a dim one does.** It mends as much slower as it is dimmer, for as much Spirit each second, so each Health costs that much more. It mends anybody, somebody with an ember of their own too. From a third of full brightness it raises, and deeper than a light fall only as far as somebody is a healer. Below that it also lights nobody else's, keeps nothing off in the Blackspruce, and no fallen farmer waits for it. If a Fighter goes to ground it goes dark like a Healer's, and is lit again in the same ways.
 
-**A Fighter's Spirit comes back as slowly as everybody's untrained,** 0.8 a second, however much they learn. [The creator's choice](decisions.md#25-december--mab-and-a-fighters-ember). Their own wounds cost them 1.5 Spirit for each Health at full brightness, where a Healer pays 0.8, and close at 1.6 a second and not 4 (`ember` in teachers.json, `own` and `own_spends`). A full pool closes 20 to 25 Health on somebody else and takes two minutes to fill.
+**A Fighter's Spirit comes back as slowly as everybody's untrained,** 0.8 a second, unless they become a healer: it hurries by how much of what they know is healing, without Mab's lessons. [The creator's choice](decisions.md#25-december--mab-and-a-fighters-ember). Their own wounds cost them 1.5 Spirit for each Health at full brightness, where a Healer pays 0.8, and close at 1.6 a second and not 4 (`ember` in teachers.json, `own` and `own_spends`). A full pool closes 20 to 25 Health on somebody else and takes two minutes to fill.
 
 ### Three embers, or two Fighters and a Healer
 
-**The rule:** three Fighters with embers never do better than two and a Healer. *Measured with [embers.gd](../game/tests/embers.gd), bots, everybody with as many ranks. Learned in an hour by each, twelve dens in a row, twelve tries. ± is one standard error.*
+**The rule:** nobody in between ever does better than a real Fighter or a real Healer in the same place. *Measured on 2 January 2027 with [embers.gd](../game/tests/embers.gd), bots, everybody with as many ranks. Learned in an hour by each, eight dens in a row, six tries. ± is one standard error. Three Fighters at 300 are from 25 December; nothing changed for them.*
 
 | Who | 60 ranks, two holt hounds | 150, three holt hounds | 300, two black bristlebacks |
 | --- | ---: | ---: | ---: |
-| Two Fighters and a Healer | **10,900** ±950 | **13,500** ±830 | **17,500** ±100 |
-| Three Fighters | 1,800 ±90 | 2,100 ±140 | 4,800 ±180 |
-| Two, and one with an ember (35% Tending) | 2,500 ±120 | 2,900 ±160 | 4,500 ±220 |
-| Three with embers, 35% Tending | 3,200 ±190 | 3,100 ±90 | 4,900 ±290 |
-| 50% | 3,400 ±240 | 2,900 ±150 | 4,900 ±160 |
-| 70% | 3,600 ±260 | 2,700 ±120 | 3,800 ±200 |
-| half Tending, half Keeping watch | **4,200** ±240 | **3,800** ±280 | **5,200** ±200 |
+| Two Fighters and a Healer | **12,800** ±410 | **14,800** ±470 | **17,700** ±180 |
+| Three Fighters | 1,800 ±230 | 2,700 ±350 | 4,800 ±180 |
+| Two, and a Healer with three in ten in fighting | 6,800 ±1,900 | 9,200 ±2,200 | 11,700 ±2,500 |
+| Two, and a Healer half and half | 3,200 ±220 | 3,400 ±320 | |
+| Two, and a Fighter half and half | 2,000 ±320 | 3,500 ±350 | 5,900 ±720 |
+| Two, and a Fighter with seven in ten in healing | 2,500 ±280 | 5,300 ±780 | |
+| Two, and one with Mab's Tending (35%) | 1,700 ±240 | 2,900 ±300 | |
+| Three Fighters with three in ten in healing | 1,700 ±240 | 1,700 ±160 | |
+| Three Fighters half and half | 1,600 ±90 | 1,600 ±90 | |
+| Three Fighters with seven in ten in healing | 1,100 ±50 | 1,300 ±90 | 2,400 ±210 |
+| Three Healers with three in ten in fighting | 200 ±60 | 300 ±40 | 300 ±80 |
+| Three Healers half and half | 500 ±40 | 600 ±50 | |
+| Three Fighters with nothing but Mab's lessons | 2,500 ±220 | 3,100 ±420 | |
+| Two, and a Healer with three in ten of Keeping watch | 12,000 ±530 | 13,700 ±850 | |
+| Three Healers with three in ten of Keeping watch | 1,200 ±200 | 1,400 ±160 | 1,400 ±280 |
 
-*One den at a time from full, and everybody came home, of thirty tries (nine points either way are chance):*
+- **One Healer makes the group.** An ember in a Fighter's hand is worth nothing that can be measured until most of what they know is healing, and by then they are missed in front.
+- **Whichever people they are born to** it held as well under the older rule, which was kinder to embers. [Three Knotts came nearest](peoples.md#three-embers-or-two-fighters-and-a-healer). It hasn't been measured again.
 
-| Who | 60 ranks, three black bristlebacks | 150, three gloam hounds | 300, four gloam hounds |
+### With a friend's lucid
+
+*The creator, 2 January 2027: "we also need to consider a healer with a fighter, lucid, and vice versa. I feel like that's going to be the most common solo style. Much more so then being purely solo."*
+
+Measured with [pairs.gd](../game/tests/pairs.gd): a real lucid in the real world, and a bot only for whoever plays. Learned in an hour by whoever plays, on the best hunt of four or five for their ranks. 25 seconds' walk between two dens, three minutes lost whenever one of them falls and isn't raised. Ten dens each, and 30 to 50 where it was close (*).
+
+| Who plays, and whose lucid | 60 ranks | 150 | 300 |
 | --- | ---: | ---: | ---: |
-| Two Fighters and a Healer | 37% | **77%** | **83%** |
-| Three Fighters | 47% | 43% | 73% |
-| Two, and one with an ember | 33% | 47% | 73% |
-| Three with embers, the best of three mixes | 40% | 20% | 43% |
+| **A Fighter, and a Healer's** | 8,700 | **14,300*** | **8,800** |
+| **A Healer, and a Fighter's** | **9,400*** | 8,200 | 8,100 |
+| A Fighter, and a Fighter's | 1,900 | 4,600 | 3,300 |
+| A Healer, and a Healer's | 5,300 | 200 | 0 |
+| A Fighter with three in ten in healing, and a Healer's | 5,700 | 9,500* | 3,300 |
+| A Fighter half and half, and a Healer's | 4,100 | 7,400 | 1,600 |
+| A Fighter with seven in ten in healing, and a Fighter's | 5,900 | 7,100 | 2,500 |
+| A Healer with three in ten in fighting, and a Fighter's | 8,200* | 6,900 | 2,600 |
+| A Healer half and half, and a Fighter's | 5,200 | 6,400 | |
 
-- **On a short hunt from full,** six dens at 60 ranks: 12,500 ±400 against 10,700 ±500 for the best mix of embers.
-- **One ember among three** is worth two fifths more on a long hunt at 60 and 150 ranks, and nothing that can be measured at 300 or in a hard fight.
-- **Alone it is no use,** as Mab says. At 60 and at 150 ranks the best hunt brings as much with it as without, about 5,900 and 5,200 an hour. Harder ones bring up to two fifths less at 150, because those ranks aren't fighting.
-- **Three black bristlebacks at 60 ranks** are too much for everybody, and there nobody can be told apart.
-- **Whichever people they are born to** it holds as well. [Three Knotts come nearest](peoples.md#three-embers-or-two-fighters-and-a-healer), at four fifths of a group with a Healer at 60 ranks.
-- **There is room.** If one ember feels too small in play, its Spirit could come back a little sooner before three come near a Healer. Measure it again first.
+- **Bring what you aren't.** A friend of the other side is worth two to five times one of your own, and to a Healer from 150 ranks on everything. Learning the other side yourself makes every such pair worse.
+- **The two are worth about the same.** At 150 a Fighter finds one better hunt, five broodlings at once. A Healer learns from what they mend, and a lucid who fights leaves too little of those. On sows, on a warrior and on black bristlebacks the Healer is ahead.
+- **On what bites back it is plainest.** One holt hound at 60 ranks: a Healer with a Fighter's lucid 6,200 an hour, one with three in ten in fighting 2,900.
+- **A friend in between comes as one or the other.** With an ember that can raise they come to heal and strike nobody. With less than that they come with a sword, and hit as somebody does who has learned only so much of it.
+
+### Keeping watch, and a Healer alone
+
+**For the creator.** Mab's Keeping watch costs a Healer nothing, and since 0.80 it has made them good alone. With three in ten of their ranks in it at 150, a Healer by themselves learns 13,400 an hour from broodlings, and a Fighter by themselves 16,000. One with as much from Orla and Kest learns 300 there, and falls to them more often than not. Nothing has been taken from Mab. In a group or with a lucid it does no harm, see above. But it is the one way left for a Healer to fight nearly like a Fighter. Whether that is what Mab is for, "half a Fighter's basics", or too much, is the creator's to say. If it is too much, `grasp` could weigh her lesson as well, for Healers who exist too.
 
 ## The way over the lagoon
 

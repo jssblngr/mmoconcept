@@ -105,6 +105,7 @@ Two Fighters born with nothing and one of these. How often all came home, of 36 
 | Minou | 12,000 ±630 | 3,000 ±230 | 13,400 ±1,040 | 2,900 ±190 |
 | Frosk | 12,700 ±240 | 5,900 ±400 | 13,700 ±980 | 3,800 ±260 |
 
+- **These are from before 2 January 2027.** An ember that lives on Mab's lessons [does less now](teachers.md#mab-and-a-fighters-ember-080), so they can only have come down. They haven't been measured again.
 - **Three Knotts come nearest.** They heal a little by themselves, the embers do the rest, and they hardly ever have to walk home. With their ranks in Tending and Keeping watch, half and half, they learn 10,000 ±410 at 60 ranks and 7,600 ±780 at 150. At 300, against two black bristlebacks, it is 10,600 ±730 against 17,700 ±80, and three without embers learn as much.
 - **In a hard fight** from full, three Knotts with embers all came home 24, 12 and 16 times of thirty (60, 150 and 300 ranks), two and a Healer 25, 28 and 30.
 - If Knotts turn out too good in play, look at their ten ranks of Renewal first.

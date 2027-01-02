@@ -3780,12 +3780,17 @@ Protocol 117, archive 37, version 0.125.0 as before. [What was decided](decision
 6. **Train Force again.** Everything red should be gone.
 7. **Heal somebody** with that ember, or look at it in your hand by night. Is it as useless as you meant?
 8. **As a Healer,** the same with Orla or Brunna. After ten or twenty lessons: do you miss your Spirit? Do you hit any better?
-9. **In company,** if somebody is about: a Healer and a Fighter who began to heal, side by side on the same friend.
+9. **With a friend's lucid,** online: a Fighter who brings a Healer, and a Healer who brings a Fighter. Is there ever a moment in which you wish you had learned the other thing yourself?
+10. **In company,** if somebody is about: a Healer and a Fighter who began to heal, side by side on the same friend.
 
 - **`tests/turning.gd`:** how far apart lessons are and what each costs; that nobody forgets anything at home; turning all the way round, both ways; to and fro three hundred times; that nobody who turned is ahead of somebody who always was; forty lives of anything in any order, adding up and opening again after every step; how bright an ember is for whom; a Healer who learns to fight; the amulet, Ommet and thanks; old saves, and saves somebody has changed; what a client hears; the warning, and every way past it; and an ember that is only a glow.
 - **`tests/turning_views.gd`** draws the teachers and the ledger.
-- **Older tests that changed:** `halfway` measured an ember by the old rule, and that no Healers' teacher takes a Fighter. `kindling` and `wire` compare whole rows of the ledger, which are longer.
-- **What ran and what came of it** is added here once GitHub has been through it.
+- **`tests/pairs.gd`** measures somebody with a friend's lucid, and `tests/embers.gd` groups of three. Neither passes or fails anything. [What they found](teachers.md#three-embers-or-two-fighters-and-a-healer)
+- **`tests/lucid.gd`** has a friend who learns to fight and is brought along for six nights: nothing of theirs fades until they are awake.
+- **Older tests that changed,** because they held to the old rule: `halfway`, `beckon` and `ember_peers` (how bright a Fighter's ember is), `training` (every teacher takes everybody), `identity` (a Healer grows by healing), `chunking` (the protocol). `kindling` and `wire` compare whole rows of the ledger, which are longer.
+- **What ran:** everything on GitHub, all thirteen jobs green on `0ab4bf0f`: every suite, the scripts with two players and the native part. Before the change the seven suites and `life` by hand. The first run had found six tests in red. Five held to the old rule. The sixth, `shared`, asks a creature to wander more than three metres by chance, and it had gone just three.
+- **What the bots found and the tests hadn't:** a Healer with a few lessons from Orla hunted alone as well as a Fighter. Hence `grasp`.
+- **Not tried:** on a Mac, and by anybody who didn't know what to look for. How it feels to forget something is the real question, and no bot can say.
 
 ## After 0.125 · What people say of the four
 

@@ -2696,6 +2696,8 @@ Chosen for the prototype:
 
 **Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting. Lastly, we need to somehow make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
 
+**And then:** "we also need to consider a healer with a fighter, lucid, and vice versa. I feel like that's going to be the most common solo style. Much more so then being purely solo." So that is [measured as well](teachers.md#with-a-friends-lucid): with a friend of the other side each does at least about twice as well as with one of their own, and nobody in between does as well in the same place.
+
 **This changes an older decision.** A mix was to heal [about half as well](lore.md#the-creators-direction) as a healer. Now somebody half and half has an ember at a little under a quarter, which raises nobody. Somebody at two thirds has one at six tenths.
 
 **And what some Fighters have today.** A Fighter with an ember and Mab's lessons had up to 57%. The same ember gives a glimmer now, unless most of what they know is healing. They lose no lessons, and healing is open to them. But an ember that mended a little yesterday mends next to nothing after this.
@@ -2721,6 +2723,7 @@ Chosen for the prototype:
 | take a lesson in one and keep the other's gifts | both go by the same share, and together they are never much |
 | take only the first few ranks from every Fighters' teacher, which give the most | they count for a fifth until most of what somebody knows is fighting |
 | live on Mab's lessons, which cost nothing | they make a glow and nobody's Spirit hurry |
+| be brought along by a friend every night, and wake up having forgotten something | what is learned asleep for such a lesson waits until they are awake |
 | ask the server for the lesson without hearing the warning | the server asks, and only takes the answer that comes straight after |
 
 **Left for the creator.** [Whether Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone). Whether a quarter at half and half is right. Whether Fighters who took Mab's lessons for their ember should get those back. Whether the teachers should say it in other words. And whether the outermost, Brunna and Oda, should take only those who already stand near them.

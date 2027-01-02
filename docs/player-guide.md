@@ -194,7 +194,7 @@ The list belongs to your account, so all your travelers share it. Nobody is told
 Friends who are asleep
 ----------------------
 
-A friend who is signed out can walk with you in their sleep. Press O, choose them and choose Bring along. You will know their *lucid* by how pale they are. They follow you, fight what is after you and mend you if they are a Healer. If they fall, raise them as you would anybody. Let go sends them back to sleep.
+A friend who is signed out can walk with you in their sleep. Press O, choose them and choose Bring along. You will know their *lucid* by how pale they are. They follow you, fight what is after you and mend you if they are a healer. That goes by what they have learned: somebody whose ember can raise nobody comes with a sword instead. If they fall, raise them as you would anybody. Let go sends them back to sleep.
 
 You can bring one at a time. You have to have travelled together for a while first, and none of your own travelers can come. A lucid is as strong as you are, however far your friend has come, because you can't dream anybody stronger than yourself. So bring whom you like.
 
@@ -358,11 +358,11 @@ Nobody does it to you behind your back:
 - **The teacher tells you first,** and names what it wears away. Then you say **Teach me anyway**, or **I’ll keep what I have**. Their lessons have a red edge.
 - **The ledger (L) marks it.** Such a lesson says in red what it takes from. **Train** asks once more before it begins. While you are at it, its row is red, everything it is taking from says **Fading**, and the book at the lower right of the screen is red too.
 - **The log says** when some of it has gone.
-- **It stops when you train something else.** Nothing fades by itself, or while you train at home.
+- **It stops when you train something else.** Nothing fades by itself, while you train at home or while a friend dreams of you. What you learn asleep for such a lesson waits until you are back.
 
 What is never touched: whatever Bram teaches, Endurance, what Mab and the other teachers for everybody showed you, and your crafts. What you forget isn’t wasted either. It helps you along on the new road, and if you go back, on that one. But going back takes as long as it took you to leave, so don’t try it for an afternoon.
 
-If you go all the way you are one of them, whatever you once said to Varn or Sella. Halfway you are not much of either. It is a hard place to stand, and creatures don’t go easier on you for it.
+If you go all the way you are one of them, whatever you once said to Varn or Sella. Halfway you are not much of either. It is a hard place to stand, and creatures don’t go easier on you for it. If you play alone and miss the other half, don’t learn it: [bring a friend along](#friends-who-are-asleep).
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
