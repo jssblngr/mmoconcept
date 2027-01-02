@@ -3783,7 +3783,7 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they 
 
 **Looked at in pictures,** all forty-two: in the plain shirt from the front and the side, in the clothes they came in, and hooded. Most of them also bare, from behind, and in helm, coif and hat. The mirror for some of every kind. In numbers: no beard stands in a cheek by more than 0.8 %, and no face comes through a helm, coif or hat (`head_check.py`).
 
-**Known.** The Frosk man's throat comes through the collar of the plain shirt in slivers, old faces and new. The shirt is being mended for it on its own branch. Nobody has seen any of this on a Mac.
+**Known.** The Frosk man's throat has a ragged edge over the collars of the quilted coat, the leather and the mail, old faces and new alike, as it had before. In the plain shirt and the fine one it is mended, and all eight were looked at in both. Nobody has seen any of this on a Mac.
 
 ## After 0.119 · A new shirt, and faces for the Alder men
 
@@ -3796,7 +3796,7 @@ Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The
 4. **A Halfling woman with Two plaits, then Shoulder plait and Loose waves.** Do they lie on her shoulders? Put on a cloak and look again. Run, and turn hard.
 5. **Any woman in a shirt and the long skirt, then the short one** (**All clothes**). Is the shirt tucked in as you meant?
 6. **A Frosk woman in both skirts.** Are both her hands there, standing and walking? Do anybody's arms look held out too far?
-7. **A Frosk man in the plain shirt, then the fine one.** Does his throat sit well on the collar, on all five faces?
+7. **A Frosk man in the plain shirt, then the fine one.** Does his throat sit well on the collar, on all eight faces?
 - *If there is time:* a Knott man with long hair, which still spreads a little. And plaits over plate.
 
 - **The whole run, 150 suites, on Linux with Godot 4.7.2:** 149 passed. `clothes` counted a Minou man's tail as skin showing through his clothes, and allows for the tail now. After that, and after the arms were moved, 31 suites once more, 0 failures: the seven gameplay suites, clothes, worn, hair, guise, poses, character_studio, crowd, voyage and the rest that has to do with bodies. `tools/life.sh` and `tools/shared.sh` as well. Before the change: GitHub's full run on `main`.
