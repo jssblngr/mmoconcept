@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## After 0.117 · What stands across an edge · 2 January
 
-**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together.
 
 - **Alone, what reaches over the edge of a map tile is there for everybody** before they come near. Residents at Sinners Refuge walked through a corner by up to 0.87 m where the next tile hadn't been touched. A traveller could as well, but the grass nearly always saved them, by luck.
 - **The ground round the traveller is made ready on another processor core,** as far ahead as the server does it. A step costs what it did, and laying out a tile costs the main thread a third.
