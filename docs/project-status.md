@@ -1,15 +1,39 @@
-# Thrice Owed · POC 0.116.0
+# Thrice Owed · POC 0.116.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.116 · What stands across an edge · 2 January
+## After 0.116.1 · What stands across an edge · 2 January
 
-**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.116, no save, and nobody has to update together.
+**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.116.1, no save, and nobody has to update together.
 
 - **Alone, what reaches over the edge of a map tile is there for everybody** before they come near. Residents at Sinners Refuge walked through a corner by up to 0.87 m where the next tile hadn't been touched. A traveller could as well, but the grass nearly always saved them, by luck.
 - **The ground round the traveller is made ready on another processor core,** as far ahead as the server does it. A step costs what it did, and laying out a tile costs the main thread a third.
 - **Left alone:** along some shores, where two tiles meet, people stop dead where they would otherwise slide. Older than this, and on the server too.
-- How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1), [read ahead](technical-architecture.md#063--tiles-made-on-another-core) · [Tests and a Mac route](playtesting.md#after-0116--what-stands-across-an-edge)
+- How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1), [read ahead](technical-architecture.md#063--tiles-made-on-another-core) · [Tests and a Mac route](playtesting.md#after-01161--what-stands-across-an-edge)
+
+## After 0.116.1 · A common dress · 2 January
+
+**Creator direction.** "I'd like you to build a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.116.1, no save, and nobody has to update together.
+
+![The common dress on all seven women: undyed, and in madder and woad](art/clothing/dress.jpg)
+
+- **One dress, fitted to all seven women.** To the ankles, sleeves to above the elbow, a round low neck, gathered at the waist. Undyed, in madder and in woad.
+- **It is worn where a shirt is.** Trousers or a skirt stay on, and aren't seen until she takes it off.
+- **Nobody can come by it yet.** When and how is the creator's to say. To try it, solo: **Shift+F12**, **All clothes**, then the character page.
+- **The hide boots everybody starts in no longer come through a long skirt at a run.** They always had, and nobody had noted it.
+- [Choices, and what is still open](decisions.md#2-january--a-common-dress) · [How it looks and its flaws](clothing.md#the-common-dress) · [Tests and a Mac route](playtesting.md#after-01161--a-common-dress)
+
+## 0.116.1 · Half for fish · 2 January
+
+**Creator direction.** "lower what Nib pays for fish".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.116.1`, protocol 107, archive 36 and tile check `d86ef9b6f557` as in 0.116.
+
+- **Fish fetch half.** Ten small ones for a glint, where it was five. An hour of fishing without a pause brings 15 to 33 glints, where it was 30 to 66. A newcomer's hunting brings 10 to 35.
+- **Half is a stand-in,** because the creator named no number. It is `lots` in items.json.
+- [Choices, and what is still open](decisions.md#2-january--half-for-fish) · [Tests and a Mac route](playtesting.md#01161--half-for-fish)
 
 ## 0.116 · A moon for everybody · 2 January
 
@@ -41,7 +65,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Residents no longer brush through corners.** The guard did in Pebblewick, about one day in 400, and some people at Sinners Refuge did every time. That turned GitHub's tests red by luck.
 - **A day in `tests/folk.gd` has a number** and is the same every time, so what goes wrong can be looked at again.
 - **It costs the server no more than before.**
-- **Open then:** in solo play something across the edge of a map tile might not stop anybody until that tile had been touched. [Put right since](#after-0116--what-stands-across-an-edge--2-january).
+- **Open then:** in solo play something across the edge of a map tile might not stop anybody until that tile had been touched. [Put right since](#after-01161--what-stands-across-an-edge--2-january).
 - [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look) · [Tests](playtesting.md#after-0115--nobody-cuts-a-corner)
 
 ## 0.115 · The last big download · 2 January

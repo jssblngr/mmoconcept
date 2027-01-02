@@ -95,6 +95,9 @@
 		"skirt_long": {"title": "Long skirt", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "d9caa2", "cut": "skirt_long", "only": "f", "soon": true},
 		"skirt_long_madder": {"title": "Long skirt, madder", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "9c3524", "cut": "skirt_long", "dye": "9c3524", "only": "f", "soon": true},
 		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true},
+		"common_dress": {"title": "Common dress", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "d9caa2", "cut": "common_dress", "only": "f", "soon": true},
+		"common_dress_madder": {"title": "Common dress, madder", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "9c3524", "cut": "common_dress", "dye": "9c3524", "only": "f", "soon": true},
+		"common_dress_woad": {"title": "Common dress, woad", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "2c5787", "cut": "common_dress", "dye": "2c5787", "only": "f", "soon": true},
 		"bailiffs_reds": {"title": "Red undersuit", "slot": "Shirt", "note": "Eight buttons. Somebody is still looking for it.", "color": "b3231a", "cut": "fine_shirt", "dye": "b3231a", "rare": true}
 	},
 	"barred": {"Boots": ["halfling","thoom"], "Head": ["thoom","fen"]},
@@ -118,7 +121,7 @@
 		"pathfinder": "I like the dark. You don’t, yet. Take one. Everybody forgets."
 	},
 	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "landlocked_salmon": 1, "cusk": 1, "togue": 1, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "wisplight": 5, "lynx_pelt": 5, "gulon_pelt": 5, "beetle_horn": 4, "newt_skin": 2, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 1, "pollock": 1, "brook_trout": 1, "eel": 1},
-	"lots": {"chub": 5, "mackerel": 5, "flounder": 5, "brook_trout": 3, "eel": 3, "pollock": 2, "landlocked_salmon": 2, "cusk": 3},
+	"lots": {"chub": 10, "mackerel": 10, "flounder": 10, "brook_trout": 6, "eel": 6, "pollock": 4, "landlocked_salmon": 4, "cusk": 6, "togue": 2},
 	"by_the": {"bait": 20},
 	"first_pay": 3,
 	"errand_pay": 10,

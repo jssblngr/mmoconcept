@@ -67,6 +67,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
 | `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0115--nobody-cuts-a-corner), the test is stricter, and a day has a number |
+| `tibb`, 2 January | Red by luck on a branch: too far from home for a tenth of his nights. One set of three days in fifty is like that | [His days have a number](#after-01161--what-stands-across-an-edge) |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -3764,9 +3765,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## After 0.116 · What stands across an edge
+## After 0.116.1 · What stands across an edge
 
-Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.116, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)
+Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.116.1, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)
 
 **Mac route, three minutes, alone (F5).** There is little to see. What Linux can't tell is whether it runs as smoothly as before.
 1. **Shift+F12, Go to a place…, Sinners Refuge,** under The Upper Lakes. Run off at once. Does it catch in the first seconds?
@@ -3811,9 +3812,41 @@ So whoever plays alone could see a resident walk through a corner from across th
 - **`tests/folk.gd` no longer lays everything out beforehand.** It had to, and that hid this fault.
 - **On several cores,** with the picture's tiles and the ground's read in turn: 700 m walked three times, 0 failures, and every tile's lists as if made alone. Taking tiles in and out again leaves the same as starting afresh, over 2,640 cells.
 - **Before the change, on 0.115, Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), crossings, workshop, plots, tibb, reach, smooth, expedition, relief, folk, care, leaks, walls, tiles and ways, `life.sh`, and with a server and two players `shared.sh` and `tibb.sh`.
-- **After it, 0 failures so far:** on 0.115 edges, respawn, crossings, workshop, plots, tibb, canoe, reach, smooth, expedition, relief, folk and archery. Joined with 0.116 edges, reach, plots, smooth, expedition and banks. **The other gameplay suites, `life.sh` and `shared.sh` are still running** as this is written, and so is everything on [GitHub](#tests-that-run-by-themselves).
+- **After it, joined with 0.116, 0 failures:** the same again but crossings, workshop and relief, which passed with the change on 0.115. Also edges, banks, cabin, chunking, danger, doorway, haul, hive, roofs, stride, weather and wisp, and `online.sh`, `fallow.sh` and `snow.sh`. [GitHub](#tests-that-run-by-themselves) ran everything there is. Only `tibb` was red, by luck.
+- **Why `tibb` was red:** he was more than 45 m from home for a tenth of his nights, and the dice of his three days were thrown anew each time. With numbered dice he walks the very same way with the code from before this change, and of 52 sets of days that code fails one too. In that one he changes his mind on his way home, twice, and goes all the way back to the end of the pier. The days have a number now, as in `tests/folk.gd`. Whether a child may be out there at midnight once in some 150 nights is the creator's to say. Nothing about him was changed.
 - **Left alone:** where two tiles meet on a shore, a few of the circles along the water are only known if the neighbour was read first: 1,472 of 244,176, on 393 tiles. It goes by the order in which they come, on the server too. Nobody gets into the water by it. They stop there where they would otherwise slide along. It is older than this.
 - **Not tried on a Mac.** Not measured: a full server.
+
+## After 0.116.1 · A common dress
+
+Looks only, no new version. [What was decided](decisions.md#2-january--a-common-dress) · [Known flaws](clothing.md#the-common-dress)
+
+**Mac route, five minutes,** alone (F5), with a woman of any people.
+1. **Shift+F12, All clothes.** Then the character page (**C**), **Shirt**, and the Common dress. Is the neck low enough, and the skirt the right length?
+2. **The same in madder and in woad.**
+3. **Run, turn, stop.** Does the skirt move like cloth? Is it a bother that a foot shows behind?
+4. **Put on a mantle,** and look at the neck in its opening. Then draw the sword and swing.
+5. **Take the dress off.** The trousers are still on.
+- *If there is time:* a Frosk, a Dwarf and a Minou. They are furthest from the body it was painted on.
+
+- **`tests/worn.gd`, 3,808 checks:** on all seven the dress ends at the ankles, nothing on the legs is drawn with it and all of it is back afterwards, boots and wraps end at its hem, and no man can put it on. Undyed it is darker than a healer's linen by half.
+- **The hide boots** were found coming through it at a run, and through the long skirt too, which was older. Both are put right, and the test looks for it now.
+- **Looked at in pictures:** all seven from three sides, running, and in the long ember cloak. Swinging a sword, in every other cloak and the sun tabard, and in leather boots, gloves and wraps, on two to four of them. In the village at noon, at play zoom.
+- **The fine shirt and both skirts** come out of the tools exactly as before, on the bodies that were built again.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), worn, clothes, content, satchel, wire, guise, hair, picture, `tools/life.sh` and `tools/shared.sh`. Before the change: GitHub's full run on `main`.
+
+## 0.116.1 · Half for fish
+
+Version 0.116.1, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+
+**Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
+
+- **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
+- **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
+- **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
+- **Render** at 1280 × 720 on Linux: both pages of what Nib buys, with too few, just enough and some left over.
+- **Linux, Godot 4.7.2, 0 failures:** before 0.116.0 was joined in, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), fishing, refuge, satchel, content, chunking, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The joined version runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
 
 ## 0.116 · A moon for everybody
 
@@ -3882,7 +3915,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 
 **Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
 
-- **Left alone then, and put right since:** in solo play what stands across a tile's edge wasn't there until something touched that tile ([after 0.116](#after-0116--what-stands-across-an-edge)).
+- **Left alone then, and put right since:** in solo play what stands across a tile's edge wasn't there until something touched that tile ([after 0.116.1](#after-01161--what-stands-across-an-edge)).
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
 

@@ -1482,7 +1482,7 @@ They are gone from today's files. The Git history still has them.
 - **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
 - **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
 
-**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
+**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. *Since 0.116.1 they fetch [half of that](#2-january--half-for-fish).* Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
 
 **Later, in this order.** Bait and lures ([built](#28-december--bait-and-lures)), then the ice fishers' traps.
 
@@ -2319,7 +2319,36 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The shop says no before it takes the glints,** to a Halfling or a Frosk who wants boots. It goes for anything a people can't wear, in any shop.
 
 **What the prices do.**
-- **Dearer bait doesn't make fishing pay less.** Bread is free and [earns what it did](crafting/fishing.md#bait-and-lures), 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour.
+- **Dearer bait doesn't make fishing pay less.** Bread is free and earned what it did, 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour. *So [what fish fetch](#2-january--half-for-fish) was halved in 0.116.1.*
 - **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
 
-**Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, whether Nib should pay less for fish, and whether everybody should begin with ten spaces now that the next pack is so far away.
+**Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, and whether everybody should begin with ten spaces now that the next pack is so far away.
+
+## 2 January · Half for fish
+
+*Version 0.116.1.*
+
+**Creator direction.** "lower what Nib pays for fish", after "Otherwise, fishing is too profitable (it still may be)".
+
+**Chosen for the prototype, not yet by the creator.**
+- **Half.** Ten small fish for a glint, where it was five, and the others likewise ([all of them](crafting/fishing.md#measured)). A bot that never stops earns 15 to 33 glints an hour. A newcomer's hunting brings 10 to 35, and has to be survived.
+- **Ten is a full space in the satchel,** so a space of small fish is a glint. Seven spaces of them, with the rod in the eighth, are seven glints a walk.
+- **Marl pays the same as Nib,** as they always have. A togue was the one fish sold singly. Now it takes two.
+
+**What it costs.** The first glint takes longer: a slow beginner had two after ten minutes, where it was five. And a lure, at a glint each, now earns less than bread for anybody who loses a few.
+
+**Left for the creator:** whether fish should be good for something besides glints. Cooking would give them a use, and then the price matters less.
+
+## 2 January · A common dress
+
+*After 0.116.1, without a new version.*
+
+**Creator direction.** "a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**Chosen for the prototype, not yet by the creator.**
+- **It takes the place of the shirt,** and trousers or a skirt stay on under it, unseen. A place of its own would have meant a fourteenth in every save, for one garment. That she keeps her trousers on also means that nobody has to find room in the satchel to put on a dress.
+- **The neck ends just above the linen band round the chest.** There is no skin under that band on any of the seven. Lower means new bodies, painted and fitted again, and it is the one thing here that can't be changed cheaply.
+- **Only looks,** like all plain clothes. What it is made from, six linen and three thread, is [a proposal](crafting/equipment-list.md#clothing).
+- **For women only,** as the skirts are.
+
+**Left for the creator:** whether the neck is low enough, and how players come by it. Tarn could sell it, or a tailor make it once there is tailoring.
