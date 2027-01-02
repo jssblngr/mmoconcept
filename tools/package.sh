@@ -2,11 +2,18 @@
 # Build every downloadable package into dist/ (ignored by Git).
 #
 #   sh tools/package.sh [--connect FILE] [--address HOST] [--only clients|servers]
+#                       [--since TAG --old FILE]
+#
+# The game for Windows, Mac and Linux, and the server for Linux. (To try a server on a
+# Mac, Host Kettlewick.command runs it from this folder.)
 #
 # --connect   The connect.cfg your server wrote into its world-data folder.
 #             Bundling it lets friends join without typing an address and
 #             pins the server's identity from the first launch.
 # --address   Replace the address inside that connect.cfg (hostname or IP).
+# --since     The tag of the last release, and
+# --old       the game's data in it: the .pck from its Mac download. Makes the small
+#             update for whoever has that one (tools/packaging/update.py).
 #
 # Needs Godot 4.7.2 (GODOT=/path/to/godot, or godot on PATH, or
 # /Applications/Godot.app) with the official 4.7.2 export templates.
@@ -15,11 +22,15 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 connect=""
 address=""
 only=""
+since=""
+old=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --connect) connect="$2"; shift 2 ;;
         --address) address="$2"; shift 2 ;;
         --only) only="$2"; shift 2 ;;
+        --since) since="$2"; shift 2 ;;
+        --old) old="$2"; shift 2 ;;
         *) echo "Unknown option $1"; exit 1 ;;
     esac
 done
@@ -37,6 +48,7 @@ version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' "$root/game/project.godot")
 revision=$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo local)
 if [ -n "$(git -C "$root" status --porcelain -- game 2>/dev/null)" ]; then
     revision="$revision-modified"
+    [ -z "$since" ] || { echo "An update is made from what Git has. Commit your changes first."; exit 1; }
 fi
 dist="$root/dist/$version"
 work="$dist/work"
@@ -76,8 +88,8 @@ finish() {
     echo "$version $revision" >"$1/VERSION.txt"
     (cd "$(dirname "$1")" && rm -f "$dist/$2.zip" && zip -qry "$dist/$2.zip" "$(basename "$1")")
     # Each is over a gigabyte unpacked, and all of them at once could fill the disk of the
-    # computer GitHub lends. The Mac one stays: the Mac server is made from it.
-    case "$2" in ThriceOwed-*-Mac) ;; *) rm -rf "$1" ;; esac
+    # computer GitHub lends.
+    rm -rf "$1"
     echo "  wrote dist/$version/$2.zip"
 }
 
@@ -98,6 +110,10 @@ if [ "$only" != servers ]; then
     rm "$work/mac.zip"
     cp "$root/docs/player-guide.md" "$m/How to play.txt"
     bundle_connect "$m"
+    if [ -n "$since" ]; then
+        python3 "$root/tools/packaging/update.py" --since "$since" --old "$old" \
+            --new "$m/Thrice Owed.app/Contents/Resources/Thrice Owed.pck" --out "$dist"
+    fi
     finish "$m" "ThriceOwed-$version-Mac"
 
     # Linux client (x86-64).
@@ -133,22 +149,6 @@ if [ "$only" != clients ]; then
         chmod 755 "$l/clearing-server" "$l"/*.sh
         finish "$l" "ThriceOwedServer-$version-Linux-$arch"
     done
-    v="$work/Thrice Owed Server $version Windows"
-    mkdir -p "$v"
-    export_preset "Windows server" "$v/Thrice Owed Server.exe"
-    cp "$s/Start Server.bat" "$s/Admin.bat" "$s/Stop Server.bat" "$v/"
-    cp "$root/docs/host-guide.md" "$v/README.txt"
-    finish "$v" "ThriceOwedServer-$version-Windows"
-    # A Mac host runs the client app in server mode beside two launchers.
-    if [ -d "$work/Thrice Owed $version Mac/Thrice Owed.app" ]; then
-        h="$work/Thrice Owed Server $version Mac"
-        mkdir -p "$h"
-        cp -R "$work/Thrice Owed $version Mac/Thrice Owed.app" "$h/"
-        cp "$s/Start Server.command" "$s/Server Admin.command" "$h/"
-        chmod 755 "$h"/*.command
-        cp "$root/docs/host-guide.md" "$h/README.txt"
-        finish "$h" "ThriceOwedServer-$version-Mac"
-    fi
 fi
 rm -rf "$work"
 echo "Done. Archives are in $dist. They are not tracked by Git."

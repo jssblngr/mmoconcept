@@ -47,6 +47,7 @@ var _fill := Polygon2D.new()
 var _all := Control.new()
 var _picture := portrait()
 var _under := VBoxContainer.new()    # the words and the bar
+var _news := Label.new()             # and below it what else there is to know (say)
 var _idle := 0.0
 var _pieces := []
 var _last := 0
@@ -95,6 +96,12 @@ func _init():
 	_fill.color = BRASS
 	_fill.scale.x = 0
 	groove.add_child(_fill)
+	_news.position = Vector2(-200,16)
+	_news.size = Vector2(WIDE+400,20)
+	_news.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_news.add_theme_font_size_override("font_size",15)
+	_news.add_theme_color_override("font_color",PAPER)
+	groove.add_child(_news)
 
 # Him, over the whole of a screen of any shape. The sign-in screen has him too.
 static func portrait() -> Control:
@@ -135,6 +142,11 @@ func _process(dt: float):
 	if _idle>LOST and not _done:
 		push_warning("The loading screen was left standing at %d%%." % roundi(part*100))
 		lift()
+
+# A newer version comes while he is still there, and then the game closes by itself. It
+# would look like a fall if nobody said so (client/updates.gd).
+func say(text: String):
+	_news.text = text
 
 func reach(share: float):
 	stand(lerpf(from,1.0,share))

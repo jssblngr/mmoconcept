@@ -136,6 +136,8 @@ class Bot:
 		bytes += b.size()
 		if b[0]==Protocol.S_ENTERED:
 			entered = true
+		elif b[0]==Protocol.S_NOTICE and number==0:
+			print("Told: ",Protocol.read_message(b)[1])     # by the host (tools/hosting/inside.sh)
 		elif b[0]==Protocol.S_LOOKS:
 			if not town:
 				album.learn(b)

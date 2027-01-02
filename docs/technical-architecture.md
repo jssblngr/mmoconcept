@@ -243,7 +243,7 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 **Residents.** [folk.gd](../game/folk.gd) runs where the world is decided: the server, or solo play. It reads [routines.json](../game/data/routines.json), finds a walk over a few steps so no single step stalls, and moves residents as solid bodies. Clients only draw what they are told ([neighbors.gd](../game/neighbors.gd)).
 
-**Nobody cuts a corner** (after 0.114). Every leg of a walk has been asked with `clear_way` in [motion.gd](../game/motion.gd), which takes each circle and wall near it once and says exactly whether the way touches it. That is cheaper than looking every few centimetres. `clear_spot` is for a place, `clear_way` for the way between two that are clear. A walker comes to every bend (`there`, 2 mm) and keeps to the line (`onward`). Don't use `is_equal_approx` for places: out here it forgives centimetres. For a test that can be repeated, `folk.load_dice(number)` and not `folk.rng.seed`.
+**Nobody cuts a corner** (after 0.115). Every leg of a walk has been asked with `clear_way` in [motion.gd](../game/motion.gd), which takes each circle and wall near it once and says exactly whether the way touches it. That is cheaper than looking every few centimetres. `clear_spot` is for a place, `clear_way` for the way between two that are clear. A walker comes to every bend (`there`, 2 mm) and keeps to the line (`onward`). Don't use `is_equal_approx` for places: out here it forgives centimetres. For a test that can be repeated, `folk.load_dice(number)` and not `folk.rng.seed`.
 
 **Words.** [voices.gd](../game/voices.gd) picks from [voices.json](../game/data/voices.json) by hour, health, acquaintance and recent events held in memory by [world.gd](../game/world.gd). What a traveller has heard is kept for the session only.
 
@@ -1187,6 +1187,24 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
+
+## 0.115 · Updates
+
+| File | Does |
+| --- | --- |
+| `start.tscn`, `start.gd` | The first scene. In a packaged game it lays the fetched packs over what is installed (`load_resource_pack`), then goes on to `boot.tscn`. In the editor, a server package or a test it goes straight on. |
+| `client/updates.gd` | Fetches, checks and keeps the packs, and closes the game to open it again. The gate shows its `state`. |
+| `tools/packaging/update.py` | Makes the pack from one release to the next, and `update.json` beside it. `tools/package.sh --since TAG --old FILE` calls it, and [release.yml](../.github/workflows/release.yml) does with the last release. |
+
+**On the wire.** A server that turns a version away says which it runs: `{"code":"version","version":"0.115.0"}`. Older games ignore that. A packaged game says hello once at its start, before anybody signs in, for no other reason. The protocol number is as it was.
+
+**On disk,** in `user://updates/`: one `X.Y.Z.pck` and `X.Y.Z.json` for each step, `now.json` with the steps to lay and `trying.txt` with how often that has been begun without reaching the gate. A pack whose size is wrong isn't laid. Packs the installed game has overtaken are thrown away.
+
+**The chain.** Each `update.json` names the release it starts from. The game walks back from the server's version until it reaches the one installed, and lays them in that order. A pack can also take files away.
+
+**What an update can't change:** Godot itself, `project.godot` (only its version is read from the pack), and `start.gd` and `start.tscn`, because those have run before a pack is there. `update.py` notices and writes why, and the gate sends people to the download page. **So leave those four alone without need.** An autoload, an input action or a class of rendering setting in `project.godot` costs every player 800 MB.
+
+**What goes in.** Everything whose source Git says has changed, with what Godot made of it, and whatever refers to it by a path that has a new name. It reads the finished pack again and fails the release if something in it is not as it should be.
 
 ## After 0.114 · Glass on the run
 

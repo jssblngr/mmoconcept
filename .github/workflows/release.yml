@@ -1,6 +1,8 @@
 # Push a tag vX.Y.Z (matching config/version in game/project.godot) to build
 # every download with tools/package.sh and publish them as a GitHub release.
 # The notes come from docs/releases/X.Y.Z.md. Packages carry no connect.cfg.
+# With it goes update.json and, where that can be done, a small pack that takes players
+# from the last release to this one without a new download (tools/packaging/update.py).
 name: Release
 on:
   push:
@@ -33,17 +35,29 @@ jobs:
           mkdir -p "$t"
           unzip -qj "$RUNNER_TEMP/templates.tpz" templates/version.txt templates/macos.zip \
             templates/linux_release.x86_64 templates/linux_release.arm64 \
-            templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe -d "$t"
+            templates/windows_release_x86_64.exe -d "$t"
           rm "$RUNNER_TEMP/templates.tpz"
           echo "GODOT=$RUNNER_TEMP/godot/Godot_v$GODOT_VERSION-stable_linux.x86_64" >>"$GITHUB_ENV"
+      - name: Fetch the last release, to see what has changed since
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh release view --json tagName --jq .tagName)
+          git fetch -q --depth 1 origin "refs/tags/$last:refs/tags/$last"
+          gh release download "$last" --pattern "ThriceOwed-*-Mac.zip" --output "$RUNNER_TEMP/last.zip"
+          unzip -p "$RUNNER_TEMP/last.zip" '*.pck' >"$RUNNER_TEMP/last.pck"
+          rm "$RUNNER_TEMP/last.zip"
+          echo "LAST=$last" >>"$GITHUB_ENV"
       - name: Package
-        run: sh tools/package.sh
+        run: sh tools/package.sh --since "$LAST" --old "$RUNNER_TEMP/last.pck"
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "dist/$VERSION"
-          sha256sum *.zip >SHA256SUMS.txt
-          cat SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" *.zip SHA256SUMS.txt --verify-tag \
+          # No update where too much has changed. Then update.json says so.
+          update=$(ls ThriceOwed-*-Update.pck 2>/dev/null || true)
+          sha256sum *.zip $update >SHA256SUMS.txt
+          cat SHA256SUMS.txt update.json
+          gh release create "$GITHUB_REF_NAME" *.zip $update update.json SHA256SUMS.txt --verify-tag \
             --title "Thrice Owed $VERSION" --notes-file "$GITHUB_WORKSPACE/docs/releases/$VERSION.md"

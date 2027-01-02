@@ -11,6 +11,7 @@ const Lobby = preload("res://hearth.gd")
 const Gate = preload("res://client/gate.gd")
 const Roster = preload("res://client/roster.gd")
 const Profile = preload("res://client/profile.gd")
+const Updates = preload("res://client/updates.gd")
 const Protocol = preload("res://protocol.gd")
 const Album = preload("res://album.gd")
 const Furrows = preload("res://furrows.gd")
@@ -27,6 +28,7 @@ var lobby
 var gate
 var roster
 var profile
+var updates
 var who := ""
 var online := false
 var prediction := Prediction.new()
@@ -76,6 +78,9 @@ func start(args):
 	lobby = Lobby.new()
 	add_child(lobby)
 	lobby.build(self)
+	updates = Updates.new()
+	updates.name = "Updates"
+	add_child(updates)
 	gate = Gate.new()
 	add_child(gate)
 	gate.build(self)
@@ -102,6 +107,25 @@ func start(args):
 		gate.show_login()
 	else:
 		gate.show_server("Enter the server address your host gave you.")
+	if Updates.can():
+		updates.arrived()
+		if not quick:
+			look()
+
+# Ask the server which version it runs before anybody has typed a password (0.115).
+# What goes wrong here is not worth a word: signing in will tell.
+func look():
+	if Updates.can() and target and phase=="gate" and not pending:
+		begin({"op":"look"},true)
+
+func looking() -> bool:
+	return pending.get("op")=="look"
+
+func looked():
+	close_peer()
+	timeout = 0
+	pending = {}
+	phase = "gate"
 
 # A method, not a lambda: a lambda that captured the SceneMultiplayer would
 # keep it alive through its own signal and leak at exit.
@@ -184,7 +208,7 @@ func on_auth(_id: int,data: PackedByteArray):
 	var msg: Dictionary = parser.data
 	match msg.get("op",""):
 		"welcome":
-			if msg.get("door") is float and not sent and not probing:
+			if msg.get("door") is float and not sent and not probing and not looking():
 				close_peer()
 				door = clampi(int(msg.door),1024,65535)
 				sent = true
@@ -201,6 +225,8 @@ func on_auth(_id: int,data: PackedByteArray):
 				return fail("The server answered but refused a secure connection. Try again in a moment.",true)
 			if not profile.pinned(target.address,target.port) and pem.begins_with("-----BEGIN CERTIFICATE"):
 				profile.pin(target.address,target.port,pem)
+			if looking():
+				return looked()
 			if pending:
 				multiplayer.send_auth(1,Protocol.auth_bytes(pending))
 		"accepted":
@@ -210,8 +236,13 @@ func on_auth(_id: int,data: PackedByteArray):
 			multiplayer.complete_auth(1)
 		"denied":
 			denied(str(msg.get("code","")),str(msg.get("text","The server refused.")))
+			var theirs := str(msg.get("version",""))
+			if msg.get("code")=="version" and theirs and Updates.can():
+				updates.meet(theirs)
 
 func denied(code: String,text: String):
+	if looking():
+		return looked()
 	var op: String = pending.get("op","")
 	close_peer()
 	if quick and code=="credentials" and quick_step=="login":
@@ -234,6 +265,8 @@ func on_connected():
 	retry_in = 0
 
 func on_failed():
+	if looking():
+		return looked()
 	if phase=="lost" and door:
 		door = 0
 		return dial(dial_ip)
@@ -291,11 +324,18 @@ func give_up():
 		fail("You can sign in again when %s is back." % server_name(),false)
 
 func fail(text: String,warn:=true):
+	if looking():
+		return looked()
+	var was := phase
 	teardown()
 	phase = "gate"
 	pending = {}
 	lobby.status("")
 	gate.show_login(text,warn)
+	# Perhaps it came back with a newer version. It says so and hangs up two seconds
+	# later, and on a slow computer both can arrive at once. Then only this finds out.
+	if was=="lost":
+		look.call_deferred()
 
 # ---------------------------------------------------------------- session
 

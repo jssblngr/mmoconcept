@@ -66,7 +66,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
-| `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0114--nobody-cuts-a-corner), the test is stricter, and a day has a number |
+| `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0115--nobody-cuts-a-corner), the test is stricter, and a day has a number |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -3764,9 +3764,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## After 0.114 · Nobody cuts a corner
+## After 0.115 · Nobody cuts a corner
 
-Only how residents walk changes: version, protocol, archive and tile check as in 0.114, no save. [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look)
+Only how residents walk changes: version, protocol, archive and tile check as in 0.115, no save. [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look)
 
 `tests/folk.gd` was red once on GitHub, 2 January: the guard 21 mm inside something at (1452.913, 3945.463). It looked like paths being tried only every 12 cm. That can't be it: the smallest circle anywhere near the residents is 0.364 m, and between two looks 12 cm apart such a one reaches in 5 mm at most. Four things were wrong, all found by walking every way there is.
 
@@ -3800,6 +3800,27 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 - **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, where somebody walked through a wall of the Overdue. The server always has the tiles round a traveller. It is older than this and concerns travellers as well.
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
+## 0.115 · The last big download
+
+Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.114. [What was decided](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [For hosts](host-guide.md#how-players-follow)
+
+**It can only be tried from one published version to the next.** F5 in Godot never updates itself, and 0.115.0 is the first that knows how. So the real trial is the release after it.
+
+**Mac route, five minutes, when the version after 0.115 is published.**
+1. **Have the 0.115.0 download installed,** and sign in once.
+2. **Stay in the world, and update the server with a few minutes' notice:** `sudo /opt/clearing/update.sh in 2`. Do you notice the message? Is it enough?
+3. **Wait.** The server closes and comes back. Your game takes you to the sign-in screen, says that it fetches the new version, closes, and opens again by itself. **Does it open again?** That is the one thing Linux can't tell us about a Mac. If it doesn't, open it yourself: it should then be the new version. Try it with the app in Applications, and once straight from Downloads, where macOS runs an app from a hidden copy.
+4. **Does macOS complain** about the app? It shouldn't, because nothing inside it has changed.
+5. **Sign in.** You are where you were.
+6. **Ask somebody with Windows** to do the same.
+
+- **New,** `tools/updates.sh`, 31 checks in 46 seconds with a tiny pretend game and a pretend releases page: two versions in one go, a server that goes back and comes forward again without anything fetched twice, a newer download over older updates, a version that won't start, one that can't be an update, one nobody published, nonsense from a server, no way to the page, a damaged download, half a download, and a file damaged later. It runs on GitHub with the rest.
+- **The real game on Linux:** a 0.115.0 as players get it met a server with a pretend 0.116.0 (a changed script, a new icon, a new picture: 5.5 MB). It fetched that, closed, opened again as 0.116.0, and Mara arrived in the world. Each screen at the gate was looked at, and the two lines under the loading bar.
+- **Somebody in the world while the server changes version** has the new one and is back in it about 25 seconds after the server closed, at 60, 10 and 3 frames a second. Drawn by a computer without a graphics card, at about one a second, it once ended at the sign-in screen with nothing fetched: the server's reason and its hanging up had come in the same frame. Whoever lands there after losing the connection now asks once more. Ten more tries, some of them with the game frozen for seconds at a time, all went through with and without that, so the remedy has not been seen at work.
+- **The warning,** `tools/hosting.sh warned`: two players on a pretend server hear how long they have, and again at 5 minutes and at 1. Ctrl+C and `cancel` both call it off, and they hear that too. With the connection broken it goes on. With nobody there it doesn't wait.
+- **The published 0.113.0 to 0.114.0:** 770,980 bytes, 21 files.
+- **Windows, Mac and Linux downloads hold the same 16,421 files,** compared byte for byte in the published 0.113.0. That is why one update does for all three.
+- **Not tried:** a Mac, Windows, and fetching from GitHub itself by the game, which needs the first release with an update.
 
 ## After 0.114 · Glass on the run
 

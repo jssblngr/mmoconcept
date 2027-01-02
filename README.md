@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.114.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.115.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.115 · The last big download.** The game fetches newer versions by itself, usually a few MB in place of 800. You need this download once more for that.
 
 **After 0.114 · Glass on the run.** Windows left open turn to glass while you run, and you steer straight across them. And the rats below deck can be heard.
 
@@ -278,4 +280,4 @@ godot --headless -s tests/route.gd
 godot --headless -s tests/combat.gd
 ```
 
-[The rest of the checks](docs/playtesting.md#automated-baseline). To build every client and server download, run `sh tools/package.sh` with the export templates installed ([host guide](docs/host-guide.md#3-make-the-downloads)).
+[The rest of the checks](docs/playtesting.md#automated-baseline). To build the game for Windows, Mac and Linux and the Linux server, run `sh tools/package.sh` with the export templates installed ([host guide](docs/host-guide.md#3-make-the-downloads)).
