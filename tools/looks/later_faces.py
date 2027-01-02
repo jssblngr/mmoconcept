@@ -38,11 +38,15 @@ def seam(body):
 def skinned(body, faces):
     """tones and meets, for the ten bodies with human anatomy."""
     was, line, heads = seam(body)
+    # The Halfling woman's body was made before the game set her head lower (NECKS in gear_mend.py), so hers are read where they were.
+    if body in under_neck.NECKS:
+        under_neck.NECKS[body] = {**under_neck.NECKS[body], "low": 0}
     own = under.tones(body, heads, line, np.array(was["reach"]), faces)
     tone = np.array(under.SKIN[body])
-    middle = under.raw_ratio(np.median(own[:FIRST], 0), tone)
-    beside = np.array([under.raw_ratio(q, tone) / middle for q in own])
-    return [r_(q[::3].ravel()) for q in beside], [r_(q[::3].ravel()) for q in own]
+    # The middle as it was when the body was made: a Dwarf's picture has been touched up since.
+    middle = under.raw_ratio(np.median(np.reshape(was["meets"][:FIRST], (FIRST, -1, 3)), 0), tone)
+    beside = np.array([under.raw_ratio(q[::3], tone) / middle for q in own])
+    return [r_(q.ravel()) for q in beside], [r_(q[::3].ravel()) for q in own]
 
 
 def furred(body, faces):
