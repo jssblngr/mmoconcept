@@ -2,7 +2,7 @@
 
 For the creator. Nothing here happens by itself: a release is made when you press the button, and not before.
 
-**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. A second rehearsal the same day built Android's as well. **The first iPhone build went to Apple the same day,** 0.125.0 (20270102.1065), from the creator's Mac. **Not tried yet:** sending to Google, the keys on GitHub, and publishing.
+**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. A second rehearsal the same day built Android's as well. **The first iPhone build went to Apple the same day,** 0.125.0 (20270102.1065), from the creator's Mac. **The first Android build is in Google Play's internal testing** since that day too, 0.125.0 (528092), put there by hand. **Not tried yet:** the keys on GitHub, and publishing.
 
 ## The button
 
@@ -50,7 +50,7 @@ sh tools/ios.sh testflight
 
 Type it in Terminal on the Mac itself. Claude can build and sign from a session in the cloud, as on 2 January, but not send: the keychain doesn't give Xcode's account to anybody from afar.
 
-**From GitHub,** so that the button does it. In App Store Connect: Users and Access, Integrations, App Store Connect API, **+**. Try the role App Manager first. If the log then says that it may not sign, it needs Admin. The key can be downloaded once. Then on GitHub: Settings, Environments, New environment, `release`. Under Deployment branches choose **Selected branches** and add `main`, so that nothing else can use the key. Add to it:
+**From GitHub,** so that the button does it. In App Store Connect: Users and Access, Integrations, App Store Connect API, **+**. It needs the role **Admin**: with a lower one Xcode may send but not sign, as [others have found](https://developer.apple.com/forums/thread/698117). Such a key reaches every app on the account, and Apple has no way to keep it to one. The key can be downloaded once. Then on GitHub: Settings, Environments, New environment, `release`. Under Deployment branches choose **Selected branches** and add `main`, so that nothing else can use the key. Add to it:
 
 | Secret | What |
 | --- | --- |
@@ -72,6 +72,7 @@ Never put the key anywhere else: not in the repository, not in a chat. Whoever h
 **It stops being true,** and has to be looked at again, when the game goes on sale in the App Store in France, or gets encryption of its own. So at the App Store leave France out, or file their declaration first. `EXEMPT=no` before the command leaves the answer out of a build.
 
 **Good to know**
+- **A build sent by hand between two releases has the number of the last one.** If the protocol has moved since, server and phone are both called the same and can't play together, and the phone can't say where to get the right one. So let the button send them.
 - A build in TestFlight works for 90 days. So friends on phones need a release at least that often.
 - Apple takes only what a recent Xcode has built: 26 or newer today, 27 from April 2027. GitHub's Mac has 26, so by then `macos-26` in [release.yml](../.github/workflows/release.yml) has to be a newer one.
 
@@ -110,7 +111,7 @@ sh tools/android.sh sign 53313415822
 Never put them anywhere else: not in the repository, not in a chat.
 
 **Good to know**
-- **Until the app's forms in Play Console are filled in,** Google takes only drafts from a program. Then set the variable `PLAY_STATUS` to `draft` in the same environment, and press Publish there yourself.
+- **Until the app's forms in Play Console are filled in,** as now, Google takes only drafts from a program. So set the variable `PLAY_STATUS` to `draft` in the same environment, and press Publish there yourself.
 - **Size is no hindrance.** Google allows 1.5 GB in one part of an app, and ours is a little over one.
 - **Every build has a higher number than the last,** the minute it was made, because Google insists.
 
