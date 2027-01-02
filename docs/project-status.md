@@ -12,7 +12,9 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 
 - **One mistake did both:** the tool that makes the bare bodies took his lips for his chin. His shoulders stood at his ears, and in clothes his face ended at his lips.
 - **His body is made again, and his clothes to fit it.** He has a neck. All eight faces have their mouth and chin.
-- **Two things came right with it:** his long beards lie on the tabard and on plate, where they went in under them, and what he wears shows in the opening of a cloak.
+- **Long beards are whole on everything he wears,** the sun tabard too. They were [laid on clothes](#after-0124--long-beards-on-clothes--2-january) by another session the same day, and are laid on his lower chest here. This branch has that one in it.
+- **The sun tabard's straps lie on the shoulder,** on all fourteen bodies. They stood in the air, 2 to 5 cm up.
+- **Under a cloak** one sees what he wears.
 - **It takes the place of what went to `main` with 0.123,** which only mended his face.
 - [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0124--the-dwarf-mans-shoulders-and-his-chin)
 
@@ -20,7 +22,7 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 
 **Creator direction.** "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
 
-**Not on `main` yet.** On `claude/bold-dijkstra-7x7zd5`, with `main` as it is joined in. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.124, and nobody has to update for it.
+**Not on `main` yet.** On `claude/bold-dijkstra-7x7zd5`, and joined into `claude/dwarf-shoulders`. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.124, and nobody has to update for it.
 
 ![Canny and Jovial, before and now](art/looks/beards/on-the-tabard-before.jpg)
 

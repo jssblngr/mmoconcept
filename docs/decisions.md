@@ -2645,4 +2645,5 @@ Chosen for the prototype:
 **Chosen for the prototype, not yet by the creator.**
 - **Down to where his chin says, and no further.** That leaves 2 cm to the painting. Pushing him there by hand would be a number nobody could explain later.
 - **What he wears shows in the opening of a cloak.** With a neck there is room for it. On everybody else a shirt ends under the cloak's collar, because there it came out in shreds. The same could be tried on them.
+- **A beard swings in as a whole.** Bent to the chest lock by lock it would lie closer, and a plait would be a rope no more.
 - **His loose hair lies over a cloak,** where most people's goes in under the collar: his back is too broad for that.

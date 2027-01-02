@@ -9,7 +9,9 @@ Versions come quickly while the game is taking shape. They are played from `main
 ![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
 
 - **Dwarf men have a neck.** Their shoulders used to stand at their ears, and everything they wear with them.
-- **Long beards lie on armour and on a tabard,** and under a cloak you see what they are wearing.
+- **Long beards are whole** on a sun tabard, on armour and on everything else, for the Zo and the Halfling men too. They went in under the cloth and came out again further down.
+- **The sun tabard sits on your shoulders,** whoever you are. Its straps stood up in the air.
+- **Under a cloak** you see what a Dwarf man is wearing.
 - **Nobody has to update together** for this. Travelers keep everything.
 
 ## After 0.124 · On a phone · 2 January 2027

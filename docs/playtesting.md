@@ -3778,12 +3778,13 @@ Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [Wha
 2. **On deck, in the plain shirt,** zoom right in, from the front, both sides and behind. Then take the shirt off. Is his neck right, or still too short for you?
 3. **Shift+F12, All clothes.** Plate, mail, leather, the quilted coat, the fine shirt and the sun tabard, one after the other. Run, turn hard and swing. Does anything come through?
 4. **A cloak over two of those.** Do you like seeing what he wears in the opening? If so, would you want it on everybody?
-5. **A long beard, then a full one,** over the tabard and over plate. Do they lie on top?
-6. **Long hair:** Waves, Locs, Forge plaits and Twin ridges, over the shirt, over plate and in a cloak.
+5. **His long beards,** over the tabard, over plate and on his bare chest. Do they lie on him, seen from the side? [More about those](#after-0124--long-beards-on-clothes)
+6. **The sun tabard on two or three others,** over the plain shirt and the fine one. Do the straps lie on the shoulder?
+7. **Long hair:** Waves, Locs, Forge plaits and Twin ridges, over the shirt, over plate and in a cloak.
 
 **Here on Linux,** Godot 4.7.2. All 20 suites I ran passed after the change (clothes, hair, guise, poses, worn, route, combat, traveler, hunt, replay, settlement, respawn, cast, crowd, hooded, folk, character_studio, voyage, select, picture), and so did `tools/life.sh` and `tools/shared.sh`. Nobody has seen it on a Mac yet.
 
-**Three checks are new.** `clothes` wants every face of every body to keep its jaw: with the old Dwarf man it failed for all eight of his, which had lost 16 to 27 % of it, where the other 104 lose 5 % at the most. It also wants no shoulder higher than the end of the head. `worn` wants nothing worn to stand inside a chin.
+**Four checks are new,** beside `beards`. `clothes` wants every face of every body to keep its jaw: with the old Dwarf man it failed for all eight of his, which had lost 16 to 27 % of it, where the other 104 lose 5 % at the most. It also wants no shoulder higher than the end of the head. `worn` wants nothing worn to stand inside a chin, and a tabard's straps on the shoulder: on the old ones that fails twelve times.
 
 **Looked at in pictures,** before and after: his eight faces shaved and as they come, bare and in every one of his garments, from all sides, above and below. In five cloaks over five garments, still, running and swinging. Four long beards and eight long hairstyles over the shirt, tabard, plate, mail and a cloak. And all fourteen bodies in the plain shirt with every face: nobody else has his chin.
 

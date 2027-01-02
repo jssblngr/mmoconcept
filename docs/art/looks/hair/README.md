@@ -95,7 +95,7 @@ Closer, from the front, three-quarters, the side and behind: [Human](more-human.
 - **Ring of stones** shows how it was parted between its knots, plainest in light hair.
 - **Falling plait and Temple cords** go in under a tabard at the back, and the ends before the shoulder sink into plate. Long and loose does the same.
 - **Under a helm,** a tail tied high starts at the brim: High tail, Ringed tail, Standing tail.
-- **A Dwarf man's long beard** went in under the sun tabard half way down. That was his shoulders, which stood too high, and is mended: [what it was](../../../clothing.md#the-dwarf-mans-shoulders-and-his-chin).
+- **A Dwarf man's long beard** went in under the sun tabard half way down. That is mended: [how a beard lies](../beards/README.md#how-it-hangs-together).
 - **Stub plaits** go through a pillar before anything else of a Halfling does. Hair collides with nothing.
 - **At play size** Thorns and Rivets hardly show, and Side parting could be any short hair.
 
