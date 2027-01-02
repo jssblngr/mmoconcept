@@ -23,7 +23,7 @@ const ROUND := 3                      # squares to each side that its owner is t
 const WIDE := ROUND*2+1
 const SKIN := .05
 const LOST := 192                     # numbers from here on are lost lights (strays.gd)
-const OURS := 189                     # and from here to there the light in the village (beckon.gd)
+const OURS := 174                     # and from here to there the small ones at the font, three for each (beckon.gd)
 
 var point: Vector2
 var velocity := Vector2.ZERO

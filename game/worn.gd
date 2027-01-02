@@ -12,7 +12,7 @@ const FOLDER := "res://art/worn/"
 const DEEP := .09            # as in tools/looks/wear.py
 # What lies over what, so that the one under it can draw in: trousers in boots, sleeves in gloves.
 const OVER := {"Pants":"Boots","Shirt":"Gloves"}
-const CROPPED := [1,4,14,21,22]  # Hair (hair.gd STYLES) too short to hold a pin. A cord does it there (tools/looks/wear_finds.py).
+const CROPPED := [1,4,14,21,22,44,52,53,57]  # Hair (hair.gd STYLES) too short to hold a pin. A cord does it there (tools/looks/wear_finds.py).
 # How far each arm is held from the side so that the hand hangs outside what is worn, in degrees: left and right over
 # trousers, and left and right over a skirt or a dress. The left one hangs further in, in every clip. Who isn't here has
 # room enough. tools/looks/hands_aside.sh measures it, for a new garment on the hips or a new body.

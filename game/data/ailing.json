@@ -1,6 +1,7 @@
 {
-	"about": "Who has hurt themselves today (0.122, ailing.gd), so that a Healer always has somebody to mend. tables: each day of the world one person from each table, the same for everybody, and each of them in turn. They sit where they are and say so. Any Healer can mend them as they would a friend. teller is who sends a Healer to the one from the first table, with word. says is for everybody, asks comes after it for a Healer. mutters, mended and again are said aloud: again when it goes once more, rests of a day later, so that there is something left for the next Healer. vitality is their Health and left the part of it they still have. gave is how much Health somebody has to have put in to be thanked. thanks is for the log: one lesson’s worth, at most once a day for each Healer. light is the small light in the village that fetches a Healer (beckon.gd): about, [metres east, metres north], and round, in which it drifts; ahead, how many metres in front of them it goes, most, how far off it ever lets itself get, and beside, how near it comes when they go wrong; right, how nearly they must go its way (one is exactly, nought at right angles) and doubts, for how many seconds not, before it comes back; rests, how long they stand before it goes on; strayed, how far off the way they are when it looks for another; there, how near is there; far, how far off it gives up; and what the window and the log say. No numbers in digits.",
+	"about": "Who gets hurt, so that a Healer has somebody to raise (0.124, ailing.gd). Only farmers and hunters, whom nobody needs for anything: never a teacher, a seller or an innkeeper. They fall at no set time. when says how that goes: gap, the shortest and longest wait in seconds until the next of them falls, for one Healer who is waiting; the more Healers wait, the shorter; most, how many can lie there at once, and never more than there are Healers waiting; stays, how many days of the world they lie there before the neighbours fetch them; alone, after how many seconds with no Healer waiting; rests, how many days until the same one may fall again. Each Healer raises one of them a day of the world, and learns one lesson’s worth from it: thanks, done and enough are what the log says of that. people: who (an id from residents.json), word (what Sella says of their light to a Healer) and falls: at, where they lie, [metres east, metres north]; up, said aloud as they get up; tale, what they tell whoever asks for a while after; and way, from the font to them, which tools/ailing_ways.gd finds and writes: run it again after changing at. teller is who sends a Healer out. light is the small light that fetches a Healer (beckon.gd), one for each who lies there: about, [metres east, metres north], and round, in which it drifts; ahead, how many metres in front of them it goes, most, how far off it ever lets itself get, and beside, how near it comes when they go wrong; right, how nearly they must go its way (one is exactly, nought at right angles) and doubts, for how many seconds not, before it comes back; rests, how long they stand before it goes on; strayed, how far off the way they are when it looks for another; there, how near is there; far, how far off it gives up; and what the window and the log say. No numbers in digits.",
 	"teller": "care",
+	"when": {"gap": [90, 480], "most": 6, "stays": 0.5, "alone": 180, "rests": 0.35},
 	"light": {
 		"about": [1440, 3936], "round": 15, "ahead": 5.5, "most": 6, "beside": 1.7, "right": 0.0, "doubts": 0.35, "rests": 0.8, "strayed": 5, "there": 3.2, "far": 30, "sinks": 1.6,
 		"title": "A small light",
@@ -12,190 +13,193 @@
 		"joined": "The light goes on ahead. It stops when you stop.",
 		"left": "You let it go. It hangs there a moment longer.",
 		"arrived": "The light stops over {who}.",
+		"before": "{who} is up already. Somebody was there before you.",
 		"gone": "The light doesn’t wait any longer."
 	},
-	"vitality": 100,
-	"left": 0.4,
-	"rests": 0.12,
-	"gave": 8,
-	"thanks": "You learn something from {who}’s {what}.",
-	"wish": "{who}’s {what}",
-	"tables": [
-		[
-			{
-				"who": "drillmaster",
-				"what": "foot",
-				"says": "I dropped the grindstone. It’s fine. I CAUGHT it. With my foot.",
-				"asks": "You could look at it. If you’re passing. You’re passing.",
-				"mutters": ["It’s only a foot. I’ve another."],
-				"mended": "Ha! It BENDS! Look at it bend!",
-				"again": "Ow! No. I kicked the rail. I was showing somebody.",
-				"word": "Hale’s dropped the grindstone on a foot, and told everybody it doesn’t hurt. I could hear it not hurting from here."
-			},
-			{
-				"who": "factor",
-				"what": "thumb",
-				"says": "I had my thumb on the scales. It’s an expression. It’s also what happened.",
-				"asks": "It’s my counting thumb. I’m no good to anybody past four. Would you?",
-				"mutters": ["Four. Four. It keeps coming out at four."],
-				"mended": "One, two, three, four, five. All there. I’d have noticed.",
-				"again": "It was the same scales. It was the same thumb.",
-				"word": "Nib’s had a thumb under the big weight. It’s being held up so that people will ask."
-			},
-			{
-				"who": "host",
-				"what": "hand",
-				"says": "The copper’s hot. I say so every day. I’d my hand on it when I said it today.",
-				"asks": "You don’t happen to do hands?",
-				"mutters": ["It’s hot. I did say it was hot."],
-				"mended": "Look at that. I could polish something. I won’t.",
-				"again": "I only went to see if it was still hot.",
-				"word": "Orris has burned his hand on the kettle. He’s been carrying stools about with his elbows."
-			},
-			{
-				"who": "bonesetter",
-				"what": "elbow",
-				"says": "Don’t. I know. A bonesetter with an elbow out. I’ve heard them all since breakfast, and I made up most of them.",
-				"asks": "I can’t reach it. That’s the whole trouble with elbows. You do it.",
-				"mutters": ["Don’t say it. I can hear you not saying it."],
-				"mended": "There. I’d have done it just the same. Slower.",
-				"again": "I was only showing somebody how it happened.",
-				"word": "Maud’s put an elbow out and can’t get at it to put it back in. Be kind. Don’t be funny."
-			},
-			{
-				"who": "quay",
-				"what": "palm",
-				"says": "I’ve sewn myself to a sail. I’m off it now. Most of me.",
-				"asks": "It’s the palm. Mind, it’s had salt in it.",
-				"mutters": ["It went in one side and out the other. Good needle."],
-				"mended": "That’s neat work. I can’t even see the stitch.",
-				"again": "Same needle. I’d only just forgiven it.",
-				"word": "Tarn’s had a needle through the hand again. There’s a sail down there with a very surprised look on it."
-			},
-			{
-				"who": "loom",
-				"what": "thumb",
-				"says": "I cut a lovely straight line this morning. It only went on a little too long.",
-				"asks": "If you could close it? I’d do it myself, but I’d want to put a hem on.",
-				"mutters": ["It was such a good line, up to there."],
-				"mended": "Not even a seam. How do you DO that?",
-				"again": "I wanted to see if they were still sharp.",
-				"word": "Vey’s been at the scissors before breakfast. There’s a thumb in it."
-			},
-			{
-				"who": "guard",
-				"what": "knee",
-				"says": "Somebody swept my feet from under me. In my own drill! I was so proud of them, until I landed.",
-				"asks": "It’s the knee. I’ve people coming. Could you?",
-				"mutters": ["Good sweep. Lovely sweep. Ow."],
-				"mended": "It holds! Right. Where’s that pupil?",
-				"again": "It was the same pupil. I’m still proud.",
-				"word": "Kest’s knee has gone, over in the yard. One of the new ones did it. They’re both being very brave."
-			},
-			{
-				"who": "fletcher",
-				"what": "foot",
-				"says": "You remember Gerald? Gerald came home. I was standing on the spot.",
-				"asks": "He didn’t mean it. Could you see to the foot, and not say anything to him?",
-				"mutters": ["He’s very sorry. Aren’t you, Gerald?"],
-				"mended": "There. No hard feelings, Gerald.",
-				"again": "That was Maude. They talk, you know.",
-				"word": "Linnet’s been hit by an arrow. One of her own. She’d like it known that it wasn’t his fault."
-			},
-			{
-				"who": "master",
-				"what": "back",
-				"says": "Years I’ve been telling people to bend their knees. This morning I picked up a log.",
-				"asks": "Don’t tell the yard. Just put a hand there. Left a bit. There.",
-				"mutters": ["I’m not stuck. I’m resting, like this."],
-				"mended": "Ah. There I am. I’d missed me.",
-				"again": "There was another log.",
-				"word": "Bram’s back has gone. He’s sitting very straight, and hoping nobody asks why."
-			},
-			{
-				"who": "captain",
-				"what": "shoulder",
-				"says": "It’s nothing. I’ve drilled with worse. I’ve drilled with this since dawn, and it’s getting worse.",
-				"asks": "You’re a Healer. Heal. That’s an order. … Please.",
-				"mutters": ["I am sitting down on purpose."],
-				"mended": "Good. You will tell nobody.",
-				"again": "I don’t favour one side. So now it’s the other.",
-				"word": "Orla’s hurt a shoulder and says it’s nothing. That’s how I know. She’s been saluting with the wrong arm."
-			}
-		],
-		[
-			{
-				"who": "sawyer",
-				"what": "hand",
-				"says": "I’ve found out where one of those trees went. It’s in my hand.",
-				"asks": "It’s a good long one. I’d like it back, after.",
-				"mutters": ["It’s only a splinter. It’s only a big one."],
-				"mended": "That’s spruce, that is. I knew it wasn’t pine.",
-				"again": "Same plank. I was putting it back."
-			},
-			{
-				"who": "alewife",
-				"what": "wrist",
-				"says": "I always put a hand in to see if it’s boiling. It always is.",
-				"asks": "It’s only the wrist. Would you mind?",
-				"mutters": ["Hot. Hot. Hot. It’s very good, though."],
-				"mended": "Oh, that’s lovely. Sit down, this one’s on me.",
-				"again": "I only wanted to know if it was ready."
-			},
-			{
-				"who": "eelcatcher",
-				"what": "hand",
-				"says": "It bit me. I don’t blame it. I’ve been doing it to them for years.",
-				"asks": "It’s still more or less hand-shaped. Could you make it more so?",
-				"mutters": ["Fair’s fair. Ow. But fair’s fair."],
-				"mended": "That’ll hold an eel. It’s all I ask of it.",
-				"again": "We had a misunderstanding. It was dark."
-			},
-			{
-				"who": "millwright",
-				"what": "finger",
-				"says": "I count my fingers every evening. They’re all here. It’s only that one of them’s flatter.",
-				"asks": "Just the flat one. Leave the others, they’re working.",
-				"mutters": ["They’re all here. That’s the main thing."],
-				"mended": "ALL HERE! And all of them round!",
-				"again": "I was counting them. I’d stopped looking at the saw."
-			},
-			{
-				"who": "quartermaster",
-				"what": "foot",
-				"says": "One barrel, salt pork. Received on foot. I wrote it down before I shouted.",
-				"asks": "Would you sign for it? The foot, I mean. After.",
-				"mutters": ["Barrel, one. Foot, one. Too close together."],
-				"mended": "One foot, returned in good order. I’ll file that.",
-				"again": "There were two barrels. I’d forgotten the other."
-			},
-			{
-				"who": "armourer",
-				"what": "hand",
-				"says": "I tell everybody to hold the cool end. Some days it’s changed its mind.",
-				"asks": "Give me a cold hand. No, a warm one. Whatever it is you people do.",
-				"mutters": ["Cool end. Cool end. That wasn’t the cool end."],
-				"mended": "That’s good work. I’d put my stamp on that.",
-				"again": "It’s turned round again."
-			},
-			{
-				"who": "warden",
-				"what": "shin",
-				"says": "There’s a fence out there. I found it with my shin. I didn’t build it.",
-				"asks": "If you’ve a moment for a shin, I’ll tell you where not to walk.",
-				"mutters": ["I know that fence wasn’t there. My leg knew it first."],
-				"mended": "Good. Now I can go and see who did build it.",
-				"again": "It’s moved. I found it again."
-			},
-			{
-				"who": "nance",
-				"what": "thumb",
-				"says": "I was cutting the carrot. We only had the one, and it rolled.",
-				"asks": "It’s only a thumb. But it’s the one I hold the bowl with.",
-				"mutters": ["Nobody mind me. It’s barley, it’s meant to be red."],
-				"mended": "There! Now, who hasn’t eaten?",
-				"again": "Then it was the onion’s turn."
-			}
-		]
+	"thanks": "You learn something from bringing {who} back.",
+	"done": "You’ve brought somebody back today. The next light wants another Healer.",
+	"enough": "You’ve brought somebody back today already. {who} is for another Healer.",
+	"wish": "{who}’s light",
+	"people": [
+		{
+			"who": "dunstan",
+			"word": "That’s Dunstan’s light, by the font. It keeps stopping to look at the weather. He grows barley out in {ryebarrow}, and he’ll be lying in some of it.",
+			"falls": [
+				{
+					"at": [1584, 4428],
+					"up": "Did it rain? I was lying there thinking, this’ll be when it rains.",
+					"tale": "I stood on the gate to see how far the barley went. It went further than the gate did.",
+					"way": [[1442, 3938], [1442, 3966], [1442, 3994], [1444, 4022], [1446, 4050], [1456, 4078], [1462, 4106], [1462, 4134], [1474, 4162], [1486, 4190], [1500, 4218], [1512, 4246], [1520, 4274], [1518, 4302], [1522, 4330], [1524, 4358], [1548, 4386], [1574, 4414], [1584, 4428]]
+				},
+				{
+					"at": [1498, 4430],
+					"up": "Don’t tell the barley. It looks up to me.",
+					"tale": "There was a hare in the row. I ran, and it didn’t. I went over it like a stile.",
+					"way": [[1442, 3938], [1442, 3966], [1442, 3994], [1444, 4022], [1446, 4050], [1456, 4078], [1462, 4106], [1462, 4134], [1474, 4162], [1486, 4190], [1498, 4218], [1498, 4246], [1498, 4274], [1496, 4302], [1496, 4330], [1496, 4358], [1494, 4366], [1494, 4394], [1494, 4422], [1498, 4430]]
+				}
+			]
+		},
+		{
+			"who": "pask",
+			"word": "That small round one is Pask’s. It’s been under two of the benches already. He grows turnips by the first yard in {ryebarrow}, and one of them’s got the better of him.",
+			"falls": [
+				{
+					"at": [1575, 4372],
+					"up": "I’ve been face down with them for an hour. They’re very good listeners.",
+					"tale": "I had hold of a big one, and I pulled, and it let go. They don’t usually give in all at once.",
+					"way": [[1442, 3938], [1442, 3966], [1442, 3994], [1444, 4022], [1446, 4050], [1456, 4078], [1462, 4106], [1468, 4134], [1480, 4162], [1494, 4190], [1506, 4218], [1522, 4246], [1550, 4274], [1574, 4302], [1598, 4330], [1596, 4358], [1575, 4372]]
+				},
+				{
+					"at": [1462, 4396],
+					"up": "Is it still there? The bee?",
+					"tale": "There was a bee. I’m not afraid of a bee. I only wanted to be somewhere else, quickly, and there was a fence.",
+					"way": [[1442, 3938], [1442, 3966], [1442, 3994], [1444, 4022], [1446, 4050], [1456, 4078], [1462, 4106], [1462, 4134], [1474, 4162], [1486, 4190], [1498, 4218], [1498, 4246], [1498, 4274], [1496, 4302], [1488, 4330], [1472, 4358], [1464, 4386], [1462, 4396]]
+				}
+			]
+		},
+		{
+			"who": "ebba",
+			"word": "That’s Ebba’s. See how it goes up and down in straight lines? She’ll be by the far yard in {ryebarrow}, next to whatever she was lifting.",
+			"falls": [
+				{
+					"at": [1688, 4556],
+					"up": "Is the cart all right?",
+					"tale": "The wheel came off, so I held the cart up. Then the other wheel came off. I can’t hold up a whole cart. I know that now.",
+					"way": [[1442, 3938], [1442, 3966], [1442, 3994], [1444, 4022], [1454, 4050], [1458, 4078], [1462, 4106], [1470, 4134], [1484, 4162], [1496, 4190], [1508, 4218], [1524, 4246], [1552, 4274], [1574, 4302], [1600, 4330], [1628, 4358], [1656, 4386], [1660, 4414], [1664, 4442], [1678, 4470], [1700, 4498], [1702, 4526], [1690, 4554], [1688, 4556]]
+				},
+				{
+					"at": [1772, 4632],
+					"up": "I’m up. I’m up. Who’s got the other end?",
+					"tale": "I was moving a stone out of the field. It turned out to be the top of a much bigger stone.",
+					"way": [[1442, 3938], [1442, 3966], [1446, 3994], [1450, 4022], [1454, 4050], [1458, 4078], [1462, 4106], [1470, 4134], [1484, 4162], [1496, 4190], [1508, 4218], [1524, 4246], [1552, 4274], [1580, 4302], [1600, 4330], [1628, 4358], [1656, 4386], [1672, 4414], [1684, 4442], [1696, 4470], [1700, 4498], [1708, 4526], [1728, 4554], [1746, 4582], [1762, 4610], [1772, 4632]]
+				}
+			]
+		},
+		{
+			"who": "merrit",
+			"word": "That’s Merrit’s. It was going somewhere, and it’s forgotten where. He has the bean rows by the first yard in {sorrelmead}, and he’ll be on his back in them.",
+			"falls": [
+				{
+					"at": [1566, 3382],
+					"up": "I’d nearly counted them. The clouds. You’ve put me off.",
+					"tale": "I was looking up. There was a goose shaped exactly like a cloud. Then there was a ditch shaped exactly like a ditch.",
+					"way": [[1442, 3938], [1444, 3910], [1444, 3882], [1444, 3854], [1458, 3826], [1482, 3798], [1482, 3770], [1466, 3742], [1466, 3714], [1474, 3686], [1496, 3658], [1498, 3630], [1522, 3602], [1546, 3574], [1574, 3546], [1578, 3518], [1574, 3490], [1568, 3462], [1566, 3434], [1568, 3406], [1566, 3382]]
+				},
+				{
+					"at": [1490, 3486],
+					"up": "Oh. Am I not a bean? I was so sure.",
+					"tale": "I fell asleep standing up. I do, in the rows. It’s the humming. I hadn’t leaned on anything first.",
+					"way": [[1442, 3938], [1444, 3910], [1444, 3882], [1444, 3854], [1458, 3826], [1482, 3798], [1482, 3770], [1466, 3742], [1466, 3714], [1474, 3686], [1496, 3658], [1496, 3630], [1496, 3602], [1492, 3574], [1492, 3546], [1492, 3544], [1492, 3542], [1490, 3514], [1490, 3486]]
+				}
+			]
+		},
+		{
+			"who": "bettany",
+			"word": "That’s Bettany’s. It’s had words with the lantern already. She grows cabbages in {sorrelmead}, and something out there has answered back.",
+			"falls": [
+				{
+					"at": [1592, 3446],
+					"up": "Where is it? Where’s it gone? I’d WON!",
+					"tale": "There’s a stoat after my cabbages. It doesn’t eat cabbages. It does it to annoy me. I annoyed it back.",
+					"way": [[1442, 3938], [1444, 3910], [1444, 3882], [1444, 3854], [1458, 3826], [1482, 3798], [1482, 3770], [1466, 3742], [1470, 3714], [1482, 3686], [1496, 3658], [1504, 3630], [1522, 3602], [1546, 3574], [1574, 3546], [1582, 3518], [1592, 3490], [1592, 3462], [1592, 3446]]
+				},
+				{
+					"at": [1540, 3500],
+					"up": "I slipped. I was not pushed. Not by a cabbage.",
+					"tale": "I kicked it. It was a very old cabbage. They go hard, you know, if you give them time to think.",
+					"way": [[1442, 3938], [1444, 3910], [1444, 3882], [1444, 3854], [1458, 3826], [1482, 3798], [1482, 3770], [1466, 3742], [1466, 3714], [1474, 3686], [1496, 3658], [1498, 3630], [1504, 3602], [1504, 3574], [1504, 3546], [1502, 3518], [1522, 3492], [1540, 3500]]
+				}
+			]
+		},
+		{
+			"who": "gorse",
+			"word": "That’s Gorse’s. It hasn’t stood still since it got here. She’s at the far yard in {sorrelmead}, and she’ll have been doing two things at once.",
+			"falls": [
+				{
+					"at": [1746, 3262],
+					"up": "Who’s been doing my ditch?",
+					"tale": "I was digging the ditch and mending the wall above it. The wall was quicker.",
+					"way": [[1442, 3938], [1444, 3910], [1446, 3882], [1450, 3854], [1458, 3826], [1482, 3798], [1482, 3770], [1466, 3742], [1472, 3714], [1482, 3686], [1496, 3658], [1504, 3630], [1522, 3602], [1550, 3574], [1578, 3546], [1598, 3518], [1624, 3490], [1636, 3462], [1640, 3434], [1668, 3406], [1692, 3380], [1692, 3352], [1706, 3324], [1726, 3296], [1742, 3268], [1746, 3262]]
+				},
+				{
+					"at": [1772, 3244],
+					"up": "How long was I down? That’s a whole row, that is!",
+					"tale": "I thought I’d have a sit down. I never have before. I did it wrong.",
+					"way": [[1442, 3938], [1444, 3910], [1446, 3882], [1450, 3854], [1458, 3826], [1482, 3798], [1482, 3770], [1466, 3742], [1472, 3714], [1482, 3686], [1496, 3658], [1504, 3630], [1522, 3602], [1550, 3574], [1578, 3546], [1598, 3518], [1624, 3490], [1636, 3462], [1650, 3434], [1668, 3406], [1692, 3380], [1702, 3352], [1720, 3324], [1740, 3296], [1756, 3268], [1772, 3244]]
+				}
+			]
+		},
+		{
+			"who": "yarrow",
+			"word": "That’s Yarrow’s. It’s pretending that it isn’t lost. She hunts the trees north and east of here, short of the farms, and she’ll be underneath one.",
+			"falls": [
+				{
+					"at": [1786, 4180],
+					"up": "I meant to do that. The branch was in on it.",
+					"tale": "I was up a tree, being very quiet. The tree wasn’t.",
+					"way": [[1442, 3938], [1448, 3946], [1450, 3946], [1452, 3946], [1476, 3954], [1504, 3954], [1530, 3952], [1558, 3980], [1586, 4008], [1614, 4036], [1642, 4064], [1670, 4092], [1698, 4120], [1716, 4136], [1726, 4140], [1744, 4156], [1744, 4158], [1744, 4160], [1770, 4174], [1786, 4180]]
+				},
+				{
+					"at": [1722, 4232],
+					"up": "You didn’t see that. Nobody saw that. Good.",
+					"tale": "I tracked it for an hour. It was going round in a circle. So was I. It was faster.",
+					"way": [[1442, 3938], [1448, 3946], [1450, 3946], [1452, 3946], [1480, 3970], [1502, 3998], [1516, 4026], [1544, 4054], [1570, 4082], [1598, 4110], [1626, 4138], [1654, 4166], [1670, 4194], [1698, 4222], [1722, 4232]]
+				}
+			]
+		},
+		{
+			"who": "colm",
+			"word": "That’s Colm’s, the one that’s keeping so still. He sets snares north of here, on the way to the lighthouse. I can guess what’s happened.",
+			"falls": [
+				{
+					"at": [1312, 4276],
+					"up": "It works, then.",
+					"tale": "I wanted to know if the snare was any good. You can’t ask a hare.",
+					"way": [[1442, 3938], [1428, 3952], [1400, 3968], [1386, 3996], [1366, 4024], [1348, 4052], [1330, 4080], [1312, 4108], [1310, 4136], [1310, 4164], [1310, 4192], [1310, 4220], [1310, 4248], [1312, 4276]]
+				},
+				{
+					"at": [1374, 4188],
+					"up": "I was being a stone. I was doing very well at it.",
+					"tale": "I sat so still that something sat on me. A boar, I think. I don’t believe it meant any harm.",
+					"way": [[1442, 3938], [1442, 3966], [1442, 3994], [1444, 4022], [1446, 4050], [1448, 4078], [1426, 4106], [1414, 4134], [1400, 4162], [1374, 4188]]
+				}
+			]
+		},
+		{
+			"who": "mirel",
+			"word": "That’s Mirel’s. It’s been round everybody’s ankles since it came. She hunts hares south of here, along the shore, and the hares have been getting better at it.",
+			"falls": [
+				{
+					"at": [1288, 3524],
+					"up": "Did it get away? It had my lunch.",
+					"tale": "I’d a carrot on a string. It took the carrot. It took the string. I was still holding the other end.",
+					"way": [[1442, 3938], [1416, 3918], [1396, 3894], [1382, 3874], [1368, 3846], [1350, 3818], [1332, 3790], [1314, 3762], [1302, 3734], [1292, 3706], [1286, 3678], [1286, 3650], [1286, 3622], [1286, 3594], [1286, 3566], [1288, 3538], [1288, 3524]]
+				},
+				{
+					"at": [1352, 3604],
+					"up": "Which of us won?",
+					"tale": "There was a beetle as big as a stool. I thought it WAS a stool.",
+					"way": [[1442, 3938], [1416, 3918], [1396, 3894], [1382, 3874], [1368, 3846], [1354, 3818], [1354, 3790], [1354, 3762], [1354, 3734], [1354, 3706], [1354, 3678], [1354, 3650], [1352, 3622], [1352, 3604]]
+				}
+			]
+		},
+		{
+			"who": "ivo",
+			"word": "That’s Ivo’s, the one that’s telling everybody it’s fine. He’s out along the road east, with a bow that’s too long for him.",
+			"falls": [
+				{
+					"at": [1894, 3872],
+					"up": "I’m fine. I’m fine. Why am I holding grass?",
+					"tale": "I shot it straight up. I wanted to see how high it would go. It’s a very good bow.",
+					"way": [[1442, 3938], [1446, 3944], [1448, 3944], [1450, 3944], [1452, 3944], [1454, 3944], [1458, 3944], [1486, 3954], [1514, 3950], [1542, 3950], [1570, 3944], [1598, 3942], [1626, 3940], [1654, 3940], [1682, 3938], [1710, 3936], [1738, 3936], [1766, 3930], [1794, 3924], [1822, 3922], [1850, 3916], [1878, 3888], [1894, 3872]]
+				},
+				{
+					"at": [1826, 3936],
+					"up": "Tell my bow I’m all right.",
+					"tale": "The string broke. I’d been leaning back on it. I’d always wondered what was holding me up.",
+					"way": [[1442, 3938], [1446, 3944], [1448, 3944], [1450, 3944], [1452, 3944], [1454, 3944], [1458, 3944], [1486, 3954], [1514, 3950], [1542, 3950], [1570, 3944], [1598, 3942], [1626, 3940], [1654, 3940], [1682, 3938], [1710, 3936], [1738, 3936], [1766, 3936], [1794, 3926], [1822, 3924], [1826, 3936]]
+				}
+			]
+		}
 	]
 }

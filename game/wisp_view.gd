@@ -7,12 +7,14 @@ extends Node3D
 
 const Tone = preload("res://tone.gd")
 const Wisp = preload("res://wisp.gd")
+const Beckon = preload("res://beckon.gd")
 const Walks = preload("res://walks.gd")
 const Encounter = preload("res://encounter.gd")
 const Ground = preload("res://world/ground.gd")
 const Residents = preload("res://residents.gd")
 const Clock = preload("res://clock.gd")
 const Earth = preload("res://earth.gd")
+const Touch = preload("res://touch.gd")
 const Mud = preload("res://mud.gd")
 const WARMS := 24
 const FINE := 8               # points of the map of known ground to a square
@@ -66,12 +68,18 @@ func out() -> bool:
 # ------------------------------------------------------------ what one can do
 
 func prompt() -> String:
+	# On a touch screen what isn't for E has a button of its own (touch.gd).
 	if question:
-		return question+"      "+Earth.WORDS.yes+"      ·      "+Earth.WORDS.no
+		return question+"      "+(Touch.plain(Earth.WORDS.yes) if coast.touch else Earth.WORDS.yes+"      ·      "+Earth.WORDS.no)
 	if down<Wisp.DATA.catches_breath:
 		return ""
-	var other: String = "" if out() and not light.at_home() else (Wisp.WORDS.lie if out() else Wisp.WORDS.rise)+"      ·      "
-	return other+Earth.WORDS.offer
+	return (other()+"      ·      " if other() and not coast.touch else "")+Earth.WORDS.offer
+
+# What Space would do.
+func other() -> String:
+	if question or down<Wisp.DATA.catches_breath or out() and not light.at_home():
+		return ""
+	return Wisp.WORDS.lie if out() else Wisp.WORDS.rise
 
 # E, for whoever has fallen. What he'll want is told first, and only a second E
 # is the choice (earth.gd).
@@ -181,8 +189,8 @@ func focus() -> Vector3:
 func receive(lights: Array,tick: int):
 	var told := {}
 	for l in lights:
-		# The one in the village is the same light, whatever it is about (beckon.gd).
-		var n: int = Wisp.OURS if l[0]>=Wisp.OURS and l[0]<Wisp.LOST else l[0]
+		# Each of those at the font is the same light, whatever it is about (beckon.gd).
+		var n: int = Beckon.which(l[0]) if l[0]>=Wisp.OURS and l[0]<Wisp.LOST else l[0]
 		told[n] = true
 		var here = others.get(n)
 		if not here:

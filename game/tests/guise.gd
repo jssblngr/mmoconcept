@@ -68,7 +68,7 @@ func lists(bodies: Array):
 	check(Guise.offers("dwarf_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_f",Guise.BEARD_TONE)==[0],"a beard's colour, for those with a beard")
 	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") or b=="thoom_m" else 5)),"hair for everybody but Fen, and crowns for the Frosk women alone")
 	check(not Guise.HAIR in Guise.choices("thoom_m",Guise.plain("thoom_m")) and not Guise.TONE in Guise.choices("thoom_m",Guise.plain("thoom_m")),"a Frosk man has no crown to choose")
-	for style in range(30,36):
+	for style in [30]+Guise.Hair.CRESTS:
 		check(Guise.tidy("thoom_m",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==0 and Guise.tidy("thoom_f",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==style,"crown %d is for women" % style)
 	# The creator, 24 December: "remove the painted ones from the character creator".
 	for body in bodies:
@@ -411,7 +411,7 @@ func adorned():
 		check(all.size()==8,body+" has eight to choose from")
 		var strip: Texture2D = load(Ornament.FOLDER+body+".jpg")
 		check(strip.get_width()==strip.get_height()*(all.size()+1),body+" has a likeness for each ornament")
-		check(Hair.styles(body).size()==15,body+" has fourteen hairstyles")
+		check(Hair.styles(body).size()==20,body+" has nineteen hairstyles")
 		actor.set_body(body)
 		var bones: Skeleton3D = actor.skeleton
 		var coat: Material = null
@@ -756,19 +756,20 @@ func mirrored(bodies: Array):
 			for beard in ([0,1,7] if Guise.offers(body,Guise.BEARD).size()>1 else [0]):
 				mirror.guise = Guise.tidy(body,[face,0,0,0,beard,0,0,0,0,0])
 				mirror.settle()
-				mirror.turn_to(0)
-				await process_frame
-				await process_frame
-				var boxes: Array = mirror.spots.keys().filter(func(r): return mirror.spots[r] is Array)
-				var end: float = boxes.reduce(func(far,r): return maxf(far,r.end.y),0.0)
-				check(end<Mirror.TALL-62 and boxes.all(func(r): return r.end.x<=Mirror.WIDE-20),"%s_%d, beard %d: the first page fits, %.0f" % [body,face,beard,end])
-				check(boxes.all(func(a): return boxes.all(func(b): return a==b or not a.grow(-1).intersects(b))),"%s_%d, beard %d: and nothing lies over anything" % [body,face,beard])
-				if beard:
-					check(boxes.filter(func(r): return mirror.spots[r][0]==Guise.BEARD).size()==Guise.offers(body,Guise.BEARD).size() and mirror.likeness_of(Guise.BEARD,2)[1].position.y==(face-1)*mirror.likeness_of(Guise.BEARD,2)[1].size.y,"%s_%d: every beard, on his own face" % [body,face])
-					for r in boxes:
-						if mirror.spots[r][0] in [Guise.BEARD,Guise.BEARD_TONE] and mirror.spots[r][0] in mirror.rows():
-							mirror.press_at(r.get_center())
-							check(mirror.guise[mirror.spots[r][0]]==mirror.spots[r][1],"%s_%d: a click chooses beard %s" % [body,face,mirror.spots[r]])
+				for which in mirror.pages().size():
+					mirror.turn_to(which)
+					await process_frame
+					await process_frame
+					var boxes: Array = mirror.spots.keys().filter(func(r): return mirror.spots[r] is Array)
+					var end: float = boxes.reduce(func(far,r): return maxf(far,r.end.y),0.0)
+					check(end<Mirror.TALL-62 and boxes.all(func(r): return r.end.x<=Mirror.WIDE-20),"%s_%d, beard %d: page %d fits, %.0f" % [body,face,beard,which,end])
+					check(boxes.all(func(a): return boxes.all(func(b): return a==b or not a.grow(-1).intersects(b))),"%s_%d, beard %d: and nothing lies over anything" % [body,face,beard])
+					if beard and Guise.BEARD in mirror.pages()[which]:
+						check(boxes.filter(func(r): return mirror.spots[r][0]==Guise.BEARD).size()==Guise.offers(body,Guise.BEARD).size() and mirror.likeness_of(Guise.BEARD,2)[1].position.y==(face-1)*mirror.likeness_of(Guise.BEARD,2)[1].size.y,"%s_%d: every beard, on his own face" % [body,face])
+						for r in boxes:
+							if mirror.spots[r][0] in [Guise.BEARD,Guise.BEARD_TONE] and mirror.spots[r][0] in mirror.rows():
+								mirror.press_at(r.get_center())
+								check(mirror.guise[mirror.spots[r][0]]==mirror.spots[r][1],"%s_%d: a click chooses beard %s" % [body,face,mirror.spots[r]])
 		mirror.undo()
 		mirror.turn_to(mirror.pages().size()-1)
 		await process_frame

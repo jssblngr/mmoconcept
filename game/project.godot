@@ -14,7 +14,7 @@ config/name="Thrice Owed"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/The Clearing"
 config/custom_user_dir_name.linux="godot/app_userdata/The Clearing"
-config/version="0.122.0"
+config/version="0.124.0"
 run/main_scene="res://start.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.07451, 0.129412, 0.117647, 1)
@@ -33,6 +33,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [rendering]
 
@@ -136,3 +137,4 @@ sky_state={
 [threading]
 
 worker_pool/low_priority_thread_ratio.macos=0.9
+worker_pool/low_priority_thread_ratio.ios=0.9

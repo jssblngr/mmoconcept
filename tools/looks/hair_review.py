@@ -21,8 +21,8 @@ def look(b, s, **more): return dict(id=b, style=s, tint=NATURAL.get(b, "5a4030")
 
 def best():
     a = lambda b, s: [look(b, s, **VIEWS[v], wide=.88) for v in ("three", "side", "back", "above")]
-    sheet([("Best · Forge plaits, dwarf man", a("dwarf_m", 17)), ("Best · Locs, human man", a("human_m", 11)), ("Best · Mountain plait, Zo woman", a("zo_f", 20)), ("Best · Sail, Thoom man", a("thoom_m", 32)), ("Best · Half up, elf man", a("elf_m", 16)),
-           ("Weakest · Long and loose, human man", a("human_m", 7)), ("Weakest · Bob, halfling woman", a("halfling_f", 5)), ("Weakest · Tight coils, elf woman", a("elf_f", 10)), ("Weakest · Long and loose, Zo man", a("zo_m", 7))], 460, "best-and-weakest.jpg")
+    sheet([("Best · Long and loose, human woman", a("human_f", 7)), ("Best · Kerchief, halfling woman", a("halfling_f", 19)), ("Best · Tight coils, human man", a("human_m", 10)), ("Best · Forge plaits, dwarf man", a("dwarf_m", 17)), ("Best · Half up, elf man", a("elf_m", 16)),
+           ("Weakest · Loose waves, dwarf woman", a("dwarf_f", 6)), ("Weakest · Shorn side, human woman", a("human_f", 23)), ("Weakest · Locs, dwarf man", a("dwarf_m", 11)), ("Weakest · Long and loose, Zo man", a("zo_m", 7))], 460, "best-and-weakest.jpg")
 
 
 def motion():

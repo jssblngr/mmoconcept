@@ -810,7 +810,7 @@ static func body(kind_: String) -> ArrayMesh:
 func draw_aim(n: int) -> int:
 	var view: Viewport = get_viewport()
 	var size := view.get_visible_rect().size
-	var heading: Vector2 = coast.screen_heading(view.get_mouse_position()-size*.5,size.y)
+	var heading: Vector2 = coast.screen_heading(coast.cursor()-size*.5,size.y)
 	return mark(n,AIM,Fishing.lands(coast.motion.point,heading,tuning,wet),Vector2.RIGHT,.72,0,0,Color(1,.86,.38,.95))
 
 # As the rules see it.
@@ -837,7 +837,7 @@ func draw_words():
 	if not label.visible:
 		return
 	var rod: Rod = rods[own]
-	label.text = said
+	label.text = coast.Touch.plain(said) if coast.touch else said
 	label.pixel_size = coast.zoom/720.0*.44
 	label.modulate = Color("ffb066") if word in [Fishing.MISSED,Fishing.THIEF,Fishing.HEAVY,Fishing.FRAYS] else Color("c9f2a0") if word in [Fishing.GOOD,Fishing.ON] else Color("ffe08a")
 	label.position = beside(Vector2(0,SAID if rod.now.phase==Fishing.FIGHT else ROUND+1.1)*unit())

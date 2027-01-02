@@ -5,6 +5,7 @@
 #   Kettlewick.command join   one window that opens at the sign-in gate
 #   Kettlewick.command crowd  one window with a crowd of others, to see how that runs
 #   Kettlewick.command battle one window in the middle of a big battle, and what drawing it costs
+#   Kettlewick.command phone  one window as an iPhone shows it, the mouse for a finger. pad: an iPad
 set -eu
 cd "$(dirname "$0")/game"
 engine="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
@@ -18,7 +19,7 @@ if [ ! -x "$engine" ] || ! "$engine" --version | grep -q '^4\.7\.2\.'; then
     exit 1
 fi
 mode=${1:-local}
-case "$mode" in local|host|join|crowd|battle) ;; *) exit 1 ;; esac
+case "$mode" in local|host|join|crowd|battle|phone|pad) ;; *) exit 1 ;; esac
 visit=$(mktemp -d /tmp/kettlewick-visit.XXXXXXXX)
 if [ ! -f .godot/global_script_class_cache.cfg ]; then
     "$engine" --headless --import >"$visit/import.log" 2>&1
@@ -27,6 +28,14 @@ fi
 if [ "$mode" = join ]; then
     echo "Opening the gate. Logs are in $visit"
     exec "$engine" -- client >"$visit/client.log" 2>&1
+fi
+
+if [ "$mode" = phone ] || [ "$mode" = pad ]; then
+    # Playing alone, with the save F5 uses.
+    shape="1280x590 points=393" label=Phone
+    if [ "$mode" = pad ]; then shape="1180x820 points=820" label=Pad; fi
+    echo "Opening it as on an i${label}. Hold the mouse down and push to run. Logs are in $visit"
+    exec "$engine" --resolution "${shape% *}" -- touch "${shape#* }" >"$visit/phone.log" 2>&1
 fi
 
 if [ "$mode" = crowd ]; then

@@ -1940,6 +1940,31 @@ They are gone from today's files. The Git history still has them.
 
 **Not decided.** Every traveler has a day of their own, so somebody with several on one account could have each of them dreamt of. If that ever matters, the measure can belong to the account.
 
+## 31 December · On a phone
+
+*On `main` since 2 January. [What it is, and how to put it on a phone](ios.md).*
+
+**Creator direction.**
+
+- A proof of concept for iOS. "may need to make some small sacrifices on resolution or lighting, but probably not much."
+- "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger". The first half was tried on an iPhone 16 Plus the same day and given up: "my movement/control didn't translate as well as I would have liked". In its place "a typical mobile movement joystick that appears under your thumb anywhere on the screen". The second finger stays.
+- Health and Balance go "further into the top left corner to get out of the view area".
+- In place of "arrows", an arrow and the number, "just below the inventory icon on mobile, and just above the inventory icon on desktop". The arrow "can be replaced with whatever ranged/throwable item is equipped in the future".
+
+**Choices made in building it,** open to change.
+
+- **The arrow lands under the finger,** which hides what is aimed at. The creator, after trying it: "a fair trade off and can't think of a better system". A stick for the second finger was proposed then, and is there to compare since 1 January ("yeah lets give it a go!"). One of the two is to go. With a mouse the string is pulled away from the cursor, and only the distance on the screen counts. The bow's reach, time and price are the same for both.
+- **Aiming with one finger was built first and taken out:** a drag away from the traveller, as with the mouse. With the creator's second finger, a first one always means "follow me".
+- **The stick keeps coast and brake apart,** as [the Mac does](movement.md): lifted, they coast. Back in the middle, they stop short.
+- **No running on without a thumb.** A click does that on a Mac. With a stick a tap would set people off by accident.
+- **The second finger aims only with a bow in hand,** and a tap never shoots, so that somebody can be spoken to on the run.
+- **The orders for a lucid move to the lower right on a phone,** where they push nothing up over the traveller.
+- **Detail is High, 1920 × 1080 and 60 frames** until chosen otherwise. The light, the shadows and the water stay.
+- **It asks "Play alone" or "Join a world"** as it opens. Playing alone exists elsewhere only in Godot, for development. Here it is the quickest way to find out whether a phone can do it.
+- **The counter isn't shown while a window is open,** because on a Mac the window stands there.
+
+**Decided since,** on 2 January: it is part of the game, and friends are to have it through TestFlight ([how](releasing.md)). Still open: windows made for fingers.
+
 ## 30 December · Lying fallow
 
 *Version 0.105.0. [The story behind it](lore.md#the-fallow), with spoilers.*
@@ -2468,7 +2493,76 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **What they arrive with.** Each brings hair and colours of their own. The three Dwarves have a beard that isn't one of the first five's: Long, Side whiskers and Tight curls. The Great plait is still nobody's. Of the Frosk women, Prim has the pearls and Generous the curled horns, which nobody arrived with before.
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
+**One mistake put right afterwards,** the Dwarf man's [missing chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). *Chosen, not yet by the creator:* only the line where his head ends was moved, and what of his collars stood inside the chin was taken out. His shoulders were set by the same mistake, 5 cm too close to his ears, and they stay, because everything he wears is cut to them.
+
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · One button for a release
+
+*After 0.124. [How a release is made](releasing.md)*
+
+**Creator direction.** The iPhone version goes to `main`. "build an smooth update system for all platforms when we decide to pull a release". On a phone "activity and emotes window should move further left if it can. also need to have the chat window in the client".
+
+**Chosen in building it,** open to change.
+- **The phone is updated by Apple, and never by the game itself.** Apple forbids [downloaded code that changes what an app does](https://developer.apple.com/app-store/review/guidelines/) (2.5.2), and most of our updates do. In TestFlight a new build takes no review for your own team, so little would be won.
+- **A button, and no tag.** A tag could be pushed by accident and had to match a number raised by hand.
+- **Everything is built before anything is published,** except that the phone goes its own way at the end. Apple having a bad day shouldn't keep the others waiting.
+- **Only the last number may differ.** The server also compares the lists of people and things, because those go over the wire as places in a list.
+- **Nothing answers Apple's question about encryption for the creator.** Godot would say "exempt" without telling anybody. That is taken out until the creator says so.
+
+**Not decided: what the numbers mean.** The creator asked for a view. It is in [Making a release](releasing.md#what-the-numbers-mean): a number for each release and none for what is made in between. [AGENTS.md](../AGENTS.md) still has the old rule until the creator has chosen.
+
+## 2 January · A hand in the barley
+
+*Version 0.124.0. Spoilers for Healers.*
+
+**Creator direction.** "for that healer quest - how will that scale for multiple players? Only one player gets the rewards once a day? Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
+
+**Why 0.122 didn't scale.** One person in the village was hurt, and well again for twelve minutes after the first Healer had been. Five Healers would have stood in line for Kest's knee. And while it was Kest's turn, Kest sat on the ground.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The timer runs for Healers who are waiting.** Somebody who has had theirs today, whose ember is out or who is asleep or signed out doesn't count. Everybody else does, wherever in the world they are, so that a light may already be there when they come back to the village. With nobody waiting nobody falls: a field full of people lying there for no one would be a sad sight, and a cost.
+- **More Healers, sooner.** One waits ninety seconds to eight minutes. Two wait half as long for the first, and so on. So everybody's own wait stays about the same however many they are.
+- **Six at once at most.** That is how many lights can be told from each other, and ten people can fall, so there are always some about who are well.
+- **They fall where nobody is looking,** near where they work, never twice running in the same place.
+- **They really lie there,** now that nobody needs them for anything. That was the creator's first wish for the light: "It then leads you to the fallen person". So it is a raise and no longer a mend: short, and the same for a Healer of ten ranks as of five hundred.
+- **Nobody is fallen so deep that a new Healer can't raise them.** Somebody who learned it yesterday can do this.
+- **The light is theirs.** Everybody else who falls can go looking for help as a small light, so why not they.
+- **One a day means one a day.** After it a Healer's hand passes over the next one. Otherwise the quickest would empty the fields for the rest. The log says so once: "You’ve brought somebody back today. The next light wants another Healer."
+- **Two who raise somebody together have both had theirs,** and both learn. Whoever has had theirs doesn't help, and isn't paid.
+- **Whoever gets there first raises them,** whether or not the light was leading somebody else. The other Healer is told, and has theirs still to do.
+- **The neighbours come in the end.** After half a day of the world, or three minutes when no Healer is waiting any more, and never while a light is bringing somebody or anybody is looking.
+- **The ways keep clear of whatever bites.** They are drawn once by a tool and kept, not looked for while playing. A Healer of ten ranks who never lifts a hand gets there by day and by night.
+
+**Left for the creator.** Whether a Healer who has had theirs should be able to go on helping for nothing. I kept to the letter of it: one rescue a day.
+
+## 2 January · Hair like hair
+
+The creator wanted hair that looks like hair, the long styles first. [What was made](art/looks/hair/README.md#hair-by-hair)
+
+- **More locks, not a new way of drawing hair.** Real strands, or shells of fur, would look finer still and cost far more on an M1 Air. Narrow locks laid over each other go through everything that is there: the guise, the hood, the swing, the ornaments.
+- **The gloss is worked out, not painted.** A painted one stays where it is when the head turns, and that is what made the old hair look like a helmet.
+- **Twice the triangles, knowingly.** Curls can't be had for less. Should a crowd turn out slow, the answer is a simpler piece for the play view, not poorer hair in the mirror.
+- **Loose hair lies fully on armour, plaits only part of the way.** All the way, two plaits went in under a tabard. Part of the way, mail came through loose hair at the nape.
+- **A townsperson may be 32,000 triangles,** not 30,000. Three are over the old limit: Seren, Rook and Ansel. Thinner hair on them was the other way.
+- **No simpler hair at a distance yet.** Godot makes some by itself but never finds them good enough to use. That was so before as well.
+- **The same numbers and names.** Nobody's traveller changes hairstyle.
+
+## 2 January · Five more for each people
+
+The creator: "add another five hairstyles per race". [What was made](art/looks/hair/README.md#five-more-for-each-people)
+
+**How it was read, and not yet confirmed.** Five for each people and not for each body: its men and women choose from the same five. And each people its own five, rather than five that everybody gets.
+
+**Implemented choices, open to change.**
+
+- **They belong to somebody.** Dwarves clip their sides and ring their plaits with gold, Halflings do whatever curls will let them, the Alder never cut theirs short without leaving feathers, the Humans wear what stays out of the way at a plough or on a pier, and the Knott work round their bare crown.
+- **The Knott crown stays bare in all five,** because nobody else has one.
+- **The Frosk get crowns,** since they have no hair. Nothing that runs along the middle of the head: those fins were taken off on purpose on 24 December. The men have none until the creator says so.
+- **Beards moved to the mirror's second page.** A Dwarf man now has sixteen hairstyles and the most beards, and the two no longer fit together. Smaller pictures were the other way, and at 43 dots one can't tell them apart.
+- **A version and a protocol number of its own.** Nothing breaks without them, but an older server would take a new style off again without saying so.
+- **Nothing was made heavier to fit this in.** Each piece is held to 9,000 triangles and a townsperson to 32,000, as before.
+- **The repository pays for it:** 21 MB of files, on top of 62. That is the real cost of more hair, and a reason to be choosy next time.
 
 ## 2 January · Heard anything?
 
@@ -2478,7 +2572,7 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **Chosen for the prototype, not yet by the creator.**
 
-*Somebody is hurt*
+*Somebody is hurt* (replaced in [0.124](#2-january--a-hand-in-the-barley))
 - **Two a day, not one.** One in Pebblewick, where Sella sends you, and one further off for whoever is out there. Everybody has their turn before anybody has a second.
 - **A hundred Health, and two fifths of it left.** At 10 ranks that takes a Healer some 100 seconds and one rest, at 50 about 18 seconds. They were worse off at first, and a new Healer had to sit down twice.
 - **One lesson's worth a day for each Healer,** whoever it was and however many. The amulet doesn't multiply it, as with Corrie. A day of the world is an hour and forty minutes.

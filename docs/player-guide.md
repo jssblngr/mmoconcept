@@ -45,7 +45,7 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
 
-The mirror has two pages. On the first you choose a hairstyle and its colour, one of eight faces, and a beard and its colour for men who grow one. The beards go on every face. On the second, your skin and eyes. Women with hair can wear something in it: the mirror shows what goes with the hairstyle. Frosk women choose a crown where others have hair. Minou and Frosk men have it all on one page: a face, a coat or skin, its pattern, and eyes. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
+The mirror has two pages. On the first you choose one of eight faces, a hairstyle and its colour. On the second, your skin and eyes, and a beard and its colour for men who grow one. The beards go on every face. Women with hair can wear something in it: the mirror shows what goes with the hairstyle. Frosk women choose a crown where others have hair. Minou and Frosk men have it all on one page: a face, a coat or skin, its pattern, and eyes. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
@@ -409,7 +409,7 @@ You learn from a fight as far as your own part in it went. If a much stronger fr
 
 A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. Mend while the fight lasts if you can. If it is over before you get there, the wounds are still worth closing, for a little while and for a little less. The harder the blow that felled your companion, the more there is to learn from raising them.
 
-**If you are on your own, somebody will have hurt themselves.** Every day it is somebody in Pebblewick and somebody further off. They sit down and say so, and Sella knows who it is in the village. Or look for a small light near the font. While your ember burns you can press **E** beside it and follow it there. It waits for you. Press into them as you would into a friend. You learn from it once a day.
+**If you are on your own, wait by the font.** Farmers and hunters round Pebblewick fall now and then, and their small light comes to fetch a Healer. While your ember burns you can press **E** beside it and follow it there. It waits for you. Press into whoever lies there as you would into a fallen friend. You can bring one of them back each day of the world, which is an hour and forty minutes, and you learn from it. If more of you are waiting, more lights will come. Sella knows whose they are.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
@@ -444,6 +444,7 @@ If something goes wrong
 | … isn’t answering at … | The host may have stopped the server, or the address changed. Check with your host. |
 | The server has moved on, and so does your game | Nothing. It fetches what is new, closes, and opens again by itself. If it doesn’t open, open it as you always do. |
 | The server runs …, and your game is already at … | The server has gone back a version. Choose **Go back to …**, and your game goes with it. It comes forward again the same way. |
+| The server has moved on to …, with a button for TestFlight | On an iPhone or iPad. Choose **Open TestFlight**, then **Update** beside Thrice Owed. If it isn’t there yet, Apple is still looking at it: try again in a while. |
 | The server still runs …, and your game is newer | Ask your host to update the server. Until then you can’t play there with this download. |
 | This time too much has changed to fetch it piece by piece | Choose **Open the download page** and get the whole game once more, about 800 MB. This is rare. |
 | Your game couldn’t start with the update | It has gone back to the version you installed. Choose **Try again**, and if that doesn’t help, **Open the download page**. |

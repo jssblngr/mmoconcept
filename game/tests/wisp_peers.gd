@@ -128,9 +128,10 @@ func mara():
 	await until(func(): return net.lobby.lines.any(func(l): return "Thank you" in l),"and a voice again")
 
 # The lights somebody has become. While anybody in the village is hurt there is one more by
-# the font that nobody is (beckon.gd, 0.122), and only its number tells it from the others.
+# the font for each of them that nobody is (beckon.gd, 0.122), and only its number tells it from
+# the others.
 func lights() -> Array:
-	return coast.drift.others.keys().filter(func(n): return n!=Wisp.OURS).map(func(n): return coast.drift.others[n])
+	return coast.drift.others.keys().filter(func(n): return n<Wisp.OURS or n>=Wisp.LOST).map(func(n): return coast.drift.others[n])
 
 func thorn():
 	await until(func(): return seen("staged"),"staged")

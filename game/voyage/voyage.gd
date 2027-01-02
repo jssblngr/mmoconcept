@@ -557,8 +557,7 @@ func put_back():
 func step(dt: float):
 	if ended:
 		return
-	var size := get_viewport().get_visible_rect().size
-	advance(coast.screen_heading(coast.pointer()-size*.5,size.y),dt)
+	advance(coast.wanted(),dt)
 
 func advance(heading: Vector2,dt: float):
 	clock += dt
@@ -731,8 +730,8 @@ func present(travel: Vector2,dt: float):
 		coast.folk.said.clear()
 	coast.hud.queue_redraw()
 	var word := prompt()
-	coast.action.visible = word!="" and not engaged() and not busy and not coast.surveying
-	coast.action.text = "E    "+word
+	coast.action.visible = word!="" and not engaged() and not busy and not coast.surveying and not coast.crowded()
+	coast.say("E    "+word)
 	banner.text = "Aboard the %s\n%s" % [says.ship,errand()]
 	banner.visible = not coast.surveying and not engaged() and not busy and not coast.system.visible and not coast.dev.visible
 	coast.info.visible = coast.debug

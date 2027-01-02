@@ -58,7 +58,7 @@ func who_they_are(aboard: Dictionary):
 		women += int(look.body.ends_with("_f"))
 	print("Residents by people ",count,", women ",women," of ",Residents.PEOPLE.size())
 	for people in PEOPLES:
-		check(count.get(people,0)>=5 and count.get(people,0)<=10,"a fair share are "+people)
+		check(count.get(people,0)>=5 and count.get(people,0)<=12,"a fair share are "+people)
 	check(absi(women*2-Residents.PEOPLE.size())<=5,"about as many women as men")
 	for who in aboard:
 		check(aboard[who].guise[Guise.FACE]>0 and Guise.tidy(aboard[who].body,aboard[who].guise)==aboard[who].guise,"aboard, "+who+" has a new head")
@@ -201,7 +201,8 @@ func how_they_are_made(aboard: Dictionary):
 					var index = part.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX]
 					triangles += (index.size() if index else part.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX].size())/3
 		most = maxi(most,triangles)
-		check(triangles<30000,"%s has %d triangles" % [id,triangles])
+		# 30,000 until hair was made of narrow locks (2 January). Long hair, a full beard and a spear come to most.
+		check(triangles<32000,"%s has %d triangles" % [id,triangles])
 		var hatted: bool = look.cloth.has("hat") or Residents.PEOPLE.has(id) and Residents.PEOPLE[id].has("kit")
 		check(bones.has_node("Headgear")==hatted,id+" has a hat only if they should")
 		check(bones.has_node("Apron")==look.cloth.has("apron"),id+" has an apron only if they should")

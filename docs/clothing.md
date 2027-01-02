@@ -178,6 +178,19 @@ There is no free anatomy of a paw, so [under_beast.py](../tools/looks/under_beas
 
 The Minou were painted once more without the tail and with her feet flat (`fen_f_plain.jpg`, `fen_m_plain.jpg`), because the tail hid what had to be measured. Those two are only for that. Their likeness is in the sheets with the tail.
 
+### Where a head ends, and the Dwarf man's mouth
+
+*Since 2 January 2027. The creator, of a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through".*
+
+![The Dwarf man before and after: shaved, bearded, in plate and bare](art/clothing/dwarf-mouth.jpg)
+
+- **What it was.** In clothes, and with none, every head is cut off along a line under its chin and set on the neck of the bare body. `under.py` looks for that chin as the first thing that stands out half as far again as the neck is wide. The Dwarf man's neck is so thick that his chin falls just short of that, so it took his lips. He was cut off 5 cm too high: no lower lip, no chin, no jaw. What was seen in the gap was his neck, the shirt, the collar of the armour and the inside of his beard. In the painted outfit no head is cut, so there he was whole.
+- **All eight of his faces had it,** bare and in armour since his bare body was made in December, and in the plain shirt since that became [a piece of its own](#the-plain-shirt), the same day. The beard hid most of it. No other body has it: all 112 faces were looked at and measured.
+- **What was done.** His heads now end where their own throats go into the skin: under the chin in front, and behind the ears where they did before (`sunk()` in [under_neck.py](../tools/looks/under_neck.py)). Faces, beards and body are as they were.
+- **His collars had stood where his chin now is.** At a run, when head and chest go different ways, a rim of the plate came through it. What of a collar lies wholly inside the jaw of all eight faces is left out ([wear_jaw.py](../tools/looks/wear_jaw.py)): 100 to 320 triangles of each of his seven garments with a collar, the plain shirt among them. In plate and the Requited harness the dark band round the neck ends under his chin. Everything else of them is unchanged, and `wear.py` does the same for a new garment.
+- **Left as it is, for the creator to say:** his shoulders were set by the same wrong chin, so they stand about 5 cm closer to his ears than they are painted. That's why his collars come up so high. All that he wears was cut to those shoulders, so lowering them means making every garment for him again, and he has been approved like this.
+- **After a new bare body** `tests/clothes.gd` says if a head has lost more than a tenth of its jaw, and `tests/worn.gd` if a garment stands inside a chin.
+
 ## The standard: a new garment
 
 What the four plain garments taught, for whoever makes the next one. In the game [under.gd](../game/under.gd) decides what is seen.

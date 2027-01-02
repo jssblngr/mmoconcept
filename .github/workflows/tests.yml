@@ -8,11 +8,13 @@ on:
     # Words and pictures for people to read change nothing the tests look at.
     paths-ignore: ["docs/art/**", "docs/releases/**", "README.md", "docs/project-status.md"]
   workflow_dispatch:
+  # Before a release, all of it once more (release.yml).
+  workflow_call:
 permissions:
   contents: read
 concurrency:
   # On a branch only the newest matters. On main every one is seen through.
-  group: tests-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'newest' }}
+  group: tests-${{ github.workflow }}-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'newest' }}
   cancel-in-progress: true
 env:
   GODOT_VERSION: 4.7.2

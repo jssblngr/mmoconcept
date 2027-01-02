@@ -3767,6 +3767,99 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.124 · One button for a release
+
+Version 0.124.0, protocol 115, archive 36 and tile check `d86ef9b6f557`, all as before. [What was decided](decisions.md#2-january--one-button-for-a-release)
+
+**On the phone, ten minutes.** Plug it in, then `sh tools/ios.sh` on the Mac.
+1. **Play alone.** Are Activity and Emotes far enough left, and is anything under the camera? Turn the phone round and look again.
+2. **Open Emotes and wave.** Then Activity, and drag in it to read back.
+3. **Fish from the West Pier** (Tarn lends you a rod). When it bites, hold a finger on yourself until the ring is full, then follow the fish. Is your finger in the way?
+4. **Borrow Linnet's bow** from the bar and shoot, with a second finger.
+5. **Join a world** with a friend, or your own server. Open Chat, tap Speak, write a line. Does the keyboard leave it in sight?
+6. **Look at the gate** before you sign in: is everything large enough for a finger?
+
+**The release, without releasing anything.** On GitHub: Actions, Release, Run workflow, with **Only a rehearsal** ticked. All of it should be green. Then [the iPhone's four things](releasing.md#the-iphone-once), and `sh tools/ios.sh testflight`.
+
+**On the Mac, two minutes** (F5): fish, talk to Linnet, open the map and the satchel, write a line. Nothing should be different from before.
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Also since: windows one at a time, the emotes and the log in line with the gauges on three phones and an iPad, a fish hooked and followed by finger, and that no line anybody says names a key or the cursor |
+| `touch_together` | Also since: chat and activity each behind a button, Speak, every screen of the gate in sight, and what it says when the server has moved on |
+| `tools/online.sh` | Also since: a later fix is let in; one with other lists, another protocol, another map or another middle number isn't |
+| `tools/updates.sh` | Also since: a server that calls itself the same and still refuses doesn't have the game open for ever; a fix nobody published, or one that would take the whole game, keeps nobody out; what is only for phones is a small update |
+| `tools/releasing.sh` | New, under a second, on a pretend repository: which number a release gets, when a fix is refused, its notes, and what is written where |
+| `sh tools/ios.sh project` | Makes the Xcode project of this version on Linux |
+
+**Not tried:** a Mac or a phone since the merge, anything Xcode does with this version, sending to Apple, and the button itself.
+
+## 0.124 · A hand in the barley
+
+Version 0.124.0, protocol 115, archive 36, tile check `d86ef9b6f557`. Spoilers for Healers. [What was decided](decisions.md#2-january--a-hand-in-the-barley)
+
+**Mac route, ten minutes alone** (F5), with a Healer whose ember is lit.
+1. **Stand by the font** in Pebblewick and do something else meanwhile. A small light should turn up within eight minutes, often sooner. Is that too long to hang about, or right for something that happens by itself?
+2. **Press E beside it, and follow it.** It is a walk of one to two minutes. Is that pleasant, or a chore you'd skip the third time? Did anything on the way bite you badly?
+3. **Raise whoever lies there.** Press into them as into a fallen friend. Read what they say, then talk to them: they tell you once how it happened.
+4. **Go back to the font and wait again.** No light should come for you before the next day of the world.
+5. **Walk through both farms and the woods by day,** and talk to a few of the ten. Do they belong? [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+6. **As a Fighter, or with the ember out,** nobody should fall and there should be no light.
+
+**With friends, two or three Healers at once.** Each should have a light of their own before long. Then follow one of them together and raise the same person: both should learn from it, and both have had theirs for the day.
+
+![Dunstan is back on his feet](art/healing/fallen-farmer-up.jpg)
+
+- **`tests/ailing.gd`,** eighteen seconds: that none of the ten teaches, sells, keeps an inn or is part of anything else; that each place is open ground a Healer can come up to, and the whole way there is walkable; how long the first fall takes with one Healer waiting and with three, forty times each; never more fallen than Healers waiting, and never more than six with forty of them; never where somebody would see it; that a Fighter's hand does nothing; a new Healer raising all ten at both of their places; once a day each, whatever a client says and after signing in again; two at once; the neighbours; what is said of it; and solo play.
+- **`tests/beckon.gd`,** the lights: what it asked of one in 0.122, and that three Healers standing in one spot each get another light, are led to three places at once, and can let theirs go; that six can be told from each other; somebody else being quicker; and every one of the twenty ways on foot. The longest takes 124 seconds, and the light is never more than 6 m off.
+- **Is it safe?** A script that isn't kept sent a Healer of ten ranks, who never fights back, along all twenty ways in the living world. By day the worst left 60 of 104 Health, by night 15, on the way to Gorse past three stoats and a bristleback. The ways go wider round those now, and Gorse's first place was moved. With that everybody arrives, and the worst is 81 of 104 by day and 76 by night. Nothing comes near anybody who stands at any of the places for two minutes.
+- **Found on the way:** the ten had nothing to say to somebody who came back, which `folk` caught. And online a Healer's own game went on offering **E** at a light after they had had theirs, for the server to refuse: a client is never told which day a mark is from.
+- **Expectations changed on purpose:** `cast` (up to twelve of a people, where it was ten, now that there are 79 residents), `content` (the new file), `chunking` (the version), and `tools/wisp.sh` (it passes over as many lights of the village's own as there are).
+- **Looked at** in pictures: three lights by the font, Dunstan in his barley with his light over him and on his feet again, and all ten people.
+- **Known:** Mirel's cap sits on her like a bowl. Every hat is too wide on a Halfling. It is being put right separately.
+- **Not tried on a Mac,** and nobody has played it.
+
+## 0.123 · Five more for each people
+
+Version 0.123.0 and protocol 114: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
+
+**Mac route, ten minutes alone** (F5).
+1. **Plash's mirror, as a Dwarf man.** The five new ones are the last in the row. Try Bristle and War plait. Do the pictures still fit the page, and can you tell them apart?
+2. **Twin ridges, then the old Forge plaits,** and walk about in a shirt. The plaits should lie on his back and not sink into the collar.
+3. **A Halfling with Stub plaits.** Run and stop. Too silly, or silly enough?
+4. **A Knott with Ram coils, then Standing tail.** Look from in front at the usual zoom.
+5. **An Alder woman with Falling plait or Temple cords,** hood up and down, and in a cloak.
+6. **A Frosk woman's five new crowns.** Bulrushes should nod as she walks.
+7. **Put a poppy, a comb or a ribbon** in one of the new styles.
+8. **Which of them would you never choose?** That is the most useful thing to know.
+
+- **On Linux with Godot 4.7.2,** 0 failures here: the seven gameplay suites and `tools/life.sh`, before and after, and hair (4,424 checks), guise (22,000), clothes, worn, cast, crowd, hooded, folk, character_studio, chunking, voyage and select after. GitHub runs everything else, playing together included.
+- **The tests caught four things on the way:** a Temple cords of 9,432 triangles, where 9,000 is the most. Fine plaits squashed at the rim of a Knott's crown. The Dwarf man's first mirror page running off the end, which is why beards are on the second now. And each style's ornaments, which the mirror and the gate must agree on.
+- **`tests/guise.gd` expects nineteen hairstyles for each woman,** where it expected fourteen, and looks at every page of the mirror with every kind of beard, where it looked at the first.
+- **Together with the eight faces of 0.120:** the hair each of the thirty later faces came with, and all twenty-five new styles on each of them, were looked at from the front and the side. They sit as they do on the first five. The mirror's pictures of faces and beards, and the boards of them, are taken again with this hair.
+- **An older version was tried with the new numbers:** nothing breaks. It shows and keeps the hair the face came with.
+- **Looked at in pictures:** every new style on both bodies, from the front, the side and behind, in dark and light hair. What hangs, over a shirt, plate, a tabard, mail and the painted cloak. Running, swinging, hooded and under a helm. The mirror, as a Human, a Dwarf, a Knott and a Frosk.
+- **Not seen:** anything on a Mac, and the frame rate there.
+
+## 0.123 · Hair like hair
+
+Only looks. [What was made](art/looks/hair/README.md#hair-by-hair)
+
+**Mac route, five minutes alone** (F5).
+1. **Your own traveller first.** Zoom in and turn round slowly. Does it look like hair? Does the shine move with you?
+2. **Plash's mirror.** Try Long and loose, Loose waves and Tight coils. Then a Halfling woman with the Kerchief, which is what her first face comes with.
+3. **Run, turn hard and stop,** with long hair. Does it stay on the shoulders? Does anything come through the cloak?
+4. **Raise the hood and lower it.**
+5. **Stand where there are most people** and watch the frame rate (F8, if you like numbers). Hair has nearly twice the triangles it had, and this is the one thing Linux can't tell.
+6. **Zoom right out.** Can you still tell who has which hair?
+
+- **On Linux with Godot 4.7.2,** [GitHub's full run](https://github.com/jssblngr/mmoconcept/actions/runs/53278111308) is green: every suite and playing together. Here as well, 0 failures: the seven gameplay suites, hair, guise, clothes, worn, cast, crowd, hooded, folk, tibb, character_studio, water, voyage and select, and `tools/life.sh`. Before the change: GitHub's full run on `main`.
+- **`crowd` went red on the way, and was right.** The Frosk crowns have a shader of their own now, and nobody wore it behind the loading screen, so the first Frosk in sight would have cost a hitch. One does now (`firsts.gd`).
+- **`tests/cast.gd` allows a townsperson 32,000 triangles,** where it allowed 30,000. Seren, Rook and Ansel need it. That is a choice, and not a fault put right: [why](decisions.md#2-january--hair-like-hair).
+- **`tests/clothes.gd` asks for loose hair to lie all the way down on plate,** and plaits part of the way. **`tests/hair.gd`** also checks that every hair says which way it runs, in both places it is written. 3,144 checks.
+- **Looked at in pictures:** every style on every body from the front, three-quarters, the side and behind. Long hair and plaits over a shirt, a coat, a cloak, mail, plate and a tabard. Running, swinging, hooded and under a helm. At the size of play. All ten pages of the mirror.
+- **Not seen:** anything on a Mac. It draws hair another way than Linux does here, and the gloss most of all. Frame rate in a crowd.
+
 ## 0.122 · Heard anything?
 
 Version 0.122.0, protocol 113, archive 36, tile check `d86ef9b6f557`. Spoilers. [What was decided](decisions.md#2-january--heard-anything)
@@ -3864,6 +3957,25 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they 
 **Looked at in pictures,** all forty-two: in the plain shirt from the front and the side, in the clothes they came in, and hooded. Most of them also bare, from behind, and in helm, coif and hat. The mirror for some of every kind. In numbers: no beard stands in a cheek by more than 0.8 %, and no face comes through a helm, coif or hat (`head_check.py`).
 
 **Known.** The Frosk man's throat has a ragged edge over the collars of the quilted coat, the leather and the mail, old faces and new alike, as it had before. In the plain shirt and the fine one it is mended, and all eight were looked at in both. Nobody has seen any of this on a Mac.
+
+### The Dwarf man's mouth
+
+*After 0.120, looks only. On `main` since 2 January, with 0.123.* [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth)
+
+**Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through".
+
+**Mac route, five minutes,** alone (F5).
+1. **Start a new traveler, a Dwarf man,** and go to the mirror. Take a few of his faces, and **Clean-shaven** for one or two. Is the lower half of his face as you know it from the painted outfit?
+2. **On deck, in the plain shirt,** zoom right in, from the front and both sides. Then take the shirt off.
+3. **Shift+F12, All clothes.** Plate, mail, leather, the sun tabard, a cloak. Does anything come through his chin while he stands, runs, turns hard and swings?
+4. **With a beard again.** Does it sit as it did?
+5. **Your opinion:** his shoulders come up nearly to his ears. Is that how you want him, or should they be lower one day? It means making all his clothes again.
+
+**Here on Linux,** Godot 4.7.2. Before and after, all pass: the seven gameplay suites, `tools/life.sh`, and guise, clothes, worn, cast, crowd, hooded, folk, hair, character_studio, voyage and select. Two checks are new. `clothes` wants every face of every body to keep its jaw: put on the old Dwarf man it fails for all eight of his faces, which had lost 16 to 27 % of it, and passes for the other 104, which lose 5 % at the most. `worn` wants nothing worn to stand inside a chin: he had 35 to 80 triangles of every collar in his, and has up to 10.
+
+**Looked at in pictures:** his eight faces shaved and as they come, from the front, both sides, above and below. In the plain and the fine shirt, quilted coat, leather, mail, plate, Requited, tabard over shirt and plate, four cloaks, hood, helm, coif and hat. Running and swinging in each garment with a collar. In Plash's mirror. And all fourteen bodies in the plain shirt, every face: nobody else has it.
+
+**A trap for whoever makes such pictures:** set `geared` on a traveler before it joins the scene, or call `wear_gear(true)`. Set afterwards, the clothes hang on the bones of the painted figure, whose head is up to 5 cm away, and a shelf of skin stands out behind the neck that the game never shows.
 
 ## After 0.119 · A new shirt, and faces for the Alder men
 
@@ -4290,6 +4402,19 @@ Version, protocol, archive and tile check as in 0.107. [What was decided](decisi
 - **`tests/voyage_views.gd`** no longer ran, because its travellers lacked the colours chosen at the barber's mirror, and runs again. `asleep=3,8` takes the picture while they sleep.
 - **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
 - **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show. *The creator's did: it shook.*
+
+## On an iPhone or iPad
+
+Made on 31 December, on `main` since 2 January. [What was decided](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad)
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Real touches through the window, alone: the stick in eight directions, from two sides and from high up, coasting and braking, aiming with a stick, a second finger that shoots in four directions and how near the finger the arrow lands, zoom, windows, speaking, a work, a fall, and whether everything fits on three phones and an iPad. With the direction of the shot turned round on purpose it fails |
+| `touch_together` | The same in shared play: the gate, speaking aloud, choosing somebody, shooting, a lost connection |
+| `touch_views` | Pictures of all that, looked at |
+| `sh tools/ios.sh project` | Makes the Xcode project, on Linux as well |
+
+**Needs a Mac and a phone:** everything about Xcode, signing and installing; whether it starts, how much memory iOS lets it have, how fast and how warm; and how any of it feels. [A route for one evening](ios.md#what-only-a-phone-can-tell).
 
 ## 0.107 · The rest of the map
 
