@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing".
 
-**On its branch, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1.
 
 - **A hand on a friend stays there** while they step about and while the healer points somewhat to one side. A slip of less than 0.4 seconds costs nothing.
 - **Pointing right at a friend mends them.** Until now it meant standing still beside them.
