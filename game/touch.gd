@@ -547,6 +547,7 @@ func arrange():
 	var few := minf(large,1.4)
 	coast.hud.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	coast.hud.scale = Vector2.ONE*few
+	coast.murmurs.scale = Vector2.ONE*few
 	coast.hud.position = Vector2(edge.x-10,0)
 	coast.hud.size = Vector2(room.x-edge.x-edge.z,room.y)/few
 	# The gauges go right into the corner (creator, 31 December). The camera is halfway up

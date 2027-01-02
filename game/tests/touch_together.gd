@@ -97,6 +97,21 @@ func chatting():
 	tap(middle(lower.buttons.chat))
 	await frames()
 	check(lower.past.rows[0][2]=="Thorn","it says who spoke")
+	# What is said stands over whoever says it, friend or resident.
+	net.lobby.hear(net.who,"On my way")
+	var speech: Label = net.lobby.bubbles[net.who]
+	var murmur: Label = preload("res://speech.gd").new()
+	scene.murmurs.add_child(murmur)
+	murmur.speak("Mind the step there")
+	murmur.remaining = 9
+	await frames(3)
+	for bubble in [speech,murmur]:
+		bubble.follow(scene.hero,scene.camera,[])
+		var head: Vector2 = scene.camera.unproject_position(scene.hero.get_global_transform_interpolated().origin+Vector3.UP*2.05)
+		var tip: Vector2 = bubble.tail.get_global_transform_with_canvas()*Vector2.ZERO
+		check(bubble.visible and absf(tip.x-head.x)<3 and head.y-tip.y>0 and head.y-tip.y<30,"its tip is over their head: %s, %s" % [tip,head])
+		check(absf(box(bubble).get_center().x-head.x)<3,"and so is the rest of it")
+	murmur.queue_free()
 	tap(middle(lower.buttons.emotes))
 	await frames()
 	check(scene.emotes.visible and not lower.open and not lower.past.visible,"the emotes take the chat's place")
