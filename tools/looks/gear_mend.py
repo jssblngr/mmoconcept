@@ -386,13 +386,13 @@ def match(b, body, gone, spread, picture, relief, garment, tone):
     return picture, relief, np.where(k, out[1], garment).round().astype(np.uint8), np.where(k, out[2], tone).round().astype(np.uint8)
 
 
-def even_necks(body, spread):
+def even_necks(body, spread, faces=range(1, 6)):
     """A picture of each new face for over a shirt. Its own has a broad shadow painted under the jaw, for a neck in a
     deep collar: on a bare one that is a dark sash. Here the neck is one tone, darker only close under the jaw."""
     from face_bodies import BODIES
     n = NECKS[body]
     y0 = BODIES[body]["rest"]["Head"][1]
-    for face in range(1, 6):
+    for face in faces:
         name = A / "faces" / ("%s_%d" % (body, face))
         p, tris, uv = surfaces(Path(str(name) + ".glb"))[0]
         im = cv2.imread(str(name) + "_color.jpg").astype(np.float32)

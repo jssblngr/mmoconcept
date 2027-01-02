@@ -6,6 +6,7 @@ The plain bodies (under.py), helmets (wear_head.py), collars and beards were fit
 one is made to lie within what those five do, so none of that is made again. What is its own is how its painted throat is coloured,
 which the neck under it takes on (game/under.gd): one more entry in "tones" and "meets" of game/art/painted/under/<body>.json. The
 entries of the first five are left as they are, and later ones are measured against the middle of those five, as they were.
+The Halfling woman also has a picture of each face with her new neck (NECKS in game/face.gd), worn under clothes.
 Run it after the faces are in game/art/painted/faces. The beards: beard_build.py. The Minou under a helmet: SKULL in game/headgear.gd.
 """
 import json
@@ -19,7 +20,8 @@ from scipy import ndimage
 import under
 import under_hide
 import under_neck
-from gear_mend import surfaces
+from gear import spread
+from gear_mend import NECKS, even_necks, surfaces
 from lib import A
 from under_neck import EVERY, polar, smooth, thick
 
@@ -85,6 +87,8 @@ def main(bodies, check):
             if new:
                 was[n] = was[n][:FIRST] + new[FIRST:]
         path.write_text(json.dumps(was, separators=(",", ":")) + "\n")
+        if body in NECKS:
+            even_necks(body, spread, range(FIRST + 1, len(names[body]) + 1))
 
 
 if __name__ == "__main__":

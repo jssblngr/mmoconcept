@@ -88,6 +88,8 @@ func lists(bodies: Array):
 	for body in Guise.LISTS.faces:
 		for face in range(1,Guise.LISTS.faces[body].size()+1):
 			var known: Dictionary = Guise.Face.known(body,face)
+			check([".glb","_color.jpg","_relief.jpg","_look.png"].all(func(part): return ResourceLoader.exists(Guise.Face.FACES+"%s_%d" % [body,face]+part)),"%s %d has a head and its pictures" % [body,face])
+			check(not Guise.Face.NECKS.has(body) or ResourceLoader.exists(Guise.Face.FACES+"%s_%d_neck_color.jpg" % [body,face]),"%s %d has a picture with the new neck" % [body,face])
 			var style := int(known.get("style",known.get("comes",{}).get("hair",0)))
 			check(style==0 or (style in Guise.offers(body,Guise.HAIR) and (style==Guise.Hair.NO_CREST or ResourceLoader.exists(Guise.Hair.PIECES+"%s_%d.glb" % [body,style]))),"%s %d arrives with hair its people have" % [body,face])
 	for body in Guise.Beard.COMES:
