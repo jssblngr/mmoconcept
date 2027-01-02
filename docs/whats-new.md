@@ -12,6 +12,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Long beards lie on armour and on a tabard,** and under a cloak you see what they are wearing.
 - **Nobody has to update together** for this. Travelers keep everything.
 
+## After 0.124 · On a phone · 2 January 2027
+
+- **There is an iPhone and iPad version.** A stick appears under your thumb wherever you put it down, and a second finger aims the bow. It plays alone or in the same world as everybody else. Friends will get it through TestFlight, with one of the next releases.
+- **Small fixes no longer part people.** When only the last number of a version differs, old and new can play together, and your game fetches the fix when it can.
+- **Nobody has to update for this.**
+
 ## 0.124 · A hand in the barley · 2 January 2027
 
 ![Dunstan has gone down in his barley, and his light has fetched a Healer](art/healing/fallen-farmer.jpg)

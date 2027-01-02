@@ -11,6 +11,8 @@ run company 20 -- client name=Mara
 run draw 20 -- client name=Mara
 run passing 15 -- client name=Mara
 run select 5 -- client name=Mara
+run touch 20 -- touch
+run touch_together 10 -- touch client
 
 run ailing 45
 run beckon 60
@@ -68,6 +70,7 @@ together lucid 100
 together moon 105
 together online 158
 together returning 68
+together releasing 5
 together rocks 26
 together shared 102
 together shun 78

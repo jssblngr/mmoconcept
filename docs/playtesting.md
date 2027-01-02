@@ -3789,6 +3789,33 @@ Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [Wha
 
 **A trap for whoever makes such pictures:** set `geared` on a traveler before it joins the scene, or call `wear_gear(true)`. Set afterwards, the clothes hang on the bones of the painted figure, whose head is up to 5 cm away.
 
+## After 0.124 · One button for a release
+
+Version 0.124.0, protocol 115, archive 36 and tile check `d86ef9b6f557`, all as before. [What was decided](decisions.md#2-january--one-button-for-a-release)
+
+**On the phone, ten minutes.** Plug it in, then `sh tools/ios.sh` on the Mac.
+1. **Play alone.** Are Activity and Emotes far enough left, and is anything under the camera? Turn the phone round and look again.
+2. **Open Emotes and wave.** Then Activity, and drag in it to read back.
+3. **Fish from the West Pier** (Tarn lends you a rod). When it bites, hold a finger on yourself until the ring is full, then follow the fish. Is your finger in the way?
+4. **Borrow Linnet's bow** from the bar and shoot, with a second finger.
+5. **Join a world** with a friend, or your own server. Open Chat, tap Speak, write a line. Does the keyboard leave it in sight?
+6. **Look at the gate** before you sign in: is everything large enough for a finger?
+
+**The release, without releasing anything.** On GitHub: Actions, Release, Run workflow, with **Only a rehearsal** ticked. All of it should be green. Then [the iPhone's four things](releasing.md#the-iphone-once), and `sh tools/ios.sh testflight`.
+
+**On the Mac, two minutes** (F5): fish, talk to Linnet, open the map and the satchel, write a line. Nothing should be different from before.
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Also since: windows one at a time, the emotes and the log in line with the gauges on three phones and an iPad, a fish hooked and followed by finger, and that no line anybody says names a key or the cursor |
+| `touch_together` | Also since: chat and activity each behind a button, Speak, every screen of the gate in sight, and what it says when the server has moved on |
+| `tools/online.sh` | Also since: a later fix is let in; one with other lists, another protocol, another map or another middle number isn't |
+| `tools/updates.sh` | Also since: a server that calls itself the same and still refuses doesn't have the game open for ever; a fix nobody published, or one that would take the whole game, keeps nobody out; what is only for phones is a small update |
+| `tools/releasing.sh` | New, under a second, on a pretend repository: which number a release gets, when a fix is refused, its notes, and what is written where |
+| `sh tools/ios.sh project` | Makes the Xcode project of this version on Linux |
+
+**Not tried:** a Mac or a phone since the merge, anything Xcode does with this version, sending to Apple, and the button itself.
+
 ## 0.124 · A hand in the barley
 
 Version 0.124.0, protocol 115, archive 36, tile check `d86ef9b6f557`. Spoilers for Healers. [What was decided](decisions.md#2-january--a-hand-in-the-barley)
@@ -4375,6 +4402,19 @@ Version, protocol, archive and tile check as in 0.107. [What was decided](decisi
 - **`tests/voyage_views.gd`** no longer ran, because its travellers lacked the colours chosen at the barber's mirror, and runs again. `asleep=3,8` takes the picture while they sleep.
 - **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
 - **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show. *The creator's did: it shook.*
+
+## On an iPhone or iPad
+
+Made on 31 December, on `main` since 2 January. [What was decided](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad)
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Real touches through the window, alone: the stick in eight directions, from two sides and from high up, coasting and braking, aiming with a stick, a second finger that shoots in four directions and how near the finger the arrow lands, zoom, windows, speaking, a work, a fall, and whether everything fits on three phones and an iPad. With the direction of the shot turned round on purpose it fails |
+| `touch_together` | The same in shared play: the gate, speaking aloud, choosing somebody, shooting, a lost connection |
+| `touch_views` | Pictures of all that, looked at |
+| `sh tools/ios.sh project` | Makes the Xcode project, on Linux as well |
+
+**Needs a Mac and a phone:** everything about Xcode, signing and installing; whether it starts, how much memory iOS lets it have, how fast and how warm; and how any of it feels. [A route for one evening](ios.md#what-only-a-phone-can-tell).
 
 ## 0.107 · The rest of the map
 

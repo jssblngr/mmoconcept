@@ -16,6 +16,20 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 - **It takes the place of what went to `main` with 0.123,** which only mended his face.
 - [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0124--the-dwarf-mans-shoulders-and-his-chin)
 
+## After 0.124 · One button for a release · 2 January
+
+**Creator direction.** "Lets update that branch and merge, and build an smooth update system for all platforms when we decide to pull a release." And of version numbers: "currently every small feature PR gets a v0.x increment. Open to your input here". For the phone: "activity and emotes window should move further left if it can. also need to have the chat window in the client".
+
+**On `main` since 2 January.** Built and tested on Linux. **Not tried on a Mac or a phone since, and nothing has been published or sent to Apple.** Version and protocol are as in 0.124, so nobody has to update for it.
+
+- **The iPhone version is part of the game now,** with everything since 0.107: the newer windows, the emotes, tools in the hands, the ring for fishing. [What fingers do](ios.md)
+- **Chat on a phone** has a button to open it, beside Activity and Emotes, and one to speak. All of them begin in line with Health and Balance. The camera gets its room inside the panels.
+- **One button makes a release** for Windows, Mac, Linux, the servers and TestFlight. [How, and what Apple needs from you once](releasing.md)
+- **A phone that is behind says so,** with a button that opens TestFlight. Everybody else's game updates itself, as since 0.115.
+- **Versions that differ only in the last number can play together.** So a small fix doesn't shut phones out while Apple is at it.
+- **For the creator to say:** [what the numbers mean](releasing.md#what-the-numbers-mean). The proposal is that only a release raises them.
+- [Choices](decisions.md#2-january--one-button-for-a-release) · [How it works](technical-architecture.md#after-0124--releases) · [Tests, and a route for the Mac and the phone](playtesting.md#after-0124--one-button-for-a-release)
+
 ## 0.124 · A hand in the barley · 2 January
 
 **Creator direction.** "how will that scale for multiple players? [...] Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
@@ -231,7 +245,7 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 
 **Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
 
-**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0** until the tag `v0.116.0` is pushed. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0**, and this goes out with the next one. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
 
 - **During a closed beta everybody has the Moonstone amulet,** new travelers from their first step ashore and older ones the next time they sign in. Nobody gets two.
 - **It works for a Traveller as for anybody else,** also before they have a teacher: then what they learn is saved.
@@ -460,6 +474,19 @@ On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried
 - [Choices](decisions.md#1-january--the-marigold-by-night) · [Tests](playtesting.md#after-0107--the-marigold-by-night)
 
 **Mac route, two minutes, solo.** In [playtesting](playtesting.md#after-0107--the-marigold-by-night).
+
+## On an iPhone, to try it · 31 December
+
+**Creator direction.** "want to build an ios client as a proof of concept?" And for the bow: "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger".
+
+**On `main` since 2 January** ([what changed for that](#after-0124--one-button-for-a-release--2-january)). Tested on Linux. On the creator's Mac it was packed, and Xcode 27.3 built it unsigned, on 31 December. **It runs on the creator's iPhone 16 Plus** since the same day: "running better than I expected".
+
+- **A stick under the thumb** has taken the place of running toward the finger, which "didn't translate as well as I would have liked". Tried on the phone by the creator: **"works great!"** Aiming the bow is "a little difficult because you can't see what's under your finger", which the creator takes as "a fair trade off". **To compare, not yet tried on a phone:** System, Settings, *Aiming a bow*, Stick.
+- **[How to put it on a phone, what fingers do, and what is given up](ios.md).** One script does it: `sh tools/ios.sh`.
+- **Try it in a window first:** double-click **Phone Kettlewick.command**.
+- **For the Mac as well:** in place of "20 arrows" there is a small arrow and the number over the satchel, while the bow is in hand.
+- **Still to find out:** how fast and how warm it is after fifteen minutes, in rain and in the hive, and how it does on a smaller phone.
+- [Choices, and what is still open](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad) · [Tests](playtesting.md#on-an-iphone-or-ipad)
 
 ## 0.107 · The rest of the map · 1 January
 

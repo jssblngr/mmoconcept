@@ -305,7 +305,7 @@ func _draw():
 	button(Rect2(RIGHT,foot,170,34),"R","Surprise me","surprise")
 	button(Rect2(RIGHT+180,foot,170,34),"","As you came","undo",guise!=Guise.plain(body))
 	button(Rect2(WIDE-24-212,foot,212,34),"E","That’s me","close",true,true)
-	words("Arrow keys choose. Drag the glass to turn round.",Vector2(24,TALL-18),392,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+	words(("" if Touch.here() else "Arrow keys choose. ")+"Drag the glass to turn round.",Vector2(24,TALL-18),392,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 
 func draw_glass():
 	frame(GLASS.grow(6),Color("4a3a24"),GOLD)
@@ -329,7 +329,7 @@ func button(rect: Rect2,letter: String,label: String,what: String,live:=true,mai
 	frame(rect,Color("5a4526") if main and hot else Color("43341d") if main else Color("2f473a") if hot else Color("1a2e29") if live else DARK,
 		GOLD if hot or main else Color("4b553f"))
 	var y := rect.get_center().y+5
-	if letter:
+	if letter and not Touch.here():
 		words(letter,Vector2(rect.position.x+4,y),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
 	words(label,Vector2(rect.position.x+(14 if letter else 0),y),rect.size.x-(14 if letter else 0),15,PAPER if live else Color("8a8570"),HORIZONTAL_ALIGNMENT_CENTER)
 

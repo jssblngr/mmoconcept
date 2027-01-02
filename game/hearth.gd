@@ -60,6 +60,8 @@ func arrive(_who):
 func write(on: bool,to_all:=false):
 	calling = to_all
 	input.placeholder_text = "To everybody in the world   ·   Esc to cancel" if to_all else NEARBY
+	if net.coast.touch:
+		input.placeholder_text = input.placeholder_text.get_slice("   ·   Esc",0)
 	input.clear()
 	input.visible = on
 	tidings.writing = on
