@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
-## After 0.117 · A new shirt, and faces for the Alder men · 2 January 2027
+## After 0.118 · A new shirt, and faces for the Alder men · 2 January 2027
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
@@ -15,6 +15,16 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Long hair and plaits lie on your shoulders.** They used to hang in the air over a shirt.
 - **Hands hang beside a skirt,** not in it. The Frosk women’s left ones were gone altogether.
 - **Nobody has to update together.** Travelers keep everything.
+
+## 0.118 · How do you feel? · 2 January 2027
+
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
+
+- **Press T for twelve emotes.** Wave, nod, say no, laugh, cheer, sit down, bow, shrug, point, weep, clap or dance. They have a panel of their own, with a button beside Chat and Activity.
+- **Or hold T and press a number,** with Shift for the lower row. Your bar stays as it is.
+- **Select somebody first, and it is for them.** You turn to them, and they read that you waved to them.
+- **You can do most of them on the run.** Sit and dance for as long as you like: a step ends it.
+- **Or type it:** `/wave`, `/bow Thorn`. And `/me looks out to sea` for anything there is no gesture for.
 
 ## 0.117 · Holding on · 2 January 2027
 

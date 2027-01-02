@@ -48,6 +48,7 @@ const Gaol = preload("res://server/gaol.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Tools = preload("res://tools.gd")
+const Emotes = preload("res://emotes.gd")
 const Wisp = preload("res://wisp.gd")
 const Vicinity = preload("res://vicinity.gd")
 const Trails = preload("res://trails.gd")
@@ -176,6 +177,7 @@ class Guest:
 	var light
 	# Seconds there and back to them, as the server measures it (host.gd).
 	var delay := 0.0
+	var mood := Emotes.Mood.new()  # how they show what they feel (emotes.gd)
 	var hand: Hand         # as a work sees them, once hands.gd knows them
 	var hand_at := Vector2.INF   # and where it last heard they were
 
@@ -336,6 +338,8 @@ class Guest:
 				dirty = true
 			else:
 				world.alight.append(self)
+		if mood.stays and not Emotes.goes_on(world,self):
+			mood.rise()
 		if book.loan.on and Loan.run(book,DT):
 			changed = true
 			dirty = true
@@ -544,6 +548,8 @@ func join(who: String,peer: int,owner:="",unseen:=false) -> String:
 		Amulet.greet(g.book)
 	g.who = who
 	g.peer = peer
+	# Their own client has them on their feet.
+	g.mood.rise()
 	g.reader = Picture.Reader.new()
 	g.request = 0
 	g.sequence = 0
@@ -802,6 +808,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			return {}
 		f.log_event(word)
 		g.dirty = true
+	elif verb=="emote":
+		# For company, and nothing else: no record changes, and nobody is told of it here.
+		Emotes.ask(self,g,id,key)
+		return {}
 	elif verb=="tool" and key in ["on","off"]:
 		# A rod or a bow in both hands, or back in the satchel (0.113, tools.gd).
 		if making.tied(g.who) or not Tools.is_one(id):
@@ -2209,7 +2219,9 @@ func row_of(who: String) -> Array:
 		# What a torch in their hand gives.
 		g.book.torch_told(),Loan.shown(g.book),
 		# And what is in both their hands in place of a weapon, but for a bow.
-		Tools.place(p.tool)]
+		Tools.place(p.tool),
+		# How they feel, which they have shown themselves.
+		[]]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:
@@ -2233,6 +2245,7 @@ func row_seen(who: String) -> Array:
 	row[4] = 100.0*p.balance/p.capacity
 	row[14] = 100.0*p.spirit/p.spirit_max
 	row[17] = 100.0
+	row[47] = g.mood.told()
 	return row
 
 # Without a viewer, everything is included for in-process fixtures. With one,

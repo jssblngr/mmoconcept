@@ -13,6 +13,7 @@ extends Node3D
 const Reading = preload("res://reading.gd")
 const Map = preload("res://world/map.gd")
 const Maker = preload("res://world/tile_maker.gd")
+const Ahead = preload("res://world/ahead.gd")
 const LOAD := 120.0
 const MUST := 80.0
 const FREE := 180.0
@@ -31,6 +32,7 @@ var shown := {}      # Vector2i -> tile node
 var asked := {}      # Vector2i -> scene path being loaded in the background
 var loads := 0       # tiles placed so far, for tests
 var maker: Maker     # the tile being made ready, if one is
+var ahead := Ahead.new(self)    # and the ground laid out for walking, further off
 # Extra reach in metres while the camera is lifted on high ground
 # (vista.gd): tiles further off are loaded in the background and kept, so
 # their houses and trees stand in the wider view. Tiles that must be there
@@ -99,10 +101,19 @@ func _process(dt: float):
 	_clock += dt
 	var began := Time.get_ticks_usec()
 	update(focus(),_clock<.25)
+	ahead.look(focus())
 	_spent = Time.get_ticks_usec()-began
 	_spent_in = Engine.get_process_frames()
 	if _clock>=.25:
 		_clock = 0
+
+# Where they are, the far side of any seam close by, and where the body lies while they
+# are away from it.
+func round_about(p: Vector2) -> Array:
+	var places: Array = [p]+map.beyond_seams(p,SOON)
+	if away():
+		places.append(coast.drift.light.home)
+	return places
 
 # quick: only check tiles that must appear now. Only tiles shown or within
 # loading reach are looked at, however large the world.
@@ -111,11 +122,10 @@ func update(p: Vector2,quick:=false):
 	var keys := shown.keys()
 	var previous_size := keys.size()
 	# What lies beyond a seam close by must be there before it is crossed (0.49).
-	var places: Array = [p]+map.beyond_seams(p,SOON)
+	var places := round_about(p)
 	var must: Array = map.beyond_seams(p,SEAM)
-	# Where the body lies, so that all is there when they come back to it.
+	# So that all is there when they come back to their body.
 	if away():
-		places.append(coast.drift.light.home)
 		must.append(coast.drift.light.home)
 	var span := ceili((LOAD+far)/Map.TILE)
 	for there in places:
@@ -168,7 +178,7 @@ func update(p: Vector2,quick:=false):
 	if maker:
 		if maker.work(Time.get_ticks_usec()+SPARE):
 			settle()
-	elif next!=null:
+	elif next!=null and not ahead.busy():
 		maker = Maker.new(self,next,asked[next])
 
 	if loads!=previous_loads or shown.size()!=previous_size:
@@ -197,6 +207,7 @@ func settle():
 # Collect background loads still running, so quitting (or leaving play)
 # does not abandon them half done.
 func _exit_tree():
+	ahead.settle()
 	if maker:
 		maker.drop()
 		maker = null

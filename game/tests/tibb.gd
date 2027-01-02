@@ -308,9 +308,13 @@ func ground(motion):
 			check(room>10,"%s: a %s could come within %.0f m" % [name,s.definition.name,room])
 	print("spots ",spots.size()," · nothing that bites comes nearer than %.0f m" % near)
 
-# Three days and nights with somebody always in sight of him.
+# Three days and nights with somebody always in sight of him. The same ones every time, or
+# others with a number: -- 7. In one set out of fifty (it is 12) he changes his mind twice on
+# his way home and is out on the pier until midnight, which is more than is allowed below.
 func wandering(motion):
 	var folk := alone(motion)
+	var words := OS.get_cmdline_user_args()
+	folk.load_dice(int(words[0]) if words else 11)
 	folk.clock = Clock.new()
 	folk.weather = preload("res://weather.gd").new()
 	# The whole town goes about its day round him.

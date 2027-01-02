@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.117.0
+# Thrice Owed · POC 0.118.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.117 · A new shirt, and faces for the Alder men · 2 January
+## After 0.118 · A new shirt, and faces for the Alder men · 2 January
 
 **Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
 
-**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.117.0, no save, and nobody has to update together.
+**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.118.0, no save, and nobody has to update together.
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
@@ -16,7 +16,32 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Long hair lies on what is worn:** all the way down on a shirt, part of the way over a cloak, plate or a tabard. Ribbons and beads go along.
 - **Hands hang outside the clothes.** "the frosk woman from your sheet has her left hand hidden inside the skirt": hers, and a little of everybody's left one. A flap on her left sleeve is gone too.
 - **Still open:** the fine shirt and the quilted coat hang over a skirt as before. Under a cloak the Alder man's and the Minou man's shirts stand open at the throat.
-- [How it was made, and its flaws](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#after-0117--a-new-shirt-and-faces-for-the-alder-men)
+- [How it was made, and its flaws](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#after-0118--a-new-shirt-and-faces-for-the-alder-men)
+
+## 0.118 · How do you feel? · 2 January
+
+**Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.118.0`, protocol 109, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
+
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
+
+- **Twelve emotes in a panel of their own,** on T or the button beside Chat and Activity. T held with a number is the quick way, and the bar keeps its numbers. Or typed: `/wave Thorn`.
+- **"emotes should be in their own panel probably?"** The creator said so of the first version, which stood in the bar's place. [Why it is as it is](emotes.md#the-panel)
+- **For every people and body,** with what they carry, at a walk, at a run and sitting down.
+- **For whoever is selected,** or for everybody near. They read of it in the chat.
+- **`/me`** for anything there is no gesture for.
+- **Only for company.** No emote does anything else, and the server decides who may.
+- [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0118--emotes) · [Tests and a Mac route](playtesting.md#0118--how-do-you-feel)
+
+## After 0.117 · What stands across an edge · 2 January
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together.
+
+- **Alone, what reaches over the edge of a map tile is there for everybody** before they come near. Residents at Sinners Refuge walked through a corner by up to 0.87 m where the next tile hadn't been touched. A traveller could as well, but the grass nearly always saved them, by luck.
+- **The ground round the traveller is made ready on another processor core,** as far ahead as the server does it. A step costs what it did, and laying out a tile costs the main thread a third.
+- **Left alone:** along some shores, where two tiles meet, people stop dead where they would otherwise slide. Older than this, and on the server too.
+- How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1), [read ahead](technical-architecture.md#063--tiles-made-on-another-core) · [Tests and a Mac route](playtesting.md#after-0117--what-stands-across-an-edge)
 
 ## 0.117 · Holding on · 2 January
 
@@ -85,7 +110,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Residents no longer brush through corners.** The guard did in Pebblewick, about one day in 400, and some people at Sinners Refuge did every time. That turned GitHub's tests red by luck.
 - **A day in `tests/folk.gd` has a number** and is the same every time, so what goes wrong can be looked at again.
 - **It costs the server no more than before.**
-- **Still open:** in solo play something across the edge of a map tile may not stop anybody until that tile has been touched.
+- **Open then:** in solo play something across the edge of a map tile might not stop anybody until that tile had been touched. [Put right since](#after-0117--what-stands-across-an-edge--2-january).
 - [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look) · [Tests](playtesting.md#after-0115--nobody-cuts-a-corner)
 
 ## 0.115 · The last big download · 2 January

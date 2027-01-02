@@ -49,6 +49,8 @@ var save_path := ""
 var action := Button.new()
 const Bar = preload("res://bar.gd")
 var bar := Bar.new()
+var emotes := preload("res://emote_panel.gd").new()
+var feelings := preload("res://feelings.gd").new(self)
 var orders := preload("res://orders.gd").new()   # what whoever walks with them is to do
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
@@ -404,6 +406,8 @@ func _ready():
 	add_child(bar)
 	bar.build(self)
 	bar.set_process(not serving)
+	emotes.build(self)           # among what stands at the lower left (tidings.gd)
+	emotes.set_process(not serving)
 	add_child(orders)
 	orders.build(self)
 	orders.set_process(net!=null and not serving)
@@ -900,6 +904,8 @@ func _unhandled_input(event):
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
 	if (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT or event is InputEventKey and event.keycode==KEY_SPACE) and not event.pressed:
 		let_go()
+	if event is InputEventKey and event.keycode==KEY_T and not event.pressed:
+		emotes.hold(false)
 	if event is InputEventMagnifyGesture:
 		zoom /= event.factor
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -910,7 +916,8 @@ func _unhandled_input(event):
 				# way to the System window.
 				if drift.not_yet():
 					pass
-				elif talk.visible or windows.any() or system.visible or dev.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+				elif emotes.open or talk.visible or windows.any() or system.visible or dev.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+					emotes.put(false)
 					talk.hide()
 					windows.close()
 					if landmarks:
@@ -940,7 +947,10 @@ func _unhandled_input(event):
 			KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
 				# Answers in a conversation, and the bar at any other time (bar.gd). After
 				# it come the orders for whoever walks with them (orders.gd).
-				if talk.visible:
+				# With T held they are neither (emote_panel.gd).
+				if emotes.held:
+					emotes.number(event.keycode-KEY_0,event.shift_pressed)
+				elif talk.visible:
 					talk.pick(event.keycode-KEY_0)
 				elif not event.is_command_or_control_pressed():
 					bar.number(event.keycode-KEY_0,event.shift_pressed)
@@ -956,6 +966,9 @@ func _unhandled_input(event):
 					drift.ask()
 				else:
 					take_aim()
+			KEY_T:
+				if not event.is_command_or_control_pressed():
+					emotes.hold(true)
 			KEY_Q:
 				if event.is_command_or_control_pressed():
 					pass
@@ -1239,6 +1252,11 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 			heading = lifted
 	return heading
 
+# Which way the cursor is from them on the ground, for somebody who points (feelings.gd).
+func pointed_at() -> Vector2:
+	var size := get_viewport().get_visible_rect().size
+	return screen_heading(cursor()-size*.5,size.y)
+
 # Pointing at whoever is beside you is pressing on them, and not only pointing past them
 # (grip.gd): what you fight, whoever your hand is on, and with an ember in hand somebody
 # hurt. at: where the cursor is. It only ever turns or firms a way that they steer.
@@ -1276,8 +1294,8 @@ func beside() -> Array:
 func cursor() -> Vector2:
 	return get_viewport().get_mouse_position()
 
-# Where the cursor steers from. In a conversation it is picking something, not
-# pointing the way: whoever runs holds the course they were on GLANCE ticks
+# Where the cursor steers from. In a conversation or among the emotes it is picking
+# something, not pointing the way: whoever runs holds the course they were on GLANCE ticks
 # before it got there, which is about when it set off. So they do while they
 # have hold of the map. The windows are glass while running, and it steers
 # through them (windows.gd).
@@ -1299,7 +1317,7 @@ func pointer() -> Vector2:
 func over_window(at: Vector2) -> bool:
 	if windows.busy():
 		return true
-	for window in [talk,dev,voyage.parley if voyage else null]:
+	for window in [talk,dev,emotes,voyage.parley if voyage else null]:
 		if window and window.visible and window.get_global_rect().has_point(at):
 			return true
 	return false

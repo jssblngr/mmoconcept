@@ -67,6 +67,8 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
 | `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0115--nobody-cuts-a-corner), the test is stricter, and a day has a number |
+| `tibb`, 2 January | Red by luck on a branch: too far from home for a tenth of his nights. One set of three days in fifty is like that | [His days have a number](#after-0117--what-stands-across-an-edge) |
+| `creatures`, 2 January | Red by luck on `main`. It looked at the world twice and expected the same creatures. The first look gives a deer at rest its exact place, and then it may be near enough for the second: 3 of 146 tries | Compares what is sent with the look it was made from |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -3765,7 +3767,7 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## After 0.117 · A new shirt, and faces for the Alder men
+## After 0.118 · A new shirt, and faces for the Alder men
 
 Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)
 
@@ -3781,6 +3783,92 @@ Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The
 - **The whole run, 150 suites, on Linux with Godot 4.7.2:** 149 passed. `clothes` counted a Minou man's tail as skin showing through his clothes, and allows for the tail now. After that, and after the arms were moved, 31 suites once more, 0 failures: the seven gameplay suites, clothes, worn, hair, guise, poses, character_studio, crowd, voyage and the rest that has to do with bodies. `tools/life.sh` and `tools/shared.sh` as well. Before the change: GitHub's full run on `main`.
 - **`tests/worn.gd` and `tests/clothes.gd` were changed with it:** a plain dye is a garment of its own now, so it no longer comes off to the painted tunic. New: the shirt goes into a skirt and out again, hair lies on a shirt and half-way on a cloak, and no hand is in the cloth. That last one fails without the change.
 - **Looked at in pictures:** all fourteen in the new shirt from the front and behind, still and running. Every neck in several shirts, and under two cloaks. All seven women in both skirts. Plaits and loose hair over the shirt, three cloaks, plate and a tabard. Hands standing, walking, running, with a sword and a torch, on the Frosk and the Halfling woman.
+
+## 0.118 · How do you feel?
+
+Version 0.118.0, protocol 109, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)
+
+**Mac route, five minutes alone** (F5).
+1. **By the font in Pebblewick, press T.** Is the panel where you look for it, and is it in the way of anything? Click all twelve. Can you tell them apart at your usual distance, without reading?
+2. **Nod and shake your head** from far off. Those two are the smallest. Is it enough?
+3. **Sit, and leave it so for a minute.** Wave from there. Then walk off.
+4. **Dance.** All sixteen beats take seven seconds. Is it a joy, or is it too much for somebody in armour?
+5. **Close it, run, hold T and press 1.** Can your hand do that while the other steers? Do the legs and the arm go together?
+6. **With your sword and your torch in hand:** clap, wave, cheer.
+7. **Leave the panel open** for a walk and a fight, with the satchel open beside it too. Is it ever in your way?
+
+**Ten minutes with a friend.**
+1. Select them, and wave. Do they turn up in each other's chat as they should, and is it welcome there or a nuisance?
+2. Sit down together by the font, and talk. Does anything feel out of place?
+3. Dance side by side. You should keep time.
+4. One of you falls. The other weeps. Touching, or a mockery?
+5. `/me` and whatever you like.
+
+- **`tests/emotes.gd`,** about 20 seconds, in three parts that can run side by side (`-- rules`, `-- looks`, `-- keys`): what there is and every word for it; what a client may ask, with eleven kinds of nonsense, somebody too far off, and a game master whom nobody sees; what ends it, somebody who changes places with them and a dropped line among it, and a late step that doesn't; what others are told, both ways it goes over the wire, next to a torch and a tool; on all sixteen bodies, that seat and boots are on the ground, that no foot goes into it, that hands go up, and that nothing is left of it afterwards; that hands give back what they held; and the panel: T, its button, its cross and Esc, that it stays through a run, a blow and two windows beside it, that 1 is still the sword, T held with and without Shift, somebody who goes to another window with T down, and that it covers neither the log at its longest nor the bar.
+- **`tools/emotes.sh`,** half a minute: a real server and two real clients. Mara waves with `/wave thorn`, Thorn bows back with T held, Mara sits, Thorn drops out and comes back and finds her sitting, and reads of nothing twice. Then Mara's client asks for five at once, and gets one. It passes with `NETEM="80 25 0.03"` as well.
+- **`tests/emotes_views.gd`** makes the pictures, on figures as somebody is who has just landed. The first ones had the painted heads, which nobody has been able to have since 24 December: the tool set a body and no face. The creator saw it. Since then all twelve were looked at again on fourteen bodies from the front, and on half of them from behind, at play zoom, with sword and ember, at a run with sword and torch, and with faces, hair and clothes drawn by lot.
+- **Hands over the face.** They were put so many arms' lengths from the head, and the Dwarf woman's ended up beside her cheeks, because her face is far ahead and her arms are short. The Human, Halfling, Frosk and Minou women had a little of it. Now they go by where the nose of each body is, and `tests/emotes.gd` measures that, and that both hands are in front of it. With the hands put deeper on purpose it fails on all fourteen.
+- **The common dress,** which nobody can come by yet: arms go up in it without a crease. But who sits in it has no knees, because the skirt hangs as if they stood.
+- **Expectations changed on purpose:** `dev_panel` (T did nothing, with Shift or without), `chat` (the row of buttons no longer says your name), `tools` and `picture` (a row has one more field) and `chunking` (the version).
+- **Known, and older than this: clothes that hang on the arms.** With an arm raised (wave, no, cheer, clap) a Human woman's shirt is drawn up into spikes at the right hip, because some of it there follows the hand. Her belt pouch does the same on the left, and so do those of the Human man, the Alder woman and the Knott man. Nobody raised an arm so high before. **Her shirt is being made anew in another session, so nothing was done to it here.** Look at the new one with `-- bodies=human_f emotes=wave,no,cheer,clap cell=600`.
+- **Before the change,** on `main` as it was at 0.115.1: 20 suites with the seven gameplay ones among them, and `life.sh`, `shared.sh`, `online.sh`, `gm.sh` and `born.sh`. All passed.
+- **The first version,** with the keys in the bar's place: 23 suites and `tools/emotes.sh` here, and everything there is on [GitHub](#tests-that-run-by-themselves). 0 failures.
+- **With the panel, 0.116.1 and the common dress, Linux, Godot 4.7.2, 0 failures:** emotes, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, picture, chat, wire, cast, tools, dev_panel, system, chunking, gm, bar, content, amulet, satchel, refuge, key_items, map_window, stride, clothes, worn, guise, hair, tidings and respawn. And with a server: emotes, life, gm, born, shared and online.
+- **Then [holding on](#0117--holding-on) was joined in,** which took the version this had, so it is 0.118.0. All of that passed on [GitHub](#tests-that-run-by-themselves). [What stands across an edge](#after-0117--what-stands-across-an-edge) came after it, and everything runs there once more with that. Who mends somebody puts an end to an emote, and whose hand only rests on a friend who is well does not.
+- **What it costs:** somebody who dances or sits takes 0.12 ms of a frame more than somebody who stands, on this Linux machine. Twenty at once would be 2.5 ms. Nobody has seen twenty at once.
+- **Not tried on a Mac.**
+
+## After 0.117 · What stands across an edge
+
+Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)
+
+**Mac route, three minutes, alone (F5).** There is little to see. What Linux can't tell is whether it runs as smoothly as before.
+1. **Shift+F12, Go to a place…, Sinners Refuge,** under The Upper Lakes. Run off at once. Does it catch in the first seconds?
+2. **Go in at the Overdue,** some 45 m to the north-east. The edge of a tile runs right through it. Walk round the table at its western end and along the dresser: you slide past both and never stand in them. So does Nance.
+3. **Run along the lake for two minutes.** A tile's edge comes every 192 m. Is it as smooth as it was?
+
+**What was wrong.** In solo play a tile was laid out for walking only when somebody asked about a place inside it. What stood on it and reached over its edge wasn't there until then. 1,443 things on 507 of the 1,302 tiles do reach over, by up to 8.74 m (a house at Sinners Refuge).
+
+**Confirmed in the solo game,** with the code as it was:
+
+| | Without a screen | In the drawn game |
+| --- | --- | --- |
+| A traveller, steered across the edge at the Overdue | 0.415 m into something | Saved by luck: the grass lays out what is within 60 m of them, some 26 ms after they come |
+| Residents, on all 58 ways of Sinners Refuge | 6 lead through something, Nance from her table to the dresser by 0.871 m | 6 of 708 walks, Nance by 0.86 m and Fenn by 0.50. They walk while the traveller is up to 110 m away, and the grass only reaches 60 |
+| The same now | 0.000 m, and 0 of 58 | 0 of 708 |
+
+So whoever plays alone could see a resident walk through a corner from across the village, and hardly ever do it themselves.
+
+**What is done.**
+- **Nobody can miss it any more.** Before a place is looked over for the first time, every tile within 12 m of it is laid out. That holds for solo play, residents, creatures, arrows, and the server too.
+- **And it is ready beforehand.** The nine tiles round the traveller are read and sorted on another processor core, one at a time, the nearest first ([ahead.gd](../game/world/ahead.gd)). They are there 0.1 to 0.2 seconds after arriving anywhere.
+- **Laying out a tile got cheaper,** because the sorting is done once and not for each who walks there.
+
+**What it costs,** on Linux at 2.1 GHz, twice each on a quiet computer, before and after:
+
+| | Before | After |
+| --- | --- | --- |
+| A step on open ground | 3.15 to 3.27 µs | 3.19 to 3.27 µs |
+| A step between the houses of Pebblewick | 9.11 to 9.34 µs | 9.12 to 9.23 µs |
+| A step beside an edge | 3.38 to 3.40 µs | 3.34 to 3.39 µs |
+| A step in the Overdue | 16.58 to 16.65 µs | 16.19 to 16.38 µs |
+| Laying out a tile that has been read, on the main thread: middle, and worst of all | 0.60 and 4.9 ms | 0.17 and 1.45 ms |
+| The same in the running game | | 0.29 and 0.59 ms |
+| Reading a tile, working out what blocks, and now sorting it: middle, and worst of all | 4.6 and 13.4 ms, on the main thread unless the picture had read it | 5.5 and 16.8 ms, on another core |
+| Nine tiles at once, as the server does when somebody arrives: middle, and worst | 55 to 56 and 94 ms | 57 and 94 ms |
+| The heaviest step of a solo run over several edges | 1.92 to 2.20 ms | 1.81 to 1.87 ms |
+| Looking whether anything is missing, each frame | | 0.015 ms, 0.09 at worst |
+| Memory after that run, with 16 tiles laid out before and 33 after | 414 MB | 419 MB |
+
+- **New, `tests/edges.gd`,** half a minute, 446 checks. Nothing on any tile reaches further than is allowed for. 415 walks toward what reaches over an edge, all over the map, each by somebody who has just come and by somebody who knows it all: the first gets no deeper into anything than the second. The solo game: the traveller at the Overdue, and the residents' ways there. Running over two edges without one tile laid out in a step. Arriving beside an edge. A neighbour that comes while a tile is being read. A tile that can't be read. **On the code as it was it fails 397 times:** 389 of the walks, the worst by 1.022 m, the traveller at the Overdue, four of Nance's ways, and the rest because the tiles aren't ready. (It had 442 checks then.)
+- **Does it notice?** Four mistakes were made on purpose, one at a time: not looking over the edge, not reading ahead, looking only 6 m over the edge, and forgetting a neighbour that came meanwhile. Each failed it.
+- **`tests/folk.gd` no longer lays everything out beforehand.** It had to, and that hid this fault.
+- **On several cores,** with the picture's tiles and the ground's read in turn: 700 m walked three times, 0 failures, and every tile's lists as if made alone. Taking tiles in and out again leaves the same as starting afresh, over 2,640 cells.
+- **Before the change, on 0.115, Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), crossings, workshop, plots, tibb, reach, smooth, expedition, relief, folk, care, leaks, walls, tiles and ways, `life.sh`, and with a server and two players `shared.sh` and `tibb.sh`.
+- **After it, joined with 0.116, 0 failures:** the same again but crossings, workshop and relief, which passed with the change on 0.115. Also edges, banks, cabin, chunking, danger, doorway, haul, hive, roofs, stride, weather and wisp, and `online.sh`, `fallow.sh` and `snow.sh`. [GitHub](#tests-that-run-by-themselves) ran everything there is. Only `tibb` was red, by luck. Joined with 0.117 the quick ones again, here, and everything there.
+- **Why `tibb` was red:** he was more than 45 m from home for a tenth of his nights, and the dice of his three days were thrown anew each time. With numbered dice he walks the very same way with the code from before this change, and of 52 sets of days that code fails one too. In that one he changes his mind on his way home, twice, and goes all the way back to the end of the pier. The days have a number now, as in `tests/folk.gd`. Whether a child may be out there at midnight once in some 150 nights is the creator's to say. Nothing about him was changed.
+- **Left alone:** where two tiles meet on a shore, a few of the circles along the water are only known if the neighbour was read first: 1,472 of 244,176, on 393 tiles. It goes by the order in which they come, on the server too. Nobody gets into the water by it. They stop there where they would otherwise slide along. It is older than this.
+- **Not tried on a Mac.** Not measured: a full server.
 
 ## 0.117 · Holding on
 
@@ -3799,6 +3887,8 @@ Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.
 - **No expectation was changed,** but for the version numbers in `tests/chunking.gd`. `tests/care.gd` and the seeded fights in `tests/replay.gd` pass as they stood.
 - **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, giving, raising, coach, loan, lucid, facing, ember, blows, balance, picture, wire, smooth, canoe, voyage, wisp, daze, display, named, amulet, gm, fishing, chunking, select, accounts, sharing and shared. With `tools/life.sh`, and with a real server and players `shared.sh`, `online.sh`, `lucid.sh`, `coach.sh` and `ember.sh`. Most of it ran before 0.116.1 was joined in, and chunking, grip, care, combat, settlement and fishing again after. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **A test that failed by luck:** `tests/creatures.gd` was red once on `main`, right after this was merged, and had nothing to do with it. It took two pictures of the world and compared them, and the first one settles whoever comes into view, so the second sometimes had a creature more at the edge. It compares one picture with itself as it arrives now. From beside each of the 11,467 creatures, with no difference.
+- **And another:** in `tests/shun.gd` a grafted one bites one to three times within a few seconds, and one bite has to land. In 20 of 900 runs none did, as often before this version as after. Whether a bite is evaded was the one die in that file without a number. It has one now.
 - **Not tried on a Mac,** and nobody has played it with a hand of their own.
 
 ## After 0.116.1 · A common dress
@@ -3899,7 +3989,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 
 **Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
 
-- **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, by the Overdue at (6143.2, 9651.9): Nance, and a traveller as well, walk 30 cm deep through something that stops them once the next tile is there. The server always has the tiles round a traveller. It is older than this.
+- **Left alone then, and put right since:** in solo play what stands across a tile's edge wasn't there until something touched that tile ([after 0.117](#after-0117--what-stands-across-an-edge)).
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
 

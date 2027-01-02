@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.117.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.118.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**After 0.117 · A new shirt, and faces for the Alder men.** A plain shirt made new for everybody, tucked into skirts. Better faces for the Alder men, whole necks, and long hair that lies on your shoulders.
+**After 0.118 · A new shirt, and faces for the Alder men.** A plain shirt made new for everybody, tucked into skirts. Better faces for the Alder men, whole necks, and long hair that lies on your shoulders.
+
+**0.118 · How do you feel?** Twelve emotes on T: wave, bow, laugh, weep, sit by the font or dance round it. And `/me` for the rest.
 
 **0.117 · Holding on.** It is easier to stay on a creature you fight, and much easier to keep your hand on a friend you mend. Just point at them.
 

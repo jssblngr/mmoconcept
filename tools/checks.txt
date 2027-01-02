@@ -18,6 +18,7 @@ run barrow 45
 run born 12
 run canoe 75
 run crossings 165
+run edges 30
 run ember 20
 run expedition 30
 run facing 20
@@ -52,6 +53,7 @@ together chest 18
 together coach 17
 together dragged 77
 together ember 89
+together emotes 28
 together fallow 45
 together gm 50
 together fishing 60

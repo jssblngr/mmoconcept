@@ -223,6 +223,8 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 
 **On-demand server chunking.** [map.gd](../game/world/map.gd) boots in lazy mode from `world/baked/index.json` without loading tile JSONs or building global collision up front. `ensure_chunk(key)` loads a single 192 m tile and builds its per-tile shore/segment collision (`prop_circles`, `shore_circles`, `segments`, `loose`), and `evict_chunk(key)` drops idle chunks. [motion.gd](../game/motion.gd) indexes and evicts collision per chunk (`index_chunk`, `evict_chunk`, `ensure_at`). [world.gd](../game/world.gd) wakes a 3 × 3 chunk ring around every active traveller (`wake_around`) and evicts untouched chunks after `CHUNK_TTL = 1800` ticks (30 s).
 
+**What stands across an edge** (after 0.117). A wall on one tile may reach into the next. So whatever place is asked about, `motion.gd` first lays out every tile within `OVER` (12 m) of it: once for each plot that is looked over (`survey`), and not again while nothing has come or gone. Nobody who walks, looks for a way or shoots has to think of it. `tests/edges.gd` checks on all tiles that nothing reaches further. Laying a tile out is two jobs: sorting what blocks on it by cell (`Map.by_cell`, up to 5 ms, once for each tile and on any thread), and taking the sorted lists in (`index_chunk`, a fraction of that). The lists are shared between the tile and all who walk on it, so never append to one.
+
 **Client sub-meshes and prop LOD.** `Ground.node()` builds each 192 m tile's terrain as a 3 × 3 grid of 64 m × 64 m sub-meshes so Godot frustum-culls off-screen quarters of large tiles. [stream.gd](../game/world/stream.gd) streams tiles within `LOAD = 120 m`, `MUST = 80 m`, `FREE = 180 m`. [prop.gd](../game/world/prop.gd) applies runtime `visibility_range_end` per category (75 m plants/goods, 130 m medium props, 200–260 m buildings/trees/coastal/large rocks) to stay within M1 Air GPU budgets.
 
 **Protocol and save migration.** Version **0.42.0**, **protocol 12**, **archive 11**. [archive.gd](../game/archive.gd), [wardrobe.gd](../game/wardrobe.gd), and [server/vault.gd](../game/server/vault.gd) widen coordinate bounds to `[-50000, 50000]` and cleanly relocate any archive `< 11` to Pebblewick's Font (`Motion.START`) while preserving all training, clothing, glints, and discoveries.
@@ -695,6 +697,8 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 **Without a screen there is no other core.** Godot's stand-in for the renderer, which `--headless` uses, breaks when two threads make meshes at once. So where `apart` is false (`stream.gd`, `farland.gd`, `neighbors.gd`), files are read and jobs done on the main thread, in the same order. Only tests are clients without a screen. New background work that loads models or makes meshes has to do the same.
 
 **The same tile either way.** `Ground.survey` with `Ground.raise`, `Stand.lay` and `Harvest.sow` serve [tile.gd](../game/world/tile.gd) too, which still makes a tile in one go: for arrivals, for the editor, and for anything nearer than `MUST`. What blocks at a tile's edge depends on which neighbours are loaded, so `Map.adopt` works it out again if they changed meanwhile.
+
+**The ground is read further ahead than the picture** (after 0.117). [ahead.gd](../game/world/ahead.gd) keeps the nine tiles round the traveller laid out for walking, in solo play and online, as the server does round everybody. One tile at a time, the nearest first, read and sorted on another core. It and `tile_maker.gd` take turns, because each would otherwise change what the other's tile goes by. If a neighbour comes meanwhile all the same, the tile goes back to the other core and not to the main thread. Aboard ship it rests: that is a map of its own.
 
 **Jobs go in as high priority.** Godot lets only a third of its worker threads take the other kind, and everything the engine loads is that kind. One tile of the hive takes 0.9 s to dig ([hollow.gd](../game/world/hollow.gd)), and while it dug, nothing else could load on four cores.
 
@@ -1187,6 +1191,28 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
+
+## 0.118 · Emotes
+
+[The spec](emotes.md) says what they are for. Five files, each with one thing to do:
+
+| File | What it has |
+| --- | --- |
+| [emotes.gd](../game/emotes.gd) | The twelve, their words, the rules, and what the server keeps of each traveller (`Mood`). Both sides use it |
+| [gestures.gd](../game/gestures.gd) | How each of them looks |
+| [feelings.gd](../game/feelings.gd) | A client's side: doing one, and heeding everybody else's |
+| [emote_panel.gd](../game/emote_panel.gd) | Their panel, and T. It stands among the rows of [tidings.gd](../game/tidings.gd), just above the buttons, so nothing has to work out where there is room |
+| [emote_icons.py](../tools/emote_icons.py) | Draws their icons |
+
+- **A pose is a list of places** (`Pose`, `Arm`): where a hand is from the shoulder, from the middle of the chest or from the head, and which way the fingers and the thumb point. It is in lengths of the body's own arm. `bones()` works out shoulder and elbow, hip and knee. traveler.gd lays it over the finished clip and before the cloth is worked out, so a cape comes along. `tests/emotes_views.gd` makes pictures of any of them on any body, as somebody is who has just landed or (`look=varied`) with faces and clothes drawn by lot. `set_body` alone gives the painted head, which nobody can have: a figure for a picture needs `set_guise` and `wear_gear` too.
+- **The ground is measured.** `SEATS` has how high the hips of each body are when it sits. `tests/emotes.gd` measures seat and boots again, so a new body or a new cut of the clothes fails there and not on screen.
+- **The face is measured too.** `NOSES` has how far ahead of its neck each body's nose is, so hands can cover it (`BROWS`). It goes neither by height nor by the length of an arm.
+- **Hands.** `hands_free` lays by what is in a hand that is wanted (`lay_by` in [traveler.gd](../game/traveler.gd)), for the picture only. With a torch in the right hand everything is the other way round. Cheering says `keeps`, and the sword goes up with the fist.
+- **Over the wire** it is `[what they go on with, the last one, how many that makes, for whom]`, field 47 of a row. The count, 1 to 255 and round again, is what makes a second wave a new one. In a picture it is five bytes at the end of the look, before the torch, if the highest bit of the marks is set ([picture.gd](../game/picture.gd), [album.gd](../game/album.gd)). So it goes out reliably, and only when it changes. In `put_row` the highest bit of the last byte says the same, which leaves four bits for a tool: 15 of them.
+- **The first word of somebody is no news** (`heed`). Whoever comes into view has done what they did before, so a sitting one sits and nobody is told of a wave. Out of sight, that is forgotten.
+- **Facing.** The client turns at once, and the server's word of it takes a while. `turn_to` in [prediction.gd](../game/prediction.gd) holds on to it until the server agrees, a second at most.
+- **Whoever is moved has got up** (`goes_on`): more than half a metre from where they sat down, a quarter of a second after it, and it is over. The same goes for who comes back after a dropped line, because their own client has them standing.
+- **A new emote** goes at the end of `ALL`, with a case in `pose()`, an icon, and a line in the tables of the [spec](emotes.md). `PROTOCOL` changes with it. The panel and the numbers go by rows of six, so the thirteenth needs a thought about that first.
 
 ## 0.117 · Holding on
 
