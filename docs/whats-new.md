@@ -13,6 +13,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Everything goes on them that goes on the others:** hair, beards, colours, patterns, ornaments and clothes.
 - **Two of the new Frosk women arrive with crowns,** Prim with pearls and Generous with curled horns. The three new Dwarves arrive bearded.
 - **Travelers keep the face they have.** The mirror is aboard the Marigold, so the new ones are for whoever sails in, or sails in again.
+- **Afterwards: Dwarf men have a mouth and a chin in every outfit.** In their own clothes the lower half of the face was missing, and a beard hid most of that. Nobody has to update together for it.
 - **Host and players update together.**
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027

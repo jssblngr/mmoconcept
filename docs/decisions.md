@@ -2469,3 +2469,5 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+**And one mistake put right afterwards,** the Dwarf man's [missing chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). *Chosen, not yet by the creator:* only the line where his head ends was moved, and what of his collars stood inside the chin was taken out. His shoulders were set by the same mistake, 5 cm too close to his ears, and they stay, because everything he wears is cut to them.

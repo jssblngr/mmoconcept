@@ -167,6 +167,39 @@ func off_neck(rig: Skeleton3D,body: String) -> Vector2:
 			worst.y = maxf(worst.y,absf(way.length()-Under.round_it(by.reach,way.normalized())))
 	return worst
 
+# How much of the jaw a head has lost over a body of its own (under.gd shortened): of all that stands out in front further than a
+# neck does, the share that is gone or has been moved a centimetre and more. The edge under a chin is softened, which is less than
+# one in twenty. The Dwarf man was cut off at the lips once, and that took one in six of his jaw and more.
+func lost_jaw(rig: Skeleton3D,body: String) -> float:
+	var face: MeshInstance3D = rig.get_node("Face")
+	var by := Under.seam(body)
+	var seats := Under.seat(rig,face.skin)
+	var was := places_of(face.get_meta("whole"),seats)
+	var now := places_of(face.mesh,seats)
+	var jaw := 0
+	var lost := 0
+	for i in was.size():
+		var way := Vector2(was[i].x-by.x,was[i].z-by.z)
+		if way.y>-.77*way.length() or absf(was[i].y-by.line[36])>.12*by.size or way.length()<Under.round_it(by.reach,way.normalized())+.035*by.size:
+			continue
+		jaw += 1
+		lost += int(was[i].distance_to(now[i])>.010*by.size)
+	return lost/maxf(jaw,1.0)
+
+# Where the corners of a head are on the figure at rest. It hangs on two bones, the chest and then the head.
+func places_of(mesh: ArrayMesh,seats: Array) -> PackedVector3Array:
+	var arrays := mesh.surface_get_arrays(0)
+	var out: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var each := bones.size()/out.size()
+	for i in out.size():
+		var held := 0.0
+		for n in each:
+			held += weights[i*each+n] if bones[i*each+n]==1 else 0.0
+		out[i] += seats[0].lerp(seats[1],held)
+	return out
+
 # Which way the thumb of a hand is from its little finger, on the figure as it stands.
 func thumbward(rig: Skeleton3D,side: String) -> Vector3:
 	return (rig.get_bone_global_pose(rig.find_bone("Index1"+side)).origin-rig.get_bone_global_pose(rig.find_bone("Little1"+side)).origin).normalized()
@@ -351,6 +384,8 @@ func run():
 				# Trousers are of this figure too. Bare feet show as well, and a tail.
 				check(shows<corners(rig.get_node("Under"))*(.7 if body in Under.BAREFOOT else .55 if rig.find_bone("Tail1")>=0 else .5),"%s %d shows little of it in all their clothes: %d of %d" % [body,face,shows,corners(rig.get_node("Under"))])
 				check(corners(rig.get_node("Face"))<whole_head(rig) and corners(rig.get_node("Face"))==neck,"%s %d with a neck that ends on the shoulders, in a shirt or out of it" % [body,face])
+				var lost := lost_jaw(rig,body)
+				check(lost<.10,"%s %d has its whole jaw and mouth: %.1f%% of it is gone" % [body,face,lost*100])
 				var gap := off_neck(rig,body)
 				check(gap.x<.001 and gap.y<.002,"%s %d ends on the neck, not %.1f mm below it and %.1f mm off" % [body,face,gap.x*1000,gap.y*1000])
 				if Guise.kind_of(body):
