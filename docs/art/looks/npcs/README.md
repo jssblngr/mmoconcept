@@ -58,7 +58,7 @@ What each one says came first. Many had already said what they are. Nobody's voi
 | **Seren**, tidekeeper | Alder, about 30. Black hair to the waist, silver leaves, sea colours | One brow a little higher than the other. "Shut one eye. Now the other." |
 | **Ommet**, brain surgeon | Halfling, past 70. White curls, brows like hedges, great side whiskers, the mirror | Every self-taught surgeon should look like this |
 
-### The farms and the woods, since 0.123
+### The farms and the woods, since 0.124
 
 Ten people nobody needs for anything, so that they can fall and be raised by a Healer. All have faces of the later three, which no other resident has.
 

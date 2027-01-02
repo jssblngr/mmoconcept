@@ -1,5 +1,5 @@
 # The small lights at the font that fetch Healers to whoever lies hurt (0.122, one for each of
-# them since 0.123: beckon.gd, beckons.gd): when they are there, what they look like to everybody
+# them since 0.124: beckon.gd, beckons.gd): when they are there, what they look like to everybody
 # and who can ask which, that one can be left be, that several lead several Healers at once, and
 # how: a few steps ahead, never out of sight, still when they are still, back at their side when
 # they go wrong, and all the way to every place where somebody falls. Online and in solo play.

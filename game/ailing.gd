@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Who lies hurt in the farms and the woods (0.123, data/ailing.json), so that a Healer has
+# Who lies hurt in the farms and the woods (0.124, data/ailing.json), so that a Healer has
 # somebody to raise. Until 0.122 it was somebody in the village, and two a day for everybody.
 #
 # Now only farmers and hunters fall, whom nobody needs for anything else: nobody who teaches,

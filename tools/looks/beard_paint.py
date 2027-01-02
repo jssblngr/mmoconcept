@@ -2,7 +2,7 @@
 
     python3 tools/looks/beard_paint.py        # game/art/painted/beards/beard.png and undergrowth.png
 
-As the hair's sheet (hair_paint.py) and with its brushes: grey, all light and shadow, and coloured by the same shader. A beard
+Painted with the brushes in hair_paint.py: grey, all light and shadow, and coloured by a shader of their own. A beard
 is coarser and curlier than hair, and shorter, so it needs tufts of its own. Nothing is traced or taken from a painting: every
 stroke is laid by this script. Needs numpy, scipy and Pillow.
 """

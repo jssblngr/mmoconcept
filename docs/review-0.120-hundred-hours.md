@@ -2,7 +2,7 @@
 
 Requested by the creator on 2 January 2027, of two reports by ChatGPT: "Please review and help me consider ChatGPT's gameplay reports attached. Let me know what you agree with, and what changes you would propose if any". The reports are *Six lives on the Reach* (six invented players) and *Can the world hold them?* (the same six against the rules), both written at 0.105.
 
-**Built the same day, in 0.122:** the four small things, somebody who is hurt each day (another way since [0.123](decisions.md#2-january--a-hand-in-the-barley)), Corrie's floors with the Queen, and "Heard anything?" The creator: "build everything you identified". **Not built:** the slate. The creator: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". [What was chosen on the way](decisions.md#2-january--heard-anything)
+**Built the same day, in 0.122:** the four small things, somebody who is hurt each day (another way since [0.124](decisions.md#2-january--a-hand-in-the-barley)), Corrie's floors with the Queen, and "Heard anything?" The creator: "build everything you identified". **Not built:** the slate. The creator: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". [What was chosen on the way](decisions.md#2-january--heard-anything)
 
 **The page is left as it was written.** Spoilers: don't link this page from the player guide. It goes on from [the review of goals](review-0.118-goals.md).
 

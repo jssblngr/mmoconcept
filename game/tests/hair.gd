@@ -9,7 +9,11 @@ const Guise = preload("res://guise.gd")
 const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f","zo_m","zo_f","thoom_m","thoom_f"]
 const MENDED := ["human_f","elf_m","elf_f","dwarf_f","halfling_f","zo_f"]     # Cloth was made good under their painted hair.
 const UNEVEN := ["dwarf_m","zo_m","zo_f","halfling_m","human_f","elf_f","dwarf_f","thoom_f"]     # Painted heads too lopsided for their hair to fit a new face as it is.
-const MOST := 3500          # Triangles in one piece.
+# Triangles in one piece. Long hair is some two hundred locks laid over each other, and it is one draw. All of them are
+# drawn at any distance: Godot makes simpler meshes on import but finds them too rough to use as near as the game looks.
+const MOST := 9000
+# Strands that lie in a painted beard's shadow are put away on a bare cheek, so these do change shape (hair_groom.py evened()).
+const TIDIED := {"dwarf_m": [2]}
 const CLEAR := .018         # How far off the skull hair may stand, in metres, with anything on the head: what a hat must clear.
 const FAR := {"short": .30, "medium": .50, "long": .95, "waist": .95, "none": 0.}     # How far below the head it may reach, in metres.
 var checks := 0
@@ -97,6 +101,10 @@ func run():
 			check(paint and paint.get_shader_parameter("sheet") is Texture2D and hue(paint,"tint")==Hair.NATURAL[body],name+" is tinted")
 			whole(hair.mesh,name)
 			round_plaits(hair.mesh,name)
+			if not style in Hair.CRESTS:
+				combed(hair.mesh,name)
+				if not style in TIDIED.get(body,[]):
+					unstretched(hair.mesh,name)
 			Hair.tuck(rig,true)
 			check(hair.get_blend_shape_value(0)==1.,name+" tucks")
 			if not style in Hair.CRESTS:
@@ -229,22 +237,81 @@ func round_plaits(mesh: ArrayMesh, name: String):
 			for i in moved.size():
 				moved[i] += shapes[0][i]
 		shapes.append(moved)
+	# Each against itself: a knot is wound of thicker ones than the twist that hangs beside it.
+	var rings := {}          # which tube: its edges across
+	var of := range(uv.size())
+	var root_of := func(p: int) -> int:
+		while of[p]!=p:
+			of[p] = of[of[p]]
+			p = of[p]
+		return p
+	var tubes := []
+	for i in range(0,index.size(),3):
+		var three := [index[i],index[i+1],index[i+2]]
+		# Where loc, plait and twist are on the sheet (tools/looks/hair_strands.py).
+		if three.any(func(p): return uv[p].x<832./1024. or uv[p].y>641./1024.):
+			continue
+		tubes.append(three)
+		for k in 2:
+			of[root_of.call(three[k])] = root_of.call(three[k+1])
+	for three in tubes:
+		for k in 3:
+			var a: int = three[k]
+			var b: int = three[(k+1)%3]
+			if absf(uv[a].y-uv[b].y)<.0001:
+				rings.get_or_add(root_of.call(a),[]).append([a,b])
+	if rings.is_empty():
+		return
 	for points in shapes:
-		var across := []
-		for i in range(0,index.size(),3):
-			var three := [index[i],index[i+1],index[i+2]]
-			# Where loc, plait and twist are on the sheet (tools/looks/hair_paint.py).
-			if three.any(func(p): return uv[p].x<832./1024. or uv[p].y>641./1024.):
-				continue
-			for k in 3:
-				var a: int = three[k]
-				var b: int = three[(k+1)%3]
-				if absf(uv[a].y-uv[b].y)<.0001:
-					across.append(points[a].distance_to(points[b]))
-		if across.is_empty():
-			return
-		across.sort()
-		check(across[-1]<across[across.size()/2]*2.,"%s: its plaits stay round, widest %.1f times the usual"%[name,across[-1]/across[across.size()/2]])
+		var worst := 0.0
+		for tube in rings.values():
+			var across: Array = tube.map(func(e): return points[e[0]].distance_to(points[e[1]]))
+			across.sort()
+			worst = maxf(worst,across[-1]/maxf(across[across.size()/2],.0001))
+		check(worst<2.,"%s: its plaits stay round, widest %.1f times the usual"%[name,worst])
+
+# Light runs along the hairs, so each point says which way they lie: flat on the surface and a unit long.
+func combed(mesh: ArrayMesh, name: String):
+	var arrays := mesh.surface_get_arrays(0)
+	var along = arrays[Mesh.ARRAY_TANGENT]
+	var out: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var fine: bool = along!=null and along.size()==out.size()*4
+	if fine:
+		for i in out.size():
+			var way := Vector3(along[i*4],along[i*4+1],along[i*4+2])
+			fine = fine and absf(way.length()-1.)<.05 and absf(way.dot(out[i]))<.3
+	check(fine,name+" says which way its hairs run")
+	# And says it a second time, folded into UV2, for the renderer that loses the first (hair.gdshader).
+	var folded = arrays[Mesh.ARRAY_TEX_UV2]
+	var same: bool = fine and folded!=null and folded.size()==out.size()
+	if same:
+		for i in out.size():
+			var f: Vector2 = folded[i]*2.-Vector2.ONE
+			var way := Vector3(f.x,f.y,1.-absf(f.x)-absf(f.y))
+			var turn := maxf(-way.z,0.)
+			way.x += -turn if way.x>=0. else turn
+			way.y += -turn if way.y>=0. else turn
+			same = same and way.normalized().dot(Vector3(along[i*4],along[i*4+1],along[i*4+2]))>.99
+	check(same,name+" says the same in both places")
+
+# Fitted to an even head, no lock and no braid is dragged long. The worst is a quarter longer.
+func unstretched(mesh: ArrayMesh, name: String):
+	var even := range(mesh.get_blend_shape_count()).filter(func(i): return mesh.get_blend_shape_name(i)=="Even")
+	if even.is_empty():
+		return
+	var arrays := mesh.surface_get_arrays(0)
+	var was: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var now: PackedVector3Array = mesh.surface_get_blend_shape_arrays(0)[even[0]][Mesh.ARRAY_VERTEX]
+	var by := 0 if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED else 1
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var worst := 0.0
+	for i in index.size():
+		var a := index[i]
+		var b := index[i+1 if i%3<2 else i-2]
+		var long := was[a].distance_to(was[b])
+		if long>.003:
+			worst = maxf(worst,(now[a]+was[a]*by).distance_to(now[b]+was[b]*by)/long)
+	check(worst<1.5,"%s: on an even head a lock is %.1f times as long"%[name,worst])
 
 # The spring stays small, settles, and rests while tucked away.
 func swings(rig: Skeleton3D, hair: MeshInstance3D, name: String):

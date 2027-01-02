@@ -1192,7 +1192,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
-## 0.123 · A light for every Healer
+## 0.124 · A light for every Healer
 
 It replaces the first three points about `ailing.gd` and `beckon.gd` under 0.122. What is said there of hands, of what a client is told and of the leash still holds.
 

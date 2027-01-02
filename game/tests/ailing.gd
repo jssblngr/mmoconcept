@@ -1,4 +1,4 @@
-# Who lies hurt in the farms and the woods (0.123, ailing.gd): only farmers and hunters, never
+# Who lies hurt in the farms and the woods (0.124, ailing.gd): only farmers and hunters, never
 # anybody whom others need; at no set time, never more than there are Healers waiting, and sooner
 # the more of them wait; unseen; raised by a real hand in a real world, alone or together; once
 # a day for each Healer and no more; and fetched in by the neighbours if nobody comes.

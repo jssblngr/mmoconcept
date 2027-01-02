@@ -2,7 +2,7 @@ extends RefCounted
 
 # A small light in Pebblewick that wants something (0.122, data/ailing.json light). It belongs to
 # somebody who lies in the farms or the woods (ailing.gd) and has come to fetch help: one for each
-# of them since 0.123 (beckons.gd). It drifts about the font, and looks like anybody who has
+# of them since 0.124 (beckons.gd). It drifts about the font, and looks like anybody who has
 # fallen and got up as a light (wisp.gd). A Healer whose ember burns, and who has raised nobody
 # today, can ask what it wants, and follow it or leave it be. It leads them to where its owner
 # lies, stops over them, and goes home when they get up. From everybody else it wants nothing.

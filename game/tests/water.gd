@@ -59,7 +59,7 @@ func same_numbers():
 # them, and then nobody was drawn right any more.
 func shared_out(scene):
 	for path in ["res://art/sunken.gdshader","res://art/footing.gdshader","res://art/fur.gdshader","res://art/painted_worn.gdshader",
-			"res://art/painted/hair/hair.gdshader","res://art/painted/beards/beard.gdshader","res://art/painted/ornaments/ornament.gdshader"]:
+			"res://art/painted/hair/hair.gdshader","res://art/painted/hair/crest.gdshader","res://art/painted/beards/beard.gdshader","res://art/painted/ornaments/ornament.gdshader"]:
 		check(not FileAccess.get_file_as_string(path).contains("instance uniform"),"%s holds no value for each thing" % path.get_file())
 	check(scene.sea._sunk.size()<=20,"what stands in the water shares %d materials" % scene.sea._sunk.size())
 
