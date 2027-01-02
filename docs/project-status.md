@@ -2,6 +2,16 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.120 · A review of the first hundred hours · 2 January
+
+**Requested by the creator,** of two more reports by ChatGPT. A page to read. Nothing in the game changed and everything in it is undecided.
+
+- **Agreed:** people come back to try something differently or because somebody is waiting. Most of the report's first list was built in 0.119.
+- **Not agreed:** fishing. The big fish isn't too far off, it is too near. After some 8 to 18 hours at the pier nothing is left, and Tarn doesn't even know that you saw the purse.
+- **Worst off:** the Healer alone.
+- **Proposed first:** four small things, then somebody who is hurt each day.
+- [The review](review-0.120-hundred-hours.md), with four questions for the creator
+
 ## 0.120 · Three more of everybody · 2 January
 
 **Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Of the first pictures: "some of those necks are way messed up." They were the ones [the next section](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january) mends, so this is built on top of it, and the three new Alder men got the jaw and the neck the first five got there.
