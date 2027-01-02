@@ -35,7 +35,7 @@ The same button, with **Only a rehearsal** ticked. It does everything but publis
 
 TestFlight needs three things from you. Until then the button leaves the phone out with a warning, and everything else works.
 
-1. **The game's page.** Apple lets nobody make it but somebody signed in as you: [their interface for programs can't](https://developer.apple.com/documentation/appstoreconnectapi/apps).
+1. **The game's page.** [Apple's interface for programs can't make it](https://developer.apple.com/documentation/appstoreconnectapi/apps), so it takes a browser that is signed in as you. Claude can fill it in for you in a session **on your Mac**, in the desktop app, with its browser. A session in the cloud can't.
    1. [Register the app ID](https://developer.apple.com/account/resources/identifiers/add/bundleId), because the build from the cable didn't: App IDs, App. Description `Thrice Owed`, Bundle ID **Explicit**, `org.mmoconcept.kettlewick`. Tick no capabilities.
    2. [App Store Connect](https://appstoreconnect.apple.com/apps), **+**, New App: iOS. Name `Thrice Owed`, or `Thrice Owed: Kettlewick` if somebody has that. Language English (U.S.). The bundle ID from before. SKU `thrice-owed`, which nobody sees. Full Access.
 2. **Somebody to send it to.** On that page: TestFlight, Internal Testing, **+**, with yourself in it, and automatic distribution on. Up to 100 people of your own team need no review. Friends outside it come in by External Testing, where Apple looks at the first build before they get it.
