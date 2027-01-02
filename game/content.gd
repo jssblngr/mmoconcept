@@ -2103,7 +2103,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","by_the","first_pay","stack","first_bag","rods","bags","chest","barred","torches"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","by_the","first_pay","errand_pay","stack","first_bag","rods","bags","chest","barred","torches"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -2186,7 +2186,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		else:
 			out.barred[slot] = barred[slot]
 	var listed: bool = source.get("items") is Dictionary
-	for id in ["white","ember","torch","willow_rod","practice_bow"]:
+	for id in ["white","torch","willow_rod","practice_bow"]:
 		if listed and not catalogue.has(id):
 			c.say('item "%s" is missing. The game gives it out by this id.' % id)
 	var basics: Dictionary = c.texts(source,"starting_clothes","the file")
@@ -2262,6 +2262,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 			c.say('lots: "%s" is not under selling, so nobody buys it.%s' % [id,c.guess(id,selling.keys())])
 	out["lots"] = lots
 	out["first_pay"] = c.whole(source,"first_pay","the file",0)
+	out["errand_pay"] = c.whole(source,"errand_pay","the file",0)
 	build_bags(c,source,out,known if residents is Dictionary else {},catalogue)
 	return out
 

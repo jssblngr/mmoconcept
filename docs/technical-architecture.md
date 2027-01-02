@@ -243,6 +243,8 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 **Residents.** [folk.gd](../game/folk.gd) runs where the world is decided: the server, or solo play. It reads [routines.json](../game/data/routines.json), finds a walk over a few steps so no single step stalls, and moves residents as solid bodies. Clients only draw what they are told ([neighbors.gd](../game/neighbors.gd)).
 
+**Nobody cuts a corner** (after 0.115). Every leg of a walk has been asked with `clear_way` in [motion.gd](../game/motion.gd), which takes each circle and wall near it once and says exactly whether the way touches it. That is cheaper than looking every few centimetres. `clear_spot` is for a place, `clear_way` for the way between two that are clear. A walker comes to every bend (`there`, 2 mm) and keeps to the line (`onward`). Don't use `is_equal_approx` for places: out here it forgives centimetres. For a test that can be repeated, `folk.load_dice(number)` and not `folk.rng.seed`.
+
 **Words.** [voices.gd](../game/voices.gd) picks from [voices.json](../game/data/voices.json) by hour, health, acquaintance and recent events held in memory by [world.gd](../game/world.gd). What a traveller has heard is kept for the session only.
 
 **Open questions.** [muse.gd](../game/muse.gd) sends one HTTPS request per question from the server, with limits per traveller and per day. Answers are plain words, at most 220 characters. Any failure becomes a shrug.
@@ -1186,6 +1188,35 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.117 · Holding on
+
+[grip.gd](../game/grip.gd) has all of it. Two functions, for two sides.
+
+- **`keep(f, heading)` is a rule,** for the server, for solo play and for a client's own prediction. `_move` in [encounter.gd](../game/encounter.gd) asks it before every step. It turns the way they steer toward whoever they press on, as far as they mean it (`WIDE`), and takes the drift to the side off their speed. A creature is held by `engaged`, a friend by `care.at`.
+- **`press(heading, cursor, them)` only reads the pointer.** [coast.gd](../game/coast.gd) `bear_on` asks it, before the way is sent. So it decides nothing, and a client that has another in its place gains nothing: it could always have sent that way itself.
+- **Care keeps the hand.** In [care.gd](../game/care.gd) `select_patient` is more forgiving to whoever the hand is on, `slip` gives it `SLIPS` seconds to come back, and `keep_hold` leaves it on whoever is well. `rest` begins the third of a second anew, so that the next wound costs the same wait as ever.
+- **A client isn't told whom its hand is on.** That was built, two bytes in a player's own row, and taken out again: over eight kinds of movement at 100 and 200 ms the corrections were the same with and without, 2 to 8 cm. Solid bodies stop both sides in the same place. It does work out by itself whether somebody hurt is near (`seeks` in [prediction.gd](../game/prediction.gd)), from what it is told of everybody.
+- **The native part is as it was,** because `contact` is.
+- **The protocol number went up** although nothing on the wire changed. An older client would be put right at every step beside a creature.
+
+## 0.115 · Updates
+
+| File | Does |
+| --- | --- |
+| `start.tscn`, `start.gd` | The first scene. In a packaged game it lays the fetched packs over what is installed (`load_resource_pack`), then goes on to `boot.tscn`. In the editor, a server package or a test it goes straight on. |
+| `client/updates.gd` | Fetches, checks and keeps the packs, and closes the game to open it again. The gate shows its `state`. |
+| `tools/packaging/update.py` | Makes the pack from one release to the next, and `update.json` beside it. `tools/package.sh --since TAG --old FILE` calls it, and [release.yml](../.github/workflows/release.yml) does with the last release. |
+
+**On the wire.** A server that turns a version away says which it runs: `{"code":"version","version":"0.115.0"}`. Older games ignore that. A packaged game says hello once at its start, before anybody signs in, for no other reason. The protocol number is as it was.
+
+**On disk,** in `user://updates/`: one `X.Y.Z.pck` and `X.Y.Z.json` for each step, `now.json` with the steps to lay and `trying.txt` with how often that has been begun without reaching the gate. A pack whose size is wrong isn't laid. Packs the installed game has overtaken are thrown away.
+
+**The chain.** Each `update.json` names the release it starts from. The game walks back from the server's version until it reaches the one installed, and lays them in that order. A pack can also take files away.
+
+**What an update can't change:** Godot itself, `project.godot` (only its version is read from the pack), and `start.gd` and `start.tscn`, because those have run before a pack is there. `update.py` notices and writes why, and the gate sends people to the download page. **So leave those four alone without need.** An autoload, an input action or a class of rendering setting in `project.godot` costs every player 800 MB.
+
+**What goes in.** Everything whose source Git says has changed, with what Godot made of it, and whatever refers to it by a path that has a new name. It reads the finished pack again and fails the release if something in it is not as it should be.
+
 ## After 0.114 · Glass on the run
 
 - **`give_way` in [satchel.gd](../game/satchel.gd)** looks every frame whether `coast.following` is on. If so the window takes no part in the pointer, and nothing inside it does (`mouse_behavior_recursive`), so a click or the wheel goes to whatever lies beneath and in the end to `coast._unhandled_input`. `modulate` makes it faint. A loose map is left out.
@@ -1194,7 +1225,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ## 0.114 · The Moonstone amulet
 
-[amulet.gd](../game/amulet.gd) says who gets it and whether it helps. The number is `beta_bonus` in the server's settings, which the host hands to the world and the world to each traveller's record as they come in (`book.early`). It is never saved. A client is told `early: true` in its view if it works at all, and never how much. Solo play never sets it.
+[amulet.gd](../game/amulet.gd) says who gets it and whether it helps. The number is `beta_bonus` in the server's settings, which the host hands to the world and the world to each traveller's record as they come in (`book.early`). In the same moment whoever has none gets one (`greet`), whatever they are; since 0.116 that is the only place. It is never saved. A client is told `early: true` in its view if it works at all, and never how much. Solo play never sets it.
 
 - **All that is learned comes through `absorb`** in [wardrobe.gd](../game/wardrobe.gd). A debt is paid first, at the usual rate. With the amulet on the rest is multiplied and goes to `study(…, true)`, which begins the next set when one is done (`go_on`) and saves what has nowhere to go. A share is worked out before that, by the one who gives it, so it is multiplied once at most, for whoever gets it.
 - **Sets keep their usual size.** Larger ones would have to stay for ever, because the archive refuses a set that is larger than its teacher gives.

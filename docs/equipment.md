@@ -10,7 +10,7 @@
 2. **No creature drops any.** It takes makers with 25 or 250 hours at their craft, and materials that are hard to find.
 3. **It changes how you fight. It doesn't make you better.** A whole suit of plate takes about a tenth off each bite, and you pay for it with every swing.
 4. **Three suits, and a fourth for Paladins:** leather, mail, plate, and the pale harness of the Requited with the sun on its tabard.
-5. **Clothes are for everybody.** A fine shirt, two skirts, a quilted coat, a hat. Each takes any dye. None comes near a healer's white.
+5. **Clothes are for everybody.** A fine shirt, two skirts, a dress, a quilted coat, a hat. Each takes any dye. None comes near a healer's white.
 6. **Four rare finds to wear for life,** each small, each seen from across a square.
 
 ## What the creator asked for
@@ -126,6 +126,10 @@
 ![Both skirts on all seven women](art/clothing/skirts.jpg)
 
 ![Quilted coat, felt hat and ankle wraps](art/clothing/clothes.jpg)
+
+- **The common dress** for women, since 2 January: long, short sleeves, a low neck. [How it looks and its flaws](clothing.md#the-common-dress).
+
+![The common dress on all seven women](art/clothing/dress.jpg)
 
 - **How the four finds look when worn.** Not the creatures, and not what they do. [More](clothing.md#the-four-finds).
 

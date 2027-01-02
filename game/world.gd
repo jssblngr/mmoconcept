@@ -589,6 +589,10 @@ func hide(g: Guest):
 	g.book.reviewing = ""
 	g.fight.engaged = null
 	g.fight.player.raised = null
+	# Nor does anybody's hand stay on them (care.gd keep_hold).
+	for other: Guest in people.values():
+		if other.fight.care.target==g.fight.get_instance_id():
+			other.fight.care.end_contact()
 	Moonlight.put_out(g.book)
 	g.unseen = g.peer
 	g.peer = 0
@@ -977,7 +981,6 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 				folk.sit(id,result.sits)
 				result.erase("sits")
 			if g.book.profession!=path:
-				Amulet.give(g.book)
 				# Fighters are Varn’s news, Healers everybody’s.
 				if g.book.profession=="Fighter":
 					remember("joined",{"who":g.who})

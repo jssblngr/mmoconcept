@@ -177,7 +177,7 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 - **The road is what a newcomer can't pay yet.** So Pebblewick's price is for those who don't dare, and Linnet says where it's cheaper.
 - **7 glints was no price at all.** The captain and Orris pay exactly that between them, before any hunting.
 - **40 alone is two or three hours of ordinary play.** The wages cover 7. I count on half of what the table says for the way to Nib, looking about and talking. *That half is a guess.* Somebody who finds the stoats and does nothing else has it in an hour.
-- **It would be the dearest thing on the island.** Next come untraining at 15 and the hide pack at 12.
+- **It would be the dearest thing on the island.** Next come untraining at 15 and the hide pack at 12. *Since 0.115.1 the packs are dearer, at 200 and 800.*
 - **It leaves room for makers.** A plain sword at 7 would undercut anything somebody spent an hour making.
 - **Newcomers keep the dagger longer, and that's fair one at a time.** Everybody wins those fights with it. For the weaker peoples two at once is too much at first: a Halfling won 25% in [the class session's trial](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md), and 57% after ten ranks. Ten ranks come long before 40 glints. So "One at a time" matters more now, and Linnet says it with the sword.
 - **What could go wrong:** 100 glints may feel like a wall in front of the first real choice, most of all for a sword [no better than the dagger](#the-short-sword-and-who-sells-it).

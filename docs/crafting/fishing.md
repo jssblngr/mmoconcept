@@ -77,7 +77,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 | On the hook | Brings | Costs | Is gone when |
 | --- | --- | --- | --- |
 | **Bread** | Whoever is nearest | Nothing, always there | Never |
-| **Bait** | What lives on the bottom: flounder, eels | 1 glint for 20 | A fish takes it, hooked or not |
+| **Bait** | What lives on the bottom: flounder, eels | 10 glints for 20 (1 until 0.115.1) | A fish takes it, hooked or not |
 | **Lure** | What hunts: trout, pollock | 1 glint | A fish gets away with it. Land every one and it lasts for ever |
 
 - **Q changes it,** at the water, before a cast. The words at the foot of the screen say what is on and how many are left: *E Cast, with bait (12 left) · Q Change*. Somebody with neither sees only *Cast*, as before.
@@ -99,11 +99,15 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 
 | Glints in an hour, what was used up taken off | Bread | Bait | Lure |
 | --- | ---: | ---: | ---: |
-| Beach, skill 5 | 30 | 26 | *Tarn won't sell one yet* |
-| River by day, skill 20 | 50 | 33 | 52 |
-| River at night, skill 30 | 59 | 44 | 57 |
-| Pier, skill 28, only just able to hold a pollock | 52 | 33 | −49 |
-| Pier, skill 45 | 66 | 40 | 78 |
+| Beach, skill 5 | 15 | −86 | *Tarn won't sell one yet* |
+| River by day, skill 20 | 25 | −62 | 23 |
+| River at night, skill 30 | 29 | −70 | 25 |
+| Pier, skill 28, only just able to hold a pollock | 26 | −80 | −71 |
+| Pier, skill 45 | 33 | −91 | 39 |
+
+*Measured again in 0.116.1, with fish at half of what they fetched and bait at ten glints for twenty. Until then bread brought 30, 50, 59, 52 and 66.*
+
+**Dearer bait didn’t make fishing pay less,** because bread is free. It made bait a way to spend glints on learning. What Nib pays (`lots`) did, in 0.116.1. A lure is worth its glint now only to somebody who loses very few.
 
 **A lure is a gamble with a fish you can only just hold.** At skill 28 the slow bot lost 31 lures to pollock in twenty minutes. A person would stop after two. It isn't a trap, because the line reddens and Tarn says what a lost line costs, but it is the first thing to ask after a playtest. *One run each, so a few fish either way are chance.*
 
@@ -141,25 +145,34 @@ Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), 
 
 | After | Landed | Lost | Glints | Newly ready for |
 | --- | ---: | ---: | ---: | --- |
-| 10 to 15 minutes | 32 to 47 | 11 to 17 | 5 to 9 | brook trout |
-| 35 minutes | 110 | 40 | 21 | eel |
-| 1 hour | 181 | 76 | 35 | |
-| 1 hour 50 | 385 | 82 | 90 | pollock |
+| 10 to 15 minutes | 32 to 47 | 11 to 17 | 2 to 4 | brook trout |
+| 35 minutes | 110 | 40 | 10 | eel |
+| 1 hour | 181 | 76 | 17 | |
+| 1 hour 50 | 385 | 82 | 44 | pollock |
 
 With the ash rod even the slow one is ready for eels after 30 minutes and pollock after 1 hour 45. Most of the lost ones are pollock, and Old Arrears taking a small fish.
 
-**What fish are worth, 0.84.1.** *Creator:* "Lower fish prices". Nib takes them by the so many: a glint for five chub, mackerel or flounder, for three brook trout or eels, and for two pollock. What is left over stays in the satchel. The numbers are the prototype's, chosen so that an hour of fishing pays about what an hour of hunting does.
+**What fish are worth, 0.116.1.** *Creator:* "lower what Nib pays for fish", after "fishing is too profitable". Nib and Marl give half of what they did. How much less is the prototype's, chosen so that fishing stays within what a newcomer's hunting brings.
+
+| For one glint | Until 0.116.1 | Now |
+| --- | ---: | ---: |
+| Chub, mackerel, flounder | 5 | 10, which is one full space |
+| Brook trout, eel, cusk | 3 | 6 |
+| Pollock, landlocked salmon | 2 | 4 |
+| Togue | 1 | 2 |
+
+What is left over stays in the satchel. *Selling by the so many began in 0.84.1, when the creator first said "Lower fish prices".*
 
 | Bots, never stopping | Glints in an hour |
 | --- | ---: |
-| Somebody new, first hour | 30 to 35 |
-| The same, second hour | 43 to 66 |
-| Somebody skilled, at the pier (45 or 85 of 100) | 70 to 74 |
+| Somebody new, first hour | 15 to 17 |
+| The same, second hour | 32 |
+| Somebody skilled, at the pier (45 of 100) | 33 to 34 |
 | [Hunting](weapons.md#what-a-bought-one-costs), somebody new | 10 to 35 |
 | Hunting, 50 ranks | 20 to 59 |
 | Hunting, 200 ranks | 33 to 108 |
 
-Before, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
+From 0.84.1 to 0.116.0 it was 30 to 35 in the first hour and 70 to 74 for somebody skilled. Before that, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
 
 One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.12 to 0.15 ms a tick.
 
@@ -183,6 +196,6 @@ Solo, F5, about ten minutes. F3 shows the coordinates.
 2. **The beach** just north of the pier, about (1315, 3944). Catch a few mackerel. Everything there can be landed from the first day.
 3. **The end of the pier at high water** (three o'clock, day or night). Hook a pollock. Is it clear at once that it is too strong? Is losing it a reason to come back, or only annoying?
 4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 10 glints, buy it and look at it in your hands.
-5. **Buy bait** from Tarn, 1 glint for twenty. Back at the beach press **E** to begin and **Q** once: the words should say *with bait (20 left)* and the cap of the float turn green. Do flounder come now instead of mackerel?
+5. **Buy bait** from Tarn, 10 glints for twenty. Back at the beach press **E** to begin and **Q** once: the words should say *with bait (20 left)* and the cap of the float turn green. Do flounder come now instead of mackerel?
 6. **Ask for a lure.** As a beginner you should be refused, kindly. Once you are ready for trout, take one to Aroo's River by day. Does losing it sting too much, or is that what makes it a lure?
 7. After a quarter of an hour a line should say you are ready for a brook trout. Too soon, too late, or about right?

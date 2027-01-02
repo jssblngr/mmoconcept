@@ -13,6 +13,7 @@ const DEEP := .09            # as in tools/looks/wear.py
 # What lies over what, so that the one under it can draw in: trousers in boots, sleeves in gloves.
 const OVER := {"Pants":"Boots","Shirt":"Gloves"}
 const CROPPED := [1,4,14,21,22]  # Hair (hair.gd STYLES) too short to hold a pin. A cord does it there (tools/looks/wear_finds.py).
+static var _low := {}
 static var _about := {}
 static var _cut := {}
 
@@ -27,6 +28,11 @@ static func cut(id: String,body: String) -> String:
 # Whether there is something on the head that hair and ears have to draw in under. A pin goes through the hair.
 static func covers(worn: Dictionary) -> bool:
 	return worn.has("Head") and not items().get(worn.Head,{}).get("band",false)
+
+# A dress is worn where a shirt is, and goes down to the ankles: nothing on the legs is seen with it.
+static func long(id: String,body: String) -> bool:
+	var folder := cut(id,body)
+	return folder!="" and about(folder).get("dress",false)
 
 static func barred(id: String,body: String) -> bool:
 	return load("res://wardrobe.gd").barred(id,body)!=""
@@ -76,12 +82,10 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
 			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
 			tucked = not thick
-		if slot=="Boots" and worn.has("Pants") and about(cut(worn.Pants,body)).has("tops"):
-			# Boots and wraps under a long skirt come through it at a run, so only what stands out below it is drawn. Her shins are left out as well.
-			var skirt: MeshInstance3D = skeleton.get_node_or_null("WornPants")
-			var low: float = skirt.get_meta("whole").get_aabb().position.y if skirt else 9.0
-			low += .17 if body=="thoom_f" else 0.0  # Her feet come out in front of it, and would float.
-			hem = low if low+.04<piece.get_meta("whole").get_aabb().end.y else 0.0
+		if slot=="Boots" and low(body,worn)>0.0:
+			# Boots and wraps under a long skirt or a dress come through it at a run, so only what stands out below it is drawn. Her shins are left out as well.
+			var ends := low(body,worn)+(.17 if body=="thoom_f" else 0.0)  # Her feet come out in front of it, and would float.
+			hem = ends if ends+.04<piece.get_meta("whole").get_aabb().end.y else 0.0
 		piece.mesh = shown(files[slot],piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
 		var size: float = load("res://painted.gd").stature(body)*about(folder).get("deep",1.0)
 		piece.material_override = paint(worn[slot],folder,DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0,
@@ -91,6 +95,18 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 # (tools/looks/wear_laced.py tucked_in), and hides as much of the body: what it no longer covers, the skirt does.
 static func tucks(body: String,worn: Dictionary) -> bool:
 	return worn.has("Shirt") and worn.has("Pants") and about(cut(worn.Pants,body)).has("tops") and body in about(cut(worn.Shirt,body)).get("tucked",[])
+
+# How low a skirt or a dress hangs at rest, or 0 without one. under.gd asks as well, for the boots painted on the figure.
+static func low(body: String,worn: Dictionary) -> float:
+	var slot := "Shirt" if long(worn.get("Shirt",""),body) else "Pants"
+	if not worn.has(slot) or slot=="Pants" and not about(cut(worn.Pants,body)).has("tops"):
+		return 0.0
+	var path: String = FOLDER+cut(worn[slot],body)+"/"+body
+	if not _low.has(path):
+		var source: Node3D = load(path+".glb").instantiate()
+		_low[path] = source.find_children("*","MeshInstance3D",true,false)[0].mesh.get_aabb().position.y
+		source.free()
+	return _low[path]
 
 # How high what hangs over a skirt ends, at rest, or 0 for bare skin. A skirt's about.json has that for every
 # shirt there was when it was made, and for the painted tunics.

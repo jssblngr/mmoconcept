@@ -11,7 +11,7 @@
 | Camera | Fixed 34° downward pitch, 25° vertical field of view. The old 55° orthographic view looked too overhead. The player stays centered, so occluding trees and arches remain solid. |
 | Movement | Mouse or trackpad toggle, continuous directional steering, variable speed, inertia and manual braking. Positioning is a learned skill. |
 | The canoe’s glide | Stays as it is: up to 4 m/s, slow to gather way, about 21 m of gliding after letting go, a turn in an arc. The creator, after paddling it on the Mac on 28 December: "the canoe glide was perfect. You hit that out of the park." The numbers are the first six in [glide.gd](../game/canoe/glide.gd). The paddle, the torch on the water and walking through the canoe on the bank are still open. |
-| Combat | Fixed cadence while affordable, cost on a miss, defense tied to current Balance. Mild grip reduces accidental sliding. Centering or turning away releases it. Preserve the difference between coast and brake. |
+| Combat | Fixed cadence while affordable, cost on a miss, defense tied to current Balance. Mild grip reduces accidental sliding, [wider since 0.117](#2-january--holding-on) and for healing too. Centering or turning well away releases it. Preserve the difference between coast and brake. |
 | Progression | Uncapped growth, a substantial veteran advantage and scarce numeric feedback. Switching lessons redirects future gains. Complete untraining is costly. The proposed 30% and whether it applies to experience or ranks remain unresolved. |
 | Art and UI | Painterly realism, recognizable silhouettes, orange mantle (earned from 0.35). Corner HUD, chat and equipment ideas are documented in [art](art.md). Preserve the approved 351b606 environment direction. No starter bag. Keep clothes simple and replaceable on a common skeleton. |
 | Toolchain | Standard Godot 4.7.2 on Mac and Linux. Coordinate upgrades to avoid surprise scene migrations. GitHub main is the shared playtest source. |
@@ -1482,7 +1482,7 @@ They are gone from today's files. The Git history still has them.
 - **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
 - **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
 
-**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
+**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. *Since 0.116.1 they fetch [half of that](#2-january--half-for-fish).* Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
 
 **Later, in this order.** Bait and lures ([built](#28-december--bait-and-lures)), then the ice fishers' traps.
 
@@ -2122,7 +2122,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The Mac fetches, the server doesn't send.** A server somebody has taken over then holds no key to the Mac, and can't delete the copies. It costs that the Mac has to be awake some time each day.
 - **No storage service.** That would be another account and another bill, and the copies hold password hashes.
 
-**Left for later:** small patches for players in place of 800 MB each time. Godot 4.7 can make them, and nobody has tried it with this game.
+**Left for later:** small patches for players in place of 800 MB each time. Built in 0.115: [Games that update themselves](#2-january--games-that-update-themselves).
 
 **Before strangers are invited:** nobody can be silenced or reported, though a [game master](#1-january--the-game-masters-panel) can send somebody away for ten minutes or [into the gaol](#1-january--the-long-think). A lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.
 
@@ -2226,7 +2226,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Chosen for the prototype, not yet by the creator,** except for the picture.
 - **25 times.** It is one line in the host's settings.
-- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be.
+- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be. *(Changed in 0.116 by the creator: [everybody has it from the start](#2-january--a-moon-for-everybody).)*
 - **Blue for as long as it works, plain stone afterwards.** The creator, of the second drawing: "i don't like the craters". Of the third, with round ones, in both colours: "love it". Blue is the Moon's colour. What it says about itself is true during the beta and after, so it stays the same.
 - **It goes on to the skill they know least** when a set runs out. Without that somebody who never opens the ledger would need five times as long. Taking a set out of the ledger is how one says no.
 - **Going to ground costs what it always did,** and sharing passes on the usual amount.
@@ -2237,6 +2237,43 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not the Healer's moonstone.** That was what Healers carried in the hand before the [ember](icons-and-textures.md), and it stays in reserve. If it ever comes back, the two need different names.
 
 **Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.
+
+## 2 January · A moon for everybody
+
+*Version 0.116.0.*
+
+**Creator direction.** "my new character I just created didn't get the moonstone amulet for some reason". That was as built: it came with the pledge. Asked whether to keep that: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
+
+**A Traveller isn't somebody who has yet to choose.** Whatever is made for everybody has to reach them as well. A beta where they alone learn at the old pace would test everything but that.
+
+**What it costs.** The first half hour goes by far faster than it will in the real game, so the beta says little about how it feels to begin. Whoever wants to know takes the amulet off for an evening, or asks somebody new to.
+
+## 2 January · Games that update themselves
+
+*Version 0.115.0.*
+
+**Creator direction.** "also the clients should auto update now correct?" Told that only the server did, and of a plan that began with one trial: "Build auto updates". While it was built: "we probably don't need to maintain the mac or windows servers now."
+
+**The trial came first.** The published 0.113.0 with everything that had changed up to 0.114.0 laid over it is 0.8 MB in place of 800, and it signed in on a 0.114.0 server.
+
+**Chosen for the prototype, not yet by the creator.**
+- **It follows the server, not the newest release.** The two must be the same, and the host decides when. A player who is ahead is shut out as surely as one who is behind.
+- **Nobody is asked before going forward.** There is nothing else they could do there. It can be cancelled. Going back is asked about, because that is somebody else's decision reaching into one's own computer.
+- **Before the password,** so that nobody types it for nothing.
+- **What was installed stays as it is,** and updates are laid over it at each start. On a Mac a changed app counts as damaged. And there is always something to go back to.
+- **The server only says a number.** The game fetches from one address that is built in. So a stranger's server can't send anybody a program.
+- **What goes into an update is decided by Git,** not by comparing what Godot made. The same version built twice differs in 3,953 files and 360 MB, because Godot names and packs things a little differently each time.
+- **One step from each release to the next.** Somebody who was away for three fetches three small ones. After a long time the whole download may be less, and then it is offered.
+
+**Time to finish what one is doing.** The creator: "we could just schedule a server restart for updates with system messages, no?", and then "yeah lets add that as part of a command arg, that we can set the time to be longer than 1 minute". So `update.sh in 15`. Without it there is a minute, as before. It doesn't wait for an empty world, and it goes on waiting if the host's connection breaks, because by then everybody has been told. A time of day, such as every Tuesday at four in the morning, isn't built.
+
+**What it costs.**
+- **Only published versions can be followed.** A server on something unpublished shuts everybody out.
+- **Whoever can publish on this GitHub account can put a program on every player's computer.** That was so before, for whoever downloaded. Now it happens by itself, so the account's two-factor sign-in matters more. Signing the updates with a key kept off GitHub would close that. It would also mean a step by hand at every release, so it is left until there are strangers.
+
+**Left for the creator:** whether signing is wanted before the beta is advertised.
+
+**The Mac and Windows servers are gone** from the downloads, with their .bat and .command files. Releases build faster and there are two fewer to test. `world-data` is the same everywhere, so nobody's world is lost. Host Kettlewick.command stays, because it runs the project folder itself.
 
 ## 2 January · Glass on the run
 
@@ -2260,3 +2297,103 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A conversation stays solid and holds your course.** Somebody is waiting for an answer, and it closes by itself after 6 metres.
 - **The development list stays solid as well,** because its buttons are for pressing on the run.
 
+## 2 January · What things cost
+
+*Version 0.115.1, after the creator read a list of everything in the game and what it costs.*
+
+**Creator direction.** "The mantles should be removed from those vendors. We will spec to include them for specific factions or groups. The mantle should represent something important, not just handed out so easily. Same with the capes."
+
+| | Was | Is |
+| --- | ---: | ---: |
+| Madder shirt, oat pants | 1 | 10 |
+| Surf boots | 1 | 15 |
+| Twenty baits, at Tarn's and Marl's | 1 | 10 |
+| Canvas pack, 14 spaces: "should be MUCH more expensive. Maybe 200" | 6 | 200 |
+| Hide pack, 20 spaces, and four hound hides: "maybe 800?" | 12 | 800 |
+| Fern mantle, Tidekeeper's cape, Vesper tails | 3, 6, 9 | not for sale |
+
+**Chosen for the prototype, not yet by the creator.**
+- **Vey doesn't give the Ember mantle away either.** She did, to whoever brought her the secret of Iri's red. She pays ten glints now, what Tarn asks for a shirt of that red. `errand_pay` in [items.json](../game/data/items.json) is the number.
+- **Whoever has a mantle keeps it,** and can wear it. Once mantles stand for something, these older ones will have to be told apart or taken in.
+- **Having told Vey opens nothing any more.** The mark is still saved.
+- **The shop says no before it takes the glints,** to a Halfling or a Frosk who wants boots. It goes for anything a people can't wear, in any shop.
+
+**What the prices do.**
+- **Dearer bait doesn't make fishing pay less.** Bread is free and earned what it did, 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour. *So [what fish fetch](#2-january--half-for-fish) was halved in 0.116.1.*
+- **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
+
+**Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, and whether everybody should begin with ten spaces now that the next pack is so far away.
+
+## 2 January · Half for fish
+
+*Version 0.116.1.*
+
+**Creator direction.** "lower what Nib pays for fish", after "Otherwise, fishing is too profitable (it still may be)".
+
+**Chosen for the prototype, not yet by the creator.**
+- **Half.** Ten small fish for a glint, where it was five, and the others likewise ([all of them](crafting/fishing.md#measured)). A bot that never stops earns 15 to 33 glints an hour. A newcomer's hunting brings 10 to 35, and has to be survived.
+- **Ten is a full space in the satchel,** so a space of small fish is a glint. Seven spaces of them, with the rod in the eighth, are seven glints a walk.
+- **Marl pays the same as Nib,** as they always have. A togue was the one fish sold singly. Now it takes two.
+
+**What it costs.** The first glint takes longer: a slow beginner had two after ten minutes, where it was five. And a lure, at a glint each, now earns less than bread for anybody who loses a few.
+
+**Left for the creator:** whether fish should be good for something besides glints. Cooking would give them a use, and then the price matters less.
+
+## 2 January · A common dress
+
+*After 0.116.1, without a new version.*
+
+**Creator direction.** "a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**Chosen for the prototype, not yet by the creator.**
+- **It takes the place of the shirt,** and trousers or a skirt stay on under it, unseen. A place of its own would have meant a fourteenth in every save, for one garment. That she keeps her trousers on also means that nobody has to find room in the satchel to put on a dress.
+- **The neck ends just above the linen band round the chest.** There is no skin under that band on any of the seven. Lower means new bodies, painted and fitted again, and it is the one thing here that can't be changed cheaply.
+- **Only looks,** like all plain clothes. What it is made from, six linen and three thread, is [a proposal](crafting/equipment-list.md#clothing).
+- **For women only,** as the skirts are.
+
+**Left for the creator:** whether the neck is low enough, and how players come by it. Tarn could sell it, or a tailor make it once there is tailoring.
+
+## 2 January · Holding on
+
+*Version 0.117.0.*
+
+**Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing". After 0.25 a playtest had noted already that combat might benefit from slightly more grip, and it was put off.
+
+**What was wrong.** Three things, and the third was the worst.
+- **Healing had no hold at all.** A healer had to point within 30° of their patient and stand within 0.92 m, every moment. Each slip began the third of a second before the first warmth anew, and a fighter who steps about causes one every few seconds.
+- **The hold on a creature was narrow.** It was whole up to 15° to the side and gone at 37°, while a blow lands up to 57°.
+- **Pointing at the patient didn't heal.** Somebody beside you is so near the middle of the screen that the pointer on them meant standing still. One had to point past them, and nothing said so.
+
+**What holds now.**
+
+| | Was | Is |
+| --- | --- | --- |
+| A creature, steering to one side | whole up to 15°, gone at 37° | whole up to 37°, gone at 60° |
+| A friend under your hand | not at all | the same |
+| To begin mending | within 30° and 0.92 m | the same |
+| To go on | the same | within 60° and 1.27 m, and 0.4 s to come back |
+| A friend who steps away | gone | you go after them, at four fifths of a run, until they are at hand |
+| Pointer on whoever you fight or mend | a crawl, or nothing | presses on them |
+
+**What it does,** with players made up for it: a shaky hand, a fifth of a second to react, a fighter who keeps stepping about and a healer at their side. Share of the fight in which the healer mends:
+
+| Pointing | Three mill rats | Two holt hounds | Three bristlebacks, fighter standing |
+| --- | --- | --- | --- |
+| At the patient | 0 to 57% | 0 to 68% | 0 to 73% |
+| Half a metre past them | 11 to 61% | 13 to 84% | 5 to 91% |
+| A metre past them | 37 to 65% | 51 to 86% | 50 to 100% |
+| Two and a half metres past them | 65 to 91% | 49 to 97% | 91 to 100% |
+
+**What it costs.**
+- **Leaving takes a clearer turn.** 30° to the side was enough to slide off a creature, and is no longer. A click and the middle of the screen still let go at once.
+- **A healer who stays close is in the way more.** Bodies are solid, as the creator wants them. A fighter who keeps stepping about landed up to 14% fewer blows with a healer pressed against them than with one who kept slipping off. One who stands lost nothing. **P** changes places. If it bothers anybody, the next thing to try is a healer who can reach from half a step further off.
+- **Healers will heal more,** because they miss less. Nothing about how fast, how much or at what price has changed. If fights get too easy, that is where to look.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Nobody is pulled to anybody.** It only holds whoever steers at somebody already, and only begins at a touch. A pull from further off would make hard fights easier to stumble into and take away from positioning, which is a skill here.
+- **A healer on their way to somebody hurt isn't held by a creature in between.** Within 3 m of a wound the hold on creatures is the old narrow one.
+- **When the patient is well the hand stays, and the next wound begins afresh.** Healing it at once would have made a healer who just stands there stronger than before.
+- **Somebody else has to be meant clearly** before the hand goes over to them.
+- **Running by is as it was.** From 3.5 m/s to the side the hold on a creature is the old one.
+
+The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../game/care.gd). `WIDE` is the one to turn for more or less of it.

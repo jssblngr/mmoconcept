@@ -1,8 +1,8 @@
-"""Draw game/icons/own/{sun-tabard,skirt-long,coif,shirt-fine,pin}.svg. Ours, CC0.
+"""Draw game/icons/own/{sun-tabard,skirt-long,dress,coif,shirt-fine,pin}.svg. Ours, CC0.
 
     python3 tools/garment_icons.py
 
-The five things to wear game-icons.net has nothing close to. White on transparent for
+The six things to wear game-icons.net has nothing close to. White on transparent for
 tinting, like the rest: the seams are cut out of the shape. Each is drawn large
 with OpenCV and its outline traced, so a curve is many short straight lines.
 """
@@ -95,6 +95,20 @@ def skirt():
     p.write("skirt-long")
 
 
+def dress():
+    p = Picture()
+    p.both(np.vstack([curve((190, 34), (152, 50), (128, 62)), curve((128, 62), (104, 108), (92, 158)), [(92, 158), (150, 174)],
+                      curve((150, 174), (166, 140), (172, 118)), curve((172, 118), (184, 160), (186, 206)),
+                      curve((186, 206), (152, 320), (104, 470)), curve((104, 470), (150, 486), (204, 482), (256, 490))]))
+    p.fill(curve((196, 26), (206, 84), (256, 112), (306, 84), (316, 26)), on=0)          # the low round neck
+    for side in (lambda l: l, mirror):
+        p.cut(side(curve((148, 56), (164, 90), (172, 124))), 9)                          # the sleeve
+        p.cut(side(curve((222, 222), (200, 340), (190, 482))), 11)                       # the folds
+    p.cut([(180, 208), (332, 208)])                          # the waist
+    p.cut([(256, 226), (256, 492)], 11)
+    p.write("dress")
+
+
 def coif():
     p = Picture()
     p.both(np.vstack([curve((256, 30), (176, 54), (134, 130), (132, 220), (142, 300)),
@@ -145,4 +159,4 @@ def pin():
 
 
 if __name__ == "__main__":
-    tabard(), skirt(), coif(), shirt(), pin()
+    tabard(), skirt(), dress(), coif(), shirt(), pin()

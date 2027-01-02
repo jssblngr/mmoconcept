@@ -66,6 +66,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
+| `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0115--nobody-cuts-a-corner), the test is stricter, and a day has a number |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -2497,6 +2498,7 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 **Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
 
 **Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.
+
 ## 0.48 · The open frontier
 
 **Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. Then merged with 0.47 and checked again as a whole. [Status](project-status.md) · [How it works](technical-architecture.md#048--the-open-frontier).
@@ -3763,6 +3765,149 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.117 · Holding on
+
+Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)
+
+**Mac route, ten minutes,** alone (F5) and then with somebody.
+1. **Three hurt friends.** Press **Shift+F12**, and **Borrowing** under To try, twice. You are a healer, and three friends stand before you. Run up to one and point right at them. Does it begin by itself, as you would expect?
+2. **Point to one side of them,** further and further. Where do you slip off? Is that too late, or too early?
+3. **Go over to the next one** without clicking. Does the hand leave when you want it to?
+4. **Let go:** with a click, with the pointer on yourself, and by steering away. All three should feel as quick as before. Press Borrowing once more to be yourself again.
+5. **Something that bites.** Press on a bristleback by the road and let the pointer wander. Then leave in the middle of it. Then run past one without stopping: it shouldn't catch you.
+6. **With a friend,** one fighting and one mending, where there are three or more. The healer stays close and points at the fighter.
+- *To judge:* does it ever hold you when you meant to go? Is the healer in the fighter's way? If it is too much or too little, `WIDE` in [grip.gd](../game/grip.gd) is the number.
+
+- **`tests/grip.gd`, new, under a minute.** A creature: 35° to either side for four seconds and never off it, away at 75°, the middle stops, and a run past its side costs no speed. A friend: 50° to the side goes on mending and 80° doesn't; somebody who moves about at two metres a second is mended nine tenths of the time; a quarter of a second apart costs nothing and 0.6 seconds begins anew; click, middle and turning away end it; on somebody well the hand stays, and the next wound waits as long as the first; the next patient has to be meant; and round a creature to somebody hurt. A client 100 ms away beside a friend who walks off is put right by 13 cm at most. In the real scene the pointer right on a friend mends them, from all four sides.
+- **No expectation was changed,** but for the version numbers in `tests/chunking.gd`. `tests/care.gd` and the seeded fights in `tests/replay.gd` pass as they stood.
+- **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, giving, raising, coach, loan, lucid, facing, ember, blows, balance, picture, wire, smooth, canoe, voyage, wisp, daze, display, named, amulet, gm, fishing, chunking, select, accounts, sharing and shared. With `tools/life.sh`, and with a real server and players `shared.sh`, `online.sh`, `lucid.sh`, `coach.sh` and `ember.sh`. Most of it ran before 0.116.1 was joined in, and chunking, grip, care, combat, settlement and fishing again after. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac,** and nobody has played it with a hand of their own.
+
+## After 0.116.1 · A common dress
+
+Looks only, no new version. [What was decided](decisions.md#2-january--a-common-dress) · [Known flaws](clothing.md#the-common-dress)
+
+**Mac route, five minutes,** alone (F5), with a woman of any people.
+1. **Shift+F12, All clothes.** Then the character page (**C**), **Shirt**, and the Common dress. Is the neck low enough, and the skirt the right length?
+2. **The same in madder and in woad.**
+3. **Run, turn, stop.** Does the skirt move like cloth? Is it a bother that a foot shows behind?
+4. **Put on a mantle,** and look at the neck in its opening. Then draw the sword and swing.
+5. **Take the dress off.** The trousers are still on.
+- *If there is time:* a Frosk, a Dwarf and a Minou. They are furthest from the body it was painted on.
+
+- **`tests/worn.gd`, 3,808 checks:** on all seven the dress ends at the ankles, nothing on the legs is drawn with it and all of it is back afterwards, boots and wraps end at its hem, and no man can put it on. Undyed it is darker than a healer's linen by half.
+- **The hide boots** were found coming through it at a run, and through the long skirt too, which was older. Both are put right, and the test looks for it now.
+- **Looked at in pictures:** all seven from three sides, running, and in the long ember cloak. Swinging a sword, in every other cloak and the sun tabard, and in leather boots, gloves and wraps, on two to four of them. In the village at noon, at play zoom.
+- **The fine shirt and both skirts** come out of the tools exactly as before, on the bodies that were built again.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), worn, clothes, content, satchel, wire, guise, hair, picture, `tools/life.sh` and `tools/shared.sh`. Before the change: GitHub's full run on `main`.
+
+## 0.116.1 · Half for fish
+
+Version 0.116.1, protocol 107, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--half-for-fish)
+
+**Mac route, ten minutes,** alone (F5). Borrow the rod from Tarn, fish from the beach by the pier for five minutes, and sell to Nib. Ten small fish make a glint. Is it still worth stopping to fish, or does it feel like nothing?
+
+- **Measured,** the same bots in the same five places as in 0.115.1, and two evenings of one and two hours: [half of what it was](crafting/fishing.md#measured) in each.
+- **`tests/refuge.gd`** sold five chub by name. It asks how many are taken now, and still looks that nobody but Marl buys there.
+- **Not measured:** Longreach, whose salmon, cusk and togue no bot fishes for.
+- **Render** at 1280 × 720 on Linux: both pages of what Nib buys, with too few, just enough and some left over.
+- **Linux, Godot 4.7.2, 0 failures:** before 0.116.0 was joined in, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), fishing, refuge, satchel, content, chunking, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The joined version runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
+
+## 0.116 · A moon for everybody
+
+Version 0.116.0. Protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.1. [What was decided](decisions.md#2-january--a-moon-for-everybody)
+
+**Mac route, ten minutes, on your own server.** Begin with [the one for 0.115](#0115--the-last-big-download): this is the first version your game can fetch by itself.
+1. **Sign in with the traveler who had no amulet.** It is round their neck (**I**), and you are told.
+2. **Make somebody new.** They have it as they come off the ship. Are they told too much at once?
+3. **Stay a Traveller for a while.** Hunt before you have been to any teacher, then go to Bram. What you learned was saved.
+- *To judge:* is the beginning too fast now to be any fun?
+
+- **`tests/amulet.gd`, an expectation changed on purpose:** it said that nobody new has one. Now whoever is new has it on, it works before they have a path or a teacher, the pledge doesn't give another, and a Traveller from before finds theirs on coming in. Six lives of random hunting are a Traveller's now. Nothing they learned is lost, and every save opens again. **`tools/amulet.sh`** has the same with a real server and player.
+- **On a real server:** a Traveller saved without an amulet came back to one, somebody new had it on the quay, and somebody who hadn't come back yet had none. A picture of what a newcomer is told: two lines, lower left, which stay under Activity.
+- **The published 0.115.0 game on Linux** was in the world with a Traveller who had no amulet when its server went to 0.116.0. It fetched 0.8 MB, closed, opened again, and 24 seconds later the traveler was back with the amulet on. The old game speaks protocol 105 and the new server 106, and it still understood which version to fetch. The releases page was a pretend one.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing, select, amulet, chunking, fallow, lucid, training, care, voyage and `tools/life.sh`. Before the change: GitHub's full run on 0.115.0.
+- **Not tried on a Mac.**
+
+## 0.115.1 · What things cost
+
+Version 0.115.1, protocol 106, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--what-things-cost)
+
+**Mac route, five minutes,** alone (F5).
+1. **Tarn, on the West Pier by day.** Look through what they sell, with **More**. Do 200 and 800 glints for a pack look like something to save for, or like a mistake?
+2. **Vey, in the village.** She has nothing to sell, and says why. Is it clear that the red wool is worth looking for?
+3. **With a Halfling or a Frosk,** ask Tarn for the surf boots. The row says "Won't fit you", and so do they.
+4. **A traveler with a mantle:** is it still there, and can you put it on and take it off?
+
+- **`tests/satchel.gd`** asks for the boots as six kinds of people, and looks that no shop has a mantle. Both are new.
+- **Expectations changed on purpose,** because they bought a mantle or paid the old prices: hunt, settlement, satchel, expedition, `life.sh` and `shared.sh`. Where a mantle was bought they buy a shirt or a circlet now, and the mantle is one from before.
+- **A test that passed by luck:** `tests/expedition.gd` read a file back that it had never closed. It was empty once the lines above it changed. It closes it now.
+- **Measured again:** fishing with bread and with bait, twenty minutes in five places ([numbers](crafting/fishing.md#bait-and-lures)).
+- **Renders** at 1280 × 720 on Linux: every page of Tarn's goods as a Halfling, the refusal, and Vey before and after.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, content, worn, clothes, chunking, refuge, fishing, tools, key_items, expedition, select, accounts and sharing, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
+
+## After 0.115 · Nobody cuts a corner
+
+Only how residents walk changes: version, protocol, archive and tile check as in 0.115, no save. [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look)
+
+`tests/folk.gd` was red once on GitHub, 2 January: the guard 21 mm inside something at (1452.913, 3945.463). It looked like paths being tried only every 12 cm. That can't be it: the smallest circle anywhere near the residents is 0.364 m, and between two looks 12 cm apart such a one reaches in 5 mm at most. Four things were wrong, all found by walking every way there is.
+
+| What was wrong | How deep | Now |
+| --- | --- | --- |
+| From one post of the grid to the next nobody but Tibb was ever asked whether the way is clear, only whether the middle of it is | 22 mm for the guard. 41 for Marl at Sinners Refuge, with the next two besides | Every leg is asked |
+| A bend counted as reached too early, 1 to 4 cm short of it in Pebblewick and up to 10 at Sinners Refuge, so the next leg began inside the bend | 38 mm for Osk | Within 2 mm, everywhere |
+| Steps were added up. Each is rounded, far from the map's corner by a millimetre, and always the same way | 39 mm for Teague | Each step is measured back from the bend ahead |
+| A way was looked at every 12 cm | 3 mm | Each circle and wall is asked how near the way comes to it (`clear_way` in [motion.gd](../game/motion.gd)) |
+
+- **The guard, exactly as on GitHub:** he walks from the tavern step to the south lane in the evening while somebody stands in the road. The leg is (1453.05, 3945.60) to (1452.30, 3944.85). The test sets it up on purpose now.
+- **The seed:** of 385 days walked with the old code, number 279 showed it, at six minutes past eight in the evening. The old test would have missed even that one, because it looked at every fifth step.
+- **A day has a number.** `godot --headless -s tests/folk.gd -- 8` is another day than the usual 7. Setting the dice wasn't enough: everybody had thrown them once before, and who has the first turn in a step went by who had come there first, days ago. `Folk.load_dice` sees to all three.
+- **The test is stricter than it was.** It allows 2 mm where it allowed 10, looks at every step of whoever walks, walks all 236 ways between spots at 60 steps a second, and compares `clear_way` with a look every 5 mm on 600 legs. Tibb's own rule allowed 20 mm, twice what the test did, so he could have turned it red by himself. Both are the same now.
+
+**All 236 ways, walked before and after.** At 60 steps a second 8 of them led into something, at 15 steps 3. Now none does, not by a tenth of a millimetre. Apart from the test, `clear_way` was compared with a look every millimetre on some 8,700 legs, in crowded places, in the mayor's house and the lighthouse, by the sea, and in deep winter on a lake and along its shore. They never disagreed. Forty-three whole days in Pebblewick were clean at every step.
+
+**What it costs,** measured twice on a quiet computer, before and after:
+
+| | Before | After |
+| --- | --- | --- |
+| Finding a way by the lanes, 256 of them | 8.1 to 8.4 ms | 8.9 ms |
+| The heaviest single step of that | 2.2 to 2.3 ms | 3.0 ms |
+| Finding a way for Tibb, 96 of them | 15.6 to 16.8 ms | 12.7 to 12.8 ms |
+| The heaviest single step of that | 7.3 to 8.1 ms | 3.4 to 4.2 ms |
+| `folk.step` over two whole days in Pebblewick | 0.109 to 0.117 ms | 0.107 to 0.113 ms |
+| Asking whether one leg is clear | 30 to 139 µs | 10 to 24 µs |
+
+**Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
+
+- **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, by the Overdue at (6143.2, 9651.9): Nance, and a traveller as well, walk 30 cm deep through something that stops them once the next tile is there. The server always has the tiles round a traveller. It is older than this.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
+- **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
+
+## 0.115 · The last big download
+
+Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.114. [What was decided](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [For hosts](host-guide.md#how-players-follow)
+
+**It can only be tried from one published version to the next.** F5 in Godot never updates itself, and 0.115.0 is the first that knows how. So the real trial is the release after it.
+
+**Mac route, five minutes, when the version after 0.115 is published.**
+1. **Have the 0.115.0 download installed,** and sign in once.
+2. **Stay in the world, and update the server with a few minutes' notice:** `sudo /opt/clearing/update.sh in 2`. Do you notice the message? Is it enough?
+3. **Wait.** The server closes and comes back. Your game takes you to the sign-in screen, says that it fetches the new version, closes, and opens again by itself. **Does it open again?** That is the one thing Linux can't tell us about a Mac. If it doesn't, open it yourself: it should then be the new version. Try it with the app in Applications, and once straight from Downloads, where macOS runs an app from a hidden copy.
+4. **Does macOS complain** about the app? It shouldn't, because nothing inside it has changed.
+5. **Sign in.** You are where you were.
+6. **Ask somebody with Windows** to do the same.
+
+- **New,** `tools/updates.sh`, 31 checks in 46 seconds with a tiny pretend game and a pretend releases page: two versions in one go, a server that goes back and comes forward again without anything fetched twice, a newer download over older updates, a version that won't start, one that can't be an update, one nobody published, nonsense from a server, no way to the page, a damaged download, half a download, and a file damaged later. It runs on GitHub with the rest.
+- **The real game on Linux:** a 0.115.0 as players get it met a server with a pretend 0.116.0 (a changed script, a new icon, a new picture: 5.5 MB). It fetched that, closed, opened again as 0.116.0, and Mara arrived in the world. Each screen at the gate was looked at, and the two lines under the loading bar.
+- **Somebody in the world while the server changes version** has the new one and is back in it about 25 seconds after the server closed, at 60, 10 and 3 frames a second. Drawn by a computer without a graphics card, at about one a second, it once ended at the sign-in screen with nothing fetched: the server's reason and its hanging up had come in the same frame. Whoever lands there after losing the connection now asks once more. Ten more tries, some of them with the game frozen for seconds at a time, all went through with and without that, so the remedy has not been seen at work.
+- **The warning,** `tools/hosting.sh warned`: two players on a pretend server hear how long they have, and again at 5 minutes and at 1. Ctrl+C and `cancel` both call it off, and they hear that too. With the connection broken it goes on. With nobody there it doesn't wait.
+- **The published 0.113.0 to 0.114.0:** 770,980 bytes, 21 files.
+- **Windows, Mac and Linux downloads hold the same 16,421 files,** compared byte for byte in the published 0.113.0. That is why one update does for all three.
+- **Not tried:** a Mac, Windows, and fetching from GitHub itself by the game, which needs the first release with an update.
+
 ## After 0.114 · Glass on the run
 
 Version, protocol, archive and tile check as in 0.114. [What was decided](decisions.md#2-january--glass-on-the-run) · [How it works](technical-architecture.md#after-0114--glass-on-the-run)
@@ -3790,7 +3935,7 @@ Version 0.114.0, protocol 105, archive 36, tile check `d86ef9b6f557`. [What was 
 
 **Mac route, ten minutes, with a server.** Try it on a copy of world-data, or a new one.
 1. **Put `beta_bonus=25`** under `[server]` in `server.cfg`, start the server, and come in with a new traveler.
-2. **Train with Bram,** then see Varn at the yard gate and become a Fighter. The amulet is round your neck. Is what you are told clear?
+2. **The amulet is round your neck** as you come ashore (since 0.116). Is what you are told clear? Train with Bram, then see Varn at the yard gate and become a Fighter.
 3. **I, then the amulet.** Read its card. Does the picture look like a piece of the moon? Take it off and put it on.
 4. **Get lessons from Kest and Orla,** press L and train one. Hunt for five minutes. Do the lessons come at a pace that is fun, or do they rush past you?
 5. **Watch the ledger** go on to another skill by itself. Do you mind?

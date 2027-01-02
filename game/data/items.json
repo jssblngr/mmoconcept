@@ -1,5 +1,5 @@
 {
-	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Neck, Hand for something held in either hand, Tool for what takes both (a rod, a bow), or empty for goods you carry and sell. color is a hex colour. rare (optional, true): in shared play it never lies in the common bundle; those who took part in the fight may reach for it and one of them is drawn. use (optional, true): goods that are gone once used, which a shop may sell. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one, or for as many as lots says. lots: goods he takes only by the so many (2 or more), for what is worth less than a glint apiece. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment and each tool takes a space of its own, and things for the hand hang at the belt and take none. kit (tools only): rod or bow. lent (tools only, optional): who lends it and takes it back, and back is what they say then. rods: better rods than the one Tarn lends, each also among the items. misses is how many missed pulls more each forgives; seller and price as for bags. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one. chest: the sea chest every traveller has, each their own, in the same place. spaces is how many it holds (42 at most), at is where it stands (east and north, as F3 shows them), stand the middle of the ground it is opened from and reach how far from there, in metres. barred: which peoples can wear nothing in a place (halfling, thoom for the Frosk, fen for the Minou). cut (optional): a garment that is a piece of its own, and the name of its folder in art/worn. dye (optional): its colour, else it is as painted. only (optional): f or m, for women or men alone. band (optional, true): worn on the head by those too who can wear no hat. soon (optional, true): it can be tried on in solo play (All clothes, on the development panel), and nobody can come by it yet. If you move the SeaChest prop on tile 7_20, change at and stand with it. hook (optional, true, goods only): something for a fishing hook, and what it draws is under hooks in making.json. sold: what the seller says as they hand it over. by_the: goods that a shop sells so many at a time for the price. stack (optional) on an item: how many of it share a space, if not as many as everything else.",
+	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Neck, Hand for something held in either hand, Tool for what takes both (a rod, a bow), or empty for goods you carry and sell. color is a hex colour. rare (optional, true): in shared play it never lies in the common bundle; those who took part in the fight may reach for it and one of them is drawn. use (optional, true): goods that are gone once used, which a shop may sell. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one, or for as many as lots says. lots: goods he takes only by the so many (2 or more), for what is worth less than a glint apiece. first_pay: Orris's one-time payment for the rats. errand_pay: Vey's, for the secret of Iri's red. stack: how many of one trade good share a space; each garment and each tool takes a space of its own, and things for the hand hang at the belt and take none. kit (tools only): rod or bow. lent (tools only, optional): who lends it and takes it back, and back is what they say then. rods: better rods than the one Tarn lends, each also among the items. misses is how many missed pulls more each forgives; seller and price as for bags. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one. chest: the sea chest every traveller has, each their own, in the same place. spaces is how many it holds (42 at most), at is where it stands (east and north, as F3 shows them), stand the middle of the ground it is opened from and reach how far from there, in metres. barred: which peoples can wear nothing in a place (halfling, thoom for the Frosk, fen for the Minou). cut (optional): a garment that is a piece of its own, and the name of its folder in art/worn. dye (optional): its colour, else it is as painted. only (optional): f or m, for women or men alone. band (optional, true): worn on the head by those too who can wear no hat. soon (optional, true): it can be tried on in solo play (All clothes, on the development panel), and nobody can come by it yet. If you move the SeaChest prop on tile 7_20, change at and stand with it. hook (optional, true, goods only): something for a fishing hook, and what it draws is under hooks in making.json. sold: what the seller says as they hand it over. by_the: goods that a shop sells so many at a time for the price. stack (optional) on an item: how many of it share a space, if not as many as everything else.",
 	"items": {
 		"flax": {"title": "Flax shirt", "slot": "Shirt", "note": "Sea green, laced at the throat.", "color": "31888b", "cut": "laced_shirt", "dye": "216267"},
 		"white": {"title": "Well linen", "slot": "Shirt", "note": "White linen reserved for Healers.", "color": "fffdf7", "cut": "laced_shirt", "dye": "fff4de"},
@@ -8,10 +8,10 @@
 		"oat": {"title": "Oat pants", "slot": "Pants", "note": "Stout canvas in harvest gold.", "color": "e8ac53"},
 		"hide": {"title": "Hide boots", "slot": "Boots", "note": "Chestnut leather with buckled cuffs.", "color": "a45c32"},
 		"surf": {"title": "Surf boots", "slot": "Boots", "note": "Dyed blue with salt and woad.", "color": "418bbe"},
-		"ember": {"title": "Ember mantle", "slot": "Mantle", "note": "Road wool with a long copper drape.", "color": "ec7231"},
-		"fern": {"title": "Fern mantle", "slot": "Mantle", "note": "Deep green wool with a saffron selvage.", "color": "65a45a"},
-		"dusk": {"title": "Vesper tails", "slot": "Mantle", "note": "Split indigo silk with a starry border.", "color": "9365c8"},
-		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7"},
+		"ember": {"title": "Ember mantle", "slot": "Mantle", "note": "Road wool with a long copper drape.", "color": "ec7231", "soon": true},
+		"fern": {"title": "Fern mantle", "slot": "Mantle", "note": "Deep green wool with a saffron selvage.", "color": "65a45a", "soon": true},
+		"dusk": {"title": "Vesper tails", "slot": "Mantle", "note": "Split indigo silk with a starry border.", "color": "9365c8", "soon": true},
+		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7", "soon": true},
 		"crown": {"title": "Bristle circlet", "slot": "Head", "note": "Two lacquered spines in a brass band.", "color": "f5a54e", "band": true},
 		"torch": {"title": "Torch", "slot": "Hand", "note": "Pitch and rag. It burns for about a night.", "color": "ffa64a", "sold": "There. Pitch and rag. It’ll see you through a night, if you don’t stand about."},
 		"bandage": {"title": "Bandage", "slot": "", "note": "Keep still and it mends you, up to half.", "color": "e9e2cc", "use": true},
@@ -95,18 +95,19 @@
 		"skirt_long": {"title": "Long skirt", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "d9caa2", "cut": "skirt_long", "only": "f", "soon": true},
 		"skirt_long_madder": {"title": "Long skirt, madder", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "9c3524", "cut": "skirt_long", "dye": "9c3524", "only": "f", "soon": true},
 		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true},
+		"common_dress": {"title": "Common dress", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "d9caa2", "cut": "common_dress", "only": "f", "soon": true},
+		"common_dress_madder": {"title": "Common dress, madder", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "9c3524", "cut": "common_dress", "dye": "9c3524", "only": "f", "soon": true},
+		"common_dress_woad": {"title": "Common dress, woad", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "2c5787", "cut": "common_dress", "dye": "2c5787", "only": "f", "soon": true},
 		"bailiffs_reds": {"title": "Red undersuit", "slot": "Shirt", "note": "Eight buttons. Somebody is still looking for it.", "color": "b3231a", "cut": "fine_shirt", "dye": "b3231a", "rare": true}
 	},
 	"barred": {"Boots": ["halfling","thoom"], "Head": ["thoom","fen"]},
 	"starting_bag": ["torch","torch","torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 	"shops": {
-		"quay": {"bait": 1, "lure": 1, "rust": 1, "oat": 1, "surf": 1},
-		"loom": {"fern": 3, "tide": 6},
-		"reed": {"dusk": 9},
+		"quay": {"bait": 10, "lure": 1, "rust": 10, "oat": 10, "surf": 15},
 		"factor": {"crown": 5, "torch": 1},
 		"quartermaster": {"bandage": 3},
-		"marl": {"torch": 1, "bandage": 3, "bait": 1}
+		"marl": {"torch": 1, "bandage": 3, "bait": 10}
 	},
 	"torches": {
 		"host": "Take one. Everybody forgets. There’s a bucket of them by the door, and nobody’s ever asked why.",
@@ -120,9 +121,10 @@
 		"pathfinder": "I like the dark. You don’t, yet. Take one. Everybody forgets."
 	},
 	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "landlocked_salmon": 1, "cusk": 1, "togue": 1, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "wisplight": 5, "lynx_pelt": 5, "gulon_pelt": 5, "beetle_horn": 4, "newt_skin": 2, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 1, "pollock": 1, "brook_trout": 1, "eel": 1},
-	"lots": {"chub": 5, "mackerel": 5, "flounder": 5, "brook_trout": 3, "eel": 3, "pollock": 2, "landlocked_salmon": 2, "cusk": 3},
+	"lots": {"chub": 10, "mackerel": 10, "flounder": 10, "brook_trout": 6, "eel": 6, "pollock": 4, "landlocked_salmon": 4, "cusk": 6, "togue": 2},
 	"by_the": {"bait": 20},
 	"first_pay": 3,
+	"errand_pay": 10,
 	"stack": 10,
 	"first_bag": "satchel",
 	"rods": {
@@ -130,8 +132,8 @@
 	},
 	"bags": {
 		"satchel": {"title": "Traveller’s satchel", "note": "Flax canvas and one good strap.", "spaces": 8},
-		"canvas_pack": {"title": "Canvas pack", "note": "Sailcloth, stitched twice, with two straps.", "spaces": 14, "seller": "quay", "price": 6},
-		"hide_pack": {"title": "Hide pack", "note": "Hound hide over a willow frame. It keeps the rain out.", "spaces": 20, "seller": "quay", "price": 12, "needs": {"hound_hide": 4}}
+		"canvas_pack": {"title": "Canvas pack", "note": "Sailcloth, stitched twice, with two straps.", "spaces": 14, "seller": "quay", "price": 200},
+		"hide_pack": {"title": "Hide pack", "note": "Hound hide over a willow frame. It keeps the rain out.", "spaces": 20, "seller": "quay", "price": 800, "needs": {"hound_hide": 4}}
 	},
 	"chest": {"title": "Your sea chest", "note": "It came off the ship with you. Nobody else can open it.", "spaces": 40, "at": [1470.95, 3974.92], "stand": [1471.73, 3975.28], "reach": 1.5}
 }

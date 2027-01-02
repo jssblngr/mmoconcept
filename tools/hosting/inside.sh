@@ -1,6 +1,7 @@
 #!/bin/sh
 # The part of tools/hosting.sh that happens on the pretend server, as root. One of:
 #   nothing   updates that are refused, and change nothing
+#   warned    players are told how long they have, and it can be called off
 #   onwards   one that works, and going back
 #   broken, forgets, falls    a new version that won't start, that loses somebody, and that
 #             falls over soon after
@@ -120,6 +121,62 @@ update 1.4.0
 check "no update without a backup" told "No backup could be made, so nothing has changed"
 chown clearing $world/backups
 check "and it runs again" runs 1.0.0
+fi
+
+# ---------------------------------------------------------------- with people in it
+
+if [ "$story" = warned ]; then
+release 1.4.0 good
+echo 1.4.0 >$shelf/newest
+mkdir -p /tmp/crowd
+XDG_DATA_HOME=/tmp/crowd /godot --headless --path /game -s tests/throng.gd -- play data=/tmp/crowd port=32732 many=2 way=crowd seconds=900 >/tmp/heard 2>&1 &
+crowd=$!
+for i in $(seq 1 60); do grep -q "2 of 2 in" /tmp/heard && break; sleep 1; done
+heard() { cp /tmp/heard "$said"; told "Told: $1"; }
+# A minute of these lasts three seconds.
+export CLEARING_MINUTE=3; unset CLEARING_NOTICE
+# begin WORD…: at a terminal of its own, until the players are told.
+begin() {
+    timeout 300 sh $dir/update.sh "$@" >/tmp/begun 2>&1 &
+    terminal=$!
+    for i in $(seq 1 120); do grep -q "They are told" /tmp/begun && [ -e $dir/.waiting ] && return; sleep .5; done
+}
+ended() { wait "$terminal"; cp /tmp/begun "$said"; }
+update in
+check "a time has to be said" told "Say how many minutes"
+update in soon
+check "  in minutes" told "Say how many minutes"
+update cancel
+check "nothing to call off" told "No update is going on"
+
+begin in 40
+kill -INT "$terminal"
+ended
+check "Ctrl+C calls it off" told "Called off, and they are told. Nothing has changed."
+check "the players hear how long they have" heard "The server closes in 40 minutes for a new version."
+check "  and that it isn't to be" heard "The server stays open after all."
+begin in 50
+sh $dir/update.sh cancel >"$said" 2>&1
+check "so does cancel, from anywhere" told "Called off."
+ended
+check "  and the first one says so too" told "Called off, and they are told."
+check "nobody was put out" [ "$(pid)" = "$first" ]
+check "the download is cleared away" [ ! -e $dir/new ]
+
+# The connection breaks while it waits.
+begin 1.4.0 in 6
+kill -HUP "$terminal"
+wait "$terminal" 2>/dev/null
+for i in $(seq 1 90); do flock -n $dir/.updating true && break; sleep 1; done
+cp $dir/update.log "$said"
+check "without the connection it goes on" runs 1.4.0
+check "and has told them in between" heard "The server closes in 5 minutes for a new version."
+check "  up to the last minute" heard "The server closes in 1 minute for a new version."
+check "everybody is still there" sh -c "$(printf '[ %s = 6 ]' "$(find $world/characters -name '*.json' | wc -l)")"
+kill $crowd; wait $crowd 2>/dev/null
+update undo yes in 9
+check "with nobody there it doesn't wait" told "Nobody is in the world"
+check "  and goes back" runs 1.0.0
 fi
 
 # ---------------------------------------------------------------- what goes right

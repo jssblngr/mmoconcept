@@ -147,6 +147,7 @@ func run():
 			var c := Color(Book.ITEMS[id].dye)
 			# The healer's own is, and nobody else may wear it (rules).
 			check((c.r*.299+c.g*.587+c.b*.114<BRIGHT)==(id!="white"),id+" is no white dye, unless it is the healer's linen")
+	gowns()
 	finds()
 	tucked()
 	rules()
@@ -238,6 +239,50 @@ func tucked():
 			actor.dress("","","flax","slate","",false,false,"")
 			check(not actor.skeleton.get_node("WornShirt").get_meta("file").ends_with("_tucked"),"%s has it out again after %s" % [body,skirt])
 		actor.free()
+
+func corners(piece: MeshInstance3D) -> int:
+	return piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
+
+# A dress goes down to the ankles: nothing on the legs is seen with it, and of boots and wraps only what is below it.
+func gowns():
+	for body in Book.BODIES:
+		if body in Book.VEILED or Book.barred("common_dress",body):
+			continue
+		var actor := Traveler.new()
+		actor.set_body(body)
+		actor.geared = true
+		root.add_child(actor)
+		actor.set_guise(Guise.plain(body))
+		actor.dress("","","common_dress","","",false,false,"")
+		var hem: float = actor.skeleton.get_node("WornShirt").mesh.get_aabb().position.y
+		var tall: float = load("res://painted.gd").of(body).height
+		check(hem>.02*tall and hem<.14*tall,"a dress to the ankles on %s: %.2f m off the ground" % [body,hem])
+		for legwear in ["oat","skirt_long","leather_legs"]:
+			actor.dress("","","common_dress",legwear,"",false,false,"")
+			check(not actor.skeleton.has_node("WornPants") and actor.skeleton.has_node("WornShirt"),"%s under a dress on %s isn't seen" % [legwear,body])
+		actor.dress("","","common_dress","skirt_long","ankle_wraps",false,false,"")
+		var wraps: MeshInstance3D = actor.skeleton.get_node("WornBoots")
+		# A Frosk's shins come out in front of it at a run, so hers are all there.
+		check((corners(wraps)<wraps.get_meta("whole").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size())==(body!="thoom_f"),"wraps end at the hem on "+body)
+		# The boots painted on the figure, which everybody starts in, end there too. With a short skirt all of them is seen.
+		if not body in load("res://under.gd").BAREFOOT:
+			var seen := []
+			for outfit in [["common_dress",""],["common_dress","oat"],["fine_shirt","skirt_long"],["fine_shirt","skirt_short"],["fine_shirt",""]]:
+				actor.dress("","",outfit[0],outfit[1],"hide",false,false,"")
+				seen.append(corners(actor.skeleton.get_node("Outfit")))
+			check(seen[0]==seen[1] and seen[0]<seen[4] and seen[2]<seen[4] and seen[3]==seen[4] and seen[0]>300,"hide boots end at a long hem on %s: %s" % [body,seen])
+		actor.dress("","","fine_shirt","skirt_long","",false,false,"")
+		check(actor.skeleton.has_node("WornPants"),"the skirt is there again without the dress on "+body)
+		actor.free()
+	# It is only not seen: what she wears under it is hers, and stays on.
+	var b := Book.new()
+	b.body = "elf_f"
+	b.bag["common_dress"] = 1
+	check(b.change("common_dress",false) and b.worn.Shirt=="common_dress" and b.worn.Pants!="" and b.outfit().Pants==b.worn.Pants,"trousers stay on under a dress")
+	b = Book.new()
+	b.body = "elf_m"
+	b.bag["common_dress"] = 1
+	check(not b.change("common_dress",false) and b.worn.Shirt!="common_dress","a dress is for women")
 
 func rules():
 	var healers := Book.new()

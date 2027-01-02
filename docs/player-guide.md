@@ -152,13 +152,13 @@ Something truly rare doesn't join the bundle. It lies glowing by itself, and who
 
 Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
 
-**What you wear shows,** piece by piece. Choose a place on the character page to see what you have for it. Double-click a piece, or drag it off you, and it goes back into your bag. If your people can’t wear something, the page says so: Halflings and Frosk have no use for boots, and nothing sits on a Minou’s or a Frosk’s head. The button under your figure changes between your clothes and your people’s painted outfit.
+**What you wear shows,** piece by piece. Choose a place on the character page to see what you have for it. Double-click a piece, or drag it off you, and it goes back into your bag. If your people can’t wear something, the page says so: Halflings and Frosk have no use for boots, and nothing sits on a Minou’s or a Frosk’s head. No shop will sell it to you either. The button under your figure changes between your clothes and your people’s painted outfit.
 
 **A fishing rod or a bow** takes one space, in your hands or not. Choose it and press **Take in hand**, or double-click it. It takes both hands, and your weapon comes out by itself when you strike. **Ammo**, on the character page and at the bottom of the satchel, shows what is on your hook or how many arrows you have. Bait and lures stay in the satchel: choose some and press **Use**. Whoever lent you something takes it back if you ask, and lends it again.
 
 **Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
 
-Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
+Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints. Both are dear, so save up.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
 
@@ -290,7 +290,7 @@ If you go to ground it goes dark, like a Healer’s, and is lit again in the sam
 
 ### Mending, and what to do when Spirit runs out
 
-Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
+Press into a hurt friend to mend them: run up to them and point at them, or a little past them. Your hand stays on them while they move about, until you steer well away, bring the pointer back to yourself or click. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
 
 When your Spirit is out, your hand lets go. You can rest. Or let go of the mouse too, and press into your friend again: then you go on with your own Health. It helps them at once, and it costs you more than it gives. You can raise somebody that way too, when your Spirit falls short of it.
 
@@ -325,7 +325,7 @@ The game never shows numbers for your training. Ask a teacher **How am I doing?*
 
 It is said that somewhere off the paths someone can take out everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
 
-**During a closed beta** you are given a Moonstone amulet when you become a Fighter or a Healer. Wear it (**I**, then **Wear**), and everything teaches you far more. Nothing you learn is lost, and when a set of lessons runs out you go on with whatever in your ledger you know least. Take out what you don't want taught. Your ranks are only lent: your host can take them back during the beta, and does when it ends. Everything else is yours, the amulet too, but then it is only a keepsake, and no longer blue. You can't give it away.
+**During a closed beta** you have a Moonstone amulet from the start, whether you choose a path or stay a Traveller. It is round your neck already. While you wear it (**I**, then **Wear** or **Take off**), everything teaches you far more. Nothing you learn is lost, and when a set of lessons runs out you go on with whatever in your ledger you know least. Take out what you don't want taught. Your ranks are only lent: your host can take them back during the beta, and does when it ends. Everything else is yours, the amulet too, but then it is only a keepsake, and no longer blue. You can't give it away.
 
 Fishing and making
 ------------------
@@ -416,7 +416,12 @@ If something goes wrong
 | Message | What to do |
 | --- | --- |
 | … isn’t answering at … | The host may have stopped the server, or the address changed. Check with your host. |
-| This game is version … but the server runs … | Ask your host for the new download. |
+| The server has moved on, and so does your game | Nothing. It fetches what is new, closes, and opens again by itself. If it doesn’t open, open it as you always do. |
+| The server runs …, and your game is already at … | The server has gone back a version. Choose **Go back to …**, and your game goes with it. It comes forward again the same way. |
+| The server still runs …, and your game is newer | Ask your host to update the server. Until then you can’t play there with this download. |
+| This time too much has changed to fetch it piece by piece | Choose **Open the download page** and get the whole game once more, about 800 MB. This is rare. |
+| Your game couldn’t start with the update | It has gone back to the version you installed. Choose **Try again**, and if that doesn’t help, **Open the download page**. |
+| This game is version … but the server runs … | You have a download from before 0.115, which doesn’t update itself yet. Get the [newest one](https://github.com/jssblngr/mmoconcept/releases/latest), once. |
 | That account name and password don’t match | Check both. After several tries, wait a few minutes. |
 | Forgot password | Ask your host for a recovery code. Choose Forgot password at the gate. |
 | You signed in from another place | Your account was opened in another window or computer. Only one is allowed at a time. |

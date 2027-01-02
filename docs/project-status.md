@@ -1,6 +1,93 @@
-# Thrice Owed · POC 0.114.0
+# Thrice Owed · POC 0.117.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.117 · Holding on · 2 January
+
+**Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1.
+
+- **A hand on a friend stays there** while they step about and while the healer points somewhat to one side. A slip of less than 0.4 seconds costs nothing.
+- **Pointing right at a friend mends them.** Until now it meant standing still beside them.
+- **A creature is held up to 37° to the side,** where it was 15°. Click, the middle of the screen or a clear turn still let go.
+- **Made-up players with shaky hands** mend 57 to 100% of the time beside three creatures, where it was 0 to 91%.
+- **To watch on a Mac:** whether it holds too much, and whether the fighter minds a healer who is always there. In the simulation one who keeps stepping about landed up to 14% fewer blows.
+- [Choices and numbers](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on) · [Tests and a Mac route](playtesting.md#0117--holding-on)
+
+## After 0.116.1 · A common dress · 2 January
+
+**Creator direction.** "I'd like you to build a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.116.1, no save, and nobody has to update together.
+
+![The common dress on all seven women: undyed, and in madder and woad](art/clothing/dress.jpg)
+
+- **One dress, fitted to all seven women.** To the ankles, sleeves to above the elbow, a round low neck, gathered at the waist. Undyed, in madder and in woad.
+- **It is worn where a shirt is.** Trousers or a skirt stay on, and aren't seen until she takes it off.
+- **Nobody can come by it yet.** When and how is the creator's to say. To try it, solo: **Shift+F12**, **All clothes**, then the character page.
+- **The hide boots everybody starts in no longer come through a long skirt at a run.** They always had, and nobody had noted it.
+- [Choices, and what is still open](decisions.md#2-january--a-common-dress) · [How it looks and its flaws](clothing.md#the-common-dress) · [Tests and a Mac route](playtesting.md#after-01161--a-common-dress)
+
+## 0.116.1 · Half for fish · 2 January
+
+**Creator direction.** "lower what Nib pays for fish".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.116.1`, protocol 107, archive 36 and tile check `d86ef9b6f557` as in 0.116.
+
+- **Fish fetch half.** Ten small ones for a glint, where it was five. An hour of fishing without a pause brings 15 to 33 glints, where it was 30 to 66. A newcomer's hunting brings 10 to 35.
+- **Half is a stand-in,** because the creator named no number. It is `lots` in items.json.
+- [Choices, and what is still open](decisions.md#2-january--half-for-fish) · [Tests and a Mac route](playtesting.md#01161--half-for-fish)
+
+## 0.116 · A moon for everybody · 2 January
+
+**Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
+
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0** until the tag `v0.116.0` is pushed. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
+
+- **During a closed beta everybody has the Moonstone amulet,** new travelers from their first step ashore and older ones the next time they sign in. Nobody gets two.
+- **It works for a Traveller as for anybody else,** also before they have a teacher: then what they learn is saved.
+- **Published, it is the first version players' games fetch by themselves,** so it is also the first real trial of [0.115](#0115--the-last-big-download--2-january) on a Mac.
+- [The decision](decisions.md#2-january--a-moon-for-everybody) · [Tests and a route](playtesting.md#0116--a-moon-for-everybody)
+
+## 0.115.1 · What things cost · 2 January
+
+**Creator direction.** "The mantle should represent something important, not just handed out so easily. Same with the capes." "We will spec to include them for specific factions or groups." Ten glints for the madder shirt and the oat pants, fifteen for the surf boots, ten for twenty bait, "maybe 200" for the canvas pack and "maybe 800" for the hide pack.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.115.1`, protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.
+
+- **Nobody sells or gives away a mantle or a cape.** Whoever has one keeps it. Vey has nothing for sale now, and Ula only maps.
+- **Vey pays ten glints for the secret of Iri’s red,** where she gave the Ember mantle. That is a stand-in, not the creator's.
+- **Nobody is sold what their people can’t wear.** Halflings and Frosk used to pay for boots and find out afterwards.
+- **A pack is a long way off now.** At what a newcomer's hunting brings, 10 to 35 glints an hour without a pause, the canvas pack is 6 to 20 hours and the hide pack 23 to 80.
+- [Choices, and what is still open](decisions.md#2-january--what-things-cost) · [Tests and a Mac route](playtesting.md#01151--what-things-cost)
+
+## After 0.115 · Nobody cuts a corner · 2 January
+
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. Only how residents walk changes, on the server and in solo play: version, protocol, archive and tile check as in 0.115, no save, and nobody has to update together.
+
+- **Residents no longer brush through corners.** The guard did in Pebblewick, about one day in 400, and some people at Sinners Refuge did every time. That turned GitHub's tests red by luck.
+- **A day in `tests/folk.gd` has a number** and is the same every time, so what goes wrong can be looked at again.
+- **It costs the server no more than before.**
+- **Still open:** in solo play something across the edge of a map tile may not stop anybody until that tile has been touched.
+- [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look) · [Tests](playtesting.md#after-0115--nobody-cuts-a-corner)
+
+## 0.115 · The last big download · 2 January
+
+**Creator direction.** "the clients should auto update now correct?" They didn't. Then: "Build auto updates". And, of the server: "we probably don't need to maintain the mac or windows servers now."
+
+**On `main` since 2 January.** Built and tested on Linux, not tried on a Mac or on Windows. **[Published](https://github.com/jssblngr/mmoconcept/releases/tag/v0.115.0) the same day.** The published server and the published Linux game were tried together, and 0.113.0 was updated to it on a pretend rented server. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
+
+![The gate, while the game fetches the newer version](art/interface/update.jpg)
+
+- **A player's game follows the server.** It asks at its start which version the server runs, fetches what has changed from this repository's releases page, closes, and opens again. What was installed is never touched: the update is laid over it at each start.
+- **How much that is:** 0.8 MB from the published 0.113.0 to 0.114.0, in place of 800.
+- **It can't be stuck for long.** Three starts that don't reach the gate, and the installed version comes back and says so. If the server goes back, so can the game, with a button.
+- **Every release carries its update.** GitHub makes it from the one before, out of what Git says has changed. Where that can't be done (a new Godot, or a change to `project.godot`, `start.gd` or `start.tscn`) the gate sends people to the download page.
+- **Everybody needs one more whole download,** this one.
+- **A host can give people time:** `update.sh in 15` tells everybody in the world now, at 5 minutes and at 1, and can be called off.
+- **The server is packaged for Linux alone.** Host Kettlewick.command still runs one on a Mac from the project folder.
+- [Choices, and what is still open](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [Tests and a route](playtesting.md#0115--the-last-big-download) · [For hosts](host-guide.md#how-players-follow)
 
 ## After 0.114 · Glass on the run · 2 January
 
@@ -25,7 +112,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![The amulet in the satchel, during the beta and afterwards](art/interface/amulet.jpg)
 
-- **A Moonstone amulet,** worn at the neck. Everybody with a path gets one, once, while the beta lasts. With it on everything teaches many times over, nothing learned is lost, and when a set of lessons runs out it goes on to whatever in the ledger they know least.
+- **A Moonstone amulet,** worn at the neck. Everybody gets one, once, while the beta lasts (until 0.116 only those with a path). With it on everything teaches many times over, nothing learned is lost, and when a set of lessons runs out it goes on to whatever in the ledger they know least.
 - **Off until a host turns it on:** `beta_bonus=25` in `server.cfg`. Back at 1 the amulet is a keepsake, plain stone and no longer blue, and nobody new gets one. It does nothing in solo play.
 - **`reset-ranks NAME` or `reset-ranks everyone`,** for the host alone. Ranks go, everything else stays, and a backup is made before the second.
 - **How fast that is:** bots in mixed company reached 500 ranks in 9 to 11 hours of play and 1,000 in 27 to 37, with the rules of 0.102. [The review](review-0.99-beta.md) has the rest, and what it means for groups and for people alone.

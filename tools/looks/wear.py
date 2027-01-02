@@ -154,6 +154,7 @@ class Garment:
         self.inner = ()                                    # Pieces whose open edges lie under others: skin beside those is as hidden as elsewhere.
         self.tucks = None                                  # A function of a body and places: how far each draws in under a shirt (worn.gd ends that at its hem).
         self.deep = 1.                                     # How much further than DEEP it may draw in: more for a skirt, which stands far off.
+        self.sinks = 0.                                    # How far into bare skin beside it it may go where both are under a cloak: a low neck, in metres.
         self.told = {}                                     # More for about.json, by name.
         self.tucked_in = None                              # A shirt under a skirt: a function of a body, places and weights that gives both again and which triangles are left.
         self.fit = None                                    # A function of the body that gives places and weights itself: what is on a head.
@@ -1023,6 +1024,14 @@ def gentle(g, v, into, most, out, deep, slope=.6):
     at = np.zeros((one.max() + 1, 3))
     at[one] = v
     step = slope * np.linalg.norm(at[e[:, 0]] - at[e[:, 1]], axis=1) / deep
+    if g.sinks:                                            # An edge on bare skin goes along with what has to go in beside it.
+        high = np.zeros(len(at))
+        np.maximum.at(high, one, into)
+        for _ in range(12):
+            was = high.copy()
+            np.maximum.at(high, e[:, 0], was[e[:, 1]] - step)
+            np.maximum.at(high, e[:, 1], was[e[:, 0]] - step)
+        into = np.minimum(np.maximum(into, high[one]), most)
     low = np.full(len(at), 9.)
     np.minimum.at(low, one, into)
     for _ in range(12):
@@ -1052,6 +1061,19 @@ def throat(body):
             pin = q[..., 1].mean()
             high[-1] = np.clip(high[-1], pin - .05 * k, pin - .02 * k)
     return min(high)
+
+
+def hung_over(body, v):
+    """How much of every cloak there is hangs before these places, as seen from in front: 0 where one leaves them open, 1 under all."""
+    from under import thick
+    k = stand(body)[3]
+    got = []
+    for cut in ("cloak_short", "cloak_long", "cloak_tails"):
+        c = thick(*surfaces(A / ("%s_%s.glb" % (body, cut)))[0][:2], 40)
+        tree = cKDTree(c[:, :2])
+        before = np.array([np.mean([bool((c[tree.query_ball_point(p[:2] + [x, y], .005 * k), 2] < p[2]).any()) for x, y in ((0, 0), (-.010 * k, 0), (.010 * k, 0), (0, .010 * k), (0, -.010 * k))]) for p in v])
+        got.append(before)
+    return np.min(got, 0)
 
 
 def scraps(t, gone, few=40):
@@ -1109,6 +1131,9 @@ def dress(g, body, skirted=False):
     np.add.at(whole, g.one, normals(v, g.tris) if not g.light else np.stack([np.bincount(g.tris.ravel(), n.reshape(-1, 3)[:, c], len(v)) for c in range(3)], 1))
     more, t = np.zeros((len(g.tris), 3, 5)), g.tris
     if g.under_cloak and "--draft" not in sys.argv:
+        if g.sinks:                                        # What is turned in at its edge, and isn't drawn then, has no say in which way that goes.
+            whole, outer = np.zeros_like(whole), t[g.face["rim"] == 0]
+            np.add.at(whole, g.one, normals(v, outer))
         way = unit(whole)[g.one]
         draw = g.cloaked or (lambda *a: drawn_in(g, *a))
         into, lost = draw(body, v, way)
@@ -1118,6 +1143,12 @@ def dress(g, body, skirted=False):
         d, i = cKDTree(p_[shown]).query(v)
         out_ = np.maximum(under(body)[0]["skin"].out(v)[0], 0)
         most = np.where(d < .03 * k + 1.5 * out_, deep[shown][i] / g.deep + np.maximum(.65 * out_ - .002 * k, 0) / deepest, 9)
+        if g.sinks:
+            # Beside bare skin it goes in just as that does, and out of sight a little further: where it is seen it lies on her.
+            far, i = cKDTree(p_[shown]).query(v, k=5)
+            near = 1 / (far + .002 * k) ** 2
+            even = (deep[shown][i] * near).sum(1) / near.sum(1)
+            most = np.where(most < 9, even / g.deep + np.maximum(.65 * out_ - .002 * k, 0) / deepest + hung_over(body, v) * np.minimum(3 * even / g.deep, g.sinks * k / deepest), 9)
         into = into if g.cloaked else gentle(g, v, into, most, out_, deepest)
         # What would be torn by it, as an edge that is turned in, isn't drawn there either.
         side = lambda p: np.linalg.norm(p - np.roll(p, -1, 1), axis=2).max(1)

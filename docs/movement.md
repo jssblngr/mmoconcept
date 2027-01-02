@@ -10,6 +10,8 @@ With an appropriate weapon equipped, directing movement into a hostile creature 
 
 **No key breaks your stride (0.59.1).** The creator: "pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A click ends a run, and so does Esc with nothing open. What is done standing still ends it too: resting, starting a work, the System window. Full screen and leaving the game's window also stop you, because the pointer is no longer where it was. [Decisions](decisions.md#0591--keep-running).
 
+**Holding on (0.117).** Steering to one side of whoever you press on no longer slides you off them so soon. The creator: "we need to make fighting and healing a bit more sticky." Up to about 35° to the side you stay where you are, at 45° you slip off in a fifth of a second, and from 60° nothing holds you. Before, the hold on a creature was whole up to 15° and gone at 37°, and there was none on a friend. **So "slightly away" above is now "clearly away".** Centering and clicking let go at once, as before, and a run past a creature is not caught. Pointing at somebody you fight or mend presses on them, where it used to mean a crawl. The center of the screen still stops you. [Decisions](decisions.md#2-january--holding-on).
+
 ## Proposed interpretation for testing
 
 Treat forward effort and visible displacement separately. A creature can block the player's feet while the player continues pressing toward it. Measuring only distance traveled would stop attacks at the instant of contact. On release, decay the remaining forward effort even when collision blocks travel. Never grant a free swing on toggle.
@@ -28,7 +30,7 @@ Run each case with both devices at 30 and 60 FPS. Record stopping distance, time
 | Press into a blocking enemy | Repeated eligible attacks even when collision prevents displacement |
 | Release just before a swing becomes ready | Swing can begin if forward momentum and contact remain |
 | Release with recovery longer than the remaining coast | No extra swing after rest |
-| Center or steer slightly away before the next swing | No new attack against that enemy |
+| Center or steer clearly away before the next swing | No new attack against that enemy |
 | Stand idle while an enemy approaches | No automatic retaliation from proximity alone |
 | Click a panel while stationary | No accidental steering |
 
@@ -42,7 +44,7 @@ The [current prototype](combat.md) commits and spends Balance immediately. It fa
 
 Open questions
 
-- Does contact healing coast like an attack, given the healer's personal cost?
+- Does contact healing coast like an attack, given the healer's personal cost? So far it doesn't: a click ends it.
 - Where should friendly collision allow defensive lines, and where should it yield to prevent trapping?
 
 ## 0.32 · Friendly contact
