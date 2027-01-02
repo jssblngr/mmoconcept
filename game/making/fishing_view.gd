@@ -5,11 +5,12 @@ extends "res://making/view.gd"
 # line, float and fish are all drawn larger than life, and what the water does
 # round them carries most of the news: rings, a swirl, a wake, spray.
 #
-# While a fish pulls, an arrow stands beside whoever has it on their own screen,
-# on the side to answer. Those round about see the fish dart that way.
+# When the float goes under, a ring stands round whoever's it is, on their own
+# screen, and fills while the cursor is in it. While a fish pulls, an arrow stands
+# beside them, the way to answer. Those round about see the fish dart that way.
 #
 # All marks on the water are one MultiMesh, all spray another, and all rods and
-# lines one mesh built again each frame, and the arrows another. No lights.
+# lines one mesh built again each frame, and the ring and arrows another. No lights.
 
 const Fishing = preload("res://making/fishing.gd")
 const Fish = preload("res://making/fishing_fish.gd")
@@ -26,6 +27,13 @@ const DROPS := 90
 const ROD := 3.0             # metres, tip to grip
 const TIP := .62             # and how much of it a full load bends round
 const PALE := Color(.90,.97,.95)
+# What stands round whoever fishes, in units of a 22nd of the height of the screen, so
+# that it is as large however near the camera is.
+const ROUND := 1.4           # the ring. In it the cursor is on them, outside it is off some way
+const OUT := 2.15            # where an arrow begins
+const BEADS := 4.8
+const SAID := 5.75
+const WAIST := .9            # metres: the middle of the traveller, and of all that
 const COATS := {             # back, side, belly, how deep, how long
 	"chub":["6b5a35","b59a5c","e8dcc0",.27,1.0],
 	"mackerel":["1f5668","5fa3b4","eef4f2",.19,1.0],
@@ -56,7 +64,7 @@ class Rod:
 	var dip := 9.0           # seconds since a nibble
 	var good := 9.0          # and since a pull was answered, or missed
 	var bad := 9.0
-	var side := 0            # the last way it pulled
+	var pull := 1            # the last way it pulled
 	var tip := Vector3.ZERO
 	var speed := 0.0         # metres a second, toward or away
 	var spray := 0.0
@@ -75,6 +83,7 @@ var clock := 0.0
 var own := -1
 var word := 0
 var word_age := 0.0
+var ring := 0.0              # how full the ring is, as the rules say
 var bright := 1.0
 var voices := {}
 var hum: AudioStreamPlayer
@@ -195,16 +204,44 @@ func hold(player: AudioStreamPlayer,loud: float,pitch: float):
 	if not player.playing:
 		player.play()
 
-# With a fish on, only left or right of the traveller counts, or an arrow key,
-# however the view is turned (fishing.gd answer).
+# With a line in the water the cursor is measured from the traveller on the screen:
+# in the ring it is on them, and outside only the way to it counts, or the arrow
+# keys with a fish on.
 func steer(heading: Vector2,offset: Vector2) -> Vector2:
-	if own<0 or not rods.has(own) or rods[own].now.phase!=Fishing.FIGHT:
+	if own<0 or not rods.has(own) or rods[own].now.phase not in [Fishing.WAITING,Fishing.FIGHT]:
 		return heading
-	var keys := int(Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_LEFT))
-	if keys:
-		return Vector2(keys,0)
-	var far: float = get_viewport().get_visible_rect().size.y*.05
-	return Vector2(signf(offset.x),0) if absf(offset.x)>far else Vector2.ZERO
+	if rods[own].now.phase==Fishing.FIGHT:
+		var keys := Vector2(int(Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_LEFT)),int(Input.is_key_pressed(KEY_UP))-int(Input.is_key_pressed(KEY_DOWN)))
+		if keys:
+			return keys.normalized().rotated(turned()*TAU/Fishing.WAYS)
+	var at_ := offset+get_viewport().get_visible_rect().size*.5
+	if within(at_):
+		return Vector2.ZERO
+	var off: Vector2 = at_-middle()
+	return Vector2(off.x,-off.y).normalized().rotated(turned()*TAU/Fishing.WAYS)
+
+# How many eighths round the ground is turned on this screen. The ways a fish pulls lie in
+# the world, where everybody sees it go, and the arrow stands at the nearest eighth here.
+# The view can be turned 30 degrees, so the two are 15 apart at most.
+func turned() -> int:
+	return roundi(coast.turn()*Fishing.WAYS/360.0)
+
+# The traveller on the screen, and whether the cursor is in the ring round them.
+func middle() -> Vector2:
+	return coast.camera.unproject_position(coast.hero.position+Vector3.UP*WAIST)
+
+func within(cursor: Vector2) -> bool:
+	var edge: Vector2 = coast.camera.unproject_position(coast.hero.position+Vector3.UP*WAIST+coast.camera.global_basis.x*ROUND*unit())
+	return cursor.distance_to(middle())<=edge.distance_to(middle())
+
+func unit() -> float:
+	return coast.zoom/22.0
+
+func biting() -> bool:
+	return own>=0 and word==Fishing.BITE and rods.has(own) and rods[own].now.phase==Fishing.WAITING
+
+func pointing() -> bool:
+	return biting() or own>=0 and rods.has(own) and rods[own].now.phase==Fishing.FIGHT
 
 # ------------------------------------------------------------- what is told
 
@@ -231,6 +268,7 @@ func show_state(shown: Array,mine: Array,dt: float):
 		word_age = 0
 	elif mine.is_empty():
 		word = 0
+	ring = mine[2] if mine.size()>2 else 0.0
 	var here := {}
 	for line in told.lines:
 		here[line.slot] = true
@@ -289,12 +327,12 @@ func follow(rod: Rod,line: Dictionary,dt: float):
 	var before := rod.spot
 	rod.spot = line.spot
 	var fighting: bool = line.phase==Fishing.FIGHT
-	rod.tension = lerpf(rod.tension,0.0 if not fighting else .95 if line.side else .5,1-exp(-dt*9))
+	rod.tension = lerpf(rod.tension,0.0 if not fighting else .95 if line.pull else .5,1-exp(-dt*9))
 	rod.sink = move_toward(lerpf(rod.sink,line.sink,1-exp(-dt*12)),line.sink,dt*.3)
 	rod.strain = lerpf(rod.strain,line.strain,1-exp(-dt*10))
 	rod.way = Vector2.from_angle(lerp_angle(rod.way.angle(),line.way.angle(),1-exp(-dt*9)))
-	if line.side:
-		rod.side = line.side
+	if line.pull:
+		rod.pull = line.pull
 	var one := actor(line.slot)
 	if one:
 		var stood := Vector2(one.position.x,-one.position.z)
@@ -349,9 +387,9 @@ func follow(rod: Rod,line: Dictionary,dt: float):
 		rod.wet -= dt
 		if rod.wet<=0:
 			# It is always there to be seen, even resting.
-			rod.wet = .35 if line.side else .9
+			rod.wet = .35 if line.pull else .9
 			event(RING,rod.spot,1.4,.8+line.size*.7,.55)
-			if line.side:
+			if line.pull:
 				burst(rod.spot,3,1.6+line.size,.08,-rod.way*1.4)
 	if line.slot==own:
 		hold(hum,clampf((rod.tension-.55)*.7+rod.strain*.5,0,.9)*.55 if fighting else 0.0,.75+rod.tension*.55+rod.strain*.2)
@@ -384,7 +422,7 @@ func tool(name_: String) -> Node3D:
 	var slot := int(name_.trim_prefix(Fishing.FINE if fine else Fishing.PLAIN))
 	if not rods.has(slot):
 		rods[slot] = Rod.new()
-		rods[slot].now = {"slot":slot,"phase":0,"side":0,"dips":0,"splashes":0,"done":0,"needs":1,"strain":0.0,"spot":at,"size":0.0,"kind":Fishing.NOTHING}
+		rods[slot].now = {"slot":slot,"phase":0,"pull":0,"dips":0,"splashes":0,"done":0,"needs":1,"strain":0.0,"spot":at,"size":0.0,"kind":Fishing.NOTHING}
 	rods[slot].node = thing
 	rods[slot].fine = fine
 	return thing
@@ -582,42 +620,60 @@ func draw_fight(rod: Rod,n: int,dark: float) -> int:
 		rod.fish.visible = false
 	var line := rod.now
 	var long: float = (.55+line.size*1.35)*(1.25 if line.size>.9 else 1.0)
-	n = mark(n,SHADOW,rod.spot,rod.way,long,1.0 if line.side else .3,0,Color(.0,.04,.07,.80))
-	if line.side:
+	n = mark(n,SHADOW,rod.spot,rod.way,long,1.0 if line.pull else .3,0,Color(.0,.04,.07,.80))
+	if line.pull:
 		var pale := PALE*lerpf(1.0,.66,dark)
 		n = mark(n,WAKE,rod.spot-rod.way*long*.25,rod.way,long*1.75,1.0,0,Color(pale.r,pale.g,pale.b,1.0))
 	return n
 
-# Beside them, where the cursor goes: the arrow to answer, and above, a bead for
-# every pull it takes. They go green as they are answered.
+# Round them, where the cursor goes: the ring that hooks it, and then the arrow to
+# answer and above it a bead for every pull it takes. They go green as they are answered.
 func draw_signs():
-	if own<0 or not rods.has(own) or rods[own].now.phase!=Fishing.FIGHT:
+	if not pointing():
 		return
 	var rod: Rod = rods[own]
 	var line := rod.now
 	signs.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	var unit: float = coast.zoom/22.0
-	var beads: int = line.needs
+	if biting():
+		draw_ring()
+	else:
+		if rod.clock<.3:
+			# It took. The ring bursts.
+			hoop((ROUND+rod.clock*2.4)*unit(),.11*unit(),1.0,Color(.65,.95,.45,1.0-rod.clock/.3))
+		draw_beads(rod)
+		if line.pull:
+			var push := .5+.5*sin(clock*11)
+			arrow(line.pull,unit()*(1.0+.05*push),(OUT+.3*push)*unit(),Color("ffd34d"))
+		elif rod.good<.3:
+			arrow(rod.pull,unit()*(1.0+rod.good),(OUT+.25)*unit(),Color(.65,.95,.45,1.0-rod.good/.3))
+		elif rod.bad<.5:
+			arrow(rod.pull,unit(),OUT*unit(),Color(1,.32,.14,1.0-rod.bad/.5))
+	signs.surface_end()
+
+# It beckons until the cursor is in it, and then it fills from the top, as a clock goes.
+func draw_ring():
+	var there := within(coast.cursor())
+	var beckons := 0.0 if there else .5+.5*sin(word_age*9)
+	var r := ROUND*unit()*(1.0+.07*beckons)
+	hoop(r,.21*unit(),1.0,Color(.04,.08,.07,.72))
+	hoop(r,.12*unit(),1.0,Color(1,.83,.30,.55+.45*beckons) if not there else Color(.93,.94,.86,.45))
+	if ring>.01:
+		hoop(r,.15*unit(),ring,Color("a6ec7c"))
+
+func draw_beads(rod: Rod):
+	var beads: int = rod.now.needs
 	var apart := minf(.62,7.0/beads)
 	for i in beads:
-		var full: bool = i<line.done
-		var fresh: float = maxf(0,1.0-rod.good/.35) if i==line.done-1 else 0.0
-		var spot := Vector2((i-(beads-1)*.5)*apart,3.5)*unit
-		disc(spot,(.23+.12*fresh)*unit,Color(.04,.08,.07,.75))
-		disc(spot,(.16+.12*fresh)*unit,Color("a6ec7c") if full else Color(.93,.94,.86,.35))
-	if line.side:
-		var push := .5+.5*sin(clock*11)
-		arrow(line.side,unit*(1.0+.05*push),(2.6+.35*push)*unit,Color("ffd34d"))
-	elif rod.good<.3:
-		arrow(rod.side,unit*(1.0+rod.good),2.9*unit,Color(.65,.95,.45,1.0-rod.good/.3))
-	elif rod.bad<.5:
-		arrow(rod.side,unit,2.6*unit,Color(1,.32,.14,1.0-rod.bad/.5))
-	signs.surface_end()
+		var full: bool = i<rod.now.done
+		var fresh: float = maxf(0,1.0-rod.good/.35) if i==rod.now.done-1 else 0.0
+		var spot := Vector2((i-(beads-1)*.5)*apart,BEADS)*unit()
+		disc(spot,(.23+.12*fresh)*unit(),Color(.04,.08,.07,.75))
+		disc(spot,(.16+.12*fresh)*unit(),Color("a6ec7c") if full else Color(.93,.94,.86,.35))
 
 # A point of the screen, measured in metres from the middle of the traveller.
 func beside(p: Vector2) -> Vector3:
 	var turn: Basis = coast.camera.global_basis
-	var body_: Vector3 = coast.hero.get_global_transform_interpolated().origin-position+Vector3.UP*.9
+	var body_: Vector3 = coast.hero.get_global_transform_interpolated().origin-position+Vector3.UP*WAIST
 	return body_+turn.x*p.x+turn.y*p.y
 
 func sign_(points: Array,paint: Color):
@@ -629,16 +685,25 @@ func sign_(points: Array,paint: Color):
 func disc(middle: Vector2,r: float,paint: Color):
 	sign_(range(10).map(func(i): return middle+Vector2.from_angle(TAU*i/10)*r),paint)
 
+# A ring, or as much of one, half as thick either side of r.
+func hoop(r: float,half: float,full: float,paint: Color):
+	var parts := ceili(48*full)
+	for i in parts:
+		var a := Vector2.from_angle(PI*.5-TAU*full*i/parts)
+		var b := Vector2.from_angle(PI*.5-TAU*full*(i+1)/parts)
+		sign_([a*(r-half),a*(r+half),b*(r+half),b*(r-half)],paint)
+
 # Two heads, one behind the other, dark round the edge so they read on sand and
-# on water.
-func arrow(side: int,size: float,out: float,paint: Color):
+# on water. It points the way of a pull, as that lies on this screen.
+func arrow(pull: int,size: float,out: float,paint: Color):
+	var way: Vector2 = Fishing.course(pull).rotated(-turned()*TAU/Fishing.WAYS)
 	for edge in [true,false]:
 		for k in 2:
 			var grow: float = .16 if edge else 0.0
 			var x: float = out+k*.85*size
 			var tall: float = (.95+grow)*size
 			var paint_ := Color(.05,.08,.07,paint.a*.8) if edge else Color(paint.r,paint.g,paint.b,paint.a*(1.0 if k==0 else .8))
-			sign_([Vector2(side*(x+(.80+grow*1.3)*size),0),Vector2(side*(x-grow*size),tall),Vector2(side*(x+(.28-grow)*size),0),Vector2(side*(x-grow*size),-tall)],paint_)
+			sign_([Vector2(x+(.80+grow*1.3)*size,0),Vector2(x-grow*size,tall),Vector2(x+(.28-grow)*size,0),Vector2(x-grow*size,-tall)].map(func(p): return way*p.x+way.orthogonal()*p.y),paint_)
 
 # Out of the water and up on the line for everyone to see.
 func draw_catch(rod: Rod,n: int) -> int:
@@ -765,7 +830,7 @@ func draw_drops(dark: float):
 		n += 1
 	spray.visible_instance_count = n
 
-# A few words: over the float for a bite, and over their head in a fight.
+# A few words, over their head.
 func draw_words():
 	var said: String = Fishing.WORDS.get(word,"")
 	label.visible = own>=0 and said!="" and rods.has(own)
@@ -774,8 +839,5 @@ func draw_words():
 	var rod: Rod = rods[own]
 	label.text = said
 	label.pixel_size = coast.zoom/720.0*.44
-	label.modulate = Color("ffb066") if word in [Fishing.MISSED,Fishing.THIEF,Fishing.HEAVY,Fishing.FRAYS] else Color("c9f2a0") if word in [Fishing.GOOD,Fishing.ON,Fishing.BITE] else Color("ffe08a")
-	if rod.now.phase==Fishing.FIGHT:
-		label.position = beside(Vector2(0,4.6)*coast.zoom/22.0)
-	else:
-		label.position = surface(rod.spot)+coast.camera.global_basis.y*coast.zoom*.075
+	label.modulate = Color("ffb066") if word in [Fishing.MISSED,Fishing.THIEF,Fishing.HEAVY,Fishing.FRAYS] else Color("c9f2a0") if word in [Fishing.GOOD,Fishing.ON] else Color("ffe08a")
+	label.position = beside(Vector2(0,SAID if rod.now.phase==Fishing.FIGHT else ROUND+1.1)*unit())

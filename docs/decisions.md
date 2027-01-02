@@ -2471,3 +2471,23 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 **One mistake put right afterwards,** the Dwarf man's [missing chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). *Chosen, not yet by the creator:* only the line where his head ends was moved, and what of his collars stood inside the chin was taken out. His shoulders were set by the same mistake, 5 cm too close to his ears, and they stay, because everything he wears is cut to them.
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · Hooked in the ring
+
+*Version 0.121.0. [How fishing plays, and what was measured](crafting/fishing.md)*
+
+**Creator direction.** "One problem with fishing is that once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off. What if instead of pushing E to hook a fish, you had to put your cursor on top of your character, inside of a ring or something that would fill over a second or so that "hooks" the fish and then starts the mini game with your cursor in the correct position."
+
+"I'd also like to add more random directions to make it just marginally more challenging. Instead of hovering your cursor just left or right - how about an 8 way direction minigame - up, down, left, right, and diagonal, with the direction being random until the fish is caught?"
+
+**Chosen for the prototype, not yet by the creator.**
+- **0.9 seconds to fill,** and it runs back when you slip out. So a slip costs a moment and not the fish, which waits for as long as you are in the ring.
+- **Random, but never the same way twice running.** The cursor would be there already, and the second pull would answer itself.
+- **Half a second more for each pull.** This is what keeps it "marginally". Without it the slow simulated player went from losing one fish in sixteen to one in three.
+- **The right way is wide:** 32 degrees to each side, so a cursor between two arrows is right for both.
+- **An answer is held for a fifth of a second.** Without that, stirring in circles caught everything.
+- **A click doesn't end it.** With the cursor moving all round, a stray click is likely, and it used to walk you off and lose the fish. Esc is the way out.
+- **A cursor left on yourself hooks by itself.** It could be made to ask for more, by wanting the cursor to come in from outside. That would bring the quick thing to fix back.
+- **Nothing was done to what fish fetch,** though each takes longer now.
+
+**Left for the creator:** whether the ring is the right length, whether resting in it is welcome, and whether Old Arrears should be as hard as it is for somebody slow: it is landed about half the time, where it was 8 in 10.
