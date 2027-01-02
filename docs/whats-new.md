@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.114.1 · What things cost · 2 January 2027
+
+- **Mantles and capes are no longer for sale.** One day they will stand for something. If you have one, it is yours to keep and to wear.
+- **Vey pays you for the secret** of Iri’s red instead: ten glints, once.
+- **Larger packs are something to save up for.** The canvas pack costs 200 glints, the hide pack 800 and four hound hides. The pack you have stays as it is.
+- **Tarn’s clothes cost more:** ten glints for the madder shirt or the oat pants, fifteen for the surf boots.
+- **Nobody sells you what you can’t wear.** A Halfling or a Frosk who asks for boots is told so before they pay.
+- **Twenty baits cost ten glints.** Bread is still free.
+- **Host and players update together.** Travelers keep everything.
+
 ## After 0.114 · Glass on the run · 2 January 2027
 
 ![The map and the satchel, standing and running](art/interface/glass.jpg)

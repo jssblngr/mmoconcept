@@ -1,6 +1,18 @@
-# Thrice Owed · POC 0.114.0
+# Thrice Owed · POC 0.114.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.114.1 · What things cost · 2 January
+
+**Creator direction.** "The mantle should represent something important, not just handed out so easily. Same with the capes." "We will spec to include them for specific factions or groups." Ten glints for the madder shirt and the oat pants, fifteen for the surf boots, ten for twenty bait, "maybe 200" for the canvas pack and "maybe 800" for the hide pack.
+
+**On `claude/nifty-carson-tch4cg`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.114.1`, protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.114.
+
+- **Nobody sells or gives away a mantle or a cape.** Whoever has one keeps it. Vey has nothing for sale now, and Ula only maps.
+- **Vey pays ten glints for the secret of Iri’s red,** where she gave the Ember mantle. That is a stand-in, not the creator's.
+- **Nobody is sold what their people can’t wear.** Halflings and Frosk used to pay for boots and find out afterwards.
+- **A pack is a long way off now.** At what a newcomer's hunting brings, 10 to 35 glints an hour without a pause, the canvas pack is 6 to 20 hours and the hide pack 23 to 80.
+- [Choices, and what is still open](decisions.md#2-january--what-things-cost) · [Tests and a Mac route](playtesting.md#01141--what-things-cost)
 
 ## After 0.114 · Glass on the run · 2 January
 

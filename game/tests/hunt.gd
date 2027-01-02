@@ -95,8 +95,8 @@ func run():
 	print("Yard cleared at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.bag.get("grain",0)<5 and not book.bag.has("tide"),"scarce forage")
 	book.glints = 11
-	book.visits.append("pattern")
-	check(book.trade("loom","tide"),"buy porter cape")
+	check(not book.trade("loom","tide") and book.glints==11,"nobody sells a cape")
+	book.add("tide")
 	scene.panel.selected = "tide"
 	scene.refresh()
 	check(book.practice>0 and fight.player.health>0,"survive and learn")

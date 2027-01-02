@@ -28,7 +28,7 @@ func run():
 			scene.motion.point = Vector2(22,21)
 			scene.converse("loom")
 		if frame==61:
-			scene.respond("fern")
+			scene.book.add("fern")
 		if frame==69:
 			scene.open_bag()
 		if frame==73:

@@ -193,6 +193,12 @@ func river(scene,m):
 	scene.survey(false)
 	check(scene.hud.visible and scene.dock.visible,"restore HUD")
 
+# Closed before anybody reads it. A file left to close by itself can still be empty by then.
+func write(path: String,record: Dictionary):
+	var f := FileAccess.open(path,FileAccess.WRITE)
+	f.store_string(JSON.stringify(record))
+	f.close()
+
 func run():
 	if OS.get_cmdline_user_args():
 		number = int(OS.get_cmdline_user_args()[0])
@@ -233,11 +239,12 @@ func run():
 	fighter = world.people.Fighter
 	healer = world.people.Healer
 	var b = fighter.book
-	b.glints = 10
+	b.glints = 35
 	check(not b.trade("loom","fern") and not b.change("white",false) and not b.change("hood",false),"restricted")
 	check(healer.book.worn.Shirt=="white" and healer.book.bag.has("flax"),"a Healer is given white, and keeps their own shirt")
 	for id in ["rust","oat","surf"]:
 		check(b.trade("quay",id) and b.change(id,false),"separate slot "+id)
+	check(b.glints==0,"ten, ten and fifteen")
 	for id in ["rust","oat","surf"]:
 		check(b.change(id,true) and b.change(id,false),"stow and wear "+id)
 	river(scene,map)
@@ -281,8 +288,11 @@ func run():
 	world.action(fighter,3,"meet","loom","")
 	for i in [4,5]:
 		world.action(fighter,i,"answer","loom","root")
-	check(b.bag.get("ember")==1 and b.change("ember",false) and b.change("hood",false),"return only once")
-	check(b.trade("loom","fern"),"carrier access")
+	check("pattern" in b.visits and b.glints==Book.ERRAND_PAY,"paid for the secret, and only once (%d)" % b.glints)
+	check(not b.bag.has("ember") and not b.trade("loom","fern"),"no mantle with it, and none for sale")
+	# One from before 0.114.1, which whoever has it keeps.
+	b.add("ember")
+	check(b.change("ember",false) and b.change("hood",false),"an old one is still worn")
 	var frame = bytes_to_var(var_to_bytes(world.snapshot()))
 	check(frame[1].Fighter.slice(21,25)==["rust","oat","surf",true] and frame[1].Fighter[25]=="human_m","authoritative clothing")
 	# The packed frame the fighter is sent (protocol.gd, 50 m around them):
@@ -308,7 +318,7 @@ func run():
 	legacy.state.spirit = minf(legacy.state.spirit,100)
 	legacy.state.x = 179
 	legacy.state.n = -11
-	FileAccess.open("user://bridge.json",FileAccess.WRITE).store_string(JSON.stringify(legacy))
+	write("user://bridge.json",legacy)
 	var migrant = Book.new()
 	migrant.bind(preload("res://encounter.gd").new())
 	migrant.fight.motion.share_map(map)
@@ -323,7 +333,7 @@ func run():
 	legacy.bag = {"fern":1.0,"silk":2.0}
 	legacy.profession = "Healer"
 	legacy.stone = true
-	FileAccess.open("user://old.json",FileAccess.WRITE).store_string(JSON.stringify(legacy))
+	write("user://old.json",legacy)
 	check(saved.restore("user://old.json") and saved.worn.Shirt=="white" and saved.worn.Mantle=="ember" and saved.worn.Head=="crown" and saved.bag.fern==1 and saved.bag.silk==2,"legacy Healer")
 	var invalid = JSON.parse_string(FileAccess.get_file_as_string(b.file))
 	invalid.bag.white = 1.0

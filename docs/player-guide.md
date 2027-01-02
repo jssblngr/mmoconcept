@@ -152,13 +152,13 @@ Something truly rare doesn't join the bundle. It lies glowing by itself, and who
 
 Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
 
-**What you wear shows,** piece by piece. Choose a place on the character page to see what you have for it. Double-click a piece, or drag it off you, and it goes back into your bag. If your people can’t wear something, the page says so: Halflings and Frosk have no use for boots, and nothing sits on a Minou’s or a Frosk’s head. The button under your figure changes between your clothes and your people’s painted outfit.
+**What you wear shows,** piece by piece. Choose a place on the character page to see what you have for it. Double-click a piece, or drag it off you, and it goes back into your bag. If your people can’t wear something, the page says so: Halflings and Frosk have no use for boots, and nothing sits on a Minou’s or a Frosk’s head. No shop will sell it to you either. The button under your figure changes between your clothes and your people’s painted outfit.
 
 **A fishing rod or a bow** takes one space, in your hands or not. Choose it and press **Take in hand**, or double-click it. It takes both hands, and your weapon comes out by itself when you strike. **Ammo**, on the character page and at the bottom of the satchel, shows what is on your hook or how many arrows you have. Bait and lures stay in the satchel: choose some and press **Use**. Whoever lent you something takes it back if you ask, and lends it again.
 
 **Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
 
-Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
+Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints. Both are dear, so save up.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
 

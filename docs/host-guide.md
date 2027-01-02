@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.114.0. The server uses protocol 105 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
+Update players and host together to 0.114.1. The server uses protocol 106 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -150,17 +150,17 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.114.0/`, which Git ignores:
+That writes these files to `dist/0.114.1/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| ThriceOwed-0.114.0-Windows.zip | Players on Windows (x86-64) |
-| ThriceOwed-0.114.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| ThriceOwed-0.114.0-Linux-x86_64.zip | Players on Linux (x86-64) |
-| ThriceOwedServer-0.114.0-Linux-x86_64.zip | Most VPS plans |
-| ThriceOwedServer-0.114.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
-| ThriceOwedServer-0.114.0-Windows.zip | A Windows PC server |
-| ThriceOwedServer-0.114.0-Mac.zip | A Mac server |
+| ThriceOwed-0.114.1-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.114.1-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.114.1-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.114.1-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.114.1-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| ThriceOwedServer-0.114.1-Windows.zip | A Windows PC server |
+| ThriceOwedServer-0.114.1-Mac.zip | A Mac server |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -451,6 +451,8 @@ On Windows or a Mac, stop the server, put the new program in place of the old an
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.114.1 build uses protocol 106, so the server and every player must update together. Land and saves are as in 0.114.0. Prices change, mantles leave the shops, and nothing needs setting up.
 
 The 0.114.0 build uses protocol 105, so the server and every player must update together. Travelers are saved in a new form (36), so **make a backup first:** an older version can’t read them. Land is as in 0.113. Nothing needs setting up, unless you want to run [a closed beta](#a-closed-beta).
 

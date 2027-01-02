@@ -2260,3 +2260,29 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **A conversation stays solid and holds your course.** Somebody is waiting for an answer, and it closes by itself after 6 metres.
 - **The development list stays solid as well,** because its buttons are for pressing on the run.
 
+## 2 January · What things cost
+
+*Version 0.114.1, after the creator read a list of everything in the game and what it costs.*
+
+**Creator direction.** "The mantles should be removed from those vendors. We will spec to include them for specific factions or groups. The mantle should represent something important, not just handed out so easily. Same with the capes."
+
+| | Was | Is |
+| --- | ---: | ---: |
+| Madder shirt, oat pants | 1 | 10 |
+| Surf boots | 1 | 15 |
+| Twenty baits, at Tarn's and Marl's | 1 | 10 |
+| Canvas pack, 14 spaces: "should be MUCH more expensive. Maybe 200" | 6 | 200 |
+| Hide pack, 20 spaces, and four hound hides: "maybe 800?" | 12 | 800 |
+| Fern mantle, Tidekeeper's cape, Vesper tails | 3, 6, 9 | not for sale |
+
+**Chosen for the prototype, not yet by the creator.**
+- **Vey doesn't give the Ember mantle away either.** She did, to whoever brought her the secret of Iri's red. She pays ten glints now, what Tarn asks for a shirt of that red. `errand_pay` in [items.json](../game/data/items.json) is the number.
+- **Whoever has a mantle keeps it,** and can wear it. Once mantles stand for something, these older ones will have to be told apart or taken in.
+- **Having told Vey opens nothing any more.** The mark is still saved.
+- **The shop says no before it takes the glints,** to a Halfling or a Frosk who wants boots. It goes for anything a people can't wear, in any shop.
+
+**What the prices do.**
+- **Dearer bait doesn't make fishing pay less.** Bread is free and [earns what it did](crafting/fishing.md#bait-and-lures), 30 to 66 glints an hour for a bot that never stops. Only somebody in a hurry to learn will buy bait now, at a loss of 40 to 70 glints an hour.
+- **The packs are far out of reach at first.** What a newcomer's hunting brings is 10 to 35 glints an hour, so 200 is 6 to 20 hours of it without a pause, and 800 is 23 to 80. At 200 ranks, with 33 to 108 an hour, it is 2 to 6 and 7 to 24. Meanwhile eight spaces have to do, and a rod, a bow, bait and a lure fill four.
+
+**Left for the creator:** which factions or groups a mantle stands for, what Vey sells until then, whether Nib should pay less for fish, and whether everybody should begin with ten spaces now that the next pack is so far away.

@@ -119,17 +119,20 @@ func run():
 		speak("host","pay")
 		check(book.glints==3,"wages once")
 		walk(beside("loom"))
-		book.visits.append("pattern")
 		speak("loom","fern")
-		check(book.change("fern",false),"equip purchase")
+		check(not book.bag.has("fern") and book.glints==3,"nobody sells a mantle")
+		walk(beside("quay"))
+		book.glints += 10
+		speak("quay","rust")
+		check(book.glints==3 and book.change("rust",false),"equip purchase")
 		scene.equip()
-		check(not book.trade("loom","fern"),"cannot buy worn")
+		check(not book.trade("quay","rust"),"cannot buy worn")
 		walk(beside("factor"))
 		book.add("grain")
 		var supply: int = book.bag.grain
 		for i in supply+1:
 			speak("factor","grain")
-		check(book.glints==2*supply and not book.bag.has("grain"),"sell only owned")
+		check(book.glints==3+2*supply and not book.bag.has("grain"),"sell only owned")
 		check(not book.trade("master","tide"),"foreign stock")
 		var spider = Places.first_beast(scene.fight)
 		walk(m.resume(spider.home+Vector2(-3.6,0)))
@@ -148,7 +151,7 @@ func run():
 	elif phase=="resume":
 		check(m.point==Places.OPEN and p.facing==Vector2.LEFT,"exact position and facing")
 		check(p.health==39.25 and p.balance==18.5 and is_equal_approx(p.cooldown,.65),"no free recovery")
-		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and not book.bag.has("ember"),"trade and equipment survive")
+		check(book.glints>=2 and book.paid and book.worn.Shirt=="rust" and book.bag.get("flax")==1,"trade and equipment survive")
 		# Not counting that they have heard about the Marigold (0.82, services.gd hail).
 		check(book.visits.filter(func(id): return id!="hailed").size()==7 and book.focus=="Poise" and absf(p.vitality-102.98)<.01,"discovery and lessons")
 		p.health = 0

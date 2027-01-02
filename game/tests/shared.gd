@@ -99,7 +99,6 @@ func run():
 		w.action(a,6,"answer","factor","grain")
 	check(a.book.glints==2 and a.book.bag.grain==1 and b.book.bag=={"torch":3},"atomic pickup and retry")
 	a.book.rats = 3
-	a.book.visits.append("pattern")
 	m.point = beside("host")
 	w.action(a,7,"meet","host","")
 	w.action(a,8,"answer","host","pay")
@@ -107,8 +106,10 @@ func run():
 	m.point = beside("loom")
 	w.action(a,10,"meet","loom","")
 	w.action(a,11,"answer","loom","fern")
+	check(a.book.glints==5 and not a.book.bag.has("fern"),"nobody sells a mantle")
+	a.book.add("fern")
 	w.action(a,12,"wear","fern","on")
-	check(a.book.glints==2 and w.snapshot()[1].Mara[9]=="fern","wages and equipment")
+	check(w.snapshot()[1].Mara[9]=="fern","wages and equipment")
 	w.action(a,13,"body","","halfling_f")
 	check(a.book.body==Wardrobe.PERSON,"who you are is settled aboard ship, not here")
 	w.dev = true

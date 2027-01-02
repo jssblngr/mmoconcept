@@ -59,8 +59,8 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | Bag | Spaces | From |
 | --- | ---: | --- |
 | **Satchel** | 8 | Everyone. Built |
-| **Canvas pack** | 14 | Tarn, 6 glints. Built. Later made |
-| **Hide pack** | 20 | Tarn, 12 glints and four hound hides. Built. Later made |
+| **Canvas pack** | 14 | Tarn, 200 glints (6 until 0.114.1). Built. Later made |
+| **Hide pack** | 20 | Tarn, 800 glints (12 until 0.114.1) and four hound hides. Built. Later made |
 | **Expedition pack** | 26 | Made only, by all seven guilds. Two hours of work. Has a bedroll on it |
 
 - **Ten to a space, not five.** *Built in 0.73.* Goods are getting [three grades](making.md), and each grade takes its own space. With five to a space that shrinks a satchel to about a third of its use. Ten makes up for some of it.

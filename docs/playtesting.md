@@ -3763,6 +3763,24 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.114.1 · What things cost
+
+Version 0.114.1, protocol 106, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--what-things-cost)
+
+**Mac route, five minutes,** alone (F5).
+1. **Tarn, on the West Pier by day.** Look through what they sell, with **More**. Do 200 and 800 glints for a pack look like something to save for, or like a mistake?
+2. **Vey, in the village.** She has nothing to sell, and says why. Is it clear that the red wool is worth looking for?
+3. **With a Halfling or a Frosk,** ask Tarn for the surf boots. The row says "Won't fit you", and so do they.
+4. **A traveler with a mantle:** is it still there, and can you put it on and take it off?
+
+- **`tests/satchel.gd`** asks for the boots as six kinds of people, and looks that no shop has a mantle. Both are new.
+- **Expectations changed on purpose,** because they bought a mantle or paid the old prices: hunt, settlement, satchel, expedition, `life.sh` and `shared.sh`. Where a mantle was bought they buy a shirt or a circlet now, and the mantle is one from before.
+- **A test that passed by luck:** `tests/expedition.gd` read a file back that it had never closed. It was empty once the lines above it changed. It closes it now.
+- **Measured again:** fishing with bread and with bait, twenty minutes in five places ([numbers](crafting/fishing.md#bait-and-lures)).
+- **Renders** at 1280 × 720 on Linux: every page of Tarn's goods as a Halfling, the refusal, and Vey before and after.
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, content, worn, clothes, chunking, refuge, fishing, tools, key_items, expedition, select, accounts and sharing, `life.sh`, and with a server and two players `shared.sh`. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac.**
+
 ## After 0.114 · Glass on the run
 
 Version, protocol, archive and tile check as in 0.114. [What was decided](decisions.md#2-january--glass-on-the-run) · [How it works](technical-architecture.md#after-0114--glass-on-the-run)
