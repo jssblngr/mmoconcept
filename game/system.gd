@@ -42,7 +42,10 @@ const COLUMNS := [
 			["Shift + G","Show your own clothes"],
 			["O","Travelers","online"],
 		]],
+	],
+	[
 		["With others",[
+			["T","Wave, bow, laugh, sit, dance"],
 			["Enter","Speak aloud","online"],
 			["Cmd + click","Select a traveler","online"],
 			["S / U","Share with them, or stop","online"],
@@ -50,8 +53,6 @@ const COLUMNS := [
 			["7 – 0","Orders for your lucid","online"],
 			["F6","Back to your travelers","online"],
 		]],
-	],
-	[
 		["View and sound",[
 			["B","Where am I?"],
 			["V","Camera angle"],

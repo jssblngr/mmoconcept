@@ -45,6 +45,12 @@ func build(owner_coast):
 func over(control: Control):
 	above[control] = [control.offset_top,control.offset_bottom]
 
+func make_room():
+	var up: float = (LIFT if visible else 0.0)+(coast.picker.LIFT if coast.picker.open else 0.0)
+	for control in above:
+		control.offset_top = above[control][0]-up
+		control.offset_bottom = above[control][1]-up
+
 func showing() -> bool:
 	return not followers.is_empty() and coast.bar.showing() and not coast.system.visible
 
@@ -136,9 +142,7 @@ func _process(dt):
 	var shows := showing()
 	if shows!=visible:
 		visible = shows
-		for control in above:
-			control.offset_top = above[control][0]-(LIFT if shows else 0.0)
-			control.offset_bottom = above[control][1]-(LIFT if shows else 0.0)
+		make_room()
 	if not shows:
 		return
 	fading = maxf(0,fading-dt)

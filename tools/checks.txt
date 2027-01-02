@@ -51,6 +51,7 @@ together chest 18
 together coach 17
 together dragged 77
 together ember 89
+together emotes 28
 together fallow 45
 together gm 50
 together fishing 60

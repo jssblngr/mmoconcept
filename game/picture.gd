@@ -182,6 +182,7 @@ static func look_of(g) -> PackedByteArray:
 	var book = g.book
 	var worn: Dictionary = book.worn
 	var b := PackedByteArray()
+	# What is in the marks' highest bit says that they have shown how they feel (emotes.gd).
 	for what in [worn.Mantle,worn.Head,book.profession,worn.Shirt,worn.Pants,worn.Boots,worn.Left,worn.Right]:
 		b.append(Protocol.token(what))
 	var guise: Array = book.shown_guise()
@@ -190,11 +191,13 @@ static func look_of(g) -> PackedByteArray:
 	# hangs at their hip is away with their gloves (protocol.gd put_row).
 	b.append(maxi(0,Protocol.BODIES.find(book.body))|(64 if book.geared and book.body not in Protocol.Wearables.VEILED else 0))
 	var arm := Weapons.place(book.blade)
-	b.append(int(book.hood)|(arm&1)<<1|int(Coal.dark(book))<<2|int(book.earth.mud>0)<<3|int(guised)<<4|(arm>>1&3)<<5)
+	b.append(int(book.hood)|(arm&1)<<1|int(Coal.dark(book))<<2|int(book.earth.mud>0)<<3|int(guised)<<4|(arm>>1&3)<<5|int(g.mood.last>0)<<7)
 	b.append(Protocol.token(worn.get("Gloves",""))|(128 if book.sheathed else 0))
 	if guised:
 		for n in guise:
 			b.append(n)
+	if g.mood.last:
+		b.append_array([g.mood.stays,g.mood.last,g.mood.turn,g.mood.toward&255,g.mood.toward>>8])
 	# Last, with a torch in either hand: how much it still gives.
 	if Protocol.TORCH in [worn.Left,worn.Right]:
 		b.append(Protocol.torch_byte(book.torch_told()))
@@ -287,12 +290,14 @@ static func blocks(key: Vector2i,people: Array,beasts: Array,folk: Array) -> Arr
 			out.append(block(key,part if which==0 else [],part if which==1 else [],part if which==2 else []))
 	return out
 
-# What they look like changes with their record, with the mud on them or with
-# a sword drawn or put away. And looked at once a second whatever happens.
+# What they look like changes with their record, with the mud on them, with a sword drawn
+# or put away, and with what they do to show how they feel. And looked at once a second
+# whatever happens.
 static func freshen(g,round_: int):
-	if g.changed or (g.book.earth.mud>0)!=g.muddy or g.book.sheathed!=g.away or g.look.is_empty() or (g.number+round_)%20==0:
+	if g.changed or g.mood.news or (g.book.earth.mud>0)!=g.muddy or g.book.sheathed!=g.away or g.look.is_empty() or (g.number+round_)%20==0:
 		g.muddy = g.book.earth.mud>0
 		g.away = g.book.sheathed
+		g.mood.news = false
 		var look := look_of(g)
 		if look!=g.look:
 			g.look = look

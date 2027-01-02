@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 106
+const PROTOCOL := 107
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -600,12 +600,19 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	if TORCH in [row[27],row[28]]:
 		s.put_u8(torch_byte(row[44] if row.size()>44 else 1.0))
 	# Last, what they have borrowed, and whether they go on mending (loan.gd shown), with
-	# what is in both their hands in place of a weapon (tools.gd place).
-	s.put_u8((row[45] if row.size()>45 else 0)|(row[46] if row.size()>46 else 0)<<3)
+	# what is in both their hands in place of a weapon (tools.gd place). Its highest bit says
+	# that they have shown how they feel: what they go on with, the last they did, how many
+	# that makes and the number of whoever it was for (emotes.gd).
+	var mood: Array = row[47] if row.size()>47 else []
+	s.put_u8((row[45] if row.size()>45 else 0)|(row[46] if row.size()>46 else 0)<<3|(128 if mood else 0))
+	if mood:
+		for i in 3:
+			s.put_u8(mood[i])
+		s.put_u16(mood[3])
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(47)
+	row.resize(48)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -678,7 +685,8 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[44] = torch_from(s.get_u8()) if TORCH in [row[27],row[28]] else 0.0
 	var last := s.get_u8()
 	row[45] = last&7
-	row[46] = last>>3
+	row[46] = last>>3&15
+	row[47] = [s.get_u8(),s.get_u8(),s.get_u8(),s.get_u16()] if last&128 else []
 	return row
 
 static func torch_byte(gives: float) -> int:

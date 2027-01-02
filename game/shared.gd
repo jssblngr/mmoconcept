@@ -502,7 +502,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		Protocol.S_RECORD:
 			update_record(data[0],data[1],data[2],data[3])
 		Protocol.S_HEAR:
-			hear(data[0],data[1])
+			hear(data[0],data[1],data.size()>2 and data[2]=="me")
 		Protocol.S_MURMUR:
 			if online and coast.murmurs:
 				coast.murmurs.say(data[0],data[1])
@@ -725,14 +725,31 @@ func slash(line: String) -> bool:
 			dream(words[1].capitalize() if words.size()>1 else "",false)
 		"who","travelers","friends":
 			roster.toggle()
+		"me":
+			# Anything there is no gesture for, in words of their own.
+			var told := line.strip_edges().substr(3).strip_edges()
+			if told:
+				send("say","me",told)
+			else:
+				coast.fight.log_event("Type /me and what you do: /me looks out to sea")
+		"emotes","emote":
+			coast.fight.log_event("/"+"  /".join(coast.feelings.Emotes.ALL.map(func(one): return one.id))+"  or T. And /me")
 		_:
-			coast.fight.log_event("Try /share, /sense, /friend, /lucid or /who")
+			# /wave, or /wave Thorn.
+			var n: int = coast.feelings.Emotes.place(verb)
+			if n:
+				if words.size()>1 and not coast.feelings.near(name_tag):
+					coast.fight.log_event("%s isn’t near enough to see it" % name_tag)
+				else:
+					coast.feelings.show(n,name_tag)
+			else:
+				coast.fight.log_event("Try /wave or /emotes, /me, /share, /sense, /friend, /lucid or /who")
 	return true
 
 # ---------------------------------------------------------------- frames
 
-func hear(name_tag: String,line: String):
-	lobby.hear(name_tag,line)
+func hear(name_tag: String,line: String,me:=false):
+	lobby.hear(name_tag,line,me)
 
 func update_record(record: Dictionary,events: Array,result: Dictionary,id: String):
 	if record:

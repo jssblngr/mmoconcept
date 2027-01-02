@@ -49,6 +49,8 @@ var save_path := ""
 var action := Button.new()
 const Bar = preload("res://bar.gd")
 var bar := Bar.new()
+var picker := preload("res://emote_picker.gd").new()
+var feelings := preload("res://feelings.gd").new(self)
 var orders := preload("res://orders.gd").new()   # what whoever walks with them is to do
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
@@ -403,6 +405,9 @@ func _ready():
 	add_child(bar)
 	bar.build(self)
 	bar.set_process(not serving)
+	add_child(picker)
+	picker.build(self)
+	picker.set_process(not serving)
 	add_child(orders)
 	orders.build(self)
 	orders.set_process(net!=null and not serving)
@@ -872,6 +877,7 @@ func _unhandled_input(event):
 				if net and event.is_command_or_control_pressed():
 					net.select_at(event.position)
 					return
+				picker.put(false)
 				if talk.visible and not typing:
 					# Still running: the click stops you, and they go on talking.
 					if following:
@@ -909,6 +915,8 @@ func _unhandled_input(event):
 				# way to the System window.
 				if drift.not_yet():
 					pass
+				elif picker.open:
+					picker.put(false)
 				elif talk.visible or windows.any() or system.visible or dev.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 					talk.hide()
 					windows.close()
@@ -941,6 +949,9 @@ func _unhandled_input(event):
 				# it come the orders for whoever walks with them (orders.gd).
 				if talk.visible:
 					talk.pick(event.keycode-KEY_0)
+				elif picker.open:
+					if not event.is_command_or_control_pressed():
+						picker.number(event.keycode-KEY_0,event.shift_pressed)
 				elif not event.is_command_or_control_pressed():
 					bar.number(event.keycode-KEY_0,event.shift_pressed)
 					orders.number(event.keycode-KEY_0)
@@ -955,6 +966,9 @@ func _unhandled_input(event):
 					drift.ask()
 				else:
 					take_aim()
+			KEY_T:
+				if not event.shift_pressed and not event.is_command_or_control_pressed():
+					picker.turn()
 			KEY_Q:
 				if event.is_command_or_control_pressed():
 					pass
@@ -1237,6 +1251,11 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 		elif blend>=.5:
 			heading = lifted
 	return heading
+
+# Which way the cursor is from them on the ground, for somebody who points (feelings.gd).
+func pointed_at() -> Vector2:
+	var size := get_viewport().get_visible_rect().size
+	return screen_heading(cursor()-size*.5,size.y)
 
 # A headless window has no cursor of its own, so tests answer for it.
 func cursor() -> Vector2:
