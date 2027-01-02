@@ -244,10 +244,10 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 **To add faces to a body that has some,** write the new people after the last (`people/<body>.py`, or `fen_people.py`), add their names at the end of the list, and do steps 3 to 8 for them alone. Then:
 
-- `python3 later_faces.py` works out how each new neck meets the bare body in colour and place (`under/<body>.json`). It leaves the first five as they are. `--check` measures how well it reproduces those.
+- `python3 later_faces.py` works out how each new neck meets the bare body in colour and place (`under/<body>.json`). It leaves the first five as they are. `--check` measures how well it reproduces those. For a Halfling woman it also makes the picture of her neck that she wears with clothes on (`_neck_color.jpg`).
 - For men, `python3 beard_build.py <body>` gives every beard a shape for the new jaws, `beard_check.py` measures them, and `beard_portraits.gd` makes the mirror's pictures of them again.
 - For a Minou, a line for each in `SKULL` in [headgear.gd](../../../../game/headgear.gd): where hats sit.
-- What all faces of a body share stays made from the first five: the neck's place, the collars, the helms, hoods and coifs. So look at a new face in those.
+- What all faces of a body share stays made from the first five: the neck's place, the collars, the helms, hoods and coifs. So look at a new face in those, and run `python3 head_check.py <body>`: it finds where a cheek comes out through a helm, a coif or a hat. Two did, by about a millimetre. One was made narrower at the jaw. For the other the Knott's helm was eased out a little (`--ease`), which also hid the cheek of face 5 that had been coming through it since it was made.
 
 **Tune in this order.** The cut. Where the eyes are. The bones, bald and from the side as well as the front. Folds and age. Skin, brows, freckles. Then, in the game and with hair, how bright and how warm.
 

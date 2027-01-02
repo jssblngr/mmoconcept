@@ -2468,4 +2468,4 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **What they arrive with.** Each brings hair and colours of their own. The three Dwarves have a beard that isn't one of the first five's: Long, Side whiskers and Tight curls. The Great plait is still nobody's. Of the Frosk women, Prim has the pearls and Generous the curled horns, which nobody arrived with before.
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
-**One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+**One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.

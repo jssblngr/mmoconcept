@@ -91,7 +91,8 @@ func lists(bodies: Array):
 			check([".glb","_color.jpg","_relief.jpg","_look.png"].all(func(part): return ResourceLoader.exists(Guise.Face.FACES+"%s_%d" % [body,face]+part)),"%s %d has a head and its pictures" % [body,face])
 			check(not Guise.Face.NECKS.has(body) or ResourceLoader.exists(Guise.Face.FACES+"%s_%d_neck_color.jpg" % [body,face]),"%s %d has a picture with the new neck" % [body,face])
 			var style := int(known.get("style",known.get("comes",{}).get("hair",0)))
-			check(style==0 or (style in Guise.offers(body,Guise.HAIR) and (style==Guise.Hair.NO_CREST or ResourceLoader.exists(Guise.Hair.PIECES+"%s_%d.glb" % [body,style]))),"%s %d arrives with hair its people have" % [body,face])
+			# Its own, or one that only this body's faces come with (fitting).
+			check(style==0 or (Guise.Hair.fitting(body,style)==style and (style==Guise.Hair.NO_CREST or ResourceLoader.exists(Guise.Hair.PIECES+"%s_%d.glb" % [body,style]))),"%s %d arrives with hair its people have" % [body,face])
 	for body in Guise.Beard.COMES:
 		check(Guise.Beard.COMES[body].size()==Guise.LISTS.faces[body].size() and Guise.Beard.COMES[body].all(func(n): return n in Guise.Beard.styles(body)),body+": each face has a beard it comes with")
 	check(Guise.TONE in Guise.choices("thoom_f",[1,0,32,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",[3,0,30,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",Guise.plain("thoom_f")),"a crown has a colour, and not on her without")
@@ -99,8 +100,11 @@ func lists(bodies: Array):
 
 func sense(bodies: Array):
 	for wrong in [null,"",{},[],[1],[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0],["a","b","c","d","e","f","g","h","i","j"],
-			[0,-1,0,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0,0],[0,0,0,0,99,0,0,0,0,0],[0,0,0,0,0,99,0,0,0,0],[0,NAN,0,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[7,0,2,0,99,0,0,0,0,0],[0,0,32,0,0,0,0,0,0,0]]:
+			[0,-1,0,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0,0],[0,0,0,0,99,0,0,0,0,0],[0,0,0,0,0,99,0,0,0,0],[0,NAN,0,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[9,0,2,0,99,0,0,0,0,0],[0,0,32,0,0,0,0,0,0,0]]:
 		check(Guise.tidy("human_m",wrong)==Guise.plain("human_m"),"not a guise: %s" % [wrong])
+	for body in Guise.LISTS.faces:
+		var many: int = Guise.LISTS.faces[body].size()
+		check(Guise.tidy(body,[many,0,0,0,0,0,0,0,0,0])[Guise.FACE]==many and Guise.tidy(body,[many+1,0,0,0,0,0,0,0,0,0])==Guise.plain(body),body+" has a face %d and none after it" % many)
 	check(Guise.tidy("human_m",[0,3.0,0,5.0,0,2.0,4.0,2.0,3.0,0])==[4,3,0,5,0,2,0,2,0,0],"a human has no pattern or markings")
 	check(Guise.tidy("human_f",[0,3,12,5,0,0,0,2,0])==[1,3,12,5,0,0,0,2,0,0],"a look from before there was anything to wear in the hair")
 	check(Guise.tidy("human_m",[0,3,0,5,0,0,0,2,0,1])[Guise.ORNAMENT]==0 and Guise.offers("human_m",Guise.ORNAMENT)==[0],"and none for somebody it was not made to fit")
