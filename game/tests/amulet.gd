@@ -106,7 +106,12 @@ func opens(b: Book) -> bool:
 func given():
 	world(TIMES)
 	var g = enter("Mara")
-	check(not Amulet.has(g.book) and g.book.early==TIMES,"nobody new has one")
+	check(g.book.profession=="Traveller" and g.book.early==TIMES and g.book.worn.Neck==Amulet.ITEM and not g.book.bag.has(Amulet.ITEM),"whoever is new has it on")
+	check(said(g,"amulet_given") and said(g,"amulet_on"),"and is told: %s" % [g.fight.events])
+	check(g.book.absorb(3)==3*TIMES and g.book.reserve==3*TIMES,"and it works before they have a path, or a teacher")
+	check(Archive.new().valid(JSON.parse_string(JSON.stringify(g.book.as_they_stand())),Book.ITEMS,Book.LESSONS),"and is saved with them")
+	g.book.reserve = 0
+	g.fight.events.clear()
 	g.book.lessons.Endurance = Training.threshold(Training.CHAMPION.ranks)
 	g.book.practice = g.book.lessons.Endurance
 	var varn: String = Training.CHAMPION.resident
@@ -114,16 +119,15 @@ func given():
 	g.fight.motion.point = Residents.PEOPLE[varn].place+Vector2(1.25,0)
 	act(g,"meet",varn)
 	act(g,"answer",varn,"Fighter")
-	check(not Amulet.has(g.book),"nor whoever only thinks about it")
 	var shown: bool = g.book.geared
 	act(g,"answer",varn,"pledge Fighter")
-	check(g.book.profession=="Fighter" and g.book.worn.Neck==Amulet.ITEM and not g.book.bag.has(Amulet.ITEM),"a new Fighter has it on")
-	check(said(g,"amulet_given") and said(g,"amulet_on"),"and is told: %s" % [g.fight.events])
+	check(g.book.profession=="Fighter" and g.book.worn.Neck==Amulet.ITEM and not g.book.bag.has(Amulet.ITEM),"a new Fighter goes on wearing it")
+	check(not said(g,"amulet_given"),"and isn't given another: %s" % [g.fight.events])
 	check(g.book.geared==shown,"their clothes are shown as before")
 	check(Archive.new().valid(JSON.parse_string(JSON.stringify(g.book.as_they_stand())),Book.ITEMS,Book.LESSONS),"and are saved with it")
 	# Whoever has been here for longer finds one as they come in.
-	for who in ["Thorn","Wren","Ash","Sol"]:
-		var b := pupil("Healer" if who=="Wren" else "Fighter",who=="Ash")
+	for who in ["Thorn","Wren","Ash","Sol","Fen"]:
+		var b := pupil({"Wren":"Healer","Fen":"Traveller"}.get(who,"Fighter"),who=="Ash")
 		if who=="Thorn":
 			b.worn.Neck = "marrows_claw"
 		if who=="Sol":
@@ -136,6 +140,8 @@ func given():
 	check(thorn.book.worn.Neck=="marrows_claw" and thorn.book.bag.get(Amulet.ITEM)==1 and said(thorn,"amulet_by"),"with something else at the neck it is in the satchel")
 	var wren = enter("Wren")
 	check(wren.book.worn.Neck==Amulet.ITEM and said(wren,"amulet_given"),"a Healer has it on")
+	var fen = enter("Fen")
+	check(fen.book.profession=="Traveller" and fen.book.worn.Neck==Amulet.ITEM and said(fen,"amulet_given"),"and so has somebody who stays a Traveller")
 	var ash = enter("Ash")
 	check(ash.book.worn.Neck==Amulet.ITEM and not ash.book.bag.has(Amulet.ITEM) and not said(ash,"amulet_given"),"nobody gets a second one")
 	var sol = enter("Sol")
@@ -255,7 +261,7 @@ func take_set(b: Book,skill: String):
 func nothing_lost():
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 20261230
-	for role in ["Fighter","Healer"]:
+	for role in ["Fighter","Healer","Traveller"]:
 		for life in 6:
 			var b := pupil(role)
 			var skills: Array = []

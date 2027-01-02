@@ -1212,7 +1212,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 ## 0.114 · The Moonstone amulet
 
-[amulet.gd](../game/amulet.gd) says who gets it and whether it helps. The number is `beta_bonus` in the server's settings, which the host hands to the world and the world to each traveller's record as they come in (`book.early`). It is never saved. A client is told `early: true` in its view if it works at all, and never how much. Solo play never sets it.
+[amulet.gd](../game/amulet.gd) says who gets it and whether it helps. The number is `beta_bonus` in the server's settings, which the host hands to the world and the world to each traveller's record as they come in (`book.early`). In the same moment whoever has none gets one (`greet`), whatever they are; since 0.116 that is the only place. It is never saved. A client is told `early: true` in its view if it works at all, and never how much. Solo play never sets it.
 
 - **All that is learned comes through `absorb`** in [wardrobe.gd](../game/wardrobe.gd). A debt is paid first, at the usual rate. With the amulet on the rest is multiplied and goes to `study(…, true)`, which begins the next set when one is done (`go_on`) and saves what has nowhere to go. A share is worked out before that, by the one who gives it, so it is multiplied once at most, for whoever gets it.
 - **Sets keep their usual size.** Larger ones would have to stay for ever, because the archive refuses a set that is larger than its teacher gives.

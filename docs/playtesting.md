@@ -3763,6 +3763,18 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.116 · A moon for everybody
+
+Version 0.116.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.115. [What was decided](decisions.md#2-january--a-moon-for-everybody)
+
+**Mac route, ten minutes, on your own server.** Begin with [the one for 0.115](#0115--the-last-big-download): this is the first version your game can fetch by itself.
+1. **Sign in with the traveler who had no amulet.** It is round their neck (**I**), and you are told.
+2. **Make somebody new.** They have it as they come off the ship. Are they told too much at once?
+3. **Stay a Traveller for a while.** Hunt before you have been to any teacher, then go to Bram. What you learned was saved.
+- *To judge:* is the beginning too fast now to be any fun?
+
+RESULTS
+
 ## 0.115 · The last big download
 
 Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.114. [What was decided](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [For hosts](host-guide.md#how-players-follow)
@@ -3812,7 +3824,7 @@ Version 0.114.0, protocol 105, archive 36, tile check `d86ef9b6f557`. [What was 
 
 **Mac route, ten minutes, with a server.** Try it on a copy of world-data, or a new one.
 1. **Put `beta_bonus=25`** under `[server]` in `server.cfg`, start the server, and come in with a new traveler.
-2. **Train with Bram,** then see Varn at the yard gate and become a Fighter. The amulet is round your neck. Is what you are told clear?
+2. **The amulet is round your neck** as you come ashore (since 0.116). Is what you are told clear? Train with Bram, then see Varn at the yard gate and become a Fighter.
 3. **I, then the amulet.** Read its card. Does the picture look like a piece of the moon? Take it off and put it on.
 4. **Get lessons from Kest and Orla,** press L and train one. Hunt for five minutes. Do the lessons come at a pace that is fun, or do they rush past you?
 5. **Watch the ledger** go on to another skill by itself. Do you mind?

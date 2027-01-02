@@ -977,7 +977,6 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 				folk.sit(id,result.sits)
 				result.erase("sits")
 			if g.book.profession!=path:
-				Amulet.give(g.book)
 				# Fighters are Varn’s news, Healers everybody’s.
 				if g.book.profession=="Fighter":
 					remember("joined",{"who":g.who})
