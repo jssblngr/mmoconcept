@@ -2498,6 +2498,7 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 **Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
 
 **Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.
+
 ## 0.48 · The open frontier
 
 **Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. Then merged with 0.47 and checked again as a whole. [Status](project-status.md) · [How it works](technical-architecture.md#048--the-open-frontier).
@@ -3764,9 +3765,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.117 · How do you feel?
+## 0.118 · How do you feel?
 
-Version 0.117.0, protocol 108, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)
+Version 0.118.0, protocol 109, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)
 
 **Mac route, five minutes alone** (F5).
 1. **By the font in Pebblewick, press T.** Is the panel where you look for it, and is it in the way of anything? Click all twelve. Can you tell them apart at your usual distance, without reading?
@@ -3793,9 +3794,29 @@ Version 0.117.0, protocol 108, archive 36, tile check `d86ef9b6f557`. [The spec]
 - **Known, and older than this: clothes that hang on the arms.** With an arm raised (wave, no, cheer, clap) a Human woman's shirt is drawn up into spikes at the right hip, because some of it there follows the hand. Her belt pouch does the same on the left, and so do those of the Human man, the Alder woman and the Knott man. Nobody raised an arm so high before. **Her shirt is being made anew in another session, so nothing was done to it here.** Look at the new one with `-- bodies=human_f emotes=wave,no,cheer,clap cell=600`.
 - **Before the change,** on `main` as it was at 0.115.1: 20 suites with the seven gameplay ones among them, and `life.sh`, `shared.sh`, `online.sh`, `gm.sh` and `born.sh`. All passed.
 - **The first version,** with the keys in the bar's place: 23 suites and `tools/emotes.sh` here, and everything there is on [GitHub](#tests-that-run-by-themselves). 0 failures.
-- **With the panel, 0.116.1 and the common dress, Linux, Godot 4.7.2, 0 failures:** emotes, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, picture, chat, wire, cast, tools, dev_panel, system, chunking, gm, bar, content, amulet, satchel, refuge, key_items, map_window, stride, clothes, worn, guise, hair and tidings. After that only the hands of whoever weeps were changed. All of the finished version runs on [GitHub](#tests-that-run-by-themselves), and it goes to `main` only when everything there has passed.
+- **With the panel, 0.116.1 and the common dress, Linux, Godot 4.7.2, 0 failures:** emotes, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, picture, chat, wire, cast, tools, dev_panel, system, chunking, gm, bar, content, amulet, satchel, refuge, key_items, map_window, stride, clothes, worn, guise, hair, tidings and respawn. And with a server: emotes, life, gm, born, shared and online.
+- **Then [holding on](#0117--holding-on) was joined in,** which took the version this had, so it is 0.118.0. All of it runs again on [GitHub](#tests-that-run-by-themselves) as it is now, and it goes to `main` only when everything there has passed. Who mends somebody puts an end to an emote, and whose hand only rests on a friend who is well does not.
 - **What it costs:** somebody who dances or sits takes 0.12 ms of a frame more than somebody who stands, on this Linux machine. Twenty at once would be 2.5 ms. Nobody has seen twenty at once.
 - **Not tried on a Mac.**
+
+## 0.117 · Holding on
+
+Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)
+
+**Mac route, ten minutes,** alone (F5) and then with somebody.
+1. **Three hurt friends.** Press **Shift+F12**, and **Borrowing** under To try, twice. You are a healer, and three friends stand before you. Run up to one and point right at them. Does it begin by itself, as you would expect?
+2. **Point to one side of them,** further and further. Where do you slip off? Is that too late, or too early?
+3. **Go over to the next one** without clicking. Does the hand leave when you want it to?
+4. **Let go:** with a click, with the pointer on yourself, and by steering away. All three should feel as quick as before. Press Borrowing once more to be yourself again.
+5. **Something that bites.** Press on a bristleback by the road and let the pointer wander. Then leave in the middle of it. Then run past one without stopping: it shouldn't catch you.
+6. **With a friend,** one fighting and one mending, where there are three or more. The healer stays close and points at the fighter.
+- *To judge:* does it ever hold you when you meant to go? Is the healer in the fighter's way? If it is too much or too little, `WIDE` in [grip.gd](../game/grip.gd) is the number.
+
+- **`tests/grip.gd`, new, under a minute.** A creature: 35° to either side for four seconds and never off it, away at 75°, the middle stops, and a run past its side costs no speed. A friend: 50° to the side goes on mending and 80° doesn't; somebody who moves about at two metres a second is mended nine tenths of the time; a quarter of a second apart costs nothing and 0.6 seconds begins anew; click, middle and turning away end it; on somebody well the hand stays, and the next wound waits as long as the first; the next patient has to be meant; and round a creature to somebody hurt. A client 100 ms away beside a friend who walks off is put right by 13 cm at most. In the real scene the pointer right on a friend mends them, from all four sides.
+- **No expectation was changed,** but for the version numbers in `tests/chunking.gd`. `tests/care.gd` and the seeded fights in `tests/replay.gd` pass as they stood.
+- **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, giving, raising, coach, loan, lucid, facing, ember, blows, balance, picture, wire, smooth, canoe, voyage, wisp, daze, display, named, amulet, gm, fishing, chunking, select, accounts, sharing and shared. With `tools/life.sh`, and with a real server and players `shared.sh`, `online.sh`, `lucid.sh`, `coach.sh` and `ember.sh`. Most of it ran before 0.116.1 was joined in, and chunking, grip, care, combat, settlement and fishing again after. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac,** and nobody has played it with a hand of their own.
 
 ## After 0.116.1 · A common dress
 

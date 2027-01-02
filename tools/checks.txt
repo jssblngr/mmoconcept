@@ -24,6 +24,7 @@ run facing 20
 run fishing 60
 run folk 30
 run forge 280
+run grip 45
 run group 90
 run halfway 45
 run hands 35

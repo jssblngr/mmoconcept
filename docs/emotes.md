@@ -1,6 +1,6 @@
 # Emotes
 
-*The spec, and what is built of it. Version 0.117.0, protocol 108.*
+*The spec, and what is built of it. Version 0.118.0, protocol 109.*
 
 **Creator direction, 2 January 2027.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
 
@@ -71,7 +71,7 @@ The server does. Your own client shows your own emote at once and asks the serve
 - **Nothing is saved.** Sign out and you get up.
 - **It costs five bytes,** once for each emote, to those who have you in sight. Whoever comes by later sees you sitting, and isn't told that you waved an hour ago.
 
-[How it is built](technical-architecture.md#0117--emotes)
+[How it is built](technical-architecture.md#0118--emotes)
 
 ## The panel
 

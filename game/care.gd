@@ -13,10 +13,25 @@ static var GIVING: Dictionary = Training.GIVING
 static var EMBER: Dictionary = Training.EMBER
 static var CHILLED: float = preload("res://content.gd").data("moonlight").cold.returns
 const MIN_SUPPORT := 8.0
+# Once the hand is on somebody (0.117), it isn't easily lost again: it finds them this
+# much further off and steered this much less straight at, and when it slips off them
+# altogether it has so many seconds to come back and go on as if it hadn't.
+const KEEPS := .35
+const LEANS := .5            # as far as grip.gd holds them to each other (WIDE)
+const SLIPS := .4
+const FIRST := .86           # and how straight at somebody it has to be to begin
+const STAYS := .12           # somebody else has to be meant so much more clearly
+const LIGHT := .18           # a cursor nearer the middle than this presses on nobody
+const SEEKS := 3.0           # and this far off somebody hurt is near (grip.gd)
 # How hurt Sella's hand is, to practise on.
 const PRACTICE := 12.0
 var target := 0
 var held := 0.0
+# Where whoever the hand is on stood after the last step, or INF. The next step holds the
+# healer to them by it (grip.gd). Only the server knows, or whoever plays alone.
+var at := Vector2.INF
+var slipped := 0.0           # seconds since the hand last touched them
+var seeks := false           # somebody hurt is near, and the hand is on its way
 var blocked := false
 var self_active := false
 var flowing := false
@@ -48,6 +63,7 @@ func release():
 	if practice_patient:
 		practice_patient.player.mending = 0
 	self_active = false
+	seeks = false
 	# Being stopped is not letting go: whoever is torn away, or whose line
 	# drops for a moment, is asked again.
 	refused = false
@@ -59,6 +75,8 @@ func release():
 func end_contact():
 	target = 0
 	held = 0
+	at = Vector2.INF
+	slipped = 0
 	blocked = false
 	holding = false
 	flowing = false
@@ -120,16 +138,24 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 	elif free:
 		free = false
 		chosen = true
-	if not active or heading.length()<.18:
+	seeks = false
+	if not active:
 		end_contact()
+		return null
+	if heading.length()<LIGHT:
+		# They have stopped, or the cursor has only crossed the middle.
+		flowing = false
+		slip(dt)
 		return null
 	var patient = select_patient(f,heading.normalized(),patients)
 	if not patient:
-		end_contact()
+		keep_hold(f,heading.normalized(),dt)
 		return null
 	if target!=patient.get_instance_id():
 		end_contact()
 		target = patient.get_instance_id()
+	at = patient.motion.point
+	slipped = 0
 	held += dt
 	if held<WINDUP or blocked:
 		return null
@@ -151,19 +177,55 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 	if patient.player.health>=patient.player.vitality:
 		if patient==practice_patient:
 			f.log_event("Sella flexes her hand. ‘Good!’")
-		end_contact()
+			end_contact()
+		rest()
 	return patient
+
+# They are well. The hand stays where it is, and begins afresh with the next wound.
+func rest():
+	held = 0
+	blocked = false
+	flowing = false
+
+# Nobody under the hand needs it just now. It stays on whoever it was on while they are
+# well, as long as the healer goes on pressing, and for a moment when they have slipped away.
+func keep_hold(f,heading: Vector2,dt: float):
+	var hand = instance_from_id(target) if target else null
+	if not hand or hand==practice_patient or not f.motion.shares_space(hand.motion):
+		end_contact()
+		return
+	var delta: Vector2 = hand.motion.point-f.motion.point
+	at = hand.motion.point
+	flowing = false
+	if hand.player.health>=hand.player.vitality and heading.dot(delta.normalized())>LEANS and delta.length()<=REACH+f.player.reach+KEEPS:
+		slipped = 0
+		rest()
+		return
+	slip(dt)
+
+func slip(dt: float):
+	slipped += dt
+	if held<WINDUP:
+		held = 0
+	if slipped>SLIPS:
+		end_contact()
 
 func select_patient(f,heading: Vector2,patients: Array):
 	var patient
-	var best := .86
+	var best := 0.0
 	for other in patients:
 		if other==f or not f.motion.shares_space(other.motion) or other.player.health>=other.player.vitality:
 			continue
 		var delta: Vector2 = other.motion.point-f.motion.point
+		seeks = seeks or delta.length()<SEEKS
 		var score := heading.dot(delta.normalized())
+		var on_them: bool = other.get_instance_id()==target
 		# Reach (0.40) carries a touch a little further.
-		if delta.length()<=REACH+f.player.reach and score>best:
+		if score<=(LEANS if on_them else FIRST) or delta.length()>REACH+f.player.reach+(KEEPS if on_them else 0.0):
+			continue
+		if on_them:
+			score += STAYS
+		if score>best:
 			var clear := true
 			for i in range(1,8):
 				var between: Vector2 = f.motion.point+delta*(i/8.0)

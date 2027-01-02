@@ -11,7 +11,7 @@
 | Camera | Fixed 34° downward pitch, 25° vertical field of view. The old 55° orthographic view looked too overhead. The player stays centered, so occluding trees and arches remain solid. |
 | Movement | Mouse or trackpad toggle, continuous directional steering, variable speed, inertia and manual braking. Positioning is a learned skill. |
 | The canoe’s glide | Stays as it is: up to 4 m/s, slow to gather way, about 21 m of gliding after letting go, a turn in an arc. The creator, after paddling it on the Mac on 28 December: "the canoe glide was perfect. You hit that out of the park." The numbers are the first six in [glide.gd](../game/canoe/glide.gd). The paddle, the torch on the water and walking through the canoe on the bank are still open. |
-| Combat | Fixed cadence while affordable, cost on a miss, defense tied to current Balance. Mild grip reduces accidental sliding. Centering or turning away releases it. Preserve the difference between coast and brake. |
+| Combat | Fixed cadence while affordable, cost on a miss, defense tied to current Balance. Mild grip reduces accidental sliding, [wider since 0.117](#2-january--holding-on) and for healing too. Centering or turning well away releases it. Preserve the difference between coast and brake. |
 | Progression | Uncapped growth, a substantial veteran advantage and scarce numeric feedback. Switching lessons redirects future gains. Complete untraining is costly. The proposed 30% and whether it applies to experience or ranks remain unresolved. |
 | Art and UI | Painterly realism, recognizable silhouettes, orange mantle (earned from 0.35). Corner HUD, chat and equipment ideas are documented in [art](art.md). Preserve the approved 351b606 environment direction. No starter bag. Keep clothes simple and replaceable on a common skeleton. |
 | Toolchain | Standard Godot 4.7.2 on Mac and Linux. Coordinate upgrades to avoid surprise scene migrations. GitHub main is the shared playtest source. |
@@ -2353,9 +2353,54 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Left for the creator:** whether the neck is low enough, and how players come by it. Tarn could sell it, or a tailor make it once there is tailoring.
 
+## 2 January · Holding on
+
+*Version 0.117.0.*
+
+**Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing". After 0.25 a playtest had noted already that combat might benefit from slightly more grip, and it was put off.
+
+**What was wrong.** Three things, and the third was the worst.
+- **Healing had no hold at all.** A healer had to point within 30° of their patient and stand within 0.92 m, every moment. Each slip began the third of a second before the first warmth anew, and a fighter who steps about causes one every few seconds.
+- **The hold on a creature was narrow.** It was whole up to 15° to the side and gone at 37°, while a blow lands up to 57°.
+- **Pointing at the patient didn't heal.** Somebody beside you is so near the middle of the screen that the pointer on them meant standing still. One had to point past them, and nothing said so.
+
+**What holds now.**
+
+| | Was | Is |
+| --- | --- | --- |
+| A creature, steering to one side | whole up to 15°, gone at 37° | whole up to 37°, gone at 60° |
+| A friend under your hand | not at all | the same |
+| To begin mending | within 30° and 0.92 m | the same |
+| To go on | the same | within 60° and 1.27 m, and 0.4 s to come back |
+| A friend who steps away | gone | you go after them, at four fifths of a run, until they are at hand |
+| Pointer on whoever you fight or mend | a crawl, or nothing | presses on them |
+
+**What it does,** with players made up for it: a shaky hand, a fifth of a second to react, a fighter who keeps stepping about and a healer at their side. Share of the fight in which the healer mends:
+
+| Pointing | Three mill rats | Two holt hounds | Three bristlebacks, fighter standing |
+| --- | --- | --- | --- |
+| At the patient | 0 to 57% | 0 to 68% | 0 to 73% |
+| Half a metre past them | 11 to 61% | 13 to 84% | 5 to 91% |
+| A metre past them | 37 to 65% | 51 to 86% | 50 to 100% |
+| Two and a half metres past them | 65 to 91% | 49 to 97% | 91 to 100% |
+
+**What it costs.**
+- **Leaving takes a clearer turn.** 30° to the side was enough to slide off a creature, and is no longer. A click and the middle of the screen still let go at once.
+- **A healer who stays close is in the way more.** Bodies are solid, as the creator wants them. A fighter who keeps stepping about landed up to 14% fewer blows with a healer pressed against them than with one who kept slipping off. One who stands lost nothing. **P** changes places. If it bothers anybody, the next thing to try is a healer who can reach from half a step further off.
+- **Healers will heal more,** because they miss less. Nothing about how fast, how much or at what price has changed. If fights get too easy, that is where to look.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Nobody is pulled to anybody.** It only holds whoever steers at somebody already, and only begins at a touch. A pull from further off would make hard fights easier to stumble into and take away from positioning, which is a skill here.
+- **A healer on their way to somebody hurt isn't held by a creature in between.** Within 3 m of a wound the hold on creatures is the old narrow one.
+- **When the patient is well the hand stays, and the next wound begins afresh.** Healing it at once would have made a healer who just stands there stronger than before.
+- **Somebody else has to be meant clearly** before the hand goes over to them.
+- **Running by is as it was.** From 3.5 m/s to the side the hold on a creature is the old one.
+
+The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../game/care.gd). `WIDE` is the one to turn for more or less of it.
+
 ## 2 January · Emotes
 
-*Version 0.117.0. [The spec](emotes.md) has all of it.*
+*Version 0.118.0. [The spec](emotes.md) has all of it.*
 
 **Creator direction.** "please spec and build some basic emotes for our players to use to express themselves and their characters."
 

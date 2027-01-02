@@ -51,7 +51,7 @@ func leave():
 
 func arrive(_who):
 	tidings.speaks = true
-	# Without their name since there is a third button (0.117): with it the row was broader
+	# Without their name since there is a third button (0.118): with it the row was broader
 	# than what is above it, and a long one would reach the bar.
 	tidings.hint.text = "  Enter to speak"
 	write(false)

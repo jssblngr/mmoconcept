@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.117.0
+# Thrice Owed · POC 0.118.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.117 · How do you feel? · 2 January
+## 0.118 · How do you feel? · 2 January
 
 **Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
 
-**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.118.0`, protocol 109, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
 
 ![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
 
@@ -16,7 +16,20 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **For whoever is selected,** or for everybody near. They read of it in the chat.
 - **`/me`** for anything there is no gesture for.
 - **Only for company.** No emote does anything else, and the server decides who may.
-- [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0117--emotes) · [Tests and a Mac route](playtesting.md#0117--how-do-you-feel)
+- [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0118--emotes) · [Tests and a Mac route](playtesting.md#0118--how-do-you-feel)
+
+## 0.117 · Holding on · 2 January
+
+**Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1.
+
+- **A hand on a friend stays there** while they step about and while the healer points somewhat to one side. A slip of less than 0.4 seconds costs nothing.
+- **Pointing right at a friend mends them.** Until now it meant standing still beside them.
+- **A creature is held up to 37° to the side,** where it was 15°. Click, the middle of the screen or a clear turn still let go.
+- **Made-up players with shaky hands** mend 57 to 100% of the time beside three creatures, where it was 0 to 91%.
+- **To watch on a Mac:** whether it holds too much, and whether the fighter minds a healer who is always there. In the simulation one who keeps stepping about landed up to 14% fewer blows.
+- [Choices and numbers](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on) · [Tests and a Mac route](playtesting.md#0117--holding-on)
 
 ## After 0.116.1 · A common dress · 2 January
 

@@ -186,7 +186,7 @@ func old_keys():
 	check(scene.panel.visible and scene.panel.page=="keys" and not scene.fight.invincible,"K opens the key items, and nobody is spared for it")
 	key(KEY_K)
 	check(signs()==before,"and closes them")
-	# And T since 0.117: how they feel (emote_panel.gd). With Shift too, which may go down
+	# And T since 0.118: how they feel (emote_panel.gd). With Shift too, which may go down
 	# first when it is for the lower row.
 	check(not scene.emotes.open and not scene.emotes.held,"none of those opened the emotes")
 	for shift in [false,true]:

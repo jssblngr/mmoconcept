@@ -73,6 +73,7 @@ const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Grip = preload("res://grip.gd")
 const Strays = preload("res://strays.gd")
 const KeyItems = preload("res://key_items.gd")
 const Sunfire = preload("res://sunfire.gd")
@@ -1256,6 +1257,39 @@ func pointed_at() -> Vector2:
 	var size := get_viewport().get_visible_rect().size
 	return screen_heading(cursor()-size*.5,size.y)
 
+# Pointing at whoever is beside you is pressing on them, and not only pointing past them
+# (grip.gd): what you fight, whoever your hand is on, and with an ember in hand somebody
+# hurt. at: where the cursor is. It only ever turns or firms a way that they steer.
+func bear_on(heading: Vector2,at: Vector2) -> Vector2:
+	if not following or fight.player.health<=0 or aboard() or fight.archery.bow or orders.leading():
+		return heading
+	var near := beside()
+	if near.is_empty():
+		return heading
+	var eye = Plane(Vector3.UP,hero.position.y+.85).intersects_ray(camera.project_ray_origin(at),camera.project_ray_normal(at))
+	if eye==null:
+		return heading           # above the horizon, from high ground
+	var spot := Vector2(eye.x-hero.position.x,hero.position.z-eye.z)
+	var them: Vector2 = near[0]
+	for other: Vector2 in near:
+		if spot.distance_squared_to(other)<spot.distance_squared_to(them):
+			them = other
+	return Grip.press(heading,spot,them)
+
+# From one's own feet to each of them.
+func beside() -> Array:
+	var out := []
+	var here: Vector2 = motion.point
+	if fight.engaged and fight.engaged.health>0:
+		out.append(fight.engaged.point-here)
+	if fight.care.at.is_finite():
+		out.append(fight.care.at-here)
+	elif fight.care.equipped(book):
+		var hurt: Array = net.prediction.hurt(motion,Grip.NEAR) if net else patients().filter(func(one): return one.player.health<one.player.vitality and one.motion.point.distance_to(here)<Grip.NEAR and motion.shares_space(one.motion)).map(func(one): return one.motion.point)
+		for p: Vector2 in hurt:
+			out.append(p-here)
+	return out
+
 # A headless window has no cursor of its own, so tests answer for it.
 func cursor() -> Vector2:
 	return get_viewport().get_mouse_position()
@@ -1305,7 +1339,7 @@ func _physics_process(dt: float):
 	if aboard() and fight.player.health<=0:
 		canoe.spill()
 	var before: Vector2 = motion.point
-	var heading := screen_heading(offset,size.y)
+	var heading := bear_on(screen_heading(offset,size.y),offset+size*.5)
 	if stage and not following:
 		heading = stage.steer(heading,offset)
 	if net:
@@ -1353,7 +1387,7 @@ func _physics_process(dt: float):
 		if motion.point!=before and not aboard():
 			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
-		if fight.care.self_active or patients():
+		if fight.care.self_active or fight.care.target or patients():
 			tend(heading,following and not aboard(),dt)
 		if helper_hurt:
 			helper_hurt.care.advance(helper_state,dt)
