@@ -50,6 +50,11 @@ static func _sort() -> Dictionary:
 		out[cell].append(id)
 	return out
 
+# Everybody in the order of the file again. Who shares a square is otherwise kept in the
+# order they came there, and that goes back to days before.
+static func line_up():
+	_cells = _sort()
+
 static func put(id: String,p: Vector2):
 	var person: Dictionary = PEOPLE[id]
 	person.place = p
