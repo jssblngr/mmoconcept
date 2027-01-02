@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.125 · A school by the pier.** Two teachers for whoever is new, six children, and three books to open and read.
 
+**After 0.124 · Hats that fit.** Halflings have hats their own size, a knitted cap sits snug at the brow, the champion's circlet rests on his forehead, and a Minou's hat has holes for the ears.
+
 **After 0.124 · On a phone.** There is an iPhone and iPad version, with a stick under your thumb. It comes to friends through TestFlight, with one of the next releases.
 
 **0.124 · A hand in the barley.** Ten farmers and hunters have moved in round Pebblewick, and now and then one of them falls. Their light comes to the font for a Healer, one light for every Healer who is waiting, and each Healer can bring one back a day.

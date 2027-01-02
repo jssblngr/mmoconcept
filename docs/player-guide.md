@@ -238,7 +238,7 @@ In your left hand it leaves your sword out, but a Healer's ember is put by. In y
 
 **New here?** The school stands between the pier and Pebblewick, just north of the road, with a bell on the roof. Comfrey and Bolt answer a beginner's questions, and Comfrey is there at any hour.
 
-**Books.** Where one lies on a stand, press **E** to read it. Turn the pages with the left and right arrow keys, or click on the page. **E**, **Esc**, a click beside the book or walking away closes it. The world goes on while you read, and a book opens where you left it.
+**Books.** Where one lies on a stand, press **E** to read it. Turn the pages with the left and right arrow keys, or click on the page. **E**, **Esc**, a click beside the book or walking away closes it. On a phone, tap the button to read, a page to turn it, and beside the book to close it. The world goes on while you read, and a book opens where you left it.
 
 There is a cave north of Pebblewick. Bring your torch.
 

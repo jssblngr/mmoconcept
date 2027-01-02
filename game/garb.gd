@@ -43,7 +43,7 @@ static func painted() -> Dictionary:
 # What everybody is drawn with. Held for good: a shader that nobody has on is thrown away, and
 # the next one to come along would have it worked out all over again, in the middle of play.
 const SHADERS := [preload("res://art/painted_garb.gdshader"),preload("res://art/painted_guise.gdshader"),preload("res://art/painted_face.gdshader"),
-	preload("res://art/painted_locks.gdshader"),preload("res://art/painted_wear.gdshader"),preload("res://art/painted/hair/hair.gdshader"),preload("res://art/painted/hair/crest.gdshader"),
+	preload("res://art/painted_locks.gdshader"),preload("res://art/painted_wear.gdshader"),preload("res://art/painted_wear_ears.gdshader"),preload("res://art/painted/hair/hair.gdshader"),preload("res://art/painted/hair/crest.gdshader"),
 	preload("res://art/painted/beards/beard.gdshader"),preload("res://art/painted/ornaments/ornament.gdshader")]
 static var _there := {}
 

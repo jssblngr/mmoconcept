@@ -149,8 +149,15 @@ func collisions(m):
 			runs.append_array(tile.segments)
 			circles.append_array(tile.prop_circles)
 			circles.append_array(tile.shore_circles)
-	plain.obstacles = loose
 	plain.walls = m.walls
+	plain.bodies = m.bodies      # whoever stands about, in the school for one
+	# It has looked everything over and forgotten it again, so that it has no index of its own.
+	# Until 0.125 it had, and pushed twice: two walls that meet came out different.
+	for y in range(-1,2):
+		for x in range(-1,2):
+			plain.index_chunk(home+Vector2i(x,y))
+	for index in [plain.lines,plain.circles,plain.props]:
+		index.clear()
 	var tested := 0
 	var apart := 0.0
 	for k in range(0,circles.size(),3):
@@ -159,9 +166,11 @@ func collisions(m):
 		if p.distance_to(m.START)>150 or map.building_at(p)!=null or map.blocked(p):
 			continue
 		tested += 1
-		var by_hand: Vector2 = plain.constrain(p,plain.resolve_lines(p-Vector2.RIGHT*.1,runs,p))
-		apart = maxf(apart,m.constrain(p,p-Vector2.RIGHT*.1).distance_to(by_hand))
+		var to := p-Vector2.RIGHT*.1
+		var by_hand: Vector2 = plain.find_way(p,plain.resolve_circles(plain.resolve_lines(to,runs,p),loose))
+		apart = maxf(apart,m.constrain(p,to).distance_to(by_hand))
 	# (Between two obstacles it depends a little on which is tried first.)
+	print("Obstacles: %d tried, at most %.3f m apart" % [tested,apart])
 	check(tested>200 and apart<.1,"the index finds what stands in the way (%d tried, at most %.3f m apart)" % [tested,apart])
 
 # The Wend is solid away from its ford: walking at it from ten metres out stops

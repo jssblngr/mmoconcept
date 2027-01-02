@@ -17,6 +17,15 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Six children go there.** Two of them belong to people you know. The other four live in the bunkhouse across the yard.
 - **Host and players update together.** Travelers keep everything.
 
+## After 0.124 · Hats that fit · 2 January 2027
+
+- **Halflings have hats their own size.** Every one of them stood off their temples like a bowl.
+- **A knitted cap sits snug at the brow,** on everybody, and is knitted all the way up. It used to have a streaky stripe round it.
+- **The champion's circlet rests on his forehead,** and holds his hair down.
+- **A Minou's hat is on the head,** and has holes for the ears. It used to balance on top, with the ears stuck through the straw.
+- **Straw hats are smaller,** on everybody.
+- **No new version.** Host and players with 0.124 still play together.
+
 ## After 0.124 · On a phone · 2 January 2027
 
 - **There is an iPhone and iPad version.** A stick appears under your thumb wherever you put it down, and a second finger aims the bow. It plays alone or in the same world as everybody else. Friends will get it through TestFlight, with one of the next releases.

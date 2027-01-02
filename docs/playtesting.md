@@ -3786,10 +3786,14 @@ Version 0.125.0, protocol 116, archive 36, tile check `0a83e933adc7`. [What was 
 - **`tests/school.gd`:** from the road up the path and in, to each of the three books, held by the walls, across the yard and into the bunkhouse, and nobody walks onto a bed. Then a whole day of it: the four in bed at night, out before breakfast, all six at their desks in the morning and after lunch, two home in the evening, somebody sitting up, and a teacher in the school at every hour. The name of the order, the Blackspruce and the dead are not spoken of there.
 - **Two older tests changed.** `folk` jumped nine hours in one tick and looked for Orris in the same one. With eight more residents it takes two ticks, so it gives them some. `relief` walked straight over every level floor, and these two houses have only one door, so there it goes in and out again.
 - **Found while checking:** one could squeeze in between two of the beds, and Comfrey hardly moved all day. Both put right. A birch stood before the school, and is west of it now.
+- **On a phone:** what the teachers say of keys is said of fingers there, which `touch` checks for everybody's every line, and a tap turns the page. Looked at once in a picture, with a mouse for a finger.
 - **Looked at:** both houses from the road by day and at dawn, a lesson, the bunkhouse at night, the talk windows, and every page of every book. The views turned with V only inside the school.
 - **Before the change,** on `main` as it was: route, combat, traveler, hunt, replay, settlement and life. Respawn was spoilt here by files changing under it, and had passed on GitHub.
 - **After it, Linux, Godot 4.7.2, 0 failures:** the seven, with books, school, cast, folk, tibb, content, crowd, roofs, indoors, tavern, mayors_house, tiles, chunking, landmarks, relief, workshop, accounts, sharing, select, wire, signs, needs, night, walls and system. With a server and two players: online, shared, life and tibb. `settlement` stood south of everybody to speak to them, which for a pupil is the next pupil's lap. It looks for a place beside them now, and `school` walks along the desks. Everything runs on [GitHub](#tests-that-run-by-themselves) as well.
-- **Not tried on a Mac,** nor by anybody's hand.
+- **Together with 0.122 to 0.124 and the phone,** the same machine: the seven again, with books, school, touch, cast, folk, tibb, content, crowd, expedition, roofs, indoors, tiles, chunking, landmarks, relief, accounts, sharing, select, wire, needs, barley, ailing and dev_panel. With a server and two players: life, shared and online.
+- **Two tests GitHub found red, and neither was the game.** `crowd` timed a step at noon, when the school lets six children out at once and they look for their way. It times one at half past nine now, when nobody is due anywhere. `expedition` compares the index of what stands in the way with trying everything by hand, but the other side had an index too and pushed twice, which shows where two walls meet. It is done by hand now, and the two agree to the millimetre.
+- **Not tried on a Mac or a phone,** nor by anybody's hand.
+
 ## After 0.124 · One button for a release
 
 Version 0.124.0, protocol 115, archive 36 and tile check `d86ef9b6f557`, all as before. [What was decided](decisions.md#2-january--one-button-for-a-release)
@@ -3828,7 +3832,7 @@ Version 0.124.0, protocol 115, archive 36, tile check `d86ef9b6f557`. Spoilers f
 2. **Press E beside it, and follow it.** It is a walk of one to two minutes. Is that pleasant, or a chore you'd skip the third time? Did anything on the way bite you badly?
 3. **Raise whoever lies there.** Press into them as into a fallen friend. Read what they say, then talk to them: they tell you once how it happened.
 4. **Go back to the font and wait again.** No light should come for you before the next day of the world.
-5. **Walk through both farms and the woods by day,** and talk to a few of the ten. Do they belong? [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+5. **Walk through both farms and the woods by day,** and talk to a few of the ten. Do they belong? [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0124)
 6. **As a Fighter, or with the ember out,** nobody should fall and there should be no light.
 
 **With friends, two or three Healers at once.** Each should have a light of their own before long. Then follow one of them together and raise the same person: both should learn from it, and both have had theirs for the day.
