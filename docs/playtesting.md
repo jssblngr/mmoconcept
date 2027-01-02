@@ -3797,7 +3797,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 
 **Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
 
-- **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, where somebody walked through a wall of the Overdue. The server always has the tiles round a traveller. It is older than this and concerns travellers as well.
+- **Left alone:** in solo play a tile is only laid out for walking once something touches it. Until then what stands across its edge isn't there. Seen in a bare script, by the Overdue at (6143.2, 9651.9): Nance, and a traveller as well, walk 30 cm deep through something that stops them once the next tile is there. The server always has the tiles round a traveller. It is older than this.
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
 
