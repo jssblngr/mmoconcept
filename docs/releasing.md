@@ -33,12 +33,13 @@ The same button, with **Only a rehearsal** ticked. It does everything but publis
 
 ## The iPhone, once
 
-TestFlight needs four things from you. Until then the button leaves the phone out with a warning, and everything else works.
+TestFlight needs three things from you. Until then the button leaves the phone out with a warning, and everything else works.
 
-1. **The game's page.** [App Store Connect](https://appstoreconnect.apple.com), Apps, **+**, New App: iOS, a name nobody else has, and the bundle ID `org.mmoconcept.kettlewick`. If that isn't in the list, register it under Certificates, Identifiers & Profiles first.
+1. **The game's page.** [Apple's interface for programs can't make it](https://developer.apple.com/documentation/appstoreconnectapi/apps), so it takes a browser that is signed in as you. Claude can fill it in for you in a session **on your Mac**, in the desktop app, with its browser. A session in the cloud can't.
+   1. [Register the app ID](https://developer.apple.com/account/resources/identifiers/add/bundleId), because the build from the cable didn't: App IDs, App. Description `Thrice Owed`, Bundle ID **Explicit**, `org.mmoconcept.kettlewick`. Tick no capabilities.
+   2. [App Store Connect](https://appstoreconnect.apple.com/apps), **+**, New App: iOS. Name `Thrice Owed`, or `Thrice Owed: Kettlewick` if somebody has that. Language English (U.S.). The bundle ID from before. SKU `thrice-owed`, which nobody sees. Full Access.
 2. **Somebody to send it to.** On that page: TestFlight, Internal Testing, **+**, with yourself in it, and automatic distribution on. Up to 100 people of your own team need no review. Friends outside it come in by External Testing, where Apple looks at the first build before they get it.
-3. **The question about encryption.** The game signs in over an encrypted connection, so Apple asks whether that needs papers. [What they want to know](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations). **The answer is yours to give,** so nothing here gives it for you. Without one, they ask you about every build before anybody gets it. If your answer is that the game is exempt, say so once with `EXEMPT=yes` (on your Mac) or the variable below (on GitHub).
-4. **A way to sign in.** One of these:
+3. **A way to sign in.** One of these:
 
 **From your Mac,** the simplest to begin with. Xcode is signed in there already:
 
@@ -55,9 +56,17 @@ sh tools/ios.sh testflight
 | `APPLE_ISSUER_ID` | The long one above the list |
 | `APPLE_TEAM` | Your team's ten letters, from Apple's Membership page |
 
-And a variable, if it is your answer: `APPLE_EXEMPT` = `yes`.
-
 Never put the key anywhere else: not in the repository, not in a chat. Whoever has it can send Apple a build in your name.
+
+### What Apple is told about encryption
+
+**Every build says that its encryption needs no papers** (`ITSAppUsesNonExemptEncryption` = no). The creator left the answer to this recommendation on 2 January 2027. It was worked out from what Apple and the American export office publish, and not by a lawyer.
+
+- **What the game does:** it talks to the server over DTLS, a public standard, with the mbedTLS inside Godot. Nothing of its own making, and it encrypts nothing else.
+- **What Apple asks of that:** [for a standard method that isn't the one in iOS](https://developer.apple.com/help/app-store-connect/reference/export-compliance-documentation-for-encryption) only a French declaration, and only if the app is in the App Store in France. TestFlight isn't that.
+- **The yearly report to the American export office** isn't needed, as we read it. [They control](https://www.bis.gov/media/documents/encryption-faqs.pdf) (question 15) things made for security, for communication or for computing and storage. This is a game.
+
+**It stops being true,** and has to be looked at again, when the game goes on sale in the App Store in France, or gets encryption of its own. So at the App Store leave France out, or file their declaration first. `EXEMPT=no` before the command leaves the answer out of a build.
 
 **Good to know**
 - A build in TestFlight works for 90 days. So friends on phones need a release at least that often.
@@ -65,9 +74,7 @@ Never put the key anywhere else: not in the repository, not in a chat. Whoever h
 
 ## What the numbers mean
 
-**Proposed, for the creator to decide.** So far every change that reached `main` took a number of its own, and host and players had to match it exactly. From 0.115 to 0.124 that was twelve numbers, all on 2 January, and only the first of them was ever published.
-
-The proposal: **the number belongs to the release, and the button raises it.**
+**The number belongs to the release, and the button raises it.** Decided by the creator on 2 January 2027. Before that every change that reached `main` took a number of its own, and host and players had to match it exactly. There were twelve in one day, and only the first of them was ever published.
 
 | | When | Who has to update |
 | --- | --- | --- |
@@ -79,7 +86,7 @@ The proposal: **the number belongs to the release, and the button raises it.**
 - **`PROTOCOL` still goes up** whenever both ends have to agree on something new. Nobody sees it, and it is what keeps an F5 from a newer `main` out of the live world.
 - **A fix is refused** by the button if the protocol or the land has changed.
 
-The button works either way. If a change has raised the number by hand, as 0.124.0 was, the release takes that one.
+If a number has been raised by hand all the same, as 0.124.0 was, the release takes that one.
 
 ## How it is made
 

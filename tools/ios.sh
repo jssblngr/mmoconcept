@@ -15,8 +15,9 @@
 # testflight needs Apple's paid membership and the app's page in App Store Connect, once.
 # It signs in as Xcode does, or with a key from App Store Connect in APPLE_KEY_FILE,
 # APPLE_KEY_ID and APPLE_ISSUER_ID, which is how GitHub does it (.github/workflows/release.yml).
-# EXEMPT=yes says to Apple that the game uses no encryption they need papers for. That is
-# yours to answer, so without it they ask you about every build.
+# Every build tells Apple that its encryption needs no papers: the creator's answer, with the
+# reasons and when it stops being true in docs/releasing.md. EXEMPT=no leaves it out, and then
+# they ask about that build.
 # PACKED=yes takes what "project" made before, and then Godot isn't needed.
 set -eu
 cd "$(dirname "$0")/.."
@@ -138,8 +139,8 @@ if [ "$mode" != phone ]; then
     version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
     # Apple wants another number for every build it is sent, and a higher one. So: when.
     build=$(date -u +%Y%m%d).$(( $(date -u +%H | sed 's/^0//') * 60 + $(date -u +%M | sed 's/^0//') ))
-    # Godot answers Apple's question about encryption for you. It is yours to answer.
-    python3 -I - dist/ios/ThriceOwed/ThriceOwed-Info.plist "${EXEMPT:-}" <<'PY'
+    # Apple's question about encryption, answered here and not left to what Godot would say.
+    python3 -I - dist/ios/ThriceOwed/ThriceOwed-Info.plist "${EXEMPT:-yes}" <<'PY'
 import plistlib, sys
 path, exempt = sys.argv[1:]
 about = plistlib.load(open(path, "rb"))
@@ -201,7 +202,7 @@ PLIST
         exit 1
     fi
     echo "Sent: $version ($build). Apple looks it over, usually for some minutes, and then it is in TestFlight."
-    [ "${EXEMPT:-}" = yes ] || echo "In App Store Connect, TestFlight, it asks about encryption first."
+    [ "${EXEMPT:-yes}" = yes ] || echo "In App Store Connect, TestFlight, it asks about encryption first."
     exit 0
 fi
 

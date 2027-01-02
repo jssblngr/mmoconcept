@@ -64,7 +64,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **One button makes a release** for Windows, Mac, Linux, the servers and TestFlight. [How, and what Apple needs from you once](releasing.md)
 - **A phone that is behind says so,** with a button that opens TestFlight. Everybody else's game updates itself, as since 0.115.
 - **Versions that differ only in the last number can play together.** So a small fix doesn't shut phones out while Apple is at it.
-- **For the creator to say:** [what the numbers mean](releasing.md#what-the-numbers-mean). The proposal is that only a release raises them.
+- **Only a release raises the version,** since the creator's word on 2 January. [What the numbers mean](releasing.md#what-the-numbers-mean)
+- **Apple is told that the encryption needs no papers,** [and why](releasing.md#what-apple-is-told-about-encryption). Still to come: the app's page at Apple, which takes a browser on the creator's Mac.
 - [Choices](decisions.md#2-january--one-button-for-a-release) · [How it works](technical-architecture.md#after-0124--releases) · [Tests, and a route for the Mac and the phone](playtesting.md#after-0124--one-button-for-a-release)
 
 ## 0.124 · A hand in the barley · 2 January

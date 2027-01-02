@@ -2517,9 +2517,9 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **A button, and no tag.** A tag could be pushed by accident and had to match a number raised by hand.
 - **Everything is built before anything is published,** except that the phone goes its own way at the end. Apple having a bad day shouldn't keep the others waiting.
 - **Only the last number may differ.** The server also compares the lists of people and things, because those go over the wire as places in a list.
-- **Nothing answers Apple's question about encryption for the creator.** Godot would say "exempt" without telling anybody. That is taken out until the creator says so.
+- **Apple is told that the encryption needs no papers.** At first nothing answered that for the creator. Then: "you have my permission to use your recommendation regarding the encryption question". [The reasons, and when it stops being true](releasing.md#what-apple-is-told-about-encryption).
 
-**Not decided: what the numbers mean.** The creator asked for a view. It is in [Making a release](releasing.md#what-the-numbers-mean): a number for each release and none for what is made in between. [AGENTS.md](../AGENTS.md) still has the old rule until the creator has chosen.
+**Creator decision: only a release raises the version.** "I agree with the version numbers change." [What the numbers mean](releasing.md#what-the-numbers-mean). What is made in between takes none, and stands under "After 0.124" with a name. [AGENTS.md](../AGENTS.md) says so to everybody who works here.
 
 ## 2 January · A hand in the barley
 
