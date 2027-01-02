@@ -1125,8 +1125,9 @@ def dress(g, body, skirted=False):
     else:
         there = (g.face["hidden"] != 1) & ~high            # What is not drawn under a cloak hides nothing, or there would be a hole then.
         hidden, ut, uuv = covered(g, body, v, t[there], g.face["group"][there])
-    # Without a cloak all of it is there, and what lies under its collar would come through that.
-    plain = hidden if g.hand is not None or there.all() else hidden | covered(g, body, v, t, g.face["group"])[0]
+    # Without a cloak all of a shirt is there, and what lies under its collar would come through that. A tabard's skirts
+    # and a coif's mantle move about over what is under them, and hide nothing.
+    plain = hidden if g.hand is not None or there.all() or g.slot != "Shirt" else hidden | covered(g, body, v, t, g.face["group"])[0]
     if g.slot == "Shirt" and not (g.hand is not None or there.all()):
         from wear_collar import lies_over, shows, under_collar
         bp, bt = under(body)[1][:2]
