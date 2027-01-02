@@ -308,9 +308,12 @@ const STANDS_OFF := {"plate_chest":.6,"requited_chest":.6,"sun_tabard":.5}
 # front, under what stands off there. Loose hair lies down the back, further off the cloth, and goes all the way.
 const TIED := [8,13,14,17,20,24,29,38,41,45,47,49,52,54,55,62,65]
 const ON_A_CLOAK := .5
+# A Dwarf man's loose hair, over so broad a back: all the way down it lies on his cloak, and only a little of it on a tabard.
+# Half-way, as on everybody else, it was cut off by the roll of the hood, and under a tabard it was gone.
+const LOOSE_ON := {"dwarf_m":{"cloak":1.0,"sun_tabard":.12}}
 
-# Whether a style comes only part of the way down over what stands off the shoulders. Not on a Dwarf man: his
-# collars come up to his ears, and a plait laid over a shirt there stands further out than over his painted cloak.
+# Whether a style comes only part of the way down over what stands off the shoulders. Not on a Dwarf man: his plaits
+# are laid far enough off his shirt for that (AWAY in tools/looks/hair_shirt.py), and half-way they went in under a tabard.
 static func holds_off(body: String,style: int) -> bool:
 	return style in TIED and body!="dwarf_m"
 
@@ -323,20 +326,24 @@ static func drape(rig: Skeleton3D):
 	if shape>=0:
 		hair.set_blend_shape_value(shape,0.0 if rig.get_meta("hooded",false) else on_shirt(rig))
 
-# How much of the way down to a shirt hair hangs: only part of it over a cloak, and for a plait over
-# what stands off the shoulders further than a shirt does, or it would go in under that.
+# How much of the way down to a shirt a style hangs over a cloak, and over whatever else stands off further than a
+# shirt does. Over anything that isn't here it goes all the way.
+static func hangs(body: String,style: int) -> Dictionary:
+	var over := {"cloak":ON_A_CLOAK}
+	over.merge(STANDS_OFF if holds_off(body,style) else {} if style in TIED else LOOSE_ON.get(body,{}),true)
+	return over
+
 static func on_shirt(rig: Skeleton3D) -> float:
 	var gear: Array = rig.get_meta("gear",[])
 	if gear.is_empty():
 		return 0.0
-	var least := ON_A_CLOAK if gear[3]!=0 else 1.0
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
 	var cut: Array = hair.get_meta("cut",["",0]) if hair else ["",0]
-	if not holds_off(cut[0],cut[1]):
-		return least
+	var over := hangs(cut[0],cut[1])
+	var least: float = over.cloak if gear[3]!=0 else 1.0
 	for piece in rig.get_children():
 		if piece.has_meta("item"):
-			least = minf(least,STANDS_OFF.get(piece.get_meta("item"),1.0))
+			least = minf(least,over.get(piece.get_meta("item"),1.0))
 	return least
 
 # How far each corner of a piece goes for that, from where it is on this skull: two lists, only

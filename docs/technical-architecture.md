@@ -1192,6 +1192,21 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## After 0.125 · Turning
+
+What somebody forgets for a lesson from the other side. Protocol 117, archive 37.
+
+- **[turning.gd](../game/turning.gd) does it, [training.gd](../game/training.gd) does the sums.** `away` says how far two lessons lie apart, by `places`, and only for what one side alone teaches (`sided`). `wears` is what one lesson costs somebody, skill by skill. `lesson` takes it off them.
+- **One lesson at a time.** `study` in [wardrobe.gd](../game/wardrobe.gd) used to add what was earned in one go. It goes from rank to rank now, and calls `Turning.lesson` at each. That happens where the record lives, in one step with the rank itself.
+- **`book.turning`** has three parts: `kept`, the experience of forgotten ranks that nothing has come of yet; `due`, the part of a rank that is coming to them; `waning`, for each skill the part of its last rank that has worn away. It is written only when there is something in it, and never sent.
+- **It has to add up.** Lessons, `reserve` and `kept` together are `practice`. [archive.gd](../game/archive.gd) refuses a save in which they aren't. `tests/turning.gd` does forty lives of anything in any order and looks after every step.
+- **A set moves along.** A paid rank uses up no materials, and a forgotten one makes none (`go_along`, `drop`).
+- **How much of each somebody is:** `given(share)`. `bright` takes Mab's lessons half and half, `crafts` leaves them out. `apply` blends the recovery, the hand, the cost of a swing, the Spirit and the care for oneself by `crafts`, where it used to ask for the profession.
+- **An ember that `shines`** ([care.gd](../game/care.gd)) is bright enough to raise by. The Blackspruce, another's coal and the fallen farmers ask for that, and no longer only whether one is lit.
+- **The warning is the server's.** `lesson` in [services.gd](../game/services.gd) keeps the question in `reviewing` and takes only the answer that follows it.
+- **A client knows what wears at what, and not how much.** A row of the ledger is `[skill, teacher, band, how hard, [names]]`. Everything the ledger, the dock and a teacher show comes from that and from a third word on an offer.
+- **Somebody who is dreamt of** ([lucid.gd](../game/server/lucid.gd) `mends`) comes with an ember or a sword by what they have learned.
+
 ## 0.125 · Books and beds
 
 - **[open_book.gd](../game/open_book.gd) is the reading screen.** It extends [vellum.gd](../game/vellum.gd) and is only a picture: no message, nothing saved, and the server never hears of it. `begin(id)`, `turn(way)`, `finish()`. `marks` remembers the page until the game is closed.

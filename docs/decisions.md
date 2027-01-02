@@ -2493,9 +2493,18 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **What they arrive with.** Each brings hair and colours of their own. The three Dwarves have a beard that isn't one of the first five's: Long, Side whiskers and Tight curls. The Great plait is still nobody's. Of the Frosk women, Prim has the pearls and Generous the curled horns, which nobody arrived with before.
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
-**One mistake put right afterwards,** the Dwarf man's [missing chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). *Chosen, not yet by the creator:* only the line where his head ends was moved, and what of his collars stood inside the chin was taken out. His shoulders were set by the same mistake, 5 cm too close to his ears, and they stay, because everything he wears is cut to them.
-
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · Long beards on clothes
+
+*After 0.125, looks only. [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)*
+
+**Creator direction.** "Make long beards lie whole on top of it," of the sun tabard, and that they "still lie well on a shirt, plate, mail and the painted cloak".
+
+**Chosen for the prototype, not yet by the creator.**
+- **A shape for each kind of garment,** worked out beforehand, and not one distance for all as hair has (`STANDS_OFF`). One distance would have stood off a shirt or sunk into the tabard, and a bent head needs another than a raised one.
+- **A beard lies over a cloak's strap and brooch.** The strap used to cut across it. The painted outfit has no strap in front, so there was nothing to go by.
+- **The Zo and the Halfling man got the same,** because their Long beards went in as well. The Human and the Elf didn't need it.
 
 ## 2 January · One button for a release
 
@@ -2627,6 +2636,18 @@ Chosen for the prototype:
 
 **Left for the creator:** whether the ring is the right length, whether resting in it is welcome, and whether Old Arrears should be as hard as it is for somebody slow: it is landed about half the time, where it was 8 in 10.
 
+## 2 January · The Dwarf man's shoulders
+
+*After 0.125, without a new version. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin).*
+
+**Creator direction.** "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and then "Lower his shoulders".
+
+**Chosen for the prototype, not yet by the creator.**
+- **Down to where his chin says, and no further.** That leaves 2 cm to the painting. Pushing him there by hand would be a number nobody could explain later.
+- **What he wears shows in the opening of a cloak.** With a neck there is room for it. On everybody else a shirt ends under the cloak's collar, because there it came out in shreds. The same could be tried on them.
+- **A beard swings in as a whole.** Bent to the chest lock by lock it would lie closer, and a plait would be a rope no more.
+- **His loose hair lies over a cloak,** where most people's goes in under the collar: his back is too broad for that.
+
 ## 2 January · A school by the pier
 
 *Version 0.125.0. [What is there](project-status.md#0125--a-school-by-the-pier--2-january). What it is hinting at is in [lore](lore.md#the-children-at-the-school), which is spoilers.*
@@ -2644,9 +2665,24 @@ Chosen for the prototype:
 - **Somebody is always there to ask.** Comfrey never leaves the school, at any hour. Bolt sits up in the bunkhouse at night.
 - **The children all have Tibb's face,** in other hair, skin and eyes, because that is the one child's head there is. From the usual distance it doesn't show. Close up it does.
 - **They don't come to harm and can't be given to.** Nothing hunts there.
-- **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception, and **for the creator to allow**. Without it the books would use the game's ordinary letters and have to be set again.
+- **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception. **The creator allowed it** on 2 January, asked whether it may be used in something that is sold: it may, and every copy has to have the licence's text with it. "Keep the font and add the license." The downloads had only a link to it until then.
 
-**Left for the creator.** Whether forgetting should be built next. What the clue at Fort Rostock is to be. Whether the children should have faces of their own.
+**Left for the creator.** Whether forgetting should be built next. Whether the children should have faces of their own.
+
+## 2 January · What people say of the four
+
+*After 0.125. Words only. Spoilers. [Who says what, and what is still to come](lore.md#the-children-at-the-school)*
+
+**Creator direction.** "love your ideas above. Maybe flavor dialog in Pebblewick about people saying how sad they are for the orphans. Long term, I think we find a keepsake from one of the children's parents and return it as a hidden quest."
+
+- **Pebblewick is sorry and has the wrong end of it.** They know that the four are orphans and came from the fort. Each has tried to be kind and got it back, with a thank-you. So they're funny and sad in one, and the reader has a question that nobody in the village can answer.
+- **The fort has the other half,** and says it in pencil. Two of the five ideas are built, the two that are only words: Oswin's list and Brin at the gate. The parcel, the tune and the Requited who asks after them come later.
+- **One line each, among the five or six that somebody has,** and four short talks to overhear. Every greeting about the orphans would be too much of a good thing.
+- **Sella has the question,** *Whose are the orphans?*, because everybody new speaks to her. Her answer points to the fort and no further.
+- **The keepsake is written down and not begun.** [What it might be](lore.md#the-keepsake).
+- **No new protocol.** What residents say is chosen where a traveler's record is kept.
+
+**Left for the creator.** Whether everybody finds the keepsake for themselves, or it happens once for the whole world.
 
 ## 2 January · What fades when you turn
 
@@ -2654,6 +2690,35 @@ Chosen for the prototype:
 
 **Why it was asked.** Furthest first would have left a Healer who turned with Reach, Surge and Circle and no Mending.
 
-**Proposed, not decided:** [the sums](lore.md#spread-by-distance), and that nobody ever forgets their own side or what Mab taught them. **Nothing is built.**
+## 2 January · You can't be both
 
-**Left for the creator.** Whether to build it, and whether to try it in solo play first.
+*After 0.125. [The rule and the sums](lore.md#as-built) · [What was measured](teachers.md#three-embers-or-two-fighters-and-a-healer)*
+
+**Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting. Lastly, we need to somehow make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
+
+**This changes an older decision.** A mix was to heal [about half as well](lore.md#the-creators-direction) as a healer. Now somebody half and half has an ember at a little under a quarter, which raises nobody. Somebody at two thirds has one at six tenths.
+
+**And what some Fighters have today.** A Fighter with an ember and Mab's lessons had up to 57%. The same ember gives a glimmer now, unless most of what they know is healing. They lose no lessons, and healing is open to them. But an ember that mended a little yesterday mends next to nothing after this.
+
+**Chosen, not yet by the creator.**
+- **Nobody who learns at home notices anything.** Fighters fight and Healers heal exactly as before, to the last number. Only Mab's lessons weigh differently on an ember: a Healer with a few of Keeping watch is a little brighter than before, one with more of them than of healing a little dimmer.
+- **What everybody may learn never pulls and never fades,** Endurance included. On paper Houndlore was to cost a Healer something. Then a Healer would have lost their Houndlore for training Mending, at home.
+- **The gifts go by what you have learned, and no longer by the word.** Quick Spirit, cheap care for oneself and deep raises are a healer's, the surer hand, quicker Balance and cheaper swings a fighter's. Otherwise a Fighter who turned would have kept theirs, and been better at both.
+- **The word still counts for six ranks,** so that one lesson turns nobody round, and somebody new is what they said.
+- **An ember that is only a glow does nothing else either:** it lights nobody's, keeps nothing off in the Blackspruce, and no fallen farmer waits for it. Each of those would have been a reason for every Fighter to carry one.
+- **A Fighter without an ember is sent away by the Healers' teachers.** They would have forgotten how to fight for something they can't use.
+- **Ena and Tovin tell a Fighter to their face** what it costs, and then ask. So do the four on the other side. One lesson later they just teach: the ledger says it from there.
+
+**Ways round it that were looked for, and closed**
+
+| Somebody might | So |
+| --- | --- |
+| go to and fro, and get cheap ranks for dear ones each time | what was forgotten pays only what it once cost. All of it adds up to what was earned, or the save isn't opened |
+| stop a lesson just before it costs them | it costs nothing until it is done, and then it is all one step |
+| forget first and go to Ommet after, with little left to take a share of | he takes his share of what is kept as well |
+| put Mending beside Force in the ledger and let the amulet take turns | it never begins by itself what would cost something |
+| take a lesson in one and keep the other's gifts | both go by the same share, and together they are never much |
+| live on Mab's lessons, which cost nothing | they make a glow and nobody's Spirit hurry |
+| ask the server for the lesson without hearing the warning | the server asks, and only takes the answer that comes straight after |
+
+**Left for the creator.** Whether a quarter at half and half is right. Whether Fighters who took Mab's lessons for their ember should get those back. Whether the teachers should say it in other words. And whether the outermost, Brunna and Oda, should take only those who already stand near them.

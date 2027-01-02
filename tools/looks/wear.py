@@ -46,6 +46,9 @@ CROWNED = [b for b in EVERYBODY if not b.startswith(("fen", "thoom"))]          
 OUT = A.parent / "worn"
 DEEP = .09
 MARKS = 1024
+# Whose neck stands free in the wide collar of a cloak: a shirt, a coat or mail shows there up to its own collar. On everybody else it
+# ends at the middle of the cloak's (throat), and skin is left out under all of it, drawn or not. So do plates, which stand off.
+OPEN = {"dwarf_m"}
 LOW, CUFFED = .300, .095       # The lowest that any boot ends, and how far up the forearm from the wrist any glove does at least.
 
 
@@ -1113,7 +1116,8 @@ def dress(g, body, skirted=False):
     deepest = DEEP * k * g.deep
     t = g.tris
     high = np.zeros(len(t), bool)
-    if g.slot == "Shirt" and g.under_cloak:
+    free = body in OPEN and g.slot == "Shirt" and g.under_cloak and not g.coarse
+    if g.slot == "Shirt" and g.under_cloak and not free:
         high = (v[t].mean(1)[:, 1] > throat(body)) & (g.of["arm"][t].max(1) < .5)
     if g.hand is not None:
         whole_v, whole_t = g.hand.put_on(g, body, v, t, g.uv, n.reshape(-1, 3, 3), w, np.zeros((len(t), 3, 5)))[:2]
@@ -1121,8 +1125,9 @@ def dress(g, body, skirted=False):
     else:
         there = (g.face["hidden"] != 1) & ~high            # What is not drawn under a cloak hides nothing, or there would be a hole then.
         hidden, ut, uuv = covered(g, body, v, t[there], g.face["group"][there])
-    # Without a cloak all of it is there, and what lies under its collar would come through that.
-    plain = hidden if g.hand is not None or there.all() else hidden | covered(g, body, v, t, g.face["group"])[0]
+    # Without a cloak all of a shirt is there, and what lies under its collar would come through that. A tabard's skirts
+    # and a coif's mantle move about over what is under them, and hide nothing.
+    plain = hidden if g.hand is not None or there.all() or g.slot != "Shirt" else hidden | covered(g, body, v, t, g.face["group"])[0]
     if g.slot == "Shirt" and not (g.hand is not None or there.all()):
         from wear_collar import lies_over, shows, under_collar
         bp, bt = under(body)[1][:2]
@@ -1170,6 +1175,8 @@ def dress(g, body, skirted=False):
             over = [surfaces(A / ("%s_%s.glb" % (body, c)))[0][:2] for c in ("cloak_short", "cloak_long", "cloak_tails")]
             gone &= ~under_collar(v - way * (np.clip(into, 0, 1) * deepest)[:, None], t, near, over, rest["Head"][2] - .01 * k, k)
         gone |= scraps(g.one[t], gone)
+        if free:          # No skin is left out under what isn't drawn there itself, nor right beside it: an edge goes in a little.
+            hidden &= covered(g, body, v, t[~gone], g.face["group"][~gone])[0] & (cKDTree(v[t[gone]].mean(1)).query(p_[ut].mean(1))[0] > .016 * k)
         if g.fills:                                        # Drawn in it may lie deeper than the skin does: what it is over isn't drawn then either.
             hidden |= lies_over(*under(body)[1][:2], ~hidden, v, t[~gone], stand(body)[4]["Chest"][1], k)
         more[..., 0] = np.clip(into, 0, 1)[t] + 2 * gone[:, None]
@@ -1191,12 +1198,9 @@ def dress(g, body, skirted=False):
     uv, n = g.uv, n.reshape(-1, 3, 3)
     if g.hand is not None:
         v, t, uv, n, w, more = g.hand.put_on(g, body, v, t, uv, n, w, more)
-    from wear_jaw import swallowed
-    left = np.arange(len(t))[left]
-    left = left[~swallowed(g.name, body, v, t[left])]
     many = glb(out / (body + ("_tucked" if skirted else "") + ".glb"), g.name, v, t[left], uv[left], n[left], w, rest, more[left])
     if skirted:
-        return "%s on %s, tucked in: %d triangles, %d corners" % (g.name, body, len(left), many)
+        return "%s on %s, tucked in: %d triangles, %d corners" % (g.name, body, left.sum(), many)
     t, uv = ut, uuv
     ij = (uv[t].mean(1) * MARKS).astype(int).clip(0, MARKS - 1)
     marks = np.zeros((MARKS, MARKS), np.uint8)

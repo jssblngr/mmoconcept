@@ -84,7 +84,7 @@ Closer, from the front, three-quarters, the side and behind: [Human](more-human.
 
 **Mended on the way**
 
-- **A Dwarf man's plaits sank into his collar,** which comes up to his ears: Forge plaits, and the new ones. They were laid on a shirt whose top few centimetres the tool left out (`hull()`). He also takes them all the way down over plate and a tabard now (`Hair.holds_off()`). His Tied tail was laid again with them.
+- **A Dwarf man's plaits sank into his collar,** which came up to his ears then: Forge plaits, and the new ones. They were laid on a shirt whose top few centimetres the tool left out (`hull()`). He also takes them all the way down over plate and a tabard now (`Hair.holds_off()`). His Tied tail was laid again with them.
 - **Tubes with an odd number of sides** took a corner of the next picture on the sheet: a pink patch under a cord. To the waist, Corded tail and Fine plaits were built again for that. Fine plaits are round now and were flat.
 - **`hair_worn.gd` dressed them in the wrong order,** so scraps of the painted cloak showed through shirts in its pictures. The game never did that. It also hung clothes on the painted figure, whose head is up to 5 cm elsewhere. And in `--wear`, armour goes in the shirt's place: `,plate_chest,slate,hide`.
 
@@ -95,7 +95,7 @@ Closer, from the front, three-quarters, the side and behind: [Human](more-human.
 - **Ring of stones** shows how it was parted between its knots, plainest in light hair.
 - **Falling plait and Temple cords** go in under a tabard at the back, and the ends before the shoulder sink into plate. Long and loose does the same.
 - **Under a helm,** a tail tied high starts at the brim: High tail, Ringed tail, Standing tail.
-- **A Dwarf man's long beard** goes in under the sun tabard half way down. That is the beards and not the hair, and is not mended.
+- **A Dwarf man's long beard** went in under the sun tabard half way down. That is mended: [how a beard lies](../beards/README.md#how-it-hangs-together).
 - **Stub plaits** go through a pillar before anything else of a Halfling does. Hair collides with nothing.
 - **At play size** Thorns and Rivets hardly show, and Side parting could be any short hair.
 

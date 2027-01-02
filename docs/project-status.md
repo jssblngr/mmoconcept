@@ -2,6 +2,67 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.125 · You can't be both · 2 January
+
+**Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting." And: "make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
+
+**On the branch `claude/brave-bohr-ad8vtm`, not on `main` yet.** Built for shared play and solo alike, tested on Linux, not tried on a Mac. **Host and players have to update together:** protocol 117. Archive 37. The number stays at 0.125.0 until the next [release](releasing.md). Older saves open as they are, and nobody loses a lesson by updating. A save written by this can't be opened by 0.125.0, so back up the server first.
+
+![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)
+
+![Tovin and a Fighter, before and after they ask](art/turning/teacher.jpg)
+
+- **The lock is gone.** Every teacher of Fighters teaches Healers, and the other way round. A Fighter needs an ember first.
+- **It costs what you were.** A lesson in the far corner wears away one and a third old ranks, spread over all that lies far off, the furthest fastest. What everybody may learn, and Endurance, costs nothing and never fades. [The rule and the sums](lore.md#as-built)
+- **An ember is next to useless until most of what you know is healing.** At half and half it burns at a little under a quarter and raises nobody. A Fighter of 208 ranks takes 50 lessons for a glow, 69 to raise somebody and 133 to be a healer.
+- **A Healer who learns to fight gives up their ember for it.** After 60 lessons a Healer of 180 has two thirds of their healing left, an ember at about a quarter, and hardly any of a Fighter's gifts yet.
+- **Nobody is surprised by it:** the teacher says what it takes and asks, the ledger marks it in red and asks again, what is fading says so, and the log tells when some has gone.
+- **Who notices at once:** Fighters whose ember lived on Mab's lessons. It is hardly more than a glimmer now.
+- **For the creator to say:** whether a quarter at half and half is right, whether those Fighters should get Mab's lessons back, and how the teachers put it.
+- [Choices, and the ways round it that are closed](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning) · [Tests and a Mac route](playtesting.md#after-0125--you-cant-be-both) · [Measured with bots](teachers.md#three-embers-or-two-fighters-and-a-healer)
+
+## After 0.125 · What people say of the four · 2 January
+
+**Creator direction.** "keep the font and add the license. love your ideas above. Maybe flavor dialog in Pebblewick about people saying how sad they are for the orphans. Long term, I think we find a keepsake from one of the children's parents and return it as a hidden quest."
+
+**Words only,** so nobody has to update for it. Built and tested on Linux, not read on a Mac yet.
+
+- **Pebblewick is sorry for the four in the bunkhouse.** Sella can be asked. Orris, Vey, Varn and Tarn have a line each, and there are four short talks to overhear.
+- **At Fort Rostock** Oswin has something in pencil and Brin remembers somebody at the gate.
+- **The licence of the books' font is in every copy now,** at the end of the credits, and can be read in the game. The font may be used in a game that is sold.
+- **Not built:** a parcel from Oswin, the tune among the trees, somebody who asks after them, and [the keepsake](lore.md#the-keepsake).
+- [Choices](decisions.md#2-january--what-people-say-of-the-four) · [Who says what](lore.md#the-children-at-the-school), which is spoilers · [Tests and a Mac route](playtesting.md#after-0125--what-people-say-of-the-four)
+
+## After 0.125 · The Dwarf man's shoulders and his chin · 2 January
+
+**Creator direction.** Of a picture of him in the sun tabard: "see his mouth area where clothing/armor clips through". Then: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.125.0, no save, and nobody has to update together for it.
+
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
+
+- **One mistake did both:** the tool that makes the bare bodies took his lips for his chin. His shoulders stood at his ears, and in clothes his face ended at his lips.
+- **His body is made again, and his clothes to fit it.** He has a neck. All eight faces have their mouth and chin.
+- **Long beards are whole on everything he wears,** the sun tabard too. They were [laid on clothes](#after-0125--long-beards-on-clothes--2-january) by another session the same day, and are laid on his lower chest here.
+- **The sun tabard's straps lie on the shoulder,** on all fourteen bodies. They stood in the air, 2 to 5 cm up.
+- **Under a cloak** one sees what he wears.
+- **It takes the place of what went to `main` with 0.123,** which only mended his face.
+- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0125--the-dwarf-mans-shoulders-and-his-chin)
+
+## After 0.125 · Long beards on clothes · 2 January
+
+**Creator direction.** "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.125, and nobody has to update for it.
+
+![Canny and Jovial, before and now](art/looks/beards/on-the-tabard-before.jpg)
+
+- **Every long beard is whole** on the sun tabard, standing and with the head bent, and so are they on plate, mail, shirts and cloaks. Bent heads had lost them in those too.
+- **The cause:** they were laid on the painted figure. In clothes the head stands further back over the chest.
+- **The Zo and the Halfling man** had the same with their Long beards, and have it mended.
+- **For the creator to say:** in a cloak the beard now lies over the strap and the brooch, where the strap cut across it.
+- [Choices](decisions.md#2-january--long-beards-on-clothes) · [How a beard lies](art/looks/beards/README.md#how-it-hangs-together) · [Tests and a Mac route](playtesting.md#after-0125--long-beards-on-clothes)
+
 ## 0.125 · A school by the pier · 2 January
 
 **Creator direction.** "let's build a school house, between pebblewick and the pier", with "only a few students" of Tibb's size and "a couple teachers inside who give tips for new players", and "a book/document reading screen" with several books: how the islands are tied to the celestial bodies, a manual of training "like an objective scientific manual", and the origin story with "a stark warning about debts". Then: most of the children come from Fort Rostock, and "we should add maybe living quarters or bunk houses outside".
@@ -19,8 +80,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Two teachers.** Comfrey teaches the first day and is there at every hour. Bolt teaches running away. Between them they say what somebody new needs, with the keys.
 - **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
 - **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
-- **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today. How it chooses is decided since: [spread by distance](lore.md#spread-by-distance).
-- **For the creator to say:** whether to build that next, whether the books' font is all right, and what there is to find out at Fort Rostock.
+- **Not in this version:** the manual says that training one way makes you forget the far side. The game does that [since](#after-0125--you-cant-be-both--2-january).
+- **For the creator to say:** whether the children should have faces of their own. The books' font is allowed.
 - [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## After 0.124 · One button for a release · 2 January
@@ -60,7 +121,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
 
-**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. It came with [the hair made again](#0123--hair-like-hair--2-january) and with [the Dwarf man's mouth and chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. It came with [the hair made again](#0123--hair-like-hair--2-january) and with [the Dwarf man's mouth and chin](clothing.md#the-dwarf-mans-shoulders-and-his-chin). **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122.
 
 ![One picture of each](art/looks/hair/five-more.jpg)
 
@@ -144,7 +205,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
 - **Nobody who has a face gets another,** and the seventy there were stay as they are.
 - **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
-- **Since then, on `main` with 0.123:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only. [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
+- **Since then, on `main` with 0.123:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only. [What it was](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
 - [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January

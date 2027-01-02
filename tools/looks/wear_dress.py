@@ -353,6 +353,7 @@ def common_dress():
     g = W.Garment(NAME, "Shirt", SHEET, on="human_f", who=W.WOMEN, open_below=True)
     g.told["dress"] = True
     g.thick = True                                         # Its skirt is so wide that a tabard has to lie further out.
+    g.told["yoke"] = True                                  # On the shoulders it is thin.
     # Neck and sleeves are turned in to the skin.
     p1, t1, c1, more = W.turned_in(q, t, c, np.where(edge == 3, .010, .0050)[np.unique(W.rims(t, W.together(q))[(edge[W.rims(t, W.together(q))] != 2).all(1)])], some=edge != 2)
     full = lambda v, new: np.r_[v, new]

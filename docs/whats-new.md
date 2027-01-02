@@ -4,6 +4,33 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.125 · You can't be both · 2 January 2027
+
+![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)
+
+- **Fighters can learn from Healers' teachers, and Healers from Fighters'.** Nobody is stuck with what they first chose.
+- **But it wears away what you were.** Each lesson from the other side takes a little of everything you know on your own, most of what lies furthest. So you can turn round, and you can't be good at both.
+- **You are told before it begins.** The teacher says what it takes and asks. In the ledger such a lesson is marked in red, and **Train** asks once more. What is fading says **Fading**, and it stops as soon as you train something else.
+- **A Fighter's ember is hardly more than a glow now,** until most of what they know is healing. Mab's lessons alone no longer make it useful. If you carry one and mean it, go and see Ena and Tovin.
+- **Nothing changes for you if you stay what you are,** and nobody loses a lesson by updating.
+- **Host and players update together.**
+
+## After 0.125 · What people say of the four · 2 January 2027
+
+- **Pebblewick worries about the four children in the bunkhouse.** Ask Sella, and listen to the others.
+- **Two people at Fort Rostock** have something new to be asked.
+- **Nobody has to update for this.**
+
+## After 0.125 · The Dwarf man stands up straight · 2 January 2027
+
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
+
+- **Dwarf men have a neck.** Their shoulders used to stand at their ears, and everything they wear with them.
+- **Long beards are whole** on a sun tabard, on armour and on everything else, for the Zo and the Halfling men too. They went in under the cloth and came out again further down.
+- **The sun tabard sits on your shoulders,** whoever you are. Its straps stood up in the air.
+- **Under a cloak** you see what a Dwarf man is wearing.
+- **Nobody has to update together** for this. Travelers keep everything.
+
 ## 0.125 · A school by the pier · 2 January 2027
 
 ![A lesson](art/school/room.jpg)
