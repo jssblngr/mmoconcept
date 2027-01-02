@@ -323,7 +323,7 @@ def long_loose(g):
     under(g); draping(g, .50, before=3 if g.body[-1] == "f" else 0)
 
 
-def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=("slick",), rows=((1., 0.), (.62, -.0022), (.30, -.0034)), keep=None, slack=.0, shade=1., puff=.0, taper=.42, where=None, sag=0., round_=None, segs=7, edge=None, bare=((1., 0.), (-1, .0006), (.0, .0012))):
+def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=("slick",), rows=((1., 0.), (.62, -.0022), (.30, -.0034)), keep=None, slack=.0, shade=1., puff=.0, taper=.42, where=None, sag=0., round_=None, segs=7, edge=None, bare=((1., 0.), (-1, .0006), (.0, .0012)), meet=1.55):
     """All of it drawn close to the head toward one gathering point (az, rho). edge(az): how far down it is drawn from, where the rest is left loose."""
     s = g.size; g.form(lift=lift or (lambda A, R: .0062 + puff * step(.02, .08, R)), cling=2.5, clear=.010, ears=False, smooth=1.1, snug=True)
     goal = g.at(to[0], to[1] * s); via = None if round_ is None else g.at(180., round_ * s)          # round_: hair from the far side goes round behind the head at this height, not over it
@@ -349,7 +349,7 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
         # As far as the tie and no further: length along the head, not through it.
         paths = g.comb_out(az, r, go, np.minimum(dist * 1.02 + (dist / (.18 * s)) ** 3 * .10 * s, .36 * s), steps=22, keep=.12)
         paths = [over_ears(g, stop(g, q, goal, tie * s)) for q in paths]
-        g.layer(paths, width * g.rng.uniform(.9, 1.15, len(az)), list(strips), off=off + g.rng.uniform(0, .0006, len(az)), segs=segs, wide=3, tilt=.05, bulge=.015, shade=shade * (.96 + g.rng.normal(0, .05, len(az))), emerge=.018, meet=1.55, sway=0., early=0., rim=inset if k == 1. and not edge else None, crown=.003 if k == 0. else None, hold=.001, brow=EAR)
+        g.layer(paths, width * g.rng.uniform(.9, 1.15, len(az)), list(strips), off=off + g.rng.uniform(0, .0006, len(az)), segs=segs, wide=3, tilt=.05, bulge=.015, shade=shade * (.96 + g.rng.normal(0, .05, len(az))), emerge=.018, meet=meet, sway=0., early=0., rim=inset if k == 1. and not edge else None, crown=.003 if k == 0. else None, hold=.001, brow=EAR)
     return goal
 
 

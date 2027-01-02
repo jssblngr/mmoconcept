@@ -413,8 +413,8 @@ def stone_ring(g):
     s = g.size; under(g, shade=1.25); g.hollow = .45; places = [(sd * a, r) for a, r in ((57., None), (101., None), (144., None)) for sd in (1., -1.)] + [(180., None)]; line = lambda a: g.line(a) / s; mid = lambda a: float(g.top_line(a)) + np.interp(abs(a), [57, 101, 144, 180], [.044, .032, .044, .052]); spots = [(a, mid(a)) for a, _ in places]
     centre = [g.spot(a, r * s) for a, r in spots]; was = len(g.parts)
     for k, (a, r) in enumerate(spots):
-        mine = lambda az, rho, k=k: int(np.argmin([np.linalg.norm(g.spot(az, rho * s) - c) for c in centre])) == k
-        drawn(g, (a, r), keep=mine, gap=.0190, width=.028, tie=.010, segs=4, bare=((1., 0.), (.78, .0002), (.50, .0004), (-1, .0006), (.0, .0012)))
+        mine = lambda az, rho, k=k: int(np.argmin([np.linalg.norm(g.spot(az, rho * s) - c) for c in centre])) == k and (abs(az) > 68 or rho > float(g.top_line(az)) + .016)          # not from the very corner of it in front
+        drawn(g, (a, r), keep=mine, gap=.0150, width=.022, tie=.010, segs=4, meet=1.25, bare=((1., 0.), (.75, .0002), (.48, .0004), (.22, .0006), (.06, .0008)))
     sorted_out(g, was, floor=.0034); first = len(g.parts)
     for a, r in spots:
         n = unit(g.out(a, r * s)[0] + np.array([0, .30, 0])); size = .0265 if abs(a) > 70 else .0230; c = g.at(a, r * s); binding(g, c + n * .003 * s, n, size * .60 * s, .008 * s, "cord"); ball(g, c + n * size * .76 * s, n, size * s, strip="twist", every=.12, turns=2.3, segs=12, flat=.95)

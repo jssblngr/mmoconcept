@@ -92,11 +92,12 @@ Closer, from the front, three-quarters, the side and behind: [Human](more-human.
 
 - **Clipped sides** are smooth in light hair, close up. In dark hair they look right.
 - **Side parting** is the plainest of them and shows small dark nicks in light hair.
-- **Ring of stones** has patches between its knots where one sees how it was parted.
+- **Ring of stones** shows how it was parted between its knots, plainest in light hair.
+- **Falling plait and Temple cords** go in under a tabard at the back, and the ends before the shoulder sink into plate. Long and loose does the same.
 - **Under a helm,** a tail tied high starts at the brim: High tail, Ringed tail, Standing tail.
 - **A Dwarf man in a shirt** shows a strip of bare neck through his nape from behind. It is so with his old styles too.
 - **Stub plaits** go through a pillar before anything else of a Halfling does. Hair collides with nothing.
-- **Thorns and Side parting** hardly show at play size.
+- **At play size** Thorns and Rivets hardly show, and Side parting could be any short hair.
 
 ## The women's hair
 
