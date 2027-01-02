@@ -1,10 +1,11 @@
-"""The chins a beard is made for: the five new faces of a body as five maps of the one picture layout they share.
+"""The chins a beard is made for: the new faces of a body as so many maps of the one picture layout they share.
 
     from beard_chin import Chin;  c = Chin("dwarf_m")
 
 A place on a face is a place in that picture, (across, up), 0 to 1, as in docs/art/looks/faces/README.md. at() gives it in
-metres on the mean man, whose two sides are made alike, and shift() how far it is from there on one of the five. So a beard is
-grown once for a body, on a man with an even jaw, and then carried to every jaw. The clothes are the figure's own, as the game
+metres on the mean man, whose two sides are made alike, and shift() how far it is from there on one of them. So a beard is
+grown once for a body, on a man with an even jaw, and then carried to every jaw. That man is the mean of the first FIVE and the chest
+before him has the neck of whichever of those is thickest: faces added later are only carried to, and change no beard there is. The clothes are the figure's own, as the game
 draws them under a new face.
 """
 import json
@@ -21,6 +22,7 @@ from face_glb import meshes, surfaces
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "game/art/painted"
 G = 512
+FIVE = 5             # the faces there were when the beards were cut
 MEN = {"human_m": "Human", "elf_m": "Alder", "halfling_m": "Halfling", "zo_m": "Knott", "dwarf_m": "Dwarf"}
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
@@ -113,10 +115,11 @@ def clothes(body):
 class Chin:
     def __init__(self, body):
         self.body = body
-        many = [chart(ART / "faces" / ("%s_%d.glb" % (body, k))) for k in range(1, 6)]
+        self.faces = range(1, len(json.loads((ROOT / "game/data/guises.json").read_text())["faces"][body]) + 1)
+        many = [chart(ART / "faces" / ("%s_%d.glb" % (body, k))) for k in self.faces]
         self.maps = [ndimage.gaussian_filter(m, (1.5, 1.5, 0)) for m, _ in many]
         self.heads = [h for _, h in many]
-        mean = np.mean(self.maps, 0)
+        mean = np.mean(self.maps[:FIVE], 0)
         # The middle of the head, and both sides made alike.
         self.mid = mean[int(.30 * G):int(.38 * G), G // 2 - 1:G // 2 + 1, 0].mean()
         other = mean[:, ::-1] * [-1, 1, 1, -1, 1, 1] + [2 * self.mid, 0, 0, 0, 0, 0]
@@ -141,7 +144,7 @@ class Chin:
         return q[..., :3], unit(q[..., 3:])
 
     def shift(self, face, uv):
-        """How far it is from there on one of the five (1 to 5)."""
+        """How far it is from there on one of the faces (from 1)."""
         return self._look(self.maps[face - 1][..., :3] - self.mean[..., :3], uv)
 
     def _front(self):
@@ -152,9 +155,9 @@ class Chin:
         p, t = self.cloth["p"], self.cloth["t"]
         self.tree = BVHTree.FromPolygons(p.tolist(), t.tolist())
         chin = self.mean[int(.324 * G), G // 2, :3]
-        # And whichever of the five has the thickest neck.
+        # And whichever of the first five has the thickest neck.
         q, f, n = [p], [t], len(p)
-        for hp, ht in self.heads:
+        for hp, ht in self.heads[:FIVE]:
             q.append(hp), f.append(ht[(hp[ht][..., 1] < chin[1] - .022).all(1)] + n)
             n += len(hp)
         chest = BVHTree.FromPolygons(np.vstack(q).tolist(), np.vstack(f).tolist())
@@ -187,4 +190,4 @@ if __name__ == "__main__":
         print(b, "size %.2f, middle %.4f, chin %s, chest 10 and 20 cm down: %s" % (c.size, c.mid, c.chin.round(3), (c.front(c.mid, c.chin[1] - np.array([.05, .1, .2, .3])) - c.chin[2]).round(3)))
         for n, uv in {"lip": (.5, .468), "corner": (.602, .425), "below": (.5, .366), "chin": (.5, .324), "under": (.5, .28), "jaw": (.683, .376), "angle": (.788, .502), "ear": (.749, .665), "cheek": (.68, .495), "throat": (.5, .211)}.items():
             p, m = c.at(uv)
-            print("   %-7s" % n, ((p - c.chin) * 1000).round(0), m.round(2), "moves", np.ptp([c.shift(k, uv) for k in range(1, 6)], 0).__mul__(1000).round(0))
+            print("   %-7s" % n, ((p - c.chin) * 1000).round(0), m.round(2), "moves", np.ptp([c.shift(k, uv) for k in c.faces], 0).__mul__(1000).round(0))

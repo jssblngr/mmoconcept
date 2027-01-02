@@ -72,9 +72,9 @@ func lists(bodies: Array):
 		check(Guise.tidy("thoom_m",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==0 and Guise.tidy("thoom_f",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==style,"crown %d is for women" % style)
 	# The creator, 24 December: "remove the painted ones from the character creator".
 	for body in bodies:
-		check(Guise.offers(body,Guise.FACE)==[1,2,3,4,5] and Guise.tidy(body,Guise.PLAIN)==Guise.plain(body) and Guise.tidy(body,null)==Guise.plain(body),body+": the painted head is set aside")
+		check(Guise.offers(body,Guise.FACE)==range(1,9) and Guise.tidy(body,Guise.PLAIN)==Guise.plain(body) and Guise.tidy(body,null)==Guise.plain(body),body+": the painted head is set aside")
 		check(Guise.plain(body)[Guise.FACE]==(4 if body=="human_m" else 1) and Guise.plain(body).slice(1)==Guise.PLAIN.slice(1),body+": the person of the painting, made again")
-	check([3,4].all(func(face): return Guise.TONE in Guise.choices("thoom_f",[face,0,0,0,0,0,0,0,0,0])),"two come with a crown")
+	check(Guise.offers("thoom_f",Guise.FACE).all(func(face): return (Guise.TONE in Guise.choices("thoom_f",[face,0,0,0,0,0,0,0,0,0]))==(face in [3,4,7,8])),"four come with a crown")
 	# Beards: eight for the men of five peoples, and more that only Dwarves may have.
 	for body in bodies:
 		var men: bool = body in ["human_m","elf_m","halfling_m","zo_m","dwarf_m"]
@@ -489,7 +489,7 @@ func adorned():
 # and taken off again, with hands and hair to go with it.
 func faced():
 	var Face = Guise.Face
-	check(Guise.offers("human_m",Guise.FACE).size()==5,"five men")
+	check(Guise.LISTS.faces.values().all(func(names): return names.size()==8 and names.all(func(one): return names.count(one)==1)),"eight faces for everybody, and no two of one name")
 	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0,0])[Guise.FACE]==1,"a face stays with its body")
 	check(Guise.offers("cloaked",Guise.FACE)==[0] and Guise.offers("gamemaster",Guise.FACE)==[0],"no faces where there are none")
 	var actor := Traveler.new()
@@ -593,7 +593,7 @@ func bearded():
 					check(skin.get_shader_parameter("under")==Vector4(under.r,under.g,under.b,under.a) and skin.get_shader_parameter("bristly")!=1.0,name+": its shadow in the skin and no other stubble")
 				if beard==null:
 					continue
-				for shape in range(1,6):
+				for shape in Guise.offers(body,Guise.FACE):
 					check(beard.get_blend_shape_value(beard.find_blend_shape_by_name("Face%d" % shape))==(1.0 if shape==face else 0.0),"%s: the shape for face %d" % [name,shape])
 				check(range(beard.skin.get_bind_count()).all(func(i): return String(beard.skin.get_bind_name(i)) in ["Head","Chest","Hips","Belly","Waist","Spine"] and bones.find_bone(beard.skin.get_bind_name(i))>=0),name+": on the head and the chest, and never on the cloak")
 				var count: int = beard.mesh.surface_get_array_index_len(0)/3

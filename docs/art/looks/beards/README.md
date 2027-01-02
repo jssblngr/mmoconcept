@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** "Male characters get different beard types, but dwarves have custom special extra long beards that no other race can match." The barber lets you choose "beard color for men". Then: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?"
 
-Nine for the men of five peoples, counting Clean-shaven and Stubble. Six more that only Dwarves may have. They grow on the five new faces of each body. The painted faces keep what they were painted with.
+Nine for the men of five peoples, counting Clean-shaven and Stubble. Six more that only Dwarves may have. They grow on all eight new faces of each body. The painted faces keep what they were painted with.
 
 ![What only Dwarves may have](dwarves.jpg)
 
@@ -34,7 +34,7 @@ The number is what gets saved. 0 is what the face comes with. The list only ever
 
 The mirror shows them in the order of the list in `beard.gd`, where 15 stands after 8.
 
-**How the five Dwarves arrive** (`COMES` in [beard.gd](../../../../game/beard.gd)). *Recommended, for the creator to change:* Dour the two plaits, since he is the man in the painting. Eager, the youngest, the Door knocker. Canny, past 70, white to the belt. Proud bound with gold. Jovial forked. The Great plait is nobody's, so that there is one more to find. The other peoples' faces arrive as they were approved.
+**How the Dwarves arrive** (`COMES` in [beard.gd](../../../../game/beard.gd)). *Recommended, for the creator to change:* Dour the two plaits, since he is the man in the painting. Eager, the youngest, the Door knocker. Canny, past 70, white to the belt. Proud bound with gold. Jovial forked. The Great plait is nobody's, so that there is one more to find. Of the three who came on 2 January, Stolid has a Long beard, Scrappy Side whiskers and Sage white Tight curls, so none of them takes what one of the first five is known by. The other peoples' faces arrive as they were approved.
 
 ![The Dwarves as they come](arrive.jpg)
 
@@ -46,7 +46,7 @@ On the first page, below the hair: a row of pictures of every beard on the very 
 
 ## How it hangs together
 
-- **One file for each style and body**, 41 in all, and not one for each face. It is grown on a man with an even jaw, the mean of that body's five, and holds a shape for each of the five: `Face1` to `Face5`. The game turns one on. Every point is carried by the skin nearest to it, found by its place in the picture that all new heads share. [beard_check.py](../../../../tools/looks/beard_check.py) measures it: with the shapes off, up to a quarter of a close beard sinks into the widest faces. With them on, nothing does but 0.8% of one.
+- **One file for each style and body**, 41 in all, and not one for each face. It is grown on a man with an even jaw, the mean of that body's first five, and holds a shape for each of its eight: `Face1` to `Face8`. The game turns one on. Every point is carried by the skin nearest to it, found by its place in the picture that all new heads share. [beard_check.py](../../../../tools/looks/beard_check.py) measures it: with the shapes off, up to a quarter of a close beard sinks into the widest faces. With them on, nothing does but 0.8% of one.
 - **It hangs on two bones,** Head above and Chest below, going over from one to the other between 3 and 15 cm below the chin. It never takes hold of the cloak. Two more shapes help: `HoodTuck` draws the sides in under a hood, and `Nod` brings it forward when the head is bent, or it would be pressed into the chest. A long one swings a little, to the sides and outward.
 - **Colour** is made by the hair's own steps (`beard.gdshader` follows `hair.gdshader`), so a beard and the hair beside it agree. It follows the hair until it is given a colour. Coils and locs lie so deep in their own shadow that a black beard beside them came out half as light again, so each hairstyle has a number for how dark a beard of its colour must be (`DEPTH`), measured from pictures. A beard is now within about a tenth of the hair beside it, and black Tight curls are a sixth darker. From as far as the game is played, strands and small shadows fade out of it, and the shape is left.
 - **The skin beneath** gets its shadow from one small picture, `undergrowth.png`, that fits every new head: lip, chin, jaw and throat, each as much as the beard has. Stubble is the same picture and nothing else. The first three Human men had no stubble of their own and get it from here too. This is the one change to `painted_face.gdshader`.

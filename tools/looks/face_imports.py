@@ -25,7 +25,7 @@ def like(model, **change):
 def main():
     for f in sorted((A / "faces").iterdir()):
         n, to = f.name, f.with_name(f.name + ".import")
-        if f.suffix == ".import" or to.exists() or f.suffix == ".json":
+        if f.suffix == ".import" or to.exists() or f.suffix in (".json", ".res"):
             continue
         if n.endswith("_cut.png"):
             text = IMAGE

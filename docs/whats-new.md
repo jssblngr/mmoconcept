@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.119 · Three more of everybody · 2 January 2027
+
+![Forty-two new faces](art/looks/faces/later.jpg)
+
+- **Eight faces to choose from in the barber's mirror,** where there were five, for every people, men and women.
+- **Forty-two new people:** a skipper, a judge, a harbour stray, a great many grandparents, and a Dwarf whose nose is not his first.
+- **Everything goes on them that goes on the others:** hair, beards, colours, patterns, ornaments and clothes.
+- **Two of the new Frosk women arrive with crowns,** Prim with pearls and Generous with curled horns. The three new Dwarves arrive bearded.
+- **Travelers keep the face they have.** The mirror is aboard the Marigold, so the new ones are for whoever sails in, or sails in again.
+- **Host and players update together.**
+
 ## After 0.118 · A new shirt, and faces for the Alder men · 2 January 2027
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)

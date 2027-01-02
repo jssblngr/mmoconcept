@@ -1,4 +1,4 @@
-"""Grows a beard on a chin and writes it out as one skinned piece that fits all five faces of a body.
+"""Grows a beard on a chin and writes it out as one skinned piece that fits all the faces of a body.
 
 A style (beard_styles.py) says how the beard hangs as a whole: where it begins on the cheek, how far below the jaw it reaches, how
 wide it is on the way and how far it stands out. That is its form. Then come a dark closed body just inside the form, so that
@@ -14,7 +14,7 @@ import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from beard_chin import ART, G, Chin, step, unit
+from beard_chin import ART, FIVE, G, Chin, step, unit
 from beard_paint import SHEET, SIZE as PAGE
 
 OUT = ART / "beards"
@@ -49,9 +49,10 @@ class Beard:
         u, v = (np.arange(G // 2, int(.82 * G), 3) + .5) / G, (np.arange(int(.14 * G), int(.72 * G), 3) + .5) / G
         uv = np.stack(np.meshgrid(u, v), -1).reshape(-1, 2)
         uv = np.vstack([uv, uv * [-1, 1] + [1, 0]])
-        moves = np.array([chin.shift(k, uv) for k in range(1, 6)])
-        same = (np.linalg.norm(moves, axis=-1) < .030 * chin.size).all(0)
-        self.moves, uv = moves[:, same], uv[same]
+        moves = np.array([chin.shift(k, uv) for k in chin.faces])
+        near = np.linalg.norm(moves, axis=-1) < .030 * chin.size
+        same = near[:FIVE].all(0)
+        self.moves, self.near, uv = moves[:, same], near[:, same], uv[same]
         self.skin, self.skin_n = chin.at(uv)
         self.skin_tree = cKDTree(self.skin)
 
@@ -491,7 +492,7 @@ class Beard:
     soften = .42
 
     def finish(self, path, hang=(.030, .150), hood=True, lean=.0, dark=.60):
-        """Shade it, weigh it, carry it to the five faces and write it. hang: how far below the chin it goes over from the head to the chest."""
+        """Shade it, weigh it, carry it to the faces and write it. hang: how far below the chin it goes over from the head to the chest."""
         from mathutils import Vector
         from mathutils.bvhtree import BVHTree
         c, s = self.c, self.s
@@ -543,11 +544,11 @@ class Beard:
         low = step(.0, .30, (c.chin[1] - V[:, 1]) / s)
         S = S * np.where(M > .5, .62 + .38 * lit, lit * (1.02 + .15 * np.clip(N[:, 1], -1, 1)) * (1 - .10 * low))
         W, k = self.weigh(V, hang)
-        faces = [self.carried(V, f, np.where(np.isnan(lie), 1 - k, lie)) for f in range(1, 6)]
+        faces = [self.carried(V, f, np.where(np.isnan(lie), 1 - k, lie)) for f in c.faces]
         tuck = self.tucked(V) if hood else np.zeros_like(V)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
         nod = {"Nod": self.nodded(V, W)} if (k > 0).any() else {}
-        shapes = {"HoodTuck": tuck, **nod, **{"Face%d" % f: d for f, d in zip(range(1, 6), faces)}}
+        shapes = {"HoodTuck": tuck, **nod, **{"Face%d" % f: d for f, d in zip(c.faces, faces)}}
         write(c, V, T, N, U, W, col, shapes, path)
         return dict(tris=len(T), verts=len(V), kb=path.stat().st_size / 1024, low=(c.chin[1] - V[:, 1].min()), wide=np.ptp(V[:, 0]))
 
@@ -572,12 +573,13 @@ class Beard:
         return W, k
 
     def carried(self, V, face, much):
-        """How far each point goes to sit on one of the five as it sits on the mean man."""
+        """How far each point goes to sit on one of the faces as it sits on the mean man."""
         from mathutils import Vector
         from mathutils.bvhtree import BVHTree
         c, s = self.c, self.s
         d, j = self.skin_tree.query(V, k=60)
-        w = np.exp(-((d - d[:, :1]) / (.008 * s)) ** 2)
+        # A later face may have neck at the picture's edge where the first five have jaw: such places don't lead.
+        w = np.exp(-((d - d[:, :1]) / (.008 * s)) ** 2) * np.maximum(self.near[face - 1][j], 1e-9)
         move = (self.moves[face - 1][j] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * np.asarray(much)[:, None]
         # Nothing that lay outside the skin may sink into it.
         p, t = c.heads[face - 1]

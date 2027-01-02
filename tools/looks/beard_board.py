@@ -112,12 +112,12 @@ def dwarves():
 
 
 def arrive():
-    """The five Dwarves as they come, beside the painted one."""
-    c = 420
-    a = [dict(body="dwarf_m", guise=guise(f), turn=195, wide=2.6, up=-.42) for f in range(6)]
-    b = [dict(body="dwarf_m", guise=guise(f), turn=200, full=True) for f in range(6)]
+    """The Dwarves as they come, beside the painted one."""
+    c, n = 420, len(FACES["dwarf_m"]) + 1
+    a = [dict(body="dwarf_m", guise=guise(f), turn=195, wide=2.6, up=-.42) for f in range(n)]
+    b = [dict(body="dwarf_m", guise=guise(f), turn=200, full=True) for f in range(n)]
     pics = shoot(a + b, c)
-    board("arrive", "The Dwarves as they come: painted, " + ", ".join(FACES["dwarf_m"]), [("Close", "", pics[:6]), ("Whole", "", pics[6:])], c, label=130)
+    board("arrive", "The Dwarves as they come: painted, " + ", ".join(FACES["dwarf_m"]), [("Close", "", pics[:n]), ("Whole", "", pics[n:])], c, label=130)
 
 
 def colours():

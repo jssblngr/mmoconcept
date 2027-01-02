@@ -384,7 +384,7 @@ func run():
 				check(corners(rig.get_node("Under"))==shows and corners(rig.get_node("Outfit"))==clothed and corners(rig.get_node("Face"))==neck,"%s %d dressed again" % [body,face])
 		if Under.made(body):
 			var by := Under.seam(body)
-			check([by.line,by.reach,by.hold,by.normal].all(func(list): return list.size()==72) and ([by.tones] if Guise.kind_of(body) else [by.tones,by.meets]).all(func(list): return list.size()==5 and list.all(func(one): return one.size()==72)),body+" is told where the head goes all round")
+			check([by.line,by.reach,by.hold,by.normal].all(func(list): return list.size()==72) and ([by.tones] if Guise.kind_of(body) else [by.tones,by.meets]).all(func(list): return list.size()==Guise.LISTS.faces[body].size() and list.all(func(one): return one.size()==72)),body+" is told where the head goes all round")
 			actor.dress("","","","","")
 			rig = actor.skeleton
 			var under: MeshInstance3D = rig.get_node("Under")

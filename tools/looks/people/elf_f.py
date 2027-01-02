@@ -115,4 +115,43 @@ PEOPLE = {
         skin=dict(base=(.595, .39, .265), jaw=(0.568, 0.372, 0.253), like="human_m_2", blush=.65, mottle=.04, upper=(.48, .245, .205), lower=(.58, .315, .27), wet=(.62, .31, .27), hair=(.08, .06, .055)),
         brows=dict(like="human_m_2", col=(.07, .05, .045), n=1150, thick=.85, up=.05, soft=.6, long=.6), lashes=1.6,
         lash=(.045, .03, .028), iris=((.13, .075, .04), (.33, .195, .095)), white=(.80, .74, .67), glint=-.05, bright=.42, warm=WARM["brown"], leaf=dict(tip=(16.8, -.4, -13.8), high=6.0), own=dict(style=13, tint="2a1a14")),
+    # From the birch coast, twenty to look at: copper hair, freckles, and eyes that see the far bank first.
+    6: person(
+        "From the birch coast, about 20",
+        "female", KIND, {"head/head-oval": .4, "head/head-invertedtriangular": .25, "head/head-scale-horiz-decr": .3, "cheek/{}-cheek-bones-incr": .75, "cheek/{}-cheek-volume-incr": .1, "cheek/{}-cheek-volume-decr": .0, "chin/chin-width-decr": .75, "chin/chin-triangle": .45, "chin/chin-height-decr": .3, "chin/chin-prominent-incr": .2,
+                   "nose/nose-scale-vert-decr": .25, "nose/nose-point-up": .7, "nose/nose-width1-decr": .35, "nose/nose-width2-decr": .4, "nose/nose-width3-decr": .4, "nose/nose-curve-concave": .35, "nose/nose-point-width-decr": .2,
+                   "eyes/{}-eye-scale-incr": 1.4, "eyes/{}-eye-trans-out": .45, "eyes/{}-eye-corner2-up": .45, "mouth/mouth-scale-horiz-decr": .05, "mouth/mouth-cupidsbow-incr": .6, "mouth/mouth-upperlip-volume-incr": .15, "mouth/mouth-lowerlip-volume-incr": .2,
+                   "asym/asym-brown-1-r": .3, "asym/asym-mouth-1-l": .3, "asym/asym-nose-3-l": .2, "asym/asym-eye-2-r": .2},
+        {"mouth-corner-puller": .25, "eyebrows-{}-up": .3, "eyebrows-{}-inner-up": .15},
+        NAPE + HEM + [((3.6, -2.9, .7), 1.5, (.02, .08, .14)), ((4.6, -6.6, -1.5), 2.6, (-.3, 0, 0))],
+        people={"caucasian": 1.0}, age=.0, muscle=.42, weight=.38, drop=.1000, shut=.055, folds="young", deep=1.2,
+        skin=dict(base=(.885, .695, .60), jaw=(.85, .665, .575), like="human_m_3", flush=(.84, .51, .44), blush=.75, hair=(.55, .29, .15), scalp=.35, stubble=(.62, .38, .24), crease=(.76, .56, .50), upper=(.70, .385, .355), lower=(.78, .47, .43), wet=(.76, .41, .39), mottle=.035),
+        freckles=.55, brows=dict(like="human_m_2", col=(.45, .25, .145), vary=.05, n=750, thick=.62, up=.15, soft=.4, long=.5), lashes=1.5,
+        lash=(.16, .09, .06), iris=((.13, .21, .15), (.38, .55, .40)), white=(.80, .77, .72), glint=-.04, bright=.60, warm=((16, 20), (19, 24), (15, 21)), leaf=dict(tip=(17.4, .4, -13.8)), own=dict(style=28, tint="8c4a26")),
+    # From the high passes of the south, about forty-five: every line of her drawn with a fine pen and a firm hand.
+    7: person(
+        "From the southern passes, about 45",
+        "female", KIND, {"chin/chin-triangle": 0.25, "head/head-oval": .35, "head/head-diamond": .35, "head/head-fat-decr": .45, "cheek/{}-cheek-bones-incr": 1.15, "cheek/{}-cheek-volume-decr": 0.2, "cheek/{}-cheek-inner-decr": .25, "chin/chin-width-decr": 0.5, "chin/chin-prominent-incr": 0.45, "chin/chin-bones-incr": 0.05,
+                   "nose/nose-scale-vert-incr": .3, "nose/nose-hump-incr": .7, "nose/nose-scale-depth-incr": .4, "nose/nose-width1-decr": .3, "nose/nose-width2-decr": .3, "nose/nose-width3-decr": .2, "nose/nose-point-down": .15,
+                   "eyes/{}-eye-scale-incr": 1.0, "eyes/{}-eye-corner2-up": .75, "eyes/{}-eye-eyefold-down": .4, "eyes/{}-eye-bag-incr": .15, "mouth/mouth-cupidsbow-incr": .8, "mouth/mouth-scale-horiz-decr": .05, "mouth/mouth-lowerlip-volume-incr": 0.35, "mouth/mouth-upperlip-volume-decr": 0.0,
+                   "asym/asym-brown-1-l": .55, "asym/asym-mouth-1-r": .35, "asym/asym-nose-2-l": .25, "asym/asym-eye-3-l": .2},
+        {"mouth-corner-puller": .1, "eye-{}-slit": .22, "eyebrows-left-up": .45, "eyebrows-right-extern-up": .25},
+        NAPE + HEM + [((3.7, -2.4, .6), 1.4, (.04, .08, .12)), ((4.6, -6.4, -1.5), 2.4, (-.25, 0, 0))],
+        people={"caucasian": .9, "asian": .1}, age=0.26, muscle=0.38, weight=0.33, drop=.1110, shut=.05, folds="firm", deep=1.25, moles=True,
+        skin=dict(base=(.735, .525, .39), jaw=(.705, .50, .37), like="human_m_2", blush=.6, hair=(.09, .07, .065), scalp=.4, stubble=(.2, .16, .14), crease=(.68, .48, .41), upper=(.58, .30, .265), lower=(.67, .375, .33), wet=(.68, .34, .31), mottle=.035),
+        brows=dict(like="human_m_2", col=(.075, .055, .048), n=1000, soft=.6, long=.5, low=[(1.1, 1.05), (2, 1.5), (3.3, 2.15), (4.4, 2.3), (5.3, 1.75)], high=[(1.1, 1.65), (2, 2.05), (3.3, 2.65), (4.4, 2.62), (5.7, 1.8)]), lashes=1.45, lid=.7, shine=.5,
+        lash=(.04, .028, .025), iris=((.16, .15, .10), (.42, .41, .28)), white=(.77, .72, .66), glint=-.07, bright=.485, warm=((16, 23), (19, 28), (17, 27)), leaf=dict(tip=(17.5, .8, -14.2)), own=dict(style=9, tint="1e1917")),
+    # Of West African forebears, past seventy by any count but hers: silver-haired, unhurried, and never once surprised.
+    8: person(
+        "Of West African forebears, past 70",
+        "female", KIND, {"chin/chin-triangle": 0.25, "head/head-oval": 0.5, "head/head-round": 0.1, "head/head-fat-decr": .05, "forehead/forehead-scale-vert-incr": .2, "cheek/{}-cheek-bones-incr": .95, "cheek/{}-cheek-volume-incr": .15, "cheek/{}-cheek-volume-decr": .0, "chin/chin-width-decr": 0.75, "chin/chin-prominent-incr": 0.25, "chin/chin-bones-incr": 0.0,
+                   "nose/nose-width1-decr": .3, "nose/nose-width3-incr": 0.0, "nose/nose-trans-forward": .2, "nose/nose-point-up": .1, "nose/nose-flaring-incr": 0.0, "nose/nose-volume-incr": 0.0,
+                   "eyes/{}-eye-scale-incr": 1.3, "eyes/{}-eye-eyefold-down": 0.25, "eyes/{}-eye-bag-incr": .35, "eyes/{}-eye-corner2-up": 0.4, "mouth/mouth-scale-horiz-incr": .3, "mouth/mouth-cupidsbow-incr": .5, "mouth/mouth-upperlip-volume-decr": 0.0,
+                   "asym/asym-brown-2-r": .35, "asym/asym-mouth-2-l": .3, "asym/asym-nose-1-r": .2, "asym/asym-eye-5-r": .3},
+        {"mouth-corner-puller": .48, "eye-{}-slit": .34},
+        NAPE + HEM + [((3.6, -2.7, .7), 1.6, (.05, .14, .2)), ((0, 1.6, 2.4), 1.6, (0, -.06, .08)), ((4.6, -6.6, -1.5), 2.0, (-.15, 0, 0))],
+        people={"african": 1.0}, age=0.64, muscle=0.34, weight=.5, drop=.1090, shut=.05, folds="old", deep=.38, spots=.15, hoary=True, dusk=True, moles=True,
+        skin=dict(base=(.335, .205, .145), jaw=(.325, .198, .14), like="human_m_1", blush=.5, hair=(.80, .78, .75), scalp=.14, stubble=(.74, .72, .70), crease=(.60, .48, .44), mottle=.045, upper=(.29, .145, .125), lower=(.40, .20, .17), wet=(.46, .23, .20)),
+        brows=dict(like="human_m_1", col=(.50, .48, .45), vary=.08, n=620, thick=0.45, up=.15, soft=.35, long=.5), lashes=1.45,
+        lash=(.05, .036, .03), iris=((.13, .07, .04), (.33, .19, .10)), white=(.70, .63, .56), glint=-.10, bright=.315, warm=WARM["dark"], leaf=dict(tip=(17.2, -1.4, -14.0), sag=.45), own=dict(style=27, tint="b0aba4")),
 }
