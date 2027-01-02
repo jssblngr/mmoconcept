@@ -702,7 +702,10 @@ func payloads():
 	var sent: Dictionary = back[0]
 	for hidden in ["standing","lesson","debt","teaching","threshold"]:
 		check(not sent.has(hidden),"the record a client receives has no %s" % hidden)
-	var frame := Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(g),w.habitat.actors),w.habitat.actors)
+	# Seen once. Looking gives a creature at rest its exact place, so a second look may find
+	# one more than was sent.
+	var seen: Array = w.snapshot(g)
+	var frame := Protocol.decode_snapshot(Protocol.encode_snapshot(seen,w.habitat.actors),w.habitat.actors)
 	var beasts: PackedFloat32Array = frame[2]
 	var width: int = Encounter.Creature.WIDTH
 	var counts := true
@@ -711,7 +714,6 @@ func payloads():
 		counts = counts and (alive==0.0 or alive==1.0)
 	check(counts,"a snapshot says only whether each creature stands, never how many hits it has left")
 	# Packed small (0.56), and still what was seen.
-	var seen: Array = w.snapshot(g)
 	var near := 0.0
 	for i in seen[11]:
 		check(beasts[i*width]==seen[2][i*width] and beasts[i*width+1]==seen[2][i*width+1] and beasts[i*width+5]==seen[2][i*width+5],"where it is and what it is about arrive exactly")
