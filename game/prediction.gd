@@ -16,6 +16,7 @@ var heard := {}      # work -> the tick it was last told of
 const Wisp = preload("res://wisp.gd")
 const Weapons = preload("res://weapons.gd")
 const Tools = preload("res://tools.gd")
+const Care = preload("res://care.gd")
 var light
 const FORGET := 90   # ticks without a word, and it is out of sight
 
@@ -85,6 +86,8 @@ func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
 		for i in bearing.size():
 			f.motion.map.bearers[i][0] = bearing[i][0]+bearing[i][1]*DT*(tick-1-told)
 	var origin: Vector2 = f.motion.point
+	# Whoever is on their way to somebody hurt isn't held to what is in between (grip.gd).
+	f.care.seeks = tends and active and heading.length()>=Care.LIGHT and hurt(f.motion,Care.SEEKS).size()>0
 	f._move(heading,active,DT)
 	f.motion.carry(tow*DT)
 	var near := []
@@ -104,6 +107,11 @@ func predict(f,heading: Vector2,active: bool,planted:=false):
 		history.pop_front()
 	move(f,heading,active,last_tick+history.size(),planted)
 	offset = offset.move_toward(Vector2.ZERO,minf(.075,offset.length()*.22))
+
+# Where everybody within so many metres is whose wounds somebody here could see to.
+var tends := false           # and whether they have what it takes
+func hurt(motion,near: float) -> Array:
+	return neighbors.filter(func(row): return row[3]<row[17] and motion.point.distance_to(row[0])<near and motion.map.connected(motion.point,motion.storey,row[0],row[26])).map(func(row): return row[0])
 
 func accept(f,frame,who) -> bool:
 	if frame[0]<=last_tick or not frame[1].has(who):
@@ -143,6 +151,7 @@ func accept(f,frame,who) -> bool:
 	shine(f.motion,frame[1],who)
 	told = frame[0]
 	f.engaged = f.actors[row[12]] if row[12]>=0 else null
+	tends = row[16]
 	var was = light
 	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if wisps.has("own"):

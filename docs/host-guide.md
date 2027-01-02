@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.116.0. Everybody needs the 0.115.0 download or a later one, once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 106 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
+Update players and host together to 0.117.0. Everybody needs the 0.115.0 download or a later one, once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 107 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -96,15 +96,15 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.116.0/`, which Git ignores:
+That writes these files to `dist/0.117.0/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| ThriceOwed-0.116.0-Windows.zip | Players on Windows (x86-64) |
-| ThriceOwed-0.116.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| ThriceOwed-0.116.0-Linux-x86_64.zip | Players on Linux (x86-64) |
-| ThriceOwedServer-0.116.0-Linux-x86_64.zip | Most VPS plans |
-| ThriceOwedServer-0.116.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| ThriceOwed-0.117.0-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.117.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.117.0-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.117.0-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.117.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -414,6 +414,8 @@ Since 0.115 a player's game updates itself. At its start it asks the server whic
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and attaches them to a new release. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.117.0 build uses protocol 107, so the server and every player must update together. Saves and land are as in 0.116. Nothing needs setting up. What changes is how steering holds to whoever one presses on, which the server and the players' games have to work out alike.
 
 The 0.116.0 build uses protocol 106, so the server and every player must update together. Saves and land are as in 0.114. Nothing needs setting up. During [a closed beta](#a-closed-beta) everybody has the amulet now, and whoever has none gets it the next time they sign in.
 

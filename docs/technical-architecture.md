@@ -1188,6 +1188,17 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
+## 0.117 · Holding on
+
+[grip.gd](../game/grip.gd) has all of it. Two functions, for two sides.
+
+- **`keep(f, heading)` is a rule,** for the server, for solo play and for a client's own prediction. `_move` in [encounter.gd](../game/encounter.gd) asks it before every step. It turns the way they steer toward whoever they press on, as far as they mean it (`WIDE`), and takes the drift to the side off their speed. A creature is held by `engaged`, a friend by `care.at`.
+- **`press(heading, cursor, them)` only reads the pointer.** [coast.gd](../game/coast.gd) `bear_on` asks it, before the way is sent. So it decides nothing, and a client that has another in its place gains nothing: it could always have sent that way itself.
+- **Care keeps the hand.** In [care.gd](../game/care.gd) `select_patient` is more forgiving to whoever the hand is on, `slip` gives it `SLIPS` seconds to come back, and `keep_hold` leaves it on whoever is well. `rest` begins the third of a second anew, so that the next wound costs the same wait as ever.
+- **A client isn't told whom its hand is on.** That was built, two bytes in a player's own row, and taken out again: over eight kinds of movement at 100 and 200 ms the corrections were the same with and without, 2 to 8 cm. Solid bodies stop both sides in the same place. It does work out by itself whether somebody hurt is near (`seeks` in [prediction.gd](../game/prediction.gd)), from what it is told of everybody.
+- **The native part is as it was,** because `contact` is.
+- **The protocol number went up** although nothing on the wire changed. An older client would be put right at every step beside a creature.
+
 ## 0.115 · Updates
 
 | File | Does |

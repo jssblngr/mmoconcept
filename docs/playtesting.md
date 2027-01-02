@@ -3764,6 +3764,25 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.117 · Holding on
+
+Version 0.117.0, protocol 107. Archive 36 and tile check `d86ef9b6f557` as in 0.116. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)
+
+**Mac route, ten minutes,** alone (F5) and then with somebody.
+1. **Three hurt friends.** Press **Shift+F12**, and **Borrowing** under To try, twice. You are a healer, and three friends stand before you. Run up to one and point right at them. Does it begin by itself, as you would expect?
+2. **Point to one side of them,** further and further. Where do you slip off? Is that too late, or too early?
+3. **Go over to the next one** without clicking. Does the hand leave when you want it to?
+4. **Let go:** with a click, with the pointer on yourself, and by steering away. All three should feel as quick as before. Press Borrowing once more to be yourself again.
+5. **Something that bites.** Press on a bristleback by the road and let the pointer wander. Then leave in the middle of it. Then run past one without stopping: it shouldn't catch you.
+6. **With a friend,** one fighting and one mending, where there are three or more. The healer stays close and points at the fighter.
+- *To judge:* does it ever hold you when you meant to go? Is the healer in the fighter's way? If it is too much or too little, `WIDE` in [grip.gd](../game/grip.gd) is the number.
+
+- **`tests/grip.gd`, new, under a minute.** A creature: 35° to either side for four seconds and never off it, away at 75°, the middle stops, and a run past its side costs no speed. A friend: 50° to the side goes on mending and 80° doesn't; somebody who moves about at two metres a second is mended nine tenths of the time; a quarter of a second apart costs nothing and 0.6 seconds begins anew; click, middle and turning away end it; on somebody well the hand stays, and the next wound waits as long as the first; the next patient has to be meant; and round a creature to somebody hurt. A client 100 ms away beside a friend who walks off is put right by 13 cm at most. In the real scene the pointer right on a friend mends them, from all four sides.
+- **No expectation was changed,** but for the version numbers in `tests/chunking.gd`. `tests/care.gd` and the seeded fights in `tests/replay.gd` pass as they stood.
+- **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
+- **Linux, Godot 4.7.2, 0 failures:** LINUXLIST
+- **Not tried on a Mac,** and nobody has played it with a hand of their own.
+
 ## 0.116 · A moon for everybody
 
 Version 0.116.0. Protocol 106, archive 36 and tile check `d86ef9b6f557` as in 0.115.1. [What was decided](decisions.md#2-january--a-moon-for-everybody)

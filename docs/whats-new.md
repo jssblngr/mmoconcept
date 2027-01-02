@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.117 · Holding on · 2 January 2027
+
+- **Mending holds on.** Once your hand is on a friend it stays there while they step about in a fight, and while you point somewhat to one side of them.
+- **Point right at them.** That used to make you crawl, or stand still beside them without mending. Now it presses, on a friend who is hurt as on a creature you fight.
+- **A slip isn’t the end of it.** If you lose touch for a moment, you go on where you were and don’t begin anew.
+- **When they are well your hand can stay,** ready for the next wound. That one takes its moment to begin, as always.
+- **You don’t slide off a creature so easily either.** You have to steer clearly to one side to leave it. Running past one is as it was.
+- **Letting go is as quick as ever:** click, bring the pointer back to yourself, or steer well away.
+- **Blows, costs and how fast wounds close are as they were.**
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.116 · A moon for everybody · 2 January 2027
 
 - **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. You no longer have to become a Fighter or a Healer for it, because staying a Traveller is a way to play too.
