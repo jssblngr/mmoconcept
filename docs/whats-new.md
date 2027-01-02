@@ -9,7 +9,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
 - **The Alder men have better faces.** They are the same five men, with shorter noses, more of a jaw and a softer look.
-- **Necks are mended,** the Alders’ and the Human man’s most of all.
+- **Necks are mended,** the Alders’, the Human man’s and the Frosk men’s most of all.
 - **The plain shirt is new,** for everybody, in the colours you have. It is laced at the throat, has a belt, and sits on your own shape.
 - **It is tucked into a skirt,** short or long.
 - **Long hair and plaits lie on your shoulders.** They used to hang in the air over a shirt.

@@ -15,7 +15,7 @@ from under_fit import smooth
 from wear_clothes import ARMS, below_the_waist, shape
 from wear_moves import swung
 from wear_paint import swollen
-from wear_shirt import ironed
+from wear_shirt import ironed, laid
 
 CUFF, HEM = .890, .785        # How high the cuffs end on the drawn arm, and the skirt.
 OPEN = 1.434                  # How far down the throat is open. Below that the laces begin.
@@ -74,7 +74,7 @@ def band(b, g, shirt):
     g.band = at_, len(turn)
 
     def mend(body, v, w):
-        g.worn = ironed(g, body, draped(g, body, level(g, body, v)), at_, len(turn))
+        g.worn = laid(g, body, ironed(g, body, draped(g, body, level(g, body, v)), at_, len(turn)), at_, len(turn))
         return g.worn, striding(g, body, g.worn, w)
     g.mend = mend
 
