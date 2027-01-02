@@ -271,8 +271,11 @@ static func tuck(rig: Skeleton3D, away: bool):
 		hair.set_blend_shape_value(0,1.0 if away else 0.0)
 	drape(rig)
 
-# By item: how much of the way hair hangs down to where it would lie on a shirt (on_shirt()).
+# By item: how much of the way a plait or a tail hangs down to where it would lie on a shirt (on_shirt()).
 const STANDS_OFF := {"plate_chest":.6,"requited_chest":.6,"sun_tabard":.5}
+# Those are plaited or tied: TIED in tools/looks/hair_shirt.py, and the ones that hang. They come down in
+# front, under what stands off there. Loose hair lies down the back, further off the cloth, and goes all the way.
+const TIED := [8,13,14,17,20,24,29,38,41]
 const ON_A_CLOAK := .5
 
 # Long hair was laid on the thick cloak each figure is painted in. In clothes it is laid on the shirt
@@ -284,13 +287,16 @@ static func drape(rig: Skeleton3D):
 	if shape>=0:
 		hair.set_blend_shape_value(shape,0.0 if rig.get_meta("hooded",false) else on_shirt(rig))
 
-# How much of the way down to a shirt hair hangs: only part of it over a cloak, or over what stands
-# off the shoulders further than a shirt does, or a plait would go in under that.
+# How much of the way down to a shirt hair hangs: only part of it over a cloak, and for a plait over
+# what stands off the shoulders further than a shirt does, or it would go in under that.
 static func on_shirt(rig: Skeleton3D) -> float:
 	var gear: Array = rig.get_meta("gear",[])
 	if gear.is_empty():
 		return 0.0
 	var least := ON_A_CLOAK if gear[3]!=0 else 1.0
+	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
+	if hair==null or not hair.get_meta("cut",["",0])[1] in TIED:
+		return least
 	for piece in rig.get_children():
 		if piece.has_meta("item"):
 			least = minf(least,STANDS_OFF.get(piece.get_meta("item"),1.0))
