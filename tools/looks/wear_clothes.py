@@ -28,8 +28,10 @@ ROUND, DOWN = 1440, 512                                  # The unrolled picture:
 # ---------------------------------------------------------------- the skirts
 
 BAND = 1.043, .990                                        # Her waistband as painted: its top and where the cloth begins.
-CUT = {"skirt_short": dict(rows=13, deep=.0125, stays=-.015, room=.026, low=lambda new, k: new["ShinL"][1] + .066 * k),
-       "skirt_long": dict(rows=17, deep=.0155, stays=.07, room=.016, low=lambda new, k: new["BootL"][1] + .075 * k)}
+# top, hem: from where to where it hangs on her as painted. arm: how far down the picture a hand hangs before it. low: its hem on anybody.
+# thighs: how far above its hem they are still seen. A dress has its own line (wear_dress.py).
+CUT = {"skirt_short": dict(rows=13, deep=.0125, stays=-.015, room=.026, top=BAND[1], hem=.535, arm=.66, seam=.944, thighs=.030, low=lambda new, k: new["ShinL"][1] + .066 * k),
+       "skirt_long": dict(rows=17, deep=.0155, stays=.07, room=.016, top=BAND[1], hem=.165, arm=.40, seam=.944, thighs=.30, low=lambda new, k: new["BootL"][1] + .075 * k)}
 COLUMNS = 72
 
 
@@ -43,7 +45,7 @@ def turns(n=COLUMNS):
 def unrolled(name):
     """The painted skirt laid out flat below its band: colours (DOWN, ROUND, 3), and how far out its folds stand, -1 to 1 or so.
     Also how far from the middle it is painted, by height and way."""
-    s = painting(name, "human_f")
+    s, c_ = painting(name, "human_f"), CUT[name]
     a, _ = turns(ROUND)
     got, weight = np.zeros((DOWN, ROUND, 3)), np.zeros((DOWN, ROUND))
     v = np.linspace(0, 1, DOWN)
@@ -51,7 +53,7 @@ def unrolled(name):
     for view in ("front", "side", "back"):
         x, y = s.metres(view)
         lab = s.lab
-        cloth = s.own[view] & (lab[..., 1] < 7.5) & (lab[..., 0] > 40) & (y > .10) & (y < BAND[1] - .004)
+        cloth = s.own[view] & (lab[..., 1] < 7.5) & (lab[..., 0] > 40) & (y > .10) & (y < c_["top"] - .004)
         cloth = ndimage.binary_opening(cloth, iterations=2)
         named, n = ndimage.label(cloth)
         cloth = named == np.argmax(np.bincount(named.ravel())[1:]) + 1
@@ -63,7 +65,7 @@ def unrolled(name):
         use = np.unique(cols)
         middle = s.mid[view] + s.slid[view][0]
         top = np.nonzero(s.own[view])[0].min()
-        first = s.P.marks["sole"] - BAND[1] / s.P.metre + s.slid[view][1] + 6
+        first = s.P.marks["sole"] - c_["top"] / s.P.metre + s.slid[view][1] + 6
         seen = ndimage.binary_erosion(cloth, iterations=5)
         near = ndimage.distance_transform_edt(~seen, return_distances=False, return_indices=True)
         picture = cv2.GaussianBlur(s.rgb[near[0], near[1]], (0, 0), .8)
@@ -114,16 +116,16 @@ def unrolled(name):
     full = (full * share + soft * (1 - share))[:, 120:-120]
     # But a hand leaves its shadow and its outline: from there up it's the folds below it, once more upside down. And under the seam
     # of the hem, where the painted edge waves, the cloth from above the seam.
-    end = {"skirt_short": .66, "skirt_long": .40}[name]
+    end, seam = c_["arm"], c_["seam"]
     i = np.arange(ROUND)
     i = np.minimum(i, ROUND - i)[None]
     y = v[:, None] + .02 * np.sin(i / 23.)
     arm = smooth(190, 235, i) * smooth(560, 515, i) * smooth(end + .03, end - .03, y)
-    hem = smooth(.944, .950, v)[:, None] * np.ones((1, ROUND))
+    hem = smooth(seam, seam + .006, v)[:, None] * np.ones((1, ROUND))
     x = np.broadcast_to(np.arange(ROUND, dtype=np.float32), arm.shape)
     again = lambda to: cv2.remap(full.astype(np.float32), x, np.broadcast_to(to * (DOWN - 1), arm.shape).astype(np.float32), cv2.INTER_LINEAR)
     full = full * (1 - arm[..., None]) + again(end + .02 + (end - v[:, None]).clip(0) * .22 / end) * arm[..., None]
-    full = full * (1 - hem[..., None]) + again(.905 - (v[:, None] - .944).clip(0)) * hem[..., None]
+    full = full * (1 - hem[..., None]) + again(seam - .039 - (v[:, None] - seam).clip(0)) * hem[..., None]
     # Broad shadows towards the painted outlines aren't the cloth's own.
     light = full.mean(-1)
     pad = lambda m: np.concatenate([m[:, -400:], m, m[:, :400]], 1)
@@ -173,8 +175,7 @@ def painted_off(name):
     b = W.base("human_f")
     q = W.sprinkle(b.p, b.tris[(b.arm < .3)[b.tris].all(1)], size=.004)[0]
     c = CUT[name]
-    low = {"skirt_short": .535, "skirt_long": .165}[name]
-    ys = np.linspace(BAND[1], low, 24)
+    ys = np.linspace(c["top"], c["hem"], 24)
     a, ways = turns()
     far = slices(q, np.zeros(2), ys, ways, .012)
     at = lambda e: np.interp(np.linspace(0, 1, 24), np.linspace(0, 1, DOWN), e)
@@ -225,12 +226,12 @@ def on_band(rings, j, y):
     return at(j), W.unit(way * np.sign(way @ ((at(j) - rings[2].mean(0)) * [1, 0, 1])))
 
 
-def under_her(body, low, dressed=True):
+def under_her(body, low, dressed=True, high=.24):
     """What a skirt hangs round: the skin and the linen from the waist to its hem, as many places with weights."""
     _, (p, t, uv, flag, limb, deep) = W.under(body)
     to, _, w, k, new = W.stand(body)
     tris = W.BODIES["tris"].astype(int)
-    ok = (to[tris][..., 1].max(1) < new["Hips"][1] + .24 * k) & (to[tris][..., 1].min(1) > max(low - .10 * k, new["BootL"][1] + .02 * k)) & (W.BODIES["arm"][tris].max(1) < .3)
+    ok = (to[tris][..., 1].max(1) < new["Hips"][1] + high * k) & (to[tris][..., 1].min(1) > max(low - .10 * k, new["BootL"][1] + .02 * k)) & (W.BODIES["arm"][tris].max(1) < .3)
     q, _, ws = W.sprinkle(to, tris[ok], size=.011 * k, extra=(w,))
     # Linen is thicker than skin, and a boot than a shin.
     n = W.sprinkle(to, tris[ok], W.normals(to, tris), size=.011 * k)[1]
@@ -262,7 +263,7 @@ def skirt(name):
     g.add(p, t, corner, uv, gap=np.repeat(out * .8, COLUMNS), arm=0, reach=.06, stiff=.8, hang=.35, **CLOTH)
     # What hangs, on her as she is painted.
     cloud = W.sprinkle(b.p, b.tris[(b.arm < .3)[b.tris].all(1)], size=.004)[0]
-    low = {"skirt_short": .535, "skirt_long": .165}[name]
+    low = c["hem"]
     rows = hangs(name, "human_f", top[-1], cloud, 1., low, .006)
     turned = lambda rows, k: np.concatenate([rows, rows[-1:] + inward(rows) * .012 * k + [0, .004 * k, 0], (rows[-1:] + rows[-2:-1]) / 2 + inward(rows) * .007 * k])
     all_ = turned(rows, 1.)
@@ -367,41 +368,44 @@ def skirt(name):
     outer = ~((c_ < 2 * COLUMNS).any(1) | ((c_ >= n0 + len(rows) * COLUMNS) & (c_ < n0 + len(all_) * COLUMNS)).any(1))
     g.light = light
 
-    def hide(body, mid, v):
-        """The skin and linen that would come through the cloth at any step. All the rest of them stays, whoever looks from below.
-        A Frosk's stride takes her feet out in front of a long hem: without her shins they would float."""
-        who, rows, w = g.hung
-        assert who == body
-        p, t, held, _ = shape(W.A / "under" / (body + ".glb"))
-        _, _, _, k, new = W.stand(body)
-        low = rows[-1, :, 1].min()
-        one = W.together(p, 4)
-        some = (p[:, 1] < rows[0, :, 1].min() - .004 * k) & (p[:, 1] > low + (c["stays"] + (.22 if name == "skirt_long" and body == "thoom_f" else 0)) * k) & (held[:, -1] < .15) & (held[:, ARMS].sum(1) < .1)
-        bad = np.zeros(one.max() + 1, bool)
-        bad[one[np.nonzero(some)[0][pokes(body, p[some], held[some, :-1], rows, w, .0035 * k)]]] = True
-        near = W.links(t, len(p), one)
-        bad = (near @ bad.astype(float) > 0) | bad                            # And those beside them.
-        inside = np.zeros(len(p), bool)
-        inside[some] = True
-        # And the waistband of her linen, which is as high as this one.
-        y = p[t][..., 1]
-        sort = W.under(body)[1][3][:, 1]
-        # Nor the outside of her shorts: under a shirt the skirt is slimmer than they are. Between her legs they stay.
-        q, _ = under_her(body, low, False)
-        mid_ = (rows[0].min(0) + rows[0].max(0)) / 2
-        ys = np.linspace(low, rows[0, :, 1].max(), 40)
-        far = slices(q, mid_[[0, 2]], ys, ways, .012 * k)
-        d = p - mid_
-        turn = (np.pi - np.arctan2(d[:, 0], -d[:, 2])) / (2 * np.pi) * COLUMNS
-        edge = ndimage.map_coordinates(far, [np.interp(p[:, 1], ys, np.arange(40)), turn % COLUMNS], order=1, mode="grid-wrap")
-        outside = np.hypot(d[:, 0], d[:, 2]) > edge - .008 * k
-        high = p[:, 1] > low + (.030 if name == "skirt_short" else .30) * k          # And of her thighs, for the same reason.
-        return outside[t].any(1) & ((sort == 1) | high[t].all(1)) & inside[t].all(1) | (bad[one] & inside)[t].any(1) & inside[t].all(1) | (sort == 1) & (y.max(1) < rows[0, :, 1].max() + .03 * k) & (y.max(1) > rows[0, :, 1].min() - .07 * k)
-    g.hide = hide
+    g.hide = lambda body, mid, v: inside(name, body, g.hung)
     g.deep = 1.7
     g.spares = hands
     g.finish = lambda m: colours(g, name, m)
     return g
+
+
+def inside(name, body, hung):
+    """The skin and linen that would come through the cloth at any step. All the rest of them stays, whoever looks from below.
+    A Frosk's stride takes her feet out in front of a long hem: without her shins they would float."""
+    c, (who, rows, w) = CUT[name], hung
+    assert who == body
+    p, t, held, _ = shape(W.A / "under" / (body + ".glb"))
+    _, _, _, k, new = W.stand(body)
+    low = rows[-1, :, 1].min()
+    one = W.together(p, 4)
+    some = (p[:, 1] < rows[0, :, 1].min() - .004 * k) & (p[:, 1] > low + (c["stays"] + (.22 if c["thighs"] > .1 and body == "thoom_f" else 0)) * k) & (held[:, -1] < .15) & (held[:, ARMS].sum(1) < .1)
+    bad = np.zeros(one.max() + 1, bool)
+    bad[one[np.nonzero(some)[0][pokes(body, p[some], held[some, :-1], rows, w, .0035 * k)]]] = True
+    near = W.links(t, len(p), one)
+    bad = (near @ bad.astype(float) > 0) | bad                            # And those beside them.
+    within = np.zeros(len(p), bool)
+    within[some] = True
+    # And the waistband of her linen, which is as high as this one.
+    y = p[t][..., 1]
+    sort = W.under(body)[1][3][:, 1]
+    # Nor the outside of her shorts: under a shirt the skirt is slimmer than they are. Between her legs they stay.
+    q, _ = under_her(body, low, False)
+    ways = turns()[1]
+    mid_ = (rows[0].min(0) + rows[0].max(0)) / 2
+    ys = np.linspace(low, rows[0, :, 1].max(), 40)
+    far = slices(q, mid_[[0, 2]], ys, ways, .012 * k)
+    d = p - mid_
+    turn = (np.pi - np.arctan2(d[:, 0], -d[:, 2])) / (2 * np.pi) * COLUMNS
+    edge = ndimage.map_coordinates(far, [np.interp(p[:, 1], ys, np.arange(40)), turn % COLUMNS], order=1, mode="grid-wrap")
+    outside = np.hypot(d[:, 0], d[:, 2]) > edge - .008 * k
+    high = p[:, 1] > low + c["thighs"] * k          # And of her thighs, for the same reason.
+    return outside[t].any(1) & ((sort == 1) | high[t].all(1)) & within[t].all(1) | (bad[one] & within)[t].any(1) & within[t].all(1) | (sort == 1) & (y.max(1) < rows[0, :, 1].max() + .03 * k) & (y.max(1) > rows[0, :, 1].min() - .07 * k)
 
 
 @lru_cache(None)
@@ -409,7 +413,7 @@ def tops():
     """How high everything ends that is worn over a skirt, by its folder and body, at rest. painted: the tunics."""
     out = {}
     for path in [None, *sorted(p.parent for p in W.OUT.glob("*/about.json"))]:
-        if path and (json.loads((path / "about.json").read_text())["slot"] != "Shirt" or not all((path / (b + ".glb")).exists() for b in W.WOMEN)):
+        if path and ((told := json.loads((path / "about.json").read_text()))["slot"] != "Shirt" or told.get("dress") or not all((path / (b + ".glb")).exists() for b in W.WOMEN)):
             continue
         told = out[path.name if path else "painted"] = {}
         for body in W.WOMEN:

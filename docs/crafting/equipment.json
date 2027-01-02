@@ -7,10 +7,11 @@
 		"boiled": {"title": "Boiled leather", "by": "Leatherworking", "depth": "maker", "in": {"wholehide": 1, "wax": 1, "tanbark": 2}, "makes": 1, "min": 20, "rest": "three real days in the vat, then wax", "for": "Jerkins and boots"}
 	},
 	"sets": [
-		{"title": "Clothing", "pictures": {"fine-shirt": "The fine shirt", "skirts": "Both skirts", "clothes": "Quilted coat, felt hat and ankle wraps"}, "note": "Anybody can own these. They are looks only, but for the quilted coat.", "pieces": {
+		{"title": "Clothing", "pictures": {"fine-shirt": "The fine shirt", "dress": "The common dress", "skirts": "Both skirts", "clothes": "Quilted coat, felt hat and ankle wraps"}, "note": "Anybody can own these. They are looks only, but for the quilted coat.", "pieces": {
 			"fine_shirt": {"title": "Fine shirt", "slot": "Shirt", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"linen": 3, "thread": 2, "scales": 2}, "min": 25, "dyed": true, "does": "A button-down with a collar. Creator's wish"},
 			"skirt_short": {"title": "Short skirt", "slot": "Pants", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 2, "thread": 1, "scales": 0.5}, "min": 15, "dyed": true, "does": "Ends just above the knees. Creator's wish"},
 			"skirt_long": {"title": "Long skirt", "slot": "Pants", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 4, "thread": 2, "scales": 0.5}, "min": 25, "dyed": true, "does": "To the ankles. Creator's wish"},
+			"common_dress": {"title": "Common dress", "slot": "Shirt", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"linen": 6, "thread": 3}, "min": 40, "dyed": true, "does": "To the ankles, short sleeves, a low neck. Nothing worn on the legs is seen with it. Creator's wish"},
 			"quilted_coat": {"title": "Quilted coat", "slot": "Shirt", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"padding": 6, "linen": 4, "thread": 4, "straps": 1}, "min": 90, "dyed": true, "does": "What goes under metal, worn by itself. The one bit of protection anybody can work toward in a month"},
 			"felt_hat": {"title": "Felt hat", "slot": "Head", "who": "crowned", "by": "Tailoring", "depth": "new", "in": {"wool": 4, "soap": 1}, "min": 15, "dyed": true, "does": "A broad brim against rain and opinions"},
 			"ankle_wraps": {"title": "Ankle wraps", "slot": "Boots", "who": "everyone", "by": "Tailoring", "depth": "new", "in": {"linen": 1, "thread": 1}, "min": 8, "dyed": true, "does": "Linen wound round the shins, the feet left free. So that Halflings and Frosk have something for that place too"}

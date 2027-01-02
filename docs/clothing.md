@@ -196,7 +196,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 *Since 25 December. [wear_shirt.py](../tools/looks/wear_shirt.py) is the worked example, about a hundred lines.* Everything in the standard above still holds; this does most of it by itself.
 
-1. **A painted sheet** in `docs/art/concepts/equipment`: the flat sheet of the Human man (skirts: the woman) with something put on him, and nothing else moved. Those for leather, mail, plate, the Requited, the shirt and the skirts are there.
+1. **A painted sheet** in `docs/art/concepts/equipment`: the flat sheet of the Human man (skirts: the woman) with something put on him, and nothing else moved. Those for leather, mail, plate, the Requited, the shirt, the skirts and the dress are there.
 2. **A module `tools/looks/wear_<set>.py`** with a list `GARMENTS`. Each function makes one `Garment` in the stance of the painting, in metres. It's then carried to all fourteen bodies by the anatomy they share, pushed clear of what is under it, hung on their bones, fitted under the cloaks and painted from the sheet.
 3. **`python3 tools/looks/wear.py <set> [bodies] [garments] [--draft | --shape | --paint]`** writes `game/art/worn/<garment>`. Then `godot --headless --import`.
 4. **An item** in [items.json](../game/data/items.json) with `cut` (the folder), and if it needs them `dye`, `only`, `band`, `soon`. All planned ones are there already.
@@ -351,7 +351,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 **Known flaws**
 - **Running in the short skirt,** a kneecap may show through just above the hem when the knee is highest, a little more with a shirt over it.
-- **Running in the long skirt,** the sole of the foot that is kicked up may show through behind. Boots and wraps are only drawn below its hem (`worn.gd`), or they'd come through it.
+- **Running in the long skirt,** the sole of the foot that is kicked up may show through behind. Boots and wraps are only drawn below its hem (`worn.gd`), or they'd come through it. Until 2 January the hide boots everybody starts in did come through: they are part of the painted figure, and now end there as well (`under.gd`).
 - **The Frosk woman's shins show in front of the long skirt at a run:** her stride is longer than the cloth, and without them her feet would float. A speck of her shows at the back of the waistband.
 - **At a run** a raised thigh in trousers may show through the coat just above its hem.
 - **The coat over a skirt** pinches the skirt at mid thigh, and it flares out again below.
@@ -364,6 +364,36 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - Skirts made now know the hem of every shirt there is. **After a new shirt, build both skirts again,** or theirs is taken to end where the painted tunic does.
 - `swung()` in wear_moves.py gives the weights for anything that hangs round both legs. After new clips run `wear_moves.py` first.
 - What `Garment.hide` leaves out must spare the fingers, which have bones of their own and hang beside a hip.
+
+### The common dress
+
+![The common dress on all seven women: undyed, and in madder and woad](art/clothing/dress.jpg)
+
+*Since 2 January 2027. The creator: "a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able." Made by [wear_dress.py](../tools/looks/wear_dress.py) from [the painting](art/concepts/equipment/dress.jpg). Tested on Linux, not on a Mac. Only looks, and nobody can come by it yet: solo, **All clothes** on the development panel (**Shift+F12**), then **Shirt** on the character page.*
+
+| Piece | Who | Triangles | |
+| --- | --- | ---: | --- |
+| **Common dress** | women | 6,702 | To the ankles, sleeves to above the elbow, a round low neck, gathered at the waist |
+
+- **It goes where a shirt goes.** Trousers or a skirt stay on, and are not drawn while she wears it. Take the dress off and there they are. Boots and wraps show below the hem.
+- **One garment for all seven,** fitted to each body: bust, waist, hem and the ends of the sleeves are her own.
+- **The neck is as low as the bodies allow.** Under the linen band round the chest there is no skin, so the neckline ends just above it on each of them. Lower means seven bodies painted anew.
+- **The skirt is the long skirt's,** and moves with her legs as that does.
+- **It takes a dye like the rest.** Undyed, in madder and in woad are there to try. Undyed it is 0.49 bright, where a healer's linen is 0.95.
+- **Waist and skirt are one cloth in one colour.** The painter's broad shadows are taken out, or they would stay where they are when she turns.
+
+**Known flaws**
+- **At a run** the foot that is kicked up may show its sole behind, as in the long skirt. The Halfling's and the Frosk's bare shins come out in front of the cloth.
+- **On the Dwarf at a run** a small notch of skin shows at the edge of the neck, by one shoulder.
+- **In a cloak** the edge of the neck is a little uneven in the opening, seen close up. On the Minou a speck of the dress may come through the ember cloak by the arm.
+- **Under the arm** is a short dark line in the picture, on everybody.
+- **From behind** the hems of the sleeves have small nicks on some of them.
+- **Not tried** with Hanna's wraps, the felt hat or the armour's gloves.
+
+**For the next set**
+- `Garment.sinks` lets cloth beside bare skin go further in under a cloak than that skin does. Without it a low neck comes through the cloak.
+- A garment that leaves skin bare where others cover it says so in `Garment.spares`, or the rule for armpits hides it.
+- `Garment.told["dress"]` is what tells the game that nothing on the legs is seen with a garment.
 
 ### The four finds
 

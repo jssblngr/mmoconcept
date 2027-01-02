@@ -95,6 +95,9 @@
 		"skirt_long": {"title": "Long skirt", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "d9caa2", "cut": "skirt_long", "only": "f", "soon": true},
 		"skirt_long_madder": {"title": "Long skirt, madder", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "9c3524", "cut": "skirt_long", "dye": "9c3524", "only": "f", "soon": true},
 		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true},
+		"common_dress": {"title": "Common dress", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "d9caa2", "cut": "common_dress", "only": "f", "soon": true},
+		"common_dress_madder": {"title": "Common dress, madder", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "9c3524", "cut": "common_dress", "dye": "9c3524", "only": "f", "soon": true},
+		"common_dress_woad": {"title": "Common dress, woad", "slot": "Shirt", "note": "To the ankles, with the sleeves short for work. What you wear under it is your own affair.", "color": "2c5787", "cut": "common_dress", "dye": "2c5787", "only": "f", "soon": true},
 		"bailiffs_reds": {"title": "Red undersuit", "slot": "Shirt", "note": "Eight buttons. Somebody is still looking for it.", "color": "b3231a", "cut": "fine_shirt", "dye": "b3231a", "rare": true}
 	},
 	"barred": {"Boots": ["halfling","thoom"], "Head": ["thoom","fen"]},
