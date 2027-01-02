@@ -21,3 +21,5 @@ somebody will notice when they play, in plain words. Leave out what only we can 
 - **Mantles and capes are no longer for sale.** If you have one, it is yours to keep. Vey pays you ten glints for the secret of Iri’s red instead.
 - **Larger packs are something to save up for:** 200 glints for the canvas pack, 800 and four hound hides for the hide pack. The one you have stays as it is.
 - **When your training materials run out, the log tells you.**
+
+This update is larger than most will be, about 300 MB, because of all the new hair and faces.
