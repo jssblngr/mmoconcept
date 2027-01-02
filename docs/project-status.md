@@ -4,15 +4,15 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.119 · Three more of everybody · 2 January
 
-**Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each."
+**Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Of the first pictures: "some of those necks are way messed up." They were the ones [the next section](#after-0118--a-new-shirt-and-faces-for-the-alder-men--2-january) mends, so this is built on top of it, and the three new Alder men got the jaw and the neck the first five got there.
 
-**On the branch `claude/laughing-planck-3w89x2`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118. Older saves open as they are.
+**On the branch `claude/laughing-planck-3w89x2`,** not on `main` yet. It has all of `claude/friendly-cray-igmzta` in it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118. Older saves open as they are.
 
 ![Forty-two new faces](art/looks/faces/later.jpg)
 
 - **Forty-two new faces,** 6, 7 and 8 for all fourteen bodies, made the way the first seventy were. [Who they are](art/looks/faces/README.md#who-they-are).
 - **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
-- **Nobody who has a face gets another,** and the first seventy look exactly as they did.
+- **Nobody who has a face gets another,** and the seventy there were stay as they are.
 - **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
 - [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0119--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0119--three-more-of-everybody)
 

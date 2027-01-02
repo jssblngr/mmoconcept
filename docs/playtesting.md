@@ -3767,6 +3767,20 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.119 · Three more of everybody
+
+Version 0.119.0, protocol 110, archive 36, tile check `d86ef9b6f557`. [Who they are](art/looks/faces/README.md#who-they-are) · [What was decided](decisions.md#2-january--eight-faces)
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler and go to the mirror.** Take each people in turn, man and woman, and look at the last three faces. Are they people you would play? Is anybody too much like one of the first five?
+2. **Are eight pictures in a row easy to choose from,** or too small?
+3. **The three new Dwarves:** do their beards suit them? And Prim's pearls, and Generous's curled horns?
+4. **On deck, in the plain shirt,** zoom right in on two or three of them. Look at the neck from the front, both sides and behind. Then take the shirt off.
+5. **Shift+F12, Next look** steps through them. Put a hood up, and a helm on.
+6. **Load somebody you had.** Is it still the face you chose?
+
+@@RESULTS@@
+
 ## After 0.118 · A new shirt, and faces for the Alder men
 
 Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)

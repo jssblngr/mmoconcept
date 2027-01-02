@@ -108,7 +108,7 @@ None is taken from a real person or a photograph. Number 1 of each body is the p
 | `elf_m_5` | Restless | From the far north, about 35 | Freckles, a nose that was broken once, blue eyes, copper hair with shaved sides |
 | `elf_m_6` | Dreamy | From the dry western valleys, about 25 | A wide smooth brow, sleepy dark eyes, full lips, long black hair |
 | `elf_m_7` | Sombre | Of West African forebears, past 80 | Hollow-cheeked and grave, deep-set eyes, white brows and hair |
-| `elf_m_8` | Genteel | From the green south, about 60 | Raised brows over heavy lids, a long curved nose, a small mouth, grey waves |
+| `elf_m_8` | Genteel | From the green south, about 60 | Raised brows over heavy lids, a fine curved nose, green eyes, grey waves |
 | `zo_f_1` | Assured | The woman of the painting, about 40 | Sweeping dark brows, high cheekbones, a strong jaw, a level look and a slight smile |
 | `zo_f_2` | Ruddy | A northerner, about 20 | Freckled to the crown, green eyes, a turned-up nose, copper plaits, laughing |
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
