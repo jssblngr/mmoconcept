@@ -2513,6 +2513,17 @@ Chosen for the prototype:
 
 **Left for the creator.** How much a Healer alone should learn in a day. Oswin's list, maps from your own walks, things to carry and a night at the fort are still only [ideas](review-0.118-goals.md#what-else-best-first).
 
+## 2 January · Long beards on clothes
+
+*Looks only, on `claude/bold-dijkstra-7x7zd5`. [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)*
+
+**Creator direction.** "Make long beards lie whole on top of it," of the sun tabard, and that they "still lie well on a shirt, plate, mail and the painted cloak".
+
+**Chosen for the prototype, not yet by the creator.**
+- **A shape for each kind of garment,** worked out beforehand, and not one distance for all as hair has (`STANDS_OFF`). One distance would have stood off a shirt or sunk into the tabard, and a bent head needs another than a raised one.
+- **A beard lies over a cloak's strap and brooch.** The strap used to cut across it. In the painted outfit it lies over them too.
+- **The Zo and the Halfling man got the same,** because their Long beards went in as well. The Human and the Elf didn't need it.
+
 ## 2 January · Hooked in the ring
 
 *Version 0.121.0. [How fishing plays, and what was measured](crafting/fishing.md)*

@@ -3802,6 +3802,28 @@ Version 0.122.0, protocol 113, archive 36, tile check `d86ef9b6f557`. Spoilers. 
 
 **Again with the fishing ring of 0.121 merged in:** fishing, chunking, content, picture, wire, ailing, beckon, supper, key_items, route, accounts, sharing and select, all pass. GitHub's full run then had one failure, in `tools/wisp.sh`, where two real players expected one light in the village and there are two now. The test asks the same of the fallen player's light as before, and no longer takes the village's own for it.
 
+### Long beards on clothes
+
+*After 0.122, looks only, no new version. On `claude/bold-dijkstra-7x7zd5`, not on `main` yet.* [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)
+
+**What was asked,** 2 January: "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
+
+**Mac route, five minutes,** alone (F5).
+1. **A Dwarf man at the mirror,** Canny, with the beard he comes with (To the belt). **Shift+F12, All clothes**, and put on the sun tabard. Zoom right in, from the front and both sides. Is it one beard from lip to belt?
+2. **Jovial** (Forked), then the two plaits, the Door knocker and Ring-bound. Is any plait or ring pulled out of shape?
+3. **Run, turn hard, swing, and drink something.** Does the beard go into the cloth, or stand off it?
+4. **Take the tabard off,** then plate, mail, the plain shirt, a cloak. It should settle anew each time, and lie close.
+5. **With a cloak** the beard now lies over the strap and the brooch, where the strap used to cut across it. Is that how you want it?
+6. **From your usual distance:** is anything different that you didn't want?
+
+**Here on Linux,** Godot 4.7.2. Before and after, all pass: the seven gameplay suites, `tools/life.sh`, and guise, clothes, worn, hair, cast, crowd, hooded, folk, character_studio, voyage, select, grafted_seen, indoors, leaks, company, emotes, poses, lucid, display and steady.
+
+- **New: `tests/beards.gd`,** half a minute. It looks at each man from the front as a camera would and counts how much of his beard is behind cloth or steel: each long beard on twelve outfits, and the Dwarves on the tabard with the beards they come with, standing and with the head bent. At most 1 in a hundred may be hidden, or 5 with the head bent. On `main` as it is it fails 232 times. It also changes clothes and beards and asks what the beard was told it lies on.
+- **Measured more finely,** from five sides and on 27 outfits: [before and after](art/looks/beards/README.md#measured). On the tabard half of a long beard could be hidden, and five sixths with the head bent. Now 0.3 and 3.9 in a hundred at most.
+- **Together with the Dwarf man's mended mouth** (`claude/dwarf-mouth-in-gear`) and the new hair (`claude/bold-wozniak-hotypf`), joined on trial: the same test passes, and in pictures both lips and beard are whole. The joining itself isn't pushed.
+- **Looked at in pictures:** his eight faces on the tabard from the front, three quarters and the side, standing and bent. Long beards on plate, Requited, mail, leather, the plain shirt and four cloaks. Running, swinging, drinking, leaning, and as small as in play. The Zo and the Halfling man as well. Pictures of beards on clothes: `wear` in a job of [beard_shot.gd](../tools/looks/beard_shot.gd).
+- **Not tried on a Mac,** and the frame rate isn't measured. A beard has up to twelve shapes more than before, of which two are ever in use.
+
 ## 0.121 · Hooked in the ring
 
 Version 0.121.0, protocol 112, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)

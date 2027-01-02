@@ -39,6 +39,10 @@ static func long(id: String,body: String) -> bool:
 	var folder := cut(id,body)
 	return folder!="" and about(folder).get("dress",false)
 
+# Whether what is worn on the chest is too thick for a tabard to draw in on.
+static func harnessed(worn: Dictionary,body: String) -> bool:
+	return worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
+
 static func barred(id: String,body: String) -> bool:
 	return load("res://wardrobe.gd").barred(id,body)!=""
 
@@ -86,7 +90,7 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			tucked = hair.get_meta("style",0) not in CROPPED if hair else not skeleton.has_node("FaceHair")
 		if slot=="Mantle":
 			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
-			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
+			thick = harnessed(worn,body)
 			tucked = not thick
 		if slot=="Boots" and low(body,worn)>0.0:
 			# Boots and wraps under a long skirt or a dress come through it at a run, so only what stands out below it is drawn. Her shins are left out as well.
