@@ -2397,3 +2397,14 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Running by is as it was.** From 3.5 m/s to the side the hold on a creature is the old one.
 
 The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../game/care.gd). `WIDE` is the one to turn for more or less of it.
+
+## 2 January · A plain shirt made new
+
+*After 0.117, without a new version.*
+
+**Creator direction.** "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome", in place of mending the one there was. And of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?"
+
+**Chosen for the prototype, not yet by the creator.**
+- **One shirt in every colour.** All plain dyes and the healer's linen are the same cut, so a dye stays only a colour. It has a belt and a laced slit, after the sheet it was painted from.
+- **Only the plain shirt is tucked in.** The fine shirt and the quilted coat are cut to hang, and would each need a second shape.
+- **Hair goes half-way down over a cloak** and not all the way. All the way it sinks into the cloth, and not at all it stands out in front.

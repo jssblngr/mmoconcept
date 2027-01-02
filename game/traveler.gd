@@ -1265,6 +1265,11 @@ func turn_bone(bone: int,to: Quaternion,amount: float):
 func let_hands_hang(run: float):
 	var calm: float = (1.0-float(tree.get("parameters/Attack/blend_amount")))*(1.0-float(tree.get("parameters/Down/blend_amount")))
 	var lifted: float = smoothstep(0,1,_raised) if torch else 0.0
+	# At a walk the arms swing clear by themselves for the most part, and at a run altogether.
+	var aside: Array = skeleton.get_meta("aside",[0.0,0.0])
+	var stands: float = calm*(1.0-run)*(1.0-.4*float(tree.get("parameters/Move/blend_amount")))
+	Painted.hold_aside(self,"L",aside[0]*stands)
+	Painted.hold_aside(self,"R",aside[1]*stands)
 	Painted.let_hang(self,"R",calm*(1.0-held.Sword)*(0.0 if tool else 1.0-lifted if torch_hand=="Right" else 1.0),run)
 	Painted.let_hang(self,"L",calm*(1.0-held.Moonstone)*(0.0 if bow or acting and acting.holds else 1.0-lifted if torch_hand=="Left" else 1.0),run)
 

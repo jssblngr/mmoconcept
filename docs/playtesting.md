@@ -3765,6 +3765,23 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.117 · A new shirt, and faces for the Alder men
+
+Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler, an Alder man.** Look at all five faces at the mirror. Is there one you would play?
+2. **On deck, in the plain shirt,** zoom right in. Look at his neck from the front, both sides and behind. Then take the shirt off.
+3. **The same for a Human man and an Alder woman.** Shift+F12, **Next look** steps through them.
+4. **A Halfling woman with Two plaits, then Shoulder plait and Loose waves.** Do they lie on her shoulders? Put on a cloak and look again. Run, and turn hard.
+5. **Any woman in a shirt and the long skirt, then the short one** (**All clothes**). Is the shirt tucked in as you meant?
+6. **A Frosk woman in both skirts.** Are both her hands there, standing and walking? Do anybody's arms look held out too far?
+- *If there is time:* a Knott man with long hair, which still spreads a little. And plaits over plate.
+
+- **The whole run, 150 suites, on Linux with Godot 4.7.2:** 149 passed. `clothes` counted a Minou man's tail as skin showing through his clothes, and allows for the tail now. After that, and after the arms were moved, 31 suites once more, 0 failures: the seven gameplay suites, clothes, worn, hair, guise, poses, character_studio, crowd, voyage and the rest that has to do with bodies. `tools/life.sh` and `tools/shared.sh` as well. Before the change: GitHub's full run on `main`.
+- **`tests/worn.gd` and `tests/clothes.gd` were changed with it:** a plain dye is a garment of its own now, so it no longer comes off to the painted tunic. New: the shirt goes into a skirt and out again, hair lies on a shirt and half-way on a cloak, and no hand is in the cloth. That last one fails without the change.
+- **Looked at in pictures:** all fourteen in the new shirt from the front and behind, still and running. Every neck in several shirts, and under two cloaks. All seven women in both skirts. Plaits and loose hair over the shirt, three cloaks, plate and a tabard. Hands standing, walking, running, with a sword and a torch, on the Frosk and the Halfling woman.
+
 ## 0.117 · Holding on
 
 Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)

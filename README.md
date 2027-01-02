@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.117 · A new shirt, and faces for the Alder men.** A plain shirt made new for everybody, tucked into skirts. Better faces for the Alder men, whole necks, and long hair that lies on your shoulders.
+
 **0.117 · Holding on.** It is easier to stay on a creature you fight, and much easier to keep your hand on a friend you mend. Just point at them.
 
 **0.116.1 · Half for fish.** Nib and Marl pay half of what they did for fish: ten small ones make a glint.

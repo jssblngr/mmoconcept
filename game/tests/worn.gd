@@ -150,6 +150,7 @@ func run():
 	gowns()
 	finds()
 	tucked()
+	hands()
 	rules()
 	print("Worn: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
@@ -283,6 +284,77 @@ func gowns():
 	b.body = "elf_m"
 	b.bag["common_dress"] = 1
 	check(not b.change("common_dress",false) and b.worn.Shirt!="common_dress","a dress is for women")
+
+# How much of each hand, left and right, is inside what hangs on the hips, as somebody stands now. tools/looks/hands_aside.gd asks too.
+static func in_cloth(actor: Node3D) -> Array:
+	var rig: Skeleton3D = actor.skeleton
+	var wide := {}  # How far out the cloth is, by height and by how far forward.
+	for slot in ["WornPants","WornShirt"]:
+		if rig.has_node(slot):
+			for p in stood(rig.get_node(slot),rig,false):
+				var at := Vector3i(roundi(p.y/.02),roundi(p.z/.025),signi(roundi(p.x*1e5)))
+				wide[at] = maxf(wide.get(at,0.0),absf(p.x))
+	var inside := [0.0,0.0]
+	var all := [0,0]
+	for p in stood(rig.get_node("Under"),rig,true):
+		var side := int(p.x>0)
+		var out := 0.0
+		for y in [-1,0,1]:
+			for z in [-1,0,1]:
+				out = maxf(out,wide.get(Vector3i(roundi(p.y/.02)+y,roundi(p.z/.025)+z,signi(roundi(p.x*1e5))),0.0))
+		all[side] += 1
+		inside[side] += float(out>absf(p.x))
+	return [inside[0]/maxi(all[0],1),inside[1]/maxi(all[1],1)]
+
+# Where the corners of a piece are as somebody stands now: those of the hands, or all but those of the arms.
+static func stood(piece: MeshInstance3D,rig: Skeleton3D,hands: bool) -> Array:
+	var arrays := piece.mesh.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var n := bones.size()/at.size()
+	var moves := []
+	var counts := []
+	for i in piece.skin.get_bind_count():
+		var bone := piece.skin.get_bind_bone(i)
+		bone = bone if bone>=0 else rig.find_bone(piece.skin.get_bind_name(i))
+		moves.append(rig.get_bone_global_pose(bone)*piece.skin.get_bind_pose(i))
+		var part := rig.get_bone_name(bone).left(-1).rstrip("0123456789")
+		counts.append(float(part in (["Hand","Thumb","Index","Middle","Ring","Little"] if hands else ["Arm","Elbow","Roll","Hand"])))
+	var drawn := {}
+	for i in arrays[Mesh.ARRAY_INDEX]:
+		drawn[i] = true
+	var out := []
+	for i in drawn:
+		var share := 0.0
+		var p := Vector3.ZERO
+		for k in n:
+			share += weights[i*n+k]*counts[bones[i*n+k]]
+			p += weights[i*n+k]*(moves[bones[i*n+k]]*at[i])
+		if share>.9 if hands else share<.4:
+			out.append(p)
+	return out
+
+# Hands hang outside what is on the hips. The creator found a Frosk's left one inside her skirt.
+func hands():
+	var still = preload("res://player.gd").new()
+	for body in Book.BODIES:
+		if body in Book.VEILED:
+			continue
+		var actor := Traveler.new()
+		actor.set_body(body)
+		actor.geared = true
+		root.add_child(actor)
+		actor.set_guise(Guise.plain(body))
+		for outfit in [["flax","slate"],["fine_shirt","slate"],["quilted_coat","slate"],["flax","skirt_short"],["flax","skirt_long"],["common_dress",""]]:
+			if Book.barred(outfit[0],body) or outfit[1]!="" and Book.barred(outfit[1],body):
+				continue
+			actor.dress("","",outfit[0],outfit[1],"",false,false,"")
+			for i in 5:
+				actor.pose(Vector2.ZERO,1.0/60,still,false)
+			var inside := in_cloth(actor)
+			check(inside.max()<.06,"both hands of %s are outside %s: %s" % [body," and ".join(outfit),inside])
+		actor.free()
 
 func rules():
 	var healers := Book.new()

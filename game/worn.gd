@@ -13,6 +13,11 @@ const DEEP := .09            # as in tools/looks/wear.py
 # What lies over what, so that the one under it can draw in: trousers in boots, sleeves in gloves.
 const OVER := {"Pants":"Boots","Shirt":"Gloves"}
 const CROPPED := [1,4,14,21,22]  # Hair (hair.gd STYLES) too short to hold a pin. A cord does it there (tools/looks/wear_finds.py).
+# How far each arm is held from the side so that the hand hangs outside what is worn, in degrees: left and right over
+# trousers, and left and right over a skirt or a dress. The left one hangs further in, in every clip. Who isn't here has
+# room enough. tools/looks/hands_aside.sh measures it, for a new garment on the hips or a new body.
+const ASIDE := {"human_m": [4,2], "human_f": [4,2,6,4], "elf_m": [3,1], "elf_f": [3,1,5,3], "dwarf_m": [4,0], "dwarf_f": [2,0,4,1],
+	"halfling_m": [4,1], "halfling_f": [3,3,7,6], "zo_f": [0,0,1,1], "thoom_f": [7,4,9,5], "fen_m": [2,0], "fen_f": [1,0,2,0]}
 static var _low := {}
 static var _about := {}
 static var _cut := {}
@@ -44,6 +49,7 @@ static func about(folder: String) -> Dictionary:
 
 # worn: slot to item id, only those that have a cut. gear: Painted.dye()'s, for what else is on.
 static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array):
+	skeleton.set_meta("aside",aside(body,worn))  # traveler.gd let_hands_hang()
 	var files := {}
 	for slot in worn:
 		files[slot] = cut(worn[slot],body)+"/"+body+("_tucked" if slot=="Shirt" and tucks(body,worn) else "")
@@ -95,6 +101,11 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 # (tools/looks/wear_laced.py tucked_in), and hides as much of the body: what it no longer covers, the skirt does.
 static func tucks(body: String,worn: Dictionary) -> bool:
 	return worn.has("Shirt") and worn.has("Pants") and about(cut(worn.Pants,body)).has("tops") and body in about(cut(worn.Shirt,body)).get("tucked",[])
+
+static func aside(body: String,worn: Dictionary) -> Array:
+	if not ASIDE.has(body) or not worn.has("Shirt"):
+		return [0,0]
+	return ASIDE[body].slice(2) if low(body,worn)>0.0 else ASIDE[body].slice(0,2)
 
 # How low a skirt or a dress hangs at rest, or 0 without one. under.gd asks as well, for the boots painted on the figure.
 static func low(body: String,worn: Dictionary) -> float:

@@ -348,7 +348,8 @@ func run():
 				check(rig.has_node("Under") and bound(rig.get_node("Under"),rig),"%s %d is there without them" % [body,face])
 				# Of the painted clothes only boots are left on anybody, and some have none.
 				check(corners(rig.get_node("Outfit"))==3 and (clothed>3)!=(body in Under.BAREFOOT),"%s %d has taken them off" % [body,face])
-				check(shows<corners(rig.get_node("Under"))*(.7 if body in Under.BAREFOOT else .5),"%s %d shows little of it in all their clothes" % [body,face])
+				# Trousers are of this figure too. Bare feet show as well, and a tail.
+				check(shows<corners(rig.get_node("Under"))*(.7 if body in Under.BAREFOOT else .55 if rig.find_bone("Tail1")>=0 else .5),"%s %d shows little of it in all their clothes: %d of %d" % [body,face,shows,corners(rig.get_node("Under"))])
 				check(corners(rig.get_node("Face"))<whole_head(rig) and corners(rig.get_node("Face"))==neck,"%s %d with a neck that ends on the shoulders, in a shirt or out of it" % [body,face])
 				var gap := off_neck(rig,body)
 				check(gap.x<.001 and gap.y<.002,"%s %d ends on the neck, not %.1f mm below it and %.1f mm off" % [body,face,gap.x*1000,gap.y*1000])
@@ -368,7 +369,8 @@ func run():
 				actor.set_guise(next)
 				var legs := corners(rig.get_node("Under"))
 				actor.dress("","","rust","","")
-				check(corners(rig.get_node("Under"))<legs and corners(rig.get_node("Under"))>shows and corners(rig.get_node("Face"))==neck,"%s %d only the legs" % [body,face])
+				# Trousers without boots are of the body's own figure, so on bare feet there is less of it than with them on.
+				check(corners(rig.get_node("Under"))<legs and (corners(rig.get_node("Under"))>shows or body in Under.BAREFOOT) and corners(rig.get_node("Face"))==neck,"%s %d only the legs: %s" % [body,face,[corners(rig.get_node("Under")),legs,shows,corners(rig.get_node("Face")),neck]])
 				actor.dress("","","","oat","")
 				var hose := kinds(rig.get_node("Under"))
 				check(hue(rig.get_node("Under").material_override,"trousers")==Tailoring.DYES.oat and 2 in hose and not 1 in hose,body+" in trousers alone")

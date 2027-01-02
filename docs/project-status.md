@@ -2,6 +2,22 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.117 · A new shirt, and faces for the Alder men · 2 January
+
+**Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
+
+**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.117.0, no save, and nobody has to update together.
+
+![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
+
+- **The five Alder men were made again.** They had missed what later faces got: [what was done](art/looks/faces/README.md).
+- **Necks:** the Alder man's, the Human man's, the Alder woman's and the Halfling woman's. No collar leaves pale chips of throat out any more, on anybody.
+- **One plain shirt for all fourteen bodies,** under every plain dye and the healer's linen. It goes into the waistband of both skirts.
+- **Long hair lies on what is worn:** all the way down on a shirt, part of the way over a cloak, plate or a tabard. Ribbons and beads go along.
+- **Hands hang outside the clothes.** "the frosk woman from your sheet has her left hand hidden inside the skirt": hers, and a little of everybody's left one. A flap on her left sleeve is gone too.
+- **Still open:** the fine shirt and the quilted coat hang over a skirt as before. Under a cloak the Alder man's and the Minou man's shirts stand open at the throat.
+- [How it was made, and its flaws](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#after-0117--a-new-shirt-and-faces-for-the-alder-men)
+
 ## 0.117 · Holding on · 2 January
 
 **Creator direction.** "we need to make fighting and healing a bit more sticky. hard to hold your spot against a creature or a player when healing".

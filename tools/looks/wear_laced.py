@@ -266,7 +266,7 @@ def laced():
     q = swollen(q, t, "laced_shirt", part="trunk", only=smooth(.45, .15, arm) * smooth(1.50, 1.44, q[:, 1]))
     q = swollen(q, t, "laced_shirt", part="arm", only=smooth(.55, .85, arm) * smooth(.45, .8, along))
     q = W.relaxed(q, t, b.skin, gap, 6, .35, hold=.9 * throat)
-    g = W.Garment("laced_shirt", "Shirt", "laced_shirt", over={"hose": lambda g: np.where(g.of["gap"] > .0095, .013, .005)})
+    g = W.Garment("laced_shirt", "Shirt", "laced_shirt", over={"hose": lambda g: np.where(g.of["arm"] > .3, -9, np.where(g.of["gap"] > .0095, .013, .005))})      # A wrist hangs beside the hip, and was pushed out through it.
     g.mine, g.finish, g.inside, g.even = mine, finish, 9, True
     g.face_of = lambda i: np.unique(g.tris[g.face["group"] == i])
     g.spares = lambda body: throat_of(g, body)

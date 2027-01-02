@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.117 · A new shirt, and faces for the Alder men · 2 January 2027
+
+![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
+
+- **The Alder men have better faces.** They are the same five men, with shorter noses, more of a jaw and a softer look.
+- **Necks are mended,** the Alders’ and the Human man’s most of all.
+- **The plain shirt is new,** for everybody, in the colours you have. It is laced at the throat, has a belt, and sits on your own shape.
+- **It is tucked into a skirt,** short or long.
+- **Long hair and plaits lie on your shoulders.** They used to hang in the air over a shirt.
+- **Hands hang beside a skirt,** not in it. The Frosk women’s left ones were gone altogether.
+- **Nobody has to update together.** Travelers keep everything.
+
 ## 0.117 · Holding on · 2 January 2027
 
 - **Mending holds on.** Once your hand is on a friend it stays there while they step about in a fight, and while you point somewhat to one side of them.
