@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
 
-**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
