@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Of the first pictures: "some of those necks are way messed up." They were the ones [the next section](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january) mends, so this is built on top of it, and the three new Alder men got the jaw and the neck the first five got there.
 
-**On the branch `claude/laughing-planck-3w89x2`,** not on `main` yet. It has all of `claude/friendly-cray-igmzta` in it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119. Older saves open as they are.
+**On the branch `claude/laughing-planck-3w89x2`,** not on `main` yet. It has everything in it that `main` has. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119. Older saves open as they are.
 
 ![Forty-two new faces](art/looks/faces/later.jpg)
 
@@ -20,7 +20,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
 
-**On `claude/friendly-cray-igmzta`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
