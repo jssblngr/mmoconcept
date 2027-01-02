@@ -16,6 +16,9 @@ const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
 const Refuge = preload("res://refuge.gd")
 const Barley = preload("res://barley.gd")
+const Supper = preload("res://supper.gd")
+const Ailing = preload("res://ailing.gd")
+const Hearsay = preload("res://hearsay.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
@@ -164,6 +167,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	elif id==SENDER and MAYOR in book.visits and APPROVED not in book.visits:
 		book.visits.append(APPROVED)
 		message = Content.hint("mayor_approved")
+	var teaches := false
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
@@ -171,6 +175,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		elif role and role!=book.profession and not book.heard.has(id+"/role"):
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
+			teaches = true
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id==ARCHER:
 		fill_quiver(book)
@@ -179,9 +184,18 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
 		# Whoever is missing something has that on their mind first (needs.gd).
-		var missed := Needs.on_their_mind(book,id,context.day,chance) if context.has("day") else ""
+		# Before that, whoever has been hurt (ailing.gd), and after it what they would like for supper.
+		var missed := Ailing.on_their_mind(book,id,context)
+		if not missed and context.has("day"):
+			missed = Needs.on_their_mind(book,id,context.day,chance)
+			if not missed and message==person.hello:
+				missed = Supper.on_their_mind(book,id,context.day)
 		if Coal.keeps(id) and Coal.hello(book):
 			pass
+		elif missed and teaches and missed.length()+message.length()>=Content.SAID:
+			# Both won't fit. What they teach can wait until next time; nothing else here can.
+			message = missed
+			book.heard.erase(id+"/role")
 		elif message!=person.hello:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
@@ -193,6 +207,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = brought
 	else:
 		book.visits.append(id)
+		var tale := Ailing.tale(book,id,context)
+		if tale:
+			message = tale
 	var scolding := Moonlight.scolding(book,id,context)
 	if not scolding and message!=Content.hint("mayor_approved"):
 		var remark := Earth.remark(book,id,known)
@@ -202,12 +219,16 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			remark = Fallow.remark(book,id)
 		if not remark and known:
 			remark = Barley.remark(book,id)
+		if not remark and id==SENDER:
+			remark = Angling.purse(book)
 		if remark:
 			message = remark
 	if scolding:
 		message = scolding
 	else:
-		var reminded := Earth.reminder(book,id)
+		# Nor is the shrine brought up in the middle of something longer. There is a next time.
+		var full: bool = known and message.length()+Earth.DATA.reminders.get(id,"").length()>=Content.SAID
+		var reminded := Earth.reminder(book,id) if not full else ""
 		if reminded:
 			message = reminded+" "+message
 	var more := dearer(id,context)
@@ -237,7 +258,7 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)+Barley.offers(book,id)+Tools.offers(book,id)
+	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)+Loan.offers(book,id)+Strays.offers(book,id)+Sunfire.offers(book,id)+Refuge.offers(book,id)+Barley.offers(book,id)+Hearsay.offers(book,id)+(Supper.offers(book,id,context.day) if context.has("day") else [])+Tools.offers(book,id)
 	if id==SENDER and book.could_cross(context.get("births",false)):
 		var words: Dictionary = Training.PEOPLES.crossing
 		if book.reviewing==CROSS:
@@ -467,6 +488,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return Refuge.answer(book,id,key)
 	if Barley.ours(key):
 		return Barley.answer(book,id,key)
+	if Hearsay.ours(key):
+		return Hearsay.answer(book,id,context.get("day",0),chance) if key==Hearsay.ASK else {}
+	if Supper.ours(key):
+		return Supper.answer(book,id,context.day) if key==Supper.GIVE and context.has("day") else {}
 	if key==Sunfire.KEY:
 		var what := Sunfire.answer(book,id,key)
 		return {"message":what,"review":""} if what else {}
@@ -630,6 +655,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		var arm: Dictionary = Wardrobe.Weapons.of(key)
 		if key in book.arms:
 			result.message = "You already have one."
+		elif arm.sold[id].first and book.glints>=arm.sold[id].price and not book.heard.has(id+"/"+key):
+			# What it is and isn't, before they pay for it.
+			book.heard[id+"/"+key] = [key]
+			result.message = arm.sold[id].first
 		elif book.buy_arm(id,key):
 			result.message = arm.sold[id].thanks
 			fight.log_event(arm.taken+" Press its number again for your other one.")

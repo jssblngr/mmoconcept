@@ -186,7 +186,8 @@ func start(hour: float):
 	for life in lives.values():
 		life.hour_entry = entry(life,hour)
 		life.left = since
-		turn_up(life)
+		if not life.person.fallen:
+			turn_up(life)
 		if life.hours.size()>1:
 			for part in life.hours:
 				agenda.append([part.from,life.id])
@@ -289,6 +290,8 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 	changed = look_round(dt,hour,people) or changed
 	for life in awake.values():
 		var person: Dictionary = life.person
+		if person.fallen:
+			continue             # ailing.gd
 		if life.seated>0:
 			life.seated -= dt
 			if life.seated<=0:
@@ -355,6 +358,8 @@ func turn_pages(hour: float,people: Array) -> bool:
 
 # Where the hour has them, if they are not there yet. For somebody nobody sees.
 func catch_up(life: Life,hour: float,people: Array) -> bool:
+	if life.person.fallen:
+		return false
 	var due := entry(life,hour)
 	if due==life.hour_entry and life.path.is_empty() and life.id not in seekers:
 		return false
@@ -395,6 +400,8 @@ func look_round(dt: float,hour: float,people: Array) -> bool:
 			continue
 		changed = true
 		var life: Life = near[id]
+		if life.person.fallen:
+			continue
 		var gone := since-life.left
 		if life.seated>0:
 			life.seated = maxf(life.seated-gone,.001)
@@ -464,6 +471,37 @@ func about(life: Life,name: String) -> Vector2:
 
 func room(p: Vector2,people: Array) -> bool:
 	return not people.any(func(q): return q.distance_squared_to(p)<pow(SOLID+.12,2))
+
+# They lie there from now on, and have no errands (ailing.gd).
+func fell(id: String,p: Vector2,facing: Vector2):
+	var life: Life = lives[id]
+	seekers.erase(id)
+	if search and search.id==id:
+		search = null
+	settle(life,p,facing)
+	life.seated = 0.0
+	life.spot = ""
+	life.from = ""
+	life.person["seated"] = false
+	life.person.fallen = true
+	life.person.solid = false
+	_look = 0.0
+	solidify()
+
+# And on their feet again: at once where the hour has them, if nobody sees it, or they stand
+# there for a little and then go about their day.
+func got_up(id: String,unseen: bool):
+	var life: Life = lives[id]
+	life.person.fallen = false
+	life.pause = 0.0
+	life.quiet = 30.0
+	if unseen and life.hour_entry>=0:
+		turn_up(life)
+	else:
+		life.hour_entry = -1
+		life.rest = rng.randf_range(12.0,25.0)
+	_look = 0.0
+	solidify()
 
 func solidify():
 	motion.bodies.clear()
@@ -970,7 +1008,7 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 				_script.clear()
 		return
 	for life in awake.values():
-		if life.person.apart:
+		if life.person.apart or life.person.fallen:
 			continue
 		life.quiet -= dt
 		if life.quiet>0 or held.has(life.id) or life.person.walking:
@@ -981,7 +1019,7 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 			continue
 		var beside := []
 		for id in Residents.near(life.person.place,4.2):
-			if id!=life.id and lives.has(id) and not lives[id].person.walking and not held.has(id):
+			if id!=life.id and lives.has(id) and not lives[id].person.walking and not lives[id].person.fallen and not held.has(id):
 				beside.append(id)
 		var missing: Array = Needs.mutters(life.id,floori(motion.weather.day)) if motion.weather else []
 		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent,told.keys())

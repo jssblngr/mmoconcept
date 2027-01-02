@@ -342,7 +342,7 @@ func forget(who: String):
 # Whether they have anything coming from a work, or to pay for it.
 func owed(who: String) -> bool:
 	var hand = people.get(who)
-	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty() and hand.chosen=="")
+	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty() and hand.seen.is_empty() and hand.chosen=="")
 
 # What the village will talk about, once.
 func gossip(who: String) -> Array:
@@ -356,9 +356,9 @@ func gossip(who: String) -> Array:
 # spill(items). True when anything about the traveller changed.
 func settle_up(who: String,spill: Callable) -> bool:
 	var hand = people.get(who)
-	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty() and hand.chosen==""):
+	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty() and hand.seen.is_empty() and hand.chosen==""):
 		return false
-	var wiser: bool = not (hand.taught.is_empty() and hand.spent.is_empty() and hand.chosen=="")
+	var wiser: bool = not (hand.taught.is_empty() and hand.spent.is_empty() and hand.seen.is_empty() and hand.chosen=="")
 	if hand.chosen:
 		hand.book.hook = hand.chosen
 		hand.chosen = ""
@@ -366,6 +366,10 @@ func settle_up(who: String,spill: Callable) -> bool:
 		if hand.book.bag.has(id):
 			hand.book.spend(id,1)
 	hand.spent = []
+	for mark in hand.seen:
+		if mark not in hand.book.visits:
+			hand.book.visits.append(mark)
+	hand.seen = []
 	for lesson in hand.taught:
 		hand.book.practise(lesson[0],lesson[1])
 	hand.taught = []

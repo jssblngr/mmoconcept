@@ -1,5 +1,5 @@
 {
-	"about": "The hill that used to be barley (0.119, barley.gd). keeper stands at the hole and counts the red ones. Somebody may ask whether they can help, and is thanked once for having made them fewer: with what their next lesson takes, no glints. kind is which creatures count, many how many of them, and only those that still teach somebody something. above is the one by the door: whoever it teaches nothing any more is told to look lower down (deep, lower). Nobody is ever told how many are left: waits is what the keeper says by how many it has been, [from how many on, words], in uneven steps. offer, how and tell are what the traveller says. enough is for the log when it is enough and they have been asked. learned comes with the thanks. after: how the keeper greets them from then on, now and then. fewer: how the keeper greets everybody on a day when so many (busy) have fallen. gossip is whom one can ask in the village: far for those with fewer ranks than ready, who shouldn’t go up there yet, near for the rest, since afterwards. remarks: what others say to them about it, each once. wish is how it stands among the key items. No numbers in digits. Saves remember who was asked and thanked, and how many it has been.",
+	"about": "The hill that used to be barley (0.119, barley.gd). keeper stands at the hole and counts the red ones. Somebody may ask whether they can help, and is thanked once for having made them fewer: with what their next lesson takes, no glints. kind is which creatures count, many how many of them, and only those that still teach somebody something. above is the one by the door: whoever it teaches nothing any more is told to look lower down (deep, lower). Nobody is ever told how many are left: waits is what the keeper says by how many it has been, [from how many on, words], in uneven steps. offer, how and tell are what the traveller says. enough is for the log when it is enough and they have been asked. learned comes with the thanks. after: how the keeper greets them from then on, now and then. fewer: how the keeper greets everybody on a day when so many (busy) have fallen. gossip is whom one can ask in the village: far for those with fewer ranks than ready, who shouldn’t go up there yet, near for the rest, since afterwards. remarks: what others say to them about it, each once. wish is how it stands among the key items. floors: what is under the hill, from the top (0.122). region is a floor’s id in names.json. Whoever has stood on one, walked in or crept in, can say so, and is thanked for it once, the same way. ask and begin are how it is brought up once the keeper has thanked them, wish how it stands among the key items, learned for the log. bottom is for whoever had a hand in the end of the one at the bottom (kind): thanks is how many lessons’ worth. sown and ale are what the keeper and the one in the village say to everybody for as long as she is gone. No numbers in digits. Saves remember who was asked and thanked, and how many it has been.",
 	"keeper": "holewatch",
 	"kind": "redjaw",
 	"many": 12,
@@ -44,5 +44,52 @@
 		{"who": "drillmaster", "line": "Corrie says you stood up there and let them come to you. THAT’S HOW IT’S DONE. Sorry. That’s how it’s done."},
 		{"who": "bonesetter", "line": "Nobody’s been in about their knees since yesterday. That’s your doing, I’m told. What am I meant to do all afternoon?"}
 	],
-	"wish": "A dozen fewer of the red ones"
+	"wish": "A dozen fewer of the red ones",
+	"floors": {
+		"ask": "What do they do down there?",
+		"begin": "I’ve counted them in and out for years, and I couldn’t tell you one thing they do in there. If you’re ever down the hole, don’t fight anybody on my account. Just look. Then tell me what colour it is.",
+		"wish": "What colour it is down there",
+		"learned": "Corrie writes it all down, and tells you what it means.",
+		"each": [
+			{
+				"id": "runs",
+				"region": "hive_runs",
+				"say": "It’s yellow down there. Little lights, all along the walls.",
+				"answer": "Lights. They’ve got lights. I’ve one candle, and I blow it out to save it. … Is it tidy? It’d be tidy. Is there a way further down? No. Don’t tell me. … Go on."
+			},
+			{
+				"id": "gardens",
+				"region": "hive_gardens",
+				"say": "Below that it’s green. They’re growing something.",
+				"answer": "Green light? Growing what? … Not barley, then. I’d have forgiven barley."
+			},
+			{
+				"id": "warrens",
+				"region": "hive_warrens",
+				"say": "Under that it’s red, and the big ones stand in rows.",
+				"answer": "In rows? Not doing anything? … Nobody stands in rows for nothing. You do that outside a door. So there’s somebody behind it."
+			},
+			{
+				"id": "brood",
+				"region": "hive_brood",
+				"say": "At the bottom it’s the colour of honey. There are eggs.",
+				"answer": "So that’s where my barley went. … Something down there is laying, then. Don’t go near it without five friends. I’m not asking anybody to. You know how I don’t ask."
+			}
+		]
+	},
+	"bottom": {
+		"kind": "redjaw_queen",
+		"thanks": 3,
+		"say": "She’s dead. The one at the bottom.",
+		"answer": "I know. They came out and just stood about. Nobody carried anything. … I thought I’d be glad. I am glad. There’ll be another of her. I know. You still sow.",
+		"learned": "Corrie sits you down and gives you everything in the book. All those years of it.",
+		"sown": [
+			"Mind the row. There, that one. It’s the first in years. I’ve put a string round it.",
+			"They’re going in and coming out with nothing. I’ve stopped counting. I’m watching barley not come up yet. It’s wonderful."
+		],
+		"ale": [
+			"Have a proper one. Corrie’s sown a row, so I opened the good barrel before anything could go wrong.",
+			"It’s thick tonight. Hold it up. You can’t see me through it, can you?"
+		]
+	}
 }

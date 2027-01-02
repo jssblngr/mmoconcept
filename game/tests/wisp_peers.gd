@@ -127,19 +127,25 @@ func mara():
 	net.send("say","","Thank you.")
 	await until(func(): return net.lobby.lines.any(func(l): return "Thank you" in l),"and a voice again")
 
+# The lights somebody has become. While anybody in the village is hurt there is one more by
+# the font for each of them that nobody is (beckon.gd, 0.122), and only its number tells it from
+# the others.
+func lights() -> Array:
+	return coast.drift.others.keys().filter(func(n): return n<Wisp.OURS or n>=Wisp.LOST).map(func(n): return coast.drift.others[n])
+
 func thorn():
 	await until(func(): return seen("staged"),"staged")
-	await until(func(): return not coast.drift.others.is_empty(),"a light comes into town")
+	await until(func(): return not lights().is_empty(),"a light comes into town")
 	await until(func(): return seen("arrived"),"she is there")
 	for i in 60:
 		net.play(Vector2.ZERO,1./60)
 		await physics_frame
-	check(coast.drift.others.size()==1 and not net.others.has("Mara"),"a light, and nobody's name")
-	check(coast.drift.others.values()[0].lift.find_children("*","Label3D",true,false).is_empty(),"nor one over it")
-	check(coast.drift.others.values()[0].body.point.distance_to(TOWN)<8,"where she is")
+	check(lights().size()==1 and not net.others.has("Mara"),"a light, and nobody's name")
+	check(coast.drift.others.values().all(func(l): return l.lift.find_children("*","Label3D",true,false).is_empty()),"nor one over it")
+	check(lights()[0].body.point.distance_to(TOWN)<8,"where she is")
 	check(not net.lobby.lines.any(func(l): return "Mara" in l and not "arrived" in l) and not coast.fight.events.any(func(e): return "Mara" in e),"nothing said of her")
 	net.send("say","","Hello, little light")
 	await until(func(): return seen("there") and net.others.has("Mara"),"at the body there is a name")
 	await until(func(): return coast.fight.events.any(func(e): return e.begins_with("Raised")),"he raises her",func(): return Vector2.RIGHT)
-	await until(func(): return coast.drift.others.is_empty(),"and the light is gone")
+	await until(func(): return lights().is_empty(),"and the light is gone")
 	await until(func(): return net.lobby.lines.any(func(l): return "Thank you" in l),"her voice")

@@ -692,6 +692,106 @@
 				"What’s that island?": "In {mudpool}? It used to be further left. I don’t go on about it. Nobody likes to be told where they used to be.",
 				"Who made his shawl?": "Whoever’s turn it was. He’d never ask. You can tell, though, can’t you? He’s been sitting in that draught since before there was a door."
 			}
+		},
+		"dunstan": {
+			"title": "Dunstan  ·  Barley farmer",
+			"place": [1522, 4384],
+			"look": {"body": "human_m", "face": 8, "cloth": {"outer": "8a7342", "under": "5b5138", "third": "3d3428"}, "hat": ["straw", "b6935a", "4b3a26"]},
+			"hello": "Mind the edges. The middle’s only barley, but the edges are work.",
+			"topics": {
+				"What are you growing?": "Barley. Last year, barley. I thought about oats once, and lay awake.",
+				"Is that all yours?": "As far as it’s standing up straight. Further north it was Corrie’s, before the hill got a doorstep. You can hear them at night, if you’re fool enough to listen. I’ve never missed one."
+			}
+		},
+		"pask": {
+			"title": "Pask  ·  Turnip grower",
+			"place": [1540, 4362],
+			"look": {"body": "halfling_m", "face": 8, "cloth": {"outer": "6b4a5e", "under": "8f8464", "third": "4a3d2f"}},
+			"hello": "You’re standing on one. No, left a bit. There. You can feel him, can’t you?",
+			"topics": {
+				"Are they all turnips?": "There’s one swede. I don’t know how he got in. The others have been very good about it.",
+				"What’s past the yard?": "More barley, and then less. Bristlebacks, in the rough. Go round them. They’re in no hurry to meet you, either."
+			}
+		},
+		"ebba": {
+			"title": "Ebba  ·  Ploughs",
+			"place": [1740, 4598],
+			"look": {"body": "zo_f", "face": 6, "cloth": {"outer": "4f5d6b", "under": "8b6a44", "third": "3b332c"}},
+			"hello": "If it wants lifting, say so. If it wants talking to, that’s Pask, with the turnips.",
+			"topics": {
+				"Do you pull the plough yourself?": "We had an ox. He looked at the field, and he looked at me, and he went home.",
+				"What’s north of here?": "Humming. I can feel it in the handles. I plough up as far as it starts, and then I turn round. It used to start further off."
+			}
+		},
+		"merrit": {
+			"title": "Merrit  ·  Bean rows",
+			"place": [1522, 3436],
+			"look": {"body": "elf_m", "face": 6, "cloth": {"outer": "7d8a5a", "under": "a39468", "third": "54503a"}},
+			"hello": "Sh. Listen. That’s beans, that is.",
+			"topics": {
+				"What do beans sound like?": "Like somebody about to say something. You get used to waiting.",
+				"Which way does the track go?": "South, and then it goes on being south until {tamarak}. I went once. It was very wet, and everybody was kind."
+			}
+		},
+		"bettany": {
+			"title": "Bettany  ·  Cabbages",
+			"place": [1550, 3452],
+			"look": {"body": "thoom_f", "face": 6, "cloth": {"outer": "8c4f3d", "under": "6c7552", "third": "40382d", "apron": "a59a7c"}},
+			"hello": "If you’re a stoat you can turn round. If you aren’t, good morning.",
+			"topics": {
+				"Is it a good year?": "For slugs. I’ve had words with them. I’ve had letters back, if you count the trails.",
+				"What’s further out?": "Hares, and they’re no trouble. Stoats, and they are. Bristlebacks, who don’t like anything. Keep to the track and you’ll only meet the hares."
+			}
+		},
+		"gorse": {
+			"title": "Gorse  ·  Walls and ditches",
+			"place": [1734, 3222],
+			"look": {"body": "dwarf_f", "face": 7, "cloth": {"outer": "9a7a2c", "under": "4d4a3c", "third": "352e27", "apron": "6f5b44"}},
+			"hello": "Talk while I dig. No. I’ll dig while you talk. No. Go on.",
+			"topics": {
+				"Do you ever stop?": "I stopped once. It was raining, and I didn’t care for it.",
+				"What’s the wall for?": "It keeps the field in. You’d be surprised. You turn your back, and it’s halfway to {tamarak}."
+			}
+		},
+		"yarrow": {
+			"title": "Yarrow  ·  Hunter",
+			"place": [1760, 4200],
+			"look": {"body": "fen_f", "face": 6, "cloth": {"outer": "4b5a3a", "under": "7a5a38", "third": "352f28"}},
+			"hello": "You’ve just frightened off a grouse. It’s all right. I’d missed it.",
+			"topics": {
+				"What do you hunt?": "Grouse and hare. Deer, when I feel lucky. Walk, don’t run. They can hear a run from right across the wood.",
+				"What do you do with the pelts?": "Nib has them, in the village. Nib says they’re for malt. I’ve never liked to ask."
+			}
+		},
+		"colm": {
+			"title": "Colm  ·  Sets snares",
+			"place": [1340, 4230],
+			"look": {"body": "thoom_m", "face": 6, "cloth": {"outer": "5d6552", "third": "3a352b"}},
+			"hello": "Mind your feet. No. The other feet. … Sorry. I’ve been out here a while.",
+			"topics": {
+				"Where are the snares?": "I’d tell you, if I knew. I hide them very well.",
+				"Is that the lighthouse?": "That way, and mind the edge. Cobb’s glad of company. He’ll say he isn’t."
+			}
+		},
+		"mirel": {
+			"title": "Mirel  ·  Hunts hares",
+			"place": [1320, 3560],
+			"look": {"body": "halfling_f", "face": 6, "cloth": {"outer": "7b5233", "under": "5d6a4a", "third": "3a3027"}, "hat": ["cap", "6a4a30", "3b2b1e"]},
+			"hello": "Get down! … No, you’re all right. I thought you were taller.",
+			"topics": {
+				"Any luck?": "I had one by the ears. Then it stood up. We looked at each other for a bit, and I said sorry.",
+				"What lives down here?": "Hares. Beetles, under the trees, and they’re bigger than you’d like. And gulls, who think all of it’s theirs."
+			}
+		},
+		"ivo": {
+			"title": "Ivo  ·  Hunter, he says",
+			"place": [1860, 3900],
+			"look": {"body": "human_m", "face": 6, "cloth": {"outer": "3f5a4c", "under": "94805a", "third": "473a2c"}},
+			"hello": "Hello! I’m a hunter. I’ve the bow for it and everything.",
+			"topics": {
+				"Caught anything?": "My sleeve. A gatepost, twice. I think the gatepost’s starting to limp.",
+				"Where does this road go?": "Over the river. They want paying at the bridge. I said I was only carrying the bow. They said that’d be extra."
+			}
 		}
 	}
 }

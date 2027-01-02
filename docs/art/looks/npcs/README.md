@@ -58,6 +58,23 @@ What each one says came first. Many had already said what they are. Nobody's voi
 | **Seren**, tidekeeper | Alder, about 30. Black hair to the waist, silver leaves, sea colours | One brow a little higher than the other. "Shut one eye. Now the other." |
 | **Ommet**, brain surgeon | Halfling, past 70. White curls, brows like hedges, great side whiskers, the mirror | Every self-taught surgeon should look like this |
 
+### The farms and the woods, since 0.124
+
+Ten people nobody needs for anything, so that they can fall and be raised by a Healer. All have faces of the later three, which no other resident has.
+
+| Who | Now | Why |
+| --- | --- | --- |
+| **Dunstan**, barley farmer | Human, past 70, dark, white brows, a straw hat | He drills his barley. "The middle's only barley, but the edges are work" |
+| **Pask**, turnip grower | Halfling, about 60, pink, white hair cropped short, plum | He knows every turnip, and about the swede |
+| **Ebba**, who ploughs | Knott, about 30, her head shaved to the crown, two thin plaits, slate blue | They had an ox. "He looked at the field, and he looked at me, and he went home" |
+| **Merrit**, bean rows | Alder, about 30, black hair to the shoulders, pea green | He listens to beans |
+| **Bettany**, cabbages | Frosk, mint with red eyes, an apron | She guards them by being larger than a stoat |
+| **Gorse**, walls and ditches | Dwarf, about 60, grey plaits pinned up, mustard | She does two things at once, and neither of them |
+| **Yarrow**, hunter | Minou, white with a dark mask, blue eyes, forest green | She stands so still that something nested |
+| **Colm**, who sets snares | Frosk, orange with turquoise eyes, moss | He hides them very well. He can't find them either |
+| **Mirel**, who hunts hares | Halfling, about 30, a long black plait, a brown knitted cap | "Get down! … No, you're all right. I thought you were taller" |
+| **Ivo**, hunter, he says | Human, about 25, black hair swept back, bottle green | He has hit the gatepost twice |
+
 ### Cedarhearth, the roads and Tamarak
 
 | Who | Now | Why |

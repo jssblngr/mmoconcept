@@ -1,26 +1,44 @@
-# Thrice Owed · POC 0.122.0
+# Thrice Owed · POC 0.124.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.122 · The Dwarf man's shoulders and his chin · 2 January
+## After 0.124 · The Dwarf man's shoulders and his chin · 2 January
 
 **Creator direction.** Of a picture of him in the sun tabard: "see his mouth area where clothing/armor clips through". Then: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".
 
-On `claude/dwarf-shoulders`, not on `main`. It is built on [the new hair](#0122--hair-like-hair--2-january) and goes there with it or after it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.122.0, no save, and nobody has to update together for it.
+On `claude/dwarf-shoulders`, not on `main`. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.124.0, no save, and nobody has to update together for it.
 
 ![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
 
 - **One mistake did both:** the tool that makes the bare bodies took his lips for his chin. His shoulders stood at his ears, and in clothes his face ended at his lips.
 - **His body is made again, and his clothes to fit it.** He has a neck. All eight faces have their mouth and chin.
 - **Two things came right with it:** his long beards lie on the tabard and on plate, where they went in under them, and what he wears shows in the opening of a cloak.
-- **It takes the place of `claude/dwarf-mouth-in-gear`,** which only mended the face.
-- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0122--the-dwarf-mans-shoulders-and-his-chin)
+- **It takes the place of what went to `main` with 0.123,** which only mended his face.
+- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0124--the-dwarf-mans-shoulders-and-his-chin)
 
-## 0.122 · Five more for each people · 2 January
+## 0.124 · A hand in the barley · 2 January
+
+**Creator direction.** "how will that scale for multiple players? [...] Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.124.0`, protocol 115, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.123. Older saves open as they are.
+
+![Dunstan has gone down in his barley, and his light has fetched a Healer](art/healing/fallen-farmer.jpg)
+
+- **It takes the place of "two people are hurt every day"** in 0.122. Nobody whom others need is ever hurt now.
+- **Ten new people:** three farmers in North Farms, three in South Farms, four hunters. Each has a day, a voice and two ways of falling. [Who they are](art/looks/npcs/README.md#the-farms-and-the-woods-since-0123)
+- **They fall at random times, and only while a Healer is waiting.** Alone that is after one and a half to eight minutes, four on average. With three Healers waiting the first falls after about a minute and a half. Never more of them at once than Healers who wait, and never more than six.
+- **They lie there fallen, and a Healer raises them,** as a friend. It takes a moment, so what the quest is about is the walk: between 270 and 800 m.
+- **Everybody has a light of their own.** It is the fallen one's, come to the font to fetch help. [A picture of three](art/healing/three-lights.jpg)
+- **One a day for each Healer,** worth one lesson. After it their hand passes over the others, who are left for somebody else. Two who raise together have both had theirs.
+- **If nobody comes,** neighbours fetch them in after fifty minutes, unseen. With no Healer waiting any more, after three.
+- **For the creator to say:** whether the wait is right when you are alone, whether the walk is worth it every day, and whether a Healer who has had theirs should be able to help others all the same, for nothing.
+- [Choices](decisions.md#2-january--a-hand-in-the-barley) · [How it works](technical-architecture.md#0124--a-light-for-every-healer) · [Tests and a Mac route](playtesting.md#0124--a-hand-in-the-barley)
+
+## 0.123 · Five more for each people · 2 January
 
 **Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
 
-On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made again](#0122--hair-like-hair--2-january). Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. It came with [the hair made again](#0123--hair-like-hair--2-january) and with [the Dwarf man's mouth and chin](clothing.md#the-dwarf-mans-shoulders-and-his-chin). **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122.
 
 ![One picture of each](art/looks/hair/five-more.jpg)
 
@@ -31,13 +49,13 @@ On `claude/bold-wozniak-hotypf`, not on `main`. It comes with [the hair made aga
 - **Why a version:** an older game or server comes to no harm from the new numbers, but it puts the face's own hair in their place, and a choice made there would be lost without a word.
 - **On all eight faces.** The three later ones of every body were looked at in it too.
 - **Beards moved to the mirror's second page,** because sixteen hairstyles and a Dwarf's beards no longer fitted on one.
-- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0122--five-more-for-each-people)
+- [Every one of them, how they were made and what is weak](art/looks/hair/README.md#five-more-for-each-people) · [Choices](decisions.md#2-january--five-more-for-each-people) · [Tests and a Mac route](playtesting.md#0123--five-more-for-each-people)
 
-## 0.122 · Hair like hair · 2 January
+## 0.123 · Hair like hair · 2 January
 
 **Creator direction.** "I'd like for you to improve the overall quality of hair - particularly the long hair styles. They still seem very low quality, blocky, etc. Lets make them much more hair-like. Also the first female halfling hair, the curly hair w/ the headband underneath, doesn't work or look right at all."
 
-On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not tried on a Mac. Only looks change, and it would have needed no version of its own.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Only looks change, and it would have needed no version of its own.
 
 ![Before, and now](art/looks/hair/before-and-after.jpg)
 
@@ -47,7 +65,34 @@ On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not t
 - **Curls are springs, plaits go over and under, locs are round.** The creator, of the flat curls in an early test: "this one from your test sheet does not look good at all :)"
 - **The Kerchief is right:** a band over the hairline, a fringe before it and the curls behind.
 - **The price:** hair is 4,800 triangles on average where it was 2,600, all of them drawn at any distance, as before. A whole traveller is at most about 29,700, and a townsperson with a beard and a spear 31,900: the test for them allowed 30,000 and allows 32,000 now. **The M1 Air has to say whether a crowd still runs smoothly.**
-- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0122--hair-like-hair)
+- [What was done and what is still weak](art/looks/hair/README.md#hair-by-hair) · [Choices](decisions.md#2-january--hair-like-hair) · [Tests and a Mac route](playtesting.md#0123--hair-like-hair)
+
+## 0.122 · Heard anything? · 2 January
+
+**Creator direction.** "build everything you identified", of [the review below](#after-0120--a-review-of-the-first-hundred-hours--2-january). And of the slate in the inn: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It isn't built.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.122.0`, protocol 113, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.121. Older saves open as they are.
+
+![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)
+
+- **Two people are hurt every day** (replaced in [0.124](#0124--a-hand-in-the-barley--2-january)), one in the village and one further off. A Healer mends them as they would a friend, and learns one lesson's worth from it, once a day however many they mend. Later it goes again, so there is something left for the next Healer.
+- **A small light leads Healers there,** the creator's idea. It drifts about the font and looks like any other. A Healer whose ember burns can press **E**, and follow it or leave it be. It keeps a few steps ahead, waits when they stop, and comes back when they go the wrong way. [A picture](art/healing/small-light.jpg)
+- **Six innkeepers answer "Heard anything?"** with one of 24 rumours, about somewhere new that wouldn't be the death of you. One a day each. No task and no pay.
+- **Corrie asks about the hive's four floors,** after the first job. To have stood there is enough. One lesson's worth each. After the fourth Corrie speaks of the one who lays the eggs. Whoever had a part in her end can say so, for three lessons' worth. While she is dead Corrie sows a row and Orris opens the good barrel.
+- **Four small things:** the first direction stays until it has been of use, Tarn asks about the purse, two people a day would like a particular fish, and Linnet says the short sword is quicker and no stronger.
+- **No marker, no count, no list of tasks.** What was done before counts where the game remembers it: floors you have stood on, and the Queen if at least three of you were there.
+- **For the creator to say:** whether one lesson a day is right for a Healer alone, and whether any of this feels like a theme park.
+- [Choices](decisions.md#2-january--heard-anything) · [How it works](technical-architecture.md#0122--hurt-hearsay-and-supper) · [Tests and a Mac route](playtesting.md#0122--heard-anything)
+
+## After 0.120 · A review of the first hundred hours · 2 January
+
+**Requested by the creator,** of two more reports by ChatGPT. A page to read. What it proposed is built in [0.122](#0122--heard-anything--2-january), all but the slate.
+
+- **Agreed:** people come back to try something differently or because somebody is waiting. Most of the report's first list was built in 0.119.
+- **Not agreed:** fishing. The big fish isn't too far off, it is too near. After some 8 to 18 hours at the pier nothing is left, and Tarn doesn't even know that you saw the purse.
+- **Worst off:** the Healer alone.
+- **Proposed first:** four small things, then somebody who is hurt each day.
+- [The review](review-0.120-hundred-hours.md), with four questions for the creator
 
 ## 0.121 · Hooked in the ring · 2 January
 
@@ -77,6 +122,7 @@ On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not t
 - **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
 - **Nobody who has a face gets another,** and the seventy there were stay as they are.
 - **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
+- **Since then, on `main` with 0.123:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only. [What it was](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
 - [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January
@@ -111,7 +157,7 @@ On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not t
 
 ## After 0.118 · A review of goals · 2 January
 
-**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), the rest is undecided.
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". A page to read. Its first step is built in [0.119](#0119--there-was-a-whole-hill--2-january), and the floors, the Queen, the rumours and the hurt in [0.122](#0122--heard-anything--2-january). The rest is undecided.
 
 - **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
 - **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.

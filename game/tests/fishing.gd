@@ -369,6 +369,7 @@ func old():
 			bench.run(5)
 			check(not p.goods.has("old") and not p.goods.has(""),"and never goes in a satchel")
 			check(p.news.any(func(n): return n[0]=="landed" and n[1].who=="Ann" and n[1].fish=="Old Arrears"),"the village hears of it")
+			check(Angling.SEEN in p.book.visits and p.book.visits.count(Angling.SEEN)==1,"and whoever had it out of the water has seen the purse")
 	print("    Old Arrears: took the mackerel %d of 4, landed %d" % [stolen,landed])
 	check(stolen>=3,"it takes a small fish on a line near the pier head")
 	check(landed>=stolen-1 and landed>0,"and can be landed")
@@ -419,6 +420,11 @@ func skill():
 		said.append(line)
 		p.book.add("ash_rod")
 		check(not tuning.tarn.rod in Services.answer(p.book,"quay",Angling.CRAFT,true).message,"nor the rod, once it is theirs")
+	# Once they have seen the purse (0.122), he asks about it, and has somewhere else for them.
+	check(Angling.purse(p.book)=="","he knows who hasn’t")
+	p.book.visits.append(Angling.SEEN)
+	check(Services.answer(p.book,"quay",Angling.CRAFT,true).message==tuning.tarn.after or not Angling.ready(Angling.ladder()[-1],Angling.skill_of(p.book),Angling.spare(Angling.rod(p.book,true))),"the last thing he says is another one then")
+	check(Angling.purse(p.book)==tuning.tarn.purse and Angling.purse(p.book)=="","he asks once")
 	check(Angling.news(7.9,8.1,0)==[spec_of("trout").ready] and Angling.news(8.1,9,0).is_empty(),"they hear when they are ready for a trout, once")
 	p.book.bag = {}
 	check(Services.answer(p.book,"quay",Angling.CRAFT,true).get("message","")!=tuning.tarn.dry,"nobody without a rod is told how they fish")

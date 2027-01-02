@@ -30,6 +30,7 @@ var goods := []
 var news := []
 var taught := []             # [craft, points]
 var spent := []              # goods used up, by their id
+var seen := []               # what they will have seen for good, a mark among their visits
 var chosen := ""             # what they have just put on their hook
 var presses := 0
 var rested := false          # has stood still since they began
@@ -66,6 +67,11 @@ func learn(craft: String,points: int):
 # listed under news in this activity's block of making.json.
 func tell(kind_: String,words: Dictionary):
 	news.append([kind_,words])
+
+# Something they have seen once and for all (wardrobe.gd visits).
+func recall(mark: String):
+	if mark not in book.visits:
+		seen.append(mark)
 
 # There is nothing more for them to do here: the fish is in, the blade is
 # quenched. They leave it within this tick, and part() hears "done".

@@ -2470,6 +2470,30 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
 
+## 2 January · A hand in the barley
+
+*Version 0.124.0. Spoilers for Healers.*
+
+**Creator direction.** "for that healer quest - how will that scale for multiple players? Only one player gets the rewards once a day? Maybe we can set a recurring random timer for someone getting hurt, and a player can only perform one NPC rescue per in game day (100min irl). We can add some random flavor npcs, maybe farmers in the north and south farms, random hunters, to help accomodate this and ensure that necessary NPCs don't end up getting hurt and impeding progress for others?"
+
+**Why 0.122 didn't scale.** One person in the village was hurt, and well again for twelve minutes after the first Healer had been. Five Healers would have stood in line for Kest's knee. And while it was Kest's turn, Kest sat on the ground.
+
+**Chosen for the prototype, not yet by the creator.**
+- **The timer runs for Healers who are waiting.** Somebody who has had theirs today, whose ember is out or who is asleep or signed out doesn't count. Everybody else does, wherever in the world they are, so that a light may already be there when they come back to the village. With nobody waiting nobody falls: a field full of people lying there for no one would be a sad sight, and a cost.
+- **More Healers, sooner.** One waits ninety seconds to eight minutes. Two wait half as long for the first, and so on. So everybody's own wait stays about the same however many they are.
+- **Six at once at most.** That is how many lights can be told from each other, and ten people can fall, so there are always some about who are well.
+- **They fall where nobody is looking,** near where they work, never twice running in the same place.
+- **They really lie there,** now that nobody needs them for anything. That was the creator's first wish for the light: "It then leads you to the fallen person". So it is a raise and no longer a mend: short, and the same for a Healer of ten ranks as of five hundred.
+- **Nobody is fallen so deep that a new Healer can't raise them.** Somebody who learned it yesterday can do this.
+- **The light is theirs.** Everybody else who falls can go looking for help as a small light, so why not they.
+- **One a day means one a day.** After it a Healer's hand passes over the next one. Otherwise the quickest would empty the fields for the rest. The log says so once: "You’ve brought somebody back today. The next light wants another Healer."
+- **Two who raise somebody together have both had theirs,** and both learn. Whoever has had theirs doesn't help, and isn't paid.
+- **Whoever gets there first raises them,** whether or not the light was leading somebody else. The other Healer is told, and has theirs still to do.
+- **The neighbours come in the end.** After half a day of the world, or three minutes when no Healer is waiting any more, and never while a light is bringing somebody or anybody is looking.
+- **The ways keep clear of whatever bites.** They are drawn once by a tool and kept, not looked for while playing. A Healer of ten ranks who never lifts a hand gets there by day and by night.
+
+**Left for the creator.** Whether a Healer who has had theirs should be able to go on helping for nothing. I kept to the letter of it: one rescue a day.
+
 ## 2 January · Hair like hair
 
 The creator wanted hair that looks like hair, the long styles first. [What was made](art/looks/hair/README.md#hair-by-hair)
@@ -2498,6 +2522,49 @@ The creator: "add another five hairstyles per race". [What was made](art/looks/h
 - **Nothing was made heavier to fit this in.** Each piece is held to 9,000 triangles and a townsperson to 32,000, as before.
 - **The repository pays for it:** 21 MB of files, on top of 62. That is the real cost of more hair, and a reason to be choosy next time.
 
+## 2 January · Heard anything?
+
+*Version 0.122.0. Spoilers. [The review](review-0.120-hundred-hours.md) says why.*
+
+**Creator direction.** "build everything you identified". And then, of the slate in the Copper Kettle on which people could have chalked up where they would be: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It was begun, and taken out again before anybody saw it.
+
+**Chosen for the prototype, not yet by the creator.**
+
+*Somebody is hurt* (replaced in [0.124](#2-january--a-hand-in-the-barley))
+- **Two a day, not one.** One in Pebblewick, where Sella sends you, and one further off for whoever is out there. Everybody has their turn before anybody has a second.
+- **A hundred Health, and two fifths of it left.** At 10 ranks that takes a Healer some 100 seconds and one rest, at 50 about 18 seconds. They were worse off at first, and a new Healer had to sit down twice.
+- **One lesson's worth a day for each Healer,** whoever it was and however many. The amulet doesn't multiply it, as with Corrie. A day of the world is an hour and forty minutes.
+- **It goes again** about twelve minutes after somebody has been mended, so that the first Healer of the day doesn't take it from the others.
+- **They never get worse and never die.** Nobody has to hurry.
+
+*The small light (spoilers for Healers)*
+
+**Creator direction,** the same day: "would it be possible for an interactive npc wisp to appear in town. Looks the same as any other wisp wandering around, but you can tell it's an NPC quest one because you can press E to interact with it. Only healers with an ember can interact, it doesn't want help from anyone else. Once you interact, you get an option to choose to follow it or to leave it be. It then leads you to the fallen person." And: "make sure it doesn't get too far ahead of you [...] it should stop and wait within visible range if it gets too far ahead, and come back to you if you go the wrong way".
+
+Chosen for the prototype:
+- **It leads to whoever is hurt in Pebblewick.** They sit on the ground and can still be talked to. Somebody who really lay there fallen could neither teach nor sell until a Healer came, and on some evenings none would. Whether it should fetch Healers to somebody fallen outside the village instead is the creator's to say.
+- **Five and a half metres ahead,** less round a corner, and never more than six, even when somebody runs the other way. That is on the screen in every direction with the view as close as it goes.
+- **One light, one Healer at a time.** Another Healer sees it busy. Sella's word is still there for them.
+- **An ember that has gone out doesn't count.** It wants somebody who can help now.
+- **No arrow and no mark.** The key items say who is hurt once one has followed it, as when Sella has told.
+
+*Heard anything?*
+- **Six who keep a house:** Orris, Mab, Marra, Dov, Oswin and Nance. One new thing a day from each.
+- **Never about somewhere that would kill you,** and the nearest to what you are able for comes first. Never about a place you have been to or somebody you have met.
+- **Nothing for going there,** but a line in the log that says whom you had it from. Three are kept under K.
+
+*What Corrie asks*
+- **The floors come after the first job,** and looking is enough. Somebody can sneak in and out. Floors seen before count.
+- **The Queen is spoken of only after the fourth floor,** and then with the advice to bring five friends. Nobody is asked to go.
+- **Three lessons' worth for everybody who took part,** not for the last blow, whether or not they have told of the floors. Whoever was there before this version, with at least two others, is thanked as well: the server had written it down for [friends who sleep](#29-december--fast-asleep). Of fewer than three there is no record.
+
+*The small things*
+- **A fish pays nothing but thanks.** Nib pays for fish. This is for somebody.
+- **Linnet speaks before she sells,** so the sword takes two presses there. Nobody at the fort does: it costs less than half as much.
+- **Tarn asks once.** Whether you have seen the purse is remembered only from this version on.
+
+**Left for the creator.** How much a Healer alone should learn in a day. Oswin's list, maps from your own walks, things to carry and a night at the fort are still only [ideas](review-0.118-goals.md#what-else-best-first).
+
 ## 2 January · Hooked in the ring
 
 *Version 0.121.0. [How fishing plays, and what was measured](crafting/fishing.md)*
@@ -2520,7 +2587,7 @@ The creator: "add another five hairstyles per race". [What was made](art/looks/h
 
 ## 2 January · The Dwarf man's shoulders
 
-*After 0.122, without a new version. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin).*
+*After 0.124, without a new version. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin).*
 
 **Creator direction.** "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and then "Lower his shoulders".
 

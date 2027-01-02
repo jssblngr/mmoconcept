@@ -18,6 +18,8 @@ const CRAFT := "fishing"     # its name among a traveller's crafts (wardrobe.gd)
 const LOAN := "willow_rod"   # the one Tarn lends (data/items.json)
 const FISH := 100            # what one fish of their own level teaches
 const MOST := 100.0
+const SEEN := "purse_seen"   # among their visits: they have looked down Old Arrears’ throat (making/fishing.gd)
+const TOLD := "purse_told"   # and Tarn has heard of it
 
 # Asked for when needed and never kept as this file loads: reading making.json
 # loads the rules of fishing, and they load this.
@@ -111,7 +113,7 @@ static func remark(book) -> String:
 		return said.dry
 	var able := skill_of(book)
 	var held := spare(rod(book,true))
-	var line: String = said.done
+	var line: String = said.after if SEEN in book.visits else said.done
 	for spec in ladder():
 		if not ready(spec,able,held):
 			line = spec.next
@@ -119,6 +121,14 @@ static func remark(book) -> String:
 	if held<best_spare():
 		line += " "+said.rod
 	return line
+
+# What he says to the first of it, once: somebody has had Old Arrears out of the water, and
+# seen where his purse is.
+static func purse(book) -> String:
+	if SEEN not in book.visits or TOLD in book.visits:
+		return ""
+	book.visits.append(TOLD)
+	return numbers().tarn.purse
 
 # What somebody is ready for now and wasn't before, in words.
 static func news(before: float,after: float,held: int,tuning:=numbers()) -> Array:
@@ -131,7 +141,7 @@ static func problems(tuning: Dictionary) -> Array:
 		var n = numbers.get(key) if numbers is Dictionary else null
 		if not (n is float or n is int) or n<=0:
 			wrong.append('skill "%s" should be a number above 0.' % key)
-	for key in ["asks","dry","done","rod"]:
+	for key in ["asks","dry","done","rod","purse","after"]:
 		if not tuning.get("tarn",{}).get(key) is String:
 			wrong.append('tarn "%s" should be words.' % key)
 	if wrong:
