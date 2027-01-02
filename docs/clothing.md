@@ -386,6 +386,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **At a run** the foot that is kicked up may show its sole behind, as in the long skirt. The Halfling's and the Frosk's bare shins come out in front of the cloth.
 - **On the Dwarf at a run** a small notch of skin shows at the edge of the neck, by one shoulder.
 - **In a cloak** the edge of the neck is a little uneven in the opening, seen close up. On the Minou a speck of the dress may come through the ember cloak by the arm.
+- **Under the sun tabard** the skirt comes through in places at a walk, on the Knott and the Frosk most. So does the long skirt's.
 - **Under the arm** is a short dark line in the picture, on everybody.
 - **From behind** the hems of the sleeves have small nicks on some of them.
 - **Not tried** with Hanna's wraps, the felt hat or the armour's gloves.
