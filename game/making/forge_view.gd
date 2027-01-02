@@ -386,7 +386,7 @@ func intent(mine: Array) -> Array:
 	if not coast.is_physics_processing():
 		return mine
 	var size: Vector2 = coast.get_viewport().get_visible_rect().size
-	return Rules.point_of(coast.screen_heading(coast.get_viewport().get_mouse_position()-size*.5,size.y),tuning,true)
+	return Rules.point_of(coast.screen_heading(coast.cursor()-size*.5,size.y),tuning,true)
 
 func draw_mark(mine: Array):
 	mark.mesh.clear_surfaces()

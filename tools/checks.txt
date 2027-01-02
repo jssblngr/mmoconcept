@@ -11,6 +11,8 @@ run company 20 -- client name=Mara
 run draw 20 -- client name=Mara
 run passing 15 -- client name=Mara
 run select 5 -- client name=Mara
+run touch 20 -- touch
+run touch_together 10 -- touch client
 
 run amulet 45
 run balance 105

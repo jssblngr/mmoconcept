@@ -12,6 +12,9 @@ const GAP := 4.0
 const APART := 12.0          # between those of two windows
 var coast
 var hover := -1
+var above := false           # at the top right instead, on a phone (touch.gd),
+var aside := 0.0             # and so far from the edge
+var spare := []              # what the weapon in hand uses up, and how many are left
 
 func build(owner_coast):
 	coast = owner_coast
@@ -20,11 +23,25 @@ func build(owner_coast):
 	mouse_exited.connect(func(): hover = -1; queue_redraw())
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
+# On a phone a window takes its place.
+func _process(_dt):
+	var now := counted()
+	if now!=spare:
+		spare = now
+		queue_redraw()
+	if above:
+		modulate.a = 0.0 if coast.touch.covers() or coast.talk.visible else 1.0
+
+func _has_point(point: Vector2) -> bool:
+	return modulate.a>0 and Rect2(Vector2.ZERO,size).has_point(point)
+
 func fit():
-	offset_left = -20-spot(pages().size()-1).end.x
-	offset_right = -20
-	offset_top = -20-ACROSS
-	offset_bottom = -20
+	var wide: float = spot(pages().size()-1).end.x
+	offset_left = -20-aside-wide
+	offset_right = -20-aside
+	offset_top = 14 if above else -20-ACROSS
+	offset_bottom = offset_top+ACROSS
+	pivot_offset = Vector2(wide,0)
 
 func pages() -> Array:
 	# Aboard ship (voyage/voyage.gd) there is only the System window to open.
@@ -34,8 +51,21 @@ func pages() -> Array:
 func groups() -> Array:
 	return [["system"]] if coast.voyage else coast.windows.all.map(func(window): return window.tabs()).filter(func(tabs): return not tabs.is_empty())+[["system"]]
 
+# Arrows, so far (archery.gd spare), where the corner of the gauges has no room for them
+# (hud.gd counts). An open window stands where that is shown.
+func counted() -> Array:
+	var bow = coast.fight.archery
+	if not coast.touch or not bow or coast.voyage or coast.windows.any() or coast.system.visible or coast.dev.visible or coast.talk.visible:
+		return []
+	return bow.spare()
+
+# By the satchel: over it, or under it at the top of a phone.
+func counter() -> Rect2:
+	var under := spot(pages().find("satchel"))
+	return Rect2(under.position.x,ACROSS+6 if above else -32,ACROSS,26)
+
 func key(page: String) -> String:
-	return "Esc" if page=="system" else Pages.KEYS[page]
+	return "" if coast.touch else "Esc" if page=="system" else Pages.KEYS[page]
 
 func showing(page: String) -> bool:
 	return coast.system.visible if page=="system" else coast.windows.showing(page)
@@ -94,7 +124,8 @@ func _draw():
 		var on: bool = showing(list[i])
 		frame(rect,Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or i==hover else Color("a98d58"))
 		# The cog makes room for its longer key.
-		glyph(list[i],rect.get_center()+(Vector2(3,5) if list[i]=="system" else Vector2(0,-1)),23 if list[i]=="system" else 26,GOLD if on else PAPER)
+		var makes_room: bool = list[i]=="system" and not coast.touch
+		glyph(list[i],rect.get_center()+(Vector2(3,5) if makes_room else Vector2(0,-1)),23 if makes_room else 26,GOLD if on else PAPER)
 		words(key(list[i]),rect.position+Vector2(5,14),24,11,MUTED)
 		match list[i]:
 			"satchel":
@@ -114,6 +145,16 @@ func _draw():
 			"travelers":
 				if friends()>0:
 					badge(rect,str(friends()))
+
+	if spare and "satchel" in list:
+		var left: int = spare[1]
+		var rect := counter()
+		frame(rect,Color("152724ef"),GOLD if left==0 else Color("a98d58"))
+		if spare[0]=="arrow":
+			draw_arrow(rect.position+Vector2(14,13),17,PAPER if left else GOLD)
+		else:
+			glyph(spare[0],rect.position+Vector2(14,13),20,PAPER if left else GOLD)
+		words(str(left),rect.position+Vector2(24,19),ACROSS-28,15,PAPER if left else GOLD,HORIZONTAL_ALIGNMENT_CENTER)
 
 func badge(rect: Rect2,mark: String):
 	var centre := Vector2(rect.end.x-10,rect.position.y+10)

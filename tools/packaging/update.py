@@ -20,6 +20,8 @@ FORM = 1                  # of update.json, as in client/updates.gd
 REMOVED = 2               # Godot's mark for a file that is gone
 # Read before an update is laid over the game, so a new one would never be seen.
 FIRST = ["start.gd", "start.tscn"]
+# What project.godot says to phones and nobody else. They get theirs from Apple, whole.
+PHONES = re.compile(r"window/handheld/|[^=]*\.(ios|android|mobile)=")
 
 
 class Pack:
@@ -94,12 +96,12 @@ def sources(revision, game):
 
 
 def settings(revision, game):
-    """project.godot without its remarks and the version."""
+    """project.godot without its remarks, the version, and what is only for phones."""
     text = git("show", f"{revision}:{game}/project.godot")
     lines = [l for l in text.splitlines() if l.strip() and not l.startswith(";")]
     version = next(l for l in lines if l.startswith("config/version="))
     lines.remove(version)
-    return version.split('"')[1], lines
+    return version.split('"')[1], [l for l in lines if not PHONES.match(l)]
 
 
 def compare(old, new, before, after):

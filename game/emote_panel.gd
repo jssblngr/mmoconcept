@@ -158,7 +158,8 @@ func _draw():
 	words("Emotes",Vector2(EDGE+2,20),70,15,GOLD)
 	if across==Emotes.ROW:
 		words("for "+to if to else "for whoever is near" if coast.net else "",Vector2(EDGE+62,20),140,13,PAPER if to else MUTED)
-		words("Hold T, press a number",Vector2(size.x-194,20),160,12,GOLD if held else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+		if not coast.touch:
+			words("Hold T, press a number",Vector2(size.x-194,20),160,12,GOLD if held else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 	glyph("close",cross().get_center(),15,GOLD if hover==0 else PAPER)
 	for n in range(1,Emotes.ALL.size()+1):
 		var one: Dictionary = Emotes.ALL[n-1]
@@ -166,6 +167,7 @@ func _draw():
 		var on := n==doing()
 		var able: bool = coast.feelings.refusal(n)==null
 		frame(rect,Color("354334") if on else Color("2b3f35") if n==hover else Color("152724ef"),GOLD if on or n==hover else Color("a98d58"))
-		glyph("emote_"+one.id,rect.position+Vector2(WIDE*.5+4,20),29,Color(PAPER if on or n==hover else Color("ead9a8"),1.0 if able else .35))
-		words(("⇧" if n>Emotes.ROW else "")+str((n-1)%Emotes.ROW+1),rect.position+Vector2(5,13),24,11,GOLD if held else MUTED)
+		glyph("emote_"+one.id,rect.position+Vector2(WIDE*.5+(0 if coast.touch else 4),20),29,Color(PAPER if on or n==hover else Color("ead9a8"),1.0 if able else .35))
+		if not coast.touch:
+			words(("⇧" if n>Emotes.ROW else "")+str((n-1)%Emotes.ROW+1),rect.position+Vector2(5,13),24,11,GOLD if held else MUTED)
 		words(one.title,rect.position+Vector2(0,HIGH-6),WIDE,11,PAPER if able else MUTED,HORIZONTAL_ALIGNMENT_CENTER)

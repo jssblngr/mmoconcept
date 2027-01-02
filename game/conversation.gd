@@ -447,12 +447,16 @@ func speech():
 	draw_rect(Rect2(LEFT+1,108,3,80),GOLD)
 	var font := ThemeDB.fallback_font
 	var points := 16
-	while points>12 and font.get_multiline_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,ROW-36,points).y>84:
+	# They speak of keys, which a phone hasn't got.
+	var said := Touch.plain(message) if Touch.here() else message
+	while points>12 and font.get_multiline_string_size(said,HORIZONTAL_ALIGNMENT_LEFT,ROW-36,points).y>84:
 		points -= 1
-	passage(message,Vector2(LEFT+20,102+5+font.get_ascent(points)),ROW-36,points,PAPER)
+	passage(said,Vector2(LEFT+20,102+5+font.get_ascent(points)),ROW-36,points,PAPER)
 
 # The key that picks a row, small at its left.
 func hint(key: String,rect: Rect2):
+	if Touch.here():
+		return
 	words(key,Vector2(rect.position.x+4,rect.get_center().y+5),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
 
 func line(r: Dictionary,rect: Rect2):

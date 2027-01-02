@@ -4234,6 +4234,19 @@ Version, protocol, archive and tile check as in 0.107. [What was decided](decisi
 - **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, training, content, tone, voyage, guise, hair, indoors, splash, accounts, sharing, born, select and `life.sh`. The full set runs on GitHub.
 - **Not tried on a Mac.** What a graphics card makes of the drift, a software renderer can't show. *The creator's did: it shook.*
 
+## On an iPhone or iPad
+
+Made on 31 December, on `main` since 2 January. [What was decided](decisions.md#31-december--on-a-phone) · [How it works](technical-architecture.md#on-an-iphone-or-ipad)
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Real touches through the window, alone: the stick in eight directions, from two sides and from high up, coasting and braking, aiming with a stick, a second finger that shoots in four directions and how near the finger the arrow lands, zoom, windows, speaking, a work, a fall, and whether everything fits on three phones and an iPad. With the direction of the shot turned round on purpose it fails |
+| `touch_together` | The same in shared play: the gate, speaking aloud, choosing somebody, shooting, a lost connection |
+| `touch_views` | Pictures of all that, looked at |
+| `sh tools/ios.sh project` | Makes the Xcode project, on Linux as well |
+
+**Needs a Mac and a phone:** everything about Xcode, signing and installing; whether it starts, how much memory iOS lets it have, how fast and how warm; and how any of it feels. [A route for one evening](ios.md#what-only-a-phone-can-tell).
+
 ## 0.107 · The rest of the map
 
 Version 0.107.0, protocol 98, archive 34, tile check `e8e5334dd43e`. [What was decided](decisions.md#1-january--the-rest-of-the-map) · [How it works](technical-architecture.md#0107--the-rest-of-the-map)

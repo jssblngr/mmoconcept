@@ -13,6 +13,7 @@ const MUTED := Color("c9c0a4")
 const WARN := Color("f29a7a")
 const Wardrobe = preload("res://wardrobe.gd")
 const Splash = preload("res://splash.gd")
+const Touch = preload("res://touch.gd")
 const STANDS := .71                  # how far across the screen its middle is
 
 var net
@@ -84,7 +85,8 @@ func clear():
 
 # Deferred, so the screen may have changed again before it runs.
 func focus(control: Control):
-	if is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
+	# On a phone the keys would come up over half of it before anybody asked.
+	if not Touch.here() and is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
 		control.grab_focus()
 
 func heading(subtitle: String):
@@ -350,6 +352,9 @@ func show_update():
 	if splash:
 		splash.say("Version %s is here. The game closes now and opens again by itself." % u.to if u.state=="done" else "")
 	if not u.state:
+		# What they can do without couldn't be had. So they play as they are.
+		if screen=="update" and not u.must:
+			show_login()
 		return
 	var mine: String = u.Start.version()
 	screen = "update"
@@ -381,12 +386,21 @@ func show_update():
 			count()
 			row([button("Cancel",func():
 				u.stop()
-				show_login("Your game stays at %s for now. The server needs %s." % [mine,u.to]))])
+				show_login(("Your game stays at %s for now. The server needs %s." if u.must else "Your game stays at %s for now. You can play with it, and it fetches %s another time.") % [mine,u.to]))])
 		"done":
 			say("It’s here. Your game closes now and opens again by itself. If it doesn’t, open it as you always do.")
 		"back":
 			say("The server runs %s, and your game is already at %s. You can go back, and forward again whenever you like." % [u.to,mine])
 			stack.add_child(button("Go back to "+u.to,func(): u.fetch(),true))
+			row([leave])
+		"store":
+			say("The server has moved on to %s, and your game is still at %s. Get the new one in TestFlight, with Update beside the game. If it isn’t there yet, Apple is still looking at it: try again in a while." % [u.to,mine])
+			stack.add_child(button("Open TestFlight",func():
+				if OS.shell_open("itms-beta://")!=OK:
+					say("Open TestFlight yourself, from the Home Screen. Update stands beside Thrice Owed there."),true))
+			row([leave])
+		"same":
+			say("The server and your game are both called %s, but one of them is newer than what was published. Ask your host about it." % mine,true)
 			row([leave])
 		"older":
 			say("The server still runs %s, and your game is newer (%s). Ask your host to update it." % [u.to,mine],true)

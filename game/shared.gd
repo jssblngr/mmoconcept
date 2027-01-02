@@ -109,13 +109,13 @@ func start(args):
 		gate.show_server("Enter the server address your host gave you.")
 	if Updates.can():
 		updates.arrived()
-		if not quick:
-			look()
+	if Updates.asks() and not quick:
+		look()
 
 # Ask the server which version it runs before anybody has typed a password (0.115).
 # What goes wrong here is not worth a word: signing in will tell.
 func look():
-	if Updates.can() and target and phase=="gate" and not pending:
+	if Updates.asks() and target and phase=="gate" and not pending:
 		begin({"op":"look"},true)
 
 func looking() -> bool:
@@ -130,7 +130,7 @@ func looked():
 # A method, not a lambda: a lambda that captured the SceneMultiplayer would
 # keep it alive through its own signal and leak at exit.
 func greet(_id: int):
-	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest(),"sent":sent}))
+	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest(),"lists":Protocol.lists(),"sent":sent}))
 
 func refresh_server():
 	target = profile.server()
@@ -226,7 +226,12 @@ func on_auth(_id: int,data: PackedByteArray):
 			if not profile.pinned(target.address,target.port) and pem.begins_with("-----BEGIN CERTIFICATE"):
 				profile.pin(target.address,target.port,pem)
 			if looking():
-				return looked()
+				looked()
+				# They could play as they are. But what has been put right since is small.
+				var theirs := str(msg.get("version",""))
+				if Updates.can() and Updates.Start.proper(theirs) and Updates.compare(theirs,Protocol.version())>0:
+					updates.meet(theirs,false)
+				return
 			if pending:
 				multiplayer.send_auth(1,Protocol.auth_bytes(pending))
 		"accepted":
@@ -237,7 +242,7 @@ func on_auth(_id: int,data: PackedByteArray):
 		"denied":
 			denied(str(msg.get("code","")),str(msg.get("text","The server refused.")))
 			var theirs := str(msg.get("version",""))
-			if msg.get("code")=="version" and theirs and Updates.can():
+			if msg.get("code")=="version" and theirs and Updates.asks():
 				updates.meet(theirs)
 
 func denied(code: String,text: String):
@@ -303,7 +308,7 @@ func on_lost():
 		return fail(text if text else "The connection to %s closed." % server_name(),code not in ["logout"])
 	lose()
 	if code=="shutdown":
-		lobby.status(text+"\nIf it opens again soon, you come straight back in. Esc to stop waiting.")
+		lobby.status(text+"\nIf it opens again soon, you come straight back in. "+("" if coast.touch else "Esc to stop waiting."))
 
 # Keep the world on screen and retry with the session token.
 func lose():
@@ -315,7 +320,7 @@ func lose():
 	coast.stop()
 	lost_until = Time.get_ticks_msec()/1000.0+PATIENCE
 	retry_in = randf_range(.3,1.5)
-	lobby.status("Connection lost. Reconnecting…   Esc to stop.")
+	lobby.status("Connection lost. Reconnecting…"+("" if coast.touch else "   Esc to stop."))
 
 # Tired of waiting for a server that may not come back.
 func give_up():
@@ -650,8 +655,8 @@ func call_out():
 	coast.make_way()
 	lobby.open(true)
 
-# Command-click on Mac or Control-click elsewhere. Empty ground clears.
-func select_at(screen: Vector2):
+# Whoever is there on the screen, or "".
+func who_at(screen: Vector2) -> String:
 	var best := 48.0
 	var choice := ""
 	for tag in others:
@@ -662,6 +667,11 @@ func select_at(screen: Vector2):
 		if anchor.distance_to(screen)<best:
 			best = anchor.distance_to(screen)
 			choice = tag
+	return choice
+
+# Command-click on Mac or Control-click elsewhere, a tap with a finger. Empty ground clears.
+func select_at(screen: Vector2):
+	var choice := who_at(screen)
 	# Somebody's lucid stands for the friend it is of.
 	var asleep := "~" in choice
 	choice = choice.get_slice("~",0)

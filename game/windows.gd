@@ -29,6 +29,8 @@ var chart := MapWindow.new()
 var social := Window_.new(Window_.SOCIAL)
 var all: Array[Window_] = []     # in the order of their buttons (dock.gd)
 var opened: Array[Window_] = []  # the one that has been open longest first
+var large := 1.0              # on a phone, where there is room for one at a time (touch.gd)
+var margin := EDGE           # and how far that one is from the edge of the screen
 var kept := false            # a loose map was in sight when everything was put away
 
 func _init(first: Window_):
@@ -51,11 +53,16 @@ func arrange():
 	if opened.is_empty() or not opened[0].is_inside_tree():
 		return
 	var room := opened[0].get_viewport_rect().size.x-2*EDGE-GAUGES
-	while opened.size()>1 and across()>room:
+	while opened.size()>1 and (across()>room or large>1):
 		opened[0].close()
-	var from := EDGE
+	var from := margin
 	for window in opened:
 		window.stand(from)
+		if large>1:
+			# It grows from its upper right corner.
+			window.pivot_offset = Vector2(window.size.x,0)
+			window.scale = Vector2.ONE*large
+			window.position.y = 10
 		from += window.takes()+GAP
 
 func across() -> float:
@@ -127,4 +134,4 @@ func busy() -> bool:
 
 # How far to the right the rest of the screen is free.
 func edge() -> float:
-	return opened.reduce(func(least,window): return minf(least,window.position.x-window.beside()),INF)
+	return opened.reduce(func(least,window): return minf(least,window.get_global_rect().position.x-window.beside()*large),INF)

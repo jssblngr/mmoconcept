@@ -32,6 +32,7 @@ var sides := Vector2i.ZERO   # which edges are being pulled
 var from_at := Vector2.ZERO  # where the pointer took hold
 var from_rect := Rect2()     # and where the window was
 var recalled := false
+var fixed := false           # on a phone it stays in the row, and as large as it is (touch.gd)
 
 func _init():
 	super(MAP)
@@ -131,6 +132,8 @@ func recall():
 	if recalled or not real():
 		return
 	recalled = true
+	if fixed:
+		return
 	var file := ConfigFile.new()
 	file.load(Profile.FILE)
 	read(str(file.get_value("map","place","")),file.get_value("map","strength",1.0))
@@ -150,6 +153,8 @@ func part_of(p: Vector2) -> float:
 # Which edges this spot pulls at. The corners are larger than the edges are broad.
 func edges(p: Vector2) -> Vector2i:
 	var out := Vector2i.ZERO
+	if fixed:
+		return out
 	for axis in 2:
 		var other := 1-axis
 		var near: bool = p[other]<RIM or p[other]>size[other]-RIM
@@ -195,7 +200,7 @@ func take(p: Vector2,twice:=false):
 		fade(part_of(p))
 	elif sides:
 		held = "rim"
-	elif p.y<HEAD:
+	elif p.y<HEAD and not fixed:
 		if twice:
 			put_back()
 		else:
@@ -258,7 +263,7 @@ func _draw():
 	draw_line(Vector2(10,44),Vector2(breadth-10,44),Color("615638",strength),1)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
 	draw_slider()
-	for side in [-1,1]:
+	for side in [] if fixed else [-1,1]:
 		var corner := Vector2(size.x if side>0 else 0.0,size.y)
 		for far in [7,12]:
 			draw_line(corner+Vector2(-side*far,-3),corner+Vector2(-side*3,-far),Color(GOLD,.7),1.2,true)

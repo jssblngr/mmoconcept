@@ -1314,6 +1314,15 @@ Nothing new runs in the game. A face is a number in the [guise](#060--looks), a 
 - **[tidings.gd](../game/tidings.gd) is the lower left corner:** both kinds of lines, the tabs and what has gone before. It hangs under [hud.gd](../game/hud.gd), so it is hidden and shown with the gauges. [hearth.gd](../game/hearth.gd) gives it what is said, and the field to type in.
 - **It takes the log from the encounter** it is shown: `log_event` counts `unread`, and every frame the corner takes as many from the end of `events`. That list still holds three, because it is also what the server sends.
 
+## On an iPhone or iPad
+
+- **[touch.gd](../game/touch.gd) stands between the fingers and the game.** It is a node of [coast.gd](../game/coast.gd) that exists only where there are fingers (`Touch.here()`). A finger gets one thing to do as it is put down (`does`): `press` a button, hold the stick on the `ground`, `aim`, `point` at a work, or half of a `pair` that zooms. Clicks are made by hand and go through the window like real ones, so nothing that is clicked had to change.
+- **The stick is no cursor.** `coast.wanted()` asks `heading()` in touch.gd which way over the ground the thumb means, whatever the view, so an open window is never in its way. **A second finger is the second button. While somebody aims, the heading comes from the ground under the finger (`shot`), and how far a mouse would have pulled for that from `pull`. [archery.gd](../game/archery.gd), the server and the protocol know nothing of it: the server is sent a heading and a pull, as always, and holds them to the same limits.
+- **How large and where** is in `arrange`, once for a size of screen, and `hold_low`, every frame, because what is written on the button changes its width. `Touch.points()` is how high the screen is in Apple's points. Off a phone, `points=` says it.
+- **The counter by the satchel** ([dock.gd](../game/dock.gd)) asks the weapon in hand what it uses up (`spare` in archery.gd: a picture and a number). Something that is thrown one day answers for itself there.
+- **`low_priority_thread_ratio.ios`** is what the Mac has, for [the same reason](#063--tiles-made-on-another-core): the renderer is the same Metal one.
+- **The export** needs a team to be named and leaves an Xcode project (`export_project_only`). The preset names an impossible one, `0000000000`, and [ios.sh](../tools/ios.sh) tells xcodebuild the real one.
+
 ## 0.107 · The rest of the map
 
 - **Six more entries in [maps.json](../game/data/maps.json), and six more colours on `regions.png`.** Selling, paying, saving and the fog are as they were in [0.55](#055--the-map-and-the-signposts). [atlas.py](../tools/atlas.py) keeps the corners of each part (`FAR`), and lays the new ones only on what no map had.

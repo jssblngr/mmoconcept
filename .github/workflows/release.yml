@@ -1,39 +1,114 @@
-# Push a tag vX.Y.Z (matching config/version in game/project.godot) to build
-# every download with tools/package.sh and publish them as a GitHub release.
-# The notes come from docs/releases/X.Y.Z.md. Packages carry no connect.cfg.
-# With it goes update.json and, where that can be done, a small pack that takes players
-# from the last release to this one without a new download (tools/packaging/update.py).
+# Publishes a release for everybody at once: Windows, Mac, Linux, the servers and the iPhone.
+# Actions, Release, Run workflow. docs/releasing.md says what to choose and what comes next.
+#
+#   number   raises the version and writes the notes (tools/release.py), on main
+#   tests    everything that is run for every change
+#   desktop  every download (tools/package.sh), and the small update from the last release to
+#            this one (tools/packaging/update.py)
+#   phone    sends the same version to Apple, for TestFlight (tools/ios.sh)
+#   publish  puts the downloads on the releases page, and with that the games can fetch them
+#
+# Nothing is published before all of it is built. If something goes wrong, put it right and
+# press the button again: the number stays the same until it is out. A rehearsal does the
+# same and keeps it all to itself: nothing on main, nothing at Apple, nothing published.
 name: Release
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "next: everybody updates together. fix: a small one for the version that is out"
+        type: choice
+        options: [next, fix]
+        default: next
+      phone:
+        description: "Send it to TestFlight too"
+        type: boolean
+        default: true
+      rehearse:
+        description: "Only a rehearsal: build all of it and publish nothing"
+        type: boolean
+        default: false
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+env:
+  GODOT_VERSION: 4.7.2
+  KIND: ${{ inputs.kind || 'next' }}
+  # Whatever didn't come from the button is a rehearsal, to be on the safe side.
+  REHEARSE: ${{ (github.event_name != 'workflow_dispatch' || inputs.rehearse) && 'yes' || '' }}
 jobs:
-  release:
+  number:
     runs-on: ubuntu-24.04
-    env:
-      GODOT_VERSION: 4.7.2
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.number.outputs.version }}
+      last: ${{ steps.number.outputs.last }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Check the tag matches the game version
+      - name: Only from main
+        if: env.REHEARSE == '' && github.ref != 'refs/heads/main'
+        run: echo "A release is made from main. This is $GITHUB_REF_NAME."; exit 1
+      - uses: actions/checkout@v7
+      - name: Number it, and write its notes
+        id: number
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match config/version $version"; exit 1
-          fi
-          test -f "docs/releases/$version.md"
-          echo "VERSION=$version" >>"$GITHUB_ENV"
+          last=$(gh release view --json tagName --jq .tagName)
+          git fetch -q --depth 1 origin "refs/tags/$last:refs/tags/$last"
+          version=$(python3 tools/release.py "$KIND" --since "$last")
+          if gh release view "v$version" >/dev/null 2>&1; then echo "$version is out already."; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q --allow-empty -m "Thrice Owed $version"
+          git show --stat HEAD
+          git bundle create release.bundle HEAD "^$GITHUB_SHA"
+          [ -n "$REHEARSE" ] || git push origin HEAD:main
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "last=$last" >>"$GITHUB_OUTPUT"
+      # The same commit for everybody after this, whether it is on main or not.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-commit
+          path: release.bundle
+          retention-days: 7
+
+  tests:
+    needs: number
+    uses: ./.github/workflows/tests.yml
+
+  desktop:
+    needs: [number, tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.number.outputs.version }}
+      LAST: ${{ needs.number.outputs.last }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-commit
+          path: ${{ runner.temp }}
+      - name: The commit this release is
+        run: |
+          git fetch -q "$RUNNER_TEMP/release.bundle" HEAD
+          git checkout -q FETCH_HEAD
+          grep -q "^config/version=\"$VERSION\"$" game/project.godot
       - name: Install Godot and its export templates
         run: |
           base="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION-stable"
           mkdir -p "$RUNNER_TEMP/godot"
-          curl -sSfL -o "$RUNNER_TEMP/godot.zip" "$base/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/godot.zip" "$base/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
-          curl -sSfL -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz"
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz"
           t="$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable"
           mkdir -p "$t"
-          unzip -qj "$RUNNER_TEMP/templates.tpz" templates/version.txt templates/macos.zip \
+          unzip -qj "$RUNNER_TEMP/templates.tpz" templates/version.txt templates/macos.zip templates/ios.zip \
             templates/linux_release.x86_64 templates/linux_release.arm64 \
             templates/windows_release_x86_64.exe -d "$t"
           rm "$RUNNER_TEMP/templates.tpz"
@@ -42,22 +117,121 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(gh release view --json tagName --jq .tagName)
-          git fetch -q --depth 1 origin "refs/tags/$last:refs/tags/$last"
-          gh release download "$last" --pattern "ThriceOwed-*-Mac.zip" --output "$RUNNER_TEMP/last.zip"
+          git fetch -q --depth 1 origin "refs/tags/$LAST:refs/tags/$LAST"
+          gh release download "$LAST" --pattern "ThriceOwed-*-Mac.zip" --output "$RUNNER_TEMP/last.zip"
           unzip -p "$RUNNER_TEMP/last.zip" '*.pck' >"$RUNNER_TEMP/last.pck"
           rm "$RUNNER_TEMP/last.zip"
-          echo "LAST=$last" >>"$GITHUB_ENV"
       - name: Package
-        run: sh tools/package.sh --since "$LAST" --old "$RUNNER_TEMP/last.pck"
+        run: |
+          sh tools/package.sh --since "$LAST" --old "$RUNNER_TEMP/last.pck"
+          rm "$RUNNER_TEMP/last.pck"
+          cd "dist/$VERSION"
+          # No update where too much has changed. Then update.json says so.
+          sha256sum *.zip $(ls ThriceOwed-*-Update.pck 2>/dev/null || true) >SHA256SUMS.txt
+          cat SHA256SUMS.txt update.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: downloads
+          path: dist/${{ needs.number.outputs.version }}
+          compression-level: 0
+          retention-days: 3
+      # What Xcode needs, so that Apple's computer has nothing to do but Xcode's part.
+      - name: Pack the iPhone's
+        if: github.event_name != 'workflow_dispatch' || inputs.phone
+        run: |
+          rm -rf "dist/$VERSION"
+          sh tools/ios.sh project
+          tar -C dist -cf "$RUNNER_TEMP/ios.tar" ios
+          ls -l "$RUNNER_TEMP/ios.tar"
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'workflow_dispatch' || inputs.phone
+        with:
+          name: iphone
+          path: ${{ runner.temp }}/ios.tar
+          compression-level: 1
+          retention-days: 3
+
+  # On its own, so that Apple having a bad day keeps nobody else waiting. "Re-run failed
+  # jobs" does only this one again.
+  phone:
+    needs: [number, desktop]
+    if: github.event_name != 'workflow_dispatch' || inputs.phone
+    runs-on: macos-26
+    timeout-minutes: 90
+    # Its secrets are for main alone (docs/releasing.md).
+    environment: ${{ github.event_name == 'workflow_dispatch' && !inputs.rehearse && 'release' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-commit
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: iphone
+          path: ${{ runner.temp }}
+      - name: Unpack
+        run: |
+          git fetch -q "$RUNNER_TEMP/release.bundle" HEAD
+          git checkout -q FETCH_HEAD
+          mkdir -p dist
+          tar -C dist -xf "$RUNNER_TEMP/ios.tar"
+          rm "$RUNNER_TEMP/ios.tar"
+          xcodebuild -version
+      - name: Build it, for a rehearsal
+        if: env.REHEARSE != ''
+        run: PACKED=yes sh tools/ios.sh archive
+      - name: Send it to TestFlight
+        if: env.REHEARSE == ''
+        env:
+          APPLE_KEY: ${{ secrets.APPLE_KEY }}
+          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM }}
+          EXEMPT: ${{ vars.APPLE_EXEMPT }}
+        run: |
+          if [ -z "$APPLE_KEY" ]; then
+            echo "::warning::GitHub has no key for App Store Connect, so the iPhone got nothing. On your Mac: sh tools/ios.sh testflight. Or give it one: docs/releasing.md."
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$APPLE_KEY" >"$RUNNER_TEMP/key.p8"
+          unset APPLE_KEY
+          trap 'rm -f "$RUNNER_TEMP/key.p8"' EXIT
+          PACKED=yes APPLE_KEY_FILE="$RUNNER_TEMP/key.p8" sh tools/ios.sh testflight
+      - name: Keep what Xcode said
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: xcode
+          path: dist/ios/*.log
+          retention-days: 7
+
+  publish:
+    needs: [number, desktop]
+    if: github.event_name == 'workflow_dispatch' && !inputs.rehearse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.number.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-commit
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: downloads
+          path: downloads
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd "dist/$VERSION"
-          # No update where too much has changed. Then update.json says so.
-          update=$(ls ThriceOwed-*-Update.pck 2>/dev/null || true)
-          sha256sum *.zip $update >SHA256SUMS.txt
-          cat SHA256SUMS.txt update.json
-          gh release create "$GITHUB_REF_NAME" *.zip $update update.json SHA256SUMS.txt --verify-tag \
-            --title "Thrice Owed $VERSION" --notes-file "$GITHUB_WORKSPACE/docs/releases/$VERSION.md"
+          git fetch -q "$RUNNER_TEMP/release.bundle" HEAD
+          git checkout -q FETCH_HEAD
+          (cd downloads && sha256sum -c SHA256SUMS.txt)
+          gh release create "v$VERSION" downloads/* --target "$(git rev-parse HEAD)" --latest \
+            --title "Thrice Owed $VERSION" --notes-file "docs/releases/$VERSION.md"

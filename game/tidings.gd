@@ -34,6 +34,7 @@ var coast
 var hud
 var told := []               # {"kind","who","text","until"}, the oldest first
 var open := ""               # the tab that is open, or none
+var drawn := 0.0             # part of a row a finger has drawn it since
 var back := 0                # how many rows it has been turned back
 var speaks := false          # there is somebody to talk to, so there is a chat
 var writing := false         # the field is open (hearth.gd)
@@ -45,6 +46,7 @@ var past := Sheet.new()      # what has gone before
 var tabs := HBoxContainer.new()
 var buttons := {}
 var hint := Label.new()      # beside the tabs
+var speak: Button            # in its place where there is no Enter (touch.gd)
 
 # A few rows of words on a dark ground.
 class Sheet:
@@ -153,6 +155,28 @@ func build(owner_coast,owner_hud):
 	hint.add_theme_constant_override("outline_size",5)
 	redraw()
 
+# For fingers (touch.gd): a button to speak with. high is how far down it begins on a phone,
+# where it hangs under the gauges, because a thumb wants the lower corner. 0 leaves it there.
+func for_fingers(high: float):
+	if not speak:
+		speak = Button.new()
+		speak.focus_mode = Control.FOCUS_NONE
+		speak.text = "Speak"
+		speak.add_theme_font_size_override("font_size",LETTERS)
+		speak.add_theme_color_override("font_color",PAPER)
+		for state in ["normal","hover","pressed"]:
+			speak.add_theme_stylebox_override(state,ground(6,GOLD if state=="pressed" else BRASS))
+		speak.pressed.connect(func(): coast.net.lobby.open())
+		tabs.add_child(speak)
+	if high>0:
+		offset_top = high
+		alignment = BoxContainer.ALIGNMENT_BEGIN
+		move_child(tabs,0)
+		move_child(coast.emotes,1)
+		move_child(past,2)
+		move_child(fresh,3)
+	redraw()
+
 # ---------------------------------------------------------------- what comes in
 
 # seconds is how long it stays by itself; 0 puts it straight among what has gone
@@ -177,13 +201,15 @@ func take_events():
 	if not fight or fight.unread==0:
 		return
 	for line in fight.events.slice(-mini(fight.unread,fight.events.size())) if fight.events else []:
+		if speak:
+			line = coast.Touch.plain(str(line))
 		tell("log",str(line),clampf(str(line).length()*.065,4,9))
 	fight.unread = 0
 
 func _process(dt):
 	now += dt
 	take_events()
-	var room := clampf(coast.windows.edge()-LEFT-8,LEAST,WIDE)
+	var room := clampf((coast.windows.edge()-hud.position.x)/hud.scale.x-LEFT-8,LEAST,WIDE)
 	if room!=wide:
 		wide = room
 		offset_right = LEFT+wide
@@ -264,7 +290,9 @@ func redraw():
 	past.thumb = Vector2(float(all-back-rows.size())/all,float(rows.size())/all) if all>OPEN else Vector2.ZERO
 	past.fill(rows,wide)
 	tabs.visible = not writing
-	hint.visible = speaks and wide>330
+	hint.visible = speaks and wide>330 and not speak
+	if speak:
+		speak.visible = speaks
 	for kind in buttons:
 		var button: Button = buttons[kind]
 		var on: bool = coast.emotes.open if kind=="emotes" else kind==open
@@ -284,3 +312,9 @@ func wheel(event):
 		back += 3 if event.button_index==MOUSE_BUTTON_WHEEL_UP else -3
 		redraw()
 		past.accept_event()
+	# A finger draws it along.
+	elif speak and event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT:
+		drawn += event.relative.y/ROW
+		back += int(drawn)
+		drawn -= int(drawn)
+		redraw()
