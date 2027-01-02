@@ -9,6 +9,7 @@ import json, sys, time
 
 from hair_styles import *
 from hair_styles_women import *
+from hair_styles_peoples import *
 
 PLACES = ART / "ornaments/places.json"
 BODIES = ["human_f", "elf_f", "dwarf_f", "halfling_f", "zo_f"]
@@ -29,7 +30,13 @@ LOOSE = {"brow": (), "ear": (), "comb": (), "knot": ()}
 GIVES = {1: {"brow": (), "ear": ()}, 4: {"brow": (.007, .108, .120, .008), "ear": ()}, 5: LOOSE, 6: LOOSE, 7: LOOSE, 8: LOOSE, 9: dict(LOOSE, comb=(0, .036, .55)), 10: dict(LOOSE, brow=(.016, .116, .134, .012)), 11: dict(LOOSE, ends=()),
          12: {"brow": (.004, .119, .140, .012), "ear": (72, .124), "comb": (180, .080, .2), "knot": (.116,)}, 13: dict(LOOSE, ends=()), 14: {"brow": (), "ear": (), "comb": ()}, 15: LOOSE, 16: dict(LOOSE, ends=()), 17: {"brow": (.008, .108, .120, .010), "ear": (), "ends": ()}, 18: dict(LOOSE, brow=(.014, .114, .132, .012)), 19: {"ear": ()},
          20: dict(LOOSE, ends=()), 22: {"brow": (), "ear": ()}, 23: {"brow": (), "ear": (), "knot": (.110,)}, 24: dict(LOOSE, ends=()), 25: dict(LOOSE, comb=(180, .026, .15)), 26: dict(LOOSE, ear=(74, .106, .007)), 27: dict(LOOSE, comb=(0, .022, .45), knot=(.118,)), 28: LOOSE, 29: dict(LOOSE, comb=(0, .036, .50), ends=()),
-         41: {"brow": (), "ear": (), "ends": ()}, 36: {"brow": (-.013, .101, .130, .070), "ear": (62, .094)}, 37: LOOSE, 38: LOOSE, 39: {"brow": (.011, .117, .134, .010), "ear": (70, .126), "comb": (180, .060, .25)}, 40: {"brow": (), "ear": (66, .094), "comb": (), "knot": (.120,)}}
+         41: {"brow": (), "ear": (), "ends": ()}, 36: {"brow": (-.013, .101, .130, .070), "ear": (62, .094)}, 37: LOOSE, 38: LOOSE, 39: {"brow": (.011, .117, .134, .010), "ear": (70, .126), "comb": (180, .060, .25)}, 40: {"brow": (), "ear": (66, .094), "comb": (), "knot": (.120,)},
+         # Each people's own five. A comb wants smooth hair to stand in, and a bow somewhere to be tied.
+         42: LOOSE, 43: dict(LOOSE, comb=(0, .040, .55)), 44: {"brow": (), "ear": ()}, 45: {"brow": (.008, .108, .120, .010), "ear": (), "knot": ()}, 46: LOOSE,
+         47: dict(LOOSE, comb=(0, .030, .50)), 48: {"brow": (), "ear": (), "comb": (), "knot": (.128,)}, 49: LOOSE, 50: dict(LOOSE, ends=()), 51: LOOSE,
+         52: {"brow": (.008, .108, .120, .010), "ear": (), "knot": (), "ends": ()}, 53: {"ear": ()}, 54: dict(LOOSE, comb=(0, .030, .50)), 55: {"brow": (.008, .108, .120, .010), "ear": (), "knot": (), "ends": ()}, 56: {"brow": (.006, .108, .120, .008), "ear": ()},
+         57: {"brow": (.012, .104, .112, .012), "ear": (74, .100)}, 58: dict(LOOSE, brow=(.014, .114, .132, .012)), 59: dict(LOOSE, brow=(.014, .108, .124, .012), comb=(0, .034, .50)), 60: dict(LOOSE, brow=(.014, .108, .124, .012), ends=()), 61: {"brow": (.006, .112, .128, .012), "ear": ()},
+         62: {"brow": (), "ear": (), "knot": (), "ends": ()}, 63: {"brow": (), "ear": (68, .088), "knot": (.120,)}, 64: {"brow": (-.004, .122, .132, .008), "ear": (72, .112)}, 65: {"brow": (), "ear": (), "knot": (), "ends": ()}, 66: dict(LOOSE, comb=(180, .098, .10))}
 # A Knott's crown is bare, so a comb goes in lower, behind it. And where the hairline is high, a ring must not climb to it.
 OWN = {"zo_f": {**{s: {"comb": (180, .098, .10)} for s in (7, 8, 11, 13, 15, 20, 24)}, 10: {"brow": (.012, .116, .134, .012)}, 27: {"comb": (0, .022, .45), "knot": (.152,)}, 36: {"brow": (-.010, .084, .112, .070)}}, "dwarf_f": {36: {"brow": (-.010, .086, .116, .070)}}}
 
@@ -62,7 +69,10 @@ class Feel:
 def hair(path, even=False):
     """The points of a piece as they lie, on the painted skull or the even one."""
     d = path.read_bytes(); n = struct.unpack("<I", d[12:16])[0]; j = json.loads(d[20:20 + n]); blob = d[28 + n:]; p = j["meshes"][0]["primitives"][0]
-    def get(i, kind="<f4", wide=3): a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; return np.frombuffer(blob, kind, a["count"] * wide, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, wide).astype(float)
+    def get(i, kind="<f4", wide=3):
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; at = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        if a["componentType"] == 5122: return np.frombuffer(blob, "<i2", a["count"] * 4, at).reshape(-1, 4)[:, :wide] / 32767.          # a tuck, in two-byte steps: write_piece in hair_groom.py
+        return np.frombuffer(blob, kind, a["count"] * wide, at).reshape(-1, wide).astype(float)
     P = get(p["attributes"]["POSITION"]); T = get(p["indices"], "<u2", 1).astype(int).reshape(-1, 3); names = j["meshes"][0]["extras"]["targetNames"]
     move = get(p["targets"][names.index("Even")]["POSITION"]) if "Even" in names else np.zeros_like(P)
     bones = [j["nodes"][k]["name"] for k in j["skins"][0]["joints"]]; at = p["attributes"]

@@ -4,6 +4,42 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.123 · Hats that fit · 2 January 2027
+
+- **Halflings have hats their own size.** Every one of them stood off their temples like a bowl.
+- **A knitted cap sits snug at the brow,** on everybody, and is knitted all the way up. It used to have a streaky stripe round it.
+- **The champion's circlet rests on his forehead,** and holds his hair down.
+- **No new version.** Host and players with 0.123 still play together.
+
+## 0.123 · Five more for each people · 2 January 2027
+
+![The new hairstyles and crowns, one picture each](art/looks/hair/five-more.jpg)
+
+- **Twenty-five new hairstyles,** five for each people with hair, for its men and its women alike. Each people has its own, and nobody else has those.
+- **Human:** Page cut, Half knot, Side parting, Ridge plait and Sea-blown.
+- **Alder:** High tail, Falling plait, Heron knot, Temple cords and Feathered.
+- **Dwarf:** War plait, Bristle, Ringed tail, Twin ridges and Rivets.
+- **Halfling:** Heaped curls, Long spirals, Bramble tail, Stub plaits and Haystack.
+- **Knott:** Standing tail, Ram coils, Ring of stones, Bound locs and Rope twists. Their crowns stay bare.
+- **Five new crowns for the Frosk women:** Antlers, Bulrushes, Fronds, Thorns and Water lilies.
+- **Flowers, combs, ribbons and beads** go in the new hair too, where there is somewhere to put them.
+- **A Dwarf man’s plaits lie on his back.** The Forge plaits used to vanish into his collar.
+- **Dwarf men have a mouth and a chin in every outfit.** In their own clothes the lower half of the face was missing, and a beard hid most of that.
+- **Beards are on the mirror’s second page,** with skin and eyes. The first was full, and the pictures of hair stay large this way.
+- **You keep the hair you have.** The new ones are in Plash’s mirror.
+- **Host and players update together.** Travelers keep everything.
+
+## 0.123 · Hair like hair · 2 January 2027
+
+![Before, and now](art/looks/hair/before-and-after.jpg)
+
+- **Every hairstyle is made again,** for all ten haired travellers. Long hair falls in many fine locks, turns over the head and ends in points. It shines along the crown as you move.
+- **Curls are curls.** Tight coils, Ringlets, High cloud, the Mop and Bound curls are little springs now.
+- **The Kerchief is a band,** with the curls behind it and a fringe in front.
+- **Plaits go over and under,** and locs are round all the way up.
+- **You keep the hairstyle you have,** and its colour. Plash's mirror has new pictures of all of them.
+- **Host and players update together,** for the new ones above.
+
 ## 0.122 · Heard anything? · 2 January 2027
 
 ![Kest has hurt a knee, and a Healer sees to it](art/healing/hurt-today.jpg)

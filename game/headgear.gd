@@ -43,7 +43,7 @@ const HATS := {
 		[.0,-.018,"steel",STEEL,1.05],[.30,-.014,"steel",STEEL,1.05],[.62,.0,"steel",STEEL,1.0],[.84,.020,"steel",STEEL,1.0],[.96,.042,"steel",STEEL,.96],[1.0,.054,"steel",STEEL,.92],
 		[1.035,.055,"steel",DARK,1.0],[1.04,.072,"steel",DARK,1.0],[1.01,.074,"steel",STEEL,.7],
 		[1.15,.080,"steel",STEEL,1.0],[1.34,.092,"steel",STEEL,1.04],[1.48,.104,"steel",STEEL,1.12],[1.495,.110,"steel",DARK,1.2],[1.46,.110,"steel",DARK,.6],[1.15,.090,"steel",STEEL,.42],[1.0,.082,"steel",STEEL,.35]]},
-	"straw": {"rim": .072, "tilt": .12, "sides": 28, "rings": [
+	"straw": {"rim": .072, "tilt": .12, "sides": 24, "rings": [
 		[.0,-.034,"straw",null,1.05],[.45,-.032,"straw",null,1.05],[.80,-.020,"straw",null,1.0],[.97,.010,"straw",null,.98],[1.02,.050,"straw",null,.92],
 		[1.05,.051,"cloth","band",1.0],[1.06,.076,"cloth","band",.9],[1.04,.078,"straw",null,.75],
 		[1.30,.078,"straw",null,1.0],[1.72,.086,"straw",null,1.05],[2.08,.104,"straw",null,1.08],[2.10,.108,"straw",null,.8],[1.70,.092,"straw",null,.5],[1.0,.084,"straw",null,.36]]},

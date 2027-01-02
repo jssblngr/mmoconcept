@@ -2468,7 +2468,37 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **What they arrive with.** Each brings hair and colours of their own. The three Dwarves have a beard that isn't one of the first five's: Long, Side whiskers and Tight curls. The Great plait is still nobody's. Of the Frosk women, Prim has the pearls and Generous the curled horns, which nobody arrived with before.
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
+**One mistake put right afterwards,** the Dwarf man's [missing chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). *Chosen, not yet by the creator:* only the line where his head ends was moved, and what of his collars stood inside the chin was taken out. His shoulders were set by the same mistake, 5 cm too close to his ears, and they stay, because everything he wears is cut to them.
+
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · Hair like hair
+
+The creator wanted hair that looks like hair, the long styles first. [What was made](art/looks/hair/README.md#hair-by-hair)
+
+- **More locks, not a new way of drawing hair.** Real strands, or shells of fur, would look finer still and cost far more on an M1 Air. Narrow locks laid over each other go through everything that is there: the guise, the hood, the swing, the ornaments.
+- **The gloss is worked out, not painted.** A painted one stays where it is when the head turns, and that is what made the old hair look like a helmet.
+- **Twice the triangles, knowingly.** Curls can't be had for less. Should a crowd turn out slow, the answer is a simpler piece for the play view, not poorer hair in the mirror.
+- **Loose hair lies fully on armour, plaits only part of the way.** All the way, two plaits went in under a tabard. Part of the way, mail came through loose hair at the nape.
+- **A townsperson may be 32,000 triangles,** not 30,000. Three are over the old limit: Seren, Rook and Ansel. Thinner hair on them was the other way.
+- **No simpler hair at a distance yet.** Godot makes some by itself but never finds them good enough to use. That was so before as well.
+- **The same numbers and names.** Nobody's traveller changes hairstyle.
+
+## 2 January · Five more for each people
+
+The creator: "add another five hairstyles per race". [What was made](art/looks/hair/README.md#five-more-for-each-people)
+
+**How it was read, and not yet confirmed.** Five for each people and not for each body: its men and women choose from the same five. And each people its own five, rather than five that everybody gets.
+
+**Implemented choices, open to change.**
+
+- **They belong to somebody.** Dwarves clip their sides and ring their plaits with gold, Halflings do whatever curls will let them, the Alder never cut theirs short without leaving feathers, the Humans wear what stays out of the way at a plough or on a pier, and the Knott work round their bare crown.
+- **The Knott crown stays bare in all five,** because nobody else has one.
+- **The Frosk get crowns,** since they have no hair. Nothing that runs along the middle of the head: those fins were taken off on purpose on 24 December. The men have none until the creator says so.
+- **Beards moved to the mirror's second page.** A Dwarf man now has sixteen hairstyles and the most beards, and the two no longer fit together. Smaller pictures were the other way, and at 43 dots one can't tell them apart.
+- **A version and a protocol number of its own.** Nothing breaks without them, but an older server would take a new style off again without saying so.
+- **Nothing was made heavier to fit this in.** Each piece is held to 9,000 triangles and a townsperson to 32,000, as before.
+- **The repository pays for it:** 21 MB of files, on top of 62. That is the real cost of more hair, and a reason to be choosy next time.
 
 ## 2 January · Heard anything?
 
