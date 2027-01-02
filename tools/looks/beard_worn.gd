@@ -6,7 +6,7 @@ const Traveler = preload("res://traveler.gd")
 const Beard = preload("res://beard.gd")
 const Manners = preload("res://voyage/manners.gd")
 const Man = preload("res://player.gd")
-const WORN := ["+flax","+fine_shirt","+quilted_coat","+leather_chest","+mail_chest","+plate_chest","+requited_chest",
+const WORN := ["+","+flax","+fine_shirt","+quilted_coat","+leather_chest","+mail_chest","+plate_chest","+requited_chest",
 	"sun_tabard+flax","sun_tabard+fine_shirt","sun_tabard+quilted_coat","sun_tabard+leather_chest","sun_tabard+mail_chest","sun_tabard+plate_chest","sun_tabard+requited_chest","sun_tabard+",
 	"fern+flax","fern+mail_chest","fern+plate_chest","ember+flax","ember+mail_chest","ember+plate_chest",
 	"dusk+flax","dusk+mail_chest","dusk+plate_chest","nells_coat+flax","nells_coat+mail_chest","nells_coat+plate_chest"]

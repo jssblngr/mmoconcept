@@ -161,7 +161,7 @@ static func over(rig: Skeleton3D,body: String) -> String:
 		return "Tabard" if load("res://worn.gd").harnessed(worn,body) else "TabardIn"
 	if worn.has("Shirt"):
 		return KINDS.get(worn.Shirt,"Shirt")
-	return ""          # A bare chest lies further in than what they were painted in.
+	return "Skin"      # Only the Dwarf man has a shape for a bare chest: his lies so much further in than what he was painted in.
 
 # Called for every change of beard and clothes.
 static func lie(rig: Skeleton3D):
@@ -171,7 +171,7 @@ static func lie(rig: Skeleton3D):
 	beard.set_meta("over",over(rig,beard.get_meta("cut")[0]))
 	for i in beard.get_blend_shape_count():
 		var shape := String(beard.mesh.get_blend_shape_name(i))
-		if shape.trim_suffix("Nod") in ["","Shirt","Mail","Plate","Tabard","TabardIn","Cloak"]:
+		if shape.trim_suffix("Nod") in ["","Skin","Shirt","Mail","Plate","Tabard","TabardIn","Cloak"]:
 			beard.set_blend_shape_value(i,1.0 if shape==beard.get_meta("over") else 0.0)
 	nod(rig,beard)
 

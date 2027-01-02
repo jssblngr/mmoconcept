@@ -9,9 +9,9 @@ const Traveler = preload("res://traveler.gd")
 const Beard = preload("res://beard.gd")
 const Manners = preload("res://voyage/manners.gd")
 const Man = preload("res://player.gd")
-const KINDS := ["Shirt","Mail","Plate","Tabard","TabardIn","Cloak"]
-# Cut and shirt, as traveler.gd dress() takes them, and what kind of thing to lie on that is. None on a bare chest.
-const ON := {"+flax":"Shirt","+fine_shirt":"Shirt","+":"","+mail_chest":"Mail","+plate_chest":"Plate","+requited_chest":"Plate",
+const KINDS := ["Skin","Shirt","Mail","Plate","Tabard","TabardIn","Cloak"]
+# Cut and shirt, as traveler.gd dress() takes them, and what kind of thing to lie on that is.
+const ON := {"+flax":"Shirt","+fine_shirt":"Shirt","+":"Skin","+mail_chest":"Mail","+plate_chest":"Plate","+requited_chest":"Plate",
 	"sun_tabard+flax":"Tabard","sun_tabard+fine_shirt":"TabardIn","sun_tabard+plate_chest":"Tabard","ember+flax":"Cloak","tide+flax":"Cloak","nells_coat+plate_chest":"Cloak"}
 const LONG := {"dwarf_m":[8,9,10,11,12,13,14],"zo_m":[8],"halfling_m":[8]}
 # In hundredths of the beard. Before they were laid on clothes it was up to 45 standing and 80 bent.
@@ -65,7 +65,7 @@ func told():
 		return
 	for on in ON:
 		dressed(actor,on)
-		check(none.call() if ON[on]=="" else lies.call()==[ON[on]],"%s, and the beard lies on %s" % [on,lies.call()])
+		check(lies.call()==[ON[on]],"%s, and the beard lies on %s" % [on,lies.call()])
 	dressed(actor,"sun_tabard+flax")
 	actor.set_guise([1,0,0,0,1,0,0,0,0,0])
 	check(not actor.skeleton.has_node("Beard"),"shaved")

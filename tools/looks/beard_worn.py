@@ -15,7 +15,7 @@ DOT = .0015          # metres
 VIEWS = {"front": 0, "left": 40, "right": -40, "side": 85, "far": -85}
 # What is worn goes by what comes furthest out, as beard.gd over() has it, and here is all that is of that kind.
 SHIRTS, THICK = ("fine_shirt", "quilted_coat"), ("flax", "leather_chest")
-KINDS = {"Shirt": ["+" + s for s in SHIRTS + THICK], "Mail": ["+mail_chest"], "Plate": ["+plate_chest", "+requited_chest"],
+KINDS = {"Skin": ["+"], "Shirt": ["+" + s for s in SHIRTS + THICK], "Mail": ["+mail_chest"], "Plate": ["+plate_chest", "+requited_chest"],
          "Tabard": ["sun_tabard+" + s for s in THICK + ("mail_chest", "plate_chest", "requited_chest")],
          "TabardIn": ["sun_tabard+" + s for s in SHIRTS + ("",)],
          "Cloak": [c + "+" + s for c in ("fern", "ember", "dusk", "nells_coat") for s in ("flax", "mail_chest", "plate_chest")]}

@@ -103,7 +103,8 @@ func round_neck(at: Vector3,by: Dictionary) -> Array:
 		return []
 	return [floori(rad_to_deg(way.angle())/5.0),floori(at.y/(.005*by.size)),far]
 
-# How far the straps of a tabard stand off the shirt under them, in the middle, drawn in as it is (painted_worn.gdshader).
+# How near the closest quarter of a tabard's straps comes to the shirt under them, drawn in as it is (painted_worn.gdshader).
+# Not the middle: where a collar is wide, they go over bare skin.
 func strap_off(rig: Skeleton3D) -> float:
 	var piece: MeshInstance3D = rig.get_node("WornMantle")
 	var arrays := piece.mesh.surface_get_arrays(0)
@@ -126,7 +127,7 @@ func strap_off(rig: Skeleton3D) -> float:
 				near = minf(near,at.distance_squared_to(q))
 			off.append(sqrt(near))
 	off.sort()
-	return off[off.size()/2]
+	return off[off.size()/4]
 
 # By item, on one body: the piece, its bones, its seams, and what it hides.
 func fitted(id: String,body: String,folder: String):
@@ -175,7 +176,7 @@ func fitted(id: String,body: String,folder: String):
 			for shirt in ["flax","fine_shirt","plate_chest"]:
 				actor.dress(id,"",shirt,"","",false,false,"")
 				var off: float = strap_off(actor.skeleton)/Under.seam(body).size
-				check(off<.019,"%s has its straps on the shoulder over %s: %.0f mm off" % [name,shirt,off*1000])
+				check(off<.017,"%s has its straps on the shoulder over %s: %.0f mm off" % [name,shirt,off*1000])
 		# Beside everything else they might wear, and in a cloak.
 		on.merge({"Mantle":"ember","Shirt":"flax","Pants":"oat","Boots":"hide"},true)
 		on[slot] = id

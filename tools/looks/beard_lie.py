@@ -4,6 +4,8 @@ Every beard is laid on the chest of the painted figure (beard_chin.py), cloak an
 chest, up to 3 cm, and a tabard or a breastplate comes further out: a long beard went in under the chin and came out again lower down.
 Here it is brought forward until it lies on what is worn, standing and with the head bent, and what that takes goes into the piece
 as two more shapes for each kind of garment, "Tabard" and "TabardNod", which beard.gd puts on. The second takes the place of "Nod".
+The Dwarf man's chest lies further back and lower than that of the figure he is painted as, and a long beard hung in the air before it:
+his swing back from the chin first, all in one, until they touch what is worn, or his bare chest ("Skin").
 Run it after beard_build.py and an import, and import again. A beard that nothing comes near stays as it is.
 """
 import json
@@ -26,6 +28,9 @@ SOFT = .008
 ROUND = {"Cloak": 2.}          # So much wider for these: a clasp's strap is narrow, and a beard goes over it in one sweep.
 BACK = .03           # It gives way outward from here, so far behind the head's own joint (z 0) in the middle of the neck.
 WIDE = .15           # What is counted as so far off when a way round is made flat.
+SWINGS = {"dwarf_m"}
+STEEP = .5           # How far a beard swings back at the most, by how far below the chin.
+REST = .004          # How near its back comes to what it lies on.
 UP = (.008, .050)    # Above the chin it holds on to the face: from here less and less, to here.
 
 
@@ -48,22 +53,36 @@ def field(front, back, cloth, dot, size, wide):
     return ndimage.gaussian_filter(need * near, soft) / np.maximum(ndimage.gaussian_filter(near, soft), .2)
 
 
-def laid(b, hung, cloth, faces, hold, size, wide):
+def swung(p, solid, low, size):
+    """How far each corner goes back when a beard swings in from the chin until the first of it touches. low: how far below the chin each is."""
+    reach = low * low / (low + .02 * size)
+    box = ((p.min(0) + p.max(0)) / 2 * [0, 1, 1], max(np.ptp(p[:, 1]) / 2, np.abs(p[:, 0]).max()) + .03)
+    cloth = seen(solid, box, 0)[0]
+    i = ((p[:, 1::-1] - box[0][1::-1] + box[1]) / (2 * box[1] / len(cloth))).astype(int).clip(0, len(cloth) - 1)
+    room = cloth[i[:, 0], i[:, 1]] - p[:, 2] - REST * size
+    there = (low > .035 * size) & (room < 1)
+    return reach * np.clip(np.percentile(room[there] / reach[there], 2), 0, STEEP) if there.sum() > 50 else 0 * low
+
+
+def laid(b, hung, cloth, faces, hold, size, wide, low=None):
     """How far each corner comes out on this figure as it stands, whichever face it is on."""
-    most, out = np.zeros(len(b.at)), np.zeros((len(b.at), 3))
+    most, out, back_ = np.zeros(len(b.at)), np.zeros((len(b.at), 3)), 0
     solid = []
     for p, t in cloth:
         q, _ = round_(p, BACK * size)
         solid.append((q, t[np.ptp(q[t][..., 0], 1) < WIDE]))          # Not what goes round behind.
-    for f in faces:
-        p, way = round_(b.placed({**hung, "shapes": {"Face%d" % f: 1.}}), BACK * size)
+    figures = [round_(b.placed({**hung, "shapes": {"Face%d" % f: 1.}}), BACK * size) for f in faces]
+    if low is not None:
+        back_ = np.min([swung(p, solid, low, size) for p, _ in figures], 0)
+    for p, way in figures:
+        p = p + np.outer(back_ * np.ones(len(p)), [0, 0, 1])
         box = ((p.min(0) + p.max(0)) / 2 * [0, 1, 1], max(np.ptp(p[:, 1]) / 2, np.abs(p[:, 0]).max()) + .03)
         front, back = seen([(p, b.tris)], box, 0)
         dot = 2 * box[1] / len(front)
         far = field(front, back, seen(solid, box, 0)[0], dot, size, wide)
         at = (p[:, 1::-1] - box[0][1::-1] + box[1]) / dot - .5
         most, out = np.maximum(most, ndimage.map_coordinates(far, at.T, order=1, mode="nearest")), out + way / len(faces)
-    return (most * hold)[:, None] * out
+    return (most * hold - back_)[:, None] * out
 
 
 def put(path, shapes):
@@ -121,7 +140,10 @@ def lie(body, only, folder):
         far, i = cKDTree(b.at).query(places(path))
         assert far.max() < .001, "beard_worn.gd saw another piece than this: import first"
         shapes, said = {}, []
+        low = np.maximum(chin.chin[1] - b.at[:, 1], 0) if body in SWINGS else None
         for kind, worn in KINDS.items():
+            if kind == "Skin" and low is None:
+                continue
             back, much = [], []
             for bent in (False, True):
                 mine = [w for w in ways if w["on"] in worn and w["bent"] == bent]
@@ -129,7 +151,7 @@ def lie(body, only, folder):
                     break
                 cloth = [q for w in mine for q in w["solid"]]
                 hung = mine[0]["beards"][str(style)]
-                out = laid(b, hung, cloth, faces, hold, chin.size, ROUND.get(kind, 1.))
+                out = laid(b, hung, cloth, faces, hold, chin.size, ROUND.get(kind, 1.), None if kind == "Cloak" else low)          # Over its collar a beard hangs as it is.
                 # As its bones would have it: a step outward on the figure is another one where the piece was made.
                 back.append(np.einsum("ni,nij->nj", out, np.linalg.inv(b.turned(hung)[:, :3])))
                 much.append(mine[0]["nod"])
