@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.114.0
+# Thrice Owed · POC 0.115.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.115 · The last big download · 2 January
+
+**Creator direction.** "the clients should auto update now correct?" They didn't. Then: "Build auto updates". And, of the server: "we probably don't need to maintain the mac or windows servers now."
+
+**Not on `main` yet.** Built and tested on Linux, not tried on a Mac or on Windows. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
+
+![The gate, while the game fetches the newer version](art/interface/update.jpg)
+
+- **A player's game follows the server.** It asks at its start which version the server runs, fetches what has changed from this repository's releases page, closes, and opens again. What was installed is never touched: the update is laid over it at each start.
+- **How much that is:** 0.8 MB from the published 0.113.0 to 0.114.0, in place of 800.
+- **It can't be stuck for long.** Three starts that don't reach the gate, and the installed version comes back and says so. If the server goes back, so can the game, with a button.
+- **Every release carries its update.** GitHub makes it from the one before, out of what Git says has changed. Where that can't be done (a new Godot, or a change to `project.godot`, `start.gd` or `start.tscn`) the gate sends people to the download page.
+- **Everybody needs one more whole download,** this one.
+- **The server is packaged for Linux alone.** Host Kettlewick.command still runs one on a Mac from the project folder.
+- [Choices, and what is still open](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [Tests and a route](playtesting.md#0115--the-last-big-download) · [For hosts](host-guide.md#how-players-follow)
 
 ## 0.114 · A piece of the moon · 2 January
 

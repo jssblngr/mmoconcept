@@ -2120,7 +2120,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **The Mac fetches, the server doesn't send.** A server somebody has taken over then holds no key to the Mac, and can't delete the copies. It costs that the Mac has to be awake some time each day.
 - **No storage service.** That would be another account and another bill, and the copies hold password hashes.
 
-**Left for later:** small patches for players in place of 800 MB each time. Godot 4.7 can make them, and nobody has tried it with this game.
+**Left for later:** small patches for players in place of 800 MB each time. Built in 0.115: [Games that update themselves](#2-january--games-that-update-themselves).
 
 **Before strangers are invited:** nobody can be silenced or reported, though a [game master](#1-january--the-game-masters-panel) can send somebody away for ten minutes or [into the gaol](#1-january--the-long-think). A lost password needs the host, and a crash in the middle of a trade [could lose or double something](review-0.84-scale.md#what-breaks-first). No server has run for days on end yet.
 
@@ -2235,3 +2235,28 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not the Healer's moonstone.** That was what Healers carried in the hand before the [ember](icons-and-textures.md), and it stays in reserve. If it ever comes back, the two need different names.
 
 **Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.
+
+## 2 January · Games that update themselves
+
+*Version 0.115.0.*
+
+**Creator direction.** "also the clients should auto update now correct?" Told that only the server did, and of a plan that began with one trial: "Build auto updates". While it was built: "we probably don't need to maintain the mac or windows servers now."
+
+**The trial came first.** The published 0.113.0 with everything that had changed up to 0.114.0 laid over it is 0.8 MB in place of 800, and it signed in on a 0.114.0 server.
+
+**Chosen for the prototype, not yet by the creator.**
+- **It follows the server, not the newest release.** The two must be the same, and the host decides when. A player who is ahead is shut out as surely as one who is behind.
+- **Nobody is asked before going forward.** There is nothing else they could do there. It can be cancelled. Going back is asked about, because that is somebody else's decision reaching into one's own computer.
+- **Before the password,** so that nobody types it for nothing.
+- **What was installed stays as it is,** and updates are laid over it at each start. On a Mac a changed app counts as damaged. And there is always something to go back to.
+- **The server only says a number.** The game fetches from one address that is built in. So a stranger's server can't send anybody a program.
+- **What goes into an update is decided by Git,** not by comparing what Godot made. The same version built twice differs in 3,953 files and 360 MB, because Godot names and packs things a little differently each time.
+- **One step from each release to the next.** Somebody who was away for three fetches three small ones. After a long time the whole download may be less, and then it is offered.
+
+**What it costs.**
+- **Only published versions can be followed.** A server on something unpublished shuts everybody out.
+- **Whoever can publish on this GitHub account can put a program on every player's computer.** That was so before, for whoever downloaded. Now it happens by itself, so the account's two-factor sign-in matters more. Signing the updates with a key kept off GitHub would close that. It would also mean a step by hand at every release, so it is left until there are strangers.
+
+**Left for the creator:** whether signing is wanted before the beta is advertised.
+
+**The Mac and Windows servers are gone** from the downloads, with their .bat and .command files. Releases build faster and there are two fewer to test. `world-data` is the same everywhere, so nobody's world is lost. Host Kettlewick.command stays, because it runs the project folder itself.

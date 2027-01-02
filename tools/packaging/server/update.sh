@@ -87,7 +87,7 @@ warn_players() {
         people=$(ask status | sed -n 's/.* · \([0-9]*\) in the world$/\1/p')
         if [ "${people:-0}" -gt 0 ]; then
             say "$people in the world. They are told, and have a minute."
-            ask say "The server closes in a minute for a new version. Your traveler is saved. You will need the new download." >/dev/null
+            ask say "The server closes in a minute for a new version. Your traveler is saved, and your game fetches the new version by itself." >/dev/null
             sleep "$notice"
         fi
     fi
@@ -265,7 +265,7 @@ main() {
     if [ "$what" = undo ]; then
         [ -f "$before/version" ] || give_up "There is no version before this one to go back to."
         say "This puts back $(cat "$before/version") and the world as it was on $(date -r "$before/version" '+%-d %B at %H:%M')."
-        say "Whatever was played since then is set aside, not deleted. Players need the older download again."
+        say "Whatever was played since then is set aside, not deleted. Players' games offer to go back with it."
         if [ "$sure" != yes ]; then
             [ -t 0 ] || give_up "Say: update.sh undo yes"
             printf 'Type yes to go back: '

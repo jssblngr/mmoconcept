@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.115 · The last big download · 2 January 2027
+
+![The gate, while the game fetches the newer version](art/interface/update.jpg)
+
+- **The game updates itself.** When the server has a newer version, your game fetches what has changed, closes, and opens again. That is usually a few MB in place of 800, and it happens before you type your password.
+- **You need this download once more.** Older ones don’t know how to do it yet.
+- **If a new version won’t start,** the one you installed comes back by itself.
+- **If the server goes back a version,** your game offers to go with it.
+- **Now and then it still takes a whole download.** The gate tells you, and opens the page.
+- **For hosts:** the server comes for Linux only now. On a Mac, Host Kettlewick.command runs one from the project folder.
+
 ## 0.114 · A piece of the moon · 2 January 2027
 
 ![The Moonstone amulet in the satchel: blue during the beta, and plain stone as a keepsake](art/interface/amulet.jpg)

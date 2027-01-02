@@ -3,14 +3,14 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.114.0. The server uses protocol 105 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
+Update players and host together to 0.115.0. Everybody needs this download once; from then on players' games [update themselves](#how-players-follow). The server uses protocol 105 and should report tile check `d86ef9b6f557`. Existing saves still work and are kept as archive 36 from now on, so **back up world-data first**: 0.113 and earlier cannot read a traveler saved by 0.114. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
-- The program is `clearing-server` on Linux, `Thrice Owed Server.exe` on Windows, or `Thrice Owed.app` with Start Server.command on a Mac.
+- The program is `clearing-server`, for Linux. (To try a server on your Mac, [Host Kettlewick.command](#2-try-it-on-your-mac-first) runs it from this folder. Since 0.115 there is no separate server download for Windows or Mac.)
 - The world-data folder holds accounts, travelers, invitations, settings, the server identity and backups.
 
-The game was called The Clearing before, and its packages up to 0.36.3 still are. World-data, `clearing-server` and the Linux service `clearing` keep their names, so an existing server updates as usual. On Windows the firewall asks once more, because the program has a new name.
+The game was called The Clearing before, and its packages up to 0.36.3 still are. World-data, `clearing-server` and the Linux service `clearing` keep their names, so an existing server updates as usual.
 
 Copy world-data to another computer and the same world continues there. Everything else can be downloaded again.
 
@@ -20,20 +20,20 @@ The world only lives while the server runs. If you want your friend to keep play
 
 | Option | Cost | Good for | Problems |
 | --- | --- | --- | --- |
-| Linux VPS (recommended) | About $10 a month for a few friends, [more for a crowd](#which-one-to-rent) | An always-on world, a fixed address, nothing opened on your home network | A small monthly bill. You type a few commands over SSH. |
+| Linux VPS (recommended) | About $12 a month for a few friends, [more for a crowd](#which-one-to-rent) | An always-on world, a fixed address, nothing opened on your home network | A small monthly bill. You type a few commands over SSH. |
 | Oracle Cloud Always Free (ARM) | Free, but asks for a card at signup | The same as a VPS, at no cost | Free capacity is often unavailable in popular regions. Oracle may reclaim Always Free machines that look idle for a week, and a small game server looks idle. Upgrading to Pay As You Go keeps the free allowance and avoids reclaiming, but needs the card ([terms](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm)). The free allowance was halved in June 2026. |
 | Your MacBook Air at home | Free | An evening session while you play too | The world stops when the Mac sleeps or leaves home. Needs router port forwarding and fails behind carrier-grade NAT. Reveals your home address to players. |
-| A Windows PC left on at home | Electricity only | An always-on world if you already have such a PC | The same home-network problems as the Mac, plus Windows updates and sleep settings |
 
 My recommendation: develop and rehearse on your Mac with the two-window launcher. When you want a world that stays, rent a Linux VPS by the month. It is the only option here that is always on, has a stable address and keeps your home network closed. Cancel it any time. [Copies of the world](#7-backups) come to your Mac every night, so it can move home or to another provider later.
 
 ### Which one to rent
 
-Checked on 1 January 2027 for the east of the United States. Prices change, so look before you buy. **How many people each holds is an estimate** from published benchmarks of one core and our own measurements below. Nobody has run the server on any of them.
+Checked on 1 and 2 January 2027 for the east of the United States. Prices change, so look before you buy. **How many people each holds is an estimate** from published benchmarks of one core and our own measurements below. Only the first has run this server.
 
 | Plan | A month | People at once | |
 | --- | ---: | ---: | --- |
-| [OVH VPS-2](https://us.ovhcloud.com/vps/), Virginia | [$10](https://www.vpsbenchmarks.com/compare/ovhcloud_us) | about 40 | **Start here.** Protection against attacks and a daily backup are included. Its cores are slow and shared. |
+| [Vultr High Performance AMD](https://www.vultr.com/pricing/), 1 core and 2 GB, New York | [$12](https://api.vultr.com/v2/plans) | about 25 | **Start here.** In stock, and paid by the hour. The core is shared. Turn off Automatic Backups when you order, for they cost $2.40 more and your Mac [keeps its own](#7-backups). |
+| [OVH VPS-2](https://us.ovhcloud.com/vps/), Virginia | [$10](https://www.vpsbenchmarks.com/compare/ovhcloud_us) | about 40 | Protection against attacks and a daily backup are included, but it was sold out everywhere when we looked. It has no firewall on at first. |
 | [Hostinger KVM 2](https://www.hostinger.com/vps-hosting), Boston | $24.49, or $8.79 if you pay two years ahead | 85–140 | Faster, but shared, so it varies |
 | Vultr VX1 with 4 cores, New Jersey | [$58.40](https://api.vultr.com/v2/plans) and a small disk, about 8¢ an hour | 90–140 | Cores of your own. Rent it for an evening when you expect a hundred. [Protection against attacks costs $10 more](https://docs.vultr.com/support/platform/billing/how-much-does-ddos-protection-cost). |
 | Hetzner CCX13, Virginia | [about $51](https://webhosting.today/2026/06/18/hetzners-price-increases-reached-209-the-30-headline-applied-to-a-different-tier/) | about 75 | Poor value since its price rose in June 2026 |
@@ -84,63 +84,9 @@ When the last number of the first line stays under 60, there are too many people
 
 From the repository, double-click Kettlewick.command. It starts a private development server and two windows, Mara and Thorn, who sign in automatically. Nothing is reachable from outside your Mac. Development accounts and travelers are kept apart from the real server's. Type 3 in its Terminal window to set down a practice amber by Mara and try the draw with both windows.
 
-To try the real server on your Mac, double-click Host Kettlewick.command, or use the Mac server package. The Terminal window that opens is the server console: type `invite`, `status` or `stop` there. It keeps its world in:
-
-- from source: `~/Library/Application Support/Godot/app_userdata/The Clearing/server-world/`
-- from the package: `world-data` beside Start Server.command
+To try the real server on your Mac, double-click Host Kettlewick.command. The Terminal window that opens is the server console: type `invite`, `status` or `stop` there. It keeps its world in `~/Library/Application Support/Godot/app_userdata/The Clearing/server-world/`.
 
 Then double-click Join Kettlewick.command and use the server address 127.0.0.1 with an invitation code from the console.
-
-## Run the server on a Windows PC
-
-This is a good proof that everything works, and good for evenings at home. The world is only up while the PC is on and awake.
-
-### Set it up
-
-1. Get the ZIP whose name begins with **ThriceOwedServer** and ends in **Windows** from the [newest GitHub release](https://github.com/jssblngr/mmoconcept/releases/latest), from `sh tools/package.sh` on the Mac, or from a copy you were sent.
-2. Before extracting, right-click the ZIP, choose Properties, tick **Unblock** and choose OK. This stops Windows warning about each file inside.
-3. Extract to a plain folder such as `C:\ClearingServer`.
-   - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
-   - Avoid Program Files, because writing there needs administrator rights.
-4. Double-click **Start Server.bat**. The window should say `Kettlewick listening * UDP 32732`.
-   - The first time, Windows Defender Firewall asks about Thrice Owed Server. Tick **Private networks** only and choose Allow. If you dismissed it, open Windows Security, then Firewall & network protection, then Allow an app through firewall.
-   - A `world-data` folder appears beside the program. That folder is your world.
-5. Type `invite 3 7` and press Enter. You get one code that works three times for seven days, enough for you and a test account. If typing in the server window does nothing, double-click **Admin.bat** and type it there instead.
-
-Leave the server window open while anyone plays.
-
-### Prove it in three steps
-
-**On the same PC.**
-
-1. Extract the Windows client ZIP to another folder and open Thrice Owed.exe.
-2. At the Server screen, enter address `127.0.0.1` and port `32732`, then choose Save.
-3. Choose Create an account, use the invitation code, make a traveler and Enter.
-
-**From your Mac at home.**
-
-1. On the PC, open Command Prompt, type `ipconfig` and note the IPv4 Address of your connection, for example `192.168.1.42`.
-2. In Settings, open Network & internet and your connection. Check that Network profile type is **Private**.
-3. On the Mac, open Join Kettlewick.command or the Mac client, and use that address as the server. Each account can be signed in at only one place, so use a second account for the Mac.
-
-**Your friend over the internet.** This step opens a port on your router, so take it only when you're ready.
-
-1. In your router, give the PC a fixed address, usually called a DHCP reservation. Then forward **UDP 32732** to that address.
-2. Check that you are not behind carrier-grade NAT (section 1).
-3. Find your public address with a site such as whatismyip.
-4. Type `stop` in the server window. Open `world-data\server.cfg` in Notepad, set `public_address="YOUR.PUBLIC.ADDRESS"` and save. Start the server again.
-5. `world-data\connect.cfg` now holds that address and the server's identity. Copy it into the client folder, beside Thrice Owed.exe. Zip the folder and send it to your friend. No rebuild is needed; `package.sh --connect` does the same thing in one step.
-6. Make your friend their own invitation with `invite` and send the code separately.
-
-At home, keep using the PC's local address. Many routers can't reach their own public address from inside the house.
-
-### Day to day
-
-- **Stop safely.** Type `stop`, or double-click Stop Server.bat. Closing the window with X skips the final backup, though play is still saved to within a quarter second.
-- **Keep it awake.** In Settings, open System, then Power, and set sleep when plugged in to Never. Set Windows Update active hours so it doesn't restart the PC during play.
-- **Back up.** Backups collect in `world-data\backups`. Copy them to another drive or your Mac now and then.
-- **When your home address changes.** Update `public_address`, restart the server and send your friend the new connect.cfg. Alternatively, they can type the new address under Server at the gate. The identity is unchanged, so their game still trusts it.
-- **Moving to a VPS later.** Section 11 covers it. The world-data folder moves as it is.
 
 ## 3. Make the downloads
 
@@ -150,17 +96,15 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.114.0/`, which Git ignores:
+That writes these files to `dist/0.115.0/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| ThriceOwed-0.114.0-Windows.zip | Players on Windows (x86-64) |
-| ThriceOwed-0.114.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| ThriceOwed-0.114.0-Linux-x86_64.zip | Players on Linux (x86-64) |
-| ThriceOwedServer-0.114.0-Linux-x86_64.zip | Most VPS plans |
-| ThriceOwedServer-0.114.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
-| ThriceOwedServer-0.114.0-Windows.zip | A Windows PC server |
-| ThriceOwedServer-0.114.0-Mac.zip | A Mac server |
+| ThriceOwed-0.115.0-Windows.zip | Players on Windows (x86-64) |
+| ThriceOwed-0.115.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| ThriceOwed-0.115.0-Linux-x86_64.zip | Players on Linux (x86-64) |
+| ThriceOwedServer-0.115.0-Linux-x86_64.zip | Most VPS plans |
+| ThriceOwedServer-0.115.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -170,13 +114,19 @@ sh tools/package.sh --only clients --connect ~/Desktop/connect.cfg
 
 ## 4. Bring a Linux VPS online
 
-These steps assume Ubuntu 24.04 and that you can open Terminal on your Mac. Replace `ADDRESS` with the VPS's address. Some providers let you in as `ubuntu`, such as OVH, and others as `root`. For those, write `root@ADDRESS` wherever this guide has `ubuntu@ADDRESS`. Leave the `sudo` in either way.
+These steps are tested on Ubuntu 24.04 and 26.04, and assume that you can open Terminal on your Mac. Replace `ADDRESS` with the VPS's address. Some providers let you in as `ubuntu`, such as OVH, and others as `root`, such as Vultr. For those, write `root@ADDRESS` wherever this guide has `ubuntu@ADDRESS`. Leave the `sudo` in either way.
 
-1. Create a plan with Ubuntu 24.04 ([which one](#which-one-to-rent)). Add your SSH key if the provider offers it.
+1. Create a plan with Ubuntu 26.04 or 24.04 ([which one](#which-one-to-rent)). Add your SSH key if the provider offers it. At Vultr you add it first, in your account under SSH Keys, and then choose it.
 2. Sign in to it:
 
 ```bash
 ssh ubuntu@ADDRESS
+```
+
+   Turn on its firewall before anything else. This lets only you in. Answer `y`:
+
+```bash
+sudo ufw allow OpenSSH && sudo ufw enable
 ```
 
 3. Fetch the installer and run it:
@@ -207,13 +157,13 @@ Set `public_address="ADDRESS"`, or the name you bought. You can also change `nam
 sudo systemctl start clearing
 ```
 
-5. When you are ready to let friends in, allow the game port. In the provider's web console, add a firewall rule for inbound UDP 32732. If Ubuntu's own firewall is active, also run:
+5. When you are ready to let friends in, allow the game port:
 
 ```bash
-sudo ufw allow OpenSSH && sudo ufw allow 32732/udp
+sudo ufw allow 32732/udp
 ```
 
-This step makes the server reachable from the internet. Undo it by removing the rule.
+If your provider has a firewall of its own in its web console, add a rule for inbound UDP 32732 there too. This step makes the server reachable from the internet. Undo it with `sudo ufw delete allow 32732/udp`.
 
 6. Bring connect.cfg back to your Mac. In a Mac Terminal:
 
@@ -269,17 +219,17 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `restore FILE` | Replace the world from a backup (server stopped) |
 | `stop` | Save everyone, back up and close |
 
-On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window, type the same commands directly.
+In the window of a server you started yourself, with Host Kettlewick.command for example, type the same commands directly.
 
-| Task | Linux VPS | Windows | Mac |
-| --- | --- | --- | --- |
-| Start | `sudo systemctl start clearing` | Start Server.bat | Start Server.command |
-| Stop safely | `sudo systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
-| Logs | `journalctl -u clearing -f` | its window | its window |
+| Task | Linux VPS | Host Kettlewick.command on a Mac |
+| --- | --- | --- |
+| Start | `sudo systemctl start clearing` | double-click it |
+| Stop safely | `sudo systemctl stop clearing` | type `stop`, or press Ctrl+C in its window |
+| Logs | `journalctl -u clearing -f` | its window |
 
 Stopping safely saves every traveler and writes a backup. If the server crashes instead, it will have saved within the last quarter second of play or a little more.
 
-If the computer loses power, a Linux server loses about the last five seconds, and in our tests it never lost a traveler. It asks the disk every few seconds to finish writing. On a Mac it asks too, but a Mac may say yes too early. On Windows it can't ask, and the server says so when it starts: there a power cut can cost the last half minute, and in the worst case a traveler has to come from a backup.
+If the computer loses power, a Linux server loses about the last five seconds, and in our tests it never lost a traveler. It asks the disk every few seconds to finish writing. On a Mac it asks too, but a Mac may say yes too early.
 
 **Players come back by themselves.** When the server stops, their game waits for three minutes. If it is up again by then, they are back where they stood without a password. After a crash it takes about half a minute before the server can start again.
 
@@ -444,13 +394,25 @@ It fetches the newest published version, checks the download and tries it out wh
 - **A server of 0.106 or older** hasn't got `update.sh` yet. Fetch and run it once as in [step 4](#4-bring-a-linux-vps-online): it sees that there is a server and updates it.
 - **It needs about 3 GB free** and keeps the version before, another 1.3 GB.
 
-**Update the live world about once a week, and only to published versions.** Every player has to download 800 MB again each time, and can't play until they have. Try daily changes on your own server at home. F5 from a newer `main` can't join the live one.
+**Only to published versions.** Players' games [follow by themselves](#how-players-follow), but only to what is published. Try daily changes on your own server at home. F5 from a newer `main` can't join the live one.
 
-On Windows or a Mac, stop the server, put the new program in place of the old and keep world-data.
+### How players follow
 
-Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
+Since 0.115 a player's game updates itself. At its start it asks the server which version it runs. When that is newer, it fetches what has changed from the releases page, closes, and opens again by itself. From 0.113.0 to 0.114.0 that would have been 0.8 MB in place of 800. Nobody has to do anything, and it happens before they type a password.
 
-To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+- **Everybody with a download from before 0.115 needs a new one, once.** The older games don't know how.
+- **It follows the server, not the newest release.** So publish first and then update the server, in whatever order your evening allows. Players stay on the old version until the server changes.
+- **After `update.sh undo`** their games offer a button to go back with it.
+- **Sometimes it takes a whole new download.** That is so after a new Godot, or when `project.godot`, `start.gd` or `start.tscn` has changed. The gate says so and opens the download page for them. The build says so as well, in `update.json` on the release.
+- **If a new version won't start,** the one they installed comes back by itself at the fourth try, and says so.
+- **It comes only from this game's own releases page,** over an encrypted connection, and is checked before it is used. A server can only say a version number. It can't send anybody a program.
+- **Downloads you build yourself** with a connect.cfg update in the same way, as long as their version was published. Versions that were never published can't be followed.
+
+Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. Raise `config/version` in game/project.godot for every build you send out.
+
+To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.106.0`). GitHub Actions builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and attaches them to a new release. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.115.0 build uses protocol 105, and saves and land are as in 0.114. Host and players still need the same version. From here on players' games fetch it themselves. Nothing needs setting up. There is no separate server download for Windows or Mac any more: on a Mac use Host Kettlewick.command. A world from either can be [moved](#11-move-the-world-to-another-computer) to Linux as it is.
 
 The 0.114.0 build uses protocol 105, so the server and every player must update together. Travelers are saved in a new form (36), so **make a backup first:** an older version can’t read them. Land is as in 0.113. Nothing needs setting up, unless you want to run [a closed beta](#a-closed-beta).
 
@@ -618,9 +580,7 @@ The Training Ledger build (0.36.3) uses protocol 4 and traveler archive 7. The s
 
 1. Pull the new main and package as in step 3.
 2. Copy the new Linux package to the VPS, unzip it and run `sh install-linux.sh` again from its folder. The installer stops the server, which saves and backs up first. It replaces the program and starts it again, and world-data stays untouched.
-3. Send friends the new client ZIP.
-
-**On a Windows PC.** Type `stop` in the server window, or run Stop Server.bat, and wait for the window to close. Unblock the new server ZIP as before. Open it and copy everything inside its folder into your server folder, replacing files when asked. `world-data` is not in the ZIP, so your world, accounts and connect.cfg stay as they are. Start Server.bat again. VERSION.txt in the folder names the commit you are running.
+3. Send friends the new client ZIP. (Since 0.115 their games [do this themselves](#how-players-follow).)
 
 If an update misbehaves, reinstall the previous package the same way. If needed, restore the backup made when the server stopped.
 
@@ -630,7 +590,7 @@ If an update misbehaves, reinstall the previous package the same way. If needed,
 2. Copy the whole `world-data` folder to the new place, beside the new server program. You can leave out `world-data/engine`.
 3. Start the server there.
 
-The identity folder travels with the world, so players' games still recognise it. If the address changed, set the new `public_address` and send new downloads. Alternatively, friends can type the new address under Server at the gate. The format is the same on Linux, Windows and Mac.
+The identity folder travels with the world, so players' games still recognise it. If the address changed, set the new `public_address` and send new downloads. Alternatively, friends can type the new address under Server at the gate. The format is the same everywhere, also in a world from the old Windows server.
 
 ## 12. Settings (server.cfg)
 
@@ -760,6 +720,7 @@ Covered:
 Not covered yet:
 
 - **First contact without connect.cfg.** A download built without connect.cfg trusts the first server it reaches, like SSH does. Always send downloads built with connect.cfg.
+- **Updates rest on the GitHub account.** Players' games trust what is on this repository's releases page. Whoever could publish there could send them a program, so keep two-factor sign-in on for it.
 - **Unsigned downloads.** The games are not signed by Microsoft or Apple, so friends see a warning once. Signing costs money: about $99 a year for Apple's developer program, which also covers notarization. Microsoft-trusted signing for individuals starts around $10 a month where available. Neither is needed for a private playtest.
 - **Flooding.** A determined attacker can flood any small server's connection. A VPS provider absorbs more of this than a home connection.
 - **Recovery is manual.** There is no email. Use `recover` when a friend forgets a password.
@@ -774,6 +735,5 @@ Not covered yet:
 | Unreadable account file … | Restore the newest backup (section 8). |
 | BACKUP FAILED | The disk is probably full. Free space. Older backups were kept. |
 | The server is running but too busy to answer | Nothing was done. Try the command again in a moment. If it says so every time, look at the log: the world may have stopped. |
-| This computer can’t be asked to finish writing to the disk | Expected on Windows. See [the power going out](#6-everyday-commands). |
 | Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. Above 100 `max_players` there are [more ports](#more-than-100-people). |
 | A friend sees "identity has changed" | Did you rebuild world-data without its identity folder? Restore identity/ from a backup, or send new downloads. |

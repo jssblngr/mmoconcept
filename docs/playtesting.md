@@ -3763,6 +3763,26 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.115 · The last big download
+
+Version 0.115.0. Protocol 105, archive 36 and tile check `d86ef9b6f557` as in 0.114. [What was decided](decisions.md#2-january--games-that-update-themselves) · [How it works](technical-architecture.md#0115--updates) · [For hosts](host-guide.md#how-players-follow)
+
+**It can only be tried from one published version to the next.** F5 in Godot never updates itself, and 0.115.0 is the first that knows how. So the real trial is the release after it.
+
+**Mac route, five minutes, when the version after 0.115 is published.**
+1. **Have the 0.115.0 download installed,** and sign in once.
+2. **Update the server:** `sudo /opt/clearing/update.sh`. Stay in the game while it does. You are signed out.
+3. **Open the game again,** or go back to the sign-in screen. It should say that it fetches the new version, close, and open again by itself. **Does it open again?** That is the one thing Linux can't tell us about a Mac. If it doesn't, open it yourself: it should then be the new version.
+4. **Does macOS complain** about the app? It shouldn't, because nothing inside it has changed.
+5. **Sign in.** You are where you were.
+6. **Ask somebody with Windows** to do the same.
+
+- **New,** `tools/updates.sh`, 30 checks in 46 seconds with a tiny pretend game and a pretend releases page: two versions in one go, a server that goes back and comes forward again without anything fetched twice, a newer download over older updates, a version that won't start, one that can't be an update, one nobody published, nonsense from a server, no way to the page, a damaged download, half a download, and a file damaged later. It runs on GitHub with the rest.
+- **The real game on Linux:** a 0.115.0 as players get it met a server with a pretend 0.116.0 (a changed script, a new icon, a new picture: 5.5 MB). It fetched that, closed, opened again as 0.116.0, and Mara arrived in the world. Each screen at the gate was looked at, and the two lines under the loading bar.
+- **The published 0.113.0 to 0.114.0:** 770,980 bytes, 21 files.
+- **Windows, Mac and Linux downloads hold the same 16,421 files,** compared byte for byte in the published 0.113.0. That is why one update does for all three.
+- **Not tried:** a Mac, Windows, and fetching from GitHub itself by the game, which needs the first release with an update.
+
 ## 0.114 · A piece of the moon
 
 Version 0.114.0, protocol 105, archive 36, tile check `d86ef9b6f557`. [What was decided](decisions.md#2-january--a-piece-of-the-moon) · [How it works](technical-architecture.md#0114--the-moonstone-amulet) · [How to run a beta](host-guide.md#a-closed-beta)

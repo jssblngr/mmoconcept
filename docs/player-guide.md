@@ -415,7 +415,12 @@ If something goes wrong
 | Message | What to do |
 | --- | --- |
 | … isn’t answering at … | The host may have stopped the server, or the address changed. Check with your host. |
-| This game is version … but the server runs … | Ask your host for the new download. |
+| The server has moved on, and so does your game | Nothing. It fetches what is new, closes, and opens again by itself. If it doesn’t open, open it as you always do. |
+| The server runs …, and your game is already at … | The server has gone back a version. Choose **Go back to …**, and your game goes with it. It comes forward again the same way. |
+| The server still runs …, and your game is newer | Ask your host to update the server. Until then you can’t play there with this download. |
+| This time too much has changed to fetch it piece by piece | Choose **Open the download page** and get the whole game once more, about 800 MB. This is rare. |
+| Your game couldn’t start with the update | It has gone back to the version you installed. Choose **Try again**, and if that doesn’t help, **Open the download page**. |
+| This game is version … but the server runs … | You have a download from before 0.115, which doesn’t update itself yet. Get the [newest one](https://github.com/jssblngr/mmoconcept/releases/latest), once. |
 | That account name and password don’t match | Check both. After several tries, wait a few minutes. |
 | Forgot password | Ask your host for a recovery code. Choose Forgot password at the gate. |
 | You signed in from another place | Your account was opened in another window or computer. Only one is allowed at a time. |

@@ -262,6 +262,7 @@ func first():
 	await wait(func(): return old.last_auth("denied") or old.state=="failed")
 	var denial := old.last_auth("denied")
 	check(denial.get("code")=="version" and Protocol.version() in str(denial.get("text")) and "0.35.0" in str(denial.get("text")),"version mismatch explained")
+	check(denial.get("version")==Protocol.version(),"and which version to fetch")
 	await wait(func(): return old.state!="connecting",3)
 	check(old.state!="connected","mismatched client disconnected")
 	old.shut()
