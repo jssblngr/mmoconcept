@@ -2,6 +2,15 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.116 · What stands across an edge · 2 January
+
+**Not on `main` yet.** Built and tested on Linux, not tried on a Mac. Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.116, no save, and nobody has to update together.
+
+- **Alone, what reaches over the edge of a map tile is there for everybody** before they come near. Residents at Sinners Refuge walked through a corner by up to 0.87 m where the next tile hadn't been touched. A traveller could as well, but the grass nearly always saved them, by luck.
+- **The ground round the traveller is made ready on another processor core,** as far ahead as the server does it. A step costs what it did, and laying out a tile costs the main thread a third.
+- **Left alone:** along some shores, where two tiles meet, people stop dead where they would otherwise slide. Older than this, and on the server too.
+- How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1), [read ahead](technical-architecture.md#063--tiles-made-on-another-core) · [Tests and a Mac route](playtesting.md#after-0116--what-stands-across-an-edge)
+
 ## 0.116 · A moon for everybody · 2 January
 
 **Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
@@ -32,7 +41,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Residents no longer brush through corners.** The guard did in Pebblewick, about one day in 400, and some people at Sinners Refuge did every time. That turned GitHub's tests red by luck.
 - **A day in `tests/folk.gd` has a number** and is the same every time, so what goes wrong can be looked at again.
 - **It costs the server no more than before.**
-- **Still open:** in solo play something across the edge of a map tile may not stop anybody until that tile has been touched.
+- **Open then:** in solo play something across the edge of a map tile might not stop anybody until that tile had been touched. [Put right since](#after-0116--what-stands-across-an-edge--2-january).
 - [How it works](technical-architecture.md#043--the-hour-the-residents-day-and-the-look) · [Tests](playtesting.md#after-0115--nobody-cuts-a-corner)
 
 ## 0.115 · The last big download · 2 January
