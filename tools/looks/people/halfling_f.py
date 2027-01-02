@@ -108,7 +108,7 @@ PEOPLE = {
                    "eyes/{}-eye-scale-incr": 0.85, "eyes/{}-eye-bag-incr": .45, "eyes/{}-eye-eyefold-down": .15, "eyes/{}-eye-corner2-down": .1, "mouth/mouth-scale-horiz-incr": .35, "mouth/mouth-dimples-in": .35, "mouth/mouth-cupidsbow-incr": 0.5, "neck/neck-double-incr": .85, "neck/neck-scale-horiz-decr": .1, "neck/neck-scale-depth-decr": .1,
                    "asym/asym-brown-2-r": .35, "asym/asym-mouth-2-l": .3, "asym/asym-nose-1-r": .2, "asym/asym-eye-5-r": .25},
         {"mouth-corner-puller": .65, "eye-{}-slit": .15, "eyebrows-{}-inner-up": .2},
-        [((3.6, -2.9, .7), 1.9, (.14, .2, .34)), ((4.6, -7.0, -1.0), 2.0, (.25, -.12, .15))],
+        [((3.6, -2.9, .7), 1.9, (.14, .2, .34)), ((4.6, -7.0, -1.0), 2.0, (.04, -.12, .15))],
         people={"caucasian": 1.0}, age=.48, muscle=.38, weight=.96, drop=.1045, shut=.05, folds="middle", deep=.85,
         skin=dict(base=(.86, .65, .53), like="human_m_3", blush=1.1, flush=(.83, .46, .375), hair=(.44, .33, .22), scalp=.3, stubble=(.50, .40, .30), crease=(.74, .53, .46), upper=(.68, .375, .335), lower=(.76, .45, .40), wet=(.75, .40, .37), mottle=.06),
         freckles=.15, brows=dict(like="human_m_2", col=(.36, .26, .175), vary=.06, n=700, thick=.7, up=.1, soft=.38, long=.55), lashes=1.4,

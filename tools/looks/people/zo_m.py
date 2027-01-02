@@ -142,7 +142,7 @@ PEOPLE = {
                  "eyes/{}-eye-scale-incr": .45, "eyes/{}-eye-eyefold-down": .45, "eyes/{}-eye-bag-incr": .5, "eyes/{}-eye-corner2-down": .2, "mouth/mouth-scale-horiz-incr": .5, "mouth/mouth-lowerlip-volume-incr": .2, "mouth/mouth-cupidsbow-incr": .4, "eyebrows/eyebrows-trans-down": .05, "neck/neck-double-incr": .7,
                  "asym/asym-brown-1-r": .3, "asym/asym-mouth-1-l": .3, "asym/asym-nose-3-l": .3, "asym/asym-eye-2-r": .3},
         {"mouth-corner-puller": .5, "eye-{}-slit": .3, "eyebrows-{}-up": .2},
-        [((3.6, -2.8, .7), 1.9, (.12, .16, .3)), ((5.0, -7.6, -1.6), 2.2, (.35, -.1, .1)), ((0, 4.6, 1.2), 2.4, (0, 0, .35)), ((5.0, 1.7, -.3), 1.5, (-.22, -.05, -.16))],
+        [((3.6, -2.8, .7), 1.9, (.12, .16, .3)), ((5.0, -7.6, -1.6), 2.2, (.10, -.1, .1)), ((0, 4.6, 1.2), 2.4, (0, 0, .35)), ((5.0, 1.7, -.3), 1.5, (-.22, -.05, -.16))],
         people={"caucasian": .8, "asian": .2}, age=.28, muscle=.75, weight=.98, drop=.1205, shut=.05, folds="firm", deep=1.2, moles=True,
         skin=dict(base=(.52, .34, .235), like="human_m_2", blush=.55, brow=(.52, .345, .235), jaw=(.475, .315, .225), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), beard=.85, crease=(.64, .48, .42), upper=(.40, .22, .185), lower=(.49, .28, .24), mottle=.05),
         brows=dict(like="human_m_2", col=(.075, .055, .048), n=1350, thick=1.2, up=.02, soft=.5, long=.75, tail=.8), stubble=(12500, .15, .5), shadow=.30, fade=1, lid=.4,

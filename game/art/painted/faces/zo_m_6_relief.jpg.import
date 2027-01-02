@@ -2,9 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cdb1oxmlpb6f"
+path.s3tc="res://.godot/imported/zo_m_6_relief.jpg-07e38ad2011629b157c5a9635b0abe6f.s3tc.ctex"
+path.etc2="res://.godot/imported/zo_m_6_relief.jpg-07e38ad2011629b157c5a9635b0abe6f.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://art/painted/faces/zo_m_6_relief.jpg"
+dest_files=["res://.godot/imported/zo_m_6_relief.jpg-07e38ad2011629b157c5a9635b0abe6f.s3tc.ctex", "res://.godot/imported/zo_m_6_relief.jpg-07e38ad2011629b157c5a9635b0abe6f.etc2.ctex"]
 
 [params]
 

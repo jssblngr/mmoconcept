@@ -2,9 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cgme25jbnrblf"
+path.s3tc="res://.godot/imported/zo_m_8_color.jpg-52b50714c3075cc2775bf30658f80dfe.s3tc.ctex"
+path.etc2="res://.godot/imported/zo_m_8_color.jpg-52b50714c3075cc2775bf30658f80dfe.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://art/painted/faces/zo_m_8_color.jpg"
+dest_files=["res://.godot/imported/zo_m_8_color.jpg-52b50714c3075cc2775bf30658f80dfe.s3tc.ctex", "res://.godot/imported/zo_m_8_color.jpg-52b50714c3075cc2775bf30658f80dfe.etc2.ctex"]
 
 [params]
 

@@ -3,9 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://buvqhh1258ytw"
+path="res://.godot/imported/zo_m_8.glb-389f2d3420f9d6a286cca3231b9834f2.scn"
 
 [deps]
 
+source_file="res://art/painted/faces/zo_m_8.glb"
+dest_files=["res://.godot/imported/zo_m_8.glb-389f2d3420f9d6a286cca3231b9834f2.scn"]
 
 [params]
 
