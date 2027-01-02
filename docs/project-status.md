@@ -2,6 +2,16 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.118 · A review of goals · 2 January
+
+**Requested by the creator:** people in Pebblewick who complain about the hive, a quest to thin the redjaws, one for the Queen, and other goals, without becoming "a theme park". **Only a page to read. Nothing in the game changed,** and nothing is decided.
+
+- **Where goals run out:** between about 100 and 500 ranks almost nobody says where to go. The hive's four floors fit exactly there.
+- **Proposed first:** the village grumbles about its lost barley, and Corrie at the hole wants about twelve redjaws fewer, once, for a lesson's worth of experience. The floors and the Queen come after.
+- **A review of the first evening by ChatGPT,** passed on by the creator as things to look at, was checked point by point. Ten small things in it are still true.
+- **The beta's amulet hides the first evening.** With it one rat is the first lesson and two mill rats are enough for Varn, so newcomers should be watched without it.
+- [The review](review-0.118-goals.md), with four questions for the creator
+
 ## 0.118 · How do you feel? · 2 January
 
 **Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
