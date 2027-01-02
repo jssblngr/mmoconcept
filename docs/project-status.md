@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** For the closed beta: "I'd like to be able to progress to high end within a few days or a week", by a piece of jewellery with "huge exp bonuses". And: "testers do not keep their ranks when the beta ends, and ranks may reset several times throughout the closed beta also in order to test things. After closed beta, they retain their necklace but it no longer gives a bonus." Then, of what it should be: "a small chunk of moon", named Moonstone Amulet.
 
-**On the branch `claude/charming-hypatia-909zvi`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.114.0`, protocol 105, archive 36, tile check `d86ef9b6f557`, on top of 0.113. **Once 0.114 has saved a traveler, older versions can't open them.**
+**On `main` since 2 January.** The creator put it there before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.114.0`, protocol 105, archive 36, tile check `d86ef9b6f557`, on top of 0.113. **Once 0.114 has saved a traveler, older versions can't open them.**
 
 ![The amulet in the satchel, during the beta and afterwards](art/interface/amulet.jpg)
 
