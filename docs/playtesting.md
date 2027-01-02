@@ -3779,7 +3779,11 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they 
 5. **Shift+F12, Next look** steps through them. Put a hood up, and a helm on.
 6. **Load somebody you had.** Is it still the face you chose?
 
-@@RESULTS@@
+**Here on Linux.** 26 suites, with `tools/life.sh`, `shared.sh`, `online.sh` and `emotes.sh`: all pass. The same 18 suites and three scripts passed before. Two checks in `guise` failed on the way and were the checks' own fault: one took face 7 for somebody who cannot exist. `guise` looks now that every face has its head, its pictures and hair its body can wear, and that there is none after the last.
+
+**Looked at in pictures,** all forty-two: in the plain shirt from the front and the side, in the clothes they came in, and hooded. Most of them also bare, from behind, and in helm, coif and hat. The mirror for some of every kind. In numbers: no beard stands in a cheek by more than 0.8 %, and no face comes through a helm, coif or hat (`head_check.py`).
+
+**Known.** The Frosk man's throat comes through the collar of the plain shirt in slivers, old faces and new. The shirt is being mended for it on its own branch. Nobody has seen any of this on a Mac.
 
 ## After 0.119 · A new shirt, and faces for the Alder men
 
