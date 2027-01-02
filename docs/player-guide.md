@@ -67,6 +67,8 @@ Playing together
 | I | Open your satchel |
 | K | Key items: what you carry for somebody, and who has asked you for what |
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
+| T | The emotes: twelve ways to show how you feel. [More below](#how-you-feel) |
+| T held, and 1 to 6 | One of them at once: wave, nod, no, laugh, cheer, sit. With Shift: bow, shrug, point, weep, clap, dance |
 | 7, 8, 9, 0 | While a [friend’s lucid](#telling-them-what-to-do) walks with you: as they see fit, stay close, wait here, lead them |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
@@ -89,7 +91,7 @@ Playing together
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
 
-You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name`, `/lucid Name`, `/unlucid` or `/who` into speech.
+You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name`, `/lucid Name`, `/unlucid` or `/who` into speech. So you can any of the [twelve ways to show how you feel](#how-you-feel), and `/me`.
 
 The same pages open from the buttons at the lower right. They are in four windows: character, satchel and key items; abilities and ledger; the map; the travelers. Two windows fit side by side, more on a wide screen. When there is no room for another, the one that was open longest closes. Press a page's key again to close its window, or Escape to close them all.
 
@@ -112,6 +114,22 @@ The same pages open from the buttons at the lower right. They are in four window
 - **In the background.** *Slow down* draws the game less often while another program is in front, and seldom while it can't be seen, which saves heat and battery. The world goes on as usual. *Full speed* is for running two travelers side by side.
 - **Window.** *Full screen* is its own space on a Mac. *Borderless* covers the screen without one. On a Mac, a borderless game hides while you use another app and comes back when you click it in the Dock.
 - **Playing from the Godot editor:** the window choices are grey while the game runs inside the editor's Game tab. In that tab's menu, turn off **Embed Game on Next Play**, then start the game again.
+
+### How you feel
+
+Press **T**, or click **Emotes** beside Chat and Activity at the lower left. A panel opens with twelve ways to show it. Click one. The panel stays open until you press T again, or Esc.
+
+**Quicker:** hold T and press a number, with Shift for the lower row. Your bar keeps its own numbers all the while.
+
+- **For somebody:** select them first. Your traveler turns to them, if you are standing, and they read "Mara waves to you." Within 16 metres, which is as far as your voice carries.
+- **On the run** you can do all but three. Sitting, dancing and bowing stop you first.
+- **Sit and dance for as long as you like.** A step ends it, or a blow, or the same again. You can wave and laugh while you sit.
+- **Point** at somebody you have selected. With nobody selected, stand still, leave your pointer where you mean, hold T and press Shift+3. A click in the panel points the way you are facing.
+- **Your sword goes away** while you need the hand, and comes back. Your torch stays lit, and you wave with the other hand.
+- **Typed,** it goes like this: `/wave`, or `/bow Thorn`. `/emotes` lists them.
+- **In your own words:** `/me looks out to sea` is told to everybody near as "Mara looks out to sea".
+
+It is only for company. Nothing and nobody is helped or harmed by it, and no creature minds.
 
 ### Your bar
 

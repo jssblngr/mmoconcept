@@ -7,6 +7,8 @@ extends VBoxContainer
 # is missed for having the wrong one open. Below them is a tab for each, Chat and
 # Activity, which opens what has gone before. The wheel turns it back, and the tab
 # that is open folds it again. Alone there is nobody to talk to, and only Activity.
+# Beside them is the button for the emotes, which open above it in a panel of their own
+# (emote_panel.gd). What is said and what happens then goes on above that.
 #
 # hearth.gd puts in what is said and the field to type in. What happens is taken from
 # the encounter's log (encounter.gd log_event), whichever encounter that is just now.
@@ -136,6 +138,13 @@ func build(owner_coast,owner_hud):
 		button.pressed.connect(turn.bind(kind))
 		tabs.add_child(button)
 		buttons[kind] = button
+	var feel := Button.new()
+	feel.focus_mode = Control.FOCUS_NONE
+	feel.tooltip_text = "Wave, bow, laugh, sit, dance  ·  T"
+	feel.add_theme_font_size_override("font_size",LETTERS)
+	feel.pressed.connect(func(): coast.emotes.turn())
+	tabs.add_child(feel)
+	buttons.emotes = feel
 	tabs.add_child(hint)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_theme_font_size_override("font_size",14)
@@ -203,9 +212,9 @@ func newest() -> Array:
 			out.append_array(told.filter(func(one): return one.kind==kind and (one.until>now or (writing and kind=="chat"))).slice(-LATEST))
 	return out
 
-# Whether this part of the screen is under the new lines or the open tab.
+# Whether this part of the screen is under the new lines, the open tab or the emotes.
 func over(rect: Rect2) -> bool:
-	return is_visible_in_tree() and [fresh,past].any(func(sheet): return sheet.visible and sheet.get_global_rect().intersects(rect))
+	return is_visible_in_tree() and [fresh,past,coast.emotes].any(func(sheet): return sheet.visible and sheet.get_global_rect().intersects(rect))
 
 func rows_of(one: Dictionary) -> Array:
 	var colour := HAPPENED if one.kind=="log" else PAPER
@@ -258,9 +267,9 @@ func redraw():
 	hint.visible = speaks and wide>330
 	for kind in buttons:
 		var button: Button = buttons[kind]
-		var on: bool = kind==open
+		var on: bool = coast.emotes.open if kind=="emotes" else kind==open
 		button.visible = kind!="chat" or speaks
-		button.text = TABS[kind]+("  ▾" if on else "  ▴")
+		button.text = TABS.get(kind,"Emotes")+("  ▾" if on else "  ▴")
 		for state in ["normal","hover","pressed"]:
 			var style := ground(6,GOLD if on or state=="hover" else BRASS)
 			if on:

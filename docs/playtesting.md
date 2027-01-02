@@ -3767,6 +3767,40 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## 0.118 · How do you feel?
+
+Version 0.118.0, protocol 109, archive 36, tile check `d86ef9b6f557`. [The spec](emotes.md) · [What was decided](decisions.md#2-january--emotes)
+
+**Mac route, five minutes alone** (F5).
+1. **By the font in Pebblewick, press T.** Is the panel where you look for it, and is it in the way of anything? Click all twelve. Can you tell them apart at your usual distance, without reading?
+2. **Nod and shake your head** from far off. Those two are the smallest. Is it enough?
+3. **Sit, and leave it so for a minute.** Wave from there. Then walk off.
+4. **Dance.** All sixteen beats take seven seconds. Is it a joy, or is it too much for somebody in armour?
+5. **Close it, run, hold T and press 1.** Can your hand do that while the other steers? Do the legs and the arm go together?
+6. **With your sword and your torch in hand:** clap, wave, cheer.
+7. **Leave the panel open** for a walk and a fight, with the satchel open beside it too. Is it ever in your way?
+
+**Ten minutes with a friend.**
+1. Select them, and wave. Do they turn up in each other's chat as they should, and is it welcome there or a nuisance?
+2. Sit down together by the font, and talk. Does anything feel out of place?
+3. Dance side by side. You should keep time.
+4. One of you falls. The other weeps. Touching, or a mockery?
+5. `/me` and whatever you like.
+
+- **`tests/emotes.gd`,** about 20 seconds, in three parts that can run side by side (`-- rules`, `-- looks`, `-- keys`): what there is and every word for it; what a client may ask, with eleven kinds of nonsense, somebody too far off, and a game master whom nobody sees; what ends it, somebody who changes places with them and a dropped line among it, and a late step that doesn't; what others are told, both ways it goes over the wire, next to a torch and a tool; on all sixteen bodies, that seat and boots are on the ground, that no foot goes into it, that hands go up, and that nothing is left of it afterwards; that hands give back what they held; and the panel: T, its button, its cross and Esc, that it stays through a run, a blow and two windows beside it, that 1 is still the sword, T held with and without Shift, somebody who goes to another window with T down, and that it covers neither the log at its longest nor the bar.
+- **`tools/emotes.sh`,** half a minute: a real server and two real clients. Mara waves with `/wave thorn`, Thorn bows back with T held, Mara sits, Thorn drops out and comes back and finds her sitting, and reads of nothing twice. Then Mara's client asks for five at once, and gets one. It passes with `NETEM="80 25 0.03"` as well.
+- **`tests/emotes_views.gd`** makes the pictures, on figures as somebody is who has just landed. The first ones had the painted heads, which nobody has been able to have since 24 December: the tool set a body and no face. The creator saw it. Since then all twelve were looked at again on fourteen bodies from the front, and on half of them from behind, at play zoom, with sword and ember, at a run with sword and torch, and with faces, hair and clothes drawn by lot.
+- **Hands over the face.** They were put so many arms' lengths from the head, and the Dwarf woman's ended up beside her cheeks, because her face is far ahead and her arms are short. The Human, Halfling, Frosk and Minou women had a little of it. Now they go by where the nose of each body is, and `tests/emotes.gd` measures that, and that both hands are in front of it. With the hands put deeper on purpose it fails on all fourteen.
+- **The common dress,** which nobody can come by yet: arms go up in it without a crease. But who sits in it has no knees, because the skirt hangs as if they stood.
+- **Expectations changed on purpose:** `dev_panel` (T did nothing, with Shift or without), `chat` (the row of buttons no longer says your name), `tools` and `picture` (a row has one more field) and `chunking` (the version).
+- **Known, and older than this: clothes that hang on the arms.** With an arm raised (wave, no, cheer, clap) a Human woman's shirt is drawn up into spikes at the right hip, because some of it there follows the hand. Her belt pouch does the same on the left, and so do those of the Human man, the Alder woman and the Knott man. Nobody raised an arm so high before. **Her shirt is being made anew in another session, so nothing was done to it here.** Look at the new one with `-- bodies=human_f emotes=wave,no,cheer,clap cell=600`.
+- **Before the change,** on `main` as it was at 0.115.1: 20 suites with the seven gameplay ones among them, and `life.sh`, `shared.sh`, `online.sh`, `gm.sh` and `born.sh`. All passed.
+- **The first version,** with the keys in the bar's place: 23 suites and `tools/emotes.sh` here, and everything there is on [GitHub](#tests-that-run-by-themselves). 0 failures.
+- **With the panel, 0.116.1 and the common dress, Linux, Godot 4.7.2, 0 failures:** emotes, route, combat, traveler, hunt, replay, settlement, accounts, sharing, select, picture, chat, wire, cast, tools, dev_panel, system, chunking, gm, bar, content, amulet, satchel, refuge, key_items, map_window, stride, clothes, worn, guise, hair, tidings and respawn. And with a server: emotes, life, gm, born, shared and online.
+- **Then [holding on](#0117--holding-on) was joined in,** which took the version this had, so it is 0.118.0. All of that passed on [GitHub](#tests-that-run-by-themselves). [What stands across an edge](#after-0117--what-stands-across-an-edge) came after it, and everything runs there once more with that. Who mends somebody puts an end to an emote, and whose hand only rests on a friend who is well does not.
+- **What it costs:** somebody who dances or sits takes 0.12 ms of a frame more than somebody who stands, on this Linux machine. Twenty at once would be 2.5 ms. Nobody has seen twenty at once.
+- **Not tried on a Mac.**
+
 ## After 0.117 · What stands across an edge
 
 Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)

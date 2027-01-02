@@ -232,6 +232,13 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			Moves.hold(self,elapsed,1.0-float(tree.get("parameters/Down/blend_amount")))
 		if acting:
 			acting.act(self,dt)
+		if mood:
+			# A blow, a bow at full draw or a work, and that was that.
+			if acting or bow_drawn>=0 or mood.Emotes.broken(state):
+				mood.leave()
+			mood.act(self,dt)
+			if mood.done():
+				mood = null
 		if shining:
 			shining.advance(self,dt)
 		if distant:
@@ -450,6 +457,7 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 
 var stone_wanted := false
 var acting                     # voyage/manners.gd, for people with something to do
+var mood: RefCounted           # gestures.gd, while they show how they feel (emotes.gd)
 var cape_cloth: Painted.Cloth  # The cape that is part of a painted figure.
 var hood_cloth: Painted.Cloth  # Its raised hood, hidden while the hood is down.
 var mantle_cloth: Painted.Cloth  # A shoulder mantle worn over the cape.
@@ -497,12 +505,41 @@ func carry(amount: float, item: String):
 	held[item] = amount
 	if not painted or not tree:
 		return
+	amount *= 1.0-laid_by[item]
 	for clip in CLIPS:
 		tree.set("parameters/"+clip+item+"/blend_amount",amount)
 	var shown: bool = amount>.6 and torch_hand!=Painted.HOLDS[item] and not (item=="Sword" and tool)
 	skeleton.get_node(item).visible = shown and (item!="Sword" or weapon=="Sword")
 	if item=="Sword":
 		show_made(shown and Moves.MODELS.has(weapon))
+
+# What is in a hand that is wanted for a gesture goes away for as long as that takes, 1
+# being gone (gestures.gd). Only a picture: they have it all the while.
+var laid_by := {"Sword":0.0,"Moonstone":0.0}
+
+func lay_by(side: String,amount: float):
+	var item := "Sword" if side=="R" else "Moonstone"
+	laid_by[item] = amount
+	carry(held[item],item)
+	var mounted := _tool_mount if side=="R" else _bow_mount
+	if mounted and is_instance_valid(mounted):
+		mounted.visible = amount<.5
+
+# How firmly a hand is round something, 0 to 1.
+func grips(side: String) -> float:
+	var item := "Sword" if side=="R" else "Moonstone"
+	return held[item]*(1.0-laid_by[item])
+
+# One more of emotes.gd, by its place there, or 0 for none, and what they go on with from
+# now on. settled: they have been at that all along.
+func feel(stays: int,latest:=0,settled:=false):
+	if not painted or not (stays or latest or mood):
+		return
+	if mood==null:
+		mood = preload("res://gestures.gd").new()
+	mood.stay(stays,settled)
+	if latest:
+		mood.begin(latest)
 
 # What a painted traveller carries in the right hand (weapons.gd), or nothing.
 # Only a picture: the rules go by the book.
@@ -1265,8 +1302,8 @@ func turn_bone(bone: int,to: Quaternion,amount: float):
 func let_hands_hang(run: float):
 	var calm: float = (1.0-float(tree.get("parameters/Attack/blend_amount")))*(1.0-float(tree.get("parameters/Down/blend_amount")))
 	var lifted: float = smoothstep(0,1,_raised) if torch else 0.0
-	Painted.let_hang(self,"R",calm*(1.0-held.Sword)*(0.0 if tool else 1.0-lifted if torch_hand=="Right" else 1.0),run)
-	Painted.let_hang(self,"L",calm*(1.0-held.Moonstone)*(0.0 if bow or acting and acting.holds else 1.0-lifted if torch_hand=="Left" else 1.0),run)
+	Painted.let_hang(self,"R",calm*(1.0-grips("R"))*(0.0 if tool else 1.0-lifted if torch_hand=="Right" else 1.0),run)
+	Painted.let_hang(self,"L",calm*(1.0-grips("L"))*(0.0 if bow or acting and acting.holds else 1.0-lifted if torch_hand=="Left" else 1.0),run)
 
 func skeleton_turn() -> Basis:
 	return (model.get_node("Traveler") as Node3D).transform.basis*skeleton.transform.basis

@@ -49,9 +49,11 @@ func leave():
 	tidings.quiet()
 	write(false)
 
-func arrive(who):
+func arrive(_who):
 	tidings.speaks = true
-	tidings.hint.text = "  "+who+"   ·   Enter to speak"
+	# Without their name since there is a third button (0.118): with it the row was broader
+	# than what is above it, and a long one would reach the bar.
+	tidings.hint.text = "  Enter to speak"
 	write(false)
 
 # The field to type in takes the place of the tabs.
@@ -70,7 +72,8 @@ func write(on: bool,to_all:=false):
 func note(line,seconds:=Tidings.SPOKEN):
 	tidings.tell("chat","✦  "+line.trim_prefix("✦ "),seconds)
 
-func hear(who,line):
+# me: it is told of them, and they don't say it ("/me looks out to sea", shared.gd slash).
+func hear(who,line,me:=false):
 	var stone: bool = who==net.coast.Upper.STONE
 	if stone:
 		net.coast.upper_view.speak(line)
@@ -81,8 +84,8 @@ func hear(who,line):
 		skin(bubble,"normal")
 		bubbles[who] = bubble
 	if not stone:
-		bubbles[who].speak(line)
-	tidings.tell("chat",who+"    "+line,Tidings.SPOKEN,who)
+		bubbles[who].speak("*"+line+"*" if me else line)
+	tidings.tell("chat",who+(" " if me else "    ")+line,Tidings.SPOKEN,who)
 
 func _process(dt):
 	if not bubbles.is_empty():

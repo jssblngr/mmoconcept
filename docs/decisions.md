@@ -2397,3 +2397,22 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 - **Running by is as it was.** From 3.5 m/s to the side the hold on a creature is the old one.
 
 The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../game/care.gd). `WIDE` is the one to turn for more or less of it.
+
+## 2 January · Emotes
+
+*Version 0.118.0. [The spec](emotes.md) has all of it.*
+
+**Creator direction.** "please spec and build some basic emotes for our players to use to express themselves and their characters."
+
+**Chosen for the prototype, not yet by the creator.**
+- **Twelve, in two rows of six,** the second of which is the other half of the first. A wheel under the pointer was the other way to do it. But the pointer steers here, so it would have turned whoever runs.
+- **For company only.** No emote does anything in the rules, so nobody will ever do one for what it brings.
+- **Poses worked out, not clips.** Hands, feet and head are told where to be, in lengths of each body's own arms and legs, and the joints follow. Sixteen bodies times twelve clips would have been 192 to make and to look after, and they would not have gone over a run. The price: nothing here is as supple as a clip made by hand. If one of them deserves that, it can have one.
+- **They are told with how somebody looks,** not as a message of their own. So whoever comes round the corner sees you sitting, and a lost packet loses no wave.
+- **Your own shows at once.** The server could still refuse it, and then you have waved and nobody saw. Both go by the same rules, so that should be rare.
+- **Words as well as the gesture,** in the chat of whoever is near.
+
+**Creator direction, the same day.** "emotes should be in their own panel probably?" They had stood in the bar's place until one was chosen. Now they have [a panel](emotes.md#the-panel) above the buttons at the lower left, which stays open, and the bar keeps its numbers.
+- **T held, and a number, is the quick way.** Numbers by themselves in an open panel would have been quicker by a finger, but then the sword is not on 1.
+
+**Left for the creator:** the set of twelve, the key, the words in the chat, and residents who wave back.

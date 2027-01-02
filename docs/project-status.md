@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.117.0
+# Thrice Owed · POC 0.118.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.118 · How do you feel? · 2 January
+
+**Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.118.0`, protocol 109, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
+
+![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
+
+- **Twelve emotes in a panel of their own,** on T or the button beside Chat and Activity. T held with a number is the quick way, and the bar keeps its numbers. Or typed: `/wave Thorn`.
+- **"emotes should be in their own panel probably?"** The creator said so of the first version, which stood in the bar's place. [Why it is as it is](emotes.md#the-panel)
+- **For every people and body,** with what they carry, at a walk, at a run and sitting down.
+- **For whoever is selected,** or for everybody near. They read of it in the chat.
+- **`/me`** for anything there is no gesture for.
+- **Only for company.** No emote does anything else, and the server decides who may.
+- [The spec](emotes.md), with four questions for the creator · [Choices](decisions.md#2-january--emotes) · [How it works](technical-architecture.md#0118--emotes) · [Tests and a Mac route](playtesting.md#0118--how-do-you-feel)
 
 ## After 0.117 · What stands across an edge · 2 January
 
