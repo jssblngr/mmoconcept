@@ -2495,6 +2495,17 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
 
+## 2 January · Long beards on clothes
+
+*After 0.124, looks only. Not on `main` yet. [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)*
+
+**Creator direction.** "Make long beards lie whole on top of it," of the sun tabard, and that they "still lie well on a shirt, plate, mail and the painted cloak".
+
+**Chosen for the prototype, not yet by the creator.**
+- **A shape for each kind of garment,** worked out beforehand, and not one distance for all as hair has (`STANDS_OFF`). One distance would have stood off a shirt or sunk into the tabard, and a bent head needs another than a raised one.
+- **A beard lies over a cloak's strap and brooch.** The strap used to cut across it. The painted outfit has no strap in front, so there was nothing to go by.
+- **The Zo and the Halfling man got the same,** because their Long beards went in as well. The Human and the Elf didn't need it.
+
 ## 2 January · One button for a release
 
 *After 0.124. [How a release is made](releasing.md)*
@@ -2604,17 +2615,6 @@ Chosen for the prototype:
 - **Tarn asks once.** Whether you have seen the purse is remembered only from this version on.
 
 **Left for the creator.** How much a Healer alone should learn in a day. Oswin's list, maps from your own walks, things to carry and a night at the fort are still only [ideas](review-0.118-goals.md#what-else-best-first).
-
-## 2 January · Long beards on clothes
-
-*Looks only, on `claude/bold-dijkstra-7x7zd5`. [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)*
-
-**Creator direction.** "Make long beards lie whole on top of it," of the sun tabard, and that they "still lie well on a shirt, plate, mail and the painted cloak".
-
-**Chosen for the prototype, not yet by the creator.**
-- **A shape for each kind of garment,** worked out beforehand, and not one distance for all as hair has (`STANDS_OFF`). One distance would have stood off a shirt or sunk into the tabard, and a bent head needs another than a raised one.
-- **A beard lies over a cloak's strap and brooch.** The strap used to cut across it. In the painted outfit it lies over them too.
-- **The Zo and the Halfling man got the same,** because their Long beards went in as well. The Human and the Elf didn't need it.
 
 ## 2 January · Hooked in the ring
 
