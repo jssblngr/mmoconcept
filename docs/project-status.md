@@ -10,7 +10,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 - **The game builds for Android,** as one app of 953 MB for 64-bit phones with Android 10 or newer. The fingers are the iPhone's. The phone's own way back does what Esc does. [On an Android phone](android.md)
 - **The release button builds it too,** and sends it to Google Play's internal testing once GitHub has the keys. Until then it says so, and everything else goes on.
-- **The iPhone's page at Apple exists** since 2 January, with Limited Access: only the creator sees it, and it stays that way.
+- **The iPhone's page at Apple exists** since 2 January, with Limited Access: only the creator sees it, and it stays that way. The first build, 0.125.0 (20270102.1065), was sent the same day. It hasn't been played on a phone from there yet.
 - **Next, with the creator:** the page in Play Console, where free or paid is theirs to say, the key made on their Mac, and the first build given to Google by hand. [The steps](releasing.md#google-play-once)
 - [Choices](decisions.md#2-january--one-button-for-a-release) · [How it works](technical-architecture.md#on-an-android-phone-or-tablet) · [Tests](playtesting.md#after-0125--google-play)
 

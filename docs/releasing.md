@@ -2,7 +2,7 @@
 
 For the creator. Nothing here happens by itself: a release is made when you press the button, and not before.
 
-**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. A second rehearsal the same day built Android's as well. The iPhone's has been signed on the creator's Mac. **Not tried yet:** sending to Apple or Google, and publishing.
+**Made on 2 January, and rehearsed once the same day,** with everything green in 40 minutes: all tests, all downloads, the update from 0.115.0, and the iPhone's built by Xcode 26.6 on GitHub's Mac. A second rehearsal the same day built Android's as well. **The first iPhone build went to Apple the same day,** 0.125.0 (20270102.1065), from the creator's Mac. **Not tried yet:** sending to Google, the keys on GitHub, and publishing.
 
 ## The button
 
