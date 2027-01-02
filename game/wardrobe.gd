@@ -1197,9 +1197,16 @@ func learn(kind: Dictionary,amount:=-1) -> int:
 	var gain := gain_for(kind) if amount<0 else amount
 	return absorb(gain)
 
-func warn_exhausted():
-	if fight:
-		fight.log_event(Training.title(exhausted)+" training material exhausted.")
+# A set has run out, or there was something to learn and nothing to learn it with. What is
+# learned meanwhile is lost (the creator, 2 January 2027), so the log says so, and what to do.
+func warn_exhausted(lost:=false):
+	if not fight:
+		return
+	var more: bool = Training.remaining(exhausted,lessons)!=0
+	var switch: bool = materials.keys().any(func(skill): return skill!=exhausted and lesson_end(skill)>level(skill) and Training.eligible(profession,skill,lessons))
+	var who: Dictionary = load("res://residents.gd").PEOPLE.get(Training.teacher(profession,exhausted),{})
+	var line := Content.hint("experience_lost" if lost else "materials_out")+" "+Content.hint("materials_"+("more" if more else "last")+("_switch" if switch else ""))
+	fight.log_event(line.format({"skill":Training.title(exhausted),"teacher":who.title.get_slice("  ·  ",0) if who else "your teacher"}))
 
 # What the next lesson takes in the skill being trained, or in the most
 # advanced one. Nothing for somebody with neither. The Earth reckons in it.
@@ -1270,7 +1277,7 @@ func study(gain: int,steady:=false) -> int:
 				fight.log_event(Content.hint("amulet_saved"))
 			return gain
 		if gain>0:
-			warn_exhausted()
+			warn_exhausted(true)
 		return 0
 	if not focus:
 		practice += gain

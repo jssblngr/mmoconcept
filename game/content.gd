@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","amulet_given","amulet_on","amulet_by","amulet_reminder","amulet_saved","bram_close","not_now","no_boots","no_hats","not_your_cut","no_bow","no_rod","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","amulet_given","amulet_on","amulet_by","amulet_reminder","amulet_saved","materials_out","experience_lost","materials_more","materials_more_switch","materials_last","materials_last_switch","bram_close","not_now","no_boots","no_hats","not_your_cut","no_bow","no_rod","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -473,14 +473,15 @@ static func build_names(c: Checker,source: Dictionary) -> Dictionary:
 # Lines that guide new travellers, keyed by id, with place names filled in.
 static func build_hints(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","hints"],"the file")
-	var places := section(names,"places")
+	var places := section(names,"places").duplicate()
+	places.merge({"skill":"<skill>","teacher":"<teacher>"})     # said by wardrobe.gd warn_exhausted
 	var lines: Dictionary = c.texts(source,"hints","the file")
 	var out := {}
 	for id in lines:
 		if id not in NEEDED.hints:
 			c.say('hint "%s" is not one the game shows.%s' % [id,c.guess(id,NEEDED.hints)])
 			continue
-		out[id] = c.fill(lines[id],places,'hint "%s"' % id)
+		out[id] = c.fill(lines[id],places,'hint "%s"' % id).replace("<skill>","{skill}").replace("<teacher>","{teacher}")
 	if source.get("hints") is Dictionary:
 		for id in NEEDED.hints:
 			if not lines.has(id):

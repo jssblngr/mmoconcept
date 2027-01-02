@@ -2437,7 +2437,10 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 
 **The small repairs.** The inn is the Copper Kettle on its signs and on the map. Sella's coal counts today's help when she hands it over, but stops one short while anybody is left to help, so that you still see it wake. The first kill no longer sends everybody to Sella. Bram says it when one rat is missing to a first lesson, Varn says to draw one rat from the edge, and Cobb says how long until the glass has Sun. The ship says to use whichever washroom is yours. Going to ground says that what you know stays. At the toll they send you to Nib with pelts. [hunting.md](hunting.md) has the right ranks for the yard's rats.
 
+**Creator direction, the same day,** when asked whether practice should still go to waste once a set of lessons is used up: "yes, experience is lost if you've run out of lessons, but it should give you a message in the log saying that you've run out of training materials to switch what you are learning in the ledger or return to that trainer." So the rule stays [as it was decided](#revision--lessons-and-discovery), and the amulet is the one exception.
+- **The log says it twice over:** when the set runs out, and each time something is lost for it. It used to say only "Poise training material exhausted."
+- **It names who teaches it,** and the ledger only if something else in there can be trained. Nobody is sent back to a teacher who has no more of it.
+
 **Left for the creator.**
-- Whether practice should still go to waste once a set of lessons is used up. It was decided so [before](#revision--lessons-and-discovery), and is unchanged.
 - Whether a dozen is the right number, and one lesson the right thanks.
 - The floors, the Queen and "Heard anything?", which are next in the review.

@@ -3779,12 +3779,14 @@ Version 0.119.0, protocol 110, archive 36, tile check `d86ef9b6f557`. Spoilers. 
 5. **Tell Corrie.** Is the thanks worth the trip? Then go home and talk to Orris, Nib, Hale and Maud.
 6. **With a new traveler:** help five people, then ask Sella about healing. One more should wake the coal the same day.
 7. **After dark, take the coal to Cobb.** Does what he says make you wait, or go and do something else?
+8. **Use up a set of training materials** (L), and kill one thing more. Is it clear what happened and what to do?
 
 **With a friend:** fight them together and see that Corrie thanks you both. Does anybody mention it by name afterwards?
 
 **The question to ask new players,** after their first evening: "What were you going to do next?"
 
 - **`tests/barley.gd`,** six seconds: who can be asked, and what they say at 10, 40 and 320 ranks; that only redjaws count, only those that still teach, never for a game master whom nothing hurts, and for both who fight together; that what was done before asking counts; that the thanks are exactly one lesson in 24 states of somebody's lessons (none under way, under way, nearly over, over, with the amulet, in debt to the Earth, at 0, 3, 40 and 120 ranks) and the books agree after each; that it comes once; gossip, remarks and the key items; saves, seven spoiled ones among them; that a client is never told the count; the coal on 30 days; Cobb's night; Bram's rat; the inn's name in every data file; and solo play with its window.
+- **`tests/training.gd`** has what the log says when a set runs out and when experience is lost for it: with and without something else in the ledger, for a skill that is mastered, and with the amulet, which loses nothing.
 - **Found by it while building:** Bram would have said "one more rat" to somebody who had the practice and only hadn't begun a lesson.
 - **Expectations changed on purpose:** `ember` (what Cobb says at night has how long it lasts in it), `earth` (what is said before going to ground), `atlas` (Orris always has the barley to be asked about, where he had nothing left once he had paid; GitHub found this one) and `chunking` (the version).
 - **Before the change,** on a copy of `3138c6fb`: route, combat, traveler, hunt, replay, settlement, respawn, ember, needs, voyage, training and `life.sh` here, and everything on [GitHub](#tests-that-run-by-themselves). 0 failures.

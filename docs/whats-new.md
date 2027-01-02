@@ -12,6 +12,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Sella’s coal knows whom you helped today,** also if you only ask her about healing afterwards.
 - **People are clearer about a few things:** Bram says when you are nearly there, Varn how not to meet two rats at once, Cobb how long the night still is, and at the toll they send you to Nib with your pelts.
 - **After a fall it says that what you know stays yours.**
+- **When your training materials run out the log tells you,** and where to get more or what else to do. What you learn without any is still lost, and it says that too.
 - **Host and players update together.** Travelers keep everything.
 
 ## 0.118 · How do you feel? · 2 January 2027

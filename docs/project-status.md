@@ -6,14 +6,14 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." These are the first steps of [the review below](#after-0118--a-review-of-goals--2-january).
 
-**On the branch `claude/blissful-meitner-pfksgt`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.119.0`, protocol 110, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.118.
 
 - **The village grumbles** about the barley it no longer gets: Nib, Orris, Hale and Maud, to you and to each other. Nobody names the hive.
 - **Orris can be asked.** Below 35 ranks he says to stay away. From 35 he says where Corrie stands.
 - **Corrie would like a dozen fewer.** Any redjaw that still teaches you counts, asked or not. The thanks are one lesson's worth of experience, once, which the amulet doesn't multiply and nothing can swallow. People hear of it by name.
 - **No marker and no count.** Ask how it goes and you get an answer in words. The key items (K) say who wants it.
 - **The inn is the Copper Kettle** everywhere, and nine more small things from the review are put right.
-- **Left as it was: practice still goes to waste once a set of lessons is used up.** That is an older decision of the creator's, and they haven't said yet whether to change it.
+- **When your training materials run out the log says so,** who has more and whether to look in the ledger, and again each time experience is lost for it. That it is lost stays, at the creator's word.
 - [Choices](decisions.md#2-january--there-was-a-whole-hill) · [How it works](technical-architecture.md#0119--the-lost-barley) · [Tests and a Mac route](playtesting.md#0119--there-was-a-whole-hill)
 
 ## After 0.118 · A review of goals · 2 January

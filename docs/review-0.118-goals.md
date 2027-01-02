@@ -4,7 +4,7 @@ Requested by the creator on 2 January 2027: "I think we should have people in pe
 
 The creator also passed on a review of the first evening by ChatGPT, written at 0.105, "*not* … what I want changed, but instead just items that we should review ourselves". [What we make of it](#the-other-review-item-by-item) is below.
 
-**Built the same day, in 0.119:** [the grumbling](#1-the-grumbling), [Corrie's first job](#2-thin-them-out) and the small repairs [in the table below](#the-other-review-item-by-item), all but the one about practice going to waste. The creator: "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." [What was chosen on the way](decisions.md#2-january--there-was-a-whole-hill)
+**Built the same day, in 0.119:** [the grumbling](#1-the-grumbling), [Corrie's first job](#2-thin-them-out) and the small repairs [in the table below](#the-other-review-item-by-item), all but the one about practice going to waste, where the creator kept the rule and asked for a clear word in the log. The creator: "Copper Kettle for sure. Yes build the grumbling and Corrie's first job, and the small repairs as well." [What was chosen on the way](decisions.md#2-january--there-was-a-whole-hill)
 
 **Everything else here is a proposal still,** and the page is left as it was written. Spoilers: don't link this page from the player guide. "Redjaws" are the red ones of the hive, as the files call them.
 
@@ -166,7 +166,7 @@ So its plan to watch eight newcomers is a good one, but **not on a server with t
 
 1. **Is Corrie the right one,** or should the first job come from somebody in the village? I prefer the hole: whoever gets there has already chosen to look.
 2. **Which name does the inn keep?** I would take the Copper Kettle, which is what the people say. *Answered: "Copper Kettle for sure."*
-3. **Should practice ever be thrown away?** I would say no.
+3. **Should practice ever be thrown away?** I would say no. *Answered: "yes, experience is lost if you've run out of lessons, but it should give you a message in the log".*
 4. **Is standing before the Queen the first deed worth a mantle?**
 
 ## How it was measured
