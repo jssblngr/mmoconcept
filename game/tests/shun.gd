@@ -63,6 +63,8 @@ func fresh(hour: float,who:=1) -> World:
 		var name_: String = ["Ada","Bo","Cy"][i]
 		w.join(name_,i+2)
 		var g = w.people[name_]
+		# Their own dice as well: whether they evade a bite, and whether their blow lands.
+		g.fight.rng.seed = again*10+i
 		g.fight.motion.point = motion.resume(middle()+Vector2(1.5*i,-14))
 		g.fight.player.vitality = 1e6
 		g.fight.player.health = 1e6
