@@ -10,7 +10,7 @@
 
 ## To play for the first time
 
-You need the download for your computer, the host's address and an invitation code from the host. Nothing else has to be installed. How to play.txt in the download has the steps, or read the [player guide](https://github.com/jssblngr/mmoconcept/blob/main/docs/player-guide.md).
+You need the download for your computer and an invitation code from the host. Nothing else has to be installed. [Start here](https://github.com/jssblngr/mmoconcept/blob/main/docs/beta-guide.md) is short, with pictures. How to play.txt in the download has the steps, or read the [player guide](https://github.com/jssblngr/mmoconcept/blob/main/docs/player-guide.md).
 
 **Your computer will warn you the first time.** The Windows program isn't signed, and the Mac app isn't notarized by Apple. How to play.txt says how to open them.
 
@@ -26,7 +26,7 @@ You need the download for your computer, the host's address and an invitation co
 | update.json, and ThriceOwed-{version}-Update.pck if there is one | For the game itself, which fetches them when it needs them |
 | SHA256SUMS.txt | Checksums |
 
-These packages contain no server address, world data or keys.
+The game goes to the friends' world by itself. For another one, choose **Server** at the gate. These packages contain no world data or keys.
 
 ## To host
 

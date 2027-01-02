@@ -9,6 +9,7 @@ somebody will notice when they play, in plain words. Leave out what only we can 
 **New since 0.115.0:**
 
 - **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. If you were here before and have none, you get yours the next time you sign in.
+- **New here? [Start here](https://github.com/jssblngr/mmoconcept/blob/main/docs/beta-guide.md):** a short guide with pictures and no spoilers. And nobody has to type the server's address any more.
 - **There is a school by the road from the pier,** with two people to ask when you are new, and three books to read. Press **E** at one. Four of the children live there, and Pebblewick worries about them.
 - **Fighters can learn to heal, and Healers to fight, at a price:** every lesson from the other side wears away some of what you know of your own. The teacher tells you first, and the ledger (**L**) marks it in red. A Fighter’s ember is hardly more than a glow now, until most of what they know is healing.
 - **Press T for twelve emotes:** wave, bow, laugh, weep, sit by the font or dance round it. Select somebody first, and it is for them. `/me` does the rest.

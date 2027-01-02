@@ -51,6 +51,7 @@ func choose(verb: String,value=null):
 func run():
 	listed()
 	kept()
+	first_server()
 	two_windows()
 	Soundscape.force = true
 	scene = load("res://coast.tscn").instantiate()
@@ -109,6 +110,19 @@ func kept():
 	var file := ConfigFile.new()
 	file.load(Profile.FILE)
 	check(file.get_value("picture","view",0)==45 and file.get_value("sound","muted",false) and file.get_value("account","name","")=="mara","settings outlast the profile's own save")
+	DirAccess.remove_absolute(Profile.FILE)
+
+# Where the game goes before anybody has typed an address, and that what they typed comes first.
+func first_server():
+	var home: Dictionary = Profile.usual(true)
+	check(home.address.is_valid_ip_address() and home.port==Profile.Protocol.DEFAULT_PORT and not home.has("certificate"),"a download knows the friends' world")
+	check(Profile.usual(false).address=="127.0.0.1","the editor stays on this computer")
+	var profile := Profile.new()
+	check(profile.server()==Profile.usual(false),"and nobody has said otherwise")
+	profile.set_server("play.example.org",32800)
+	check(profile.server().address=="play.example.org" and profile.server().port==32800,"what was typed comes first")
+	profile.use_bundled()
+	check(profile.server()==Profile.usual(false),"and can be taken back")
 	DirAccess.remove_absolute(Profile.FILE)
 
 # Another window of the game reads the file whenever it likes, also while this one is

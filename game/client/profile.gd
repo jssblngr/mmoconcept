@@ -2,11 +2,15 @@ extends RefCounted
 
 # Client preferences in user://client.cfg. Never stores a password.
 # A connect.cfg beside the game (from the host's client package) supplies the
-# server address and its certificate. Without one, the first successful
-# contact pins the certificate, like SSH, and later changes are refused.
+# server address and its certificate. Without one it goes to HOME, and the first
+# successful contact pins the certificate, like SSH, and later changes are refused.
 
 const Protocol = preload("res://protocol.gd")
 const FILE := "user://client.cfg"
+# The friends' world, where a packaged game goes until it is told of another (the creator,
+# 2 January 2027). Everybody can read this, so it is an address and nothing more: an
+# invitation is still needed. It carries no certificate, so the first visit pins it.
+const HOME := "216.155.129.67"
 var cfg := ConfigFile.new()
 var bundled := {}
 
@@ -62,8 +66,12 @@ func server() -> Dictionary:
 		return {"name":str(cfg.get_value("server","name","")),"address":address,"port":int(cfg.get_value("server","port",Protocol.DEFAULT_PORT))}
 	if bundled:
 		return bundled.duplicate()
-	if OS.has_feature("template"):
-		return {}
+	return usual(OS.has_feature("template"))
+
+# Where it goes that nobody has said anything to.
+static func usual(packaged: bool) -> Dictionary:
+	if packaged:
+		return {"name":"","address":HOME,"port":Protocol.DEFAULT_PORT}
 	return {"name":"Local development","address":"127.0.0.1","port":Protocol.DEFAULT_PORT}
 
 func set_server(address: String,port: int):

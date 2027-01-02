@@ -3767,6 +3767,18 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.125 · Start here
+
+It changes no protocol, archive, tile or save. [What was decided](decisions.md#2-january--start-here)
+
+**Route, five minutes.** F5 can't show the address, because the editor stays on this computer.
+1. **Read [the guide](beta-guide.md)** as somebody who has never played. What would you skip?
+2. **After the next release, open a fresh download** on a computer that never had the game. It asks for a name and a password, and **Server** at the bottom shows 216.155.129.67.
+3. **Sign in.** Then once more on a computer that had the address typed in: that one is still used.
+
+- **`tests/system.gd`** wants a packaged game to know the friends' world, the editor to stay at home, and what was typed to come first.
+- **The pictures** come from `tests/guide_views.gd` and `tools/guide.py`, so they can be made again when the game looks different.
+
 ## After 0.125 · Two new child faces
 
 It changes no protocol, archive, tile or save. [What was decided](decisions.md#2-january--two-new-child-faces)

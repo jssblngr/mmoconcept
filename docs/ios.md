@@ -28,7 +28,7 @@ It packs the game, builds it, installs it and opens it. The first time the phone
 
 **With Apple's paid membership, which the creator has, the app opens for up to a year,** and friends could have it through TestFlight. With a free Apple ID it stops opening after seven days. Run the script again, and the save is still there.
 
-**As it opens it asks:** *Play alone*, a world of your own on the phone, or *Join a world*, where you type your server's address. The phone asks whether the game may find devices on your network. Without a yes it can't reach a server at home.
+**As it opens it asks:** *Play alone*, a world of your own on the phone, or *Join a world*, which goes to the friends' world unless you type another address under **Server**. The phone asks whether the game may find devices on your network. Without a yes it can't reach a server at home.
 
 ## Through TestFlight
 

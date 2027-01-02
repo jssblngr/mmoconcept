@@ -185,7 +185,7 @@ On the VPS:
 sudo -u clearing /opt/clearing/admin.sh invite 1 7 for-my-friend
 ```
 
-This prints a code that works once for seven days. Send the download and the code separately, for example the ZIP through a file-sharing link and the code in a text message. Send them [the player guide](player-guide.md), which is included in the ZIP as How to play.txt.
+This prints a code that works once for seven days. Send the download and the code separately, for example the ZIP through a file-sharing link and the code in a text message. Send them [Start here](beta-guide.md) as well: it is short, with pictures, and has what matters in a first evening. The whole [player guide](player-guide.md) is in the ZIP as How to play.txt.
 
 ## 6. Everyday commands
 
@@ -413,7 +413,7 @@ Since 0.115 a player's game updates itself. At its start it asks the server whic
 - **It comes only from this game's own releases page,** over an encrypted connection, and is checked before it is used. A server can only say a version number. It can't send anybody a program.
 - **Downloads you build yourself** with a connect.cfg update in the same way, as long as their version was published. Versions that were never published can't be followed.
 
-Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. Only its last number may differ.
+Ready-made downloads of each published version are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). From the first release after 0.125 they go to the friends' world by themselves, at the address called `HOME` in [profile.gd](../game/client/profile.gd). For any other world players type your address at the gate, under **Server**. If the friends' server moves, change `HOME` and make a release, and until they have it players type the new one. Players and server must run the same version. Only its last number may differ.
 
 To publish a version there, press the button: **Actions, Release, Run workflow** on GitHub. [Making a release](releasing.md) says what to choose and what comes next. It builds every download with `tools/package.sh`, makes [the small update](#how-players-follow) from the last release to this one, and sends the same version to TestFlight and Google Play. Publish every version you put on the server, for that is what the updates hang on. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
@@ -748,7 +748,7 @@ Covered:
 
 Not covered yet:
 
-- **First contact without connect.cfg.** A download built without connect.cfg trusts the first server it reaches, like SSH does. Always send downloads built with connect.cfg.
+- **First contact without connect.cfg.** A download built without connect.cfg trusts the first server it reaches, like SSH does. The ones on the releases page are like that: they know the friends' address and not its certificate, so the first visit is the one to make from a network you trust. Downloads built with connect.cfg have no such gap.
 - **Updates rest on the GitHub account.** Players' games trust what is on this repository's releases page. Whoever could publish there could send them a program, so keep two-factor sign-in on for it.
 - **Unsigned downloads.** The games are not signed by Microsoft or Apple, so friends see a warning once. Signing costs money: about $99 a year for Apple's developer program, which also covers notarization. Microsoft-trusted signing for individuals starts around $10 a month where available. Neither is needed for a private playtest.
 - **Flooding.** A determined attacker can flood any small server's connection. A VPS provider absorbs more of this than a home connection.

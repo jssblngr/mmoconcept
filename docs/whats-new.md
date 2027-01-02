@@ -4,6 +4,14 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.125 · Start here · 2 January 2027
+
+![The screen, with numbers](art/guide/town.jpg)
+
+- **There is a short guide for new players,** with pictures and no spoilers: [Start here](beta-guide.md). How you get better, why to pick a side, what forgetting is, lucids and the Fallow.
+- **A downloaded game knows the friends' world already.** From the next release nobody has to type an address. If you typed one before, it stays.
+- **Nobody has to update together** for this.
+
 ## After 0.125 · Two new child faces · 2 January 2027
 
 ![The seven children there are](art/looks/npcs/children.jpg)

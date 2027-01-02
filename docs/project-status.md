@@ -2,6 +2,16 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.125 · Start here · 2 January
+
+**Creator direction.** "Please create a new player guide with important things to know and first steps for the closed beta", with "how builds work and why focusing on one direction is preferable. Lucids, the fallow, forgetting", screenshots, "concise, because most of these friends don't read more than they have to", and "no spoilers". Of the server's address: "worth including in the guide and maybe set it as a default with the new client releases".
+
+**[The guide](beta-guide.md) is written from what is on `main`,** so it fits the next release, not 0.115.0, which has no forgetting. It changes no protocol, archive, tile or save.
+
+- **A packaged game goes to the friends' world by itself,** on phones too. An address somebody typed and a connect.cfg beside the game still come first, and the editor stays on this computer.
+- **Not tried:** whether the server answers at that address on port 32732. That can't be reached from where this was built.
+- [Choices](decisions.md#2-january--start-here) · [Tests and a route](playtesting.md#after-0125--start-here)
+
 ## After 0.125 · Two new child faces · 2 January
 
 **Creator direction.** "Two new child faces", asked which should come next for the orphans.

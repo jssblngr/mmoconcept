@@ -4,7 +4,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **Now: 0.125.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
-[What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Make a release](docs/releasing.md) · [Project status](docs/project-status.md)
+[What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Start here](docs/beta-guide.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Make a release](docs/releasing.md) · [Project status](docs/project-status.md)
 
 | | |
 | --- | --- |
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**After 0.125 · Start here.** A [short guide](docs/beta-guide.md) for new players, with pictures and no spoilers. From the next release a downloaded game goes to the friends' world by itself.
 
 **After 0.125 · Two new child faces.** The children at the school no longer all have the same one.
 
@@ -254,7 +256,7 @@ The first two show the whole region to scale, with the northern lakes and other 
 
 ## Play
 
-**To join a friend's world,** get the [download](https://github.com/jssblngr/mmoconcept/releases/latest) for Windows, Mac or Linux. You also need the host's address and an invitation code: [player guide](docs/player-guide.md).
+**To join a friend's world,** get the [download](https://github.com/jssblngr/mmoconcept/releases/latest) for Windows, Mac or Linux. You also need an invitation code. [Start here](docs/beta-guide.md): it is short, with pictures.
 
 **To play from this repository,** you need the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and nothing else. `main` is often newer than the download, and host and players need the same version.
 
@@ -301,7 +303,7 @@ A new version may change saves so that older ones can't open them. [Project stat
 
 | For | Read |
 | --- | --- |
-| Players | [Player guide](docs/player-guide.md) · [What's new](docs/whats-new.md) · [Maps](docs/world-map.md) |
+| Players | [Start here](docs/beta-guide.md) · [Player guide](docs/player-guide.md) · [What's new](docs/whats-new.md) · [Maps](docs/world-map.md) |
 | Hosts | [Host guide](docs/host-guide.md) · [How the online world works](docs/multiplayer.md) |
 | Where things stand | [Project status and playtest routes](docs/project-status.md) · [Roadmap](docs/roadmap.md) · [Decisions](docs/decisions.md) · [Playtests and checks](docs/playtesting.md) |
 | The world | [The Penobay Reach](docs/penobay-reach.md) · [Classes to come](docs/class-web-progression.md) · Spoilers: [creatures](docs/bestiary.md), [teachers](docs/teachers.md) |

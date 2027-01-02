@@ -2741,3 +2741,15 @@ Chosen for the prototype:
 - **Three faces for seven children, and not seven.** Hair, skin, eyes and height do the rest. No more than three share one, and `tests/school.gd` keeps it so.
 - **Who has which.** Ilse and Mina have the girl's. Fitch and Osbert have the small round one. Dot and Hew keep Tibb's. So among the four from the fort only the two girls are alike.
 - **No AI picture and no photograph.** They come from the free anatomy every new head began with, and the project's own tools.
+
+## 2 January · Start here
+
+**Creator direction.** A short [guide](beta-guide.md) for the friends in the closed beta, with pictures and no spoilers, and the server's address in it and "maybe" as the default in new releases. The address, 216.155.129.67, is the creator's.
+
+**Chosen for the prototype, not yet by the creator:**
+- **A page of its own beside the player guide.** That one has every key and is looked things up in. This one is read once.
+- **The four things that matter stand first,** for whoever reads no further.
+- **It doesn't tell what is there to be found:** how to unlearn everything, who teaches off the paths, how an ember is lit, what makes room for more lucids.
+- **The address is in the code, in the open.** The repository is public and so is every download, so it could not be hidden. Nobody gets in without an invitation.
+- **An address and no certificate.** The first visit trusts who answers and remembers them, as it did when friends typed it. A certificate in the download would close that, and would have to change with the server's.
+- **If the server moves, everybody needs a new release** or has to type the new address. A name such as play.example.com, pointed at the server, would spare them that.

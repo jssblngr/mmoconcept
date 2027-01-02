@@ -3,6 +3,8 @@ Thrice Owed: joining a friend's world
 
 This is a small private playtest. You need the download your host sent you, an invitation code and about five minutes. You do not need Godot, a VPN or any other software.
 
+In a hurry? The short version, with pictures: https://github.com/jssblngr/mmoconcept/blob/main/docs/beta-guide.md
+
 1. Unpack it
 ------------
 
@@ -28,7 +30,7 @@ Choose Create an account. Enter:
 - a password of at least 8 characters. Use one you do not use anywhere else.
 - the invitation code from your host.
 
-If the gate asks for a server, type the address your host gave you. Choose Save.
+The game goes to the friends' world by itself. If your host runs another one, choose Server and type the address they gave you, then Save. An older download may ask for it as well: the friends' world is at 216.155.129.67, and the port stays as it is.
 
 Then name your first traveler. Other players know you by your traveler's name. The names of people in the game are spoken for. Choose Enter.
 
