@@ -18,7 +18,7 @@ func tell(line: String):
 
 func _ready():
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("server="): wanted = arg.trim_prefix("server=")
+		if arg.begins_with("server="): wanted = arg.trim_prefix("server=").c_unescape()
 		if arg.begins_with("then="): then = arg.trim_prefix("then=")
 	if Words.BROKEN:
 		tell("fell over")

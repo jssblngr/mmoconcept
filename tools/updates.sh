@@ -140,6 +140,8 @@ play odd 1.0.0 1.9.0
 said "a version nobody published" "stuck: Version 1.9.0 hasn't been published"
 play odd 1.0.0 "../../evil"
 said "a server that sends nonsense gets nowhere" stuck
+play odd 1.0.0 '1.1.0\n'
+said "not even with a line break" "stuck: The server says that it runs a version which can't exist"
 to=9 play odd 1.0.0 1.1.0
 said "no way to the releases page" "stuck: The new version can't be reached right now"
 play odd 1.0.0 1.0.0

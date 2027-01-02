@@ -77,7 +77,7 @@ static func here(pack: Dictionary) -> bool:
 
 # Three numbers and nothing else, since it becomes part of a file's name and address.
 static func proper(text: String) -> bool:
-	return RegEx.create_from_string("^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$").search(text)!=null
+	return RegEx.create_from_string("^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}\\z").search(text)!=null
 
 static func read(path: String):
 	return JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
