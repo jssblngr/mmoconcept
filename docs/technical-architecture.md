@@ -223,7 +223,7 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 
 **On-demand server chunking.** [map.gd](../game/world/map.gd) boots in lazy mode from `world/baked/index.json` without loading tile JSONs or building global collision up front. `ensure_chunk(key)` loads a single 192 m tile and builds its per-tile shore/segment collision (`prop_circles`, `shore_circles`, `segments`, `loose`), and `evict_chunk(key)` drops idle chunks. [motion.gd](../game/motion.gd) indexes and evicts collision per chunk (`index_chunk`, `evict_chunk`, `ensure_at`). [world.gd](../game/world.gd) wakes a 3 × 3 chunk ring around every active traveller (`wake_around`) and evicts untouched chunks after `CHUNK_TTL = 1800` ticks (30 s).
 
-**What stands across an edge** (after 0.116.1). A wall on one tile may reach into the next. So whatever place is asked about, `motion.gd` first lays out every tile within `OVER` (12 m) of it: once for each plot that is looked over (`survey`), and not again while nothing has come or gone. Nobody who walks, looks for a way or shoots has to think of it. `tests/edges.gd` checks on all tiles that nothing reaches further. Laying a tile out is two jobs: sorting what blocks on it by cell (`Map.by_cell`, up to 5 ms, once for each tile and on any thread), and taking the sorted lists in (`index_chunk`, a fraction of that). The lists are shared between the tile and all who walk on it, so never append to one.
+**What stands across an edge** (after 0.117). A wall on one tile may reach into the next. So whatever place is asked about, `motion.gd` first lays out every tile within `OVER` (12 m) of it: once for each plot that is looked over (`survey`), and not again while nothing has come or gone. Nobody who walks, looks for a way or shoots has to think of it. `tests/edges.gd` checks on all tiles that nothing reaches further. Laying a tile out is two jobs: sorting what blocks on it by cell (`Map.by_cell`, up to 5 ms, once for each tile and on any thread), and taking the sorted lists in (`index_chunk`, a fraction of that). The lists are shared between the tile and all who walk on it, so never append to one.
 
 **Client sub-meshes and prop LOD.** `Ground.node()` builds each 192 m tile's terrain as a 3 × 3 grid of 64 m × 64 m sub-meshes so Godot frustum-culls off-screen quarters of large tiles. [stream.gd](../game/world/stream.gd) streams tiles within `LOAD = 120 m`, `MUST = 80 m`, `FREE = 180 m`. [prop.gd](../game/world/prop.gd) applies runtime `visibility_range_end` per category (75 m plants/goods, 130 m medium props, 200–260 m buildings/trees/coastal/large rocks) to stay within M1 Air GPU budgets.
 
@@ -698,7 +698,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The same tile either way.** `Ground.survey` with `Ground.raise`, `Stand.lay` and `Harvest.sow` serve [tile.gd](../game/world/tile.gd) too, which still makes a tile in one go: for arrivals, for the editor, and for anything nearer than `MUST`. What blocks at a tile's edge depends on which neighbours are loaded, so `Map.adopt` works it out again if they changed meanwhile.
 
-**The ground is read further ahead than the picture** (after 0.116.1). [ahead.gd](../game/world/ahead.gd) keeps the nine tiles round the traveller laid out for walking, in solo play and online, as the server does round everybody. One tile at a time, the nearest first, read and sorted on another core. It and `tile_maker.gd` take turns, because each would otherwise change what the other's tile goes by. If a neighbour comes meanwhile all the same, the tile goes back to the other core and not to the main thread. Aboard ship it rests: that is a map of its own.
+**The ground is read further ahead than the picture** (after 0.117). [ahead.gd](../game/world/ahead.gd) keeps the nine tiles round the traveller laid out for walking, in solo play and online, as the server does round everybody. One tile at a time, the nearest first, read and sorted on another core. It and `tile_maker.gd` take turns, because each would otherwise change what the other's tile goes by. If a neighbour comes meanwhile all the same, the tile goes back to the other core and not to the main thread. Aboard ship it rests: that is a map of its own.
 
 **Jobs go in as high priority.** Godot lets only a third of its worker threads take the other kind, and everything the engine loads is that kind. One tile of the hive takes 0.9 s to dig ([hollow.gd](../game/world/hollow.gd)), and while it dug, nothing else could load on four cores.
 
@@ -1191,6 +1191,17 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **One trace is left.** A friend whose traveler had slept in the Fallow "lies fallow" on the Travelers page, and no longer does once they are in the world, seen or not. A separate account for the work has no friends to notice.
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
+
+## 0.117 · Holding on
+
+[grip.gd](../game/grip.gd) has all of it. Two functions, for two sides.
+
+- **`keep(f, heading)` is a rule,** for the server, for solo play and for a client's own prediction. `_move` in [encounter.gd](../game/encounter.gd) asks it before every step. It turns the way they steer toward whoever they press on, as far as they mean it (`WIDE`), and takes the drift to the side off their speed. A creature is held by `engaged`, a friend by `care.at`.
+- **`press(heading, cursor, them)` only reads the pointer.** [coast.gd](../game/coast.gd) `bear_on` asks it, before the way is sent. So it decides nothing, and a client that has another in its place gains nothing: it could always have sent that way itself.
+- **Care keeps the hand.** In [care.gd](../game/care.gd) `select_patient` is more forgiving to whoever the hand is on, `slip` gives it `SLIPS` seconds to come back, and `keep_hold` leaves it on whoever is well. `rest` begins the third of a second anew, so that the next wound costs the same wait as ever.
+- **A client isn't told whom its hand is on.** That was built, two bytes in a player's own row, and taken out again: over eight kinds of movement at 100 and 200 ms the corrections were the same with and without, 2 to 8 cm. Solid bodies stop both sides in the same place. It does work out by itself whether somebody hurt is near (`seeks` in [prediction.gd](../game/prediction.gd)), from what it is told of everybody.
+- **The native part is as it was,** because `contact` is.
+- **The protocol number went up** although nothing on the wire changed. An older client would be put right at every step beside a creature.
 
 ## 0.115 · Updates
 

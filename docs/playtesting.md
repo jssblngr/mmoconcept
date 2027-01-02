@@ -67,7 +67,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 | `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
 | `folk`, 2 January | Red by luck on a branch that had changed nothing it loads: the guard was inside a corner. He really was, about one day in 400, and no run was like another, so nobody could look again | [The walking is put right](#after-0115--nobody-cuts-a-corner), the test is stricter, and a day has a number |
-| `tibb`, 2 January | Red by luck on a branch: too far from home for a tenth of his nights. One set of three days in fifty is like that | [His days have a number](#after-01161--what-stands-across-an-edge) |
+| `tibb`, 2 January | Red by luck on a branch: too far from home for a tenth of his nights. One set of three days in fifty is like that | [His days have a number](#after-0117--what-stands-across-an-edge) |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -2499,6 +2499,7 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 **Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
 
 **Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.
+
 ## 0.48 · The open frontier
 
 **Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. Then merged with 0.47 and checked again as a whole. [Status](project-status.md) · [How it works](technical-architecture.md#048--the-open-frontier).
@@ -3765,9 +3766,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## After 0.116.1 · What stands across an edge
+## After 0.117 · What stands across an edge
 
-Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.116.1, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)
+Only the game itself changes, mostly in solo play: version, protocol, archive and tile check as in 0.117, no save, and nobody has to update together. How it works: [at an edge](technical-architecture.md#042--the-penobay-reach-stage-1) and [read ahead](technical-architecture.md#063--tiles-made-on-another-core)
 
 **Mac route, three minutes, alone (F5).** There is little to see. What Linux can't tell is whether it runs as smoothly as before.
 1. **Shift+F12, Go to a place…, Sinners Refuge,** under The Upper Lakes. Run off at once. Does it catch in the first seconds?
@@ -3812,10 +3813,29 @@ So whoever plays alone could see a resident walk through a corner from across th
 - **`tests/folk.gd` no longer lays everything out beforehand.** It had to, and that hid this fault.
 - **On several cores,** with the picture's tiles and the ground's read in turn: 700 m walked three times, 0 failures, and every tile's lists as if made alone. Taking tiles in and out again leaves the same as starting afresh, over 2,640 cells.
 - **Before the change, on 0.115, Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), crossings, workshop, plots, tibb, reach, smooth, expedition, relief, folk, care, leaks, walls, tiles and ways, `life.sh`, and with a server and two players `shared.sh` and `tibb.sh`.
-- **After it, joined with 0.116, 0 failures:** the same again but crossings, workshop and relief, which passed with the change on 0.115. Also edges, banks, cabin, chunking, danger, doorway, haul, hive, roofs, stride, weather and wisp, and `online.sh`, `fallow.sh` and `snow.sh`. [GitHub](#tests-that-run-by-themselves) ran everything there is. Only `tibb` was red, by luck.
+- **After it, joined with 0.116, 0 failures:** the same again but crossings, workshop and relief, which passed with the change on 0.115. Also edges, banks, cabin, chunking, danger, doorway, haul, hive, roofs, stride, weather and wisp, and `online.sh`, `fallow.sh` and `snow.sh`. [GitHub](#tests-that-run-by-themselves) ran everything there is. Only `tibb` was red, by luck. Joined with 0.117 the quick ones again, here, and everything there.
 - **Why `tibb` was red:** he was more than 45 m from home for a tenth of his nights, and the dice of his three days were thrown anew each time. With numbered dice he walks the very same way with the code from before this change, and of 52 sets of days that code fails one too. In that one he changes his mind on his way home, twice, and goes all the way back to the end of the pier. The days have a number now, as in `tests/folk.gd`. Whether a child may be out there at midnight once in some 150 nights is the creator's to say. Nothing about him was changed.
 - **Left alone:** where two tiles meet on a shore, a few of the circles along the water are only known if the neighbour was read first: 1,472 of 244,176, on 393 tiles. It goes by the order in which they come, on the server too. Nobody gets into the water by it. They stop there where they would otherwise slide along. It is older than this.
 - **Not tried on a Mac.** Not measured: a full server.
+
+## 0.117 · Holding on
+
+Version 0.117.0, protocol 108. Archive 36 and tile check `d86ef9b6f557` as in 0.116.1. [What was decided](decisions.md#2-january--holding-on) · [How it works](technical-architecture.md#0117--holding-on)
+
+**Mac route, ten minutes,** alone (F5) and then with somebody.
+1. **Three hurt friends.** Press **Shift+F12**, and **Borrowing** under To try, twice. You are a healer, and three friends stand before you. Run up to one and point right at them. Does it begin by itself, as you would expect?
+2. **Point to one side of them,** further and further. Where do you slip off? Is that too late, or too early?
+3. **Go over to the next one** without clicking. Does the hand leave when you want it to?
+4. **Let go:** with a click, with the pointer on yourself, and by steering away. All three should feel as quick as before. Press Borrowing once more to be yourself again.
+5. **Something that bites.** Press on a bristleback by the road and let the pointer wander. Then leave in the middle of it. Then run past one without stopping: it shouldn't catch you.
+6. **With a friend,** one fighting and one mending, where there are three or more. The healer stays close and points at the fighter.
+- *To judge:* does it ever hold you when you meant to go? Is the healer in the fighter's way? If it is too much or too little, `WIDE` in [grip.gd](../game/grip.gd) is the number.
+
+- **`tests/grip.gd`, new, under a minute.** A creature: 35° to either side for four seconds and never off it, away at 75°, the middle stops, and a run past its side costs no speed. A friend: 50° to the side goes on mending and 80° doesn't; somebody who moves about at two metres a second is mended nine tenths of the time; a quarter of a second apart costs nothing and 0.6 seconds begins anew; click, middle and turning away end it; on somebody well the hand stays, and the next wound waits as long as the first; the next patient has to be meant; and round a creature to somebody hurt. A client 100 ms away beside a friend who walks off is put right by 13 cm at most. In the real scene the pointer right on a friend mends them, from all four sides.
+- **No expectation was changed,** but for the version numbers in `tests/chunking.gd`. `tests/care.gd` and the seeded fights in `tests/replay.gd` pass as they stood.
+- **Measured** with made-up players, old game and new, the same dice: [the table](decisions.md#2-january--holding-on). Alone, a fighter lands as many blows a minute as before (38.3 against three bristlebacks: Balance sets the pace).
+- **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, giving, raising, coach, loan, lucid, facing, ember, blows, balance, picture, wire, smooth, canoe, voyage, wisp, daze, display, named, amulet, gm, fishing, chunking, select, accounts, sharing and shared. With `tools/life.sh`, and with a real server and players `shared.sh`, `online.sh`, `lucid.sh`, `coach.sh` and `ember.sh`. Most of it ran before 0.116.1 was joined in, and chunking, grip, care, combat, settlement and fishing again after. Before the change GitHub had passed everything on `main`. The rest runs on [GitHub](#tests-that-run-by-themselves).
+- **Not tried on a Mac,** and nobody has played it with a hand of their own.
 
 ## After 0.116.1 · A common dress
 
@@ -3915,7 +3935,7 @@ Only how residents walk changes: version, protocol, archive and tile check as in
 
 **Does it notice?** Each of the four was put back as it was, and the two halves of the dice as well, one at a time. Each failed the test, in words that say who and where.
 
-- **Left alone then, and put right since:** in solo play what stands across a tile's edge wasn't there until something touched that tile ([after 0.116.1](#after-01161--what-stands-across-an-edge)).
+- **Left alone then, and put right since:** in solo play what stands across a tile's edge wasn't there until something touched that tile ([after 0.117](#after-0117--what-stands-across-an-edge)).
 - **Linux, Godot 4.7.2, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care and `life.sh`, before and after. After it also folk, tibb, three, barrow, coach, carriage, cast, ember, mayor, mayors_house, moonlight, picture, refuge, stride, expedition, weather, walls, ways, leaks, danger, tavern and content, and with a server and two players `shared.sh` and `tibb.sh`.
 - **Not tried on a Mac.** There is hardly anything to see: at Sinners Refuge people no longer brush through corners.
 

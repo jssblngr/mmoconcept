@@ -18,6 +18,7 @@ const Country = preload("res://country.gd")
 const Shun = preload("res://shun.gd")
 const Tales = preload("res://tall_tales.gd")
 const Loan = preload("res://loan.gd")
+const Grip = preload("res://grip.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
 # habit is implemented below and nothing here names a particular kind.
@@ -1565,16 +1566,11 @@ func bite(s: Creature, direction: Vector2,share:=1.0):
 	player.flash = .2
 	log_event("You fall." if player.health<=0 else "Something strikes you." if Shun.is_one(s) else "The %s bites you." % s.definition.name)
 
-# Absorb sideways drift only while actively pressing into the same opponent.
+# Hold them to whoever they press on, only while they steer (grip.gd).
 # Keep the original speed for a natural coast after releasing the toggle.
 func _move(heading: Vector2, active: bool, dt: float):
-	if active and engaged and engaged.health>0 and not heading.is_zero_approx():
-		var axis: Vector2 = motion.point.direction_to(engaged.point)
-		var alignment := axis.dot(heading.normalized())
-		if alignment>.8 and motion.point.distance_to(engaged.point)<=engaged.definition.reach:
-			var grip := smoothstep(.8,.965,alignment)
-			heading = heading.lerp(axis*heading.length(),grip)
-			motion.velocity -= motion.velocity.slide(axis)*grip
+	if active and not heading.is_zero_approx():
+		heading = Grip.keep(self,heading)
 	motion.step(heading,active,dt)
 
 func step(heading: Vector2, active: bool, dt: float):
