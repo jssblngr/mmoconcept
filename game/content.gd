@@ -1696,7 +1696,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","ember","landing","raising","untraining","champion","progress","teachers","ranks","places"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","ember","turning","landing","raising","untraining","champion","progress","teachers","ranks","places"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -1719,6 +1719,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 	out["giving"] = build_giving(c,source)
 	out["landing"] = build_landing(c,source)
 	out["ember"] = build_brightness(c,source)
+	out["turning"] = build_turning(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
 	out["champion"] = build_champion(c,source,known,section(names,"places"))
@@ -1776,12 +1777,16 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 		course["requires"] = build_requires(c,d,where,known,teachers)
 		course["remarks"] = build_remarks(c,d,where)
 		var lines: Dictionary = c.texts(d,"lines",where)
-		c.only(lines,["gives","fresh","done","refuse","asks_alone","alone"],where+" lines")
+		c.only(lines,["gives","fresh","done","refuse","asks_alone","alone","pulls"],where+" lines")
 		if lines.has("alone")!=lines.has("asks_alone"):
 			c.say('%s lines: "asks_alone" is what a Fighter with an ember asks, and "alone" the answer. It needs both or neither.' % where)
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
+		if lines.has("pulls")!=(course.role!=""):
+			c.say('%s lines: "pulls" is what a teacher of Fighters says to a healer, and the other way round. They need it, and nobody else does.' % where)
+		elif lines.has("pulls") and lines.pulls.length()>WARNED:
+			c.say('%s lines: "pulls" is too long. What it costs is said after it. Keep it under %d letters.' % [where,WARNED])
 		if course.requires and not course.requires.has("moonlit") and not lines.has("refuse"):
 			c.say('%s lines: "refuse" is missing. A teacher who asks something first needs a line for when it is not met.' % where)
 		for key in lines:
@@ -2089,8 +2094,8 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 # How bright an ember burns by what somebody has learned (training.gd bright).
 static func build_brightness(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"ember","the file")
-	c.only(d,["about","power","raises_from","halves","own","own_spends","faint","low"],"ember")
-	var out := {"power":c.number(d,"power","ember",0.1,10.0),"raises_from":c.number(d,"raises_from","ember",0.0,1.0),"halves":[],
+	c.only(d,["about","raises_from","halves","own","own_spends","faint","low"],"ember")
+	var out := {"raises_from":c.number(d,"raises_from","ember",0.0,1.0),"halves":[],
 		"own":c.number(d,"own","ember",0.01,100.0),"own_spends":c.number(d,"own_spends","ember",0.01,100.0)}
 	for skill in d.get("halves") if d.get("halves") is Array else []:
 		if not skill is String or skill not in RANKS:
@@ -2101,6 +2106,28 @@ static func build_brightness(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,"ember")
 		if digits.search(out[key]):
 			c.say('ember: "%s" should not show numbers.' % key)
+	return out
+
+# What learning from the other side costs, and who counts as what (turning.gd).
+const TURNING_WORDS := ["wears","wears_little","forgets","fading","stop","marked","back","anyway","keep","kept","no_ember"]
+const WARNED := 140           # letters of a teacher's own before what it costs
+static func build_turning(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"turning","the file")
+	c.only(d,["about","rate","vow","from","to","glimmer","grasp","little","words"],"turning")
+	var out := {"rate":c.number(d,"rate","turning",0.0,10.0),"vow":c.number(d,"vow","turning",0.1,100.0),"from":c.number(d,"from","turning",0.0,1.0),
+		"to":c.number(d,"to","turning",0.0,1.0),"glimmer":c.number(d,"glimmer","turning",0.0,0.5),"grasp":c.number(d,"grasp","turning",0.0,1.0),"little":c.number(d,"little","turning",0.0,10.0),"words":{}}
+	if out.from>=out.to:
+		c.say("turning: from should be less than to.")
+	var words: Dictionary = c.group(d,"words","turning")
+	c.only(words,TURNING_WORDS,"turning words")
+	for key in TURNING_WORDS:
+		var line := c.text(words,key,"turning words")
+		if digits.search(line):
+			c.say('turning words: "%s" should not show numbers.' % key)
+		for part in (["{lesson}","{skills}"] if key.begins_with("wears") else ["{skills}"] if key=="forgets" else ["{lesson}"] if key=="fading" else []):
+			if not line.contains(part):
+				c.say('turning words: "%s" needs %s in it.' % [key,part])
+		out.words[key] = line
 	return out
 
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).

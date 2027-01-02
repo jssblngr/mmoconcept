@@ -115,10 +115,10 @@ static func rekindle(book,how: String):
 	book.dark = false
 	book.fight.log_event(DATA.again[how])
 
-# Whether somebody is holding their ember to another's: lit, pressing, and
-# toward them. As close as mending.
+# Whether somebody is holding their ember to another's: lit, more than a glow,
+# pressing, and toward them. As close as mending.
 static func holds_to(book,active: bool,heading: Vector2,from: Vector2,to: Vector2) -> bool:
-	return book.fight.care.equipped(book) and active and heading.length()>.18 and from.distance_to(to)<NEAR and heading.normalized().dot(from.direction_to(to))>.7
+	return book.fight.care.shines(book) and active and heading.length()>.18 and from.distance_to(to)<NEAR and heading.normalized().dot(from.direction_to(to))>.7
 
 # ------------------------------------------------------------ the keeper
 

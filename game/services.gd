@@ -172,11 +172,15 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
 			message = "You can work on Endurance before you choose a path. It’ll help you survive the journey north."
-		elif role and role!=book.profession and not book.heard.has(id+"/role"):
+		elif role and role!=book.profession and not book.heard.has(id+"/role") and (book.profession=="Traveller" or book.barehanded(id) or allowed(book,id,context)):
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
 			teaches = true
-			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
+			if book.profession=="Traveller":
+				message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
+			else:
+				# They teach anybody now, and say first what it does (turning.gd).
+				message = Training.TURNING.words.no_ember if book.barehanded(id) else Training.COURSES[id].lines.pulls
 	if id==ARCHER:
 		fill_quiver(book)
 	var known: bool = id in book.visits
@@ -363,6 +367,18 @@ static func remark(book,id: String) -> String:
 		line += " "+course.lines.fresh
 	return line
 
+# Two steps before the first set of a lesson that makes them forget: the teacher says what
+# it costs, and only what they answer then counts. Once it is in their ledger that says so.
+const PULLS := "pulls "
+const Turning = preload("res://turning.gd")
+static func lesson(book,id: String,key: String,was: String) -> String:
+	var skill := key.trim_prefix(PULLS)
+	var taken: Array = Turning.takes(book,skill)
+	if taken[0]==Turning.NONE or key==PULLS+skill and was==key or skill in book.materials or Training.teacher(book.profession,skill)!=id or book.barehanded(id):
+		return book.collect(id,skill)
+	book.reviewing = PULLS+skill
+	return Training.COURSES[id].lines.pulls+" "+Turning.warning(book,skill,taken)
+
 # The lessons a teacher offers this traveller now: [key, label] pairs.
 static func offers(book,id: String,context:={}) -> Array:
 	var list := []
@@ -378,8 +394,11 @@ static func offers(book,id: String,context:={}) -> Array:
 	if id not in Wardrobe.Training.COURSES:
 		return Toll.offers(book,id)+Named.offers(book,id)
 	var course = Wardrobe.Training.COURSES[id]
-	if not allowed(book,id,context):
+	if not allowed(book,id,context) or book.barehanded(id):
 		return list
+	if book.reviewing.begins_with(PULLS):
+		var words: Dictionary = Training.TURNING.words
+		return [[book.reviewing,words.anyway],["keep",words.keep]]
 	for skill in course.skills:
 		if Training.teacher(book.profession,skill)!=id:
 			continue
@@ -393,9 +412,12 @@ static func offers(book,id: String,context:={}) -> Array:
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
 		list.append([skill,Training.title(skill)+"  ·  "+label])
+		# A third word when it would make them forget something: the row says so.
+		if Turning.takes(book,skill)[0]!=Turning.NONE:
+			list[-1].append("pulls")
 	if id=="master":
 		list.append(["hilt","Return the heavy hilt" if "weighted_hilt" in book.visits else "Borrow heavy hilt  ·  Costs more Balance"])
-	if list and course.role in ["",book.profession]:
+	if list and (course.role in ["",book.profession] or book.profession!="Traveller"):
 		list.append(["progress",Training.DATA.progress])
 	return list
 
@@ -498,6 +520,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	if key.begins_with(Strays.KEY):
 		var where := Strays.answer(book,id,key)
 		return {"message":where,"review":""} if where else {}
+	var was: String = book.reviewing
 	book.reviewing = ""
 	result.review = ""
 	if Needs.is_ours(key) and context.has("day"):
@@ -604,10 +627,12 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		pass
 	elif id in Training.COURSES and not allowed(book,id,context):
 		result.message = Training.COURSES[id].lines.refuse
-	elif id in Training.COURSES and key=="progress" and Training.COURSES[id].role in ["",book.profession]:
+	elif id in Training.COURSES and key=="progress" and (Training.COURSES[id].role in ["",book.profession] or book.profession!="Traveller"):
 		result.message = remark(book,id)
-	elif id in Wardrobe.Training.COURSES and key in Wardrobe.Training.COURSES[id].skills:
-		result.message = book.collect(id,key)
+	elif id in Training.COURSES and key.trim_prefix(PULLS) in Training.COURSES[id].skills:
+		result.message = lesson(book,id,key,was)
+	elif id in Training.COURSES and key=="keep":
+		result.message = Training.TURNING.words.kept
 	elif id=="master" and key=="hilt":
 		if "weighted_hilt" in book.visits:
 			book.visits.erase("weighted_hilt")

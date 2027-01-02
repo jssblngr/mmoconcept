@@ -8,6 +8,7 @@ const PAPER := Color("fff1cc")
 const INK := Color("10201efa")
 const DARK := Color("0b1414")
 const MUTED := Color("bcb599")
+const RUST := Color("e8916c")       # something is being lost by it
 var edging := 0.0               # a dark edge around words, where there is little behind them
 
 func frame(rect: Rect2,fill: Color,border: Color):

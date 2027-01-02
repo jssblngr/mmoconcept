@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Two new child faces", asked which should come next for the orphans.
 
-**Built and tested on Linux, not tried on a Mac or a phone.** Looks only: version, protocol, archive and tile check as in 0.125.0, no save, and nobody has to update together for it.
+**Built and tested on Linux, not tried on a Mac or a phone.** Looks only: it changes no protocol, archive, tile or save.
 
 ![The seven children there are](art/looks/npcs/children.jpg)
 
@@ -14,6 +14,26 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Hair, skin, eyes, height and clothes** are as they were.
 - **For the creator to say:** whether Dot should have the girl's face too.
 - [Who has which, and how they are made](art/looks/npcs/README.md#the-school) · [Choices](decisions.md#2-january--two-new-child-faces) · [Tests and a Mac route](playtesting.md#after-0125--two-new-child-faces)
+
+## After 0.125 · You can't be both · 2 January
+
+**Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting." And: "make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built for shared play and solo alike, tested on Linux, not tried on a Mac. **Host and players have to update together:** protocol 117. Archive 37. The number stays at 0.125.0 until the next [release](releasing.md). Older saves open as they are, and nobody loses a lesson by updating. A save written by this can't be opened by 0.125.0, so back up the server first.
+
+![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)
+
+![Tovin and a Fighter, before and after they ask](art/turning/teacher.jpg)
+
+- **The lock is gone.** Every teacher of Fighters teaches Healers, and the other way round. A Fighter needs an ember first.
+- **It costs what you were.** A lesson in the far corner wears away one and a third old ranks, spread over all that lies far off, the furthest fastest. What everybody may learn, and Endurance, costs nothing and never fades. [The rule and the sums](lore.md#as-built)
+- **An ember is next to useless until most of what you know is healing.** At half and half it burns at a little under a quarter and raises nobody. A Fighter of 208 ranks takes 50 lessons for a glow, 69 to raise somebody and 133 to be a healer.
+- **A Healer who learns to fight gives up their ember for it.** After 60 lessons a Healer of 180 has two thirds of their healing left, an ember at about a quarter, and blows that gain less than a third of what a Fighter's do. What Fighters' teachers teach counts for a fifth until somebody is a fighter.
+- **With a friend's lucid, bring what you aren't.** The creator: "that's going to be the most common solo style". A Fighter with a Healer's lucid and a Healer with a Fighter's do about equally well, and nobody in between does as well in the place of either. Nobody forgets anything asleep. [Measured](teachers.md#with-a-friends-lucid)
+- **Nobody is surprised by it:** the teacher says what it takes and asks, the ledger marks it in red and asks again, what is fading says so, and the log tells when some has gone.
+- **Who notices at once:** Fighters whose ember lived on Mab's lessons. It is hardly more than a glimmer now.
+- **For the creator to say:** whether [Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone), whether a quarter at half and half is right, whether those Fighters should get Mab's lessons back, and how the teachers put it.
+- [Choices, and the ways round it that are closed](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning) · [Tests and a Mac route](playtesting.md#after-0125--you-cant-be-both) · [Measured with bots](teachers.md#three-embers-or-two-fighters-and-a-healer)
 
 ## After 0.125 · Google Play · 2 January
 
@@ -86,8 +106,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Two teachers.** Comfrey teaches the first day and is there at every hour. Bolt teaches running away. Between them they say what somebody new needs, with the keys.
 - **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
 - **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
-- **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today.
-- **For the creator to say:** whether to build that next. The books' font is allowed, and the children have [three faces](#after-0125--two-new-child-faces--2-january) between them.
+- **Not in this version:** the manual says that training one way makes you forget the far side. The game does that [since](#after-0125--you-cant-be-both--2-january).
+- **For the creator to say** then: whether the children should have faces of their own. They have [three](#after-0125--two-new-child-faces--2-january) between them since. The books' font is allowed.
 - [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## After 0.124 · One button for a release · 2 January

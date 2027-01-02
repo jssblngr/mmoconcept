@@ -113,6 +113,7 @@ leave daze_start measures, and passes or fails nothing
 leave embers measures, and passes or fails nothing
 leave evenings measures, and passes or fails nothing
 leave first_ranks measures, and passes or fails nothing
+leave pairs measures, and passes or fails nothing
 leave peoples measures, and passes or fails nothing
 leave prey measures, and passes or fails nothing
 leave purse measures, and passes or fails nothing

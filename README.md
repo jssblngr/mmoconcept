@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**After 0.125 · Two new child faces.** The children at the school no longer share one.
+**After 0.125 · Two new child faces.** The children at the school no longer all have the same one.
+
+**After 0.125 · You can't be both.** Fighters can learn from Healers' teachers and Healers from Fighters', and each lesson wears away some of what they were. The teacher says so first, and the ledger marks it in red. A Fighter's ember is hardly more than a glow until they mean it.
 
 **After 0.125 · On Android.** An Android version is being made ready, with the same fingers as the iPhone’s. Friends will get it through Google Play.
 
@@ -228,7 +230,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 - Seven peoples, each as a woman or a man.
 - Steering is fighting: press into a creature to swing, and mind your balance.
-- Stay a Traveller, or pledge as a Fighter or a Healer for good.
+- Stay a Traveller, or pledge as a Fighter or a Healer. You can turn round later, and forget as you go.
 - Twenty-four skills from thirteen teachers. Some are easy to find.
 - A borrowed bow, a satchel with a limit, and a map you fill in.
 

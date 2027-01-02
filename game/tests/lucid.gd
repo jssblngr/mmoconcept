@@ -9,6 +9,7 @@ const Motion = preload("res://motion.gd")
 const Training = preload("res://training.gd")
 const Encounter = preload("res://encounter.gd")
 const Lucid = preload("res://server/lucid.gd")
+const Turning = preload("res://turning.gd")
 const Balance = preload("res://tests/balance.gd")
 const DT := 1.0/60
 
@@ -321,6 +322,30 @@ func learning():
 	w.join("Thorn",21)
 	check(heard("Thorn").is_empty(),"a night without dreams is told of by nobody")
 	check(w.people.Thorn.book.practice==was+due,"and brings nothing")
+	# Whoever learns from the other side forgets nothing for it in their sleep (turning.gd).
+	var ash = come("Ash","Healer",{"Fitness":7,"Mending":30,"Kindling":25,"Solace":20},Vector2(2,1))
+	ash.book.collect("captain","Force")
+	check(ash.book.manage("Force","train") and Training.wears(Training.levels(ash.book.lessons),"Force").has("Mending"),"Ash learns to fight, which costs them something")
+	ash.dirty = true
+	w.checkpoint(ash)
+	know("Mara","Ash")
+	away("Ash")
+	w.lucids.let_go("Mara")
+	w.lucids.call_for(mara,"Ash","account of Ash")
+	for day in 6:
+		w.lucids.date += 1
+		for i in 60:
+			w.sharing.divert("Mara",kind,60)
+	due = w.lucids.asleep.Ash.gain
+	check(w.people["Ash~Mara"].dream.real.level("Force")==0 and due>Training.threshold(1),"six nights of it finish no such lesson (%d)" % due)
+	w.join("Ash",22)
+	ash = w.people.Ash
+	check(ash.book.reserve==due and ash.book.level("Mending")==30 and ash.book.level("Force")==0 and ash.book.focus=="Force","it is saved for when they are awake")
+	check(ash.book.turning==Turning.blank(),"and nothing has faded")
+	ash.book.absorb(1)
+	check(ash.book.level("Force")>0 and ash.book.reserve==0 and not ash.book.turning.waning.is_empty(),"and goes into it with the first they learn awake")
+	away("Ash")
+	w.lucids.let_go("Mara")
 	# Whoever has outgrown a creature learns nothing from it, however they came.
 	away("Thorn")
 	var old = come("Pell","Healer",Balance.spread("Healer","even",900),Vector2(3,0))

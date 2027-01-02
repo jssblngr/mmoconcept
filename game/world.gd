@@ -1206,7 +1206,7 @@ func live():
 func healers() -> Dictionary:
 	var out := {}
 	for g: Guest in people.values():
-		if g.peer and not g.dream and g.book.profession=="Healer":
+		if g.peer and not g.dream and Ailing.able(g.book):
 			out[g.who] = g.book
 	return out
 
@@ -1803,7 +1803,7 @@ func look_about(everybody: Array):
 	for g: Guest in everybody:
 		if g.up and not g.unseen and g.fight.motion.storey==0:
 			var f = g.fight
-			rows.append([g.at,f.player.facing,g.book.torch_gives(),f.care.equipped(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
+			rows.append([g.at,f.player.facing,g.book.torch_gives(),f.care.shines(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
 	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
 	sunfire.shine(habitat.roster.sight)
 

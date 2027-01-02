@@ -105,7 +105,10 @@ func _get_tooltip(point: Vector2) -> String:
 		"keys":
 			var names: Array = (KeyItems.carried(coast.book)+KeyItems.tools(coast.book)).map(func(one): return one.title)
 			line += "\n"+("\n".join(names) if names else "Nothing in your pocket")
-		"ledger": line += "\n"+(coast.book.Training.title(coast.book.exhausted)+" materials exhausted" if coast.book.exhausted else "Training "+coast.book.Training.title(coast.book.focus) if coast.book.focus else "Choose training")
+		"ledger":
+			line += "\n"+(coast.book.Training.title(coast.book.exhausted)+" materials exhausted" if coast.book.exhausted else "Training "+coast.book.Training.title(coast.book.focus) if coast.book.focus else "Choose training")
+			if coast.book.wearing()[0]:
+				line += "\n"+coast.book.Turning.warning(coast.book,coast.book.focus,coast.book.wearing())
 		"map": line += "\n"+coast.whereabouts()
 		"travelers": line += "\n%d friends here" % friends()
 		"system": line += "\nSettings and keys"
@@ -125,7 +128,7 @@ func _draw():
 		frame(rect,Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or i==hover else Color("a98d58"))
 		# The cog makes room for its longer key.
 		var makes_room: bool = list[i]=="system" and not coast.touch
-		glyph(list[i],rect.get_center()+(Vector2(3,5) if makes_room else Vector2(0,-1)),23 if makes_room else 26,GOLD if on else PAPER)
+		glyph(list[i],rect.get_center()+(Vector2(3,5) if makes_room else Vector2(0,-1)),23 if makes_room else 26,RUST if list[i]=="ledger" and coast.book.wearing()[0] else GOLD if on else PAPER)
 		words(key(list[i]),rect.position+Vector2(5,14),24,11,MUTED)
 		match list[i]:
 			"satchel":

@@ -1416,7 +1416,7 @@ func _physics_process(dt: float):
 	if book.loan.on and Loan.run(book,dt):
 		persist()
 	fight.roster.hour = clock.hour
-	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
+	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.shines(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
 	sunfire.shine(fight.roster.sight)
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit

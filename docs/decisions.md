@@ -2661,7 +2661,7 @@ Chosen for the prototype:
 **Chosen for the prototype, not yet by the creator.**
 - **The books open over the world and the world goes on.** Nothing is sent or saved, so reading can't be abused and can't go wrong online. Walking off, being hurt or being hunted puts the book down.
 - **Two pages at a time,** set by hand and measured by a test, in place of a long text to scroll through. It reads as a book, and a page that is too long is found before anybody sees it.
-- **The manual describes forgetting, and the game doesn't do it yet.** [Trainers that pull](lore.md#trainers-that-pull) is decided and not built: today no lesson is ever lost. The manual says what was asked for and is true of what is planned.
+- **The manual describes forgetting, and the game doesn't do it yet.** [Trainers that pull](lore.md#trainers-that-pull) is decided and not built: today no lesson is ever lost. The manual says what was asked for and is true of what is planned. ([Built the same day](#2-january--you-cant-be-both).)
 - **Earth is "he" in the books,** as everywhere else a player has read of him. An early draft of the story had "she".
 - **Comfrey and Bolt.** They were Bettony and Gorse until they met [the farmers](#2-january--a-hand-in-the-barley), who have a Bettany and a Gorse of their own. She teaches the first day and marks everything out of ten. He is a Knott of past seventy and teaches running away. Between them they say what the first hour asks for, with the keys.
 - **Somebody is always there to ask.** Comfrey never leaves the school, at any hour. Bolt sits up in the bunkhouse at night.
@@ -2669,7 +2669,7 @@ Chosen for the prototype:
 - **They don't come to harm and can't be given to.** Nothing hunts there.
 - **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception. **The creator allowed it** on 2 January, asked whether it may be used in something that is sold: it may, and every copy has to have the licence's text with it. "Keep the font and add the license." The downloads had only a link to it until then.
 
-**Left for the creator.** Whether forgetting should be built next.
+**Left for the creator.** Nothing any more: forgetting [is built](#2-january--you-cant-be-both), and the children have [faces](#2-january--two-new-child-faces).
 
 ## 2 January · What people say of the four
 
@@ -2685,6 +2685,50 @@ Chosen for the prototype:
 - **No new protocol.** What residents say is chosen where a traveler's record is kept.
 
 **Left for the creator.** Whether everybody finds the keepsake for themselves, or it happens once for the whole world.
+
+## 2 January · What fades when you turn
+
+**Creator decision.** Whoever trains toward another side forgets by distance: everything on the far side fades a little, and the furthest fastest. Asked between that and the furthest skills first: "Spread by distance". This changes one line of [trainers that pull](lore.md#trainers-that-pull).
+
+**Why it was asked.** Furthest first would have left a Healer who turned with Reach, Surge and Circle and no Mending.
+
+## 2 January · You can't be both
+
+*After 0.125. [The rule and the sums](lore.md#as-built) · [What was measured](teachers.md#three-embers-or-two-fighters-and-a-healer)*
+
+**Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting. Lastly, we need to somehow make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
+
+**And then:** "we also need to consider a healer with a fighter, lucid, and vice versa. I feel like that's going to be the most common solo style. Much more so then being purely solo." So that is [measured as well](teachers.md#with-a-friends-lucid): with a friend of the other side each does at least about twice as well as with one of their own, and nobody in between does as well in the same place.
+
+**This changes an older decision.** A mix was to heal [about half as well](lore.md#the-creators-direction) as a healer. Now somebody half and half has an ember at a little under a quarter, which raises nobody. Somebody at two thirds has one at six tenths.
+
+**And what some Fighters have today.** A Fighter with an ember and Mab's lessons had up to 57%. The same ember gives a glimmer now, unless most of what they know is healing. They lose no lessons, and healing is open to them. But an ember that mended a little yesterday mends next to nothing after this.
+
+**Chosen, not yet by the creator.**
+- **Nobody who learns at home notices anything.** Fighters fight and Healers heal exactly as before, to the last number. Only Mab's lessons weigh differently on an ember: a Healer with a few of Keeping watch is a little brighter than before, one with more of them than of healing a little dimmer.
+- **What everybody may learn never pulls and never fades,** Endurance included. On paper Houndlore was to cost a Healer something. Then a Healer would have lost their Houndlore for training Mending, at home.
+- **The gifts go by what you have learned, and no longer by the word.** Quick Spirit, cheap care for oneself and deep raises are a healer's, the surer hand, quicker Balance and cheaper swings a fighter's. Otherwise a Fighter who turned would have kept theirs, and been better at both.
+- **A Fighter's lessons count for a fifth to somebody who is no fighter.** The bots found this one. First ranks give the most, so a Healer with three in ten of their ranks in fighting brought home 5,900 an hour from the sows, and a Fighter with all of theirs 6,100. Now it is 700. Nobody who learns at home feels it.
+- **The word still counts for six ranks,** so that one lesson turns nobody round, and somebody new is what they said.
+- **An ember that is only a glow does nothing else either:** it lights nobody's, keeps nothing off in the Blackspruce, and no fallen farmer waits for it. Each of those would have been a reason for every Fighter to carry one.
+- **A Fighter without an ember is sent away by the Healers' teachers.** They would have forgotten how to fight for something they can't use.
+- **Ena and Tovin tell a Fighter to their face** what it costs, and then ask. So do the four on the other side. One lesson later they just teach: the ledger says it from there.
+
+**Ways round it that were looked for, and closed**
+
+| Somebody might | So |
+| --- | --- |
+| go to and fro, and get cheap ranks for dear ones each time | what was forgotten pays only what it once cost. All of it adds up to what was earned, or the save isn't opened |
+| stop a lesson just before it costs them | it costs nothing until it is done, and then it is all one step |
+| forget first and go to Ommet after, with little left to take a share of | he takes his share of what is kept as well |
+| put Mending beside Force in the ledger and let the amulet take turns | it never begins by itself what would cost something |
+| take a lesson in one and keep the other's gifts | both go by the same share, and together they are never much |
+| take only the first few ranks from every Fighters' teacher, which give the most | they count for a fifth until most of what somebody knows is fighting |
+| live on Mab's lessons, which cost nothing | they make a glow and nobody's Spirit hurry |
+| be brought along by a friend every night, and wake up having forgotten something | what is learned asleep for such a lesson waits until they are awake |
+| ask the server for the lesson without hearing the warning | the server asks, and only takes the answer that comes straight after |
+
+**Left for the creator.** [Whether Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone). Whether a quarter at half and half is right. Whether Fighters who took Mab's lessons for their ember should get those back. Whether the teachers should say it in other words. And whether the outermost, Brunna and Oda, should take only those who already stand near them.
 
 ## 2 January · Two new child faces
 

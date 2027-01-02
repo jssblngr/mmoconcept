@@ -11,6 +11,17 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The children at the school no longer share one face.** Ilse and Mina have a new one, and so have Fitch and Osbert.
 - **Nobody has to update together** for this.
 
+## After 0.125 · You can't be both · 2 January 2027
+
+![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)
+
+- **Fighters can learn from Healers' teachers, and Healers from Fighters'.** Nobody is stuck with what they first chose.
+- **But it wears away what you were.** Each lesson from the other side takes a little of everything you know on your own, most of what lies furthest. So you can turn round, and you can't be good at both.
+- **You are told before it begins.** The teacher says what it takes and asks. In the ledger such a lesson is marked in red, and **Train** asks once more. What is fading says **Fading**, and it stops as soon as you train something else.
+- **A Fighter's ember is hardly more than a glow now,** until most of what they know is healing. Mab's lessons alone no longer make it useful. If you carry one and mean it, go and see Ena and Tovin.
+- **Nothing changes for you if you stay what you are,** and nobody loses a lesson by updating.
+- **Host and players update together.**
+
 ## After 0.125 · On Android · 2 January 2027
 
 - **An Android version is being made ready.** It is the iPhone's, with the same fingers, in the same world. The phone's own way back closes what is open. Nobody can have it yet: friends will get it through Google Play.

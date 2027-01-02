@@ -286,6 +286,7 @@ static func try_on(book,id: String):
 	book.materials = {}
 	book.starts = {}
 	book.reserve = 0
+	book.turning = book.Turning.blank()
 	book.practice = book.lessons.values().reduce(func(sum,xp): return sum+xp,0)
 	book.loan = blank()
 	book.moon.cold = 0.0

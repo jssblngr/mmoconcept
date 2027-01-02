@@ -25,7 +25,7 @@
 
 ---
 
-*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then, as in the picture above. The lock between paths is being talked over again; what this page says of it is how it stands today.*
+*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then, as in the picture above. The lock between Fighter and Healer is gone since 2 January 2027: either may learn from the other's teachers, and forgets some of their own for it. So what this page says of a lock, and of nothing trained ever being lost, no longer holds: [trainers that pull](lore.md#trainers-that-pull).*
 
 ## 1. Core Identity, Active Discipline & Switching Rules
 

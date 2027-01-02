@@ -3769,7 +3769,7 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 
 ## After 0.125 · Two new child faces
 
-Version, protocol, archive and tiles as in 0.125.0. [What was decided](decisions.md#2-january--two-new-child-faces)
+It changes no protocol, archive, tile or save. [What was decided](decisions.md#2-january--two-new-child-faces)
 
 **Mac route, five minutes, alone (F5).** The first start brings the new pictures in.
 1. **Shift+F12, Go to a place…,** *The schoolhouse, its door*. Set the hour to ten in the morning and go in.
@@ -3781,8 +3781,39 @@ Version, protocol, archive and tiles as in 0.125.0. [What was decided](decisions
 - **`tests/school.gd`** wants three faces among the seven, each a child's, and no more than three children with the same one.
 - **`tests/cast.gd`** puts each of them together and looks at who it became, hair and all.
 - **Looked at:** both heads bald, all seven whole and close to, the two new ones from the front, the side and behind, and a lesson at the distance one plays at.
-- **Linux, Godot 4.7.2, 0 failures:** TESTED
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, school, cast, content, folk, crowd, books, indoors, tibb, turning and training, together with what had come to `main` that day. Everything else, respawn and life included, is GitHub's to run.
 - **Not tried on a Mac or a phone.**
+
+## After 0.125 · You can't be both
+
+Protocol 117, archive 37, version 0.125.0 as before. [What was decided](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning)
+
+**Mac route, fifteen minutes, alone (F5).** Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first: an older version can't open it once it has been saved here. Shift+F12 opens the development panel. It has *Go to a place…*, *Learn a lesson* and *Learn ten*, for whatever you are training. Those are yours for good.
+
+*As a Healer, which needs nothing else:*
+1. **Talk to Orla.** Are the red edges and *Wears away what you know* plain enough? Ask for Force. Would you have understood what you are about to do?
+2. **Say no,** then ask again and say yes. Open the ledger (**L**) and press **Train** on Force. Read both lines at the bottom. Then *Train anyway*.
+3. **Look at the ledger while it goes on,** with a set of Mending in it too, and at the book at the lower right. Hover over the book.
+4. **Learn a lesson** three or four times, then *Learn ten*. Does the log say what has gone, at the right time? Too often?
+5. **Mend somebody and hit something.** Do you miss your Spirit? Do you hit any better? It should be worse for the one and hardly better for the other.
+6. **Train Mending again.** Everything red should be gone.
+
+*As a Fighter:*
+1. **Without an ember,** talk to Tovin. Is it clear what you would need?
+2. **With one,** if your traveler has it: look at it in your hand by night, and mend somebody. Is it as useless as you meant? Then ask Tovin for Mending, as above.
+
+*Online, with friends:*
+1. **With a friend's lucid:** a Fighter who brings a Healer, and a Healer who brings a Fighter. Is there ever a moment in which you wish you had learned the other thing yourself?
+2. **In company:** a Healer, and a Fighter who began to heal, side by side on the same friend.
+
+- **`tests/turning.gd`:** how far apart lessons are and what each costs; that nobody forgets anything at home; turning all the way round, both ways; to and fro three hundred times; that nobody who turned is ahead of somebody who always was; forty lives of anything in any order, adding up and opening again after every step; how bright an ember is for whom; a Healer who learns to fight; the amulet, Ommet and thanks; old saves, and saves somebody has changed; what a client hears; the warning, and every way past it; and an ember that is only a glow.
+- **`tests/turning_views.gd`** draws the teachers and the ledger.
+- **`tests/pairs.gd`** measures somebody with a friend's lucid, and `tests/embers.gd` groups of three. Neither passes or fails anything. [What they found](teachers.md#three-embers-or-two-fighters-and-a-healer)
+- **`tests/lucid.gd`** has a friend who learns to fight and is brought along for six nights: nothing of theirs fades until they are awake.
+- **Older tests that changed,** because they held to the old rule: `halfway`, `beckon` and `ember_peers` (how bright a Fighter's ember is), `training` (every teacher takes everybody), `identity` (a Healer grows by healing), `chunking` (the protocol). `kindling` and `wire` compare whole rows of the ledger, which are longer.
+- **What ran:** everything on GitHub, all thirteen jobs green on `0ab4bf0f`: every suite, the scripts with two players and the native part. Before the change the seven suites and `life` by hand. The first run had found six tests in red. Five held to the old rule. The sixth, `shared`, asks a creature to wander more than three metres by chance, and it had gone just three.
+- **What the bots found and the tests hadn't:** a Healer with a few lessons from Orla hunted alone as well as a Fighter. Hence `grasp`.
+- **Not tried:** on a Mac, and by anybody who didn't know what to look for. How it feels to forget something is the real question, and no bot can say.
 
 ## After 0.125 · Google Play
 

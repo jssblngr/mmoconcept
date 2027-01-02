@@ -79,7 +79,8 @@ var pulled_from := Rect2()
 var sources := {}            # rect -> what can go on the bar, on the Abilities page
 var standing := []           # what the Abilities page showed last
 var loaded := []             # and what the ammo place did
-var confirm := ""
+var confirm := ""            # a set they may want to be rid of,
+var sure := ""               # and one that would make them forget something (turning.gd)
 # Satchel
 var selected := "flax"
 var worn := true
@@ -193,6 +194,7 @@ func open(next: String):
 	page = next
 	by_chest = by_chest and next=="satchel"
 	confirm = ""
+	sure = ""
 	turning = false
 	controls.clear()
 	slots.clear()
@@ -432,6 +434,7 @@ func act(pair: Array):
 		"stow","stow_all": request_stow.emit(pair[0],pair[1]=="stow_all")
 		"fetch","fetch_all": request_fetch.emit(pair[0],pair[1]=="fetch_all")
 		"remove":
+			sure = ""
 			if confirm!=pair[0]:
 				confirm = pair[0]
 			else:
@@ -440,11 +443,19 @@ func act(pair: Array):
 		"leaf":
 			leaning = pair[0]=="chart"
 			confirm = ""
+			sure = ""
 			settle()
-		"cancel": confirm = ""
+		"cancel":
+			confirm = ""
+			sure = ""
 		"train":
 			confirm = ""
-			ledger_action.emit(pair[0],"train")
+			# What makes them forget something is asked twice.
+			if sure!=pair[0] and wears_at(pair[0])[0]:
+				sure = pair[0]
+			else:
+				sure = ""
+				ledger_action.emit(pair[0],"train")
 
 # What the pointer is on that could go on the bar (bar.gd), or "".
 func pointed() -> String:
@@ -1275,6 +1286,13 @@ func draw_chart():
 	passage(about.note,box.position+Vector2(74,48),ACROSS-86,14,PAPER,2)
 	title(Lean.DATA.ask,584,13,MUTED,0,int(WIDE))
 
+# What a lesson in their ledger wears at: [how hard, which skills] (turning.gd).
+func wears_at(skill: String) -> Array:
+	for row in book.ledger_rows():
+		if row[0]==skill and row.size()>4:
+			return [row[3],row[4]]
+	return [0,[]]
+
 func draw_ledger():
 	var count := "%d of %d" % [book.materials.size(),book.Training.SLOTS]
 	if Lean.here(book):
@@ -1290,15 +1308,26 @@ func draw_ledger():
 	# Since 0.40 a set shows how far it has gone in words, not lesson counts,
 	# and rows are compact so a larger ledger fits (wardrobe.gd ledger_rows).
 	var y := 84.0
+	var about: Dictionary = book.Training.TURNING.words
+	var wears: Array = book.wearing()
 	for row in book.ledger_rows():
 		var skill: String = row[0]
 		var teacher: String = row[1]
 		var band: int = row[2]
 		var active: bool = book.focus==skill
-		frame(Rect2(LEFT,y,ACROSS,76),Color("273e32") if active else DARK,GOLD if active else Color("706447"))
+		# It would make them forget something, or is being forgotten for what they train now.
+		var pulls: bool = row.size()>4 and row[3]
+		var fades: bool = skill in wears[1]
+		var third := ""
+		if pulls:
+			third = book.Turning.warning(book,"",[row[3],row[4]],1)
+		elif fades:
+			third = about.fading.format({"lesson":book.Training.title(book.focus)})
+		frame(Rect2(LEFT,y,ACROSS,76),Color("3d2a1f") if active and pulls else Color("273e32") if active else Color("241812") if fades else DARK,
+			RUST if pulls and (active or sure==skill) or fades else GOLD if active else Color("706447"))
 		glyph(skill if PICTURES.has(skill) else "lesson",Vector2(LEFT+26,y+38),32,GOLD if active else Color("cdbf98"))
 		var name_tag: String = book.Training.COURSES[teacher].name if teacher in book.Training.COURSES else "Legacy"
-		words(book.Training.title(skill),Vector2(LEFT+52,y+32),150,17,GOLD if active else PAPER)
+		words(book.Training.title(skill),Vector2(LEFT+52,y+(25 if third else 32)),150,17,GOLD if active else PAPER)
 		var note: String = book.BANDS[mini(band,4)]
 		if not teacher:
 			note = "Restricted"
@@ -1306,11 +1335,16 @@ func draw_ledger():
 			note = "Mastered"
 		elif band==4:
 			note = "Spent · Train renews it" if Amulet.helps(book) else "Spent · see "+name_tag
-		words(note+("" if band>=4 else "  ·  "+name_tag),Vector2(LEFT+52,y+54),162,13,MUTED)
+		words(note+("" if band>=4 else "  ·  "+name_tag),Vector2(LEFT+52,y+(44 if third else 54)),162,13,MUTED)
+		if third:
+			snug(third,Vector2(LEFT+52,y+63),162,12,RUST)
 		var right := LEFT+ACROSS-118
 		if confirm==skill:
 			button(Rect2(right,y+6,110,30),skill,"cancel","Keep")
 			button(Rect2(right,y+40,110,30),skill,"remove","Remove set")
+		elif sure==skill and not active:
+			button(Rect2(right,y+6,110,30),skill,"cancel","Leave it")
+			button(Rect2(right,y+40,110,30),skill,"train","Train anyway")
 		else:
 			if (band<4 or band==4 and Amulet.helps(book)) and teacher and not active:
 				button(Rect2(right,y+6,110,30),skill,"train","Train")
@@ -1331,5 +1365,15 @@ func draw_ledger():
 	elif book.exhausted:
 		lines = [book.Training.title(book.exhausted)+" materials exhausted","What you learn is saved for your next lesson." if Amulet.helps(book) else "Choose training or experience will be lost."]
 		tint = GOLD
-	title(lines[0],540,15,tint,0,int(WIDE))
-	title(lines[1],562,14,PAPER if tint==GOLD else MUTED,0,int(WIDE))
+	elif sure or wears[0]:
+		var which: String = sure if sure else book.focus
+		lines = [book.Turning.warning(book,which,wears_at(which)),about.back if sure else about.stop]
+		tint = RUST
+	if tint==RUST:
+		var points := 15
+		while points>11 and measure(lines[0],points)>WIDE-24:
+			points -= 1
+		title(lines[0],540,points,tint,0,int(WIDE))
+	else:
+		title(lines[0],540,15,tint,0,int(WIDE))
+	title(lines[1],562,14,MUTED if tint==MUTED else PAPER,0,int(WIDE))

@@ -257,7 +257,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 ## Trainers that pull
 
-*In place of the lock between fighter and healer. Being worked out with the creator since 24 December. Nothing is built.*
+*In place of the lock between fighter and healer. Worked out with the creator since 24 December and [built](project-status.md#after-0125--you-cant-be-both--2-january) on 2 January 2027, as far as Fighters and Healers go. What the game does is under [as built](#as-built). The rest is how it came about.*
 
 ### The creator's direction
 
@@ -272,13 +272,15 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
 10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 863, not 1,050, which is where the same hours of healing alone would have led.
 11. **A trainer halfway between Earth and Sun leaves both alone.** They pull neither your fighting nor your healing. So a healer with a bow can stay one for good.
-12. **A mix heals about half as well as a healer,** somebody half and half, like a paladin. Otherwise everybody would want them instead of a healer. A fighter who only dabbles heals "minimally". *(The words were "at least half". Read here as about half and no more, because of the reason given.)*
+12. *Until 2 January 2027:* **a mix heals about half as well as a healer,** somebody half and half, like a paladin. Otherwise everybody would want them instead of a healer. A fighter who only dabbles heals "minimally". *(The words were "at least half". Read here as about half and no more, because of the reason given.)*
+13. **Since 2 January 2027: an ember is next to useless to anybody who doesn't mean to be a healer.** "My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting." This takes the place of 12.
+14. **Players have to be told** "that what they are training is going to pull from their other experience".
 
 ### Proposals
 
 ![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
 
-**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first.
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. Everything on the far side fades a little, and what lies furthest fades fastest: [spread by distance](#spread-by-distance), the creator's decision of 2 January 2027. Until then it was to take the furthest first.
 
 **The rule, step by step.** You earn a healing rank by hunting, and you have it whole. You forget one and a third fighting ranks. What they once cost you isn't lost: it is kept at the back of your head, and pays for up to one and a third more healing ranks. Ten fighting ranks:
 
@@ -321,9 +323,63 @@ After 50 hours you fight like somebody of 650, heal like somebody of 613, and cr
 
 **Dabbling costs.** A Mauler of 300 with 40 healing ranks keeps some of them through about 30 lessons, four or five hours of hunting. No ranks need to be safe from the pull, as was suggested earlier.
 
-**Say it first.** A trainer who pulls tells you before your first lesson. Brunna: "There's something soft in you. I'll have that out." Nothing is ever pulled while you are out hunting for somebody else's lesson.
+#### Spread by distance
 
-**The outermost trainers take only those who already stand near them:** "Come back when you're closer." That replaces the active discipline, dormant skills, the second study at half depth and the formal switch on the class pages. People simply start calling you a Mauler.
+*The creator chose this on 2 January 2027. The sums go by the [places in teachers.json](../game/data/teachers.json), and [training.gd](../game/training.gd) `away` and `wears` do them.*
+
+**Why not the furthest first.** The plain healing lessons stand right in the Sun's corner. A Healer who turned would have lost all of Mending while Reach, Surge and Circle were still whole, and those are no use without it.
+
+**How far is far.** Of Earth, Sun and Moon, see what the trainer's lesson lacks: nothing of its strongest, all of what it doesn't have. Multiply each by the share that somebody's old lesson has of it, and add up. Up to a half the old lesson is safe. From there to one it counts from nothing to full. Two things follow:
+- **Nobody forgets their own side.** A Healer who trains Mending keeps every rank of Reach, though nearly a third of Reach belongs to the Earth.
+- **What Mab teaches is never forgotten** by going to the Earth or the Sun, because it is half of each.
+
+**What one lesson costs.** One and a third ranks times how far the furthest thing you know lies. It is shared out over all that lies far, by distance and by how many ranks you have of it.
+
+| A lesson in | Costs a Fighter at most | Costs a Healer at most |
+| --- | ---: | ---: |
+| Open Hand, Mending, Solace, Stewardship, Raising, Wellspring | 1.33 ranks | nothing |
+| Circle | 1.13 | nothing |
+| Reach, Surge | 0.1 | nothing |
+| Keeping watch, Tending, Moonlight, Houndlore, Endurance, all in the middle | nothing | nothing |
+| Challenge | nothing | 0.44, of Wellspring and Circle alone |
+| Poise, Footwork, Dodge | nothing | 0.76 |
+| Aim | nothing | 1 |
+| Force, Vanguard, Fury | nothing | 1.33 |
+
+**A made-up Fighter of 290 ranks who learns healing in the corner**
+
+| Healing lessons | Force | Vanguard | Fury | Aim | Poise | Footwork | Dodge | Challenge | Fitness, Renewal, Endurance |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 45 | 30 | 5 | 35 | 35 | 35 | 30 | 8 | 67 |
+| 10 | 42 | 28 | 5 | 33 | 33 | 33 | 28 | 8 | 67 |
+| 25 | 37 | 25 | 4 | 30 | 30 | 30 | 26 | 8 | 67 |
+| 50 | 29 | 19 | 3 | 25 | 26 | 26 | 22 | 7 | 67 |
+| 100 | 14 | 10 | 2 | 14 | 16 | 16 | 13 | 6 | 67 |
+
+**A made-up Healer of 236 ranks who learns Force**
+
+| Force lessons | Mending | Open Hand | Stewardship | Solace | Raising | Wellspring | Circle | Reach | Surge | Fitness, Renewal, Endurance |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 45 | 40 | 25 | 20 | 8 | 15 | 10 | 12 | 14 | 47 |
+| 10 | 42 | 37 | 23 | 18 | 7 | 14 | 9 | 12 | 14 | 47 |
+| 25 | 36 | 32 | 20 | 16 | 6 | 12 | 8 | 11 | 13 | 47 |
+| 50 | 28 | 25 | 15 | 12 | 5 | 9 | 6 | 10 | 12 | 47 |
+| 100 | 11 | 10 | 6 | 5 | 2 | 4 | 3 | 7 | 8 | 47 |
+
+#### As built
+
+- **Only what belongs to one side pulls or fades.** Houndlore was to cost a Healer 0.8 on paper. But Grell teaches everybody, as Pip does. By that rule a Healer would have lost Houndlore at home, for training Mending, and a Fighter their Moonlight for training Force. So whatever everybody may learn stands outside it, and so does Endurance, which both sides teach.
+- **How much of a healer somebody is** goes by the part of what they know that is healing. Up to three in ten it is as good as nothing, at half of it about a quarter, at two thirds about six tenths, and all of it from nineteen in twenty. An ember burns by it. So do a Healer's quick Spirit, the easy way with their own wounds and the deep raises, and by the other part a Fighter's surer hand, quicker Balance and cheaper swings. What somebody once chose counts as six ranks, so that one first lesson turns nobody round.
+- **What the Fighters' teachers taught counts by it too.** For somebody who is no fighter at all a rank of Force, Poise or Dodge counts for a fifth of one, and for all of it as they become one. The first ranks of anything give the most. Without this a Healer with three in ten of their ranks in fighting hunted alone as well as a Fighter on many creatures.
+- **Mab brightens an ember, and no more.** Her lessons count half and half for that one thing. They make nobody's Spirit hurry, and by themselves never make more than a glow.
+- **What is forgotten pays only what it once cost,** to the last point. All that somebody has learned, what waits and what is kept always add up to what they have earned. A save in which they don't is not opened.
+- **It happens when a lesson is finished,** all in one step. So nobody can take the lesson and not pay, and nobody loses anything for half a lesson.
+- **Nobody goes there by accident.** The teacher says it, the ledger asks, the amulet goes on by itself only with what costs nothing, and a Healers' teacher sends away a Fighter who has no ember.
+- **Ommet takes his share of what is kept as well.** Otherwise somebody could forget first and go to him after.
+
+**Say it first.** A trainer who pulls tells you before your first lesson. Brunna: "There's something soft in you. I'll have that out." Nothing is ever pulled while you are out hunting for somebody else's lesson. *(Built, with the words.)*
+
+**The outermost trainers take only those who already stand near them:** "Come back when you're closer." *(Not built. What the hidden ones asked before, they ask of everybody now.)* That replaces the active discipline, dormant skills, the second study at half depth and the formal switch on the class pages. People simply start calling you a Mauler.
 
 **A new healer, weaker.** From 5 Health a second to 2, growing faster with Mending, and as strong as today from about 60 ranks of it.
 
@@ -875,7 +931,7 @@ A quick search found no game or book with a people called the Evenfolk. It wasn'
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
 3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
-5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
+5. **[Trainers that pull](#trainers-that-pull):** who stands between the corners, and what the Moon's side pulls once there is one. Fighter and Healer [are built](#as-built).
 6. **[The Fallow](#the-fallow):** the name, whether what settles depends on what you played, and Moll.
 7. **[The Evenfolk](#the-evenfolk):** the story and the rules, and whether people in the game talk about them.
 8. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

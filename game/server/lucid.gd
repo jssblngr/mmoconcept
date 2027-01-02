@@ -25,6 +25,7 @@ const Training = preload("res://training.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Mind = preload("res://server/lucid_mind.gd")
 const Fallow = preload("res://fallow.gd")
+const Coal = preload("res://coal.gd")
 static var DATA: Dictionary = Content.data("lucid")
 # Between the friend and whoever dreams them, in the name a lucid goes by in the
 # world. No traveller can have it in theirs (World.valid_name).
@@ -210,20 +211,26 @@ func record_of(who: String):
 	if not book.restore(world.path_for(who)) or book.fresh:
 		return null
 	book.file = ""
-	book.absorb(int(asleep.get(who,{}).get("gain",0)))
+	book.dreamt(int(asleep.get(who,{}).get("gain",0)))
 	return book
+
+# Whether they come along with an ember in their hand or a sword: by what they have
+# learned, since either side can learn from the other (turning.gd).
+static func mends(real) -> bool:
+	return real.has_ember() and Training.bright(real.profession,Training.levels(real.lessons))>=Training.EMBER.raises_from
 
 # What of them comes along: who they are, what they wear and strike with. Not
 # what they carry, own, owe or are in the middle of.
 static func likeness(real) -> Dictionary:
+	var heals := mends(real)
 	var worn: Dictionary = real.worn.duplicate()
 	for hand in ["Left","Right","Neck"]:
 		worn[hand] = ""
 	return {"version":real.archive.NEWEST,"practice":0,"bag":{},"worn":worn,
-		"profession":real.profession,"stone":real.profession=="Healer","hood":real.hood,
+		"profession":real.profession,"stone":heals,"hood":real.hood,
 		"body":real.body,"under":real.under,"guise":real.guise,"geared":real.geared,
 		"blade":real.blade,"arms":real.arms.duplicate(),
-		"visits":real.visits.filter(func(id): return id in [Training.BORN,"weighted_hilt"])}
+		"visits":real.visits.filter(func(id): return id in [Training.BORN,"weighted_hilt"] or heals and id==Coal.LIT)}
 
 # What all of somebody's lessons have taken.
 static func worth(lessons: Dictionary) -> int:
@@ -394,7 +401,7 @@ func remember(g):
 	world.tell(g.who,world.Sharing.MARK+line("crowd" if note.get("more",false) else "dreamt",g.who,{"with":note["with"]}))
 	g.dirty = Fallow.mark(g.book,Fallow.DREAMT) or g.dirty
 	if note.gain>0:
-		g.book.absorb(note.gain)
+		g.book.dreamt(note.gain)
 		g.changed = true
 		g.dirty = true
 		world.checkpoint(g)
@@ -536,7 +543,7 @@ func share(earner: String,kind: Dictionary,gain: int,kept: int) -> int:
 		d.carry = minf(owed-units,1.0)
 		if units>0:
 			kept -= units
-			d.real.absorb(units)
+			d.real.dreamt(units)
 			note.gain += units
 			note.today += units
 	return kept

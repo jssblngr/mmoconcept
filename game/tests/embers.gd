@@ -6,10 +6,15 @@
 # FFH, FFF, FFE:0.35, EEE:0.5:0.2, WWH:0:0.5   who goes: a Fighter, a Healer, a Fighter with an
 #             ember of their own, a Fighter without one who keeps watch. The first number is
 #             the part of their ranks in Tending, the second in Keeping watch.
+# FFT:0.5, TTT:0.5, FFG:0.5   and since anybody may learn either (turning.gd): T is a Fighter with an
+#             ember who has so much of their ranks in healing, G a Healer with so much in fighting.
+#             K is a Healer with so much in Mab's Keeping watch, which costs them nothing.
+#             As many ranks in two halves took less experience than in one, so this flatters them.
 # foe=holt_hound*2    without it, a hunt that suits so many ranks
 # n=16 dens=12        so many hunts of so many dens in a row: what each learns in an hour
 # others              Fighters with embers never mend themselves, only each other
 # born=zo             all three are born to a people (0.82); without it to none
+# alone               the first of each by themselves, and the hunt that teaches them most
 # hard                one den at a time from full, and how often all of them come home
 extends "res://tests/climb.gd"
 
@@ -25,6 +30,16 @@ func with_ember(total: int,tending: float,watch: float) -> Array:
 	if k:
 		ranks["Watch"] = k
 	return ["Fighter",ranks,true]
+
+# So many ranks of the other side, and the rest of their own.
+func turned(role: String,total: int,part: float) -> Array:
+	var over := roundi(total*part)
+	var ranks: Dictionary = fighter(total-over) if role=="Fighter" else healer(total-over)
+	var learned: Dictionary = healer(over) if role=="Fighter" else fighter(over)
+	for skill in learned:
+		var n: int = ranks.get(skill,0)+learned[skill]
+		ranks[skill] = mini(n,Training.cap(skill)) if Training.cap(skill)>0 else n
+	return [role,ranks]
 
 func _initialize():
 	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
@@ -47,6 +62,7 @@ func _initialize():
 		elif a.begins_with("dens="): dens = int(a.trim_prefix("dens="))
 		elif a.begins_with("foe="): foe = [a.trim_prefix("foe=").get_slice("*",0),int(a.get_slice("*",1))]
 		elif a=="hard": hard = true
+		elif a=="alone": pass
 		elif a=="others": pass
 		elif a.begins_with("born="): people = a.trim_prefix("born=")
 		else: who.append(a)
@@ -57,10 +73,19 @@ func _initialize():
 	for w in who:
 		var band := []
 		for c in w.get_slice(":",0):
+			if c in ["T","G"]:
+				band.append(turned("Fighter" if c=="T" else "Healer",total,float(w.get_slice(":",1)))+[c=="T",people])
+				continue
+			if c=="K":
+				var over := roundi(total*float(w.get_slice(":",1)))
+				band.append(["Healer",healer(total-over).merged({"Watch":over}),false,people])
+				continue
 			var mixed := with_ember(total,float(w.get_slice(":",1)),float(w.get_slice(":",2)) if w.get_slice_count(":")>2 else 0.0)
 			band.append(["Fighter",fighter(total)] if c=="F" else ["Healer",healer(total)] if c=="H" else mixed if c=="E" else mixed.slice(0,2))
 			band[-1] = [band[-1][0],band[-1][1],band[-1].size()>2,people]
-		if hard:
+		if "alone" in OS.get_cmdline_user_args():
+			by_self(total,w,band[0],n)
+		elif hard:
 			come_home(total,w,band,foe,n)
 		else:
 			learn(total,w,band,foe,n,dens)
@@ -116,3 +141,14 @@ func come_home(total: int,w: String,band: Array,foe: Array,n: int):
 		home += int(r.home)
 		fell += r.fell
 	print("%d ranks, %s x%d, %-14s all home %d of %d   falls a den %.1f" % [total,foe[0],foe[1],w,home,n,float(fell)/n])
+
+# One of them by themselves. A Healer's own hand, and that of a Fighter with an ember, mends them.
+func by_self(total: int,w: String,me: Array,n: int):
+	var best := {"rate":0.0,"where":"nothing"}
+	for foe in (PREY+BEYOND if total<100 else LANDS):
+		if teaches(me[1],Encounter.FORMS[foe[0]])<=0:
+			continue
+		var r := solo(me,foe,n,4000)
+		if r.learned/r.seconds*3600>best.rate:
+			best = {"rate":r.learned/r.seconds*3600,"where":"%s x%d, %.0f s a fight, falls %d of %d" % [foe[0],foe[1],r.fought/n,r.fell,n]}
+	print("%d ranks, %-10s alone learns %d an hour at best: %s" % [total,w,best.rate,best.where])

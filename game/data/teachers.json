@@ -101,14 +101,36 @@
 		"learned": "You learn by mending them."
 	},
 	"ember": {
-		"about": "How bright somebody's ember burns (coal.gd). It goes by what they have learned: the part of it that is healing, to the power of power. The lessons in halves count half for fighting and half for healing, and what belongs to no path (Endurance, Fitness) counts for neither. So a Healer who learns no fighting burns as bright as can be, and a Fighter hardly at all until they learn Tending. A dim ember mends slower and gives as much less for the same Spirit. Only a Healer's Spirit comes back quicker for what they have learned (Flow): anybody else's returns as spirit says, however much Tending they have, and their own wounds mend at own Health a second for own_spends Spirit each, where a Healer has the numbers in mending. Together these keep three Fighters with embers behind two and a Healer (docs/teachers.md); change them only with that measured again. Below raises_from it raises nobody, and a Fighter's never raises more than a light fall. faint: the log line for somebody who tries to mend with an ember that gives nothing yet; low: for somebody who tries to raise with one too dim for it.",
-		"power": 0.8,
+		"about": "How bright somebody's ember burns (coal.gd). It goes by what they have learned: the part of it that is healing, along the curve in turning. Up to a third it gives a glimmer, at a half hardly a quarter, and all of it only to somebody who is nearly all healer, so an ember is no use to a Fighter who doesn't mean to become one (the creator, 2 January 2027). The lessons in halves count half for fighting and half for healing, and what belongs to no path (Endurance, Fitness) counts for neither. A dim ember mends slower and gives as much less for the same Spirit. The quick Spirit that Flow gives, and the easy way with their own wounds (mending), come only as far as somebody is a healer, Mab's lessons left out: everybody else's Spirit returns as spirit says, and their own wounds mend at own Health a second for own_spends Spirit each. Together these keep three Fighters with embers behind two and a Healer (docs/teachers.md); change them only with that measured again. Below raises_from it raises nobody, is too small to light another from, and the things in the Blackspruce don't mind it. faint: the log line for somebody who tries to mend with an ember that gives nothing yet; low: for somebody who tries to raise with one too dim for it.",
 		"raises_from": 0.3333,
 		"halves": ["Watch", "Tending"],
 		"own": 1.6,
 		"own_spends": 1.5,
 		"faint": "There’s hardly any warmth in it yet. Sella may know who could help.",
 		"low": "It burns too low to lift anybody."
+	},
+	"turning": {
+		"about": "What learning from a teacher of the other side costs (turning.gd, docs/lore.md trainers that pull). A lesson right in a corner wears away rate ranks of what lies on the far side, by places: everything there a little, the furthest fastest. A lesson nearer the middle costs less, and what everybody may learn (Bram, Mab, Wick, Seren, Grell, Pip) and Endurance cost nothing and are never forgotten. What the forgotten ranks once took is kept and pays for up to rate more ranks of each new lesson, and never for more than it once cost. from and to: how much of what somebody knows has to be healing for them to be a healer at all, and all of one. In between it rises slowly, then faster, then slowly. glimmer: what an ember shows for it below that, for each part of what they know that is healing. So anybody who has learned a little sees something for it, and can do next to nothing with it. It decides how bright an ember burns and how far the gifts of a Healer are theirs (quick Spirit, cheap care for themselves, deep raises), and the other way round those of a Fighter (surer hand, quicker Balance, cheaper swings). grasp: how much of what the Fighters' teachers taught counts for somebody who is no fighter at all. It rises to all of it as they become one. vow: what they chose counts for so many ranks of its own. little: a lesson that costs less than this in all wears only a little. words: wears and wears_little are said by the teacher and written in the ledger ({lesson}, {skills}); forgets is the log line when some of it has gone; fading stands by a skill that is being worn away; stop is under the warning in the ledger while it goes on; marked stands over such lessons at a teacher; back is the second line in the ledger when they are asked whether they are sure; anyway and keep are the two answers to a teacher who has warned them, and kept is what the teacher says to the second; no_ember is what a Healers' teacher says to a Fighter who has no ember to use it with. Every teacher of one side needs a line pulls, for somebody from the other. No numbers in the words.",
+		"rate": 1.3333333,
+		"vow": 6,
+		"from": 0.3,
+		"to": 0.95,
+		"glimmer": 0.12,
+		"grasp": 0.2,
+		"little": 0.5,
+		"words": {
+			"wears": "{lesson} wears away {skills}.",
+			"wears_little": "{lesson} wears a little at {skills}.",
+			"forgets": "Some of your {skills} has gone into it.",
+			"fading": "Fading while you train {lesson}",
+			"stop": "Train something else and it stops.",
+			"marked": "Wears away what you know",
+			"back": "You can only have it back by training it again.",
+			"anyway": "Teach me anyway",
+			"keep": "I’ll keep what I have",
+			"kept": "Then do. You know where I am.",
+			"no_ember": "I teach healing, and you’ve nothing to do it with. Get an ember of your own first. Sella, at the font, knows how that’s done."
+		}
 	},
 	"giving": {
 		"about": "What a Healer can still do when their Spirit is out. The hand lets go, as it always does, and says spent. If they let go too and press again, that is a choice: they go on with their own Health, least Health a second or as fast as they mend if that is faster, and each costs them cost of their own. A raise takes what is missing of its Spirit as Health, one for one. They can't give the last one. yours is said each time they begin. A heartbeat is heard for every beat Health that goes, and for every half of that once they are down to pale of all they have. No numbers in the lines.",
@@ -262,7 +284,8 @@
 			],
 			"lines": {
 				"fresh": "Drills done? Come and get the next lot.",
-				"done": "Nothing left in my drills for you. Keep them up."
+				"done": "Nothing left in my drills for you. Keep them up.",
+				"pulls": "You stand like somebody about to help. I can teach you to stand like somebody about to be hit. You won’t keep both, not as they are."
 			}
 		},
 		"captain": {
@@ -285,7 +308,8 @@
 			],
 			"lines": {
 				"fresh": "Spent? Good. There’s more where that came from.",
-				"done": "I’ve nothing more to give you just now."
+				"done": "I’ve nothing more to give you just now.",
+				"pulls": "Kind hands. I’d want those for something else. It goes one way or the other, and with me it goes mine."
 			}
 		},
 		"spring": {
@@ -303,7 +327,8 @@
 			],
 			"lines": {
 				"fresh": "That set’s spent. Breathe, then ask me for another.",
-				"done": "Rest. You’ve nothing left to let go of."
+				"done": "Rest. You’ve nothing left to let go of.",
+				"pulls": "You’ve come in with your fists shut. I can open them. They won’t close as well afterwards, and I’d sooner say so now."
 			}
 		},
 		"hospice": {
@@ -325,7 +350,8 @@
 			],
 			"lines": {
 				"fresh": "Your materials are used up. More here when you’re ready.",
-				"done": "I’ve taught you everything I keep in this room."
+				"done": "I’ve taught you everything I keep in this room.",
+				"pulls": "Those hands know how to hurt somebody. I can teach them the other thing. They let go of the one as they learn the other."
 			}
 		},
 		"bonesetter": {
@@ -346,7 +372,8 @@
 			],
 			"lines": {
 				"fresh": "Out of materials, are we? Sit, I’ll find more.",
-				"done": "Nothing more I can show you without breaking you first."
+				"done": "Nothing more I can show you without breaking you first.",
+				"pulls": "Fighter’s arms. I can make them longer. You’ll lose a bit of what they were for. Not much. Mind my lunch."
 			}
 		},
 		"drillmaster": {
@@ -366,7 +393,8 @@
 			],
 			"lines": {
 				"fresh": "Drill’s done. Grab the next set off the rack.",
-				"done": "Not much more I can teach you about being bitten."
+				"done": "Not much more I can teach you about being bitten.",
+				"pulls": "You look at people as if they’re hurt! I want you looking as if they’re next. A bit of the other will go. You’d hardly hear it over me."
 			}
 		},
 		"pathfinder": {
@@ -406,6 +434,7 @@
 			"lines": {
 				"fresh": "Spent your lessons? Down here again, then.",
 				"done": "Further than this, no one goes alone.",
+				"pulls": "You’ve sent things down where I teach people to reach. You’d have to put some of that down first. It doesn’t come back up with you.",
 				"refuse": "Your hands are too new for this. Go and mend the living a while longer."
 			}
 		},
@@ -430,6 +459,7 @@
 			"lines": {
 				"fresh": "Your lessons are spent. Ask again, and bring a friend.",
 				"done": "The ring is quiet for you now.",
+				"pulls": "You’re loud, for somebody so quiet. The stones will want some of that noise, and they don’t give it back.",
 				"refuse": "One voice is only an echo here. Come back when you are not alone."
 			}
 		},
@@ -452,6 +482,7 @@
 			"lines": {
 				"fresh": "Worn it out? Good. Take another set, and go and knock on something.",
 				"done": "That’s all of it. The rest is you and whatever’s in front of you.",
+				"pulls": "There’s something soft in you. I’ll have that out.",
 				"refuse": "You’d only hurt your wrist. Varn sends me the ones who’ve been knocked flat and got up cross. Come back when you’re one of those."
 			}
 		},

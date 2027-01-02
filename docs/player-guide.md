@@ -194,7 +194,7 @@ The list belongs to your account, so all your travelers share it. Nobody is told
 Friends who are asleep
 ----------------------
 
-A friend who is signed out can walk with you in their sleep. Press O, choose them and choose Bring along. You will know their *lucid* by how pale they are. They follow you, fight what is after you and mend you if they are a Healer. If they fall, raise them as you would anybody. Let go sends them back to sleep.
+A friend who is signed out can walk with you in their sleep. Press O, choose them and choose Bring along. You will know their *lucid* by how pale they are. They follow you, fight what is after you and mend you if they are a healer. That goes by what they have learned: somebody whose ember can raise nobody comes with a sword instead. If they fall, raise them as you would anybody. Let go sends them back to sleep.
 
 You can bring one at a time. You have to have travelled together for a while first, and none of your own travelers can come. A lucid is as strong as you are, however far your friend has come, because you can't dream anybody stronger than yourself. So bring whom you like.
 
@@ -292,7 +292,7 @@ At Nib, **More goods** shows the next things you can sell. You can keep a hide f
 Training
 --------
 
-Varn makes Fighters. He stands in his red plaid, taller than anybody, where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
+Varn makes Fighters. He stands in his red plaid, taller than anybody, where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Once you have chosen you can still [learn from the other side](#learning-from-the-other-side), at a price.
 
 ### Becoming a Healer
 
@@ -310,9 +310,9 @@ Healers from before have an ember where their stone was, and everything else the
 
 A Fighter can carry an ember too, and stays a Fighter. Ask Sella for one. It wakes and is lit in the same way as a Healer’s.
 
-At first there is hardly any warmth in it. Go and sit with Mab, by the halfway fire on the East Road, if you want it to grow. The more of what you know is healing, the brighter it burns. You can see it in anybody’s hand: a small one is amber, a full one gold and white.
+At first there is no warmth in it. Mab, by the halfway fire on the East Road, can get you a glow and costs you nothing, but a glow is all it is. It is next to useless until most of what you know is healing, and for that you have to go to Ena and Tovin, who [take something for it](#learning-from-the-other-side). You can see how bright one is in anybody’s hand: a small one is amber, a full one gold and white.
 
-With a small ember you can close a wound for a friend, slowly, and then you have to wait: a Fighter’s Spirit comes back at its own pace, whatever you learn. If it burns brightly enough you can lift somebody from a light fall. It does little for your own wounds. It is for the others, and it doesn’t take the place of a Healer.
+A glow closes next to nothing, lifts nobody, lights nobody’s ember and brings no small lights to the font. All of that comes as you become a healer, and so does Spirit that hurries back. A Fighter who only carries one is no help to anybody, so bring a Healer.
 
 If you go to ground it goes dark, like a Healer’s, and is lit again in the same ways.
 
@@ -339,15 +339,30 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Teacher | Students | Lessons |
 | --- | --- | --- |
 | Bram | Everyone | Fitness improves six physical skills over seven lessons. Renewal restores Health very slowly. |
-| Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
-| Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
-| Ena | Travellers and Healers | Endurance for Health. For Healers also Open Hand, the first lesson to take: Spirit that comes back sooner, and kinder hands |
+| Kest | Fighters, and [Healers at a price](#learning-from-the-other-side) | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
+| Orla | The same | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
+| Ena | Travellers and Healers, and [Fighters with an ember at a price](#learning-from-the-other-side) | Endurance for Health. For those who have chosen also Open Hand, the first lesson to take: Spirit that comes back sooner, and kinder hands |
 | Mab | Everyone | By the halfway fire: Keeping watch, some of what a sword is for, and Tending, some of what an ember is for |
-| Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
+| Tovin | Healers, and Fighters as with Ena | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons.
 
 These six are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on. There is said to be something for those who have come a long way, and nobody has found the way to it yet.
+
+### Learning from the other side
+
+Once you are a Fighter or a Healer, every teacher will have you. Kest, Orla, Hale and Brunna teach Healers, and Ena, Tovin and the others teach Fighters who have an ember to do it with. But you can’t be good at both. **Every lesson from the other side wears away some of what you know of your own,** and what lies furthest goes fastest.
+
+Nobody does it to you behind your back:
+
+- **The teacher tells you first,** and names what it wears away. Then you say **Teach me anyway**, or **I’ll keep what I have**. Their lessons have a red edge.
+- **The ledger (L) marks it.** Such a lesson says in red what it takes from. **Train** asks once more before it begins. While you are at it, its row is red, everything it is taking from says **Fading**, and the book at the lower right of the screen is red too.
+- **The log says** when some of it has gone.
+- **It stops when you train something else.** Nothing fades by itself, while you train at home or while a friend dreams of you. What you learn asleep for such a lesson waits until you are back.
+
+What is never touched: whatever Bram teaches, Endurance, what Mab and the other teachers for everybody showed you, and your crafts. What you forget isn’t wasted either. It helps you along on the new road, and if you go back, on that one. But going back takes as long as it took you to leave, so don’t try it for an afternoon.
+
+If you go all the way you are one of them, whatever you once said to Varn or Sella. Halfway you are not much of either. It is a hard place to stand, and creatures don’t go easier on you for it. If you play alone and miss the other half, don’t learn it: [bring a friend along](#friends-who-are-asleep).
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
