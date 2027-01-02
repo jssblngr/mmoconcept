@@ -68,7 +68,7 @@ func neck(mesh: Mesh,top: float) -> int:
 	return many
 
 # How many triangles of something worn lie wholly inside the chin. Out of sight while they stand still, they come through it at a
-# run (tools/looks/wear_jaw.py): the Dwarf man had 35 to 80 of them in everything with a collar, and has up to 10, the others none.
+# run. While the Dwarf man's shoulders stood too high (tools/looks/under.py THICK) he had 35 to 80 of them in every collar.
 # Measured against the nearest of it: a chin in squares of five degrees and five millimetres.
 func in_chin(rig: Skeleton3D,body: String,arrays: Array) -> int:
 	var by: Dictionary = Under.seam(body)
@@ -102,6 +102,32 @@ func round_neck(at: Vector3,by: Dictionary) -> Array:
 	if at.y<Under.round_it(by.line,way)+.012*by.size:
 		return []
 	return [floori(rad_to_deg(way.angle())/5.0),floori(at.y/(.005*by.size)),far]
+
+# How near the closest quarter of a tabard's straps comes to the shirt under them, drawn in as it is (painted_worn.gdshader).
+# Not the middle: where a collar is wide, they go over bare skin.
+func strap_off(rig: Skeleton3D) -> float:
+	var piece: MeshInstance3D = rig.get_node("WornMantle")
+	var arrays := piece.mesh.surface_get_arrays(0)
+	var top := piece.mesh.get_aabb().end.y
+	var under := PackedVector3Array()
+	var shirt: Array = rig.get_node("WornShirt").mesh.surface_get_arrays(0)
+	var index: PackedInt32Array = shirt[Mesh.ARRAY_INDEX]
+	for i in range(0,index.size(),3):
+		var at: Array = [0,1,2].map(func(k): return shirt[Mesh.ARRAY_VERTEX][index[i+k]])
+		if maxf(at[0].y,maxf(at[1].y,at[2].y))>.88*top:
+			under.append_array([at[0],at[1],at[2],(at[0]+at[1])*.5,(at[1]+at[2])*.5,(at[2]+at[0])*.5])
+	var off := []
+	for i in arrays[Mesh.ARRAY_VERTEX].size():
+		var at: Vector3 = arrays[Mesh.ARRAY_VERTEX][i]
+		if at.y>.965*top:
+			var flag: Vector2 = arrays[Mesh.ARRAY_TEX_UV2][i]
+			at -= arrays[Mesh.ARRAY_NORMAL][i]*maxf(piece.material_override.get_shader_parameter("deep")*fmod(flag.x,2.0),piece.material_override.get_shader_parameter("tuck")*fmod(flag.y,2.0))
+			var near := 9.0
+			for q in under:
+				near = minf(near,at.distance_squared_to(q))
+			off.append(sqrt(near))
+	off.sort()
+	return off[off.size()/4]
 
 # By item, on one body: the piece, its bones, its seams, and what it hides.
 func fitted(id: String,body: String,folder: String):
@@ -145,7 +171,12 @@ func fitted(id: String,body: String,folder: String):
 			check(share>.6,"%s leaves the neck: %.2f of it" % [name,share])
 		if slot=="Shirt" and under:
 			var inside := in_chin(actor.skeleton,body,arrays)
-			check(inside<20,"%s has nothing inside their chin: %d triangles" % [name,inside])
+			check(inside<4,"%s has nothing inside their chin: %d triangles" % [name,inside])
+		if slot=="Mantle":
+			for shirt in ["flax","fine_shirt","plate_chest"]:
+				actor.dress(id,"",shirt,"","",false,false,"")
+				var off: float = strap_off(actor.skeleton)/Under.seam(body).size
+				check(off<.017,"%s has its straps on the shoulder over %s: %.0f mm off" % [name,shirt,off*1000])
 		# Beside everything else they might wear, and in a cloak.
 		on.merge({"Mantle":"ember","Shirt":"flax","Pants":"oat","Boots":"hide"},true)
 		on[slot] = id

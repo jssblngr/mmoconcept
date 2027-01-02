@@ -14,6 +14,36 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Not built:** a parcel from Oswin, the tune among the trees, somebody who asks after them, and [the keepsake](lore.md#the-keepsake).
 - [Choices](decisions.md#2-january--what-people-say-of-the-four) · [Who says what](lore.md#the-children-at-the-school), which is spoilers · [Tests and a Mac route](playtesting.md#after-0125--what-people-say-of-the-four)
 
+## After 0.125 · The Dwarf man's shoulders and his chin · 2 January
+
+**Creator direction.** Of a picture of him in the sun tabard: "see his mouth area where clothing/armor clips through". Then: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.125.0, no save, and nobody has to update together for it.
+
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
+
+- **One mistake did both:** the tool that makes the bare bodies took his lips for his chin. His shoulders stood at his ears, and in clothes his face ended at his lips.
+- **His body is made again, and his clothes to fit it.** He has a neck. All eight faces have their mouth and chin.
+- **Long beards are whole on everything he wears,** the sun tabard too. They were [laid on clothes](#after-0125--long-beards-on-clothes--2-january) by another session the same day, and are laid on his lower chest here.
+- **The sun tabard's straps lie on the shoulder,** on all fourteen bodies. They stood in the air, 2 to 5 cm up.
+- **Under a cloak** one sees what he wears.
+- **It takes the place of what went to `main` with 0.123,** which only mended his face.
+- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0125--the-dwarf-mans-shoulders-and-his-chin)
+
+## After 0.125 · Long beards on clothes · 2 January
+
+**Creator direction.** "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version and protocol are as in 0.125, and nobody has to update for it.
+
+![Canny and Jovial, before and now](art/looks/beards/on-the-tabard-before.jpg)
+
+- **Every long beard is whole** on the sun tabard, standing and with the head bent, and so are they on plate, mail, shirts and cloaks. Bent heads had lost them in those too.
+- **The cause:** they were laid on the painted figure. In clothes the head stands further back over the chest.
+- **The Zo and the Halfling man** had the same with their Long beards, and have it mended.
+- **For the creator to say:** in a cloak the beard now lies over the strap and the brooch, where the strap cut across it.
+- [Choices](decisions.md#2-january--long-beards-on-clothes) · [How a beard lies](art/looks/beards/README.md#how-it-hangs-together) · [Tests and a Mac route](playtesting.md#after-0125--long-beards-on-clothes)
+
 ## 0.125 · A school by the pier · 2 January
 
 **Creator direction.** "let's build a school house, between pebblewick and the pier", with "only a few students" of Tibb's size and "a couple teachers inside who give tips for new players", and "a book/document reading screen" with several books: how the islands are tied to the celestial bodies, a manual of training "like an objective scientific manual", and the origin story with "a stark warning about debts". Then: most of the children come from Fort Rostock, and "we should add maybe living quarters or bunk houses outside".
@@ -72,7 +102,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
 
-**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. It came with [the hair made again](#0123--hair-like-hair--2-january) and with [the Dwarf man's mouth and chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. It came with [the hair made again](#0123--hair-like-hair--2-january) and with [the Dwarf man's mouth and chin](clothing.md#the-dwarf-mans-shoulders-and-his-chin). **Host and players update together.** Version `0.123.0`, protocol 114, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.122.
 
 ![One picture of each](art/looks/hair/five-more.jpg)
 
@@ -156,7 +186,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
 - **Nobody who has a face gets another,** and the seventy there were stay as they are.
 - **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
-- **Since then, on `main` with 0.123:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only. [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
+- **Since then, on `main` with 0.123:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only. [What it was](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
 - [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January

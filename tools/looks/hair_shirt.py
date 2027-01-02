@@ -13,6 +13,7 @@ from hair_styles_women import *
 from hair_styles_peoples import *
 
 CLEAR = .013         # Loose hair lies this far off the cloth.
+AWAY = {("dwarf_m", 17): .016, ("dwarf_m", 55): .016}          # So much further for plaits that hang over his shoulder blades, where plate stands off.
 SEEN = .004          # Metres. A style of which nothing moves further than that is left alone.
 
 CLINGS = 30.         # How hard a plait is drawn in to what it lies on: its own weight is 16 to 30.
@@ -23,7 +24,7 @@ HANGS = .30          # A tail reaches this far down a head, and what is drawn up
 
 class OverShirt(Groom):
     """The same head, with what they wear round its neck in place of the painted clothes."""
-    shirted = True; head_to = .245; free = False
+    shirted = True; head_to = .245; free = False; away = 0.
 
     def __init__(self, body, seed, told, head):
         from mathutils.bvhtree import BVHTree
@@ -38,6 +39,7 @@ class OverShirt(Groom):
 
     def hang(self, start, first, length, clear=.012, weight=40., pull=None, steps=30, stiff=1.):
         """A plait brought forward keeps to the shoulder it goes over, and bends over it softly."""
+        clear += self.away
         if pull is None or self.free: return super().hang(start, first, length, clear, weight, pull, steps, stiff)
         s = self.size; near = lambda p: self.near(p)[:2]
         def drawn_in(p, d):
@@ -55,7 +57,7 @@ class OverShirt(Groom):
 
 def laid(g, style):
     """The style on this head: places, triangles, ways, and where it all goes on an even skull."""
-    g.full |= style in FULL; g.free = style in FREE; STYLES[style](g); V, T, N, *_ = g.gathered(); even = g.evened(V, *g.h.flat(V))
+    g.full |= style in FULL; g.free = style in FREE; g.away = AWAY.get((g.body, style), 0.); STYLES[style](g); V, T, N, *_ = g.gathered(); even = g.evened(V, *g.h.flat(V))
     return V, T, N, 0 if even is None else even
 
 

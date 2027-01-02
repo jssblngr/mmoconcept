@@ -39,6 +39,10 @@ static func long(id: String,body: String) -> bool:
 	var folder := cut(id,body)
 	return folder!="" and about(folder).get("dress",false)
 
+# Whether what is worn on the chest is too thick for a tabard to draw in on.
+static func harnessed(worn: Dictionary,body: String) -> bool:
+	return worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
+
 static func barred(id: String,body: String) -> bool:
 	return load("res://wardrobe.gd").barred(id,body)!=""
 
@@ -80,19 +84,22 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			over = "" if winds else over
 		var tucked: bool = over!="" and (worn.has(over) or over=="Boots" and gear[2]!="")
 		var thick := false
+		var yoke := false
 		if slot=="Head" and not covers(worn):
 			# The hair three of the men came with is cropped as well.
 			var hair: Node = skeleton.get_node_or_null("Hair")
 			tucked = hair.get_meta("style",0) not in CROPPED if hair else not skeleton.has_node("FaceHair")
 		if slot=="Mantle":
 			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
-			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
+			thick = harnessed(worn,body)
 			tucked = not thick
+			# A shirt that hangs wide may still lie close on the shoulders, and so do the straps then.
+			yoke = thick and about(cut(worn.Shirt,body)).get("yoke",false)
 		if slot=="Boots" and low(body,worn)>0.0:
 			# Boots and wraps under a long skirt or a dress come through it at a run, so only what stands out below it is drawn. Her shins are left out as well.
 			var ends := low(body,worn)+(.17 if body=="thoom_f" else 0.0)  # Her feet come out in front of it, and would float.
 			hem = ends if ends+.04<piece.get_meta("whole").get_aabb().end.y else 0.0
-		piece.mesh = shown(files[slot],piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
+		piece.mesh = shown(files[slot],piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds,yoke)
 		var size: float = load("res://painted.gd").stature(body)*about(folder).get("deep",1.0)
 		piece.material_override = paint(worn[slot],folder,DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0,
 			DEEP*size if tucked or hem>0.0 else 0.0)
@@ -130,10 +137,10 @@ static func hem(folder: String,body: String,worn: Dictionary,gear: Array) -> flo
 	return tops.painted[body] if gear[0]!="" else 0.0
 
 # Without what a cloak, a boot or a painted tunic would hide for certain, and might come through.
-static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirted: bool,booted := false,hem := 0.0,winds := []) -> ArrayMesh:
-	if not cloaked and not tucked and not skirted and not booted and hem<=0.0 and not winds:
+static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirted: bool,booted := false,hem := 0.0,winds := [],yoke := false) -> ArrayMesh:
+	if not cloaked and not tucked and not skirted and not booted and hem<=0.0 and not winds and not yoke:
 		return whole
-	var key := [name,cloaked,tucked,skirted,booted,hem,winds]
+	var key := [name,cloaked,tucked,skirted,booted,hem,winds,yoke]
 	var was: WeakRef = _cut.get(key)
 	if was and was.get_ref():
 		return load("res://under.gd").lately(was.get_ref())
@@ -157,6 +164,12 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 			if at[i].y>low and at[i].y<winds[1]:
 				at[i].y = winds[1] if low<0.0 or at[i].y>(low+winds[1])*.5 else low
 		arrays[Mesh.ARRAY_VERTEX] = at
+	if yoke:
+		# A tabard as over a harness, and its straps as over the thinnest shirt but for a centimetre.
+		var top := whole.get_aabb().end.y
+		for i in flags.size():
+			flags[i].x = lerpf(flags[i].x,maxf(flags[i].x,flags[i].y-.11),smoothstep(.905*top,.945*top,at[i].y))
+		arrays[Mesh.ARRAY_TEX_UV2] = flags
 	if hem>0.0:
 		# Slim down to the hem over it, and out to its own width in the next two hands' breadths. If it ends
 		# hardly lower than that, it is under there altogether.

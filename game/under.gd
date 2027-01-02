@@ -57,6 +57,7 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 	if made(body):
 		Worn.wear(skeleton,body,worn,gear)
 	Face.Hair.drape(skeleton)
+	Face.Beard.lie(skeleton)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and made(body) and (off&1 or head.has_meta("whole")):
 		if not head.has_meta("whole"):

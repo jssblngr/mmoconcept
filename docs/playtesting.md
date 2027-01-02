@@ -3783,6 +3783,51 @@ Version, protocol, archive and tiles as in 0.125.0. [What was decided](decisions
 - **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, books, school, content, folk, needs, barley, mayor, moonlight, tall_tales, touch and wire. Everything else is GitHub's to run.
 - **Not read on a Mac,** nor by the creator yet.
 
+## After 0.125 · The Dwarf man's shoulders and his chin
+
+Looks only, no new version. On `main` since 2 January. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
+
+**Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through". Of his shoulders, before seeing them beside the painting: "5cm is a lot".
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler, a Dwarf man,** and go to the mirror. Look at a few of his faces, one or two of them **Clean-shaven**. Is this how you meant him to stand?
+2. **On deck, in the plain shirt,** zoom right in, from the front, both sides and behind. Then take the shirt off. Is his neck right, or still too short for you?
+3. **Shift+F12, All clothes.** Plate, mail, leather, the quilted coat, the fine shirt and the sun tabard, one after the other. Run, turn hard and swing. Does anything come through?
+4. **A cloak over two of those.** Do you like seeing what he wears in the opening? If so, would you want it on everybody?
+5. **His long beards,** over the tabard, over plate and on his bare chest. Do they lie on him, seen from the side? [More about those](#after-0125--long-beards-on-clothes)
+6. **The sun tabard on two or three others,** over the plain shirt and the fine one. Do the straps lie on the shoulder?
+7. **Long hair:** Waves, Locs, Forge plaits and Twin ridges, over the shirt, over plate and in a cloak.
+
+**Here on Linux,** Godot 4.7.2, all pass with the beards, the straps and `main` as it was that afternoon joined in: the seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, and clothes, hair, guise, beards, worn, poses, emotes, picture, chunking, cast, crowd, hooded, folk, character_studio, voyage, select, grafted_seen and content. The rest runs on GitHub. Nobody has seen it on a Mac yet.
+
+**Four checks are new,** beside `beards`. `clothes` wants every face of every body to keep its jaw: with the old Dwarf man it failed for all eight of his, which had lost 16 to 27 % of it, where the other 104 lose 5 % at the most. It also wants no shoulder higher than the end of the head. `worn` wants nothing worn to stand inside a chin, and a tabard's straps on the shoulder: on the old ones that fails twelve times.
+
+**Looked at in pictures,** before and after: his eight faces shaved and as they come, bare and in every one of his garments, from all sides, above and below. In five cloaks over five garments, still, running and swinging. Four long beards and eight long hairstyles over the shirt, tabard, plate, mail and a cloak. And all fourteen bodies in the plain shirt with every face: nobody else has his chin.
+
+**A trap for whoever makes such pictures:** set `geared` on a traveler before it joins the scene, or call `wear_gear(true)`. Set afterwards, the clothes hang on the bones of the painted figure, whose head is up to 5 cm away.
+
+## After 0.125 · Long beards on clothes
+
+Looks only, no new version. On `main` since 2 January, with [his shoulders](#after-0125--the-dwarf-mans-shoulders-and-his-chin). [How a beard lies](art/looks/beards/README.md#how-it-hangs-together)
+
+**What was asked,** 2 January: "a Dwarf man's long beard disappears into the sun tabard below the chin and comes out again lower on the chest. Make long beards lie whole on top of it."
+
+**Mac route, five minutes,** alone (F5).
+1. **A Dwarf man at the mirror,** Canny, with the beard he comes with (To the belt). **Shift+F12, All clothes**, and put on the sun tabard. Zoom right in, from the front and both sides. Is it one beard from lip to belt?
+2. **Jovial** (Forked), then the two plaits, the Door knocker and Ring-bound. Is any plait or ring pulled out of shape?
+3. **Run, turn hard, swing, and drink something.** Does the beard go into the cloth, or stand off it?
+4. **Take the tabard off,** then plate, mail, the plain shirt, a cloak. It should settle anew each time, and lie close.
+5. **With a cloak** the beard now lies over the strap and the brooch, where the strap used to cut across it. Is that how you want it?
+6. **From your usual distance:** is anything different that you didn't want?
+
+**Here on Linux,** Godot 4.7.2. Before and after, all pass: the seven gameplay suites, `tools/life.sh`, and guise, clothes, worn, hair, cast, crowd, hooded, folk, character_studio, voyage, select, grafted_seen, indoors, leaks, company, emotes, poses, lucid, display and steady.
+
+- **New: `tests/beards.gd`,** half a minute. It looks at each man from the front as a camera would and counts how much of his beard is behind cloth or steel: each long beard on twelve outfits, and the Dwarves on the tabard with the beards they come with, standing and with the head bent. At most 1 in a hundred may be hidden, or 5 with the head bent. On `main` as it is it fails 232 times. It also changes clothes and beards and asks what the beard was told it lies on.
+- **Measured more finely,** from five sides and on 27 outfits: [before and after](art/looks/beards/README.md#measured). On the tabard half of a long beard could be hidden, and five sixths with the head bent. Now 0.3 and 3.9 in a hundred at most.
+- **Together with the Dwarf man's mended mouth and the new hair,** which reached `main` the same day (0.123): with `main` at 0.124 joined in, all of the above passes again, and in pictures both lips and beard are whole.
+- **Looked at in pictures:** his eight faces on the tabard from the front, three quarters and the side, standing and bent. Long beards on plate, Requited, mail, leather, the plain shirt and four cloaks. Running, swinging, drinking, leaning, and as small as in play. The Zo and the Halfling man as well. Pictures of beards on clothes: `wear` in a job of [beard_shot.gd](../tools/looks/beard_shot.gd).
+- **Not tried on a Mac,** and the frame rate isn't measured. A beard has up to twelve shapes more than before, of which two are ever in use.
+
 ## 0.125 · A school by the pier
 
 Version 0.125.0, protocol 116, archive 36, tile check `0a83e933adc7`. [What was decided](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds)
@@ -3983,7 +4028,7 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they 
 
 ### The Dwarf man's mouth
 
-*After 0.120, looks only. On `main` since 2 January, with 0.123.* [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth)
+*After 0.120, looks only. On `main` since 2 January, with 0.123. His body was then [made again](#after-0125--the-dwarf-mans-shoulders-and-his-chin), which mends the same thing from the root.* [What it was](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
 
 **Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through".
 

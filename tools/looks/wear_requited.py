@@ -220,15 +220,18 @@ def tabard():
                     d = s.q[near] - q[i]
                     up = d @ way[i]
                     ok = (np.linalg.norm(d - up[:, None] * way[i], axis=1) < .010 * k) & (s.n[near] @ way[i] > .1)
+                    if pouch and top[i]:
+                        # Cloth lies lower than the harness that goes over it: what doesn't is the neck beside the strap.
+                        ok &= (up < over[0][i] - .004 * k) & (s.n[near] @ way[i] > .7)
                     if ok.any():
                         # A strap lies on the shoulder, whatever collar stands beside it.
                         high_[i] = np.percentile(up[ok], 72) if pouch and top[i] else up[ok].max()
             # Where nothing is under it, it goes by what is round about.
             far = cKDTree(q[np.isfinite(high_)]).query(q)[1]
             a = high_[np.isfinite(high_)][far]
-            # A pouch stands out of it and hangs over the wool.
+            # A pouch stands out of it and hangs over the wool. And the side of a strap by the neck stands no higher than the other.
             for _ in range(2 * pouch):
-                a = np.minimum(a, even(m, a, 14) + .021 * k)
+                a = np.minimum(a, even(m, a, 14) + np.where(top, .002, .021) * k)
             over.append(a + room)
         reach = []
         for a in over:

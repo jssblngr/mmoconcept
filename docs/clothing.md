@@ -178,18 +178,27 @@ There is no free anatomy of a paw, so [under_beast.py](../tools/looks/under_beas
 
 The Minou were painted once more without the tail and with her feet flat (`fen_f_plain.jpg`, `fen_m_plain.jpg`), because the tail hid what had to be measured. Those two are only for that. Their likeness is in the sheets with the tail.
 
-### Where a head ends, and the Dwarf man's mouth
+### The Dwarf man's shoulders and his chin
 
-*Since 2 January 2027. The creator, of a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through".*
+*2 January 2027. The creator, of a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through". Then, told that his shoulders were off by the same mistake: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".*
 
-![The Dwarf man before and after: shaved, bearded, in plate and bare](art/clothing/dwarf-mouth.jpg)
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
 
-- **What it was.** In clothes, and with none, every head is cut off along a line under its chin and set on the neck of the bare body. `under.py` looks for that chin as the first thing that stands out half as far again as the neck is wide. The Dwarf man's neck is so thick that his chin falls just short of that, so it took his lips. He was cut off 5 cm too high: no lower lip, no chin, no jaw. What was seen in the gap was his neck, the shirt, the collar of the armour and the inside of his beard. In the painted outfit no head is cut, so there he was whole.
-- **All eight of his faces had it,** bare and in armour since his bare body was made in December, and in the plain shirt since that became [a piece of its own](#the-plain-shirt), the same day. The beard hid most of it. No other body has it: all 112 faces were looked at and measured.
-- **What was done.** His heads now end where their own throats go into the skin: under the chin in front, and behind the ears where they did before (`sunk()` in [under_neck.py](../tools/looks/under_neck.py)). Faces, beards and body are as they were.
-- **His collars had stood where his chin now is.** At a run, when head and chest go different ways, a rim of the plate came through it. What of a collar lies wholly inside the jaw of all eight faces is left out ([wear_jaw.py](../tools/looks/wear_jaw.py)): 100 to 320 triangles of each of his seven garments with a collar, the plain shirt among them. In plate and the Requited harness the dark band round the neck ends under his chin. Everything else of them is unchanged, and `wear.py` does the same for a new garment.
-- **Left as it is, for the creator to say:** his shoulders were set by the same wrong chin, so they stand about 5 cm closer to his ears than they are painted. That's why his collars come up so high. All that he wears was cut to those shoulders, so lowering them means making every garment for him again, and he has been approved like this.
-- **After a new bare body** `tests/clothes.gd` says if a head has lost more than a tenth of its jaw, and `tests/worn.gd` if a garment stands inside a chin.
+- **One mistake, two faults.** `under.py` stands every bare body by its chin, and looks for that as the first thing that stands out half as far again as the neck is wide. The Dwarf man's neck is so thick that his chin fell just short of it, and his lips were taken for it, 5 cm too high.
+  - *His shoulders* stood 3 cm over his chin, where the painting has them 4 cm under it. All that he wears was cut to that.
+  - *His face* ended at his lips. In clothes, and with nothing on, a head is cut off under the chin and set on the neck of the bare body. He had no lower lip, chin or jaw, on all eight faces. A beard hid most of it. In the painted outfit no head is cut, so there he was whole.
+- **Nobody else has it.** The other 104 faces were measured and looked at.
+- **His body is made again** by his real chin (`THICK` in [under.py](../tools/looks/under.py)). His shoulders are 2 cm under his chin now. *The last 2 cm to the painting are there whatever the chin is. They weren't traced: he stands a little crouched in the game and straight in the painting.*
+- **So are 13 of his garments:** the seven with a collar, the sun tabard, the coif and four pairs of leggings. The pictures on them are as they were. His gloves, boots, wraps and hats keep their shapes, since his hands, feet and head are where they were.
+- **Under a cloak his shirt shows,** up to its own collar: lacing, buttons, mail. Before, he was bare there. On everybody else a shirt still ends under the cloak's collar (`OPEN` in [wear.py](../tools/looks/wear.py)).
+- **His long hair is laid again, and so are his beards.** They had been shaped on the painted figure and hung up to 6 cm before his lower chest. A long one swings back from the chin now, all in one, until it touches what he wears or his bare skin (`SWINGS` in [beard_lie.py](../tools/looks/beard_lie.py)). In a cloak it hangs over the collar and doesn't.
+- **After a new bare body** `tests/clothes.gd` says if a head has lost more than a tenth of its jaw or the shoulders stand over the chin, and `tests/worn.gd` if a garment stands inside a chin.
+
+**Known flaws**
+- In plate a cloak still shows bare skin at his throat, as on everybody.
+- Close up under a cloak: a few pinholes at the collar of his fine shirt, and a small patch of skin beside that of the leather.
+- **Loose hair in a cloak:** the roll of the hood comes through it in the middle of his back, and through his locs most. It did before.
+- **Forge plaits over plate:** the left one dips in at the shoulder plate. It did before.
 
 ## The standard: a new garment
 
@@ -329,6 +338,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **The sun tabard** (2,600 triangles) goes where a cloak would. Cream wool, gold along every edge, one belt, open in front and behind. Each half goes along with its own leg.
 - **The sun is drawn, not painted:** a disc and twelve arrows whose tips all point at it, the same on chest and back.
 - **One cut, two fits.** It's laid out to clear a harness and the widest tunic both, and draws in to whichever is there. A shirt that is thick says so with `Garment.thick`. Until mail or a quilted coat does that, the tabard lies too close over them.
+- **Its straps lie on the shoulder,** since 2 January. Over the plain shirt and the dress they stood 2 to 3 cm in the air on everybody: both count as thick, for the way they hang, and lie close on the shoulders all the same. They say so with `yoke` in their `about.json` now, and only the straps draw in. Over a thin shirt the side of a broad neck had been taken for the shoulder, and on the Dwarves, the Zo and the Frosk man a strap arched up to 5 cm clear of it. `tests/worn.gd` measures both. ![Before and now](art/clothing/tabard-straps.jpg)
 - **Its cream is deeper than painted.** Noon in the game bleached the first one white. Judge pale cloth there, not on the grey boards.
 - **It has no hood,** so the character page offers none with it.
 
@@ -395,6 +405,8 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **Painted from** [one sheet](art/concepts/equipment/laced_shirt.jpg), made with Nano Banana from the project's own Human man ([how](art/concepts/equipment/laced_shirt.json)).
 
 **Long hair lies on what is worn.** It was made to lie on the thick cloak of the painted figures, so over a shirt a plait stood out in the air. The creator: "can we fix this hairstyle so it's not floating all silly like that?" Each long style now has a second shape, laid on this shirt by [hair_shirt.py](../tools/looks/hair_shirt.py). Over a cloak, plate or a tabard it goes only part of the way (`on_shirt()` in [hair.gd](../game/hair.gd)). What is worn in the hair goes along. **After a new shirt, or a new hairstyle below the jaw, run that again.**
+
+**A long beard lies on what is worn.** 2 January: on the sun tabard it went in below the chin and came out again on the chest, and with the head bent plate, mail and a plain shirt swallowed it too. It had been laid on the painted figure, whose head stands further forward over the chest. Each long beard now has a shape for a shirt, mail, plate, a tabard over thick and over thin, and a cloak, and the Dwarf man's one for bare skin ([how](art/looks/beards/README.md#how-it-hangs-together)). `tests/beards.gd` looks for beard behind cloth. **After a new garment on the chest,** or a changed one, run `beard_worn.gd` and `beard_lie.py`, as [written there](art/looks/beards/README.md#how-they-are-made).
 
 **Hands hang outside what is worn.** The creator, 2 January: "the frosk woman from your sheet has her left hand hidden inside the skirt". In every clip the left arm hangs 3 to 4 cm closer in than the right, and on her that put the whole hand in either skirt, in the dress, and most of it in a shirt. Each body now holds its arms up to 9 degrees from the side, more over a skirt than over trousers (`ASIDE` in [worn.gd](../game/worn.gd)), a little less at a walk and not at all at a run. **After a new garment on the hips, or a new body,** `sh tools/looks/hands_aside.sh` gives the numbers, and `tests/worn.gd` looks for hands in the cloth.
 

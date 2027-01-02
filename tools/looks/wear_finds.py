@@ -18,7 +18,7 @@ from face_glb import surfaces
 from lib import A, pm
 from under_fit import smooth
 from wear_hand import ACROSS, ALONG, Hands, frame, own
-from wear_head import placed
+from wear_head import opened, placed
 
 HAND, FUR, TUFT, CLAW, HIDE, THONG, SILVER, CORD = range(8)
 FINGERS = ("Index", "Middle", "Ring", "Little")
@@ -546,15 +546,7 @@ SHAFT = .0052
 
 def loose(path):
     """A face or a hairstyle as it is worn, nothing drawn in: places, evened as on the new faces, and triangles."""
-    data = path.read_bytes()
-    size = struct.unpack("<I", data[12:16])[0]
-    doc, base = json.loads(data[20:20 + size]), 28 + size
-
-    def rows(i):
-        a = doc["accessors"][i]
-        v = doc["bufferViews"][a["bufferView"]]
-        t, n = {5126: "<f4", 5123: "<u2", 5125: "<u4"}[a["componentType"]], {"SCALAR": 1, "VEC3": 3}[a["type"]]
-        return np.frombuffer(data, t, a["count"] * n, base + v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, n).astype(float)
+    doc, rows = opened(path)
     m = doc["meshes"][0]
     p = m["primitives"][0]
     move = {n: rows(t["POSITION"]) for n, t in zip(m.get("extras", {}).get("targetNames", []), p.get("targets", []))}
