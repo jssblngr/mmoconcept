@@ -269,6 +269,10 @@ In Pebblewick
 
 People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is under **Key items** (K), beside your satchel: what it is, whom it is for once they have told you, and who is still waiting for something. Tomorrow it will be something else.
 
+Some days somebody would like a particular fish for supper. If you have one with you, they will say so.
+
+**Whoever keeps an inn hears things.** Ask Orris, or anybody who keeps a house along the roads, whether they have heard anything. They will tell you of somewhere you haven’t been, one thing a day, and nobody minds if you never go. The last few are kept under K as well.
+
 Some people have a trouble that doesn't go away overnight. Nobody will send you anywhere. But you can ask whether there is anything you can do, and what you have done already counts.
 
 The lighthouse stands on the bluff northwest of the town. Follow the signpost from the North Beach road. Anybody may go up. It is a good many stairs, and at the top the view turns with you as you walk round the rail.
@@ -404,6 +408,8 @@ Sharing gives a small part of what you learn to a companion. It takes from your 
 You learn from a fight as far as your own part in it went. If a much stronger friend strikes a creature down for you, there is little left for you to learn. So when you help someone in country you have outgrown, let them do the striking. Draw the bites, mend their wounds, and raise them if they fall. If they share with you, you learn a little by helping.
 
 A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. Mend while the fight lasts if you can. If it is over before you get there, the wounds are still worth closing, for a little while and for a little less. The harder the blow that felled your companion, the more there is to learn from raising them.
+
+**If you are on your own, somebody will have hurt themselves.** Every day it is somebody in Pebblewick and somebody further off. They sit down and say so, and Sella knows who it is in the village. Or look for a small light near the font. While your ember burns you can press **E** beside it and follow it there. It waits for you. Press into them as you would into a friend. You learn from it once a day.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 

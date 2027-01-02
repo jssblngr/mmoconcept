@@ -2,7 +2,9 @@
 
 Requested by the creator on 2 January 2027, of two reports by ChatGPT: "Please review and help me consider ChatGPT's gameplay reports attached. Let me know what you agree with, and what changes you would propose if any". The reports are *Six lives on the Reach* (six invented players) and *Can the world hold them?* (the same six against the rules), both written at 0.105.
 
-**Everything here is a proposal. Nothing in the game changed.** Spoilers: don't link this page from the player guide. It goes on from [the review of goals](review-0.118-goals.md).
+**Built the same day, in 0.121:** the four small things, somebody who is hurt each day, Corrie's floors with the Queen, and "Heard anything?" The creator: "build everything you identified". **Not built:** the slate. The creator: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". [What was chosen on the way](decisions.md#2-january--heard-anything)
+
+**The page is left as it was written.** Spoilers: don't link this page from the player guide. It goes on from [the review of goals](review-0.118-goals.md).
 
 ## The answer
 
@@ -91,7 +93,7 @@ Drafts:
 
 **4. "Heard anything?"** for Eda and everybody else. The bell under the kiln belongs here, as hearsay from two people who disagree.
 
-**5. A slate in the Copper Kettle.** Mine, not the report's. You chalk up where you will be: a place you know, and today, tomorrow or at the weekend. Chosen from lists, so there is nothing to moderate. Una's Slate at Sinners Refuge already works that way. It lets somebody other than Rue make the plan, and tells whoever comes alone that there are others.
+**5. A slate in the Copper Kettle.** *(Dropped by the creator.)* Mine, not the report's. You chalk up where you will be: a place you know, and today, tomorrow or at the weekend. Chosen from lists, so there is nothing to moderate. Una's Slate at Sinners Refuge already works that way. It lets somebody other than Rue make the plan, and tells whoever comes alone that there are others.
 
 ## What I would leave out
 

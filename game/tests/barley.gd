@@ -362,6 +362,15 @@ func bottom():
 	check(act(g,"answer","holewatch","barley bottom").get("message","")=="" and b.practice==before+due,"once")
 	check(w.news.any(func(one): return one.kind=="bottom" and one.words.who=="Mara") and Content.data("voices").news.has("bottom"),"and people hear of it")
 	check(not Barley.slew(b,queen),"the next time she falls is nothing new")
+	# Whoever was there before anybody asked about it: the server had that written down for
+	# something else.
+	check(Barley.STOOD==preload("res://server/lucid.gd").DEED,"by the same name as there")
+	b.visits.erase(Barley.SLEW)
+	b.visits.erase(Barley.TOLD)
+	check(not "barley bottom" in keys(meet(g,"holewatch")),"somebody who wasn’t there has nothing to tell")
+	b.visits.append(Barley.STOOD+d.kind)
+	check("barley bottom" in keys(meet(g,"holewatch")) and act(g,"answer","holewatch","barley bottom").message==d.answer,"and whoever was there in an older version has")
+	check(not "barley bottom" in keys(meet(g,"holewatch")),"once as well")
 	s.definition = was
 	s.health = 10.0
 

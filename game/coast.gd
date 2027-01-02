@@ -75,6 +75,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Grip = preload("res://grip.gd")
 const Strays = preload("res://strays.gd")
+const Beckon = preload("res://beckon.gd")
 const KeyItems = preload("res://key_items.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
@@ -150,6 +151,7 @@ var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
 var ailing       # ailing.gd, whoever has hurt themselves today. Likewise
+var beckon       # beckon.gd, the light that fetches a Healer to them. Likewise
 var named := Named.new()     # solo only: online the server keeps count
 var hill := Barley.Toll.new()     # solo only: how many of the red ones have fallen today (barley.gd)
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
@@ -227,6 +229,7 @@ func _ready():
 			coach = Coach.new(fight,folk,weather)
 			fight.ward = coach
 			ailing = Ailing.new(folk,motion)
+			beckon = Beckon.new(folk,ailing)
 			if get_tree().current_scene==self:
 				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
 				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
@@ -1571,6 +1574,7 @@ func live(dt: float):
 	if coach.fight:
 		Loan.grow(coach.fight,dt)
 	ailing.step(dt,clock.day,near,held)
+	beckon.step(dt,clock.day,near,book)
 	for bed in ailing.bodies():
 		Loan.grow(bed.fight,dt)
 	for one in ailing.well:
@@ -1621,8 +1625,9 @@ func bring_home(dt: float):
 		strays.look_round(clock.hour,here,[])
 	if strays.busy() and strays.step(dt,clock.hour,here,folk.said):
 		persist()
-	if drift and steps%3==0 and (strays.out or drift.others):
-		drift.receive(strays.about(motion.point,World.INTEREST).map(func(l): return [l[0],motion.point+l[1]]),steps)
+	if drift and steps%3==0 and (strays.out or beckon and beckon.out() or drift.others):
+		var lights: Array = strays.about(motion.point,World.INTEREST)+(beckon.about("you",motion.point,World.INTEREST) if beckon else [])
+		drift.receive(lights.map(func(l): return [l[0],motion.point+l[1]]),steps)
 
 # Online: where the server says the residents near us are. One who should be
 # in sight here but was not sent has gone somewhere out of sight.
@@ -2647,7 +2652,28 @@ func nearby_resident() -> String:
 # Still near enough to whoever is speaking (residents.gd LEASH). Further off
 # than that, the conversation closes by itself and you go on your way.
 func in_talk(id: String) -> bool:
+	if id==Beckon.WHO:
+		# It drifts on while one is thinking.
+		var it: Dictionary = drift.others.get(Beckon.FREE,{})
+		return not it.is_empty() and it.number!=Beckon.TAKEN and it.body.point.distance_to(motion.point)<=Beckon.REACH+2.0
 	return motion.storey==0 and Residents.within(motion.point,id)
+
+# The light in the village, if it wants something of them and is nearer than anybody who could
+# be spoken to (beckon.gd): its number, or 0.
+func light_here() -> int:
+	var it: Dictionary = drift.others.get(Beckon.FREE,{}) if drift and not voyage else {}
+	if it.is_empty() or motion.storey!=0 or fight.player.health<=0 or it.number==Beckon.TAKEN or not Beckon.wants(book):
+		return 0
+	var far: float = it.body.point.distance_to(motion.point)
+	var id := nearby_resident()
+	return it.number if far<=Beckon.REACH and (not id or Residents.PEOPLE[id].place.distance_to(motion.point)>far) else 0
+
+func ask_light():
+	survey(false)
+	free_hands()
+	windows.close()
+	system.hide()
+	talk.meet_light(book,light_here()==Beckon.YOURS)
 
 func nearby(b) -> bool:
 	return motion.storey==0 and motion.point.distance_to(b.point)<4.75
@@ -2798,6 +2824,8 @@ func interact():
 			open_chest()
 		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
+		elif light_here() and not threatened():
+			ask_light()
 		elif nearby_resident():
 			converse(nearby_resident())
 		elif stage.offered():
@@ -2827,6 +2855,8 @@ func interact():
 		pick_up()
 	elif chest_here():
 		open_chest()
+	elif light_here() and not threatened():
+		ask_light()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -2899,6 +2929,8 @@ func update_actions(dt: float):
 		prompt = find_prompt(find_here())
 	elif chest_here():
 		prompt = "E    Open your sea chest"
+	elif light_here() and not threatened():
+		prompt = "E    "+Beckon.DATA.title
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
@@ -2971,6 +3003,15 @@ func pick_up():
 
 func respond(key: String):
 	var id := talk.speaker
+	if id==Beckon.WHO:
+		if talk.visible and key in ["follow","leave it"] and in_talk(id) and not threatened() and fight.player.health>0:
+			if net:
+				net.send(Beckon.VERB,"",key.get_slice(" ",0))
+			else:
+				beckon.ask("you",book,key.get_slice(" ",0))
+				persist()
+		talk.hide()
+		return
 	if not talk.visible or key=="leave" or not in_talk(id) or threatened() or fight.player.health<=0:
 		talk.hide()
 		return

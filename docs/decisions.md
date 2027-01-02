@@ -2469,3 +2469,46 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · Heard anything?
+
+*Version 0.121.0. Spoilers. [The review](review-0.120-hundred-hours.md) says why.*
+
+**Creator direction.** "build everything you identified". And then, of the slate in the Copper Kettle on which people could have chalked up where they would be: "yeah nix the slate thing. neat idea but most mmo players coordinate elsewhere". It was begun, and taken out again before anybody saw it.
+
+**Chosen for the prototype, not yet by the creator.**
+
+*Somebody is hurt*
+- **Two a day, not one.** One in Pebblewick, where Sella sends you, and one further off for whoever is out there. Everybody has their turn before anybody has a second.
+- **A hundred Health, and two fifths of it left.** At 10 ranks that takes a Healer some 100 seconds and one rest, at 50 about 18 seconds. They were worse off at first, and a new Healer had to sit down twice.
+- **One lesson's worth a day for each Healer,** whoever it was and however many. The amulet doesn't multiply it, as with Corrie. A day of the world is an hour and forty minutes.
+- **It goes again** about twelve minutes after somebody has been mended, so that the first Healer of the day doesn't take it from the others.
+- **They never get worse and never die.** Nobody has to hurry.
+
+*The small light (spoilers for Healers)*
+
+**Creator direction,** the same day: "would it be possible for an interactive npc wisp to appear in town. Looks the same as any other wisp wandering around, but you can tell it's an NPC quest one because you can press E to interact with it. Only healers with an ember can interact, it doesn't want help from anyone else. Once you interact, you get an option to choose to follow it or to leave it be. It then leads you to the fallen person." And: "make sure it doesn't get too far ahead of you [...] it should stop and wait within visible range if it gets too far ahead, and come back to you if you go the wrong way".
+
+Chosen for the prototype:
+- **It leads to whoever is hurt in Pebblewick.** They sit on the ground and can still be talked to. Somebody who really lay there fallen could neither teach nor sell until a Healer came, and on some evenings none would. Whether it should fetch Healers to somebody fallen outside the village instead is the creator's to say.
+- **Five and a half metres ahead,** less round a corner, and never more than six, even when somebody runs the other way. That is on the screen in every direction with the view as close as it goes.
+- **One light, one Healer at a time.** Another Healer sees it busy. Sella's word is still there for them.
+- **An ember that has gone out doesn't count.** It wants somebody who can help now.
+- **No arrow and no mark.** The key items say who is hurt once one has followed it, as when Sella has told.
+
+*Heard anything?*
+- **Six who keep a house:** Orris, Mab, Marra, Dov, Oswin and Nance. One new thing a day from each.
+- **Never about somewhere that would kill you,** and the nearest to what you are able for comes first. Never about a place you have been to or somebody you have met.
+- **Nothing for going there,** but a line in the log that says whom you had it from. Three are kept under K.
+
+*What Corrie asks*
+- **The floors come after the first job,** and looking is enough. Somebody can sneak in and out. Floors seen before count.
+- **The Queen is spoken of only after the fourth floor,** and then with the advice to bring five friends. Nobody is asked to go.
+- **Three lessons' worth for everybody who took part,** not for the last blow, whether or not they have told of the floors. Whoever was there before this version, with at least two others, is thanked as well: the server had written it down for [friends who sleep](#29-december--fast-asleep). Of fewer than three there is no record.
+
+*The small things*
+- **A fish pays nothing but thanks.** Nib pays for fish. This is for somebody.
+- **Linnet speaks before she sells,** so the sword takes two presses there. Nobody at the fort does: it costs less than half as much.
+- **Tarn asks once.** Whether you have seen the purse is remembered only from this version on.
+
+**Left for the creator.** How much a Healer alone should learn in a day. Oswin's list, maps from your own walks, things to carry and a night at the fort are still only [ideas](review-0.118-goals.md#what-else-best-first).

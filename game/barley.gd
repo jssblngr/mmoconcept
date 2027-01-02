@@ -71,7 +71,7 @@ static func offers(book,id: String) -> Array:
 		out.append([KEY+"floor "+floor_.id,floor_.say])
 	elif thanked(book) and CURIOUS not in book.visits and not all_told(book):
 		out.append([KEY+"below",DATA.floors.ask])
-	if SLEW in book.visits and TOLD not in book.visits:
+	if had_part(book) and TOLD not in book.visits:
 		out.append([KEY+"bottom",DATA.bottom.say])
 	return out
 
@@ -109,7 +109,14 @@ static func stood(book) -> Array:
 						out.append(region)
 	return out
 
-# The one at the bottom has fallen, and this traveller had a part in it. Whether it is news.
+# Whether they have had a part in the end of the one at the bottom. Before 0.121 that was only
+# written down where at least three were there, for the friends who walk in their sleep
+# (server/lucid.gd DEED). It counts as well.
+const STOOD := "stood_"
+static func had_part(book) -> bool:
+	return SLEW in book.visits or STOOD+DATA.bottom.kind in book.visits
+
+# She has fallen, and this traveller had a part in it. Whether it is news.
 static func slew(book,kind: Dictionary) -> bool:
 	if kind.get("id","")!=DATA.bottom.kind or book.spared or SLEW in book.visits:
 		return false

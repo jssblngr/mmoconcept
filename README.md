@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.120.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.121.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.121 · Heard anything?** Somebody is hurt every day, for Healers to mend, and a small light by the font will take them there. Innkeepers have heard of places you haven’t been. Corrie wonders what it is like down there, and somebody would like a fish.
 
 **0.120 · Three more of everybody.** Eight faces to choose from for every people, where there were five.
 

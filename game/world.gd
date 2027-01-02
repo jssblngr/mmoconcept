@@ -32,6 +32,7 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const Beckon = preload("res://beckon.gd")
 const Sunfire = preload("res://sunfire.gd")
 const Upper = preload("res://upper.gd")
 const Dragged = preload("res://dragged.gd")
@@ -104,6 +105,7 @@ var coach                    # Barrow, who is no traveller but may be bitten and
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
 var ailing                   # whoever has hurt themselves today, in the same way (ailing.gd)
+var beckon                   # and the light that fetches a Healer to them (beckon.gd)
 var hill := Barley.Toll.new()      # how many of the red ones have fallen today (barley.gd)
 var news_count := 0
 const NEWS_KEPT := 16
@@ -451,6 +453,7 @@ func _init(map,place=false):
 	folk.weather = weather
 	coach = Coach.new(habitat,folk,weather)
 	ailing = Ailing.new(folk,habitat.motion)
+	beckon = Beckon.new(folk,ailing)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)
@@ -948,6 +951,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.free_hands()
 		if not (SeaChest.put(g.book,id,key=="all") if verb=="stow" else SeaChest.take(g.book,id,key=="all")):
 			return {}
+	elif verb==Beckon.VERB and key in ["follow","leave"]:
+		making.stop(g.who,"left")
+		beckon.ask(g.who,g.book,key)
 	elif verb=="find":
 		# Something that somebody in Pebblewick is missing (needs.gd). It goes
 		# on lying there for everybody else.
@@ -1184,6 +1190,8 @@ func live():
 	folk.step(DT,clock.hour,near,held)
 	coach.step(DT,clock.day,near,held)
 	ailing.step(DT,clock.day,near,held)
+	var led: Guest = people.get(beckon.who) if beckon.who else null
+	beckon.step(DT,clock.day,near,led.book if led and led.peer else null)
 	for bed in ailing.bodies():
 		if bed.fight.player.grows:
 			grew(bed)
@@ -2378,7 +2386,7 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 	var frame := [tick,players,beasts,extras[0],once.glow if once else sella_glow(),present,lagoon.open,clock.hour,residents,clock.moon,extras[1],shown,extras[2],extras[3]]
 	if viewer and viewer.light:
 		return Wisp.veil(self,viewer,frame)
-	frame.append({"lights":extras[4]} if adrift or strays.out else {})
+	frame.append({"lights":extras[4]} if adrift or strays.out or beckon and beckon.out() else {})
 	if extras[5]>0:
 		frame[14].hearth = extras[5]
 	return frame
@@ -2405,6 +2413,8 @@ func extras(viewer: Guest,about: Vicinity = null,always:=false) -> Array:
 	var lights: Array = Wisp.about(self,viewer,centre,reach_of(viewer)) if adrift else []
 	if strays.out:
 		lights += strays.about(centre,reach_of(viewer))
+	if beckon and beckon.out():
+		lights += beckon.about(viewer.who if viewer else "",centre,reach_of(viewer))
 	var hearth: float = sunfire.high if sunfire.high>0 and (not viewer or Sunfire.hearth().distance_squared_to(centre)<Sunfire.SEEN*Sunfire.SEEN) else 0.0
 	# The same byte tells of the fire at the Open Camp and of what lies in Mudpool.
 	if viewer and hearth<=0:

@@ -1,6 +1,19 @@
 {
-	"about": "Who has hurt themselves today (0.121, ailing.gd), so that a Healer always has somebody to mend. tables: each day of the world one person from each table, the same for everybody, and each of them in turn. They sit where they are and say so. Any Healer can mend them as they would a friend. teller is who sends a Healer to the one from the first table, with word. says is for everybody, asks comes after it for a Healer. mutters, mended and again are said aloud: again when it goes once more, rests of a day later, so that there is something left for the next Healer. vitality is their Health and left the part of it they still have. gave is how much Health somebody has to have put in to be thanked. thanks is for the log: one lesson’s worth, at most once a day for each Healer. No numbers in digits.",
+	"about": "Who has hurt themselves today (0.121, ailing.gd), so that a Healer always has somebody to mend. tables: each day of the world one person from each table, the same for everybody, and each of them in turn. They sit where they are and say so. Any Healer can mend them as they would a friend. teller is who sends a Healer to the one from the first table, with word. says is for everybody, asks comes after it for a Healer. mutters, mended and again are said aloud: again when it goes once more, rests of a day later, so that there is something left for the next Healer. vitality is their Health and left the part of it they still have. gave is how much Health somebody has to have put in to be thanked. thanks is for the log: one lesson’s worth, at most once a day for each Healer. light is the small light in the village that fetches a Healer (beckon.gd): about, [metres east, metres north], and round, in which it drifts; ahead, how many metres in front of them it goes, most, how far off it ever lets itself get, and beside, how near it comes when they go wrong; right, how nearly they must go its way (one is exactly, nought at right angles) and doubts, for how many seconds not, before it comes back; rests, how long they stand before it goes on; strayed, how far off the way they are when it looks for another; there, how near is there; far, how far off it gives up; and what the window and the log say. No numbers in digits.",
 	"teller": "care",
+	"light": {
+		"about": [1440, 3936], "round": 15, "ahead": 5.5, "most": 6, "beside": 1.7, "right": 0.0, "doubts": 0.35, "rests": 0.8, "strayed": 5, "there": 3.2, "far": 30, "sinks": 1.6,
+		"title": "A small light",
+		"says": "It comes up close, and goes off a little way, and comes back. If it had hands it would have you by the sleeve.",
+		"waits": "It has stopped because you have. It’s waiting, as much as a light can.",
+		"follow": "Follow it",
+		"on": "Go on after it",
+		"leave": "Leave it be",
+		"joined": "The light goes on ahead. It stops when you stop.",
+		"left": "You let it go. It hangs there a moment longer.",
+		"arrived": "The light stops over {who}.",
+		"gone": "The light doesn’t wait any longer."
+	},
 	"vitality": 100,
 	"left": 0.4,
 	"rests": 0.12,

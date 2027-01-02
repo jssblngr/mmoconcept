@@ -1343,11 +1343,28 @@ static func build_supper(c: Checker,source: Dictionary,residents,items) -> Dicti
 
 # Who has hurt themselves today (ailing.gd).
 static func build_ailing(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","teller","vitality","left","rests","gave","thanks","wish","tables"],"the file")
+	c.only(source,["about","teller","light","vitality","left","rests","gave","thanks","wish","tables"],"the file")
 	var out := {"teller":c.text(source,"teller","the file"),"vitality":c.whole(source,"vitality","the file",20),"left":c.number(source,"left","the file",.05,.9),
 		"rests":c.number(source,"rests","the file",.02,1.0),"gave":c.number(source,"gave","the file",1,100),"thanks":c.text(source,"thanks","the file"),"wish":c.text(source,"wish","the file")}
 	if residents is Dictionary and not section(residents,"residents").has(out.teller):
 		c.say('teller: there is no resident "%s" in residents.json.' % out.teller)
+	# The light that fetches a Healer (beckon.gd).
+	var light = source.get("light",{})
+	if light is Dictionary:
+		var here := "light"
+		c.only(light,["about","round","ahead","most","beside","right","doubts","rests","strayed","there","far","sinks","title","says","waits","follow","on","leave","joined","left","arrived","gone"],here)
+		var it := {"about":c.point(light,"about",here)}
+		for one in [["round",2,40],["ahead",2,8],["most",3,10],["beside",.5,4],["right",-1,1],["doubts",.05,3],["rests",.1,5],["strayed",1.5,15],["there",1,8],["far",12,80],["sinks",.1,10]]:
+			it[one[0]] = c.number(light,one[0],here,one[1],one[2])
+		if it.most<it.ahead:
+			c.say("light: it can’t go ahead (%s) further than it ever lets itself get (most, %s)." % [it.ahead,it.most])
+		for key in ["says","waits"]:
+			it[key] = spoken(c,light,key,here)
+		for key in ["title","follow","on","leave","joined","left","arrived","gone"]:
+			it[key] = spoken(c,light,key,here,SPOKEN)
+		out["light"] = it
+	else:
+		c.say("light is missing, or isn’t a list of names and values.")
 	out["tables"] = tables(c,source,residents,func(row,where):
 		c.only(row,["who","what","says","asks","mutters","mended","again","word"],where)
 		var one := {"who":row.get("who",""),"what":c.text(row,"what",where),"says":spoken(c,row,"says",where),"asks":spoken(c,row,"asks",where),"mutters":c.lines(row,"mutters",where,SPOKEN,{}),

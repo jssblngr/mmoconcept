@@ -13,6 +13,7 @@ run passing 15 -- client name=Mara
 run select 5 -- client name=Mara
 
 run ailing 45
+run beckon 60
 run amulet 45
 run balance 105
 run barrow 45
