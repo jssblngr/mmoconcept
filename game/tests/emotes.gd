@@ -334,6 +334,18 @@ func looks():
 		a.feel(0)
 		pose(a,still,90)
 		check(a.mood==null,"%s is up again" % body)
+		# Who weeps has both hands in front of the face, and not in it.
+		if a.skeleton.has_node("Face"):
+			var nose := nose_of(a)
+			check(absf(nose-Gestures.NOSES[body])<.02,"%s: the nose is where it is said to be (%.3f, %.3f)" % [body,nose,Gestures.NOSES[body]])
+			a.feel(0,Emotes.place("weep"))
+			pose(a,still,90)
+			for side in ["L","R"]:
+				var wrist := by_head(a,"Hand"+side)
+				var fingers := by_head(a,"Middle1"+side)
+				check(-wrist.z>nose+.02 and -wrist.z<nose+.10 and -fingers.z>nose-.02,"%s weeps into the %s hand (%s, nose %.3f)" % [body,side,wrist,nose])
+				check(fingers.y>wrist.y+.03 and fingers.y>.0 and fingers.y<.16 and absf(fingers.x)<.11,"%s: and it covers the face (%s)" % [body,fingers])
+			pose(a,still,150)
 		# Each of them from beginning to end: every joint somewhere, no foot in the ground,
 		# and a hand where it belongs at the best of it.
 		for k in range(1,Emotes.ALL.size()+1):
@@ -369,6 +381,30 @@ func looks():
 			check(a.skeleton.get_bone_pose_position(i).distance_to(first[i].origin)<.03,"%s: %s is back where it was" % [body,a.skeleton.get_bone_name(i)])
 		a.free()
 	Gestures.clock = -1.0
+
+# Where a joint is as the head has it: up, and ahead of it where z is less.
+func by_head(a,joint: String) -> Vector3:
+	var head: Transform3D = bone(a,"Head")
+	var rest: Basis = a.skeleton.get_bone_global_rest(a.skeleton.find_bone("Head")).basis.orthonormalized()
+	return rest*(head.basis.orthonormalized().inverse()*(bone(a,joint).origin-head.origin))
+
+func nose_of(a) -> float:
+	var s: Skeleton3D = a.skeleton
+	var face: MeshInstance3D = s.get_node("Face")
+	var head := range(face.skin.get_bind_count()).filter(func(i): return face.skin.get_bind_name(i)=="Head")
+	var arrays := face.mesh.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var n: int = arrays[Mesh.ARRAY_BONES].size()/at.size()
+	var rest := s.get_bone_global_rest(s.find_bone("Head")).basis
+	var out := 0.0
+	for i in at.size():
+		var held := 0.0
+		for j in n:
+			if arrays[Mesh.ARRAY_BONES][i*n+j] in head:
+				held += arrays[Mesh.ARRAY_WEIGHTS][i*n+j]
+		if held>.9:
+			out = maxf(out,-(rest*(face.skin.get_bind_pose(head[0])*at[i])).z)
+	return out*s.get_bone_pose_scale(s.find_bone("Head")).x
 
 func hands():
 	var still = preload("res://player.gd").new()

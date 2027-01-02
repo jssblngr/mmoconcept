@@ -24,16 +24,23 @@ const SEATS := {"human_m":.042,"human_f":.044,"elf_m":.025,"elf_f":.022,"dwarf_m
 	"halfling_m":.034,"halfling_f":.020,"zo_m":.067,"zo_f":.096,"thoom_m":.029,"thoom_f":.076,
 	"fen_m":.016,"fen_f":.060,"cloaked":.070,"gamemaster":.066}
 var height := -1.0           # of it, for whoever measures
+# How far the nose of each body is ahead of the joint of its head, in metres, with any of
+# its faces. It doesn't go by size: the Dwarf woman's is the farthest, and her arms are short.
+# tests/emotes.gd measures these too.
+const NOSES := {"human_m":.137,"human_f":.212,"elf_m":.200,"elf_f":.155,"dwarf_m":.137,"dwarf_f":.228,
+	"halfling_m":.108,"halfling_f":.150,"zo_m":.133,"zo_f":.182,"thoom_m":.130,"thoom_f":.165,
+	"fen_m":.192,"fen_f":.190,"cloaked":.14,"gamemaster":.14}
+const BROW := .15            # and how far the brow is above it, on all of them
 
-# A place to reach for is counted from the shoulder, from the middle between both or from
-# the joint of the head, and leans with the back or the head, as do the ways the fingers
-# point. Or it is a place in the figure's own space.
-enum {SHOULDER,MIDDLE,FACE,THERE}
+# A place to reach for is counted from the shoulder or the middle between both, in arms, or
+# from the brow, in hands, because those have to cover a face. It leans with the back or the
+# head, as do the ways the fingers point. Or it is a place in the figure's own space.
+enum {SHOULDER,MIDDLE,BROWS,THERE}
 
 class Arm:
 	var used := false
 	var from := SHOULDER
-	var to := Vector3.ZERO      # out, up and ahead, in arms of .515 (traveler.gd hold_out)
+	var to := Vector3.ZERO      # out, up and ahead, in arms of .515 (traveler.gd hold_out) or in hands
 	var sags := Vector3(.5,-1,.2)
 	var fingers := Vector3(0,-1,0)
 	var thumb := Vector3(0,0,-1)
@@ -248,7 +255,7 @@ static func pose(n: int,t: float) -> Pose:
 			p.head = Vector3(.34+.035*sob,0,.05*wave_(t,.45))
 			p.shoulders = .020+.012*sob
 			for arm: Arm in [p.main,p.other]:
-				arm.reach(FACE,Vector3(.060,-.045,-.185),Vector3(-.20,1,.16),Vector3(1,.20,0),.15)
+				arm.reach(BROWS,Vector3(.060,-.19,-.045),Vector3(-.20,1,.16),Vector3(1,.20,0),.15)
 				arm.sags = Vector3(.45,-1,-.1)
 		"clap":
 			var open := absf(wave_(t,1.9))
@@ -360,7 +367,7 @@ func lay(actor,s: Skeleton3D,p: Pose,amount: float,legs: float):
 			reach_out(actor,s,side,on_knee(s,side,tall),Basis.IDENTITY,amount)
 		elif hand_of(actor,p,side).used:
 			var a := hand_of(actor,p,side)
-			reach_out(actor,s,side,a,lean*Basis(nods) if a.from==FACE else lean,amount)
+			reach_out(actor,s,side,a,lean*Basis(nods) if a.from==BROWS else lean,amount)
 	if p.spin and below>.001:
 		swing(s,s.find_bone("Hips"),Quaternion(Vector3.UP,p.spin*mirrored))
 
@@ -452,8 +459,9 @@ func reach_out(actor,s: Skeleton3D,side: String,a: Arm,lean: Basis,amount: float
 	var from := shoulder
 	match a.from:
 		MIDDLE: from = (s.get_bone_global_pose(s.find_bone("ArmL")).origin+s.get_bone_global_pose(s.find_bone("ArmR")).origin)*.5
-		FACE: from = s.get_bone_global_pose(s.find_bone("Head")).origin
-	var to := a.to if a.from==THERE else from+lean*(a.to*out*(long/.515))
+		BROWS: from = s.get_bone_global_pose(s.find_bone("Head")).origin+lean*Vector3(0,BROW,-NOSES[actor.body])
+	var by: float = Painted.of(actor.body).hand if a.from==BROWS else long/.515
+	var to := a.to if a.from==THERE else from+lean*(a.to*out*by)
 	bones(s,arm,elbow,hand,to,lean*(a.sags*out),amount)
 	if a.keeps!=Vector3.ZERO and actor.grips(side)>.5:
 		# The fist stays shut round it, and the wrist goes so that it points that way.

@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "you're tasked with an incredibly important feature: emotes. please spec and build some basic emotes for our players to use to express themselves and their characters."
 
-**On the branch `claude/keen-keller-uh5fa5`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.117.0`, protocol 108, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.116.1. Nothing is saved.
 
 ![The panel, and four friends by the font](art/interface/emotes-panel.jpg)
 
