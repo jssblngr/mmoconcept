@@ -15,6 +15,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Nothing changes for you if you stay what you are,** and nobody loses a lesson by updating.
 - **Host and players update together.**
 
+## After 0.125 · On Android · 2 January 2027
+
+- **An Android version is being made ready.** It is the iPhone's, with the same fingers, in the same world. The phone's own way back closes what is open. Nobody can have it yet: friends will get it through Google Play.
+- **Nobody has to update for this.**
+
 ## After 0.125 · What people say of the four · 2 January 2027
 
 - **Pebblewick worries about the four children in the bunkhouse.** Ask Sella, and listen to the others.

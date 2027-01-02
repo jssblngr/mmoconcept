@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **After 0.125 · You can't be both.** Fighters can learn from Healers' teachers and Healers from Fighters', and each lesson wears away some of what they were. The teacher says so first, and the ledger marks it in red. A Fighter's ember is hardly more than a glow until they mean it.
 
+**After 0.125 · On Android.** An Android version is being made ready, with the same fingers as the iPhone’s. Friends will get it through Google Play.
+
 **After 0.125 · What people say of the four.** Pebblewick worries about the children in the bunkhouse. Ask Sella.
 
 **After 0.125 · The Dwarf man stands up straight.** His shoulders no longer stand at his ears. He has a neck, his clothes fit it, and a long beard lies on what he wears.

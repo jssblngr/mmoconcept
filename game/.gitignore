@@ -1,1 +1,4 @@
 .godot/
+# What Godot lays out to build the Android version. tools/android.sh makes it again.
+/android/build/
+/android/.build_version

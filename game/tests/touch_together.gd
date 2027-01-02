@@ -191,6 +191,8 @@ func newer():
 	check(net.asks() and not net.Updates.can(),"it asks, and fetches nothing")
 	net.updates.meet("99.0.0")
 	check(net.updates.state=="store" and net.gate.screen=="update" and "Open TestFlight" in says.call(),"it says where the new one is: %s" % [says.call()])
+	var android: Dictionary = net.gate.shop_of("Android")
+	check(android.name=="Google Play" and android.link.ends_with("id=org.mmoconcept.kettlewick"),"and on Android in Google Play: %s" % [android])
 	net.updates.meet(mine)
 	check(net.updates.state=="same" and "Open TestFlight" not in says.call(),"but not for one that isn't out: %s" % [says.call()])
 	net.updates.meet("0.1.0")

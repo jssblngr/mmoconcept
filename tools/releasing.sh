@@ -98,5 +98,7 @@ for folder in it["LAND"]:
     assert pathlib.Path(folder).is_dir(), folder
 print("ok the real files are as it expects them")
 P
+cd "$root"
+python3 -I tools/packaging/play_test.py "$root" || status=1
 rm -rf "$work"
 exit $status

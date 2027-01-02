@@ -6,6 +6,7 @@
 #   desktop  every download (tools/package.sh), and the small update from the last release to
 #            this one (tools/packaging/update.py)
 #   phone    sends the same version to Apple, for TestFlight (tools/ios.sh)
+#   android  sends it to Google, for internal testing in Google Play (tools/android.sh)
 #   publish  puts the downloads on the releases page, and with that the games can fetch them
 #
 # Nothing is published before all of it is built. If something goes wrong, put it right and
@@ -22,6 +23,10 @@ on:
         default: next
       phone:
         description: "Send it to TestFlight too"
+        type: boolean
+        default: true
+      android:
+        description: "Send it to Google Play too"
         type: boolean
         default: true
       rehearse:
@@ -204,6 +209,72 @@ jobs:
         with:
           name: xcode
           path: dist/ios/*.log
+          retention-days: 7
+
+  # As the phone's, and for the same reason on its own.
+  android:
+    needs: [number, desktop]
+    if: github.event_name != 'workflow_dispatch' || inputs.android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: ${{ github.event_name == 'workflow_dispatch' && !inputs.rehearse && 'release' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-commit
+          path: ${{ runner.temp }}
+      - name: Install Godot, its Android template and Google's tools
+        run: |
+          git fetch -q "$RUNNER_TEMP/release.bundle" HEAD
+          git checkout -q FETCH_HEAD
+          base="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION-stable"
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/godot.zip" "$base/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz"
+          t="$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable"
+          mkdir -p "$t"
+          unzip -qj "$RUNNER_TEMP/templates.tpz" templates/version.txt templates/android_source.zip \
+            templates/android_release.apk templates/android_debug.apk -d "$t"
+          rm "$RUNNER_TEMP/templates.tpz" "$RUNNER_TEMP/godot.zip"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.1.0" >/dev/null
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v$GODOT_VERSION-stable_linux.x86_64" >>"$GITHUB_ENV"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >>"$GITHUB_ENV"
+      - name: Build it
+        run: sh tools/android.sh bundle
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: dist/android/ThriceOwed-unsigned.aab
+          compression-level: 0
+          retention-days: 7
+      - name: Sign it and send it to Google Play
+        if: env.REHEARSE == ''
+        env:
+          PLAY_KEY: ${{ secrets.PLAY_KEY }}
+          PLAY_PASSWORD: ${{ secrets.PLAY_PASSWORD }}
+          PLAY_ACCOUNT: ${{ secrets.PLAY_ACCOUNT }}
+          PLAY_STATUS: ${{ vars.PLAY_STATUS }}
+        run: |
+          if [ -z "$PLAY_KEY" ] || [ -z "$PLAY_PASSWORD" ] || [ -z "$PLAY_ACCOUNT" ]; then
+            echo "::warning::GitHub has no key for Google Play, so Android got nothing. On your Mac: sh tools/android.sh sign $GITHUB_RUN_ID, and give Google that. Or give GitHub the keys: docs/releasing.md."
+            exit 0
+          fi
+          umask 077
+          mkdir "$RUNNER_TEMP/keys"
+          trap 'rm -rf "$RUNNER_TEMP/keys"' EXIT
+          printf '%s' "$PLAY_KEY" | base64 -d >"$RUNNER_TEMP/keys/upload.jks"
+          printf '%s\n' "$PLAY_PASSWORD" >"$RUNNER_TEMP/keys/password.txt"
+          printf '%s\n' "$PLAY_ACCOUNT" >"$RUNNER_TEMP/keys/account.json"
+          unset PLAY_KEY PLAY_PASSWORD PLAY_ACCOUNT
+          KEYS="$RUNNER_TEMP/keys" sh tools/android.sh sign
+          PLAY_ACCOUNT_FILE="$RUNNER_TEMP/keys/account.json" sh tools/android.sh send
+      - name: Keep what the builder said
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-log
+          path: dist/android/*.log
           retention-days: 7
 
   publish:

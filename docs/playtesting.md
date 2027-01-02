@@ -3798,6 +3798,23 @@ Protocol 117, archive 37, version 0.125.0 as before. [What was decided](decision
 - **What the bots found and the tests hadn't:** a Healer with a few lessons from Orla hunted alone as well as a Fighter. Hence `grasp`.
 - **Not tried:** on a Mac, and by anybody who didn't know what to look for. How it feels to forget something is the real question, and no bot can say.
 
+## After 0.125 · Google Play
+
+Version 0.125.0, protocol 116, as before. [What was decided](decisions.md#2-january--one-button-for-a-release)
+
+**With an Android phone,** ten minutes: [what only a phone can tell](android.md#what-only-a-phone-can-tell).
+
+| Test | What it looks at |
+| --- | --- |
+| `touch` | Also since: the phone's way back closes the window that is open, leads to the System window when none is, and never closes the game |
+| `touch_together` | Also since: on Android the gate sends you to Google Play, elsewhere to TestFlight |
+| `tools/releasing.sh` | Also since, against a pretend Google: the sign-in, the whole bundle in pieces, a piece that breaks off and is taken up again, internal testing and nowhere else, a draft, and that nothing is published when Google says no |
+| `sh tools/android.sh bundle` | Builds it, on Linux too. Two and a half minutes |
+
+**Looked at on 2 January, on Linux:** the finished bundle is 953 MB, 922 of them in the install-time pack. Package `org.mmoconcept.kettlewick`, for Android 10 to 16, 64-bit ARM, and the only permission is the internet. Google's bundletool finds nothing wrong with it. Nothing of the tests or of anybody's world is in it. It was signed with a key made for the purpose and thrown away.
+
+**Not tried:** any Android phone, `sh tools/android.sh` with one plugged in, Google itself, and the keys on GitHub.
+
 ## After 0.125 · What people say of the four
 
 Version, protocol, archive and tiles as in 0.125.0. [What was decided](decisions.md#2-january--what-people-say-of-the-four), which is spoilers.

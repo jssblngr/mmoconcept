@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting." And: "make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
 
-**On the branch `claude/brave-bohr-ad8vtm`, not on `main` yet.** Built for shared play and solo alike, tested on Linux, not tried on a Mac. **Host and players have to update together:** protocol 117. Archive 37. The number stays at 0.125.0 until the next [release](releasing.md). Older saves open as they are, and nobody loses a lesson by updating. A save written by this can't be opened by 0.125.0, so back up the server first.
+**On `main` since 2 January,** at the creator's word and before trying it. Built for shared play and solo alike, tested on Linux, not tried on a Mac. **Host and players have to update together:** protocol 117. Archive 37. The number stays at 0.125.0 until the next [release](releasing.md). Older saves open as they are, and nobody loses a lesson by updating. A save written by this can't be opened by 0.125.0, so back up the server first.
 
 ![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)
 
@@ -21,6 +21,18 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Who notices at once:** Fighters whose ember lived on Mab's lessons. It is hardly more than a glimmer now.
 - **For the creator to say:** whether [Mab should go on teaching Healers to fight for nothing](teachers.md#keeping-watch-and-a-healer-alone), whether a quarter at half and half is right, whether those Fighters should get Mab's lessons back, and how the teachers put it.
 - [Choices, and the ways round it that are closed](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning) · [Tests and a Mac route](playtesting.md#after-0125--you-cant-be-both) · [Measured with bots](teachers.md#three-embers-or-two-fighters-and-a-healer)
+
+## After 0.125 · Google Play · 2 January
+
+**Creator direction.** Of TestFlight and the release button: "can we implement the same thing on google play and setup a test app there also?"
+
+**Built and tested on Linux. No Android phone has run it, and Google has been sent nothing.** Version and protocol are as in 0.125, so nobody has to update for it.
+
+- **The game builds for Android,** as one app of 953 MB for 64-bit phones with Android 10 or newer. The fingers are the iPhone's. The phone's own way back does what Esc does. [On an Android phone](android.md)
+- **The release button builds it too,** and sends it to Google Play's internal testing once GitHub has the keys. Until then it says so, and everything else goes on.
+- **The iPhone's page at Apple exists** since 2 January, with Limited Access: only the creator sees it, and it stays that way. The first build, 0.125.0 (20270102.1065), was sent the same day. It hasn't been played on a phone from there yet.
+- **Next, with the creator:** the page in Play Console, where free or paid is theirs to say, the key made on their Mac, and the first build given to Google by hand. [The steps](releasing.md#google-play-once)
+- [Choices](decisions.md#2-january--one-button-for-a-release) · [How it works](technical-architecture.md#on-an-android-phone-or-tablet) · [Tests](playtesting.md#after-0125--google-play)
 
 ## After 0.125 · What people say of the four · 2 January
 
