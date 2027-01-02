@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.122 · The Dwarf man stands up straight · 2 January 2027
+
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
+
+- **Dwarf men have a neck.** Their shoulders used to stand at their ears, and everything they wear with them.
+- **They have a mouth and a chin in every outfit.** In their own clothes the lower half of the face was missing, and a beard hid most of that.
+- **Long beards lie on armour and on a tabard,** and under a cloak you see what they are wearing.
+- **Nobody has to update together** for this. Travelers keep everything.
+
 ## 0.122 · Five more for each people · 2 January 2027
 
 ![The new hairstyles and crowns, one picture each](art/looks/hair/five-more.jpg)
@@ -52,7 +61,6 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Everything goes on them that goes on the others:** hair, beards, colours, patterns, ornaments and clothes.
 - **Two of the new Frosk women arrive with crowns,** Prim with pearls and Generous with curled horns. The three new Dwarves arrive bearded.
 - **Travelers keep the face they have.** The mirror is aboard the Marigold, so the new ones are for whoever sails in, or sails in again.
-- **Afterwards: Dwarf men have a mouth and a chin in every outfit.** In their own clothes the lower half of the face was missing, and a beard hid most of that. Nobody has to update together for it.
 - **Host and players update together.**
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027

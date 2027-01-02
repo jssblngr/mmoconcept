@@ -3767,6 +3767,28 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.122 · The Dwarf man's shoulders and his chin
+
+Looks only, no new version. On `claude/dwarf-shoulders`, not on `main` yet. [What was wrong](clothing.md#the-dwarf-mans-shoulders-and-his-chin)
+
+**Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through". Of his shoulders, before seeing them beside the painting: "5cm is a lot".
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler, a Dwarf man,** and go to the mirror. Look at a few of his faces, one or two of them **Clean-shaven**. Is this how you meant him to stand?
+2. **On deck, in the plain shirt,** zoom right in, from the front, both sides and behind. Then take the shirt off. Is his neck right, or still too short for you?
+3. **Shift+F12, All clothes.** Plate, mail, leather, the quilted coat, the fine shirt and the sun tabard, one after the other. Run, turn hard and swing. Does anything come through?
+4. **A cloak over two of those.** Do you like seeing what he wears in the opening? If so, would you want it on everybody?
+5. **A long beard, then a full one,** over the tabard and over plate. Do they lie on top?
+6. **Long hair:** Waves, Locs, Forge plaits and Twin ridges, over the shirt, over plate and in a cloak.
+
+**Here on Linux,** Godot 4.7.2. All 20 suites I ran passed after the change (clothes, hair, guise, poses, worn, route, combat, traveler, hunt, replay, settlement, respawn, cast, crowd, hooded, folk, character_studio, voyage, select, picture), and so did `tools/life.sh` and `tools/shared.sh`. Nobody has seen it on a Mac yet.
+
+**Three checks are new.** `clothes` wants every face of every body to keep its jaw: with the old Dwarf man it failed for all eight of his, which had lost 16 to 27 % of it, where the other 104 lose 5 % at the most. It also wants no shoulder higher than the end of the head. `worn` wants nothing worn to stand inside a chin.
+
+**Looked at in pictures,** before and after: his eight faces shaved and as they come, bare and in every one of his garments, from all sides, above and below. In five cloaks over five garments, still, running and swinging. Four long beards and eight long hairstyles over the shirt, tabard, plate, mail and a cloak. And all fourteen bodies in the plain shirt with every face: nobody else has his chin.
+
+**A trap for whoever makes such pictures:** set `geared` on a traveler before it joins the scene, or call `wear_gear(true)`. Set afterwards, the clothes hang on the bones of the painted figure, whose head is up to 5 cm away.
+
 ## 0.122 · Five more for each people
 
 Version 0.122.0 and protocol 113: host and players update together. Archive 36 and tile check `d86ef9b6f557` as they were. [What was made](art/looks/hair/README.md#five-more-for-each-people)
@@ -3848,25 +3870,6 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they 
 **Looked at in pictures,** all forty-two: in the plain shirt from the front and the side, in the clothes they came in, and hooded. Most of them also bare, from behind, and in helm, coif and hat. The mirror for some of every kind. In numbers: no beard stands in a cheek by more than 0.8 %, and no face comes through a helm, coif or hat (`head_check.py`).
 
 **Known.** The Frosk man's throat has a ragged edge over the collars of the quilted coat, the leather and the mail, old faces and new alike, as it had before. In the plain shirt and the fine one it is mended, and all eight were looked at in both. Nobody has seen any of this on a Mac.
-
-### The Dwarf man's mouth
-
-*After 0.120, looks only, no new version. On `claude/dwarf-mouth-in-gear`, not on `main` yet.* [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth)
-
-**Creator feedback, 2 January,** with a picture of him in the sun tabard: "i think there's a problem with the dwarf face in your test sheets", "see his mouth area where clothing/armor clips through".
-
-**Mac route, five minutes,** alone (F5).
-1. **Start a new traveler, a Dwarf man,** and go to the mirror. Take a few of his faces, and **Clean-shaven** for one or two. Is the lower half of his face as you know it from the painted outfit?
-2. **On deck, in the plain shirt,** zoom right in, from the front and both sides. Then take the shirt off.
-3. **Shift+F12, All clothes.** Plate, mail, leather, the sun tabard, a cloak. Does anything come through his chin while he stands, runs, turns hard and swings?
-4. **With a beard again.** Does it sit as it did?
-5. **Your opinion:** his shoulders come up nearly to his ears. Is that how you want him, or should they be lower one day? It means making all his clothes again.
-
-**Here on Linux,** Godot 4.7.2. Before and after, all pass: the seven gameplay suites, `tools/life.sh`, and guise, clothes, worn, cast, crowd, hooded, folk, hair, character_studio, voyage and select. Two checks are new. `clothes` wants every face of every body to keep its jaw: put on the old Dwarf man it fails for all eight of his faces, which had lost 16 to 27 % of it, and passes for the other 104, which lose 5 % at the most. `worn` wants nothing worn to stand inside a chin: he had 35 to 80 triangles of every collar in his, and has up to 10.
-
-**Looked at in pictures:** his eight faces shaved and as they come, from the front, both sides, above and below. In the plain and the fine shirt, quilted coat, leather, mail, plate, Requited, tabard over shirt and plate, four cloaks, hood, helm, coif and hat. Running and swinging in each garment with a collar. In Plash's mirror. And all fourteen bodies in the plain shirt, every face: nobody else has it.
-
-**A trap for whoever makes such pictures:** set `geared` on a traveler before it joins the scene, or call `wear_gear(true)`. Set afterwards, the clothes hang on the bones of the painted figure, whose head is up to 5 cm away, and a shelf of skin stands out behind the neck that the game never shows.
 
 ## After 0.119 · A new shirt, and faces for the Alder men
 

@@ -2,6 +2,20 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.122 · The Dwarf man's shoulders and his chin · 2 January
+
+**Creator direction.** Of a picture of him in the sun tabard: "see his mouth area where clothing/armor clips through". Then: "show me a comparison of the shoulders how they're painted and with the bug. 5cm is a lot", and "Lower his shoulders".
+
+On `claude/dwarf-shoulders`, not on `main`. It is built on [the new hair](#0122--hair-like-hair--2-january) and goes there with it or after it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.122.0, no save, and nobody has to update together for it.
+
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
+
+- **One mistake did both:** the tool that makes the bare bodies took his lips for his chin. His shoulders stood at his ears, and in clothes his face ended at his lips.
+- **His body is made again, and his clothes to fit it.** He has a neck. All eight faces have their mouth and chin.
+- **Two things came right with it:** his long beards lie on the tabard and on plate, where they went in under them, and what he wears shows in the opening of a cloak.
+- **It takes the place of `claude/dwarf-mouth-in-gear`,** which only mended the face.
+- [What was wrong, what was done and what is still weak](clothing.md#the-dwarf-mans-shoulders-and-his-chin) · [Tests and a Mac route](playtesting.md#after-0122--the-dwarf-mans-shoulders-and-his-chin)
+
 ## 0.122 · Five more for each people · 2 January
 
 **Creator direction.** "Once you've finished this project and are happy with the outcome, lets start a new nested session for fresh context and add another five hairstyles per race :)"
@@ -63,7 +77,6 @@ On `claude/bold-wozniak-hotypf`, not on `main`. Built and tested on Linux, not t
 - **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
 - **Nobody who has a face gets another,** and the seventy there were stay as they are.
 - **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
-- **Since then, not on `main` yet:** the Dwarf man has his mouth and chin back. In any clothes, and bare, all eight of his faces were cut off at the lips. Looks only, no new version. It's on `claude/dwarf-mouth-in-gear`. [What it was](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth) · [Tests and a Mac route](playtesting.md#the-dwarf-mans-mouth)
 - [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
 
 ## After 0.119 · A new shirt, and faces for the Alder men · 2 January

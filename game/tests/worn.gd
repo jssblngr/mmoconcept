@@ -68,7 +68,7 @@ func neck(mesh: Mesh,top: float) -> int:
 	return many
 
 # How many triangles of something worn lie wholly inside the chin. Out of sight while they stand still, they come through it at a
-# run (tools/looks/wear_jaw.py): the Dwarf man had 35 to 80 of them in everything with a collar, and has up to 10, the others none.
+# run. While the Dwarf man's shoulders stood too high (tools/looks/under.py THICK) he had 35 to 80 of them in every collar.
 # Measured against the nearest of it: a chin in squares of five degrees and five millimetres.
 func in_chin(rig: Skeleton3D,body: String,arrays: Array) -> int:
 	var by: Dictionary = Under.seam(body)
@@ -145,7 +145,7 @@ func fitted(id: String,body: String,folder: String):
 			check(share>.6,"%s leaves the neck: %.2f of it" % [name,share])
 		if slot=="Shirt" and under:
 			var inside := in_chin(actor.skeleton,body,arrays)
-			check(inside<20,"%s has nothing inside their chin: %d triangles" % [name,inside])
+			check(inside<4,"%s has nothing inside their chin: %d triangles" % [name,inside])
 		# Beside everything else they might wear, and in a cloak.
 		on.merge({"Mantle":"ember","Shirt":"flax","Pants":"oat","Boots":"hide"},true)
 		on[slot] = id
