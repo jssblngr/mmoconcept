@@ -1,6 +1,8 @@
 extends SceneTree
 # Pictures of beards as the game wears them (game/traveler.gd). Run by beard_shot.sh.
-# jobs {cols, cell, items: [{body, guise: [ten numbers], beard, tint, turn, pitch, wide, up, full, hood, do, at}]}
+# jobs {cols, cell, items: [{body, guise: [ten numbers], beard, tint, wear: [cut, shirt, legs, boots, head], turn, pitch, wide, up, full, hood, do, at}]}
+# wear: what traveler.gd's dress takes, to see a beard lie on it. Chest armour goes in the shirt's place and a tabard in the cut's. Without it
+# they are in the outfit they were painted in.
 # beard and tint: a style and colour put on past the guise. do: run, walk, swing, fall, turn, look (over his shoulder), nod, lean, drink or
 # draw (a bow), played for at seconds as in the game, so that the cloak and the beard hang as they would. wide: how many heads across.
 # mask: hair and beard in flat green and red, on black, to measure the one against the other.
@@ -43,8 +45,13 @@ func go():
 		var body: String = w.body
 		var s := Traveler.new()
 		s.set_body(body)
+		s.geared = w.has("wear")          # before it is in the scene: after, clothes hang on the painted figure, whose head is elsewhere
 		glass.add_child(s)
-		s.dress("","","flax")
+		if s.geared:
+			var on: Array = w.wear+["","","","",""].slice(w.wear.size())
+			s.dress(on[0],on[4],on[1],on[2],on[3])
+		else:
+			s.dress("","","flax")
 		s.arm("")
 		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
 		var bones: Skeleton3D = s.skeleton

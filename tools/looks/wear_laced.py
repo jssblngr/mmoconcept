@@ -273,6 +273,7 @@ def laced():
     g.hide = lambda body, c, v: inside(g, body, c)
     g.told["tucked"] = W.WOMEN
     g.thick = True                                                             # It hangs away from her, and a tabard that drew in went through it.
+    g.told["yoke"] = True                                                      # But it lies as close on the shoulders as any shirt.
     g.fills = True
     g.tucked_in = lambda body, v, w: tucked_in(g, body, v, w)
     # Turned in at the wrists and along the opening.

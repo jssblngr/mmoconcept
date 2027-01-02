@@ -186,6 +186,14 @@ func lost_jaw(rig: Skeleton3D,body: String) -> float:
 		lost += int(was[i].distance_to(now[i])>.010*by.size)
 	return lost/maxf(jaw,1.0)
 
+# How high the shoulders of a bare body are, midway between the neck and the arm.
+func shoulders(under: MeshInstance3D,size: float) -> float:
+	var top := 0.0
+	for at in under.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		if absf(at.x)>.14*size and absf(at.x)<.19*size:
+			top = maxf(top,at.y)
+	return top
+
 # Where the corners of a head are on the figure at rest. It hangs on two bones, the chest and then the head.
 func places_of(mesh: ArrayMesh,seats: Array) -> PackedVector3Array:
 	var arrays := mesh.surface_get_arrays(0)
@@ -348,9 +356,9 @@ func run():
 					Guise.Face.tuck(rig,false)
 					actor.dress("fern","","flax","slate","hide")
 					var cloaked: MeshInstance3D = actor.skeleton.get_node("Hair")
-					check(lies<0 or is_equal_approx(cloaked.get_blend_shape_value(lies),Hair.ON_A_CLOAK),"%s %s lies on a cloak" % [body,Hair.STYLES[value].title])
+					check(lies<0 or is_equal_approx(cloaked.get_blend_shape_value(lies),Hair.hangs(body,value).cloak),"%s %s lies on a cloak" % [body,Hair.STYLES[value].title])
 					actor.dress("","","plate_chest","slate","hide")
-					check(lies<0 or is_equal_approx(actor.skeleton.get_node("Hair").get_blend_shape_value(lies),Hair.STANDS_OFF.plate_chest if Hair.holds_off(body,value) else 1.0),"%s %s lies on plate" % [body,Hair.STYLES[value].title])
+					check(lies<0 or is_equal_approx(actor.skeleton.get_node("Hair").get_blend_shape_value(lies),Hair.hangs(body,value).get("plate_chest",1.0)),"%s %s lies on plate" % [body,Hair.STYLES[value].title])
 					actor.dress("","","flax","slate","hide")
 					rig = actor.skeleton
 		for cut in cuts:
@@ -423,6 +431,9 @@ func run():
 			actor.dress("","","","","")
 			rig = actor.skeleton
 			var under: MeshInstance3D = rig.get_node("Under")
+			# A Dwarf man's were at his ears once: the builder had taken his lips for his chin (tools/looks/under.py THICK).
+			var above := shoulders(under,by.size)-float(by.line[36])
+			check(Guise.kind_of(body) or above<.02*by.size,"%s has shoulders under the chin, not %.1f cm over the end of the head" % [body,above*100])
 			check(torn(under)==0,"%s has %d corners that would tear" % [body,torn(under)])
 			check(between_legs(under,rig)==0,"%s has %d triangles between the legs" % [body,between_legs(under,rig)])
 			if Guise.people(body)=="fen":

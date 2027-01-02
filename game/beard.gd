@@ -111,6 +111,7 @@ static func wear(rig: Skeleton3D,body: String,face: int,style: int,color: Color,
 	load("res://face.gd").seat(rig,beard)
 	rig.add_child(beard)
 	tuck(rig,rig.get_meta("hooded",false))
+	lie(rig)
 
 # Under a raised hood its sides draw in, so that the cloth can close over them.
 static func tuck(rig: Skeleton3D,away: bool):
@@ -128,15 +129,51 @@ const REACH := 0.045
 # a shape made for a head bent by NOD (beard_groom.py nodded()).
 const NOD := 0.42
 
-static func nod(rig: Skeleton3D,beard: MeshInstance3D):
-	var shape := beard.find_blend_shape_by_name("Nod")
-	if shape<0:
-		return
+# How far the head is bent over the chest, 1 being as far as NOD.
+static func bent(rig: Skeleton3D) -> float:
 	var turned := func(name: String) -> Basis:
 		var bone := rig.find_bone(name)
 		return rig.get_bone_global_pose(bone).basis.orthonormalized()*rig.get_bone_global_rest(bone).basis.orthonormalized().inverse()
-	var down: float = -(turned.call("Chest").inverse()*turned.call("Head")).get_euler().x
-	beard.set_blend_shape_value(shape,clampf(down/NOD,0.0,1.2))
+	return clampf(-(turned.call("Chest").inverse()*turned.call("Head")).get_euler().x/NOD,0.0,1.2)
+
+static func nod(rig: Skeleton3D,beard: MeshInstance3D):
+	var shape := beard.find_blend_shape_by_name(String(beard.get_meta("over",""))+"Nod")
+	if shape<0:          # Nothing they wear comes near it.
+		shape = beard.find_blend_shape_by_name("Nod")
+	if shape>=0:
+		beard.set_blend_shape_value(shape,bent(rig))
+
+# What a beard lies on, by what comes furthest out of all they have on: these, "TabardIn" for a tabard drawn in on a
+# thin shirt (worn.gd), "Cloak" for any cloak, else "Shirt". Each was laid on the chest of the painted
+# figure, cloak and all. In clothes the head stands further back over the chest, and a tabard or a breastplate comes
+# further out, so a long beard went in under the chin and came out again below. tools/looks/beard_lie.py brought
+# it forward on each of these, standing and with the head bent: two shapes, by these names, where there is need.
+const KINDS := {"mail_chest":"Mail","plate_chest":"Plate","requited_chest":"Plate"}
+
+static func over(rig: Skeleton3D,body: String) -> String:
+	var gear: Array = rig.get_meta("gear",[])          # painted.gd dye(): the last is what cloak there is
+	if gear.is_empty():
+		return ""
+	if gear[3]>0:
+		return "Cloak"
+	var worn: Dictionary = rig.get_meta("worn",{})
+	if worn.has("Mantle"):
+		return "Tabard" if load("res://worn.gd").harnessed(worn,body) else "TabardIn"
+	if worn.has("Shirt"):
+		return KINDS.get(worn.Shirt,"Shirt")
+	return "Skin"      # Only the Dwarf man has a shape for a bare chest: his lies so much further in than what he was painted in.
+
+# Called for every change of beard and clothes.
+static func lie(rig: Skeleton3D):
+	var beard: MeshInstance3D = rig.get_node_or_null("Beard")
+	if beard==null:
+		return
+	beard.set_meta("over",over(rig,beard.get_meta("cut")[0]))
+	for i in beard.get_blend_shape_count():
+		var shape := String(beard.mesh.get_blend_shape_name(i))
+		if shape.trim_suffix("Nod") in ["","Skin","Shirt","Mail","Plate","Tabard","TabardIn","Cloak"]:
+			beard.set_blend_shape_value(i,1.0 if shape==beard.get_meta("over") else 0.0)
+	nod(rig,beard)
 
 static func move(rig: Skeleton3D,travel: Vector2,yaw: float,dt: float):
 	var beard: MeshInstance3D = rig.get_node_or_null("Beard")

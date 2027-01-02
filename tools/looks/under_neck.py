@@ -162,61 +162,6 @@ class Heads:
         return ndimage.gaussian_filter((out + out[:, ::-1]) / 2, (1.0, 1.0), mode=("nearest", "wrap"))
 
 
-def struck(p, tris, at, way, many=400):
-    """The outermost of a surface from each place along its level direction: how far, which triangle and where on it. Nothing: 0."""
-    a, e, f = p[tris[:, 0]], p[tris[:, 1]] - p[tris[:, 0]], p[tris[:, 2]] - p[tris[:, 0]]
-    far, which, where = np.zeros(len(at)), np.zeros(len(at), int), np.zeros((len(at), 3))
-    for i in range(0, len(at), many):
-        o, d = at[i:i + many, None], way[i:i + many, None]
-        h = np.cross(d, f)
-        det = (e * h).sum(-1)
-        inv = 1 / np.where(abs(det) > 1e-14, det, 1)
-        s = o - a
-        q = np.cross(s, e)
-        u, v, t = (s * h).sum(-1) * inv, (d * q).sum(-1) * inv, (f * q).sum(-1) * inv
-        t = np.where((abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0), t, 0)
-        j, row = t.argmax(1), np.arange(len(t))
-        far[i:i + many], which[i:i + many] = t[row, j], j
-        where[i:i + many] = np.stack([1 - u[row, j] - v[row, j], u[row, j], v[row, j]], 1)
-    return far, which, where
-
-
-def sunk(body, p, tris, hangs, arm, rings, head, heads, seam, lines):
-    """For somebody whose chin hangs in front of his chest (under.py SUNK). The neck p tris was made to end at a line (join) that in
-    front lies across his lips. It goes on up in there, where nobody sees it, and his heads end where their own throats go into the
-    skin: never higher than that line, which is right behind his ears. hangs: how much of each corner hangs on the head. rings: the
-    top of the neck (join). Gives what under.gd needs and the line anew."""
-    every, line, mid = lines
-    k, around = heads.k, np.arange(72) * 5. - 180
-    ring_p, ring_t, rim = rings[0], rings[1], rings[5]
-    tris = np.concatenate([tris, np.where(ring_t < len(rim), rim[np.minimum(ring_t, len(rim) - 1)], ring_t - len(rim) + len(p))])
-    p, hangs, arm = np.concatenate([p, ring_p]), np.r_[hangs, rings[4][:, head]], np.r_[arm, np.zeros(len(ring_p))]
-    near = tris[(arm[tris] < .5).all(1) & (np.hypot(p[:, 0] - heads.x, p[:, 2] - heads.z)[tris] < .2 * k).all(1)]
-    way = np.stack([np.sin(np.radians(around)), 0 * around, -np.cos(np.radians(around))], 1)
-    ys = np.arange(heads.chin - .11 * k, line.max() + .004 * k, .0015 * k)
-    at, ways = np.stack([np.full(72 * len(ys), heads.x), np.tile(ys, 72), np.full(72 * len(ys), heads.z)], 1), np.repeat(way, len(ys), 0)
-    skin = struck(p, near, at, ways)[0]
-    ends = []
-    for f in range(1, 6):
-        q, t = head_of(body, f)[:2]
-        t = t[(q[t][..., 1].max(1) > ys[0]) & (q[t][..., 1].min(1) < ys[-1])]
-        inside = (skin >= struck(q, t, at, ways)[0]).reshape(72, -1)
-        ends.append(ys[len(ys) - 1 - np.argmax(inside[:, ::-1], 1)])
-    end = np.median(ends, 0)
-    end = np.minimum((end + np.roll(end[::-1], 1)) / 2, np.interp(around, every, line))
-    end = ndimage.gaussian_filter1d(end, 1.2, mode="wrap")
-    far, i, share = struck(p, near, np.stack([np.full(72, heads.x), end, np.full(72, heads.z)], 1), way)
-    m = np.cross(p[tris[:, 1]] - p[tris[:, 0]], p[tris[:, 2]] - p[tris[:, 0]])
-    lit = np.zeros_like(p)
-    for c in range(3):
-        np.add.at(lit, tris[:, c], m)
-    lit = np.einsum("ij,ijc->ic", share, lit[near[i]] / np.maximum(np.linalg.norm(lit[near[i]], axis=2), 1e-12)[..., None])
-    lit = ndimage.gaussian_filter1d(lit, 1.0, axis=0, mode="wrap")
-    lit /= np.linalg.norm(lit, axis=1)[:, None]
-    far = ndimage.gaussian_filter1d(far, .6, mode="wrap")
-    return ({**seam, "line": end, "reach": far + .0006 * k, "hold": (share * hangs[near[i]]).sum(1), "normal": lit}, (every, np.r_[end, end[0]], mid))
-
-
 def turn_of(q, mid):
     return polar(q, mid)[0]
 

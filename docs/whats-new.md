@@ -9,6 +9,16 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **An Android version is being made ready.** It is the iPhone's, with the same fingers, in the same world. The phone's own way back closes what is open. Nobody can have it yet: friends will get it through Google Play.
 - **Nobody has to update for this.**
 
+## After 0.125 · The Dwarf man stands up straight · 2 January 2027
+
+![As painted, before and now, and in five outfits](art/clothing/dwarf-shoulders.jpg)
+
+- **Dwarf men have a neck.** Their shoulders used to stand at their ears, and everything they wear with them.
+- **Long beards are whole** on a sun tabard, on armour and on everything else, for the Zo and the Halfling men too. They went in under the cloth and came out again further down.
+- **The sun tabard sits on your shoulders,** whoever you are. Its straps stood up in the air.
+- **Under a cloak** you see what a Dwarf man is wearing.
+- **Nobody has to update together** for this. Travelers keep everything.
+
 ## 0.125 · A school by the pier · 2 January 2027
 
 ![A lesson](art/school/room.jpg)
