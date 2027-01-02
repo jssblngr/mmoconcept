@@ -206,7 +206,7 @@ static func holed(skeleton: Skeleton3D,bone: Array,hat: ArrayMesh,about: Diction
 			if off<FAR:
 				picture.set_pixel(x,y,Color.from_hsv(0,0,.5+.5*off/FAR))
 	var out: ShaderMaterial = paint().duplicate()
-	out.shader = load("res://art/painted_wear_ears.gdshader")
+	out.shader = preload("res://art/painted_wear_ears.gdshader")
 	out.set_shader_parameter("holes",ImageTexture.create_from_image(picture))
 	out.set_shader_parameter("reach",FAR)
 	_made[key] = weakref(out)

@@ -60,7 +60,7 @@ static func materials(thing: GeometryInstance3D) -> Array:
 
 # Residents who between them have on everything that any of them has: whoever comes along
 # later is drawn like one of these (tests/crowd.gd).
-const PEOPLE := ["sergeant","guard","herbwife","keeper","unweaver","moonwright"]
+const PEOPLE := ["sergeant","guard","herbwife","keeper","unweaver","moonwright","eelcatcher"]
 
 # More at once while it goes quickly, as it does when this computer has kept
 # what it worked out before.
