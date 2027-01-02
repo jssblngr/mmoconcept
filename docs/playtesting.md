@@ -3767,9 +3767,9 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
-## 0.120 · Hooked in the ring
+## 0.121 · Hooked in the ring
 
-Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)
+Version 0.121.0, protocol 112, archive 36, tile check `d86ef9b6f557`. [How it plays, and the numbers](crafting/fishing.md) · [What was decided](decisions.md#2-january--hooked-in-the-ring)
 
 **Mac route, five minutes, alone (F5).** F3 shows the coordinates.
 1. **Get a rod from Tarn,** on the West Pier by day, about (1300, 3927), or in the tavern after seven. Go to the beach just north of it, about (1315, 3944). **E** at the water, point at it, **E** to cast.
@@ -3785,10 +3785,48 @@ Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [How it pl
 - **Simulated anglers** now have a cursor that takes time to get somewhere, and two of them go round in circles, fast and at a crawl. Those caught every fish at first. They now catch nothing, and about one in eleven.
 - **Before the change,** on `main` as it was: fishing, hands, edges, combat, hunt, replay, route, settlement, tools, traveler and respawn. 11 of 11.
 - **After it, Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, fishing, hands, tools, chunking, content, accounts, sharing, select, wire, amulet, dev_panel, refuge, upper_marks, mayor, muse, water, lake_animals, edges, forge, bar, stride and system. With a server and two players: fishing (also with `NETEM="80 25 0.03"`), life, shared, online, hands and forge.
-- **Then [0.119.0](#0119--there-was-a-whole-hill) was joined in,** which took the version this had, so it is 0.120.0. The seven gameplay suites and 20 more were run again on that, and fishing, life, shared, online and hands with a server. 0 failures. Everything runs on [GitHub](#tests-that-run-by-themselves) as well.
+- **Then `main` was joined in twice,** with [0.119.0](#0119--there-was-a-whole-hill) and [0.120.0](#0120--three-more-of-everybody), which took the versions this had, so it is 0.121.0. After the first the seven gameplay suites and 20 more were run again, and fishing, life, shared, online and hands with a server. After the second, which changed only looks, those seven and 14 more, and the same five with a server. 0 failures. Everything runs on [GitHub](#tests-that-run-by-themselves) as well.
 - **Found while checking:** Tarn still told everybody who borrowed a rod to press E again. They now say what the ring is for, in the five lines their window has room for.
 - **Looked at:** the ring and all eight arrows from each view, two by day and one by night (`tests/fishing_views.gd -- ring arrows`), and a film of a mackerel from cast to satchel with a real cursor.
 - **Not tried on a Mac,** nor by anybody's hand.
+
+## 0.120 · Three more of everybody
+
+Version 0.120.0, protocol 111, archive 36, tile check `d86ef9b6f557`. [Who they are](art/looks/faces/README.md#who-they-are) · [What was decided](decisions.md#2-january--eight-faces)
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler and go to the mirror.** Take each people in turn, man and woman, and look at the last three faces. Are they people you would play? Is anybody too much like one of the first five?
+2. **Are eight pictures in a row easy to choose from,** or too small?
+3. **The three new Dwarves:** do their beards suit them? And Prim's pearls, and Generous's curled horns?
+4. **On deck, in the plain shirt,** zoom right in on two or three of them. Look at the neck from the front, both sides and behind. Then take the shirt off.
+5. **Shift+F12, Next look** steps through them. Put a hood up, and a helm on.
+6. **Load somebody you had.** Is it still the face you chose?
+
+**Here on Linux.** 26 suites, with `tools/life.sh`, `shared.sh`, `online.sh` and `emotes.sh`: all pass. The same 18 suites and three scripts passed before. Two checks in `guise` failed on the way and were the checks' own fault: one took face 7 for somebody who cannot exist. `guise` looks now that every face has its head, its pictures and hair its body can wear, and that there is none after the last.
+
+**Looked at in pictures,** all forty-two: in the plain shirt from the front and the side, in the clothes they came in, and hooded. Most of them also bare, from behind, and in helm, coif and hat. The mirror for some of every kind. In numbers: no beard stands in a cheek by more than 0.8 %, and no face comes through a helm, coif or hat (`head_check.py`).
+
+**Known.** The Frosk man's throat has a ragged edge over the collars of the quilted coat, the leather and the mail, old faces and new alike, as it had before. In the plain shirt and the fine one it is mended, and all eight were looked at in both. Nobody has seen any of this on a Mac.
+
+## After 0.119 · A new shirt, and faces for the Alder men
+
+Looks only, no new version. [What was made](clothing.md#the-plain-shirt) · [The faces](art/looks/faces/README.md)
+
+**Mac route, ten minutes,** alone (F5).
+1. **Start a new traveler, an Alder man.** Look at all five faces at the mirror. Is there one you would play?
+2. **On deck, in the plain shirt,** zoom right in. Look at his neck from the front, both sides and behind. Then take the shirt off.
+3. **The same for a Human man and an Alder woman.** Shift+F12, **Next look** steps through them.
+4. **A Halfling woman with Two plaits, then Shoulder plait and Loose waves.** Do they lie on her shoulders? Put on a cloak and look again. Run, and turn hard.
+5. **Any woman in a shirt and the long skirt, then the short one** (**All clothes**). Is the shirt tucked in as you meant?
+6. **A Frosk woman in both skirts.** Are both her hands there, standing and walking? Do anybody's arms look held out too far?
+7. **A Frosk man in the plain shirt, then the fine one.** Does his throat sit well on the collar, on all eight faces?
+- *If there is time:* a Knott man with long hair, which still spreads a little. And plaits over plate.
+
+- **The whole run, 150 suites, on Linux with Godot 4.7.2:** 149 passed. `clothes` counted a Minou man's tail as skin showing through his clothes, and allows for the tail now. After that, and after the arms were moved, 31 suites once more, 0 failures: the seven gameplay suites, clothes, worn, hair, guise, poses, character_studio, crowd, voyage and the rest that has to do with bodies. `tools/life.sh` and `tools/shared.sh` as well. Before the change: GitHub's full run on `main`.
+- **With 0.118 merged in,** 25 suites, `life.sh`, `shared.sh` and `emotes.sh`, 0 failures.
+- **`tests/worn.gd` and `tests/clothes.gd` were changed with it:** a plain dye is a garment of its own now, so it no longer comes off to the painted tunic. New: the shirt goes into a skirt and out again, hair lies on a shirt and half-way on a cloak, and no hand is in the cloth. That last one fails without the change.
+- **Looked at in pictures:** all fourteen in the new shirt from the front and behind, still and running. Every neck in several shirts, and under two cloaks. All seventy faces in the plain shirt, close up from three sides: the Frosk man's collar was found that way, after one face of each had been called enough. All seven women in both skirts. Plaits and loose hair over the shirt, three cloaks, plate and a tabard. Hands standing, walking, running, with a sword and a torch, on the Frosk and the Halfling woman.
+- **With [the emotes](#0118--how-do-you-feel):** the old shirt was drawn up into spikes at the Human woman's hip when she raised an arm. This one isn't. Wave, no, cheer, clap and sit were looked at on eight bodies, and close up on the Human and the Frosk woman.
 
 ## 0.119 · There was a whole hill
 

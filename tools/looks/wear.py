@@ -156,13 +156,17 @@ class Garment:
         self.deep = 1.                                     # How much further than DEEP it may draw in: more for a skirt, which stands far off.
         self.sinks = 0.                                    # How far into bare skin beside it it may go where both are under a cloak: a low neck, in metres.
         self.told = {}                                     # More for about.json, by name.
+        self.tucked_in = None                              # A shirt under a skirt: a function of a body, places and weights that gives both again and which triangles are left.
         self.fit = None                                    # A function of the body that gives places and weights itself: what is on a head.
         self.thick = False                                 # So thick that a tabard lies further out over it (worn.gd).
         self.beneath = None                                # A function of the body: more that it has to lie clear of, by the names in over.
         self.slim = None                                   # Of the body and the places: how far each corner draws in, in metres, over
                                                            # something thick, and over anything else (two arrays).
         self.facing = None                                 # Of the body and the way every corner of every triangle faces: ways of its own.
+        self.fills = False                                 # A shirt that goes on up under a cloak's collar, where the cloak is open below it.
         self.coarse = False                                # True for large triangles: also kept clear between their corners.
+        self.inside = 4                                    # How many dots of its painted outline are left out: more where that is broad.
+        self.even = False                                  # Whether the border of what an arm is in front of is evened out. Without it that is hatched.
         self.level = .85                                   # How far what no view shows is brought to the usual light of its piece.
         self.p, self.tris, self.corner, self.uvs = np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3), int), np.zeros((0, 2))
         self.of = {k: np.zeros(0) for k in ("gap", "reach", "arm", "rigid", "hang", "stiff")}      # By corner of the shape.
@@ -1087,11 +1091,19 @@ def scraps(t, gone, few=40):
     return ~gone & (now < few) & (now < .5 * islands(np.ones(len(t), bool)))
 
 
-def dress(g, body):
-    """One garment on one body, written out."""
+@lru_cache(2)
+def placed(g, body):
+    """Where its corners lie on a body, and what they hang on."""
     v, w = g.fit(body) if g.fit else fitted(g, body)
-    if g.mend:
-        v, w = g.mend(body, v, w)
+    return g.mend(body, v, w) if g.mend else (v, w)
+
+
+def dress(g, body, skirted=False):
+    """One garment on one body, written out. skirted: once more, as it is tucked into a skirt, for the same places of the body."""
+    v, w = placed(g, body)
+    left = slice(None)
+    if skirted:
+        v, w, left = g.tucked_in(body, v, w)
     n = lit(g, v)
     if g.light:
         n = g.light(v, n)
@@ -1111,6 +1123,10 @@ def dress(g, body):
         hidden, ut, uuv = covered(g, body, v, t[there], g.face["group"][there])
     # Without a cloak all of it is there, and what lies under its collar would come through that.
     plain = hidden if g.hand is not None or there.all() else hidden | covered(g, body, v, t, g.face["group"])[0]
+    if g.slot == "Shirt" and not (g.hand is not None or there.all()):
+        from wear_collar import lies_over, shows, under_collar
+        bp, bt = under(body)[1][:2]
+        plain &= hidden | ~shows(bp, bt, plain & ~hidden, v, t, stand(body)[4]["Chest"][1], k)
     whole = np.zeros((g.one.max() + 1, 3))
     np.add.at(whole, g.one, normals(v, g.tris) if not g.light else np.stack([np.bincount(g.tris.ravel(), n.reshape(-1, 3)[:, c], len(v)) for c in range(3)], 1))
     more, t = np.zeros((len(g.tris), 3, 5)), g.tris
@@ -1145,7 +1161,17 @@ def dress(g, body):
             np.add.at(face, g.one, normals(v, flat))
             torn |= (into[t].max(1) > .06) & ((n.reshape(-1, 3, 3) * unit(face)[g.one][t]).sum(-1).min(1) < .82)
         gone = lost[t].all(1) | torn | high | (g.face["hidden"] > 0)
+        if g.fills:
+            band = g.face["hidden"] > 0
+            # The two sides of a neckband would draw in apart. Only the outer one can be seen, and only where a cloak is open.
+            # A Minou's chest is so deep that theirs would come out through the cloak.
+            inner = (n.reshape(-1, 3, 3).mean(1) * (v[t].mean(1) - [0, 0, rest["Head"][2]]) * [1, 0, 1]).sum(1) < .01 * k
+            near = gone & (v[t][..., 1].min(1) > throat(body) - .12 * k) & ~(band & (inner | (abs(v[t][..., 0]).max(1) > .065 * k) | body.startswith("fen")))
+            over = [surfaces(A / ("%s_%s.glb" % (body, c)))[0][:2] for c in ("cloak_short", "cloak_long", "cloak_tails")]
+            gone &= ~under_collar(v - way * (np.clip(into, 0, 1) * deepest)[:, None], t, near, over, rest["Head"][2] - .01 * k, k)
         gone |= scraps(g.one[t], gone)
+        if g.fills:                                        # Drawn in it may lie deeper than the skin does: what it is over isn't drawn then either.
+            hidden |= lies_over(*under(body)[1][:2], ~hidden, v, t[~gone], stand(body)[4]["Chest"][1], k)
         more[..., 0] = np.clip(into, 0, 1)[t] + 2 * gone[:, None]
         more[..., 2] = np.clip(np.maximum(into, draw(body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants" and not g.tucks:                  # What the painted tunic hangs over is not drawn with it.
@@ -1165,7 +1191,9 @@ def dress(g, body):
     uv, n = g.uv, n.reshape(-1, 3, 3)
     if g.hand is not None:
         v, t, uv, n, w, more = g.hand.put_on(g, body, v, t, uv, n, w, more)
-    many = glb(out / (body + ".glb"), g.name, v, t, uv, n, w, rest, more)
+    many = glb(out / (body + ("_tucked" if skirted else "") + ".glb"), g.name, v, t[left], uv[left], n[left], w, rest, more[left])
+    if skirted:
+        return "%s on %s, tucked in: %d triangles, %d corners" % (g.name, body, left.sum(), many)
     t, uv = ut, uuv
     ij = (uv[t].mean(1) * MARKS).astype(int).clip(0, MARKS - 1)
     marks = np.zeros((MARKS, MARKS), np.uint8)
@@ -1188,7 +1216,8 @@ def made(module):
 def one(job):
     module, i, body = job
     try:
-        return dress(made(module)[i], body)
+        g = made(module)[i]
+        return "\n".join([dress(g, body)] + ([dress(g, body, True)] if g.tucked_in and body in WOMEN else []))
     except Exception:
         import traceback
         return "%s\n%s" % (job, traceback.format_exc())

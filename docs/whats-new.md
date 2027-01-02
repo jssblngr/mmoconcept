@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
-## 0.120 · Hooked in the ring · 2 January 2027
+## 0.121 · Hooked in the ring · 2 January 2027
 
 ![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
 
@@ -15,6 +15,29 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **There is more time for each pull,** because one way of eight takes longer to read than one of two. It should be a little harder than it was, and no more.
 - **A click no longer walks you off** while a fish is biting or on your line. **Esc** stops.
 - **Host and players update together.** Travelers keep everything.
+
+## 0.120 · Three more of everybody · 2 January 2027
+
+![Forty-two new faces](art/looks/faces/later.jpg)
+
+- **Eight faces to choose from in the barber's mirror,** where there were five, for every people, men and women.
+- **Forty-two new people:** a skipper, a judge, a harbour stray, a great many grandparents, and a Dwarf whose nose is not his first.
+- **Everything goes on them that goes on the others:** hair, beards, colours, patterns, ornaments and clothes.
+- **Two of the new Frosk women arrive with crowns,** Prim with pearls and Generous with curled horns. The three new Dwarves arrive bearded.
+- **Travelers keep the face they have.** The mirror is aboard the Marigold, so the new ones are for whoever sails in, or sails in again.
+- **Host and players update together.**
+
+## After 0.119 · A new shirt, and faces for the Alder men · 2 January 2027
+
+![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
+
+- **The Alder men have better faces.** They are the same five men, with shorter noses, more of a jaw and a softer look.
+- **Necks are mended,** the Alders’, the Human man’s and the Frosk men’s most of all.
+- **The plain shirt is new,** for everybody, in the colours you have. It is laced at the throat, has a belt, and sits on your own shape.
+- **It is tucked into a skirt,** short or long.
+- **Long hair and plaits lie on your shoulders.** They used to hang in the air over a shirt.
+- **Hands hang beside a skirt,** not in it. The Frosk women’s left ones were gone altogether.
+- **Nobody has to update together.** Travelers keep everything.
 
 ## 0.119 · There was a whole hill · 2 January 2027
 

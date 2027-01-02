@@ -2445,9 +2445,34 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 - Whether a dozen is the right number, and one lesson the right thanks.
 - The floors, the Queen and "Heard anything?", which are next in the review.
 
+## 2 January · A plain shirt made new
+
+*After 0.119, without a new version.*
+
+**Creator direction.** "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome", in place of mending the one there was. And of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?"
+
+**Chosen for the prototype, not yet by the creator.**
+- **One shirt in every colour.** All plain dyes and the healer's linen are the same cut, so a dye stays only a colour. It has a belt and a laced slit, after the sheet it was painted from.
+- **Only the plain shirt is tucked in.** The fine shirt and the quilted coat are cut to hang, and would each need a second shape.
+- **Hair goes half-way down over a cloak** and not all the way. All the way it sinks into the cloth, and not at all it stands out in front.
+
+## 2 January · Eight faces
+
+*Version 0.120.0. [Everybody, with pictures](art/looks/faces/README.md#who-they-are).*
+
+**Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each."
+
+**Chosen for the prototype, not yet by the creator.**
+- **Who the forty-two are, and their names.** For each body the three are a young one, one in the middle and an old one, or near it, and of forebears, builds and tempers the first five didn't have. Names are one word and none is used twice on a body.
+- **They stand after the first five,** as 6, 7 and 8. Nobody who has a face gets another.
+- **What they arrive with.** Each brings hair and colours of their own. The three Dwarves have a beard that isn't one of the first five's: Long, Side whiskers and Tight curls. The Great plait is still nobody's. Of the Frosk women, Prim has the pearls and Generous the curled horns, which nobody arrived with before.
+- **No new crowns, coats, beards or hairstyles.** The faces were asked for, and everything there was goes on them.
+
+**One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
 ## 2 January · Hooked in the ring
 
-*Version 0.120.0. [How fishing plays, and what was measured](crafting/fishing.md)*
+*Version 0.121.0. [How fishing plays, and what was measured](crafting/fishing.md)*
 
 **Creator direction.** "One problem with fishing is that once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off. What if instead of pushing E to hook a fish, you had to put your cursor on top of your character, inside of a ring or something that would fill over a second or so that "hooks" the fish and then starts the mini game with your cursor in the correct position."
 

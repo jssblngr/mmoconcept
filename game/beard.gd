@@ -35,8 +35,8 @@ const STYLES := {
 	14: {"title": "Door knocker", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
 }
 
-# What each face arrives with, 1 to 5. The other peoples come as their faces were made.
-const COMES := {"dwarf_m": [9,14,12,13,11]}
+# What each face arrives with, from 1. The other peoples come as their faces were made.
+const COMES := {"dwarf_m": [9,14,12,13,11,8,5,15]}
 
 # The styles a body can choose, in the order to offer them. 0 is always first.
 static func styles(body: String) -> Array:

@@ -10,7 +10,8 @@ const Archive = preload("res://archive.gd")
 const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
 const Tailoring = preload("res://tailoring.gd")
-
+const Tone = preload("res://tone.gd")
+const Hair = preload("res://hair.gd")
 const Under = preload("res://under.gd")
 var failures := 0
 
@@ -35,6 +36,10 @@ func reread(d: Dictionary) -> Dictionary:
 
 func corners(piece: MeshInstance3D) -> int:
 	return piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
+
+# The head as it was made, before under.gd ended its neck on the shoulders.
+func whole_head(rig: Skeleton3D) -> int:
+	return rig.get_node("Face").get_meta("whole").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 
 func lowest(piece: MeshInstance3D) -> float:
 	var arrays := piece.mesh.surface_get_arrays(0)
@@ -286,7 +291,10 @@ func run():
 		check(rig.has_node("Face"),body+" with a face of today")
 		var outfit: MeshInstance3D = rig.get_node("Outfit")
 		var paint: ShaderMaterial = outfit.material_override
-		check(paint and paint.shader.resource_path.ends_with("painted_gear.gdshader") and hue(paint,"shirt")==Tailoring.DYES.flax and paint.get_shader_parameter("garments")!=null,body+" dyed")
+		check(paint and paint.shader.resource_path.ends_with("painted_gear.gdshader") and hue(paint,"trousers")==Tailoring.DYES.slate and paint.get_shader_parameter("garments")!=null,body+" dyed")
+		# The shirt is a piece of its own, over the bare body (worn.gd).
+		var shirt: MeshInstance3D = rig.get_node_or_null("WornShirt")
+		check(shirt and shirt.material_override.get_shader_parameter("dye")==Tone.ink4(Color(Book.ITEMS.flax.dye)) and bound(shirt,rig),body+" in the shirt they chose")
 		var n: int = outfit.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 		check(n<rig.get_meta("painted_mesh").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size(),body+" without the old head")
 		for field in [Guise.FACE,Guise.HAIR,Guise.BEARD,Guise.ORNAMENT]:
@@ -297,6 +305,21 @@ func run():
 				for piece in ["Face","FaceHair","Hair","Beard","Ornament"]:
 					if rig.has_node(piece):
 						check(bound(rig.get_node(piece),rig),"%s %s %d hangs on bones that are there" % [body,Guise.FIELDS[field],value])
+				if field==Guise.HAIR and value in [6,7,8,11,13,16,17,20,24,28]:
+					# Made on the painted cloak, and laid again on what is worn (hair.gd, tools/looks/hair_shirt.py).
+					var hair: MeshInstance3D = rig.get_node("Hair")
+					var lies := hair.find_blend_shape_by_name("Shirt")
+					check(lies>=0 and hair.get_blend_shape_value(lies)==1.0,"%s %s lies on the shirt" % [body,Hair.STYLES[value].title])
+					Guise.Face.tuck(rig,true)
+					check(lies<0 or hair.get_blend_shape_value(lies)==0.0 and hair.get_blend_shape_value(0)==1.0,"%s %s goes under a hat as it always did" % [body,Hair.STYLES[value].title])
+					Guise.Face.tuck(rig,false)
+					actor.dress("fern","","flax","slate","hide")
+					var cloaked: MeshInstance3D = actor.skeleton.get_node("Hair")
+					check(lies<0 or is_equal_approx(cloaked.get_blend_shape_value(lies),Hair.ON_A_CLOAK),"%s %s lies on a cloak" % [body,Hair.STYLES[value].title])
+					actor.dress("","","plate_chest","slate","hide")
+					check(lies<0 or is_equal_approx(actor.skeleton.get_node("Hair").get_blend_shape_value(lies),Hair.STANDS_OFF.plate_chest),"%s %s lies on plate" % [body,Hair.STYLES[value].title])
+					actor.dress("","","flax","slate","hide")
+					rig = actor.skeleton
 		for cut in cuts:
 			actor.dress(cut,"crown","rust","oat","surf")
 			rig = actor.skeleton
@@ -318,11 +341,16 @@ func run():
 				rig = actor.skeleton
 				var clothed := corners(rig.get_node("Outfit"))
 				var neck := corners(rig.get_node("Face"))
-				check(not rig.has_node("Under"),body+" has nothing to show in all their clothes")
+				var shows := corners(rig.get_node("Under"))
+				var hands := has_bone(rig.get_node("Under"),rig,"Middle3L")
+				check(hands and not has_bone(rig.get_node("Outfit"),rig,"Middle3L"),body+" has their own hands out of the sleeves")
 				actor.dress("","","","","")
 				check(rig.has_node("Under") and bound(rig.get_node("Under"),rig),"%s %d is there without them" % [body,face])
-				check(corners(rig.get_node("Outfit"))<clothed/2,"%s %d has taken them off" % [body,face])
-				check(corners(rig.get_node("Face"))<neck,"%s %d with a neck that ends on the shoulders" % [body,face])
+				# Of the painted clothes only boots are left on anybody, and some have none.
+				check(corners(rig.get_node("Outfit"))==3 and (clothed>3)!=(body in Under.BAREFOOT),"%s %d has taken them off" % [body,face])
+				# Trousers are of this figure too. Bare feet show as well, and a tail.
+				check(shows<corners(rig.get_node("Under"))*(.7 if body in Under.BAREFOOT else .55 if rig.find_bone("Tail1")>=0 else .5),"%s %d shows little of it in all their clothes: %d of %d" % [body,face,shows,corners(rig.get_node("Under"))])
+				check(corners(rig.get_node("Face"))<whole_head(rig) and corners(rig.get_node("Face"))==neck,"%s %d with a neck that ends on the shoulders, in a shirt or out of it" % [body,face])
 				var gap := off_neck(rig,body)
 				check(gap.x<.001 and gap.y<.002,"%s %d ends on the neck, not %.1f mm below it and %.1f mm off" % [body,face,gap.x*1000,gap.y*1000])
 				if Guise.kind_of(body):
@@ -341,7 +369,8 @@ func run():
 				actor.set_guise(next)
 				var legs := corners(rig.get_node("Under"))
 				actor.dress("","","rust","","")
-				check(corners(rig.get_node("Under"))<legs and corners(rig.get_node("Face"))==neck,"%s %d only the legs" % [body,face])
+				# Trousers without boots are of the body's own figure, so on bare feet there is less of it than with them on.
+				check(corners(rig.get_node("Under"))<legs and (corners(rig.get_node("Under"))>shows or body in Under.BAREFOOT) and corners(rig.get_node("Face"))==neck,"%s %d only the legs: %s" % [body,face,[corners(rig.get_node("Under")),legs,shows,corners(rig.get_node("Face")),neck]])
 				actor.dress("","","","oat","")
 				var hose := kinds(rig.get_node("Under"))
 				check(hue(rig.get_node("Under").material_override,"trousers")==Tailoring.DYES.oat and 2 in hose and not 1 in hose,body+" in trousers alone")
@@ -352,11 +381,10 @@ func run():
 				actor.dress("","","","oat","surf")
 				check((3 in kinds(rig.get_node("Under")))!=(body in Under.BAREFOOT),body+" with trousers that go into them")
 				actor.dress("","","rust","oat","surf")
-				check(rig.get_node("Face").mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]==null,"%s %d has no fade on a dressed head" % [body,face])
-				check(not rig.has_node("Under") and corners(rig.get_node("Outfit"))==clothed and corners(rig.get_node("Face"))==neck,"%s %d dressed again" % [body,face])
+				check(corners(rig.get_node("Under"))==shows and corners(rig.get_node("Outfit"))==clothed and corners(rig.get_node("Face"))==neck,"%s %d dressed again" % [body,face])
 		if Under.made(body):
 			var by := Under.seam(body)
-			check([by.line,by.reach,by.hold,by.normal].all(func(list): return list.size()==72) and ([by.tones] if Guise.kind_of(body) else [by.tones,by.meets]).all(func(list): return list.size()==5 and list.all(func(one): return one.size()==72)),body+" is told where the head goes all round")
+			check([by.line,by.reach,by.hold,by.normal].all(func(list): return list.size()==72) and ([by.tones] if Guise.kind_of(body) else [by.tones,by.meets]).all(func(list): return list.size()==Guise.LISTS.faces[body].size() and list.all(func(one): return one.size()==72)),body+" is told where the head goes all round")
 			actor.dress("","","","","")
 			rig = actor.skeleton
 			var under: MeshInstance3D = rig.get_node("Under")
@@ -373,9 +401,9 @@ func run():
 			actor.dress("ember","","","","")
 			check(actor.skeleton.get_node("Under").material_override.get_shader_parameter("deep_linen")>0,body+" and behind under a long one")
 			actor.dress("","","rust","","")
-			check((5 in kinds(actor.skeleton.get_node("Under")))==(body!="fen_f") and not has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Middle3L"),body+" with a whole hem to the tunic, and their own hands")
+			check(not 5 in kinds(actor.skeleton.get_node("Under")) and has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Middle3L"),body+" with no painted tunic under the shirt, and their own hands")
 			if Guise.people(body)=="fen":
-				check(has_bone(actor.skeleton.get_node("Outfit"),actor.skeleton,"Tail5") and not has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Tail5"),body+" has one tail, out of the tunic")
+				check(has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Tail5") and not has_bone(actor.skeleton.get_node("Outfit"),actor.skeleton,"Tail5"),body+" has one tail, out from under the shirt")
 			for worn in [["","","","oat","surf"],["","","","","surf"],["","","","oat",""]]:
 				actor.dress(worn[0],worn[1],worn[2],worn[3],worn[4])
 				check(between_legs(actor.skeleton.get_node("Under"),actor.skeleton)==0,"%s has %d triangles between the legs in %s" % [body,between_legs(actor.skeleton.get_node("Under"),actor.skeleton),worn])

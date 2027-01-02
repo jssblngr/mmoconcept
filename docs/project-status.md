@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.120.0
+# Thrice Owed · POC 0.121.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.120 · Hooked in the ring · 2 January
+## 0.121 · Hooked in the ring · 2 January
 
 **Creator direction.** "once you hook a fish, your cursor is usually outside of the center of your character. It's a quick thing to fix but feels off." So a ring on the character that fills "over a second or so" in place of E, and "an 8 way direction minigame", "just marginally more challenging".
 
-**On the branch `claude/beautiful-mccarthy-0hb769`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111. Archive 36 and tile check `d86ef9b6f557` as in 0.119.0. Nothing about a traveller is saved differently.
+**On the branch `claude/beautiful-mccarthy-0hb769`,** not on `main` yet. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.121.0`, protocol 112. Archive 36 and tile check `d86ef9b6f557` as in 0.120.0. Nothing about a traveller is saved differently.
 
 ![The ring fills, and then the fish pulls one of eight ways](art/making/fishing_ring.jpg)
 
@@ -16,7 +16,37 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Stirring in circles** landed everything at first. An answer now has to be held for a fifth of a second.
 - **Fishing pays somewhat less,** because every fish takes a few seconds longer: 11 to 16 glints in a newcomer’s first hour, where it was 15 to 17.
 - **To watch on a Mac:** whether the ring is understood at once, and whether slantwise can be told from straight, above all on a trackpad.
-- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0120--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0120--hooked-in-the-ring)
+- [How it plays, and the numbers](crafting/fishing.md) · [Choices](decisions.md#2-january--hooked-in-the-ring) · [How it works](technical-architecture.md#0121--eight-ways-to-pull) · [Tests and a Mac route](playtesting.md#0121--hooked-in-the-ring)
+
+## 0.120 · Three more of everybody · 2 January
+
+**Creator direction.** "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Of the first pictures: "some of those necks are way messed up." They were the ones [the next section](#after-0119--a-new-shirt-and-faces-for-the-alder-men--2-january) mends, so this is built on top of it, and the three new Alder men got the jaw and the neck the first five got there.
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.120.0`, protocol 111, archive 36 and tile check `d86ef9b6f557`, the last two as in 0.119. Older saves open as they are.
+
+![Forty-two new faces](art/looks/faces/later.jpg)
+
+- **Forty-two new faces,** 6, 7 and 8 for all fourteen bodies, made the way the first seventy were. [Who they are](art/looks/faces/README.md#who-they-are).
+- **All that goes on a face goes on them:** hair, beards, crowns, colours, patterns, ornaments, clothes, hats and helms.
+- **Nobody who has a face gets another,** and the seventy there were stay as they are.
+- **For the creator to say:** whether these are the right forty-two, their names, and what the Dwarves and two of the Frosk women arrive with.
+- [Choices](decisions.md#2-january--eight-faces) · [How it works](technical-architecture.md#0120--three-more-faces-for-everybody) · [Tests and a Mac route](playtesting.md#0120--three-more-of-everybody)
+
+## After 0.119 · A new shirt, and faces for the Alder men · 2 January
+
+**Creator direction.** "Male alder faces are all pretty ugly. Also their necks are jacked up still." Then the Human man's and the Alder woman's necks as well. Of the plain shirt: "yeah the shirt model looks awful", and "rebuilding the shirt from scratch for all models is going to be more efficient and produce a better outcome". Of the skirts: "Can we change it so that the shirt is tucked into the waist of the skirts?" Of plaits: "can we fix this hairstyle so it's not floating all silly like that?"
+
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.119.0, no save, and nobody has to update together.
+
+![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
+
+- **The five Alder men were made again.** They had missed what later faces got: [what was done](art/looks/faces/README.md). Their beards were grown again on the new jaws, which the old ones stood up to 13 mm off.
+- **Necks:** the Alder man's, the Human man's, the Alder woman's and the Halfling woman's. No collar leaves pale chips of throat out any more, on anybody. The Frosk man's collar lies down under his throat, which used to come through it, and the fine shirt has no painted skin in its open neck.
+- **One plain shirt for all fourteen bodies,** under every plain dye and the healer's linen. It goes into the waistband of both skirts.
+- **Long hair lies on what is worn:** all the way down on a shirt, part of the way over a cloak, plate or a tabard. Ribbons and beads go along.
+- **Hands hang outside the clothes.** "the frosk woman from your sheet has her left hand hidden inside the skirt": hers, and a little of everybody's left one. A flap on her left sleeve is gone too.
+- **Still open:** the fine shirt and the quilted coat hang over a skirt as before. The Frosk man's throat still comes through the collars of the quilted coat, the leather and the mail, as it did before. Under a cloak the Alder man's and the Minou man's shirts stand open at the throat.
+- [How it was made, and its flaws](clothing.md#the-plain-shirt) · [Tests and a Mac route](playtesting.md#after-0119--a-new-shirt-and-faces-for-the-alder-men)
 
 ## 0.119 · There was a whole hill · 2 January
 

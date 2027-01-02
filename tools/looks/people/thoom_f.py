@@ -67,4 +67,16 @@ PEOPLE = {
     5: dict(who="A bullfrog, past 70", form=vary(vary(BULL, **HER), wide=12.6, high=5.5, deep=5.6, drum=dict(r=1.6), mouth=dict(arch=2.4, sag=.15, peak=-.55),
                                              eye=dict(high=34, low=22, tilt=-7, lid=.85, gaze=(28, -4))), age=.85, smile=.9, seed=5,
             hide="Persimmon", pattern="Dipped", mark="Rust", eyes="Amber", comes={}),
+    # Can't keep a secret, or still, and is about to tell you why that is all right.
+    6: dict(who="A bullfrog, about 22", form=vary(vary(BULL, **HER), wide=11.4, long=9.2, back=8.4, high=5.9, deep=5.0, tip=3.9, chin=3.0, drum=dict(r=1.5), mouth=dict(corner=-2.6, arch=2.7, sag=.15, peak=-.70),
+                                             eye=dict(at=(6.9, 6.9, 1.9), r=3.9, high=6, low=18, tilt=-5, gaze=(25, 5))), age=.08, smile=1.0, lift=.25, seed=6,
+            hide="Mint", pattern="Rings", mark="Teal", eyes="Ruby", comes={}),
+    # Counts the spoons before you come, and again when you have gone.
+    7: dict(who="A common frog, about 50", form=vary(vary(COMMON, **HER), wide=9.6, long=12.4, back=8.2, high=6.1, deep=4.0, tip=3.2, chin=2.5, blunt=1.9, mouth=dict(corner=-2.9, arch=.3, sag=.10, peak=.15),
+                                             eye=dict(at=(5.5, 6.4, 2.0), r=3.35, high=30, low=14, tilt=-2, gaze=(33, -3))), age=.5, smile=0, seed=7,
+            hide="Duckweed", pattern="Bands", mark="Ink", eyes="Lime", crown=31, comes={}),
+    # Has fed half the delta from one pot, and will hear no more about it.
+    8: dict(who="A horned frog, about 45", form=vary(vary(HORNED, **HER), wide=13.9, long=10.0, high=6.6, deep=6.2, chin=4.6, drum=dict(r=0), mouth=dict(corner=-2.6, arch=1.3, sag=.15, peak=-.25),
+                                             eye=dict(r=3.2, high=16, low=20, tilt=-10, gaze=(29, 2))),
+            age=.45, smile=.9, seed=8, bumps=.45, size=1.3, hide="Newt", pattern="Dipped", mark="Bark", eyes="Turquoise", crown=35, comes={}),
 }

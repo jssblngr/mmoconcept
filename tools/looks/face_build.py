@@ -53,7 +53,7 @@ def bones(name):
             p += w[:, None] * np.array([way[0] * side, way[1], way[2]])
     # The crown a little lower, as the painted people have it, and a neck that fits inside the collar.
     if "neck" in BODIES[body_of(name)]:
-        return p, M.eyes(v)
+        return jawed(name, p, c), M.eyes(v)
     p[:, 1] -= .55 * np.exp(-((c - [0, 10.5, -6]) ** 2).sum(1) / 5.5 ** 2)
     low = F.step(-c[:, 1], 10.5, 14)
     wide = 6.7 + 2.4 * F.step(-c[:, 1], 14.5, 20) * F.step(c[:, 2], -12, -7)
@@ -65,6 +65,28 @@ def bones(name):
     p[:, 1] -= 3.0 * hem
     p[:, 2] -= .8 * hem
     return p, M.eyes(v)
+
+
+# The lower edge of the jaw on the average man, from the nape round to the chin: how far forward, how high.
+JAW = ([-15, -10.5, -8.5, -7.0, -5.6, -4.0, -2.0, 0, 2.0], [-5.5, -4.6, -5.0, -6.2, -8.0, -9.4, -10.4, -11.2, -11.7])
+
+
+def jawed(name, p, c):
+    """A neck that leaves the head from under the jaw and not in one line with it ("jaw" in BODY, or a person's own): how wide
+    and how deep it is there, of what it was. Without it a slim jaw runs straight down into the collar, and has no corner."""
+    how = {**BODIES[body_of(name)].get("jaw", {}), **H.trait(name, "jaw", {})}
+    if not how:
+        return p
+    below = np.interp(c[:, 2], *JAW) - c[:, 1]
+    w = F.step(below, how.get("from", .1), how.get("soft", 2.2))
+    ring = (np.abs(c[:, 1] + 12.5) < 1.2) & (w > .5)
+    mid = np.array([0, (p[ring, 2].max() + p[ring, 2].min()) / 2])
+    p = p.copy()
+    p[:, 0] *= 1 + (how["wide"] - 1) * w
+    z = p[:, 2] - mid[1]
+    # The throat goes back further than the nape comes forward, or the head would slide off its neck.
+    p[:, 2] = mid[1] + z * (1 + (np.where(z > 0, how["deep"], how.get("nape", 1)) - 1) * w)
+    return p
 
 
 def ears(c):

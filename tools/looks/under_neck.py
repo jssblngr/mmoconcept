@@ -12,7 +12,7 @@ from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-from gear_mend import NECKS, let_out, surfaces  # noqa: E402
+from gear_mend import FOOT, NECKS, let_out, surfaces  # noqa: E402
 from lib import A as ART, doc  # noqa: E402
 from under_fit import smooth  # noqa: E402
 
@@ -76,6 +76,7 @@ def head_of(body, f):
     move = bones(ART / (body + "_gear.glb")) - bones(path)
     if body in NECKS:
         p = let_out(p, 1 - h, **NECKS[body])
+    p = p + (1 - h)[:, None] * FOOT.get(body, (0, 0, 0))
     return p + h[:, None] * move[0] + (1 - h)[:, None] * move[1], t, uv, h
 
 
@@ -291,6 +292,10 @@ def join(p, tris, corner, sheet, w, head, chest, arm, heads, pit, k):
     tris, corner, skin, flat = sliced(tris, corner, over, sheet)
     first = len(p)
     p, w, arm = joined(p, skin), joined(w, skin), joined(arm, skin)
+    # Skin from under a jaw that was drawn in past the middle of the neck would lie across it, inside.
+    within = (arm < .5) & (polar(p, mid)[1] < .020 * k) & (p[:, 1] > pit) & (not heads.straight)
+    out_ = ~within[tris].any(1)
+    tris, corner = tris[out_], corner[out_]
     rim = np.unique(tris[tris >= first])
     rim = rim[(p[rim, 1] < top_ - .001 * k) & (arm[rim] < .5)]
     turn, far = polar(p, mid)

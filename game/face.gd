@@ -89,6 +89,7 @@ static func swap(skeleton: Skeleton3D,body: String,face: int):
 			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
 			if geared:
 				broaden(skeleton,"%s_%d" % [body,face],body)
+				set_foot(skeleton,"%s_%d" % [body,face],body)
 				unfold(skeleton,"%s_%d" % [body,face],body)
 			else:
 				mend(skeleton,body)
@@ -213,21 +214,55 @@ static func broaden(skeleton: Skeleton3D,name: String,body: String):
 		_bodies[name+"_broad"] = weakref(broad)
 	head.mesh = broad
 
-static func let_out(whole: ArrayMesh,skin: Skin,by: Dictionary) -> ArrayMesh:
+# The painted Alder man holds his head well forward, and in the clothes he wears it sits this much further back over his
+# chest. The foot of his neck stayed behind: the neck was bent, and came out in front. Here the foot goes back with the head.
+# tools/looks/gear_mend.py has the same numbers.
+const FOOT := {"elf_m": Vector3(0,0,.0293)}
+
+static func set_foot(skeleton: Skeleton3D,name: String,body: String):
+	if not FOOT.has(body):
+		return
+	var head: MeshInstance3D = skeleton.get_node("Face")
+	var was: WeakRef = _bodies.get(name+"_foot")
+	var set: ArrayMesh = was.get_ref() if was else null
+	if set==null:
+		set = footed(head.mesh,head.skin,FOOT[body])
+		_bodies[name+"_foot"] = weakref(set)
+	head.mesh = set
+
+# How much of each place follows the chest.
+static func held(arrays: Array,skin: Skin) -> PackedFloat32Array:
 	var chest := range(skin.get_bind_count()).filter(func(i): return skin.get_bind_name(i)=="Chest")
-	var arrays := whole.surface_get_arrays(0)
-	var shapes := whole.surface_get_blend_shape_arrays(0)
-	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
-	var n := bones.size()/at.size()
+	var out := PackedFloat32Array()
+	out.resize(arrays[Mesh.ARRAY_VERTEX].size())
+	var n := bones.size()/out.size()
+	for i in bones.size():
+		if bones[i] in chest:
+			out[i/n] += weights[i]
+	return out
+
+static func footed(whole: ArrayMesh,skin: Skin,by: Vector3) -> ArrayMesh:
+	var arrays := whole.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var much := held(arrays,skin)
 	var moved := {}
 	for i in at.size():
-		var held := 0.0
-		for k in n:
-			if bones[i*n+k] in chest:
-				held += weights[i*n+k]
+		if much[i]>0.0:
+			moved[i] = by*much[i]
+			at[i] += moved[i]
+	arrays[Mesh.ARRAY_VERTEX] = at
+	return again(whole,arrays,moved)
+
+static func let_out(whole: ArrayMesh,skin: Skin,by: Dictionary) -> ArrayMesh:
+	var arrays := whole.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var all := held(arrays,skin)
+	var moved := {}
+	for i in at.size():
+		var held := all[i]
 		var p := at[i]
 		# All that follows the chest is neck, and the nape and the sides below the ears, but
 		# nothing of the jaw.
@@ -249,6 +284,11 @@ static func let_out(whole: ArrayMesh,skin: Skin,by: Dictionary) -> ArrayMesh:
 		moved[i] = at[i]-p
 	arrays[Mesh.ARRAY_VERTEX] = at
 	arrays[Mesh.ARRAY_NORMAL] = normals
+	return again(whole,arrays,moved)
+
+# The same head with some of its places moved, under a raised hood too.
+static func again(whole: ArrayMesh,arrays: Array,moved: Dictionary) -> ArrayMesh:
+	var shapes := whole.surface_get_blend_shape_arrays(0)
 	if whole.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED:
 		for shape in shapes:
 			var to: PackedVector3Array = shape[Mesh.ARRAY_VERTEX]

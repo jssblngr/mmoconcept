@@ -1,8 +1,8 @@
 # Looks · how a traveller is made their own
 
-**Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
+**Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. On 2 January: "I'd like you to add 3 new faces for each race and gender, for a total of 8 options for each." Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Seventy new faces, five for each body, are in the mirror too. The Dwarf men had two more rounds, which gave Dour his frown and his weather, and the Minou one, which opened their eyes. The Frosk's ten came last, in three kinds of frog, with crowns for the women. Hair is in the mirror as well, on the painted heads and the new ones. So are [beards](art/looks/beards/README.md), on the new ones.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Seventy new faces, five for each body, are in the mirror too, and since 0.120 [forty-two more](art/looks/faces/README.md#who-they-are), eight for each. The Dwarf men had two more rounds, which gave Dour his frown and his weather, and the Minou one, which opened their eyes. The Frosk's ten came last, in three kinds of frog, with crowns for the women. Hair is in the mirror as well, on the painted heads and the new ones. So are [beards](art/looks/beards/README.md), on the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
@@ -22,7 +22,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 
 | Field | What it picks |
 | --- | --- |
-| face | Which [new head](art/looks/faces/README.md), 1 to 5 |
+| face | Which [new head](art/looks/faces/README.md), 1 to 8 |
 | skin | Skin colour, or a Fen's coat colours |
 | hair | Hairstyle, or a Frosk woman's crown. 0 is the style the face comes in |
 | tone | Hair or crown colour. A crown matches the skin until it is given one |
@@ -49,7 +49,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 **A Thoom's or a Fen's new head brings its colours along.** A person's face sets the colour of their hands. A Thoom's or Fen's comes with a hide or coat, markings, eyes and perhaps a crown, and hands, feet and tail wear the same (`Guise.full`). Whatever the player picks comes first. The game is ready for these heads. None is made yet: it was tried with the painted heads cut out as stand-ins.
 
 - In `game/art/painted/faces`, for each face: `<body>_<n>.glb` (one mesh, on Head, Chest and a Fen's EarL and EarR), `_color.jpg`, `_relief.jpg` and `_look.png`. The look has the same four channels as the painted figure's, and the same shader colours both.
-- For each body: `<body>_cut.png`, `<body>_portraits.jpg`, and `<body>_face_<pattern>.jpg` for all eight patterns, which its five faces share.
+- For each body: `<body>_cut.png`, `<body>_portraits.jpg`, and `<body>_face_<pattern>.jpg` for all eight patterns, which all its faces share.
 - `<body>.json` has for each face what `looks.json` has for the figure: `skin`, `eyes`, `mark`, `pale`, and `shade` (Thoom) or `tones` (Fen). `hang` may move the crown. `comes` says what it brings, by number from [guises.json](../game/data/guises.json): `{"skin": 5, "pattern": 3, "mark": 0, "eyes": 9, "hair": 32, "tone": 4}`. Leave out what stays as painted.
 - The painted Fen man's glass eyes and whiskers are hidden under a new head, which has its own.
 

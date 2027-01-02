@@ -1192,7 +1192,7 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **Sending people** is `["gm","send","0:3 Thorn"]`, or `*` for everybody near. The place is looked up by its number as for anybody (`landmark`), so nothing else can be named. Who is near, the server decides again. 24 people at each of the places on the list land clear of each other and of the walls (`tests/teleport.gd`), in under 10 ms.
 - **Choosing somebody** is the Travelers page with `picking` on ([shared.gd](../game/shared.gd) `pick`): the next name picked there brings the panel back.
 
-## 0.120 · Eight ways to pull
+## 0.121 · Eight ways to pull
 
 All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [fishing_view.gd](../game/making/fishing_view.gd) (the picture, and what the cursor means). [How it plays](crafting/fishing.md)
 
@@ -1202,7 +1202,17 @@ All in [fishing.gd](../game/making/fishing.gd) (the rules, on the server) and [f
 - **An answer is held:** `HOLD` seconds within `NEARLY` of the way (32 degrees, so neighbours overlap a little), without moving more than `STEADY` (13 degrees) from where it was when it began. A cursor that only goes round passes every way in turn and answers none.
 - **Never the same way twice running,** because the cursor would be there already.
 - **A click is the work’s while it needs the cursor.** `pointing()` in [view.gd](../game/making/view.gd) is false for everything else. While it is true, [coast.gd](../game/coast.gd) doesn't let a left click set off walking. Esc and a click while walking do what they always did.
-- **Over the wire** the side, two bits, became the pull, four. `mine()` has the ring as a third value. That is why the protocol is 111.
+- **Over the wire** the side, two bits, became the pull, four. `mine()` has the ring as a third value. That is why the protocol is 112.
+
+## 0.120 · Three more faces for everybody
+
+Nothing new runs in the game. A face is a number in the [guise](#060--looks), a byte each over the wire and the number itself in a save, and `Guise.offers` reads how many there are from `faces` in [guises.json](../game/data/guises.json). `PROTOCOL` changed because a server that doesn't know face 7 would put its owner back to face 1.
+
+- **What each face has of its own:** its model and pictures in `faces/`, its entry in `faces/<body>.json`, an entry in `tones` and `meets` of `under/<body>.json` for where its neck meets the bare body ([later_faces.py](../tools/looks/later_faces.py)), and for men a shape `Face<n>` in every beard. A Minou also has a skull for hats in [headgear.gd](../game/headgear.gd).
+- **What is shared stays as it was.** Necks, collars, helms, hoods, coifs and the mean man that beards grow on are still measured from the first five. Made again from eight they would all have moved by a little, and everybody's clothes with them. So every older face, beard and garment draws as it did, but for two: the Knott's helm is a hair wider at the cheeks, and the Alder men's beards were grown again after [their jaws](art/looks/faces/README.md) changed.
+- **`Under.of_face`** picks a face's entry from such a list. It used to stop at the fifth.
+- **The mirror** holds eight in one row: 499 of the 572 pixels there are.
+- **To add more:** [the steps](art/looks/faces/README.md#making-faces-for-a-new-body).
 
 ## 0.119 · The lost barley
 

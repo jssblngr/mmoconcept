@@ -86,7 +86,7 @@ def shoulder_plait(g, length=.43):
     n = g.out(to[0], to[1] * s)[0]
     def pull(p, d):
         # Down the side of the neck to the shoulder, over it, and then straight down before it.
-        ahead = step(.055 * s, .125 * s, d) * step(-.105 * s, -.035 * s, p[2] - g.h.C[2]); return np.array([-side * 9. * step(.10 * s, .20 * s, d), 0, -58.]) * ahead
+        ahead = step(.055 * s, .125 * s, d) * step(-.105 * s, -.035 * s, p[2] - g.h.C[2]); return np.array([-side * (30. if g.shirted else 9.) * step(.10 * s, .20 * s, d), 0, -58.]) * ahead
     hang = g.hang(goal + n * .006 * s, n * .30 + np.array([side * .30, -1, -.10]), length * s, clear=.023, weight=22., pull=pull)
     rope(g, hang, .0225 * s, every=.38, segs=17, tip=.066, sway=.16)
     binding(g, hang[1], hang[3] - hang[0], .0180 * s, .015 * s); g.mark("knot", hang[1], n, DOWN, .0180 * s)
@@ -235,7 +235,7 @@ def cloud(g, c, out, size, n=62, tall=1., wide=1., sway=.18, shade=1.):
     V = np.array(V); V[(m) * (k + 1):] = V[:k + 1]; g.add(V, T, Q, U, shade=np.array(S), sway=np.full(len(V), sway * .8))
     for i in range(n):
         z = 1 - 2 * (i + .5) / n; a = i * 2.39996; d = np.array([np.sqrt(1 - z * z) * np.cos(a), z, np.sqrt(1 - z * z) * np.sin(a)]); P = at(d * g.rng.uniform(.84, .95)); gap, _n, _q = g.near(P)
-        if gap < .004 * s: continue
+        if g.again(gap < .004 * s): continue
         sz = size * g.rng.uniform(.62, .86); g.card(P, unit(unit(P - c) + g.rng.normal(0, .24, 3)), unit(g.rng.normal(0, 1, 3)), sz, sz, "coil", shade=shade * g.rng.uniform(.96, 1.14), bend=.30, sway=sway)
 
 
