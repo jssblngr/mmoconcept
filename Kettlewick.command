@@ -34,8 +34,8 @@ if [ "$mode" = phone ] || [ "$mode" = pad ]; then
     # Playing alone, with the save F5 uses.
     shape="1280x590 points=393" label=Phone
     if [ "$mode" = pad ]; then shape="1180x820 points=820" label=Pad; fi
-    echo "Opening it as on an i${label}. Hold the mouse to run, Logs are in $visit"
-    exec "$engine" --resolution "${shape% *}" --max-fps 60 -- touch "${shape#* }" >"$visit/phone.log" 2>&1
+    echo "Opening it as on an i${label}. Hold the mouse down and push to run. Logs are in $visit"
+    exec "$engine" --resolution "${shape% *}" -- touch "${shape#* }" >"$visit/phone.log" 2>&1
 fi
 
 if [ "$mode" = crowd ]; then

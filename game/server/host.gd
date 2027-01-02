@@ -397,7 +397,7 @@ func authenticate(peer: int,data: PackedByteArray):
 			var theirs: String = version.left(24) if version is String else "unknown"
 			var text := "This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()]
 			# One of them was made from the source since (F5 on main), and has no number of its own yet.
-			if version==Protocol.version():
+			if theirs==Protocol.version():
 				text = "This game and the server are both called %s, but one of them is newer than what was published (protocol %s here, %d there). Ask your host for the matching download." % [theirs,str(int(protocol)) if protocol is float else "unknown",Protocol.PROTOCOL]
 			return deny(peer,"version",text,{"version":Protocol.version()})
 		if msg.get("map")!=Protocol.map_digest():
