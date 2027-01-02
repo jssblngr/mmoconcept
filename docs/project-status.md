@@ -16,6 +16,19 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **For the creator to say:** the places, above all the two furthest out, and whether anybody in the world should ever mention a book.
 - [Choices](decisions.md#2-january--books-left-lying-about) · [How it works](technical-architecture.md#after-0125--books-left-lying-about) · [Tests and a Mac route](playtesting.md#after-0125--books-left-lying-about)
 
+## After 0.125 · Two new child faces · 2 January
+
+**Creator direction.** "Two new child faces", asked which should come next for the orphans.
+
+**Built and tested on Linux, not tried on a Mac or a phone.** Looks only: it changes no protocol, archive, tile or save.
+
+![The seven children there are](art/looks/npcs/children.jpg)
+
+- **Three faces go round seven children** in place of one. A girl's of about eleven is Ilse's and Mina's. A round one of about seven, with freckles and ears that stand out, is Fitch's and Osbert's. Tibb, Dot and Hew have Tibb's.
+- **Hair, skin, eyes, height and clothes** are as they were.
+- **For the creator to say:** whether Dot should have the girl's face too.
+- [Who has which, and how they are made](art/looks/npcs/README.md#the-school) · [Choices](decisions.md#2-january--two-new-child-faces) · [Tests and a Mac route](playtesting.md#after-0125--two-new-child-faces)
+
 ## After 0.125 · You can't be both · 2 January
 
 **Creator direction.** "no solo - let's build this for production. I trust you to look at the numbers and build a first version with deep consideration of player exploits and abuses. My main ask is that we don't encourage every single fighter to carry their own ember. It should be nearly useless without being heavily aimed at being a healer. Similarly, healers should struggle to become good at fighting." And: "make it clear to the players that what they are training is going to pull from their other experience. Maybe highlighting that skill inside the ledge with a warning or something?"
@@ -108,7 +121,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
 - **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
 - **Not in this version:** the manual says that training one way makes you forget the far side. The game does that [since](#after-0125--you-cant-be-both--2-january).
-- **For the creator to say:** whether the children should have faces of their own. The books' font is allowed.
+- **For the creator to say** then: whether the children should have faces of their own. They have [three](#after-0125--two-new-child-faces--2-january) between them since. The books' font is allowed.
 - [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## After 0.124 · One button for a release · 2 January

@@ -12,6 +12,13 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Nobody has made a list of where they are.** They lie where somebody put them down. Press **E**, read, and leave it for whoever comes next.
 - **Host and players update together.**
 
+## After 0.125 · Two new child faces · 2 January 2027
+
+![The seven children there are](art/looks/npcs/children.jpg)
+
+- **The children at the school no longer share one face.** Ilse and Mina have a new one, and so have Fitch and Osbert.
+- **Nobody has to update together** for this.
+
 ## After 0.125 · You can't be both · 2 January 2027
 
 ![The ledger at home, asking, and as it goes on](art/turning/ledger.jpg)

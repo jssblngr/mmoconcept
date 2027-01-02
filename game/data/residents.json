@@ -874,7 +874,7 @@
 			],
 			"look": {
 				"body": "child_m",
-				"head": "tibb",
+				"head": "fitch",
 				"hair": 2,
 				"tone": 6,
 				"skin": 2,
@@ -901,7 +901,7 @@
 			],
 			"look": {
 				"body": "child_m",
-				"head": "tibb",
+				"head": "ilse",
 				"hair": 7,
 				"tone": 5,
 				"skin": 1,
@@ -922,7 +922,7 @@
 			"title": "Osbert  ·  At school",
 			"look": {
 				"body": "child_m",
-				"head": "tibb",
+				"head": "fitch",
 				"hair": 10,
 				"tone": 1,
 				"skin": 9,
@@ -974,7 +974,7 @@
 			],
 			"look": {
 				"body": "child_m",
-				"head": "tibb",
+				"head": "ilse",
 				"hair": 6,
 				"tone": 8,
 				"skin": 3,

@@ -3788,6 +3788,23 @@ Protocol 118, archive 37, tile check `e5a53a0fd4b9`, version 0.125.0 as before. 
 - **`tools/books.sh`,** a quarter of a minute: a real server and two real clients. Mara reads one to the end and another halfway. Thorn's client claims all twenty without going anywhere. In the saves afterwards stands one book, in Mara's.
 - **`tests/books_views.gd`** draws every opening.
 
+## After 0.125 · Two new child faces
+
+It changes no protocol, archive, tile or save. [What was decided](decisions.md#2-january--two-new-child-faces)
+
+**Mac route, five minutes, alone (F5).** The first start brings the new pictures in.
+1. **Shift+F12, Go to a place…,** *The schoolhouse, its door*. Set the hour to ten in the morning and go in.
+2. **Zoom in on the four by the windows,** then on Dot and Fitch across the room. Are they six children?
+3. **Speak to Ilse, then to Mina.** It is one face at two sizes. Does it show?
+4. **Speak to Fitch and Osbert.** Do they look younger than the rest?
+5. **Dot has Tibb's face still.** Would the girl's be better?
+
+- **`tests/school.gd`** wants three faces among the seven, each a child's, and no more than three children with the same one.
+- **`tests/cast.gd`** puts each of them together and looks at who it became, hair and all.
+- **Looked at:** both heads bald, all seven whole and close to, the two new ones from the front, the side and behind, and a lesson at the distance one plays at.
+- **Linux, Godot 4.7.2, 0 failures:** route, combat, traveler, hunt, replay, settlement, school, cast, content, folk, crowd, books, indoors, tibb, turning and training, together with what had come to `main` that day. Everything else, respawn and life included, is GitHub's to run.
+- **Not tried on a Mac or a phone.**
+
 ## After 0.125 · You can't be both
 
 Protocol 117, archive 37, version 0.125.0 as before. [What was decided](decisions.md#2-january--you-cant-be-both) · [How it works](technical-architecture.md#after-0125--turning)
@@ -3908,7 +3925,7 @@ Version 0.125.0, protocol 116, archive 36, tile check `0a83e933adc7`. [What was 
 4. **The other two:** the islands at the far end of the room, the story by the stove. Is the warning stark enough?
 5. **Walk off with a book open.** It closes. Open it again: it is where you left it. Press **M** with it open.
 6. **Ask Comfrey and Bolt everything.** Would it have helped you on your first day? Is anything missing?
-7. **Speak to the children,** and listen for a while. Too many of them? Do you mind that they share a face?
+7. **Speak to the children,** and listen for a while. Too many of them? (They have [three faces](#after-0125--two-new-child-faces) between them since.)
 8. **Just after eight in the evening,** and again at night: who goes where? Go into the bunkhouse. Then set the hour to half past five in the morning and look behind it.
 9. **In company,** if somebody is about: both open the same book.
 

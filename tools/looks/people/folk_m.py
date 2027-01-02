@@ -53,4 +53,24 @@ PEOPLE = {
         skin=dict(base=(.760, .555, .430), like="human_m_3", blush=1.35, hair=(.22, .13, .08), scalp=.8, stubble=(.24, .15, .10), beard=.6, mottle=.08, jaw=(.70, .52, .42), upper=(.55, .35, .34), lower=(.60, .39, .37), crease=(.66, .45, .38)),
         brows=dict(like="human_m_2", col=(.23, .135, .085), vary=.06, n=820, long=.7, soft=.35, tail=.7), stubble=(9000, .16, .5), shadow=.12, fade=1, freckles=.35,
         lid=.4, shine=.75, lash=(.12, .07, .05), iris=((.11, .075, .045), (.27, .18, .10)), white=(.76, .67, .61), glint=-.05, bright=.480, warm=((17, 21), (23, 26), (21, 25)), own=dict(tint="5a3420")),
+    # Two more children for the school by the pier, so that seven of them don't share Tibb's face. No kin of his or of each
+    # other's. Every child's hair, skin and eyes are laid over these (residents.json), so both are as plain as his is.
+    # About eleven: a longer face than Tibb's, a small chin, higher brows, and a mouth that doesn't say what it is thinking.
+    4: person(
+        "A schoolgirl, about 11", "female", {},
+        {"head/head-oval": .40, "head/head-invertedtriangular": .22, "cheek/{}-cheek-bones-incr": .15, "cheek/{}-cheek-volume-incr": .15, "chin/chin-width-decr": .40, "chin/chin-height-incr": .05, "chin/chin-prominent-incr": .1,
+         "nose/nose-scale-vert-incr": .1, "nose/nose-width2-decr": .3, "nose/nose-width3-decr": .3, "nose/nose-point-width-decr": .2, "nose/nose-point-up": .15, "mouth/mouth-scale-horiz-decr": .12, "mouth/mouth-cupidsbow-incr": .1, "mouth/mouth-upperlip-volume-decr": .55, "mouth/mouth-lowerlip-volume-decr": .35,
+         "eyes/{}-eye-scale-incr": .45, "eyes/{}-eye-corner2-up": .3, "eyebrows/eyebrows-trans-up": .3, "ears/{}-ear-scale-decr": .2, "ears/{}-ear-wing-decr": .1, "asym/asym-brown-2-r": .15, "asym/asym-mouth-1-l": .1},
+        {"mouth-corner-puller": .06, "eyebrows-{}-inner-up": .15}, people={"caucasian": .5, "asian": .25, "african": .25}, child=1.0, age=.0, muscle=.45, weight=.5, drop=.0995, shut=.05, folds="young", deep=.3,
+        skin=dict(SKIN, blush=.5, mottle=.03, upper=(.680, .415, .350), lower=(.725, .445, .375)), brows=dict(BROWS, n=560, thick=.66, long=.55), lid=.12, shine=.35, slim=.80,
+        lash=(.13, .09, .065), glint=-.05, bright=.480, own=dict(tint=HAIR), **EYES),
+    # About seven: a round one, all cheeks and forehead, with a button of a nose and ears that stand out.
+    5: person(
+        "A small one, about 7", "male", {},
+        {"head/head-round": .35, "head/head-fat-incr": .1, "cheek/{}-cheek-volume-incr": .40, "cheek/{}-cheek-trans-down": .1, "chin/chin-height-decr": .15, "chin/chin-prominent-incr": .15,
+         "nose/nose-scale-vert-decr": .2, "nose/nose-point-up": .5, "nose/nose-volume-incr": .05, "nose/nose-curve-concave": .25, "mouth/mouth-scale-horiz-decr": .2, "mouth/mouth-upperlip-volume-decr": .1,
+         "eyes/{}-eye-scale-incr": .55, "eyebrows/eyebrows-trans-up": .2, "ears/{}-ear-wing-incr": .5, "ears/{}-ear-scale-incr": .1, "asym/asym-brown-2-l": .2, "asym/asym-mouth-2-r": .15},
+        {"mouth-corner-puller": .26}, people={"caucasian": .34, "asian": .33, "african": .33}, child=1.0, baby=.22, age=.0, muscle=.45, weight=.5, drop=.0930, shut=.05, folds="young", deep=.25,
+        skin=dict(SKIN, blush=.7, mottle=.035), brows=dict(BROWS, n=480, thick=.62, long=.5), freckles=.35, lid=.1, shine=.35, slim=.80,
+        lash=(.13, .09, .065), glint=-.05, bright=.480, own=dict(tint=HAIR), **EYES),
 }

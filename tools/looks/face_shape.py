@@ -64,7 +64,8 @@ def compose(man):
     v = base()[0].copy()
     sex = man.get("sex", "male")
     child = man.get("child", 0)         # 1 is ten years old
-    for age, wa in (("child", child), ("young", (1 - man.get("age", 0)) * (1 - child)), ("old", man.get("age", 0) * (1 - child))):
+    baby = child * man.get("baby", 0)   # how far back from there towards one year: .25 is about seven
+    for age, wa in (("baby", baby), ("child", child - baby), ("young", (1 - man.get("age", 0)) * (1 - child)), ("old", man.get("age", 0) * (1 - child))):
         if wa <= 0:
             continue
         for people, w in man["people"].items():
