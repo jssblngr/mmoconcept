@@ -2226,7 +2226,7 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 
 **Chosen for the prototype, not yet by the creator,** except for the picture.
 - **25 times.** It is one line in the host's settings.
-- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be.
+- **When they get it:** with the pledge, not before. The first half hour is what a new player judges, so it is tested as it will be. *(Changed in 0.116 by the creator: [everybody has it from the start](#2-january--a-moon-for-everybody).)*
 - **Blue for as long as it works, plain stone afterwards.** The creator, of the second drawing: "i don't like the craters". Of the third, with round ones, in both colours: "love it". Blue is the Moon's colour. What it says about itself is true during the beta and after, so it stays the same.
 - **It goes on to the skill they know least** when a set runs out. Without that somebody who never opens the ledger would need five times as long. Taking a set out of the ledger is how one says no.
 - **Going to ground costs what it always did,** and sharing passes on the usual amount.
@@ -2237,6 +2237,16 @@ This takes the place of a switch for whoever doesn't want to be dreamt of. Sayin
 **Not the Healer's moonstone.** That was what Healers carried in the hand before the [ember](icons-and-textures.md), and it stays in reserve. If it ever comes back, the two need different names.
 
 **Left for the creator:** whether a reset should also undo the choice between Fighter and Healer, and whether crafts should go faster as well.
+
+## 2 January · A moon for everybody
+
+*Version 0.116.0.*
+
+**Creator direction.** "my new character I just created didn't get the moonstone amulet for some reason". That was as built: it came with the pledge. Asked whether to keep that: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
+
+**A Traveller isn't somebody who has yet to choose.** Whatever is made for everybody has to reach them as well. A beta where they alone learn at the old pace would test everything but that.
+
+**What it costs.** The first half hour goes by far faster than it will in the real game, so the beta says little about how it feels to begin. Whoever wants to know takes the amulet off for an evening, or asks somebody new to.
 
 ## 2 January · Games that update themselves
 

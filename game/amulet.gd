@@ -1,7 +1,8 @@
 extends RefCounted
 
 # The moonstone amulet, a piece of the moon on a cord (0.114). During a closed beta
-# everybody with a path has one, and while it hangs round their neck everything teaches
+# everybody has one from the moment they come ashore (0.116, before that it took a path: but
+# to stay a Traveller is a way to play too). While it hangs round their neck everything teaches
 # them many times over. How many is the host's to say (server.cfg beta_bonus), 1 being
 # not at all: then nobody new is given one, and whoever has it keeps it for its looks.
 #
@@ -24,10 +25,10 @@ static func works(book) -> bool:
 static func helps(book) -> bool:
 	return works(book) and book.worn.get(NECK,"")==ITEM
 
-# Everybody with a path gets one, once, and has it on if nothing else hangs there. Their
-# other clothes stay as they are shown.
+# Everybody gets one, once, and has it on if nothing else hangs there. Their other clothes
+# stay as they are shown.
 static func give(book) -> bool:
-	if not works(book) or book.profession=="Traveller" or has(book):
+	if not works(book) or has(book):
 		return false
 	book.fight.log_event(Content.hint("amulet_given"))
 	if book.worn.get(NECK,""):

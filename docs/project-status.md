@@ -1,6 +1,17 @@
-# Thrice Owed · POC 0.115.1
+# Thrice Owed · POC 0.116.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.116 · A moon for everybody · 2 January
+
+**Creator direction.** A new character had no amulet. Asked whether to keep it for those who choose a path: "we need to give it at the start. Some players choose to be just travellers as a supported playstyle". And: "we should make sure existing characters get their's delivered if they don't have one also".
+
+**On `main` since 2 January,** at the creator's word. Built and tested on Linux, not tried on a Mac. **The published download is 0.115.0** until the tag `v0.116.0` is pushed. **Host and players update together.** Version `0.116.0`, protocol 106, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.115.1.
+
+- **During a closed beta everybody has the Moonstone amulet,** new travelers from their first step ashore and older ones the next time they sign in. Nobody gets two.
+- **It works for a Traveller as for anybody else,** also before they have a teacher: then what they learn is saved.
+- **Published, it is the first version players' games fetch by themselves,** so it is also the first real trial of [0.115](#0115--the-last-big-download--2-january) on a Mac.
+- [The decision](decisions.md#2-january--a-moon-for-everybody) · [Tests and a route](playtesting.md#0116--a-moon-for-everybody)
 
 ## 0.115.1 · What things cost · 2 January
 
@@ -28,7 +39,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "the clients should auto update now correct?" They didn't. Then: "Build auto updates". And, of the server: "we probably don't need to maintain the mac or windows servers now."
 
-**On `main` since 2 January.** Built and tested on Linux, not tried on a Mac or on Windows. **The published download is still 0.113.0** until the tag `v0.115.0` is pushed. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
+**On `main` since 2 January.** Built and tested on Linux, not tried on a Mac or on Windows. **[Published](https://github.com/jssblngr/mmoconcept/releases/tag/v0.115.0) the same day.** The published server and the published Linux game were tried together, and 0.113.0 was updated to it on a pretend rented server. Version `0.115.0`, protocol 105, archive 36 and tile check `d86ef9b6f557`, all but the first as in 0.114.
 
 ![The gate, while the game fetches the newer version](art/interface/update.jpg)
 
@@ -64,7 +75,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![The amulet in the satchel, during the beta and afterwards](art/interface/amulet.jpg)
 
-- **A Moonstone amulet,** worn at the neck. Everybody with a path gets one, once, while the beta lasts. With it on everything teaches many times over, nothing learned is lost, and when a set of lessons runs out it goes on to whatever in the ledger they know least.
+- **A Moonstone amulet,** worn at the neck. Everybody gets one, once, while the beta lasts (until 0.116 only those with a path). With it on everything teaches many times over, nothing learned is lost, and when a set of lessons runs out it goes on to whatever in the ledger they know least.
 - **Off until a host turns it on:** `beta_bonus=25` in `server.cfg`. Back at 1 the amulet is a keepsake, plain stone and no longer blue, and nobody new gets one. It does nothing in solo play.
 - **`reset-ranks NAME` or `reset-ranks everyone`,** for the host alone. Ranks go, everything else stays, and a backup is made before the second.
 - **How fast that is:** bots in mixed company reached 500 ranks in 9 to 11 hours of play and 1,000 in 27 to 37, with the rules of 0.102. [The review](review-0.99-beta.md) has the rest, and what it means for groups and for people alone.

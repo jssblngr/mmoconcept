@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## 0.116 · A moon for everybody · 2 January 2027
+
+- **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. You no longer have to become a Fighter or a Healer for it, because staying a Traveller is a way to play too.
+- **If you were here before and have none,** you get yours the next time you sign in. It is round your neck, or in your satchel if something else hangs there.
+- **Your game fetches this version by itself,** if you have the 0.115.0 download.
+
 ## 0.115.1 · What things cost · 2 January 2027
 
 - **Mantles and capes are no longer for sale.** One day they will stand for something. If you have one, it is yours to keep and to wear.
