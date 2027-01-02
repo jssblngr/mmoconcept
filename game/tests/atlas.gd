@@ -12,6 +12,7 @@ const Content = preload("res://content.gd")
 const Residents = preload("res://residents.gd")
 const Atlas = preload("res://atlas.gd")
 const Motion = preload("res://motion.gd")
+const Hearsay = preload("res://hearsay.gd")
 var failures := 0
 
 func check(ok,label):
@@ -103,18 +104,18 @@ func owning():
 	check(Services.offers(b,"host").is_empty(),"Orris has no map for a stranger")
 	Services.answer(b,"host","map",true)
 	check(not b.has_chart("north_farms"),"and asking does not help")
-	# What anybody can ask him at any time (barley.gd).
-	var barley := preload("res://barley.gd").offers(b,"host")
+	# What anybody can ask him at any time (barley.gd), and any innkeeper (0.121, hearsay.gd).
+	var always := preload("res://barley.gd").offers(b,"host")+[[Hearsay.ASK,Hearsay.DATA.question]]
 	b.rats = 3
 	said = Services.answer(b,"host","pay",true)
 	check(b.paid and b.glints==12 and b.has_chart("north_farms") and "North Farms" in said.message,"paid, with a map (%s)" % said.message)
-	check(said.offers==barley,"nothing more to ask him, but about the barley (0.119): %s" % [said.offers])
+	check(said.offers==always,"nothing more to ask him, but about the barley and what he has heard: %s" % [said.offers])
 	# Paid before there were maps.
 	b = fresh()
 	b.paid = true
 	check(Services.offers(b,"host")==[["map",Services.ASK_MAP]],"someone paid long ago can ask")
 	said = Services.answer(b,"host","map",true)
-	check(b.has_chart("north_farms") and b.glints==0 and said.offers==barley,"and gets it once")
+	check(b.has_chart("north_farms") and b.glints==0 and said.offers==always,"and gets it once")
 
 # 0.107: the rest of the Reach, each part from somebody who lives at the edge of it.
 func far():

@@ -15,6 +15,8 @@ const KeyItems = preload("res://key_items.gd")
 const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 const Amulet = preload("res://amulet.gd")
+const Content = preload("res://content.gd")
+const Earth = preload("res://earth.gd")
 const DT := 1.0/60
 var failures := 0
 var n := 0
@@ -44,6 +46,7 @@ func run():
 	healer("Mara",60)
 	healer("Thorn",60)
 	reached()
+	fits()
 	sits()
 	bodies()
 	told()
@@ -159,6 +162,34 @@ func sits():
 	for bed in w.ailing.beds:
 		w.ailing.vanish(bed)
 	check(not me.hurt,"and nothing is left of it on somebody nobody looks at")
+
+# What is on their mind never runs out of its box, whatever else there was to say (services.gd).
+# Nor is anything lost by it: what had to wait is said the next time.
+func fits():
+	var was: float = w.clock.day
+	var waited := 0
+	for day in range(20,40):
+		w.clock.day = day+.5
+		for id in Ailing.today(w.today()):
+			var b = healer("Mara",60).book
+			b.visits = [id]
+			b.heard.clear()
+			b.earth.touched.clear()
+			b.earth.reminded.clear()
+			var lines := range(3).map(func(_i): return Services.greet(b,id,w.context(w.people.Mara)).message)
+			check(Ailing.today(w.today())[id].says in lines[0],"%s says first where it hurts: %s" % [id,lines[0]])
+			for line in lines:
+				check(line.length()<Content.SAID,"%s on day %d fits (%d letters): %s" % [id,day,line.length(),line])
+			if Earth.DATA.reminders.has(id) and not Earth.DATA.reminders[id] in "".join(lines):
+				waited += 1
+				var well: Dictionary = w.context(w.people.Mara)
+				well.ailing = {}
+				var later := range(3).map(func(_i): return Services.greet(b,id,well).message)
+				check(Earth.DATA.reminders[id] in "".join(later),"%s brings up the shrine once that is seen to: %s" % [id,later])
+	check(waited>0,"which somebody had to")
+	w.clock.day = was
+	w.people.Mara.book.visits.clear()
+	healer("Mara",60)
 
 func patient() -> Array:
 	return Ailing.today(w.today()).keys().filter(func(id): return Ailing.today(w.today())[id].has("word"))

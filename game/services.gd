@@ -167,6 +167,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	elif id==SENDER and MAYOR in book.visits and APPROVED not in book.visits:
 		book.visits.append(APPROVED)
 		message = Content.hint("mayor_approved")
+	var teaches := false
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
@@ -174,6 +175,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		elif role and role!=book.profession and not book.heard.has(id+"/role"):
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
+			teaches = true
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id==ARCHER:
 		fill_quiver(book)
@@ -190,6 +192,10 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 				missed = Supper.on_their_mind(book,id,context.day)
 		if Coal.keeps(id) and Coal.hello(book):
 			pass
+		elif missed and teaches and missed.length()+message.length()>=Content.SAID:
+			# Both won't fit. What they teach can wait until next time; nothing else here can.
+			message = missed
+			book.heard.erase(id+"/role")
 		elif message!=person.hello:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
@@ -217,7 +223,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	if scolding:
 		message = scolding
 	else:
-		var reminded := Earth.reminder(book,id)
+		# Nor is the shrine brought up in the middle of something longer. There is a next time.
+		var full: bool = known and message.length()+Earth.DATA.reminders.get(id,"").length()>=Content.SAID
+		var reminded := Earth.reminder(book,id) if not full else ""
 		if reminded:
 			message = reminded+" "+message
 	var more := dearer(id,context)

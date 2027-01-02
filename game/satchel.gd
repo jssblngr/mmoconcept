@@ -987,7 +987,9 @@ func draw_keys():
 	key_picture(shown,foot.position+Vector2(28,28),34)
 	words(shown.title,foot.position+Vector2(54,24),ACROSS-64,16,PAPER)
 	words(shown.line+("  ·  "+KeyItems.trade(shown.who) if shown.who else ""),foot.position+Vector2(54,43),ACROSS-64,13,GOLD if shown.who else MUTED)
-	passage(shown.note,foot.position+Vector2(14,68),ACROSS-28,13,PAPER,4)
+	# Whoever had a lot to say about it is written smaller, so that all of it can be read.
+	var long := ThemeDB.fallback_font.get_multiline_string_size(shown.note,HORIZONTAL_ALIGNMENT_LEFT,ACROSS-28,13).y>ThemeDB.fallback_font.get_height(13)*4.5
+	passage(shown.note,foot.position+Vector2(14,64 if long else 68),ACROSS-28,12 if long else 13,PAPER,5 if long else 4)
 
 # What they have yet to find is only an outline.
 func draw_key_item(rect: Rect2,one: Dictionary,on: bool,here: bool):

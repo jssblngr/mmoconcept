@@ -46,7 +46,7 @@ func slate(b):
 	b.visits.append_array(HERE)
 	var keys: Array = Services.greet(b,"una").offers.map(func(o): return o[0])
 	check(keys==["slate"],"Una lets one say it: %s" % [keys])
-	check(Services.greet(b,"nance").offers.is_empty(),"and nobody else")
+	check(Services.greet(b,"nance").offers.map(func(o): return o[0])==[preload("res://hearsay.gd").ASK],"and nobody else: Nance can only be asked what she has heard (0.121)")
 	check(say(b,"una","slate goose").get("message","")=="" and b.deed=="","not before she has asked")
 	check(say(b,"nance","slate").get("message","")=="" and b.reviewing=="","nor to Nance")
 	var asked := say(b,"una","slate")
