@@ -3,7 +3,7 @@
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1300x600x24" \
 #     godot --audio-driver Dummy --rendering-method mobile --resolution 1300x600 -s tests/touch_views.gd -- touch
 # With points=1024 and 1024x768 it is an iPad. Name parts to draw only those: way walking orders thumb aim aimstick
-# satchel abilities map character talk system fingers graphics work fallen
+# news activity emotes satchel keys abilities ledger map character talk system fingers graphics work fallen
 extends SceneTree
 
 const Touch = preload("res://touch.gd")
@@ -18,7 +18,7 @@ func _initialize():
 	run.call_deferred()
 
 func shot(label: String):
-	var parts := Array(OS.get_cmdline_user_args()).filter(func(a): return a!="touch" and not "=" in a)
+	var parts := Array(OS.get_cmdline_user_args()).filter(func(a): return a not in ["touch","client"] and not "=" in a)
 	if parts and not label in parts:
 		return
 	if scene:
@@ -50,6 +50,30 @@ func finger(at: Vector2,on: bool):
 	event.pressed = on
 	root.push_input(event,true)
 
+# With others (touch client): the gate, what is said, and the line to write on.
+func together():
+	var net = scene.net
+	net.set_physics_process(false)
+	await shot("gate")
+	net.updates.meet("99.0.0")
+	await shot("newer")
+	net.updates.stop()
+	net.cancel()
+	net.on_packet(1,net.Protocol.message(net.Protocol.S_ENTERED,{"name":"Mara","motd":""}))
+	var world = net.World.new(scene.motion)
+	world.join("Mara",2)
+	world.join("Thorn",3)
+	net.snapshot(world.snapshot())
+	scene.hud.tidings.quiet()
+	net.lobby.hear("Thorn","Are you coming along to the pier? They say the mackerel are running.")
+	net.lobby.hear("Mara","On my way",true)
+	scene.fight.log_event("Thorn shares their lessons with you now.")
+	await shot("heard")
+	scene.hud.tidings.turn("chat")
+	await shot("chat")
+	net.lobby.open()
+	await shot("writing")
+
 func run():
 	RenderingServer.render_loop_enabled = false
 	if Touch.points()>=500:
@@ -61,9 +85,25 @@ func run():
 	scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)
-	scene.book.visits.append(scene.fight.archery.LOAN)
+	if scene.net:
+		await together()
+		quit()
+		return
+	scene.book.bag[scene.Tools.PRACTICE] = 1
 	await stand(Residents.PEOPLE.fletcher.place+Vector2(1.4,-1.6))
 	await shot("walking")
+	# What happens and what is said, and each opened (tidings.gd).
+	for line in ["You have 12 Health left.","Ferret takes a bite out of you, and then another, because nobody has told it to stop.","Press L to train."]:
+		scene.fight.log_event(line)
+	scene.hud.tidings.take_events()
+	await shot("news")
+	scene.hud.tidings.turn("log")
+	await shot("activity")
+	scene.hud.tidings.turn("log")
+	scene.emotes.turn()
+	await shot("emotes")
+	scene.emotes.put(false)
+	scene.hud.tidings.quiet()
 	# Somebody's lucid beside them (orders.gd).
 	scene.orders.followers = [["Thorn~Mara","Thorn","close",0.0,0.0,["free","close","wait","lead"],-1.0,1.0]]
 	scene.orders.show()
@@ -80,7 +120,7 @@ func run():
 	await shot("thumb")
 	finger(drag.position,false)
 	scene.stop()
-	scene.book.take_bow(true)
+	scene.toggle_tool(scene.Tools.BOW)
 	scene.refresh()
 	var her: Vector2 = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85)
 	finger(room*Vector2(.24,.62),true)
@@ -114,13 +154,13 @@ func run():
 	scene.touch.apart = false
 	scene.fight.archery.lower()
 	scene.touch.fingers.clear()
-	scene.book.take_bow(false)
+	scene.toggle_tool(scene.Tools.BOW)
 	scene.stop()
 	scene.refresh()
-	for page in ["satchel","abilities","map","character"]:
+	for page in ["satchel","keys","abilities","ledger","map","character"]:
 		scene.open_page(page)
 		await shot(page)
-		scene.panel.toggle()
+		scene.windows.close()
 	scene.converse("fletcher")
 	await shot("talk")
 	scene.talk.hide()

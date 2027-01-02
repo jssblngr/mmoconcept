@@ -23,6 +23,7 @@ const KEPT := 80             # of each kind
 const LATEST := 3            # lines of each kind at once, while they are new
 const ROWS := 8              # and rows of both together
 const OPEN := 12             # rows of the one that is open
+const SMALL := [4,6]         # both of them on a phone, where the thumb's place begins below
 const SPOKEN := 9.0          # seconds that somebody's words stay
 const TABS := {"chat":"Chat","log":"Activity"}
 const INK := Color("10241fea")
@@ -46,6 +47,9 @@ var past := Sheet.new()      # what has gone before
 var tabs := HBoxContainer.new()
 var buttons := {}
 var hint := Label.new()      # beside the tabs
+var small := false           # it hangs under the gauges
+var left := LEFT
+var inset := 0.0
 var speak: Button            # in its place where there is no Enter (touch.gd)
 
 # A few rows of words on a dark ground.
@@ -53,19 +57,20 @@ class Sheet:
 	extends Control
 	var style: StyleBox
 	var rows := []           # [words, colour, who says it]
+	var inset := 0.0         # how far in the words begin, for a phone's camera to lie beside them
 	var thumb := Vector2.ZERO    # where in the whole these are, and how much of it
 
 	func fill(list: Array,across: float):
 		rows = list
 		visible = not rows.is_empty()
-		custom_minimum_size = Vector2(across,rows.size()*ROW+14)
+		custom_minimum_size = Vector2(across+inset,rows.size()*ROW+14)
 		queue_redraw()
 
 	func _draw():
 		draw_style_box(style,Rect2(Vector2.ZERO,size))
 		var font := ThemeDB.fallback_font
 		for i in rows.size():
-			var at := Vector2(EDGE,21+i*ROW)
+			var at := Vector2(EDGE+inset,21+i*ROW)
 			var words: String = rows[i][0]
 			var who: String = rows[i][2]
 			if who and words.begins_with(who):
@@ -157,7 +162,8 @@ func build(owner_coast,owner_hud):
 
 # For fingers (touch.gd): a button to speak with. high is how far down it begins on a phone,
 # where it hangs under the gauges, because a thumb wants the lower corner. 0 leaves it there.
-func for_fingers(high: float):
+# It begins at from, and what is in its panels not before clear (touch.gd arrange).
+func for_fingers(high: float,from:=LEFT,clear:=0.0):
 	if not speak:
 		speak = Button.new()
 		speak.focus_mode = Control.FOCUS_NONE
@@ -168,13 +174,25 @@ func for_fingers(high: float):
 			speak.add_theme_stylebox_override(state,ground(6,GOLD if state=="pressed" else BRASS))
 		speak.pressed.connect(func(): coast.net.lobby.open())
 		tabs.add_child(speak)
-	if high>0:
+	small = high>0
+	if small:
 		offset_top = high
+		left = from
+		inset = maxf(0,clear-from-EDGE+3)
+		fresh.inset = inset
+		past.inset = inset
+		offset_left = left
+		offset_right = left+wide+inset
 		alignment = BoxContainer.ALIGNMENT_BEGIN
 		move_child(tabs,0)
 		move_child(coast.emotes,1)
 		move_child(past,2)
 		move_child(fresh,3)
+		# The line to write on comes up where the tabs are (hearth.gd), clear of the camera.
+		for child in get_children():
+			if child is LineEdit:
+				move_child(child,0)
+		coast.emotes.fit()
 	redraw()
 
 # ---------------------------------------------------------------- what comes in
@@ -209,10 +227,10 @@ func take_events():
 func _process(dt):
 	now += dt
 	take_events()
-	var room := clampf((coast.windows.edge()-hud.position.x)/hud.scale.x-LEFT-8,LEAST,WIDE)
+	var room := clampf((coast.windows.edge()-hud.position.x)/hud.scale.x-left-inset-8,LEAST,WIDE)
 	if room!=wide:
 		wide = room
-		offset_right = LEFT+wide
+		offset_right = left+wide+inset
 		redraw()
 	elif now>=due:
 		redraw()
@@ -223,6 +241,8 @@ func _process(dt):
 func turn(kind: String):
 	open = "" if open==kind else kind
 	back = 0
+	if small and open:
+		coast.emotes.put(false)
 	redraw()
 
 # Nothing is new any more.
@@ -260,7 +280,7 @@ func latest_rows() -> Array:
 		ends[one.kind] = one
 	list.sort_custom(func(a,b): return told.find(a)>told.find(b))
 	var chosen := ends.values()
-	var left: int = ROWS-chosen.reduce(func(sum,one): return sum+rows_of(one).size(),0)
+	var left: int = (SMALL[0] if small else ROWS)-chosen.reduce(func(sum,one): return sum+rows_of(one).size(),0)
 	for one in list:
 		if one in chosen:
 			continue
@@ -274,9 +294,10 @@ func latest_rows() -> Array:
 func redraw():
 	if not hud:
 		return
-	if open=="chat" and not speaks:
+	if open=="chat" and not speaks or small and coast.emotes.open:
 		open = ""
-	fresh.fill(latest_rows(),wide)
+	# There isn't room for more than one of them on a phone.
+	fresh.fill([] if small and (coast.emotes.open or open) else latest_rows(),wide)
 	var rows := []
 	if open:
 		for one in told:
@@ -285,9 +306,10 @@ func redraw():
 		if rows.is_empty():
 			rows = [["Nobody has said anything yet." if open=="chat" else "Nothing has happened yet.",Color(PAPER,.6),""]]
 	var all := rows.size()
-	back = clampi(back,0,maxi(0,all-OPEN))
-	rows = rows.slice(maxi(0,all-OPEN-back),all-back)
-	past.thumb = Vector2(float(all-back-rows.size())/all,float(rows.size())/all) if all>OPEN else Vector2.ZERO
+	var most: int = SMALL[1] if small else OPEN
+	back = clampi(back,0,maxi(0,all-most))
+	rows = rows.slice(maxi(0,all-most-back),all-back)
+	past.thumb = Vector2(float(all-back-rows.size())/all,float(rows.size())/all) if all>most else Vector2.ZERO
 	past.fill(rows,wide)
 	tabs.visible = not writing
 	hint.visible = speaks and wide>330 and not speak

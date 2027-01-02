@@ -37,7 +37,7 @@ func build(owner_coast):
 	lower.move_child(self,lower.tabs.get_index())
 
 func fit():
-	custom_minimum_size = Vector2(2*EDGE+across*(WIDE+GAP)-GAP,HEAD+Emotes.ALL.size()/across*(HIGH+GAP)-GAP+EDGE)
+	custom_minimum_size = Vector2(inset()+2*EDGE+across*(WIDE+GAP)-GAP,HEAD+Emotes.ALL.size()/across*(HIGH+GAP)-GAP+EDGE)
 	size = custom_minimum_size
 
 func possible() -> bool:
@@ -97,6 +97,10 @@ func _process(_dt):
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if hover>=0 else Control.CURSOR_ARROW
 		queue_redraw()
 
+# What a phone's camera takes of it at the left (tidings.gd for_fingers).
+func inset() -> float:
+	return coast.hud.tidings.inset
+
 # Whoever they have chosen (shared.gd select), if they are near enough.
 func whom() -> String:
 	return coast.net.selected if coast.net and coast.feelings.near(coast.net.selected) else ""
@@ -111,7 +115,7 @@ func doing() -> int:
 func spot(n: int) -> Rect2:
 	var i := (n-1)%Emotes.ROW
 	var row := i/across*2+(n-1)/Emotes.ROW
-	return Rect2(EDGE+i%across*(WIDE+GAP),HEAD+row*(HIGH+GAP),WIDE,HIGH)
+	return Rect2(inset()+EDGE+i%across*(WIDE+GAP),HEAD+row*(HIGH+GAP),WIDE,HIGH)
 
 func cross() -> Rect2:
 	return Rect2(size.x-28,4,22,22)
@@ -155,9 +159,9 @@ static func called(n: int) -> String:
 func _draw():
 	frame(Rect2(Vector2.ZERO,size),Color("10241fea"),Color("c89f60"))
 	var to := whom()
-	words("Emotes",Vector2(EDGE+2,20),70,15,GOLD)
+	words("Emotes",Vector2(inset()+EDGE+2,20),70,15,GOLD)
 	if across==Emotes.ROW:
-		words("for "+to if to else "for whoever is near" if coast.net else "",Vector2(EDGE+62,20),140,13,PAPER if to else MUTED)
+		words("for "+to if to else "for whoever is near" if coast.net else "",Vector2(inset()+EDGE+62,20),140,13,PAPER if to else MUTED)
 		if not coast.touch:
 			words("Hold T, press a number",Vector2(size.x-194,20),160,12,GOLD if held else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 	glyph("close",cross().get_center(),15,GOLD if hover==0 else PAPER)

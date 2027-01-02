@@ -62,6 +62,15 @@ func build(owner_net):
 func _process(_dt):
 	if fields.has("bar"):
 		count()
+	if net.coast.touch and net.coast.touch.large>1:
+		grow(net.coast.touch)
+
+# On a phone it is as large as there is room for, or nothing in it is large enough for a finger.
+func grow(touch):
+	var room := get_viewport().get_visible_rect().size
+	var beside: float = (room.x*(1-STANDS)-touch.insets().z)*2-16
+	panel.pivot_offset = panel.size*.5
+	panel.scale = Vector2.ONE*clampf(minf((room.y-20)/panel.size.y,beside/panel.size.x),.7,touch.large)
 
 func visible_gate() -> bool:
 	return panel.visible

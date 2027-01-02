@@ -33,6 +33,13 @@ const KEYED := {
 	"Cursor in the ring":"Finger in the ring",
 	"Hold your cursor on yourself":"Hold a finger on yourself",
 	"hold your cursor on yourself":"hold a finger on yourself",
+	"Hold the right button, or Space, to aim":"Put a second finger down to aim",
+	"Hold the right mouse button, or Space, and you’ll turn your back on the cursor, as if you were pulling the string toward it. Pull further for a longer shot.":"Put a second finger down where you want the arrow. Farther off is a longer shot.",
+	"Q puts the bow away":"Your bar puts the bow away",
+	"Q takes it up. Right button or Space, pull away from the straw,":"Your bar takes it up. Second finger on the straw,",
+	"Q, then hold the right button or Space, and pull":"Take it up from your bar, then put a second finger on the straw",
+	"Far cursor, long shot. Near cursor, short shot.":"Finger far off, long shot. Finger near, short shot.",
+	"where the cursor was":"where your finger was",
 	"Press E by the water":"Tap the button by the water",
 	"press E to quench it":"tap the button to quench it",
 	"Point where you want the line and press E":"Point where you want the line and tap the button",
@@ -41,6 +48,7 @@ const KEYED := {
 	"press L":"open your ledger",
 	"Press M":"Open your map",
 }
+const NOTCH := 55.0          # points kept clear at that side: fewer on those with a notch than with a pill
 const TAP := 220             # milliseconds; longer than that is no tap any more,
 const SLIP := 16.0           # nor is going further than this
 const TOGETHER := 120        # two fingers put down within this are a pair
@@ -548,7 +556,12 @@ func arrange():
 	# What is told stands beside them, and what is said and done hangs under them: the lower
 	# left is for a thumb.
 	coast.hud.notes = coast.hud.corner+Vector2(20+248+8,20)
-	coast.hud.tidings.for_fingers(coast.hud.corner.y+124)
+	# It begins where they do. A camera in a pill lies lower than the buttons, and only what is
+	# in the panels makes room for it. A notch is as tall as half the screen, so there all of it
+	# does. Either ends some ten points before what Apple calls safe.
+	var gauges_: float = coast.hud.corner.x+20
+	var clear: float = maxf(gauges_,(edge.x-10*point_-coast.hud.position.x)/few) if edge.x>0 else gauges_
+	coast.hud.tidings.for_fingers(coast.hud.corner.y+124,clear if edge.x<NOTCH*point_ else gauges_,clear)
 	coast.info.position.x = edge.x+10
 	# What a lucid is told to do has a corner of its own: above the bar it would push the
 	# button for E up over the traveller, and be too small for a finger.

@@ -109,13 +109,18 @@ func start(args):
 		gate.show_server("Enter the server address your host gave you.")
 	if Updates.can():
 		updates.arrived()
-	if Updates.asks() and not quick:
+	if asks() and not quick:
 		look()
+
+# Nothing is fetched on a phone. What it runs comes through Apple, and only through Apple
+# (docs/ios.md). But it can say so before anybody has typed a password.
+func asks() -> bool:
+	return Updates.can() or coast.Touch.here()
 
 # Ask the server which version it runs before anybody has typed a password (0.115).
 # What goes wrong here is not worth a word: signing in will tell.
 func look():
-	if Updates.asks() and target and phase=="gate" and not pending:
+	if asks() and target and phase=="gate" and not pending:
 		begin({"op":"look"},true)
 
 func looking() -> bool:
@@ -242,7 +247,7 @@ func on_auth(_id: int,data: PackedByteArray):
 		"denied":
 			denied(str(msg.get("code","")),str(msg.get("text","The server refused.")))
 			var theirs := str(msg.get("version",""))
-			if msg.get("code")=="version" and theirs and Updates.asks():
+			if msg.get("code")=="version" and theirs and asks():
 				updates.meet(theirs)
 
 func denied(code: String,text: String):

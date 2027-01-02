@@ -69,6 +69,11 @@ printf 'class_name Fresh\n' >"$game/fresh.gd"
 printf '[gd_scene format=3]\n\n[ext_resource type="Texture2D" path="res://fresh.png" id="1"]\n\n[node name="New" type="Sprite2D"]\ntexture = ExtResource("1")\n' >"$game/new.tscn"
 release 1.1.0 1.0.0
 words three; echo '{"n":3}' >"$game/data/more.json"
+# What is only for phones is no reason to send everybody the whole game.
+more='[threading]
+
+worker_pool/low_priority_thread_ratio.ios=0.9
+'
 release 1.2.0 1.1.0
 words "nothing" true
 release 1.3.0 1.2.0
@@ -91,7 +96,7 @@ play() {
     (cd "$work" && XDG_DATA_HOME="$work/$who" timeout 30 "$packs/$installed" --headless -- "server=$server" "releases=http://127.0.0.1:${to:-$port}" "$@" >>"$work/$who/godot.log" 2>&1) || true
     # It may have closed to open again. Then the one that follows has the last word.
     for i in $(seq 1 100); do
-        case "$(tail -n 1 "$told" 2>/dev/null || true)" in home|stuck*|broken|whole|older|"fell over") break ;; esac
+        case "$(tail -n 1 "$told" 2>/dev/null || true)" in home|stuck*|broken|whole|older|same|"fell over") break ;; esac
         sleep .1
     done
     echo "-- $who has $installed, the server runs $server $*" >>"$work/$who/all.txt"; cat "$told" >>"$work/$who/all.txt" || true
@@ -146,6 +151,15 @@ to=9 play odd 1.0.0 1.1.0
 said "no way to the releases page" "stuck: The new version can't be reached right now"
 play odd 1.0.0 1.0.0
 said "and the game is as it was" "is 1.0.0 installed 1.0.0 says one"
+play odd 1.0.0 1.0.0 then=unpublished
+said "a server that is newer without saying so doesn't have them open for ever" same
+[ "$(grep -c "^is " "$told")" = 1 ] && echo "ok not once again" || fail "not once again"
+play odd 1.0.0 1.9.0 fix
+said "what they can do without and nobody published is no matter" home
+play odd 1.2.0 1.4.0 fix
+said "nor is one that would take the whole game" home
+play odd 1.0.0 1.1.0 fix
+said "but it is fetched where it can be" "is 1.1.0 installed 1.0.0 says two"
 ) >"$work/odd.out" 2>&1 & three=$!
 # What was downloaded isn't what was published.
 (

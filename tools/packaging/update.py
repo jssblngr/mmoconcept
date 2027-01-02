@@ -101,7 +101,10 @@ def settings(revision, game):
     lines = [l for l in text.splitlines() if l.strip() and not l.startswith(";")]
     version = next(l for l in lines if l.startswith("config/version="))
     lines.remove(version)
-    return version.split('"')[1], [l for l in lines if not PHONES.match(l)]
+    lines = [l for l in lines if not PHONES.match(l)]
+    # A heading with nothing left under it says nothing either.
+    lines = [l for l, then in zip(lines, lines[1:] + ["["]) if not (l.startswith("[") and then.startswith("["))]
+    return version.split('"')[1], lines
 
 
 def compare(old, new, before, after):

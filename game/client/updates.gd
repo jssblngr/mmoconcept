@@ -43,11 +43,6 @@ func _ready():
 static func can() -> bool:
 	return Start.allowed()
 
-# Nothing is fetched on a phone. What it runs comes through Apple, and only through Apple
-# (docs/ios.md). But it can say so before anybody has typed a password.
-static func asks() -> bool:
-	return can() or preload("res://touch.gd").here()
-
 static func page(version: String) -> String:
 	return RELEASES+"/tag/v"+version if Start.proper(version) else RELEASES
 

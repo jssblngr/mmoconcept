@@ -46,6 +46,13 @@ func run():
 	net.set_physics_process(false)
 	await frames(4)
 	check(root.gui_get_focus_owner()==null,"the gate waits to be touched before the keyboard comes up")
+	# Every screen of it is in sight, and its fields are as tall as a finger wants them.
+	for page in ["login","register","recover","server"]:
+		net.gate.call("show_"+page)
+		await frames(3)
+		check(root.get_visible_rect().encloses(box(net.gate.panel)),"%s fits: %s" % [page,box(net.gate.panel)])
+		if page=="login":
+			check(box(net.gate.fields.account).size.y*393/root.get_visible_rect().size.y>=26,"and is large enough: %.0f points" % (box(net.gate.fields.account).size.y*393/root.get_visible_rect().size.y))
 	net.cancel()
 	net.on_packet(1,net.Protocol.message(net.Protocol.S_ENTERED,{"name":"Mara","motd":""}))
 	var world = net.World.new(scene.motion)
@@ -56,22 +63,61 @@ func run():
 	check(net.online and net.others.has("Thorn"),"together")
 	speaking()
 	await frames()
+	await chatting()
 	await choosing()
 	await shooting()
 	await lost()
+	await newer()
 	scene.queue_free()
 	await create_timer(.5).timeout
 	print("Touch together failures ",failures)
 	quit(1 if failures else 0)
 
 func speaking():
-	var i: int = scene.dock.pages().find("speak")
-	check(i>=0,"there is a button to speak aloud")
-	tap(scene.dock.get_global_transform_with_canvas()*scene.dock.spot(i).get_center())
+	var button: Button = scene.hud.tidings.speak
+	check(button!=null and button.is_visible_in_tree(),"there is a button to speak aloud")
+	tap(button.get_global_transform_with_canvas()*(button.size*.5))
 	check(net.lobby.input.visible and net.lobby.input.has_focus(),"it opens the line to write on")
 	var room := root.get_visible_rect().size
 	tap(room*Vector2(.62,.62))
 	check(not net.lobby.input.visible and not scene.following,"a tap elsewhere puts it away, without a step")
+
+# What is said and what happens, each behind a button, and the line to write on in their place.
+func chatting():
+	var lower = scene.hud.tidings
+	net.lobby.hear("Thorn","Are you coming along to the pier? They say the mackerel are running.")
+	await frames()
+	for kind in ["chat","log"]:
+		var button: Button = lower.buttons[kind]
+		check(button.is_visible_in_tree(),"there is a button for %s" % kind)
+		tap(middle(button))
+		await frames()
+		check(lower.open==kind and lower.past.visible and not lower.fresh.visible,"%s opens, and nothing beside it" % kind)
+		check(root.get_visible_rect().encloses(box(lower.past)) and not box(lower.past).intersects(box(scene.bar)),"it fits: %s" % box(lower.past))
+	tap(middle(lower.buttons.chat))
+	await frames()
+	check(lower.past.rows[0][2]=="Thorn","it says who spoke")
+	tap(middle(lower.buttons.emotes))
+	await frames()
+	check(scene.emotes.visible and not lower.open and not lower.past.visible,"the emotes take the chat's place")
+	tap(middle(lower.buttons.chat))
+	await frames()
+	check(not scene.emotes.visible and lower.open=="chat","and it theirs")
+	tap(middle(lower.buttons.chat))
+	await frames()
+	var row := box(lower.buttons.chat)
+	tap(middle(lower.speak))
+	await frames()
+	var field := box(net.lobby.input)
+	check(absf(field.position.y-row.position.y)<4 and absf(field.position.x-row.position.x)<4,"one writes where the buttons were: %s, %s" % [field,row])
+	net.lobby.write(false)
+	await frames()
+
+func middle(control: Control) -> Vector2:
+	return box(control).get_center()
+
+func box(control: Control) -> Rect2:
+	return control.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,control.size)
 
 func choosing():
 	var him = net.others.Thorn
@@ -122,3 +168,18 @@ func lost():
 	await frames(3)
 	check(net.phase=="gate" and not touch.asides[0].visible,"and that leads back to the gate")
 	check(root.gui_get_focus_owner()==null,"where the keyboard still waits")
+
+# A server that has moved on. Nothing is fetched on a phone: Apple brings it (updates.gd).
+func newer():
+	var mine: String = net.Protocol.version()
+	var says := func(): return net.gate.stack.find_children("*","Label",true,false).map(func(l): return l.text)+net.gate.stack.find_children("*","Button",true,false).map(func(b): return b.text)
+	check(net.asks() and not net.Updates.can(),"it asks, and fetches nothing")
+	net.updates.meet("99.0.0")
+	check(net.updates.state=="store" and net.gate.screen=="update" and "Open TestFlight" in says.call(),"it says where the new one is: %s" % [says.call()])
+	net.updates.meet(mine)
+	check(net.updates.state=="same" and "Open TestFlight" not in says.call(),"but not for one that isn't out: %s" % [says.call()])
+	net.updates.meet("0.1.0")
+	check(net.updates.state=="older","nor where the server is behind")
+	net.updates.stop()
+	net.gate.show_login()
+	await frames()

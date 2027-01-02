@@ -798,7 +798,7 @@ func draw_hand(y: float) -> Array:
 				"Your weapon is put away while you hold it here." if right else "Your ember is stowed while you hold it here." if healer else "Your other hand stays free."])
 	for id in Tools.ALL:
 		if book.bag.has(id):
-			choices.append([id,both==id,[id,"take"],Wardrobe.ITEMS[id].title,"Takes both hands."+(" Press E by the water." if Tools.kit(id)==Tools.ROD else " Hold the right button, or Space, to aim.")])
+			choices.append([id,both==id,[id,"take"],Wardrobe.ITEMS[id].title,"Takes both hands."+(" "+("Tap the button" if coast.touch else "Press E")+" by the water." if Tools.kit(id)==Tools.ROD else " "+("Put a second finger down" if coast.touch else "Hold the right button, or Space,")+" to aim.")])
 	var told := ["",""]
 	var step := minf(52,(ACROSS+6)/choices.size())
 	for i in choices.size():

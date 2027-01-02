@@ -10,6 +10,7 @@ const Fishing = preload("res://making/fishing.gd")
 const Residents = preload("res://residents.gd")
 const Earth = preload("res://earth.gd")
 const Bow = preload("res://archery.gd")
+const Tools = preload("res://tools.gd")
 const PHONE := Vector2i(2556,1179)
 const PAD := Vector2i(1366,1024)
 var failures := 0
@@ -65,6 +66,13 @@ func middle(control: Control) -> Vector2:
 func box(control: Control) -> Rect2:
 	return control.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,control.size)
 
+# The bow from their satchel, in both hands or back in it.
+func arm(on: bool):
+	if on!=scene.fight.archery.bow:
+		scene.toggle_tool(Tools.BOW)
+	scene.refresh()
+	check(scene.fight.archery.bow==on,"the bow is %s" % ("in hand" if on else "put away"))
+
 # A spot with nothing on it and nobody near.
 func ground() -> Vector2:
 	var room := root.get_visible_rect().size
@@ -104,6 +112,7 @@ func run():
 	await windows()
 	await people()
 	await working()
+	await fishing()
 	await falling()
 	await layout()
 	scene.queue_free()
@@ -118,7 +127,24 @@ func words():
 	check(Touch.plain("Resting at the font…")=="Resting at the font…","nothing else is taken away")
 	check(Touch.plain("E    Cast"+Touch.CHANGE+"Bread")=="Cast","what Q does has a button of its own")
 	check("Click" not in Touch.plain("Click to steer or coast"),"nobody clicks")
+	# Whatever anybody says to them, in all they have to say.
+	var keys := RegEx.create_from_string("[Cc]ursor|[Rr]ight (mouse )?button|or Space|[Pp]ress [A-Z]\\b|\\bQ\\b|\\bEsc\\b|trackpad")
+	var heard := 0
+	for file in ["residents","voices","teachers","classes","maps","hints","services"]:
+		if FileAccess.file_exists("res://data/%s.json" % file):
+			for line in spoken(JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file))):
+				heard += 1
+				check(keys.search(Touch.plain(line))==null,"%s.json names a key or the cursor: %s" % [file,Touch.plain(line)])
+	for line in Fishing.WORDS.values()+[Tools.line(Tools.PRACTICE,true),Tools.line(Fishing.ROD,true)]:
+		check(keys.search(Touch.plain(line))==null,"nor does this: %s" % Touch.plain(line))
+	check(heard>1000,"all of them were read: %d" % heard)
 	check(Touch.lift(500,400)==114 and Touch.lift(300,400)==0,"lifted clear of the keyboard, and no further")
+
+# Every text in there, however deep.
+func spoken(from) -> Array:
+	if from is String:
+		return [from]
+	return (from.values() if from is Dictionary else from if from is Array else []).reduce(func(all,one): return all+spoken(one),[])
 
 # How to play, asked as the game opens (client/way.gd). Nothing is running yet that knows of
 # fingers, so there Godot makes clicks of them by itself.
@@ -237,9 +263,8 @@ func alone():
 
 # One finger to run, a second to shoot (creator, 31 December).
 func the_bow():
-	scene.book.visits.append(scene.fight.archery.LOAN)
-	scene.book.take_bow(true)
-	scene.refresh()
+	scene.book.bag[Tools.PRACTICE] = 1
+	arm(true)
 	var bow = scene.fight.archery
 	var her: Vector2 = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85)
 	var ways := 0
@@ -331,15 +356,13 @@ func the_bow():
 		check(not bow.aiming and bow.arrows==arrows,"%s: no arrow is spent" % end)
 		finger(rest,false)
 		await still()
-	scene.book.take_bow(false)
-	scene.refresh()
+	arm(false)
 	await still()
 	check(scene.dock.spare==[],"put away, nothing is counted")
 
 # The same with a stick for the second finger, so that it hides nothing (docs/ios.md).
 func the_bow_by_stick():
-	scene.book.take_bow(true)
-	scene.refresh()
+	arm(true)
 	touch.apart = true
 	var bow = scene.fight.archery
 	var room := root.get_visible_rect().size
@@ -391,8 +414,7 @@ func the_bow_by_stick():
 	check(not bow.aiming and bow.arrows==left,"back in the middle, no arrow is spent")
 	finger(thumb,false)
 	touch.apart = false
-	scene.book.take_bow(false)
-	scene.refresh()
+	arm(false)
 	await still()
 
 func both():
@@ -443,11 +465,11 @@ func buttons():
 	await still()
 
 func windows():
-	for page in ["satchel","ledger","map","character","abilities"]:
+	for page in ["satchel","keys","ledger","map","character","abilities"]:
 		scene.open_page(page)
 		await frames(3)
-		check(scene.panel.visible and touch.covers(),"%s is open" % page)
-		var it := box(scene.panel)
+		check(scene.windows.opened.size()==1 and scene.windows.showing(page) and touch.covers(),"%s is open, and nothing else" % page)
+		var it := box(scene.windows.opened[0])
 		check(root.get_visible_rect().encloses(it),"%s fits: %s" % [page,it])
 		scene.update_actions(1./60)
 		check(not scene.action.visible,"no button over it")
@@ -455,7 +477,7 @@ func windows():
 		check(scene.bar.visible==scene.bar.arranging(),"the bar only where it can be arranged")
 		var beside := Vector2(it.position.x*.5,root.get_visible_rect().size.y*.6)
 		tap(beside)
-		check(not scene.panel.visible and not scene.following,"a tap beside %s closes it, and does no more" % page)
+		check(not scene.windows.any() and not scene.following,"a tap beside %s closes it, and does no more" % page)
 		await frames()
 	scene.open_page("system")
 	await frames(3)
@@ -465,13 +487,19 @@ func windows():
 		scene.system.queue_redraw()
 		await frames(3)
 	scene.system.hide()
+	# One after another, never two.
+	scene.open_page("satchel")
+	scene.open_page("map")
+	await frames(3)
+	check(scene.windows.opened==[scene.windows.chart],"the map takes the satchel's place")
+	check(scene.windows.chart.edges(Vector2(2,200))==Vector2i.ZERO,"it can't be pulled about on a phone")
 	# An ability is dragged to the bar.
 	scene.open_page("abilities")
 	await frames(3)
-	var where = scene.panel.sources.find_key("where")
+	var where = scene.windows.skills.sources.find_key("where")
 	check(where!=null,"there is something to drag")
 	if where:
-		var from: Vector2 = scene.panel.get_global_transform_with_canvas()*where.get_center()
+		var from: Vector2 = scene.windows.skills.get_global_transform_with_canvas()*where.get_center()
 		var to: Vector2 = scene.bar.get_global_transform_with_canvas()*scene.bar.spot(5).get_center()
 		finger(from,true)
 		slide(from,from+Vector2(30,0))
@@ -484,7 +512,7 @@ func windows():
 		check(not root.gui_is_dragging(),"and lets go of it")
 		if DisplayServer.get_name()!="headless":
 			check(scene.bar.layout[5]=="where","on the bar: %s" % [scene.bar.layout])
-	scene.panel.toggle()
+	scene.windows.close()
 	await still()
 
 func people():
@@ -517,8 +545,7 @@ func people():
 	finger(there,false)
 	scene.talk.hide()
 	# With a bow in hand as well, and no arrow flies at them.
-	scene.book.take_bow(true)
-	scene.refresh()
+	arm(true)
 	var bow = scene.fight.archery
 	var arrows: int = bow.arrows
 	push(there+Vector2(-200,60),Vector2(-1,0))
@@ -529,8 +556,7 @@ func people():
 	check(scene.talk.visible and not bow.aiming and bow.arrows==arrows,"but a tap speaks to them, and shoots at nobody")
 	finger(there,false)
 	scene.talk.hide()
-	scene.book.take_bow(false)
-	scene.refresh()
+	arm(false)
 	scene.motion.point = before
 	scene.sync_view()
 	await still()
@@ -551,6 +577,57 @@ func working():
 	check(not scene.following,"without a step")
 	scene.stage.at_it = false
 	scene.stage.words = ""
+	await still()
+
+# A fish is hooked by holding still on oneself (making/fishing.gd), and then followed.
+func fishing():
+	var go := func(count: int):
+		for i in count:
+			scene._physics_process(1./60)
+	scene.visit("west_water")
+	scene.motion.point = Vector2(1315,3944)
+	scene.clock.hour = 12.0
+	if not scene.book.owns(Fishing.ROD):
+		scene.book.add(Fishing.ROD)
+	go.call(60)
+	await frames(3)
+	scene.interact()
+	go.call(30)
+	check(scene.stage.at_it,"at the water")
+	var w = scene.making.works.west_water
+	var line = w.lines.values()[0]
+	var fish = w.shoal.filter(func(f): return f.kind=="mackerel")[0]
+	fish.arrive(scene.motion.point+Vector2(-8,0),scene.motion.point+Vector2(-8,0))
+	line.to = fish.spot
+	w.splash(line)
+	line.fish = fish
+	fish.state = fish.TAKING
+	line.wait = 0
+	line.left = 0
+	# The finger that pointed at the water is long gone, and what it said still counts.
+	tap(root.get_visible_rect().size*.5+Vector2(-200,20))
+	go.call(30)
+	check(line.open>0 and line.ring==0,"a bite, and nobody is holding still yet: %.2f" % line.ring)
+	var her: Vector2 = root.get_visible_rect().size*.5
+	check(not touch.covered(her),"nothing lies over the traveller")
+	finger(her+Vector2(6,-8),true)
+	go.call(40)
+	check(line.ring>.5,"a finger held on oneself fills the ring: %.2f" % line.ring)
+	go.call(40)
+	check(line.phase==Fishing.FIGHT and not scene.following,"and hooks it, without a step")
+	finger(her+Vector2(6,-8),false)
+	# Any way the fish pulls, the finger can go there.
+	for i in 8:
+		var way := Vector2.from_angle(i*TAU/8)
+		var to: Vector2 = her+way*180
+		if touch.covered(to):
+			continue
+		finger(to,true)
+		check(scene.stage.steer(Vector2.ZERO,touch.cursor()-her).length()>.3,"%s can be followed" % way)
+		finger(to,false)
+	touch.leave_work()
+	go.call(10)
+	check(not scene.stage.at_it,"and there is a way to stop")
 	await still()
 
 func falling():
@@ -583,6 +660,17 @@ func layout():
 		var pt := room.size.y/Touch.points()
 		check(room.encloses(gauge) and gauge.position.x<=25*pt and gauge.position.y<=11*pt,"%s: the gauges are in the corner: %s" % [page[0],gauge])
 		check(edge.x==0 or Vector2(55,55).distance_to(gauge.position/pt)<57,"%s: and clear of its round" % page[0])
+		# What happens and the emotes begin where the gauges do, and what is in them beside the camera.
+		var lower = scene.hud.tidings
+		scene.emotes.put(true)
+		await frames(3)
+		var tab := box(lower.buttons.log)
+		var feel := box(scene.emotes)
+		var first: Rect2 = scene.emotes.get_global_transform_with_canvas()*scene.emotes.spot(1)
+		check(absf(tab.position.x-gauge.position.x)<2 and absf(feel.position.x-gauge.position.x)<2,"%s: the tabs and the emotes in line with the gauges: %s, %s, %s" % [page[0],tab,feel,gauge])
+		check(edge.x==0 or first.position.x>=edge.x-11*pt and tab.end.y<(Touch.points()*.5-63)*pt,"%s: and nothing to press under the camera: %s, %s" % [page[0],first,tab])
+		check(room.encloses(feel) and not feel.intersects(box(scene.bar)),"%s: the emotes fit: %s" % [page[0],feel])
+		scene.emotes.put(false)
 		# Whoever walks with them, with four orders (orders.gd).
 		scene.orders.followers = [["Thorn~Mara","Thorn","free",0.0,0.0,["free","close","wait","lead"],-1.0,1.0]]
 		var button := box(scene.action)
@@ -610,6 +698,6 @@ func layout():
 	scene.open_page("satchel")
 	await frames(3)
 	check(not touch.covers() and scene.bar.visible,"with room for a window and the rest")
-	for control in [scene.panel,scene.bar,scene.dock]:
+	for control in [scene.windows.traveler,scene.bar,scene.dock,scene.hud.tidings]:
 		check(root.get_visible_rect().encloses(box(control)),"all in sight: %s" % box(control))
-	scene.panel.toggle()
+	scene.windows.close()
