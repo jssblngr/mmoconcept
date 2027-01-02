@@ -49,7 +49,7 @@ func run():
 		var chin: Vector3 = bones.get_bone_global_rest(bones.find_bone("Head")).origin
 		var head: float = Painted.CAST[body].height-chin.y
 		var offers := Guise.offers(body,Guise.BEARD)
-		var faces := Guise.offers(body,Guise.FACE).slice(1)
+		var faces := Guise.offers(body,Guise.FACE).filter(func(face): return face>0)
 		var sheet := Image.create_empty(ONE*offers.size(),ONE*faces.size(),false,Image.FORMAT_RGB8)
 		for face in faces:
 			for i in offers.size():

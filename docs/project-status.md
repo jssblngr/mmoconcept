@@ -10,7 +10,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![The new shirt on all fourteen bodies](art/clothing/plain-shirt.jpg)
 
-- **The five Alder men were made again.** They had missed what later faces got: [what was done](art/looks/faces/README.md).
+- **The five Alder men were made again.** They had missed what later faces got: [what was done](art/looks/faces/README.md). Their beards were grown again on the new jaws, which the old ones stood up to 13 mm off.
 - **Necks:** the Alder man's, the Human man's, the Alder woman's and the Halfling woman's. No collar leaves pale chips of throat out any more, on anybody.
 - **One plain shirt for all fourteen bodies,** under every plain dye and the healer's linen. It goes into the waistband of both skirts.
 - **Long hair lies on what is worn:** all the way down on a shirt, part of the way over a cloak, plate or a tabard. Ribbons and beads go along.
