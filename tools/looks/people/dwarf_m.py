@@ -150,7 +150,7 @@ PEOPLE = {
         people={"asian": .5, "african": .5}, age=.34, muscle=.9, weight=.78, drop=.1015, shut=.06, folds="middle", deep=1.1, moles=True,
         skin=dict(base=(.53, .345, .23), like="human_m_2", blush=.55, jaw=(.49, .32, .22), hair=(.08, .06, .055), scalp=.5, stubble=(.13, .10, .09), beard=.75, crease=(.64, .48, .42), upper=(.41, .225, .185), lower=(.50, .28, .235), mottle=.06),
         brows=dict(like="human_m_2", col=(.075, .055, .048), n=1250, w=.019, soft=.4, thick=1.25, up=-.05, long=.85, tail=.85), stubble=(5600, .15, .8), shadow=.22, lid=.3,
-        lash=(.045, .032, .028), iris=((.13, .07, .04), (.32, .18, .09)), white=(.74, .67, .59), glint=-.08, bright=.395, warm=WARM["brown"], own=dict(style=10, tint="211915")),
+        lash=(.045, .032, .028), iris=((.13, .07, .04), (.32, .18, .09)), white=(.74, .67, .59), glint=-.08, bright=.395, warm=WARM["brown"], own=dict(style=6, tint="211915")),
     # A northerner of twenty-eight: straw-haired, sunburnt, and that nose is not his first.
     7: person(
         "From the northern screes, about 28",

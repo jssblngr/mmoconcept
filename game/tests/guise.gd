@@ -84,6 +84,12 @@ func lists(bodies: Array):
 		check(["human_m","elf_m","halfling_m","zo_m"].all(func(b): return Guise.tidy(b,[1,0,0,0,style,0,0,0,0,0])[Guise.BEARD]==0) and Guise.tidy("dwarf_m",[1,0,0,0,style,0,0,0,0,0])[Guise.BEARD]==style,"beard %d is for Dwarves alone" % style)
 	check(Guise.BEARD_TONE in Guise.choices("human_m",[1,0,0,0,7,0,0,0,0,0]) and not Guise.BEARD_TONE in Guise.choices("human_m",[1,0,0,0,1,0,0,0,0,0]),"no colour for a beard shaved off")
 	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0,0]) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,1,0,0,0,0,0]),"a Dwarf comes with a beard")
+	# Everything a face arrives with is something that body may have, and it is there.
+	for body in Guise.LISTS.faces:
+		for face in range(1,Guise.LISTS.faces[body].size()+1):
+			var known: Dictionary = Guise.Face.known(body,face)
+			var style := int(known.get("style",known.get("comes",{}).get("hair",0)))
+			check(style==0 or (style in Guise.offers(body,Guise.HAIR) and (style==Guise.Hair.NO_CREST or ResourceLoader.exists(Guise.Hair.PIECES+"%s_%d.glb" % [body,style]))),"%s %d arrives with hair its people have" % [body,face])
 	for body in Guise.Beard.COMES:
 		check(Guise.Beard.COMES[body].size()==Guise.LISTS.faces[body].size() and Guise.Beard.COMES[body].all(func(n): return n in Guise.Beard.styles(body)),body+": each face has a beard it comes with")
 	check(Guise.TONE in Guise.choices("thoom_f",[1,0,32,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",[3,0,30,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",Guise.plain("thoom_f")),"a crown has a colour, and not on her without")
