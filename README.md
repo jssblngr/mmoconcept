@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.125 · What people say of the four.** Pebblewick worries about the children in the bunkhouse. Ask Sella.
+
 **0.125 · A school by the pier.** Two teachers for whoever is new, six children, and three books to open and read.
 
 **After 0.124 · Hats that fit.** Halflings have hats their own size, a knitted cap sits snug at the brow, the champion's circlet rests on his forehead, and a Minou's hat has holes for the ears.

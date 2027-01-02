@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.125 · What people say of the four · 2 January 2027
+
+- **Pebblewick worries about the four children in the bunkhouse.** Ask Sella, and listen to the others.
+- **Two people at Fort Rostock** have something new to be asked.
+- **Nobody has to update for this.**
+
 ## 0.125 · A school by the pier · 2 January 2027
 
 ![A lesson](art/school/room.jpg)

@@ -2,6 +2,18 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.125 · What people say of the four · 2 January
+
+**Creator direction.** "keep the font and add the license. love your ideas above. Maybe flavor dialog in Pebblewick about people saying how sad they are for the orphans. Long term, I think we find a keepsake from one of the children's parents and return it as a hidden quest."
+
+**Words only,** so nobody has to update for it. Built and tested on Linux, not read on a Mac yet.
+
+- **Pebblewick is sorry for the four in the bunkhouse.** Sella can be asked. Orris, Vey, Varn and Tarn have a line each, and there are four short talks to overhear.
+- **At Fort Rostock** Oswin has something in pencil and Brin remembers somebody at the gate.
+- **The licence of the books' font is in every copy now,** at the end of the credits, and can be read in the game. The font may be used in a game that is sold.
+- **Not built:** a parcel from Oswin, the tune among the trees, somebody who asks after them, and [the keepsake](lore.md#the-keepsake).
+- [Choices](decisions.md#2-january--what-people-say-of-the-four) · [Who says what](lore.md#the-children-at-the-school), which is spoilers · [Tests and a Mac route](playtesting.md#after-0125--what-people-say-of-the-four)
+
 ## 0.125 · A school by the pier · 2 January
 
 **Creator direction.** "let's build a school house, between pebblewick and the pier", with "only a few students" of Tibb's size and "a couple teachers inside who give tips for new players", and "a book/document reading screen" with several books: how the islands are tied to the celestial bodies, a manual of training "like an objective scientific manual", and the origin story with "a stark warning about debts". Then: most of the children come from Fort Rostock, and "we should add maybe living quarters or bunk houses outside".
@@ -20,7 +32,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
 - **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
 - **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today.
-- **For the creator to say:** whether to build that next, whether the books' font is all right, and what there is to find out at Fort Rostock.
+- **For the creator to say:** whether to build that next, and whether the children should have faces of their own. The books' font is allowed.
 - [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## After 0.124 · One button for a release · 2 January

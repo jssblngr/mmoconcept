@@ -50,7 +50,8 @@
 				"The pier creaks in a different place every day. Somebody is moving the creak. I’ve a few suspects.",
 				"Tibb says a hundred and fifty-four boards in the pier. I laid them. I’d have said a hundred and fifty. I went and counted.",
 				"I asked Chum what his father was king of. He looked at his float for the rest of the afternoon.",
-				"Fitch says I sewed him to a bench. I did. It’s the only way I know where he is."
+				"Fitch says I sewed him to a bench. I did. It’s the only way I know where he is.",
+				"Fitch runs to meet the boat. So does every child I ever knew. Those four never have. Whoever they’re waiting for, poor mites, isn’t coming by sea."
 			],
 			"dawn": [
 				"Best hour for canvas. The dew shows me every hole I pretended not to see last night."
@@ -97,7 +98,8 @@
 				"You’ve been somewhere with weather. Drink something before you tell me about it.",
 				"The water’s in a good mood. I always ask it first, before I ask anyone else.",
 				"There’s a coin in the font again. It isn’t that sort of font. I’ve told them. I fish it out and buy pears.",
-				"Tibb’s eaten. He won’t have noticed. I notice for him."
+				"Tibb’s eaten. He won’t have noticed. I notice for him.",
+				"I told the four in the bunkhouse they could come to me for anything at all. They came. They wanted to know if I needed anything."
 			],
 			"dawn": [
 				"First light and here you are. The font likes an early face. So do I, once I’ve had my pear."
@@ -266,7 +268,8 @@
 				"Somebody carved a boat into my second-best table. It’s a good boat. I’ve put the price up.",
 				"It’s a thin ale this week. Less barley, more opinion.",
 				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one.",
-				"Chum told me his father was a prince. He told Vey a prince’s cousin. It gets further away every time."
+				"Chum told me his father was a prince. He told Vey a prince’s cousin. It gets further away every time.",
+				"I sent a pie down to the orphans. It came back, with a thank-you note. I’ve had pies sent back before. Never one that made me sit down."
 			],
 			"dawn": [
 				"We’re not open. We’re not shut either. We’re having a think."
@@ -314,7 +317,8 @@
 				"Arms out. No reason. I like to know how people hang.",
 				"You’ve been sleeping in that shirt. I’m not cross. The shirt is.",
 				"A hem is a promise. I’ve met a lot of people who didn’t keep theirs.",
-				"I sew Tibb’s pockets double. He carries stones. They’re good stones."
+				"I sew Tibb’s pockets double. He carries stones. They’re good stones.",
+				"Those four grey coats are cut down from big ones. Good cloth. Something was unpicked from the front first, stitch by stitch. I offered to do the hems, and then I had to go outside."
 			],
 			"dawn": [
 				"Thread always tangles before breakfast. It knows I’m weak."
@@ -524,7 +528,8 @@
 				"Everything that ever bit me taught me something. I’ve had an excellent schooling.",
 				"I was telling someone about you. I said, that one gets back up.",
 				"Shake this hand. No, this one. The other one’s Bernard’s, and he’s shy.",
-				"Tibb came and stood beside me once. A whole afternoon. I didn’t move. My foot went to sleep. Best afternoon I’ve had."
+				"Tibb came and stood beside me once. A whole afternoon. I didn’t move. My foot went to sleep. Best afternoon I’ve had.",
+				"I do rides on my shoulders, for the school. Dot’s had nine. The four from the bunkhouse asked what one costs. Nothing, I said. They said no, thank you. I’ve not been hurt like that since Gertrude."
 			],
 			"dawn": [
 				"I run to the farms and back before breakfast. Something usually chases me. It helps."
@@ -1418,6 +1423,9 @@
 			],
 			"Who else teaches?": [
 				"Maud, if you can stand being told off. Hale, if you can stand the shouting. Varn, if you mean to be a Fighter about it. There are others further out. They don’t put up signs."
+			],
+			"Whose are the orphans?": [
+				"I asked them to supper. They asked what they’d owe. I said nothing at all, and they looked so sorry for me."
 			]
 		},
 		"master": {
@@ -1522,6 +1530,9 @@
 		"quartermaster": {
 			"Why four blockhouses?": [
 				"Three left a corner nobody could see. Things kept being in it."
+			],
+			"What’s the pencil for?": [
+				"I looked for the longest road we have and sent them to the other end of it. I’d have sent them further, but it’s sea."
 			]
 		},
 		"boatwright": {
@@ -1597,6 +1608,9 @@
 		"fortshield": {
 			"What comes at the walls?": [
 				"Same lot. Last night it leaned twice."
+			],
+			"Does anybody wait here?": [
+				"I brought them soup once. They put it outside the gate, for when somebody got back. It was gone in the morning, and they were so pleased. I never mentioned the boar."
 			]
 		},
 		"gaoler": {
@@ -2235,7 +2249,11 @@
 		{"lines": [["usher", "You see a wolf. What do we do?"], ["pupil_dot", "Leave."], ["usher", "When?"], ["pupil_dot", "Before."], ["usher", "Good."]]},
 		{"lines": [["schoolmistress", "Mina. There’s a shawl here, if you’re cold."], ["pupil_mina", "No, thank you."], ["schoolmistress", "Nine out of ten. For the thank you."]]},
 		{"lines": [["schoolmistress", "What do we owe the Moon?"], ["pupil_fitch", "Money?"], ["pupil_ilse", "Everything."], ["schoolmistress", "I was after dreams, dear."]]},
-		{"lines": [["pupil_dot", "Why don’t you ever sit by the stove?"], ["pupil_osbert", "It’s yours."], ["pupil_dot", "It’s everybody’s."], ["pupil_osbert", "That’s what I mean."]]}
+		{"lines": [["pupil_dot", "Why don’t you ever sit by the stove?"], ["pupil_osbert", "It’s yours."], ["pupil_dot", "It’s everybody’s."], ["pupil_osbert", "That’s what I mean."]]},
+		{"lines": [["spring", "The little ones sent the pears back."], ["care", "All four?"], ["spring", "Washed."]]},
+		{"lines": [["loom", "I knitted those four a scarf each."], ["master", "Do they like them?"], ["loom", "They’re folded, Bram. So neatly."]]},
+		{"lines": [["factor", "I gave one of the orphans a sweet."], ["host", "You gave?"], ["factor", "It came back, Orris. In the paper."]]},
+		{"lines": [["quay", "Nothing on the boat for those four."], ["host", "Who’d send anything?"], ["quay", "I know. I look, all the same."]]}
 	],
 	"news": {
 		"bottom": ["{who} has been to the very bottom of that hill. Corrie’s sown a row. One. With a string round it.", "Did you hear? {who} and some friends went down and saw about her. I didn’t ask who she was. Nobody would say."],

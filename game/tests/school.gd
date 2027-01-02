@@ -64,6 +64,39 @@ func the_people():
 		var all: String = (str(Residents.PEOPLE[id].hello)+str(Residents.PEOPLE[id].topics)+str(voices.greetings[id])+str(voices.asides[id])).to_lower()
 		for word in ["requi","orphan","dead","died","blackspruce","knight","wisp"]:
 			check(not word in all,"%s never says \"%s\"" % [id,word])
+	what_others_say(voices)
+
+# Pebblewick is sorry for the four and doesn't know why they came. The fort does, and says it
+# in pencil. Nobody puts the two together for anybody.
+func what_others_say(voices: Dictionary):
+	var four := RegEx.create_from_string("orphan|[Tt]hose four|[Tt]he four (in|from)|four short ones|, small")
+	var lines := {}
+	for id in Residents.PEOPLE:
+		if id in TEACHERS+FOUR+TWO:
+			continue
+		var person: Dictionary = Residents.PEOPLE[id]
+		var all: Array = person.topics.keys()+person.topics.values()+[person.hello]
+		for more in voices.greetings.get(id,{}).values()+voices.topics.get(id,{}).values():
+			all.append_array(more)
+		lines[id] = all
+	for one in voices.exchanges:
+		for said in one.lines:
+			if lines.has(said[0]):
+				lines[said[0]].append(said[1])
+	var sorry := []
+	for id in lines:
+		for line in lines[id]:
+			if four.search(line)==null:
+				continue
+			if id not in sorry:
+				sorry.append(id)
+			for word in ["requi","dead","died","blackspruce","knight","wisp"]:
+				check(not word in line.to_lower(),"%s doesn't give it away: %s" % [id,line])
+	for id in ["care","host","loom","hollow","quay","factor"]:
+		check(id in sorry,id+" has something to say of the four")
+	var list: String = Residents.PEOPLE.quartermaster.topics["What’s the pencil for?"]
+	check(list.count("one, small")*1+list.count("two, small")*2==FOUR.size(),"the pencil on Oswin's list comes to four")
+	check("four" in Residents.PEOPLE.fortshield.topics["Does anybody wait here?"],"and Brin remembers as many")
 
 # Walking as the server has it, braking and all.
 func walk(target: Vector2,near:=.10):

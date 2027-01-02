@@ -41,7 +41,8 @@
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
 				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches beside {threadmarket}, straight east of here. Or ask a signpost. They never change the subject.",
-				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Varn makes Fighters at the yard gate, and Hale shouts at them inside it. Others keep to themselves."
+				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Varn makes Fighters at the yard gate, and Hale shouts at them inside it. Others keep to themselves.",
+				"Whose are the orphans?": "Nobody’s, poor lambs. That’s the word for it. They came down from the fort on the cart, with the barrels, and nobody up there has written since. Comfrey has them by day. We’d all have them."
 			}
 		},
 		"master": {
@@ -318,7 +319,8 @@
 				"Why four blockhouses?": "So that every wall has two of them looking along it. The top floor leans out so you can see your own feet, and whatever is chewing on them.",
 				"Quiet posting?": "I had one of those once. Lovely. Nobody to blame for anything.",
 				"Who’s on that list?": "I’ve forty on the list who went out that way. I haven’t crossed them off. It’s bad for the paper.",
-				"Have you a map of the woods?": "A map? I’ve a list. It’s people who went to draw one."
+				"Have you a map of the woods?": "A map? I’ve a list. It’s people who went to draw one.",
+				"What’s the pencil for?": "Notes. There’s a ‘one, small’, and another ‘one, small’, and a ‘two, small’. It’s only in pencil. I’d hoped somebody would come back and make me rub it out."
 			}
 		},
 		"boatwright": {
@@ -371,7 +373,8 @@
 			"hello": "That side of the gate’s the interesting side. I’d finish your dinner first.",
 			"topics": {
 				"What comes at the walls?": "Boar, when they’re angry. Redjaw, when they’re organised. And something at night that only leans. It leans for about an hour. Then it goes home.",
-				"Who comes in by this gate?": "The east gate’s never shut. Nobody’s ever come in by it."
+				"Who comes in by this gate?": "The east gate’s never shut. Nobody’s ever come in by it.",
+				"Does anybody wait here?": "Not now. There were four short ones, every evening, just inside. They’d have gone out after them, I think. So Oswin put them on the cart. I still look down first when I come on watch."
 			}
 		},
 		"fortbow": {

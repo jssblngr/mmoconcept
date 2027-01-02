@@ -27,6 +27,7 @@ func run():
 	root.size = Vector2i(1280,720)
 	await pages()
 	what_they_say()
+	the_licence()
 	await in_the_world()
 	print("Books failures ",failures)
 	quit(1 if failures else 0)
@@ -114,6 +115,22 @@ func what_they_say():
 	for id in books:
 		for word in ["requited","requits","wisp","statue"]:
 			check(not word in words(id),"%s keeps quiet about \"%s\"" % [id,word])
+
+# The letters may be used in anything, sold or not, as long as every copy has their licence with
+# it. CREDITS.md goes into all of them, and the gate shows it (client/gate.gd).
+func the_licence():
+	var whole := FileAccess.get_file_as_string("res://art/books/OFL.txt").strip_edges()
+	var credits := FileAccess.get_file_as_string("res://CREDITS.md")
+	check(whole.length()>4000 and whole in credits,"the licence of the letters is in the credits, word for word")
+	var shown: String = preload("res://client/gate.gd").credits(credits)
+	for line in whole.split("\n"):
+		if line.strip_edges():
+			check(line in shown,"and can be read in the game: "+line)
+	var presets := ConfigFile.new()
+	check(presets.load("res://export_presets.cfg")==OK,"the downloads are described")
+	for i in 20:
+		if presets.has_section("preset.%d" % i):
+			check("CREDITS.md" in String(presets.get_value("preset.%d" % i,"include_filter")).split(","),"and come with the download for "+String(presets.get_value("preset.%d" % i,"name")))
 
 func in_the_world():
 	scene = load("res://coast.tscn").instantiate()

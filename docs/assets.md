@@ -23,7 +23,7 @@ The lynx, gulon, beetle and newt (0.77) are original too, modelled and coloured 
 
 The school (0.125) is original: the schoolhouse, the bunkhouse and the reading stand are built in code (`game/world/pieces/`). The five pictures in its books, `game/art/books/`, were made by Google's Nano Banana from the project's own words and, for the manner of drawing, its own [painted map](art/concepts/maps/pebblewick.jpg), and finished by `tools/school/pictures.py` ([records](art/school/)). The two drawn figures in the manual are code.
 
-**The books' letters are the one exception to the rule below.** [Alegreya](https://github.com/huertatipografica/Alegreya), by Juan Pablo del Peral for Huerta Tipográfica, is under the SIL Open Font License 1.1 and not CC0 or CC BY. It may be used, changed and passed on with a game, sold or not; the font itself has to stay under that licence and keep [its text](../game/art/books/OFL.txt) beside it. [For the creator to allow](decisions.md#2-january--a-school-by-the-pier).
+**The books' letters are the one exception to the rule below.** [Alegreya](https://github.com/huertatipografica/Alegreya), by Juan Pablo del Peral for Huerta Tipográfica, is under the SIL Open Font License 1.1 and not CC0 or CC BY. It may be used, changed and passed on with a game, sold or not; the font itself has to stay under that licence and keep [its text](../game/art/books/OFL.txt) beside it. [The creator allowed it](decisions.md#2-january--a-school-by-the-pier) on 2 January 2027. That text stands at the end of [CREDITS.md](../game/CREDITS.md), which is in every download and can be read under Credits before signing in, so every copy has it.
 
 The plain shirt (2 January 2027) is original: shaped in code by `tools/looks/wear_laced.py`, and painted from [one sheet](art/concepts/equipment/laced_shirt.jpg) that Google's Nano Banana made from the project's own Human man and words, with no other picture ([record](art/concepts/equipment/laced_shirt.json)). It is the project's to use and pass on, like the other garments.
 
@@ -31,7 +31,7 @@ The ship, everything aboard it, the dagger and the hooded traveller (0.58) are o
 
 **Code, not an asset:** the server's optional library for big battles is built with [godot-rust](https://github.com/godot-rust/gdext) 0.5.6 (MPL 2.0, unchanged). None of it is in the repository. Cargo fetches it when somebody builds, and [the notices](../native/NOTICES.txt) go with the server package.
 
-**Rules followed.** Only CC0 and CC BY are accepted, because the repository is public and every file is redistributed as-is ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)). No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
+**Rules followed.** Only CC0 and CC BY are accepted, with the one font above, because the repository is public and every file is redistributed as-is ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)). No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
 
 | Library | Build | Sources and record |
 | --- | --- | --- |

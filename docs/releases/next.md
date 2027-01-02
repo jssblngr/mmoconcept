@@ -9,7 +9,7 @@ somebody will notice when they play, in plain words. Leave out what only we can 
 **New since 0.115.0:**
 
 - **Everybody has the Moonstone amulet from the start,** for as long as a closed beta lasts. If you were here before and have none, you get yours the next time you sign in.
-- **There is a school by the road from the pier,** with two people to ask when you are new, and three books to read. Press **E** at one.
+- **There is a school by the road from the pier,** with two people to ask when you are new, and three books to read. Press **E** at one. Four of the children live there, and Pebblewick worries about them.
 - **Press T for twelve emotes:** wave, bow, laugh, weep, sit by the font or dance round it. Select somebody first, and it is for them. `/me` does the rest.
 - **Hook a fish by holding your pointer on yourself** until the ring is full, and not with E. Then follow it: it pulls one of eight ways. Fish fetch half of what they did.
 - **It is easier to stay on a creature you fight,** and much easier to keep your hand on a friend you mend. Just point at them.
