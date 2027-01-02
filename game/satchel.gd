@@ -482,9 +482,15 @@ func _get_drag_data(point: Vector2):
 # Let go of anywhere but where it was, it comes off, unless it went on the bar.
 func _notification(what):
 	if what==NOTIFICATION_DRAG_END and pulled:
-		if not get_viewport().gui_is_drag_successful() and not pulled_from.has_point(get_local_mouse_position()):
+		if not get_viewport().gui_is_drag_successful() and not pulled_from.has_point(let_go_at()):
 			take_off(pulled)
 		pulled = ""
+
+# A finger is no mouse, and Godot can't be asked where it was.
+func let_go_at() -> Vector2:
+	if coast and coast.touch:
+		return get_global_transform_with_canvas().affine_inverse()*coast.touch.pressed
+	return get_local_mouse_position()
 
 class Pulled extends "res://vellum.gd":
 	var what := ""
@@ -792,7 +798,7 @@ func draw_hand(y: float) -> Array:
 				"Your weapon is put away while you hold it here." if right else "Your ember is stowed while you hold it here." if healer else "Your other hand stays free."])
 	for id in Tools.ALL:
 		if book.bag.has(id):
-			choices.append([id,both==id,[id,"take"],Wardrobe.ITEMS[id].title,"Takes both hands."+(" Press E by the water." if Tools.kit(id)==Tools.ROD else " Hold the right button, or Space, to aim.")])
+			choices.append([id,both==id,[id,"take"],Wardrobe.ITEMS[id].title,"Takes both hands."+(" "+("Tap the button" if coast.touch else "Press E")+" by the water." if Tools.kit(id)==Tools.ROD else " "+("Put a second finger down" if coast.touch else "Hold the right button, or Space,")+" to aim.")])
 	var told := ["",""]
 	var step := minf(52,(ACROSS+6)/choices.size())
 	for i in choices.size():
@@ -1148,7 +1154,7 @@ func draw_chest():
 	draw_rect(Rect2(x,82,ACROSS,5),Color("0a1312"))
 	draw_rect(Rect2(x,82,ACROSS*minf(1,float(held.size())/box.spaces),5),Color("dfa343") if full else Color("6f9a72"))
 	words("%d of %d spaces" % [held.size(),box.spaces]+("  ·  Full" if full else ""),Vector2(x,105),230,13,Color("e3b169") if full else MUTED)
-	words("Double-click moves them all",Vector2(x,105),ACROSS,12,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+	words("Tap twice to move them all" if coast.touch else "Double-click moves them all",Vector2(x,105),ACROSS,12,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in DEEP*6:
 		var rect := berth(i)
 		if i>=held.size():
@@ -1206,7 +1212,7 @@ func draw_abilities():
 			draw_ability(id,y)
 			y += step
 		y += 24
-	passage("Drag one to the bar, or point at it and press 1 to 6. Drag it off the bar to clear a place.",Vector2(LEFT,HIGH-76),ACROSS,13,MUTED,2)
+	passage("Drag one to the bar"+("" if coast.touch else ", or point at it and press 1 to 6")+". Drag it off the bar to clear a place.",Vector2(LEFT,HIGH-76),ACROSS,13,MUTED,2)
 	button(Rect2(LEFT+ACROSS-132,HIGH-38,132,26),"","over","As it was at first",coast.bar.layout!=coast.bar.FIRST)
 
 func draw_ability(id: String,y: float):
@@ -1239,7 +1245,7 @@ func socketed(rect: Rect2,id: String,across: float):
 	frame(rect,Color("354334") if Deeds.lit(coast,id) else DARK,GOLD if source(hover)==id or Deeds.lit(coast,id) else Color("786440"))
 	emblem(id,rect.get_center(),across,1.0,Deeds.dull(coast,id),Deeds.picture(coast,id))
 	var n: int = coast.bar.key_of(id)
-	if n>0:
+	if n>0 and not coast.touch:
 		var tag := Rect2(rect.end-Vector2(15,15),Vector2(14,14))
 		draw_rect(tag,Color("0b1414e0"))
 		words(str(n),tag.position+Vector2(0,11),14,12,GOLD,HORIZONTAL_ALIGNMENT_CENTER)

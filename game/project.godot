@@ -33,6 +33,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [rendering]
 
@@ -136,3 +137,4 @@ sky_state={
 [threading]
 
 worker_pool/low_priority_thread_ratio.macos=0.9
+worker_pool/low_priority_thread_ratio.ios=0.9

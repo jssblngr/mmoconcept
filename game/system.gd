@@ -68,6 +68,17 @@ const COLUMNS := [
 		]],
 	],
 ]
+# In place of the keys, where there are none (touch.gd).
+const FINGERS := [
+	["A thumb anywhere","Push to run that way. A small push is a walk"],
+	["Lift your thumb","Coast to a stop. Back in the middle, you stop short"],
+	["Tap someone","Speak to them"],
+	["A second finger","With a bow, stop and aim. Lift it to loose"],
+	["Two together","Nearer and farther, over the map too"],
+	["Your bar","Tap to use. With Abilities open, drag to change it"],
+	["Tap twice","Put on or take off, in your satchel"],
+	["Beside a window","Tap to close it"],
+]
 const LINE := 19.0           # one key
 const CAPS := 96.0           # room for the key itself
 var coast
@@ -157,6 +168,8 @@ func act(pair: Array):
 		"level": coast.display.set_level(pair[1])
 		"view": coast.set_view(pair[1])
 		"readout": coast.set_readout(pair[1])
+		"apart": coast.touch.set_apart(pair[1])
+		"develop": coast.dev.toggle()
 		"lightning": coast.set_lightning(pair[1])
 		"travelers": coast.net.return_to_select()
 		"quit":
@@ -180,11 +193,11 @@ func _draw():
 		var on: bool = TABS.keys()[i]==page
 		if on:
 			frame(tab(i),Color("27403a"),GOLD)
-		words(TABS.values()[i],tab(i).position+Vector2(0,21),tab(i).size.x,14,GOLD if on else PAPER if tab(i).has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+		words("Fingers" if TABS.keys()[i]=="keys" and coast.touch else TABS.values()[i],tab(i).position+Vector2(0,21),tab(i).size.x,14,GOLD if on else PAPER if tab(i).has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
 	draw_line(Vector2(10,44),Vector2(WIDE-10,44),Color("615638"),1)
 	match page:
-		"keys": draw_keys()
+		"keys": draw_fingers() if coast.touch else draw_keys()
 		"graphics": draw_graphics()
 		_: draw_settings()
 
@@ -196,6 +209,10 @@ func button(rect: Rect2,verb: String,value,label: String,live:=true,letters:=14)
 func row(y: float,label: String,note: String):
 	words(label,Vector2(LEFT,y+18),ACROSS-PICK-10,16,PAPER)
 	snug(note,Vector2(LEFT,y+36),ACROSS-PICK-10,13,MUTED)
+
+# What key does it, for whoever has keys.
+func keyed(note: String) -> String:
+	return "" if coast.touch else note
 
 # Side by side, with the one that is so in gold.
 func choice(y: float,verb: String,options: Array,now,live:=true):
@@ -214,14 +231,14 @@ const SWITCH := [[true,"On"],[false,"Off"]]
 func draw_settings():
 	var heard = sound()
 	caption("Sound",LEFT,76,ACROSS)
-	row(84,"Sound","F8" if heard else "Nothing to play it on")
+	row(84,"Sound",keyed("F8") if heard else "Nothing to play it on")
 	choice(84,"sound",SWITCH,heard!=null and not heard.muted,heard!=null)
-	row(130,"Volume","F1 quieter, F2 louder")
+	row(130,"Volume",keyed("F1 quieter, F2 louder"))
 	draw_volume(heard)
 	caption("Picture",LEFT,200,ACROSS)
-	row(208,"Camera angle","V turns it")
+	row(208,"Camera angle",keyed("V turns it"))
 	choice(208,"view",[[0,"North up"],[1,"30°"],[2,"45°"]],coast.view_index)
-	row(254,"Frame rate and position","F3")
+	row(254,"Frame rate and position",keyed("F3"))
 	choice(254,"readout",SWITCH,coast.debug)
 	row(300,"Lightning flashes","Off leaves the thunder")
 	choice(300,"lightning",SWITCH,coast.skies.flashes)
@@ -229,23 +246,43 @@ func draw_settings():
 	var y := 378.0
 	var where := Rect2(WIDE-LEFT-PICK,0,PICK-6,30)
 	if coast.net:
-		row(y,"Another traveler","F6")
+		row(y,"Another traveler",keyed("F6"))
 		where.position.y = y+5
 		button(where,"travelers",null,"Back to your travelers")
 		y += 46
 	row(y,"Quit",(Fallow.line("quit") if Fallow.holds(coast.motion) else "Your traveler leaves the world") if coast.net else "Your journey is saved")
 	where.position.y = y+5
-	if asked:
+	if OS.has_feature("mobile"):
+		words("Swipe it away, like any other",Vector2(where.position.x,y+25),where.size.x,14,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+	elif asked:
 		where.size.x = PICK*.5-6
 		button(where,"quit",null,"Quit now")
 		where.position.x += PICK*.5
 		button(where,"stay",null,"Stay")
 	else:
 		button(where,"quit",null,"Quit the game")
+	if coast.touch:
+		draw_touch(y+70)
+	draw_foot()
+
+func draw_touch(y: float):
+	caption("Fingers",LEFT,y-8,ACROSS)
+	row(y,"Aiming a bow","At your second finger, or with a stick under it")
+	choice(y,"apart",[[false,"At finger"],[true,"Stick"]],coast.touch.apart)
+	if not coast.dev.List.of(coast).is_empty():
+		row(y+46,"Development","Places, hours and weather to try")
+		button(Rect2(WIDE-LEFT-PICK,y+51,PICK-6,30),"develop",null,"Open the panel")
+
+func draw_fingers():
+	var y := 84.0
+	for entry in FINGERS:
+		words(entry[0],Vector2(LEFT,y+18),170,16,GOLD)
+		snug(entry[1],Vector2(LEFT+176,y+18),ACROSS-176,15,PAPER)
+		y += 40
 	draw_foot()
 
 func draw_foot():
-	words("Kept on this computer. The world goes on while this is open.",Vector2(LEFT,HIGH-18),ACROSS,13,MUTED)
+	words("Kept on this %s. The world goes on while this is open." % ("device" if OS.has_feature("mobile") else "computer"),Vector2(LEFT,HIGH-18),ACROSS,13,MUTED)
 	words(str(ProjectSettings.get_setting("application/config/version")),Vector2(LEFT,HIGH-18),ACROSS,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 
 # ---------------------------------------------------------------- graphics
@@ -254,7 +291,7 @@ func draw_graphics():
 	var it = coast.display
 	var room: bool = it.may_arrange()
 	caption("Screen",LEFT,76,ACROSS)
-	row(84,"Window","F11 for full screen and back" if room else "Not while playing inside the Godot editor")
+	row(84,"Window","F11 for full screen and back" if room else "The whole screen, always" if OS.has_feature("mobile") else "Not while playing inside the Godot editor")
 	choice(84,"window",it.WINDOWS.keys().map(func(k): return [k,it.WINDOWS[k]]),it.window,room)
 	row(130,"Resolution",size_note(it))
 	var box := Rect2(WIDE-LEFT-PICK,135,PICK-6,30)

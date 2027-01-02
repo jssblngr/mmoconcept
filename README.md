@@ -4,7 +4,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **Now: 0.124.0, 2 January 2027.** It is played from the `main` branch, alone or together. Now and then a version is packaged to [download](https://github.com/jssblngr/mmoconcept/releases/latest), so that one may be older. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
-[What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
+[What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Make a release](docs/releasing.md) · [Project status](docs/project-status.md)
 
 | | |
 | --- | --- |
@@ -14,6 +14,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 ## What's new
 
 **After 0.124 · Hats that fit.** Halflings have hats their own size, a knitted cap sits snug at the brow, the champion's circlet rests on his forehead, and a Minou's hat has holes for the ears.
+
+**After 0.124 · On a phone.** There is an iPhone and iPad version, with a stick under your thumb. It comes to friends through TestFlight, with one of the next releases.
 
 **0.124 · A hand in the barley.** Ten farmers and hunters have moved in round Pebblewick, and now and then one of them falls. Their light comes to the font for a Healer, one light for every Healer who is waiting, and each Healer can bring one back a day.
 

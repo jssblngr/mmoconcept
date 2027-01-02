@@ -76,6 +76,11 @@ func take_up(up: bool):
 func fill():
 	arrows = QUIVER
 
+# What the weapon in hand uses up, for the counter by the satchel (dock.gd): its picture and
+# how many are left. Whatever is thrown one day says its own here.
+func spare() -> Array:
+	return ["arrow",arrows] if bow else []
+
 # Whoever held it has fallen, and with them whatever was in the air.
 func drop():
 	lower()

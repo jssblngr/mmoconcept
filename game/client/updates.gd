@@ -19,7 +19,9 @@ const STALL := 30.0            # seconds without a byte
 
 # "" nothing · asking, fetching, done · back (the server's is older) · whole (can't be
 # fetched piecemeal) · broken (fetched before, but it wouldn't start) · stuck (try again)
+# same (called what ours is, and isn't) · store (a phone, where Apple brings it)
 var state := ""
+var must := true         # whether they can't play without it
 var to := ""
 var got := 0
 var all := 0
@@ -62,11 +64,19 @@ func arrived():
 
 # The server runs another version than we do. Forwards at once, and back only if asked,
 # since that is for the player to say.
-func meet(version: String):
+# needed: false where ours will do as well (protocol.gd together), and then whatever goes
+# wrong is no matter to them.
+func meet(version: String,needed:=true):
 	stop()
+	must = needed
 	if not Start.proper(version):
 		return turn("stuck","The server says that it runs a version which can't exist.")
 	to = version
+	# Else it would fetch nothing, open again, and find the same, for ever.
+	if compare(to,Start.version())==0:
+		return turn("same")
+	if not can():
+		return turn("store" if compare(to,Start.version())>0 else "older")
 	if Start.tries(to)>=Start.TRIES:
 		return turn("broken")
 	if compare(to,Start.version())<0:
@@ -86,6 +96,8 @@ func stop():
 	turn("")
 
 func turn(into: String,because:=""):
+	if not must and into not in ["","asking","fetching","done"]:
+		into = ""
 	state = into
 	why = because
 	changed.emit()

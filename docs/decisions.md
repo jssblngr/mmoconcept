@@ -1940,6 +1940,31 @@ They are gone from today's files. The Git history still has them.
 
 **Not decided.** Every traveler has a day of their own, so somebody with several on one account could have each of them dreamt of. If that ever matters, the measure can belong to the account.
 
+## 31 December · On a phone
+
+*On `main` since 2 January. [What it is, and how to put it on a phone](ios.md).*
+
+**Creator direction.**
+
+- A proof of concept for iOS. "may need to make some small sacrifices on resolution or lighting, but probably not much."
+- "one tap drag - character follows your finger. put another finger down to act as a right click and aim towards that second finger". The first half was tried on an iPhone 16 Plus the same day and given up: "my movement/control didn't translate as well as I would have liked". In its place "a typical mobile movement joystick that appears under your thumb anywhere on the screen". The second finger stays.
+- Health and Balance go "further into the top left corner to get out of the view area".
+- In place of "arrows", an arrow and the number, "just below the inventory icon on mobile, and just above the inventory icon on desktop". The arrow "can be replaced with whatever ranged/throwable item is equipped in the future".
+
+**Choices made in building it,** open to change.
+
+- **The arrow lands under the finger,** which hides what is aimed at. The creator, after trying it: "a fair trade off and can't think of a better system". A stick for the second finger was proposed then, and is there to compare since 1 January ("yeah lets give it a go!"). One of the two is to go. With a mouse the string is pulled away from the cursor, and only the distance on the screen counts. The bow's reach, time and price are the same for both.
+- **Aiming with one finger was built first and taken out:** a drag away from the traveller, as with the mouse. With the creator's second finger, a first one always means "follow me".
+- **The stick keeps coast and brake apart,** as [the Mac does](movement.md): lifted, they coast. Back in the middle, they stop short.
+- **No running on without a thumb.** A click does that on a Mac. With a stick a tap would set people off by accident.
+- **The second finger aims only with a bow in hand,** and a tap never shoots, so that somebody can be spoken to on the run.
+- **The orders for a lucid move to the lower right on a phone,** where they push nothing up over the traveller.
+- **Detail is High, 1920 × 1080 and 60 frames** until chosen otherwise. The light, the shadows and the water stay.
+- **It asks "Play alone" or "Join a world"** as it opens. Playing alone exists elsewhere only in Godot, for development. Here it is the quickest way to find out whether a phone can do it.
+- **The counter isn't shown while a window is open,** because on a Mac the window stands there.
+
+**Decided since,** on 2 January: it is part of the game, and friends are to have it through TestFlight ([how](releasing.md)). Still open: windows made for fingers.
+
 ## 30 December · Lying fallow
 
 *Version 0.105.0. [The story behind it](lore.md#the-fallow), with spoilers.*
@@ -2471,6 +2496,21 @@ The numbers stand at the top of [grip.gd](../game/grip.gd) and of [care.gd](../g
 **One mistake put right afterwards,** the Dwarf man's [missing chin](clothing.md#where-a-head-ends-and-the-dwarf-mans-mouth). *Chosen, not yet by the creator:* only the line where his head ends was moved, and what of his collars stood inside the chin was taken out. His shoulders were set by the same mistake, 5 cm too close to his ears, and they stay, because everything he wears is cut to them.
 
 **One choice behind the scenes.** Collars, helms, hoods and beards are still fitted to the first five faces of each body, and the new ones were looked at in them. One helm was eased by two millimetres at the cheeks. Fitted to all eight, every garment and every older face would have shifted by a hair, and all of it would have needed approving again.
+
+## 2 January · One button for a release
+
+*After 0.124. [How a release is made](releasing.md)*
+
+**Creator direction.** The iPhone version goes to `main`. "build an smooth update system for all platforms when we decide to pull a release". On a phone "activity and emotes window should move further left if it can. also need to have the chat window in the client".
+
+**Chosen in building it,** open to change.
+- **The phone is updated by Apple, and never by the game itself.** Apple forbids [downloaded code that changes what an app does](https://developer.apple.com/app-store/review/guidelines/) (2.5.2), and most of our updates do. In TestFlight a new build takes no review for your own team, so little would be won.
+- **A button, and no tag.** A tag could be pushed by accident and had to match a number raised by hand.
+- **Everything is built before anything is published,** except that the phone goes its own way at the end. Apple having a bad day shouldn't keep the others waiting.
+- **Only the last number may differ.** The server also compares the lists of people and things, because those go over the wire as places in a list.
+- **Nothing answers Apple's question about encryption for the creator.** Godot would say "exempt" without telling anybody. That is taken out until the creator says so.
+
+**Not decided: what the numbers mean.** The creator asked for a view. It is in [Making a release](releasing.md#what-the-numbers-mean): a number for each release and none for what is made in between. [AGENTS.md](../AGENTS.md) still has the old rule until the creator has chosen.
 
 ## 2 January · A hand in the barley
 

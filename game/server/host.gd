@@ -326,6 +326,11 @@ func arrive(peer: int,ip: String):
 func reply(peer: int,message: Dictionary):
 	doors.reply(peer,Protocol.auth_bytes(message))
 
+# Whether a game of that version can share this server's world. Another last number will do
+# (Protocol.together), as long as both count people and things alike.
+func like(version: String,lists) -> bool:
+	return version==Protocol.version() or Protocol.together(version) and lists is String and lists==Protocol.lists()
+
 func deny(peer: int,code: String,text: String,more:={}):
 	reply(peer,{"op":"denied","code":code,"text":text}.merged(more))
 	# Each attempt uses a fresh connection, and a client hangs up once it has
@@ -388,9 +393,13 @@ func authenticate(peer: int,data: PackedByteArray):
 			return deny(peer,"malformed","The server did not understand this client.")
 		var protocol = msg.get("protocol")
 		var version = msg.get("version")
-		if not protocol is float or int(protocol)!=Protocol.PROTOCOL or not version is String or version!=Protocol.version():
+		if not protocol is float or int(protocol)!=Protocol.PROTOCOL or not version is String or not like(version,msg.get("lists")):
 			var theirs: String = version.left(24) if version is String else "unknown"
-			return deny(peer,"version","This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()],{"version":Protocol.version()})
+			var text := "This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()]
+			# One of them was made from the source since (F5 on main), and has no number of its own yet.
+			if theirs==Protocol.version():
+				text = "This game and the server are both called %s, but one of them is newer than what was published (protocol %s here, %d there). Ask your host for the matching download." % [theirs,str(int(protocol)) if protocol is float else "unknown",Protocol.PROTOCOL]
+			return deny(peer,"version",text,{"version":Protocol.version()})
 		if msg.get("map")!=Protocol.map_digest():
 			return deny(peer,"map","This game's world tiles differ from the server's, although both are %s. Ask your host for the matching download." % Protocol.version())
 		gate.hello = true
