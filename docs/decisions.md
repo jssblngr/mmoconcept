@@ -2665,11 +2665,11 @@ Chosen for the prototype:
 - **Earth is "he" in the books,** as everywhere else a player has read of him. An early draft of the story had "she".
 - **Comfrey and Bolt.** They were Bettony and Gorse until they met [the farmers](#2-january--a-hand-in-the-barley), who have a Bettany and a Gorse of their own. She teaches the first day and marks everything out of ten. He is a Knott of past seventy and teaches running away. Between them they say what the first hour asks for, with the keys.
 - **Somebody is always there to ask.** Comfrey never leaves the school, at any hour. Bolt sits up in the bunkhouse at night.
-- **The children all have Tibb's face,** in other hair, skin and eyes, because that is the one child's head there is. From the usual distance it doesn't show. Close up it does.
+- **The children all have Tibb's face,** in other hair, skin and eyes, because that is the one child's head there is. From the usual distance it doesn't show. Close up it does. ([Three faces now](#2-january--two-new-child-faces).)
 - **They don't come to harm and can't be given to.** Nothing hunts there.
 - **A font.** The books are set in Alegreya, under the Open Font License. The project takes only [CC0 and CC BY](#third-party-assets-cc0-or-cc-by-only). That licence allows everything the rule is there for, and asks for nothing but that the font itself stays under it. Still an exception. **The creator allowed it** on 2 January, asked whether it may be used in something that is sold: it may, and every copy has to have the licence's text with it. "Keep the font and add the license." The downloads had only a link to it until then.
 
-**Left for the creator.** Whether forgetting should be built next. Whether the children should have faces of their own.
+**Left for the creator.** Whether forgetting should be built next.
 
 ## 2 January · What people say of the four
 
@@ -2685,3 +2685,15 @@ Chosen for the prototype:
 - **No new protocol.** What residents say is chosen where a traveler's record is kept.
 
 **Left for the creator.** Whether everybody finds the keepsake for themselves, or it happens once for the whole world.
+
+## 2 January · Two new child faces
+
+*After 0.125. Looks only. [Who has which, and how they are made](art/looks/npcs/README.md#the-school)*
+
+**Creator direction.** "Two new child faces", when asked whether those or the keepsake should come next. All seven children had Tibb's.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Other bones, not Tibb reshaped.** One head pulled about gives [brothers and sisters](looks.md), and the creator was disappointed by that once. These two are built from the start as he was: a girl of about eleven and a small one of about seven.
+- **Three faces for seven children, and not seven.** Hair, skin, eyes and height do the rest. No more than three share one, and `tests/school.gd` keeps it so.
+- **Who has which.** Ilse and Mina have the girl's. Fitch and Osbert have the small round one. Dot and Hew keep Tibb's. So among the four from the fort only the two girls are alike.
+- **No AI picture and no photograph.** They come from the free anatomy every new head began with, and the project's own tools.

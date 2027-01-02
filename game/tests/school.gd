@@ -10,6 +10,7 @@ const Motion = preload("res://motion.gd")
 const Folk = preload("res://folk.gd")
 const Residents = preload("res://residents.gd")
 const Content = preload("res://content.gd")
+const Garb = preload("res://garb.gd")
 const Clock = preload("res://clock.gd")
 const Settled = preload("res://settled.gd")
 const SCHOOL := Vector2(1363,3949.5)
@@ -49,9 +50,20 @@ func the_people():
 		if not Residents.PEOPLE.has(id):
 			quit(1)
 			return
+	# Three faces go round the seven children there are.
+	var wearing := {"tibb":["tibb"]}
 	for id in FOUR+TWO:
 		var look: Dictionary = Residents.PEOPLE[id].look
-		check(look.body=="child_m" and look.cloth.head=="tibb",id+" is a child, of the size of Tibb")
+		check(look.body=="child_m",id+" is a child, of the size of Tibb")
+		var face: String = look.cloth.head
+		check(Content.HEADS.get(face,"")=="child_m",id+" has a child's face")
+		wearing[face] = wearing.get(face,[])+[id]
+	check(wearing.size()==3 and wearing.values().all(func(who): return who.size()<=3),"no more than three share a face: %s" % wearing)
+	var places := {}
+	for face in wearing:
+		var own: Array = Garb.HEADS[face]
+		places["%s_%d" % [own[0],own[1]]] = true
+	check(places.size()==3,"and they are three faces, not one by three names: %s" % [places.keys()])
 	for id in TEACHERS:
 		check(Residents.PEOPLE[id].topics.size()>=5,id+" can be asked about things")
 	# What somebody new is told has the keys that the game has.

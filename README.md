@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.125 · Two new child faces.** The children at the school no longer share one.
+
 **After 0.125 · On Android.** An Android version is being made ready, with the same fingers as the iPhone’s. Friends will get it through Google Play.
 
 **After 0.125 · What people say of the four.** Pebblewick worries about the children in the bunkhouse. Ask Sella.

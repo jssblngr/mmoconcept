@@ -2,6 +2,19 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.125 · Two new child faces · 2 January
+
+**Creator direction.** "Two new child faces", asked which should come next for the orphans.
+
+**Built and tested on Linux, not tried on a Mac or a phone.** Looks only: version, protocol, archive and tile check as in 0.125.0, no save, and nobody has to update together for it.
+
+![The seven children there are](art/looks/npcs/children.jpg)
+
+- **Three faces go round seven children** in place of one. A girl's of about eleven is Ilse's and Mina's. A round one of about seven, with freckles and ears that stand out, is Fitch's and Osbert's. Tibb, Dot and Hew have Tibb's.
+- **Hair, skin, eyes, height and clothes** are as they were.
+- **For the creator to say:** whether Dot should have the girl's face too.
+- [Who has which, and how they are made](art/looks/npcs/README.md#the-school) · [Choices](decisions.md#2-january--two-new-child-faces) · [Tests and a Mac route](playtesting.md#after-0125--two-new-child-faces)
+
 ## After 0.125 · Google Play · 2 January
 
 **Creator direction.** Of TestFlight and the release button: "can we implement the same thing on google play and setup a test app there also?"
@@ -74,7 +87,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Six children.** Dot is Bram's and Fitch is Tarn's, and they go home in the evening. Ilse, Osbert, Hew and Mina live in **the bunkhouse** across the yard, with four beds in it. They have lessons, a break, supper time and bedtime.
 - **People can sit on benches and chairs and lie in beds now,** wherever a spot in `routines.json` says so.
 - **Not built:** the manual says that training one way makes you forget the far side. That is [decided](lore.md#trainers-that-pull) and the game doesn't do it. No lesson is ever lost today.
-- **For the creator to say:** whether to build that next, and whether the children should have faces of their own. The books' font is allowed.
+- **For the creator to say:** whether to build that next. The books' font is allowed, and the children have [three faces](#after-0125--two-new-child-faces--2-january) between them.
 - [Choices](decisions.md#2-january--a-school-by-the-pier) · [How it works](technical-architecture.md#0125--books-and-beds) · [Tests and a Mac route](playtesting.md#0125--a-school-by-the-pier) · [What isn't said there](lore.md#the-children-at-the-school), spoilers
 
 ## After 0.124 · One button for a release · 2 January

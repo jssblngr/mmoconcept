@@ -502,5 +502,15 @@
 "targets/macrodetails/asian-male-child.target": "c1b56e9cc549cd7c463f407557d7adceaa217b528c600d34c19df98bc3d6472e",
 "targets/macrodetails/caucasian-male-child.target": "401b9b0349c88dc7aacb81e71f67daf747fecde0f7fd7f3f6e10fb2ce5586d1e",
 "targets/macrodetails/universal-male-child-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249",
-"targets/macrodetails/universal-male-child-minmuscle-averageweight.target": "9ae65451e36ad2f282b6298acae1af45ec395cf6acdeca70814e0e607bdfd5d5"
+"targets/macrodetails/universal-male-child-minmuscle-averageweight.target": "9ae65451e36ad2f282b6298acae1af45ec395cf6acdeca70814e0e607bdfd5d5",
+"targets/macrodetails/african-female-child.target": "f88b8f252df8a9a3f35f78e1664983e9a30756bca1e454afce39438296eb7b41",
+"targets/macrodetails/african-male-baby.target": "32ce877fa330805971ca636a78aa736bc486b37118e91d2e4bfb9f1ad2cd48a1",
+"targets/macrodetails/asian-female-child.target": "a4fffea45a475a24a0a7332dac28a07dfd60a9af9eb50b61ed5abd1178197f75",
+"targets/macrodetails/asian-male-baby.target": "296f9dd9c9716a0e43afb9dadfb35e11be0ecc1f15d2efae6e903b0e91bc07a5",
+"targets/macrodetails/caucasian-female-child.target": "17fc408839c0a407bf4efd96d9af7eebcdf20d74698659f3597b0647ed6b147e",
+"targets/macrodetails/caucasian-male-baby.target": "f970a2e354b70f8438508a884cd40a9b2ea5cbd24fa6b89a99071a30720c7417",
+"targets/macrodetails/universal-female-child-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249",
+"targets/macrodetails/universal-female-child-minmuscle-averageweight.target": "5d2f9ef31873c6f8bd7b639206b4d78ce24919dda341b97ff62adce5ea65a197",
+"targets/macrodetails/universal-male-baby-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249",
+"targets/macrodetails/universal-male-baby-minmuscle-averageweight.target": "9ad53b6a261466d772b6ff8b713b3fb8738b4c7a3c92ba21c9d9a0007adcebb5"
 }

@@ -3767,6 +3767,23 @@ Version 0.110.0, protocol 101, archive 34, tile check `e8e5334dd43e`. [What was 
 - **`tools/online.sh`:** the hostile client asks a production server for the same things, and gets nothing but strikes.
 - **Here on Linux:** 34 suites before the two last versions of `main` were merged in, and 25 on the finished version, with `tools/gm.sh`, `life.sh`, `lucid.sh`, `fallow.sh`, `online.sh` and `shared.sh`. Everything else runs on GitHub. The panel was looked at in pictures, alone and once in a window on a real server. Nobody has used it on a Mac.
 
+## After 0.125 · Two new child faces
+
+Version, protocol, archive and tiles as in 0.125.0. [What was decided](decisions.md#2-january--two-new-child-faces)
+
+**Mac route, five minutes, alone (F5).** The first start brings the new pictures in.
+1. **Shift+F12, Go to a place…,** *The schoolhouse, its door*. Set the hour to ten in the morning and go in.
+2. **Zoom in on the four by the windows,** then on Dot and Fitch across the room. Are they six children?
+3. **Speak to Ilse, then to Mina.** It is one face at two sizes. Does it show?
+4. **Speak to Fitch and Osbert.** Do they look younger than the rest?
+5. **Dot has Tibb's face still.** Would the girl's be better?
+
+- **`tests/school.gd`** wants three faces among the seven, each a child's, and no more than three children with the same one.
+- **`tests/cast.gd`** puts each of them together and looks at who it became, hair and all.
+- **Looked at:** both heads bald, all seven whole and close to, the two new ones from the front, the side and behind, and a lesson at the distance one plays at.
+- **Linux, Godot 4.7.2, 0 failures:** TESTED
+- **Not tried on a Mac or a phone.**
+
 ## After 0.125 · Google Play
 
 Version 0.125.0, protocol 116, as before. [What was decided](decisions.md#2-january--one-button-for-a-release)
@@ -3856,7 +3873,7 @@ Version 0.125.0, protocol 116, archive 36, tile check `0a83e933adc7`. [What was 
 4. **The other two:** the islands at the far end of the room, the story by the stove. Is the warning stark enough?
 5. **Walk off with a book open.** It closes. Open it again: it is where you left it. Press **M** with it open.
 6. **Ask Comfrey and Bolt everything.** Would it have helped you on your first day? Is anything missing?
-7. **Speak to the children,** and listen for a while. Too many of them? Do you mind that they share a face?
+7. **Speak to the children,** and listen for a while. Too many of them? (They have [three faces](#after-0125--two-new-child-faces) between them since.)
 8. **Just after eight in the evening,** and again at night: who goes where? Go into the bunkhouse. Then set the hour to half past five in the morning and look behind it.
 9. **In company,** if somebody is about: both open the same book.
 

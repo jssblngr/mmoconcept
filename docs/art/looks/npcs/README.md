@@ -51,7 +51,17 @@ Since 0.125. [What is there](../../../project-status.md#0125--a-school-by-the-pi
 | **Dot** and **Fitch** | Dot is Bram's, with a tied tail and brick red. Fitch is Tarn's grandchild, tousled and sea blue, in mended clothes | They go home in the evening, so they dress like it |
 | **Ilse**, **Osbert**, **Hew**, **Mina** | Red, tight coils, cornrows, and the smallest one fair. Undyed grey wool, all four | One cloth, cut down from something larger |
 
-The six have Tibb's head and figure in other hair, skin and eyes, and sizes from 0.87 to 1.05. It is the only child's head there is. Close up they look like cousins.
+![The seven children there are](children.jpg)
+
+**Three faces go round the seven children.** They had Tibb's at first, all of them, and close up they looked like cousins. The creator, 2 January: "Two new child faces". All have his figure, in sizes from 0.87 to 1.05, and hair, skin and eyes of their own.
+
+| Face | About | Who has it |
+| --- | --- | --- |
+| `tibb` | Ten. The average of everybody | Tibb, Dot, Hew |
+| `ilse` | Eleven. Longer, with a small chin, higher brows and a level mouth | Ilse, Mina |
+| `fitch` | Seven. Round, a button nose, freckles, ears that stand out, half a smile | Fitch, Osbert |
+
+Of the four from the fort, only the two girls share one. Mina is the smallest of all and has the older face at 0.87, which makes her look watchful.
 
 ### The farms, the coast and the hollows
 
@@ -146,7 +156,7 @@ Chum fishes at the end of the pier, Tibb wanders, and Three sits by Mab's fire a
 
 *0.100. A first try, for the creator to change. Faces nobody else had.* **Nance**, a broad Human with an apron. **Anders**, a Frosk man, since theirs is the only cut without a cloak: he has no coat. **Bartle**, a Halfling. **Una**, an Alder with chalk on her hands. **Fenn**, a Dwarf woman in a leather apron. **Teague**, an Alder, and **Marl**, a Frosk. **Pell**, a Halfling, and **Osk**, a Minou. **Sergeant Lull**, a Knott in what was a soldier's red. **Old Josune**, a small Minou.
 
-**Nobody can choose the brothers' faces, or Three's.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
+**Nobody can choose the brothers' faces, the other two children's, or Three's.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
 
 ### Tibb sitting down, for emotes
 
@@ -206,7 +216,7 @@ Open [residents.json](../../../../game/data/residents.json), find the person, ch
 | `hands`, `apron` (inside `cloth`) | The colour of a dyer's hands, and of an apron |
 | `hat` | `["straw", "b08d50", "5a3d2a"]`: `straw`, `cap`, `felt` or `circlet`, its colour and its band's. Not for a Frosk, who has eyes there |
 
-`"scars": true` is for Varn's figure (`zo_m`). `"stains": true` is a dirty Human man (`human_m`, `heavy_m`) or a Knott man off the road (`zo_m`). `"mends": true` is for `human_m`, `child_m` or `zo_m`. `"head": "chum"`, `"tibb"` or `"three"`, on `heavy_m`, `child_m` and `human_m`, takes the place of `face`.
+`"scars": true` is for Varn's figure (`zo_m`). `"stains": true` is a dirty Human man (`human_m`, `heavy_m`) or a Knott man off the road (`zo_m`). `"mends": true` is for `human_m`, `child_m` or `zo_m`. `"head": "chum"` on `heavy_m`, `"three"` on `human_m`, and `"tibb"`, `"ilse"` or `"fitch"` on `child_m`, take the place of `face`.
 
 Whatever you leave out is as the face came. The easiest way to choose is to sit in the barber's mirror in a new game.
 
@@ -243,6 +253,7 @@ To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` 
 - **Three's blankets** are three sheets of cloth dropped on the Human man as he sits, in a cloth simulation, and fixed to his bones where they came to rest ([blankets.py](../../../../tools/looks/blankets.py)). They are for somebody who stays sitting: `"blankets": true`, on `human_m`. If [sitting.gd](../../../../game/sitting.gd) changes, they have to be dropped again.
 - **Chum's belly** is the same figure pushed out at the belt ([belly.py](../../../../tools/looks/belly.py)).
 - **The brothers' heads** come from the same tool as the barber's ([folk_m.py](../../../../tools/looks/people/folk_m.py)), one set of bones at two ages. No real person, no photograph. Their hair is cut by [hair_brothers.py](../../../../tools/looks/hair_brothers.py).
+- **Another child's head** is one more person in the same file, with `child` for ten years old and `baby` for how far back from there. Two looks at 45 s, three minutes to build, then `python3 child.py $FACES_OUT 5` puts only that one on the child's bones and leaves Tibb and the figure as they are. `CHILDREN` there, `HEADS` in [garb.gd](../../../../game/garb.gd) and in [content.gd](../../../../game/content.gd) say which is whose. Full lips and high cheekbones made the girl look fifteen, so she has little of either.
 - **Aprons** are a sheet of 264 triangles laid over the front of each figure and tucked under the belt ([aprons.py](../../../../tools/looks/aprons.py)).
 - **Smaller pictures.** Residents have the same pictures as travellers at half the size ([folk_small.py](../../../../tools/looks/folk_small.py)). Run it again if a face or a figure is made anew.
 

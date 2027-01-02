@@ -3,12 +3,13 @@
     export MAKEHUMAN=<checkout>/makehuman/data FACES_CACHE=<scratch folder> FACES_OUT=<another>
     python3 tools/looks/face_build.py folk_m_1; python3 tools/looks/face_build.py folk_m_2
     python3 tools/looks/child.py $FACES_OUT        # child_m.glb, its cape's net, and the heads of both brothers
+    python3 tools/looks/child.py $FACES_OUT 4 5    # only these heads, for more children: the figure and Tibb stay as they are
 
 A child is not a small man: his head is nearly a man's, his limbs are short and slight and his shoulders narrow. So every
 bone gets a length, a breadth and a depth of its own, and the clothes on it go along. No bone of these figures is turned
 at rest and no clip moves any but the hips, so the walk, the run and all the others play on the shorter bones as they are.
 The clothes keep their places in the man's pictures and cloth masks, so the child needs no pictures but his head's.
-Both heads are in people/folk_m.py, made for the man's figure. The barber doesn't have them, so only the residents' small
+The heads are in people/folk_m.py, made for the man's figure. The barber doesn't have them, so only the residents' small
 pictures of them are kept, and the large ones stay in the scratch folder. Needs NumPy and Pillow.
 """
 import json
@@ -166,6 +167,10 @@ def reshape(doc, blob, bones):
         bind.put(m)
 
 
+# Which head of the child's each of people/folk_m.py's children is.
+CHILDREN = {2: 1, 4: 2, 5: 3}
+
+
 def figure():
     doc, blob = read(ART / (MAN + ".glb"))
     bones = Bones(doc)
@@ -207,13 +212,13 @@ def figure():
     return bones
 
 
-def head(path, bones):
+def head(path, bones, number=1):
     doc, blob = read(path)
     reshape(doc, blob, bones)
     for n in doc["nodes"]:
         if n.get("name") in bones.child and "translation" in n:
             n["translation"] = bones.child[n["name"]].tolist()
-    save(ART / "faces" / (CHILD + "_1.glb"), doc, blob)
+    save(ART / "faces" / ("%s_%d.glb" % (CHILD, number)), doc, blob)
 
 
 def hang(bones, move):
@@ -222,6 +227,13 @@ def hang(bones, move):
     m = np.array(move, float).reshape(3, 4) if move else np.c_[np.eye(3), np.zeros(3)]
     at = bones.man["Head"]
     return np.c_[m[:, :3] * s, at + s * (m[:, 3] - at)].round(5).ravel().tolist()
+
+
+def keep(new):
+    """Into child_m.json, beside what it says of the others."""
+    path = ART / "faces" / (CHILD + ".json")
+    known = dict(json.loads(path.read_text()) if path.exists() else {}, **new)
+    path.write_text("{\n" + ",\n".join("\t%s: %s" % (json.dumps(n), json.dumps(known[n])) for n in sorted(known, key=int)) + "\n}\n")
 
 
 def brothers(work, bones):
@@ -236,7 +248,7 @@ def brothers(work, bones):
         (faces / "monk_m.json").write_text('{\n\t"1": %s\n}\n' % json.dumps(known["3"]))
     head(work / "folk_m_2.glb", bones)
     (faces / "folk_m.json").write_text('{\n\t"1": %s\n}\n' % json.dumps(known["1"]))
-    (faces / (CHILD + ".json")).write_text('{\n\t"1": %s\n}\n' % json.dumps(dict(known["2"], hang=hang(bones, known["2"].get("hang")))))
+    keep({"1": dict(known["2"], hang=hang(bones, known["2"].get("hang")))})
     for family in ("folk_m", CHILD):         # the same painted head comes off
         (faces / (family + "_cut.png")).write_bytes((faces / (MAN + "_cut.png")).read_bytes())
     for was, now in (("folk_m_1", "folk_m_1"), ("folk_m_2", CHILD + "_1"), ("folk_m_3", "monk_m_1")):
@@ -247,7 +259,25 @@ def brothers(work, bones):
     face_imports.main()
 
 
+def more(work, bones, which):
+    """Other children's heads beside Tibb's, each with its small pictures and a line of its own in child_m.json."""
+    faces = ART / "faces"
+    made = json.loads((work / "folk_m.json").read_text())
+    for k in which:
+        name, now = "folk_m_%d" % k, "%s_%d" % (CHILD, CHILDREN[k])
+        one = made[str(k)]
+        one.pop("style", None)
+        keep({str(CHILDREN[k]): dict(one, hang=hang(bones, one.get("hang")))})
+        head(work / (name + ".glb"), bones, CHILDREN[k])
+        for kind in ("_color.jpg", "_look.png"):
+            folk_small.half(str(work / (name + kind)), 512, ART / "folk" / (now + kind), faces / (MAN + "_4" + kind))
+    face_imports.main()
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        more(Path(sys.argv[1]), Bones(read(ART / (MAN + ".glb"))[0]), [int(k) for k in sys.argv[2:]])
+        sys.exit()
     b = figure()
     print("child_m", "hips %.3f, neck %.3f, legs %.3f of a man's" % (b.child["Hips"][1], b.child["Head"][1], b.legs))
     if len(sys.argv) > 1:

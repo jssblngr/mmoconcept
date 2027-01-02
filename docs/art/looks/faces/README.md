@@ -226,7 +226,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
     pip install bpy==5.3.1 numpy scipy pillow numba opencv-python-headless
     export GODOT=<the editor> MAKEHUMAN=<scratch>/makehuman/data FACES_CACHE=<scratch>/cache
-    python3 tools/looks/face_shape.py        # fetches 499 MakeHuman files (CC0) and checks each one
+    python3 tools/looks/face_shape.py        # fetches 514 MakeHuman files (CC0) and checks each one
     python3 tools/looks/face_mesh.py         # the picture layout every head shares
 
 **You write one file**, `tools/looks/people/<body>.py`. [halfling_f.py](../../../../tools/looks/people/halfling_f.py) is the one to copy. [face_bodies.py](../../../../tools/looks/face_bodies.py) explains `BODY` and [face_person.py](../../../../tools/looks/face_person.py) explains a person. In the game you add only the names to the `faces` list in `guises.json`, at the end. Everything else is made. The builder itself (`face_*.py`, `face.gd`) belongs to the faces session: ask for what is missing.

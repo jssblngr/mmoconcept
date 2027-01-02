@@ -29,7 +29,8 @@ const CLOTHS := ["outer","under","third"]
 # of faces each is in, its number there, and the number of its own hair (hair_brothers.py).
 # content.gd HEADS says whose body it goes on.
 # The monk by Mab's fire has a shaved head growing out, which is the Human man's Cropped.
-const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2], "three": ["monk_m",1,0]}
+# Three children's heads go round seven children: Tibb's, a girl's of about eleven, and a small round one.
+const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2], "three": ["monk_m",1,0], "ilse": ["child_m",2,2], "fitch": ["child_m",3,2]}
 const CROPPED := 1
 static var _was := {}
 static var _made := {}

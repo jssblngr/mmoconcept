@@ -4,6 +4,13 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main`, and only some are packaged as [downloads](https://github.com/jssblngr/mmoconcept/releases). The [newest of those](https://github.com/jssblngr/mmoconcept/releases/latest) may be older than what is at the top here. Host and players need the same version.
 
+## After 0.125 · Two new child faces · 2 January 2027
+
+![The seven children there are](art/looks/npcs/children.jpg)
+
+- **The children at the school no longer share one face.** Ilse and Mina have a new one, and so have Fitch and Osbert.
+- **Nobody has to update together** for this.
+
 ## After 0.125 · On Android · 2 January 2027
 
 - **An Android version is being made ready.** It is the iPhone's, with the same fingers, in the same world. The phone's own way back closes what is open. Nobody can have it yet: friends will get it through Google Play.
