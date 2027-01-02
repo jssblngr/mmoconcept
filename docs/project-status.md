@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I'd like you to build a full standard dress for the women of each race. It should be a simple long dress with short sleeves and a low cut. Dye-able. Common dress could be the name."
 
-**On `claude/loving-ptolemy-hjo3oj`, not on `main`.** Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.116, no save, and nobody has to update together.
+**On `main` since 2 January,** at the creator's word and before trying it. Built and tested on Linux, not tried on a Mac. Looks only: version, protocol, archive and tile check as in 0.116, no save, and nobody has to update together.
 
 ![The common dress on all seven women: undyed, and in madder and woad](art/clothing/dress.jpg)
 
