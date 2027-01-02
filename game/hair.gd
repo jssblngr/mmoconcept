@@ -229,7 +229,7 @@ static func strands(style: int, color: Color) -> Material:
 	if had:
 		return had
 	var paint := ShaderMaterial.new()
-	paint.shader = load(PIECES+"hair.gdshader")
+	paint.shader = load(PIECES+("crest.gdshader" if style in CRESTS else "hair.gdshader"))
 	paint.set_shader_parameter("sheet",load(PIECES+sheet))
 	if style in CRESTS:
 		paint.set_shader_parameter("painted",Vector3(.43,.43,.43))

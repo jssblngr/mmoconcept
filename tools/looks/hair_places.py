@@ -62,7 +62,10 @@ class Feel:
 def hair(path, even=False):
     """The points of a piece as they lie, on the painted skull or the even one."""
     d = path.read_bytes(); n = struct.unpack("<I", d[12:16])[0]; j = json.loads(d[20:20 + n]); blob = d[28 + n:]; p = j["meshes"][0]["primitives"][0]
-    def get(i, kind="<f4", wide=3): a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; return np.frombuffer(blob, kind, a["count"] * wide, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, wide).astype(float)
+    def get(i, kind="<f4", wide=3):
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; at = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        if a["componentType"] == 5122: return np.frombuffer(blob, "<i2", a["count"] * 4, at).reshape(-1, 4)[:, :wide] / 32767.          # a tuck, in two-byte steps: write_piece in hair_groom.py
+        return np.frombuffer(blob, kind, a["count"] * wide, at).reshape(-1, wide).astype(float)
     P = get(p["attributes"]["POSITION"]); T = get(p["indices"], "<u2", 1).astype(int).reshape(-1, 3); names = j["meshes"][0]["extras"]["targetNames"]
     move = get(p["targets"][names.index("Even")]["POSITION"]) if "Even" in names else np.zeros_like(P)
     bones = [j["nodes"][k]["name"] for k in j["skins"][0]["joints"]]; at = p["attributes"]
